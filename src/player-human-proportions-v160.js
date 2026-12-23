@@ -7,7 +7,12 @@
 export const PLAYER_HUMAN_PROPORTIONS_V160 = Object.freeze({
   schema: 160,
   headAttachmentScale: .185,
+  // Shoulder to elbow and elbow to closed hand, on the drawn stature (about 182 of these units): 18.7 % and 19 %,
+  // as on an adult. The hand of a standing person hangs at mid-thigh.
+  arm: Object.freeze({ upper: 34, fore: 35, hand: 9, rest: 67 }),
   hips: Object.freeze({ near: -6, far: 6 }),
+  // Nobody stands with one leg exactly over the other: one foot a little back, one a little forward of its hip.
+  feet: Object.freeze({ near: -9, far: 9 }),
   soleFromAnkle: 9,
   servicePouchDrop: 16,
   servicePouchThighFraction: .53,

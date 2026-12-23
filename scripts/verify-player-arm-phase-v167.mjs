@@ -23,7 +23,7 @@ function body(subject,state,surface='mission') {
 }
 function offsets(rig,pose=createPlayerNeutralPoseV126(rig)) {
   return {near:pose.grip.x-rig.shoulders.near.x-rig.facing*8*rig.scale,
-    far:pose.support.x-rig.shoulders.far.x+rig.facing*8*rig.scale};
+    far:pose.support.x-rig.shoulders.far.x+rig.facing*2*rig.scale};
 }
 function advance(subject,state,tick,surface='mission') {
   subject={...subject,x:subject.x+subject.vx/120};
@@ -58,7 +58,8 @@ test('relaxed near and far arms counter the actual legs through forward travel a
       close(sway.near,-sway.far,'The two relaxed arms oppose one another');
       maximumSway=Math.max(maximumSway,Math.abs(sway.near));
       assert.ok(Math.abs(sway.near)<=4*step.rig.scale+1e-7);
-      const legSeparation=(legs.near.ankle.x-legs.near.hip.x)-(legs.far.ankle.x-legs.far.hip.x);
+      const legSeparation=(legs.near.ankle.x-legs.near.hip.x)-(legs.far.ankle.x-legs.far.hip.x)
+        +6*step.rig.scale*facing; // the resting stance already has one foot 3 units back and one 3 units forward of its hip
       if(Math.abs(legSeparation)>2&&Math.abs(sway.near)>.05) {
         assert.ok(legSeparation*sway.near<0,
           `Near arm must counter its actual leg: facing=${facing}, direction=${direction}, speed=${speed}, tick=${tick}`);

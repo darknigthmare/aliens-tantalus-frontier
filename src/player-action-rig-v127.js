@@ -241,7 +241,7 @@ function actionHands(rig, observed, action, options) {
   const envelope = smooth(p / .18) * smooth((1 - p) / .18);
   const cycle = options.reducedMotion ? 0 : Math.sin(action.elapsed * Math.PI * 5);
   const local = (side, x, y) => point(rig.shoulders[side].x + f * x * s, rig.shoulders[side].y + y * s);
-  const home = { near: local('near', 8, 53), far: local('far', -8, 53) };
+  const home = { near: local('near', 8, 66), far: local('far', -2, 66) };
   let near = home.near, far = home.far, nearKind = 'service', farKind = 'service', props = [], reason = null;
   const mode = action.mode;
   if (mode === 'medical') {
@@ -311,7 +311,7 @@ function actionHands(rig, observed, action, options) {
     else {
       const thrust = p < .24 ? -.20 * smooth(p / .24) : p < .6 ? smooth((p - .24) / .36) : 1 - smooth((p - .6) / .4);
       const angle = .34 - .38 * thrust;
-      const gestureBody = { ...rig, neutralGrip: local('near', 22 + 25 * thrust, 20) };
+      const gestureBody = { ...rig, neutralGrip: local('near', 22 + 25 * thrust, 20), gestureGripV188: true };
       const pose = getHeldWeaponPoseV125({ actor: observed, descriptor: options.weaponDescriptor, bodyRig: gestureBody,
         aim: { x: f * Math.cos(angle), y: Math.sin(angle) }, surface: rig.surface,
         timeSeconds: options.timeSeconds, reducedMotion: true });
@@ -359,7 +359,7 @@ function actionHands(rig, observed, action, options) {
     props = [['far', 'retractor', far], ['near', 'forceps', near]].map(([side, kind, grip]) => ({ id: `action-${kind}`, slot: 'action-prop', itemId: `instrument.${kind}`, name: kind, asset: null, imageKey: null,
       paint: kind, elapsed: action.elapsed, matrix: { a: f * s, b: 0, c: 0, d: s, e: grip.x, f: grip.y }, part: 'independent-action-prop', grip, support: null, gripSide: side, firing: false }));
   } else if (mode === 'carry-litter') {
-    near = local('near', -7, 58); far = local('far', -3, 58);
+    near = local('near', -7, 67); far = local('far', -3, 67);
   } else if (mode === 'carry-casualty') {
     near = local('near', 27, 9); far = local('far', 31, 20);
   } else if (mode === 'control-use') {

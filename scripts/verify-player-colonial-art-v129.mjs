@@ -18,6 +18,13 @@ import { getHeldWeaponPoseV125 } from '../src/held-weapon-renderer-v125.js';
 import { PLAYER_COLONIAL_RIG_ASSETS_V129, PLAYER_COLONIAL_REFERENCES_V129, PLAYER_COLONIAL_TORSOS_V129,
   PLAYER_COLONIAL_ARM_PARTS_V129, PLAYER_COLONIAL_LEG_DEFINITIONS_V129, PLAYER_COLONIAL_HELMETS_V129,
   PLAYER_COLONIAL_BACKS_V129 } from '../src/player-colonial-art-v129.js';
+// A boot lies along its own sole: the foot of its painted ankle is on the heel-to-toe line, straight under the ankle.
+const bootOnSole = (m, art, leg) => {
+  const at = { x: m.a * art.ankle.x + m.c * art.sole.y + m.e, y: m.b * art.ankle.x + m.d * art.sole.y + m.f };
+  const dx = leg.toe.x - leg.heel.x, dy = leg.toe.y - leg.heel.y, length = Math.hypot(dx, dy);
+  assert.ok(Math.abs((at.x - leg.sole.x) * dy - (at.y - leg.sole.y) * dx) / length < 1e-6, 'the painted sole is on the line of the foot');
+  assert.ok(Math.abs((at.x - leg.ankle.x) * dx + (at.y - leg.ankle.y) * dy) / length < 1e-6, 'the boot stays under its ankle');
+};
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const descriptor = WEAPONS[0], weapon = resolveHeldWeaponProfileV125(descriptor);
@@ -244,7 +251,7 @@ test('planted soles coincide with the lowest transformed opaque boot pixels rath
       // Native pixel sampling leaves < 0.08 canonical px, far below one
       // displayed pixel. The former interior pivots penetrated by up to 1.04.
       close(bottom, foot.point.y, `${item.key}/${side}: physical sole`, item.body.scale * .08);
-      pointClose(transform(m, PLAYER_COLONIAL_LEG_DEFINITIONS_V129[item.preset.slots.legs].parts[side].boot.sole), foot.point);
+      bootOnSole(m, PLAYER_COLONIAL_LEG_DEFINITIONS_V129[item.preset.slots.legs].parts[side].boot, detail.legs[side]);
       contacts++;
     }
   }

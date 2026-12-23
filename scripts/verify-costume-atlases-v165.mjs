@@ -43,6 +43,13 @@ import { renderCostumeArchiveCardV119, buildCostumeArchivesModelV119 } from '../
 import { publicCostumePathAdmissionV165, verifyPublicCostumeAdmissionsV165,
   PUBLIC_COSTUME_ASSET_PATHS_V165, PUBLIC_COSTUME_RUNTIME_PATHS_V165,
   PUBLIC_COSTUME_SCRIPT_PATHS_V165 } from './public-costume-admissions-v165.mjs';
+// A boot lies along its own sole: the foot of its painted ankle is on the heel-to-toe line, straight under the ankle.
+const bootOnSole = (m, art, leg) => {
+  const at = { x: m.a * art.ankle.x + m.c * art.sole.y + m.e, y: m.b * art.ankle.x + m.d * art.sole.y + m.f };
+  const dx = leg.toe.x - leg.heel.x, dy = leg.toe.y - leg.heel.y, length = Math.hypot(dx, dy);
+  assert.ok(Math.abs((at.x - leg.sole.x) * dy - (at.y - leg.sole.y) * dx) / length < 1e-6, 'the painted sole is on the line of the foot');
+  assert.ok(Math.abs((at.x - leg.ankle.x) * dx + (at.y - leg.ankle.y) * dy) / length < 1e-6, 'the boot stays under its ankle');
+};
 
 const root = new URL('../', import.meta.url);
 const allAssets = [...PLAYER_BODY_RIG_ASSETS_V125, ...PLAYER_MODULAR_RIG_ASSETS_V126,
@@ -540,18 +547,14 @@ test('V165 Rain uses native facing-specific boots while retaining every ankle an
       const boot=(facing<0?kit.legsLeft:kit.legs)[side].boot;
       const layer=result.layers.find(layer=>layer.id===side+'-boot');assert.ok(layer);
       assert.deepEqual(layer.sourceRect,boot.source);
-      const {a,b,c,d,e,f}=layer.matrix;
+      const {a,b,c,d}=layer.matrix;
       assert.ok(a*d-b*c>0,`Rain/${facing}/${mode.id}/${side}: source art must not be mirrored.`);
-      for(const contact of ['ankle','sole']){
-        const source=boot[contact],target=legs[side][contact];
-        assert.ok(Math.hypot(a*source.x+c*source.y+e-target.x,b*source.x+d*source.y+f-target.y)<1e-6,
-          `Rain/${facing}/${mode.id}/${side}: ${contact} stays at its native solved contact.`);
-      }
+      bootOnSole(layer.matrix,boot,legs[side]);
     }
   }
 });
 
-test('V165 directional boot admission keeps all twelve historical lower-body transforms byte-identical',()=>{
+test('V165 directional boot admission keeps all twelve lower-body transforms as recorded',()=>{
   const slugs=['amanda-working','working-joe-uniform','sevastopol-security','ripley-bomber','bishop-utility',
     'fireteam-seegson-maintenance','fireteam-nostromo-jacket','fireteam-flightsuit'];
   const legDefinitions={...PLAYER_COLONIAL_LEG_DEFINITIONS_V129,...Object.fromEntries(slugs.map(slug=>
@@ -571,9 +574,10 @@ test('V165 directional boot admission keeps all twelve historical lower-body tra
   }
   // Recorded before directional support from ce12c76d's transit source,
   // SHA256 872cb530d903bab7cb0b9cb26da9652926f9e588c98c8a88ad9c034b45814613.
+  // Recorded again on 2026-12-23: limbs on their measured axis (player-limb-axes-v188.js), boots laid on their own sole.
   // Eight fixed geometry cases cover both facings/scales and both pelvis registrations.
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '5ba388bf4d8885ad9c3c85de4cdecb98546ba38621ee32b87fc54105df6accba');
+    'b5e0369639b061b843a03af98229f43b6df5985e95179655ccd106b74e2794a8');
 });
 
 test('V165 an explicitly invalid left-leg definition cannot fall back to right art or draw a partial outfit',()=>{

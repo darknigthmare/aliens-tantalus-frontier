@@ -16,7 +16,7 @@ const pixelPivot = (pixels, art) => pixels ? point(pixels[0] / art.sourceWidth, 
  * dimensions. Native pickup widths include very different transparent padding
  * and must not determine a held weapon's size. Uniform scaling preserves art. */
 export const HELD_WEAPON_SIZE_RATIOS_V125 = freeze({
-  pistol: .24, smg: .38, rifle: .48, shotgun: .52, heavy: .62, launcher: .56,
+  pistol: .17, smg: .38, rifle: .48, shotgun: .52, heavy: .62, launcher: .56,
   bow: .64, melee: .42, tool: .32, throwable: .13, deployable: 0
 });
 
@@ -50,7 +50,8 @@ const ANCHORS = freeze({
   20: { grip: [356, 558], muzzle: [1628, 277], reload: [825, 655], eject: [710, 281] },
   21: { reload: [670, 371], eject: [670, 371] },
   22: { support: [1020, 571], reload: [640, 548] },
-  23: { grip: [585, 855], muzzle: [634, 736], support: [389, 736], reload: [389, 736],
+  // The near (right) hand draws the string, the far (left) hand holds the riser at arm's length.
+  23: { grip: [389, 736], muzzle: [634, 736], support: [585, 800], reload: [585, 800],
     sizeAxis: 'height', bore: [1, 0], axisMeaning: 'arrow-rest' },
   24: { support: [885, 594], reload: [840, 384] },
   25: { grip: [407, 447], muzzle: [1901, 348], support: [883, 526], reload: [758, 400] },

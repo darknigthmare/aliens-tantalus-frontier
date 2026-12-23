@@ -31,7 +31,7 @@ function travel(run, x, { float = true, limit = 60, stop = () => false } = {}) {
     clear(); p.health = 100; const before = p.x, dir = Math.sign(x - centre(p)) || 1, far = Math.abs(centre(p) - x), zero = engine.weightlessV188(p);
     const codes = [];
     if (p.grounded) { air = 0; if (far > 14) codes.push(dir > 0 ? 'KeyD' : 'KeyA'); }
-    else if (zero) { floated += .1; const want = dir * Math.min(180, far * 1.2); if (Math.abs(p.vx - want) > 12) codes.push(p.vx < want ? 'KeyD' : 'KeyA'); air += .1; if (far < 160 || !float && air > .6) codes.push('KeyS'); }
+    else if (zero) { floated += .1; const want = dir * Math.min(180, far * 1.2); if (Math.abs(p.vx - want) > 12) codes.push(p.vx < want ? 'KeyD' : 'KeyA'); air += .1; if (far < 160 || !float && air > .2) codes.push('KeyS'); }
     else codes.push(dir > 0 ? 'KeyD' : 'KeyA');
     keep(codes);
     if (p.grounded && far > 40 && (stuck > .25 || zero && float && far > 300)) { press(engine, 'Space', .05); stuck = 0; }
@@ -63,6 +63,7 @@ test('the zone: opened and closed by the steps, scoped to three missions', async
 
 test('inertia: a push off the deck lasts, brakes stop it, a deck is gripped again', async () => {
   const { engine } = await weightless(), p = engine.player;
+  p.appearanceV126 = { schema: 126, slots: { ...p.appearanceV126?.slots, torso: 'torso-nostromo-dallas-compression-v184' } }; // a suit with jets
   assert.equal(p.floatV188.mode, 'gripped');
   press(engine, 'Space'); const vy = p.vy; assert.ok(vy < -100 && !p.grounded);
   tick(engine, .5); assert.ok(Math.abs(p.vy - vy) < 1, 'nothing slows it'); assert.equal(p.floatV188.mode, 'floating');
@@ -72,6 +73,19 @@ test('inertia: a push off the deck lasts, brakes stop it, a deck is gripped agai
   assert.ok(Math.hypot(p.vx, p.vy) <= 1, 'the brake stops it'); const y = p.y; tick(engine, 2); assert.ok(Math.abs(p.y - y) < 1, 'it does not fall');
   engine.keys.add('KeyS'); for (let t = 0; t < 8 && !p.grounded; t += .1) tick(engine, .1); engine.keys.delete('KeyS');
   assert.equal(p.grounded, true); assert.equal(p.floatV188.mode, 'gripped'); assert.ok(p.health > 0);
+});
+
+test('no jets without a pressure suit: slow twisting in the open, no puff; the dead drift up, the living hold on', async () => {
+  const drift = async torso => {
+    const { engine } = await weightless(), p = engine.player; p.appearanceV126 = { schema: 126, slots: { ...p.appearanceV126?.slots, torso } };
+    const surface = engine.zeroSurfaceV188.bind(engine); engine.zeroSurfaceV188 = actor => ({ ...surface(actor), distance: 400 }); // in the open
+    press(engine, 'Space'); p.vx = 0; let jet = 0; engine.keys.add('KeyD'); for (let t = 0; t < .6; t += .05) { tick(engine, .05); jet += p.floatV188.jet; } engine.keys.delete('KeyD');
+    return { vx: p.vx, jet };
+  };
+  const bare = await drift('torso-bishop-utility-v165'), suit = await drift('torso-rain-pressure-v185');
+  assert.ok(bare.vx > 5 && bare.vx <= Z.bodySpeed && bare.jet === 0, JSON.stringify(bare)); assert.ok(suit.vx > bare.vx * 1.8 && suit.jet > 0, JSON.stringify(suit));
+  const { engine } = await weightless(), enemy = engine.enemies.find(entry => entry.id); Object.assign(enemy, { x: engine.player.x + 60, y: engine.player.y, alive: false, health: 0, deathClock: 2, dormant: false });
+  const y = enemy.y; tick(engine, 1); assert.ok(enemy.y < y - 5, `${y} → ${enemy.y}`);
 });
 
 test('a surface in reach: held with the crouch key, left with the jump key', async () => {

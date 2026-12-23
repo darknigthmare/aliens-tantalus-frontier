@@ -1,3 +1,4 @@
+import { straightLimbV188 } from './player-limb-axes-v188.js';
 import { getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
 import { HUMAN_LEG_DIMENSIONS_V136, humanFootTravelV136 } from './human-motion-v136.js';
 import { getPlayerCostumeSkinV119 } from './player-costume-skins-v119.js';
@@ -180,6 +181,26 @@ function triangle(source, target) {
   const b = ((v.y-u.y)*ty-(w.y-u.y)*sy)/det, d = (-(v.y-u.y)*tx+(w.y-u.y)*sx)/det;
   return { a,b,c,d,e:u.x-a*p.x-c*p.y,f:u.y-b*p.x-d*p.y };
 }
+// A boot is laid along its own sole: heel to toe on the heel-to-toe line of the posed foot. Turning it by its ankle and
+// contact point instead tipped every shoe whose painted ankle is lower than the others, and stood three pairs on their toe.
+function bootMatrix(part,pose,width,facing) {
+  const {heel,toe,sole,ankle}=part;
+  if(![heel,toe,sole,ankle,pose.heel,pose.toe].every(validPoint) || Math.abs(toe.x-heel.x)<1)
+    return segmentMatrix(part,pose.ankle,pose.sole,width,facing);
+  const length=Math.hypot(pose.toe.x-pose.heel.x,pose.toe.y-pose.heel.y),along=toe.x>heel.x?1:-1;
+  const u=point((pose.toe.x-pose.heel.x)/length,(pose.toe.y-pose.heel.y)/length),v=point(-u.y*facing,u.x*facing);
+  const across=width/part.width,height=(pose.sole.x-pose.ankle.x)*v.x+(pose.sole.y-pose.ankle.y)*v.y;
+  const down=Math.max(across*.9,Math.min(across*1.2,height/(sole.y-ankle.y)));
+  const a=u.x*across*along,b=u.y*across*along,c=v.x*down,d=v.y*down;
+  // The sole keeps its height on the ground, the ankle keeps its place along the foot.
+  const x=pose.ankle.x+v.x*height,y=pose.ankle.y+v.y*height;
+  return {a,b,c,d,e:x-a*ankle.x-c*sole.y,f:y-b*ankle.x-d*sole.y};
+}
+// Gaiters painted with an open top showed an empty tube at the knee: the piece starts below that opening.
+function closedGaiter(part) {
+  const top=part.proximal.y+14;
+  return {...part,source:{...part.source,y:top,height:part.source.y+part.source.height-top}};
+}
 function segmentMatrix(part, from, to, width, facing) {
   const sx = part.distal.x-part.proximal.x, sy = part.distal.y-part.proximal.y;
   const sourceLength = Math.hypot(sx,sy), dx = to.x-from.x, dy = to.y-from.y, length = Math.hypot(dx,dy);
@@ -279,11 +300,11 @@ export function buildPlayerArticulatedLowerLayersV128({waist,hips,legs,scale:s,f
     for(const side of ['far','near']) {
       const pose=legs[side],p=parts[side];
       layers.push(legLayer(`${side}-thigh`,itemId,`${side}-upper-leg`,p.upper,
-        segmentMatrix(p.upper,pose.hip,pose.knee,25*s,facing),asset));
-      layers.push(legLayer(`${side}-shin`,itemId,`${side}-lower-leg`,p.lower,
-        segmentMatrix(p.lower,pose.knee,pose.ankle,20*s,facing),asset));
+        segmentMatrix(straightLimbV188(p.upper,asset),pose.hip,pose.knee,25*s,facing),asset));
+      layers.push(legLayer(`${side}-shin`,itemId,`${side}-lower-leg`,itemId==='legs-rain-pressure-v185'?closedGaiter(p.lower):p.lower,
+        segmentMatrix(straightLimbV188(p.lower,asset),pose.knee,pose.ankle,20*s,facing),asset));
       layers.push(legLayer(`${side}-boot`,itemId,`${side}-boot`,p.boot,
-        segmentMatrix(p.boot,pose.ankle,pose.sole,32*s,facing),asset));
+        bootMatrix(p.boot,pose,32*s,facing),asset));
     }
     const p=parts.pelvis;
     // The pelvis overlaps the real round proximal ends of both thighs. V142
@@ -321,11 +342,11 @@ function buildGeometry(base,actor,state,ladder,reducedMotion,legDefinitions) {
     // through it. Bring the entire posture towards that admitted face so both
     // hands can meet the wall without extending bones or folding past145°.
     // Real ladder rungs and the underside retain their own28px registration.
-    angle=.09;waist=point(center-f*(wallGrip?4:C.climbWaistStandoff)*s,F-98*s);contacts.ladderId=String(ladder.id||actor.ladderId||'')||null;
+    angle=.09;waist=point(center-f*(wallGrip?4:C.climbWaistStandoff)*s,F-(wallGrip?86:89)*s);contacts.ladderId=String(ladder.id||actor.ladderId||'')||null;
   } else if(kind==='death') {
     angle=mix(.57,Math.PI/2-.08,p);waist=point(center+f*mix(0,16,p)*s,F-mix(51,30,p)*s);
   } else {
-    angle=mix(.57,0,standing);waist=point(center,F-mix(51,101,standing)*s);
+    angle=mix(.57,0,standing);waist=point(center,F-mix(51,92,standing)*s);
   }
   let hips,legs,body;
   // The support correction concerns only the visual pelvis. Its bound keeps

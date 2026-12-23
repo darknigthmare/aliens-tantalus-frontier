@@ -229,7 +229,7 @@ test('left and right sides are half a cycle apart, and empty hands oppose the le
   for (const { rig } of frames) {
     const drawn = presentPlayerMotionBodyV188(rig.bodyRig), hands = createPlayerNeutralPoseV126(drawn);
     const legs = rig.legs.near.ankle.x - rig.legs.far.ankle.x;
-    const nearHand = hands.grip.x - drawn.shoulders.near.x - 8 * drawn.scale, farHand = hands.support.x - drawn.shoulders.far.x + 8 * drawn.scale;
+    const nearHand = hands.grip.x - drawn.shoulders.near.x - 8 * drawn.scale, farHand = hands.support.x - drawn.shoulders.far.x + 2 * drawn.scale;
     assert.ok(Math.abs(nearHand + farHand) < 1e-9, 'hands in antiphase');
     reach = Math.max(reach, Math.abs(nearHand));
     if (Math.abs(legs) > 6) { counted++; if (Math.sign(nearHand) === -Math.sign(legs)) opposed++; }

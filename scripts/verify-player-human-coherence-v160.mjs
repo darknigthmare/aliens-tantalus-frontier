@@ -53,7 +53,7 @@ test('the actual opaque standing operator fits the shared human scale, with one 
     measurements.push({facing,torso:appearance.slots.torso,helmet:appearance.slots.helmet,
       opaqueHeight:bounds.height,opaqueHeadHeight:headBounds.height,soleError:bounds.bottom-(subject.y+subject.h)});
     const anchors=rig.bodyRig.modularAnchorsV127||PLAYER_MODULAR_RIG_ANCHORS_V126[body.atlas][body.frame];
-    same(transform(head.matrix,modular.anatomical.family==='upright'?{x:143,y:292}:{x:451,y:291}),transform(rig.bodyRig.matrix,anchors.neck),'A resized head keeps its actual neck socket');
+    same(transform(head.matrix,modular.anatomical.family==='upright'?{x:143,y:292}:{x:451,y:291}),transform(rig.bodyRig.matrix,appearance.slots.torso==='torso-smartgunner-v129'?{x:anchors.neck.x-6,y:anchors.neck.y+5}:anchors.neck),'A resized head keeps its actual neck socket');
     assert.equal(JSON.stringify(subject),before);styles++;
   }assert.ok(styles>=10);t.diagnostic(JSON.stringify({nativePngAlphaMeasurements:measurements}));
 });
@@ -80,7 +80,7 @@ test('distance-owned walking and jogging retain planted contacts, rigid bones an
     let subject=actor({facing,vx:0}),state=advancePlayerLocomotionStateV129(null,subject,0),previous=null;
     for(let tick=1;tick<=fps*2;tick++){
       const moving=tick<fps*1.7;subject={...subject,vx:moving?speed*facing:0,x:subject.x+(moving?speed*facing/fps:0)};state=advancePlayerLocomotionStateV129(state,subject,tick/fps);subject.playerLocomotionStateV129=state;
-      const {rig}=resolve(subject,state);for(const side of ['near','far']){const leg=rig.legs[side],contact=rig.contacts.feet[side];close(distance(leg.hip,leg.knee),24,'Femur');close(distance(leg.knee,leg.ankle),23.5,'Tibia');
+      const {rig}=resolve(subject,state);for(const side of ['near','far']){const leg=rig.legs[side],contact=rig.contacts.feet[side];close(distance(leg.hip,leg.knee),21.5,'Femur');close(distance(leg.knee,leg.ankle),21,'Tibia');
         const signedBend=((leg.knee.x-leg.hip.x)*(leg.ankle.y-leg.knee.y)-(leg.knee.y-leg.hip.y)*(leg.ankle.x-leg.knee.x))*facing;
         assert.ok(signedBend>=-1e-7,'A knee bends forward in the facing-relative profile, never through the back of its leg');
         assert.ok(!leg.reachClamped&&!leg.clearanceAdjusted);assert.ok(leg.heel.y<=624+1e-6&&leg.toe.y<=624+1e-6);if(contact.planted&&previous?.contacts.feet[side].planted){same(leg.sole,previous.legs[side].sole,'A planted shoe cannot skate');contacts++;}}
@@ -101,7 +101,7 @@ test('optional elbow bounds constrain both folded and extended requests without 
   for(const facing of [-1,1])for(const target of [{x:0,y:0},{x:1,y:0},{x:100*facing,y:0},{x:-12*facing,y:13}]){
     const ik=solvePlayerArmIKV125({x:0,y:0},target,{upper:15.5,fore:16.5},facing,PLAYER_ARM_FLEXION_LIMITS_V160);assert.ok(ik.flexionDegrees>=5-1e-4&&ik.flexionDegrees<=145+1e-4);close(distance(ik.shoulder,ik.elbow),15.5);close(distance(ik.elbow,ik.hand),16.5);
   }
-  const knee=solvePlayerArmIKV125({x:0,y:0},{x:0,y:47.5},{upper:24,fore:23.5},-1);assert.equal(knee.jointLimits,null);assert.ok(knee.flexionDegrees<1,'Full leg support is admitted; elbow design bounds are not universal knee limits');
+  const knee=solvePlayerArmIKV125({x:0,y:0},{x:0,y:42.5},{upper:21.5,fore:21},-1);assert.equal(knee.jointLimits,null);assert.ok(knee.flexionDegrees<1,'Full leg support is admitted; elbow design bounds are not universal knee limits');
 });
 
 

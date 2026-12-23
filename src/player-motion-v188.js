@@ -208,8 +208,10 @@ export function playerAirborneFeetV188(state, { hips, floor, scale = 1, facing =
   for (const side of ['near', 'far']) {
     const w = wanted[side], hip = hips[side];
     let dx = f * w.forward * s, y = floor - Math.max(A.deckMargin, w.clearance) * s;
-    // Stay inside the leg's reach: shorten the horizontal part, never the drop.
-    const limit = finite(legReach, Infinity) * A.reachMargin, dy = y - hip.y;
+    // Stay inside the leg's reach: a drop the leg cannot make is given up first, then the horizontal part is shortened.
+    const limit = finite(legReach, Infinity) * A.reachMargin;
+    if (y - hip.y > limit * .97) y = hip.y + limit * .97;
+    const dy = y - hip.y;
     if (Math.hypot(dx, dy) > limit && limit > Math.abs(dy)) dx = Math.sign(dx) * Math.sqrt(limit * limit - dy * dy);
     out[side] = { sole: point(hip.x + dx, y), angle: w.angle };
   }

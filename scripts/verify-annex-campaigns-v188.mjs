@@ -106,6 +106,13 @@ test('infected colonists let aboard at the triage hatch into a crisis; careful s
   assert.ok(careless.annexCampaignsV188.campaigns.fever.crises.boarded); assert.equal(careful.annexCampaignsV188.campaigns.fever.crises.boarded, undefined);
 });
 
+test('the colony post leaves one early dose after Noor’s treatment, once, before Moreau’s protocol', () => {
+  const save = walk('fever', 'fever-1-3-reservoirs'), before = save.annexCampaignsV188.treatments, done = save.annexCampaignsV188.campaigns.fever.done;
+  assert.equal(before, done.includes('fever-a-noor') ? 1 : 0);
+  if (!done.includes('fever-a-noor')) A.applyAnnexOperationResultV188(save, { success: true, campaignId: 'fever-a-noor' });
+  assert.equal(save.annexCampaignsV188.treatments, 1); A.applyAnnexOperationResultV188(save, { success: true, campaignId: 'fever-a-noor' }); assert.equal(save.annexCampaignsV188.treatments, 1);
+});
+
 test('a hostile or damaged save field never grants anything', () => {
   for (const raw of [null, 7, [], { campaigns: 'x' }, { treatments: 1e9, campaigns: { fever: { phase: 'done', done: ['fever-3-4-reseau'], ending: 'fire' } } }, { campaigns: { bench: { phase: 'accepted', ending: 'file', done: [], passenger: 'aboard', scenesSeen: ['ending'] } } }]) {
     const state = A.normalizeAnnexCampaignsV188(raw); assert.ok(state.treatments <= A.ANNEX_CAMPAIGN_RULES_V188.treatmentsMax);

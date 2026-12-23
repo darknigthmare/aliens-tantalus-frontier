@@ -3697,7 +3697,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Animation | Utilisée dans | Statut |
 | --- | --- | --- |
-| Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Ennemis et escouade ne flottent pas |
+| Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Jets seulement avec une combinaison pressurisée (Kane/pluie, compression *Nostromo*, expédition *Prometheus*) ; sans elle, on se pousse aux parois et on dérive lentement au large. Créatures agrippées par les griffes, escouade par les semelles ; les corps lâchent prise et montent. Valeurs [PROPOSÉ] |
 | Nage en scaphandre | Nacre-7 | [DETTE] ; nage simple [CODE] |
 | Brancardage à deux | Colonie, *Clémence* | [EXISTANT] V188 : civière entre le joueur et un équipier (ordre « porter à deux »), et entre civils dans `fever-a-szabo` et `orig-clemence-1` ; caisse à deux dans `world-legacy`. Les patients de *Clémence 1* marchent (`carried-things-v188.js`, `escort-behaviour-v188.js`). Formes et distances [PROPOSÉ] |
 | Portage d'un blessé, d'une tête synthétique | Plusieurs | [EXISTANT] V188 : blessé seul en travers des épaules ; tête à la ceinture dans un filet (`synth-1-3-tete`) ou un sac fermé (mission fidèle *Prometheus*), arme utilisable (`carried-things-v188.js`). Filet, sac et balancement [PROPOSÉ] |
@@ -5918,3 +5918,9 @@ Demande : porter à la fidélité tous les domaines qui ne l'étaient pas, comme
 - **Armes.** 25 armes manquantes (302 à 326) ; le catalogue en compte 308. Un schéma propre à chaque arme sans planche depuis la spec 024 (130 armes), aussi tenu en main en mission sauf deux tourelles ; ce n'est pas la planche exacte.
 Restent à faire : planches exactes des armes, contrôle des chiffres dans les livres et les jeux.
 Vérifications : `scripts/verify-franchise-figures-v188.mjs`, `scripts/verify-weapon-shapes-v188.mjs`.
+
+### Corps modulaires et posture (demande du propriétaire, 2026-12-23)
+
+**[EXISTANT] V188.** Les personnages modulaires suivent des proportions d'adulte, mesurées sur la taille dessinée : bras, avant-bras, cuisses et tibias (`player-human-proportions-v160.js`, `human-motion-v136.js`). Chaque morceau de membre est dessiné selon son axe mesuré sur l'image (`player-limb-axes-v188.js`), les bottes à plat dans le bon sens. Debout, un pied est légèrement devant l'autre et les mains tombent entre hanche et genou. Le cou relie la tête au col. Chaque type d'arme a sa tenue, dégagée de la poitrine ; un arc se tient par la poignée.
+Le harnais du smartgun part de la ceinture et rejoint le dessous de l'arme. Angles et écarts [PROPOSÉ].
+Vérification : `scripts/verify-body-posture-v188.mjs`.

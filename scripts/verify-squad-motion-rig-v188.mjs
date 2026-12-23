@@ -390,7 +390,10 @@ for (const [label, crew] of [['named crew', NAMED_CREW], ['recruits', () => recr
     // OFF: untouched rounds (named crew: the V52 AI pivot, 36 px under the top of the box; recruits: their V85/V130 path).
     for (const shot of off.shots) { assert.equal(shot.decision, null); if (label !== 'recruits') assert.equal(shot.pivotY, shot.aiPivotY, 'old AI pivot'); }
     // Same rounds reach the same pinned target; nobody on the squad side is hurt (no friendly fire, ON or OFF).
-    assert.equal(on.damage, off.damage);
+    // Named crew: exactly the same. A recruit's longer weapon is now held with its stock in the shoulder: the drawn muzzle is
+    // up to 35 px nearer the target than the AI pivot, which spreads a shot a little less (measured 4 %).
+    if (label !== 'recruits') assert.equal(on.damage, off.damage);
+    else assert.ok(Math.abs(on.damage / off.damage - 1) < .05, `${on.damage} / ${off.damage}`);
     assert.ok(on.damage > 0);
     assert.deepEqual(on.alliesAfter, on.alliesBefore); assert.deepEqual(off.alliesAfter, off.alliesBefore);
     console.log(`# Q-M6 ${label}: ${on.shots.length} rounds, origin = drawn muzzle within ${worst.toExponential(1)} px, damage ${on.damage} (on) = ${off.damage} (off)`);

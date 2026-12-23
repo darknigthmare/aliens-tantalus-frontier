@@ -2,7 +2,9 @@
 // Where the story really cuts the gravity, the operator floats: nothing pulls, a push lasts until something stops it.
 //   · on a deck the soles grip: slow walk, cover, aim, E and every ordinary action keep the ordinary path;
 //   · the jump key is a gentle push off the deck (or off any wall within arm's reach while floating);
-//   · in the air the movement keys push: strongly with a surface in reach, weakly with the small jets in the open;
+//   · in the air the movement keys push: strongly with a surface in reach; in the open only a pressure suit with its
+//     manoeuvring jets does (2026-12-23): anyone else can just twist and swim, very slowly, and leaves by the next wall;
+//   · creatures hold the walls and decks by their claws and the squad by its soles; the dead let go and drift;
 //   · the crouch key brakes, and holds on to a surface in reach; touching a deck without pushing up grips it;
 //   · every accepted shot pushes the shooter the other way.
 // Sources: Alien: Romulus (2024) for the cut gravity, the flown bodies and the acid hanging in the air; the neutral
@@ -23,7 +25,7 @@ const HUB_ZONE = Object.freeze({ 'story-moyeu': Object.freeze({ from: .68 }) });
 /** [PROPOSÉ] px and seconds (about 51 px per metre). */
 export const ZERO_GRAVITY_V188 = freeze({
   standard: 1900, gripWalk: .55, launch: { up: 190, side: 150 }, reach: 58,
-  thrust: { surface: 430, open: 150 }, ownSpeed: 205, maximum: 330, brake: { surface: 620, open: 190 },
+  thrust: { surface: 430, open: 150, body: 60 }, bodySpeed: 70, corpse: { rise: 13, side: 9 }, ownSpeed: 205, maximum: 330, brake: { surface: 620, open: 190, body: 45 },
   kick: { speed: 215, cooldown: .4 }, settle: { reach: 110, speed: 90 }, bounce: .12, slide: 75, ceiling: 8,
   recoil: { perDamage: .28, minimum: 3, maximum: 60 }, casualtyDrift: 16, promptSeconds: 9,
   pose: { frequency: 3.1, damping: .86, travelLean: .36, backLean: .16, maximum: .5, aimed: .45, sway: .035, legFrequency: 4.2, legDamping: .6 },
@@ -63,6 +65,10 @@ export function advanceFloatPoseV188(pose, { vx = 0, vy = 0, ax = 0, ay = 0, fac
   for (const key of ['near', 'far']) { next[key] = clamp(next[key], -.55, 1.15); next[`${key}Knee`] = clamp(next[`${key}Knee`], .2, 1.7); }
   return next;
 }
+
+/** Suits made for the outside carry the small jets [PROPOSÉ]; coveralls, jackets and armour do not. */
+const JET_SUIT = /^torso-(rain-pressure|nostromo-(dallas|ripley)-compression|prometheus-expedition)-/;
+export const zeroJetsV188 = actor => JET_SUIT.test(String(actor?.appearanceV126?.slots?.torso || ''));
 
 const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
@@ -160,7 +166,7 @@ export function withZeroGravityV188(Base) {
       const x = Number(input.right) - Number(input.left), y = Number(input.down) - Number(input.up);
       if (state.mode !== 'floating') { state.mode = 'floating'; state.vx = clamp(finite(actor.vx), -Z.ownSpeed, Z.ownSpeed); state.vy = clamp(finite(actor.vy), -Z.maximum, Z.maximum); }
       else { state.vx = finite(actor.vx); state.vy = finite(actor.vy); } // a blow received since the last step pushes too
-      const before = { vx: state.vx, vy: state.vy }, surface = this.zeroSurfaceV188(actor), near = surface.distance <= Z.reach; state.near = near; state.held = false;
+      const before = { vx: state.vx, vy: state.vy }, surface = this.zeroSurfaceV188(actor), near = surface.distance <= Z.reach, jets = zeroJetsV188(actor); state.near = near; state.held = false;
       actor.jumpBuffer = 0; actor.coyoteTime = 0;
       const braking = !input.incapacitated && Boolean(this.keys?.has(actor.coop ? 'Comma' : 'KeyZ') || actor.gamepadCrouchV124);
       const working = !input.incapacitated && this.keys?.has(actor.coop ? 'KeyY' : 'KeyE') && surface.floor <= Z.settle.reach;
@@ -170,16 +176,16 @@ export function withZeroGravityV188(Base) {
         let nx = surface.nx + x * .8, ny = surface.ny + y * .8; const length = Math.hypot(nx, ny) || 1; nx /= length; ny /= length;
         state.vx = state.vx * .25 + nx * Z.kick.speed; state.vy = state.vy * .25 + ny * Z.kick.speed; state.cooldown = Z.kick.cooldown;
       } else if (!input.incapacitated) {
-        const length = Math.hypot(x, y) || 1, power = near ? Z.thrust.surface : Z.thrust.open;
+        const length = Math.hypot(x, y) || 1, power = near ? Z.thrust.surface : jets ? Z.thrust.open : Z.thrust.body, top = near || jets ? Z.ownSpeed : Z.bodySpeed;
         for (const [key, way] of [['vx', x / length], ['vy', y / length]]) {
-          if (!way || state[key] * Math.sign(way) >= Z.ownSpeed) continue;
-          state[key] = Math.sign(way) * Math.min(Z.ownSpeed, state[key] * Math.sign(way) + Math.abs(way) * power * delta);
+          if (!way || state[key] * Math.sign(way) >= top) continue;
+          state[key] = Math.sign(way) * Math.min(top, state[key] * Math.sign(way) + Math.abs(way) * power * delta);
         }
-        if ((x || y) && !near) state.jet = 1;
+        if ((x || y) && !near && jets) state.jet = 1;
         if (working) { state.vy += clamp(Z.settle.speed - state.vy, -Z.thrust.surface * delta, Z.thrust.surface * delta); state.vx -= clamp(state.vx, -Z.brake.surface * delta, Z.brake.surface * delta); }
         else if (braking) {
-          const speed = Math.hypot(state.vx, state.vy), kept = Math.max(0, speed - (near ? Z.brake.surface : Z.brake.open) * delta) / (speed || 1);
-          state.vx *= kept; state.vy *= kept; state.held = near && !kept; if (!near && speed) state.jet = 1;
+          const speed = Math.hypot(state.vx, state.vy), kept = Math.max(0, speed - (near ? Z.brake.surface : jets ? Z.brake.open : Z.brake.body) * delta) / (speed || 1);
+          state.vx *= kept; state.vy *= kept; state.held = near && !kept; if (!near && speed && jets) state.jet = 1;
         }
       }
       const speed = Math.hypot(state.vx, state.vy); if (speed > Z.maximum) { state.vx *= Z.maximum / speed; state.vy *= Z.maximum / speed; }
@@ -248,6 +254,10 @@ export function withZeroGravityV188(Base) {
         drop.x += f.vx * delta; drop.y += f.vy * delta; f.turn += delta * .9;
         const floor = weightless ? null : this.annexMissionV188?.places.groundAt?.(drop.x + drop.w / 2);
         if (Number.isFinite(floor) && drop.y + drop.h > floor) { drop.y = floor - drop.h; f.vx = f.vy = 0; }
+      }
+      // The dead let go of the deck: the last seconds of the body are spent drifting up, slowly, each its own way.
+      for (const enemy of this.enemies || []) if (enemy.alive === false && enemy.deathClock > 0 && !enemy.dormant && this.weightlessV188(enemy) && enemy.y > Z.ceiling) {
+        enemy.y -= Z.corpse.rise * delta; enemy.x += (String(enemy.id).length % 2 ? 1 : -1) * Z.corpse.side * delta;
       }
       if (this.zeroHintV188) this.zeroHintV188.left -= delta;
       return result;

@@ -29,13 +29,13 @@ export const M56_HEAD_SIGHT_SLOT_V188 = 'weapon.m56-smartgun.head-sight.v188';
 export const HELD_GRIP_STYLES_V188 = Object.freeze({
   schema: 188, status: 'PROPOSÉ',
   oneHand: Object.freeze({ reach: .86, drop: .02, fallbackReach: .3 }),
-  hipHarness: Object.freeze({ forward: .09, down: .25, aimLift: .06, hipForward: -.02, hipDown: .31,
+  hipHarness: Object.freeze({ forward: .09, down: .25, aimLift: .06, hipForward: .045, hipDown: .19,
     // Source pixel of the M56 art (2172 × 724) under the receiver where the support arm meets the weapon.
-    mountPixel: Object.freeze([820, 560]), slot: M56_HARNESS_SLOT_V188, status: 'awaiting-final-art' }),
+    mountPixel: Object.freeze([880, 430]), slot: M56_HARNESS_SLOT_V188, status: 'awaiting-final-art' }),
   // Q-M9: points in the head frame (a: ear → nose, in ear-to-nose spans; b: down, same unit) [PROPOSÉ].
   headSight: Object.freeze({ slot: M56_HEAD_SIGHT_SLOT_V188, status: 'awaiting-final-art',
-    mount: Object.freeze([-.05, -.42]), elbow: Object.freeze([.28, -.98]), eyepiece: Object.freeze([1.02, -.34]),
-    raisedElbow: Object.freeze([.12, -1.18]), raisedEyepiece: Object.freeze([.62, -1.34]), lens: .17 })
+    mount: Object.freeze([-.05, -.42]), elbow: Object.freeze([.42, -.62]), eyepiece: Object.freeze([1.0, -.34]),
+    raisedElbow: Object.freeze([.12, -1.18]), raisedEyepiece: Object.freeze([.62, -1.34]), lens: .12 })
 });
 
 const point = (x, y) => ({ x, y });
@@ -47,6 +47,45 @@ export function heldGripStyleV188(profile) {
   if (profile.type === 'pistol' && profile.handedness === 'one') return 'one-hand';
   if (profile.type === 'heavy' && profile.canonicalName === 'M56 Smartgun') return 'hip-harness';
   return null;
+}
+
+/**
+ * Where the trigger hand carries a weapon, from the near shoulder, in units of a body 252 high (owner request 2026-12-23:
+ * weapons held naturally, clear of the chest). It follows the art of each weapon: its stock sits in the shoulder, its
+ * barrel just under the shoulder line. A rocket tube rests on the shoulder; a rotary or stockless heavy weapon hangs at
+ * the hip; a bow is held out at arm's length. Null keeps the former neutral hand.
+ */
+export function heldCarryV188(profile, scale, standingHeight) {
+  if (!profile?.gripPivot || !(scale > 0) || !(standingHeight > 0)) return null;
+  const unit = scale * 252 / standingHeight, [left, top, right] = profile.alphaBounds, grip = { x: profile.gripPivot.x * profile.sourceWidth, y: profile.gripPivot.y * profile.sourceHeight };
+  const rear = (profile.sourceFacing < 0 ? right - grip.x : grip.x - left) * unit;
+  const above = (grip.y - profile.muzzlePivot.y * profile.sourceHeight) * unit, height = (grip.y - top) * unit;
+  const at = value => ({ ...value, unit: standingHeight / 252 }), clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  switch (profile.type) {
+    case 'bow': return at({ forward: 47, down: 2 });
+    case 'throwable': return at({ forward: 34, down: 26 });
+    case 'melee': return profile.handedness === 'two' ? at({ forward: 26, down: 40 }) : at({ forward: 36, down: 34 });
+    case 'tool': return at({ forward: 34, down: 30 });
+    case 'pistol': return null;
+    default:
+  }
+  if (profile.type === 'launcher' && height > 55) return at({ forward: 36, down: clamp(above - 10, 12, 30) });
+  if (profile.type === 'heavy' && rear < 50) return at({ forward: 32, down: 36 });
+  return at({ forward: clamp(rear + 5, 32, 48), down: clamp(above + 6, 16, 32) });
+}
+
+/** The carried hand turns about the shoulder with the line of aim; half as much downwards, or the elbow would be pushed
+ * up behind the back. */
+export function turnedGripV188(shoulder, carry, turn, facing) {
+  const angle = Math.atan2(Math.sin(turn), Math.cos(turn)); turn = angle * facing > 0 ? angle * .5 : angle;
+  const unit = carry.unit || 1, x = facing * carry.forward * unit, y = carry.down * unit, c = Math.cos(turn), s = Math.sin(turn);
+  return point(shoulder.x + c * x - s * y, shoulder.y + s * x + c * y);
+}
+
+/** An axe, a jack or a staff is carried slanting upwards, a blade a little raised; nothing that shoots is tilted. */
+export function heldRestTiltV188(profile) {
+  if (profile?.type !== 'melee') return 0;
+  return profile.sizeAxis === 'height' ? .95 : profile.handedness === 'two' ? .3 : .35;
 }
 
 /** Q-M8: the grip at the end of the extended near arm, on the line of aim, a little under it. */
@@ -76,21 +115,26 @@ export function drawHipHarnessV188(ctx, pose) {
   const { hip, mount, strapFrom } = harness, H = finite(pose.standingHeight, 92), f = pose.facing < 0 ? -1 : 1;
   if (![hip, mount].every(value => Number.isFinite(value?.x) && Number.isFinite(value?.y))) return false;
   const dx = mount.x - hip.x, dy = mount.y - hip.y, length = Math.hypot(dx, dy) || 1;
-  // Elbow of the support arm: below the hip-to-mount line, toward the back of the gunner.
-  const elbow = point(hip.x + dx * .5 - f * Math.abs(dy / length) * length * .2, hip.y + dy * .5 + Math.abs(dx / length) * length * .32);
+  // The arm folds once, under the weapon and ahead of the hip: two sprung tubes, as thick as a wrist at most.
+  const elbow = point(hip.x + dx * .62 + f * H * .03, Math.max(hip.y, mount.y) + H * .06 + Math.abs(dy / length) * H * .01);
+  const metal = (x0, y0, x1, y1) => { const g = ctx.createLinearGradient?.(x0, y0, x1, y1); if (!g?.addColorStop) return '#4b4f48';
+    g.addColorStop(0, '#8b9085'); g.addColorStop(.35, '#565a52'); g.addColorStop(1, '#1d1f1b'); return g; };
+  const tube = (a, b, w0, w1) => { const l = Math.hypot(b.x - a.x, b.y - a.y) || 1; let nx = -(b.y - a.y) / l, ny = (b.x - a.x) / l; if (ny > 0) { nx = -nx; ny = -ny; }
+    ctx.fillStyle = metal(a.x + nx * w0, a.y + ny * w0, a.x - nx * w0, a.y - ny * w0); ctx.strokeStyle = '#12140f'; ctx.lineWidth = Math.max(.6, H * .006);
+    ctx.beginPath(); ctx.moveTo(a.x + nx * w0, a.y + ny * w0); ctx.lineTo(b.x + nx * w1, b.y + ny * w1); ctx.lineTo(b.x - nx * w1, b.y - ny * w1); ctx.lineTo(a.x - nx * w0, a.y - ny * w0); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+  const pin = (at, r) => { ctx.fillStyle = metal(at.x, at.y - r, at.x, at.y + r); ctx.strokeStyle = '#12140f'; ctx.beginPath(); ctx.arc(at.x, at.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); };
   ctx.save();
   try {
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (strapFrom) { ctx.strokeStyle = '#33362d'; ctx.lineWidth = Math.max(2, H * .045);
-      ctx.beginPath(); ctx.moveTo(strapFrom.x, strapFrom.y); ctx.lineTo(hip.x, hip.y); ctx.stroke(); }
-    ctx.fillStyle = '#2b2d29'; ctx.strokeStyle = '#5d6158'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.rect(hip.x - H * .05, hip.y - H * .035, H * .1, H * .07); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#1f201d'; ctx.lineWidth = Math.max(2, H * .04);
-    ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(mount.x, mount.y); ctx.stroke();
-    ctx.strokeStyle = '#7b8076'; ctx.lineWidth = Math.max(1, H * .012);
-    ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(mount.x, mount.y); ctx.stroke();
-    ctx.fillStyle = '#6b6f66';
-    for (const joint of [hip, elbow, mount]) { ctx.beginPath(); ctx.arc(joint.x, joint.y, Math.max(1.5, H * .022), 0, Math.PI * 2); ctx.fill(); }
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+    if (strapFrom) { // webbing over the chest: dark edge, olive cloth, its stitching
+      const cx = (strapFrom.x + hip.x) / 2 + f * H * .035, cy = (strapFrom.y + hip.y) / 2;
+      for (const [style, width] of [['#1a1d15', .034], ['#4a4f38', .025], ['#5f6549', .006]]) { ctx.strokeStyle = style; ctx.lineWidth = Math.max(.6, H * width);
+        ctx.beginPath(); ctx.moveTo(strapFrom.x, strapFrom.y); ctx.quadraticCurveTo?.(cx, cy, hip.x, hip.y); ctx.stroke(); }
+    }
+    ctx.fillStyle = metal(hip.x, hip.y - H * .03, hip.x, hip.y + H * .03); ctx.strokeStyle = '#12140f'; ctx.lineWidth = Math.max(.6, H * .006);
+    ctx.beginPath(); ctx.rect(hip.x - H * .032, hip.y - H * .026, H * .064, H * .052); ctx.fill(); ctx.stroke();
+    tube(hip, elbow, H * .013, H * .010); tube(elbow, mount, H * .011, H * .008);
+    pin(hip, H * .013); pin(elbow, H * .014); pin(mount, H * .010);
     return true;
   } catch { return false; } finally { ctx.restore(); }
 }
@@ -133,9 +177,9 @@ export function drawSmartgunHeadSightV188(ctx, sight) {
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     // Headband mount over the ear.
     ctx.fillStyle = '#262823'; ctx.strokeStyle = '#5d6158'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(mount.x, mount.y, Math.max(1.6, unit * .2), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mount.x, mount.y, Math.max(1.2, unit * .15), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     // Two-segment arm, dark with a light edge (as the harness arm).
-    ctx.strokeStyle = '#1f201d'; ctx.lineWidth = Math.max(1.6, unit * .13);
+    ctx.strokeStyle = '#1f201d'; ctx.lineWidth = Math.max(1.6, unit * .09);
     ctx.beginPath(); ctx.moveTo(mount.x, mount.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(eyepiece.x, eyepiece.y); ctx.stroke();
     ctx.strokeStyle = '#7b8076'; ctx.lineWidth = Math.max(.6, unit * .04);
     ctx.beginPath(); ctx.moveTo(mount.x, mount.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(eyepiece.x, eyepiece.y); ctx.stroke();

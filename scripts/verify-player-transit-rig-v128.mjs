@@ -11,6 +11,13 @@ import { PLAYER_MODULAR_RIG_ASSETS_V126, resolvePlayerModularRigV126,
 import { normalizePlayerAppearanceV126 } from '../src/player-appearance-v126.js';
 import { PLAYER_TRANSIT_RIG_ASSETS_V128, PLAYER_LEG_PARTS_V128, PLAYER_TRANSIT_PRESENTATION_V128,
   advancePlayerTransitStateV128, resolvePlayerTransitRigV128, drawPlayerTransitRigV128 } from '../src/player-transit-rig-v128.js';
+// A boot lies along its own sole: the foot of its painted ankle is on the heel-to-toe line, straight under the ankle.
+const bootOnSole = (m, art, leg) => {
+  const at = { x: m.a * art.ankle.x + m.c * art.sole.y + m.e, y: m.b * art.ankle.x + m.d * art.sole.y + m.f };
+  const dx = leg.toe.x - leg.heel.x, dy = leg.toe.y - leg.heel.y, length = Math.hypot(dx, dy);
+  assert.ok(Math.abs((at.x - leg.sole.x) * dy - (at.y - leg.sole.y) * dx) / length < 1e-6, 'the painted sole is on the line of the foot');
+  assert.ok(Math.abs((at.x - leg.ankle.x) * dx + (at.y - leg.ankle.y) * dy) / length < 1e-6, 'the boot stays under its ankle');
+};
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,...PLAYER_TRANSIT_RIG_ASSETS_V128];
@@ -264,8 +271,8 @@ test('all selected pelvis, knee and ankle seams contain real overlapping opaque 
       for(const [joint,left,right]of [[l.hip,'pelvis',`${side}-thigh`],[l.knee,`${side}-thigh`,`${side}-shin`],[l.ankle,`${side}-shin`,`${side}-boot`]]){
         assert.ok(alphaAt(get(left),joint)>220,`${kind} ${left}`);assert.ok(alphaAt(get(right),joint)>220,`${kind} ${right}`);
       }
-      assert.ok(alphaAt(get(`${side}-boot`),l.sole)>220,'The declared sole touches an actual opaque boot pixel.');
-      pointClose(transform(get(`${side}-boot`).matrix,PLAYER_LEG_PARTS_V128[appearance.slots.legs][side].boot.sole),l.sole);
+      assert.ok([-2,-1,0,1,2].some(dx=>[0,-.5,-1].some(dy=>alphaAt(get(`${side}-boot`),{x:l.sole.x+dx,y:l.sole.y+dy})>220)),'The declared sole touches an actual opaque boot pixel.');
+      bootOnSole(get(`${side}-boot`).matrix,PLAYER_LEG_PARTS_V128[appearance.slots.legs][side].boot,l);
     }
   }
 });

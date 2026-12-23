@@ -76,7 +76,7 @@ export const HADAL_PLAYER_LEG_DEFINITIONS_V188 = freeze({
 });
 export const HADAL_PLAYER_POSTURE_V188 = freeze({
   referenceStandingHeight: 96.5, helmetHeight: 18.5, respiratoryInsetY: .75,
-  thoraxScale: .75, pelvisBelowWaist: 9,
+  thoraxScale: .75, pelvisBelowWaist: 16,
   sourceMeasurementSha256: '6bf72c8bd86d3614b4f58857ded0c3a60bfcd1c31f3d0551cb9570950ecf210f',
   source: 'measured-neck-seal-and-opaque-visor-area', animation: 'native-locomotion-actions-and-transits-no-authored-swim-cycle'
 });

@@ -72,7 +72,7 @@ const missions = [
   a1('fever-a-noor', { side: 'Noor Okafor' }, 'Les mains de Noor|Noor’s Hands', 'rescue survivors', 'colony', 'horror',
     'Noor s’est exposée pendant le triage. L’amener au poste de traitement de la colonie avant le seuil.|Noor was exposed during triage. Get her to the colony treatment post before the threshold.',
     'Noor Okafor : « J’ai mis des gants. J’en ai mis deux paires. Marchez devant, je ne veux pas que vous voyiez mes mains. »|Noor Okafor: "I wore gloves. I wore two pairs. Walk ahead of me; I don’t want you to see my hands."',
-    'Noor garde les mains dans les poches pendant trois jours. Le quatrième, les consultations reprennent.|Noor keeps both hands in her pockets for three days. On the fourth, she starts seeing patients again.',
+    'Noor garde les mains dans les poches pendant trois jours. Le quatrième, les consultations reprennent. Le poste vous confie sa dernière dose.|Noor keeps both hands in her pockets for three days. On the fourth, she starts seeing patients again. The post hands you its last dose.',
     { roster: [NEO], env: { spores: [[.3, .4]], decon: [.03] }, art: 'clinic', phases: [
       phase('walk', 'Conduire Noor au traitement|Take Noor to treatment', [escort('noor', .06, .82, 1, 'Le poste de traitement est ouvert.|The treatment post is open.', { limit: 150 })], [14, 2, 8]),
       phase('treat', 'Tenir pendant le traitement|Hold during the treatment', [defend('treat', .82, 35, 'La couleur s’arrête au poignet. Puis elle recule.|The colour stops at the wrist. Then it recedes.')], [9, 3, 3]), back()] }),

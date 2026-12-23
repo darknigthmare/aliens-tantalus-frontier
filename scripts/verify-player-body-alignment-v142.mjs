@@ -96,8 +96,8 @@ test('all actual trouser atlases form an upright pelvis with opaque femoral sock
     for(const side of ['near','far']){
       const hip=resolved.legs[side].hip,thigh=modular.layers.find(l=>l.id===`${side}-thigh`);
       assert.ok(hip.y>belt.y);assert.ok(alphaAt(pelvis,hip)>220);assert.ok(alphaAt(thigh,hip)>220);
-      close(Math.hypot(hip.x-resolved.legs[side].knee.x,hip.y-resolved.legs[side].knee.y),24);
-      close(Math.hypot(resolved.legs[side].knee.x-resolved.legs[side].ankle.x,resolved.legs[side].knee.y-resolved.legs[side].ankle.y),23.5);
+      close(Math.hypot(hip.x-resolved.legs[side].knee.x,hip.y-resolved.legs[side].knee.y),21.5);
+      close(Math.hypot(resolved.legs[side].knee.x-resolved.legs[side].ankle.x,resolved.legs[side].knee.y-resolved.legs[side].ankle.y),21);
     }
   }
 });

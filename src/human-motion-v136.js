@@ -46,7 +46,7 @@ export function humanMotionEnvelopeV136(state, stride) {
   return entrance * settle;
 }
 
-export const HUMAN_PELVIS_HEIGHT_V136 = Object.freeze({ standing: 104, crouching: 52 });
-// Hip-to-ankle lengths fit the existing 193px standing stature and belt. They
+export const HUMAN_PELVIS_HEIGHT_V136 = Object.freeze({ standing: 95.5, crouching: 52 });
+// Hip-to-ankle lengths are those of an adult of the drawn stature (about 182 units). They
 // are shared with ladders/casualties; changing stance cannot resize a femur.
-export const HUMAN_LEG_DIMENSIONS_V136 = Object.freeze({ upperLeg: 48, lowerLeg: 47 });
+export const HUMAN_LEG_DIMENSIONS_V136 = Object.freeze({ upperLeg: 43, lowerLeg: 42 });

@@ -11,6 +11,14 @@ import { getHeldWeaponPoseV125 } from '../src/held-weapon-renderer-v125.js';
 import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
 import { PLAYER_LOCOMOTION_PRESENTATION_V129, advancePlayerLocomotionStateV129,
   resolvePlayerLocomotionRigV129 } from '../src/player-locomotion-rig-v129.js';
+import { straightLimbV188 } from '../src/player-limb-axes-v188.js';
+// A boot lies along its own sole: the foot of its painted ankle is on the heel-to-toe line, straight under the ankle.
+const bootOnSole = (m, art, leg) => {
+  const at = { x: m.a * art.ankle.x + m.c * art.sole.y + m.e, y: m.b * art.ankle.x + m.d * art.sole.y + m.f };
+  const dx = leg.toe.x - leg.heel.x, dy = leg.toe.y - leg.heel.y, length = Math.hypot(dx, dy);
+  assert.ok(Math.abs((at.x - leg.sole.x) * dy - (at.y - leg.sole.y) * dx) / length < 1e-6, 'the painted sole is on the line of the foot');
+  assert.ok(Math.abs((at.x - leg.ankle.x) * dx + (at.y - leg.ankle.y) * dy) / length < 1e-6, 'the boot stays under its ankle');
+};
 
 const allAssets = [...PLAYER_BODY_RIG_ASSETS_V125, ...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_ACTION_PROP_ASSETS_V127, ...PLAYER_TRANSIT_RIG_ASSETS_V128];
@@ -325,7 +333,9 @@ test('each selected outfit uses seven actual independent sources with coincident
         ['shin', 'lower', leg.knee, leg.ankle], ['boot', 'boot', leg.ankle, leg.sole]]) {
         const layer = layers.find(entry => entry.id === `${side}-${name}`), part = parts[partName];
         assert.equal(layer.sourceSeparation, 'independent-articulated-leg-part');
-        samePoint(transform(layer.matrix, part.proximal), from); samePoint(transform(layer.matrix, part.distal), to);
+        if (name === 'boot') { bootOnSole(layer.matrix, part, leg); continue; }
+        const limb = straightLimbV188(part, layer.asset);
+        samePoint(transform(layer.matrix, limb.proximal), from); samePoint(transform(layer.matrix, limb.distal), to);
       }
     }
   }

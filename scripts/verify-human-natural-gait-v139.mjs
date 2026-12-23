@@ -46,7 +46,7 @@ test('steady travel keeps rigid bones, a shared body frame and actual free-foot 
         assert.ok(angle>=-40&&angle<=55,`${speed}: finite forward/backward thigh ${angle}`);
         const shin=Math.atan2((leg.ankle.x-leg.knee.x)*facing,leg.ankle.y-leg.knee.y)*180/Math.PI;
         assert.ok(Math.abs(angle-shin)<=100,'A recovering free foot bends a real knee instead of remaining rigidly extended');
-        close(distance(leg.hip,leg.knee),24);close(distance(leg.knee,leg.ankle),23.5);
+        close(distance(leg.hip,leg.knee),21.5);close(distance(leg.knee,leg.ankle),21);
         assert.equal(leg.reachClamped,false);assert.equal(leg.clearanceAdjusted,false);
         assert.ok(leg.heel.y<=624+1e-6&&leg.toe.y<=624+1e-6);
         assert.ok(contact.lift<=9+1e-6);maxLift=Math.max(maxLift,contact.lift);
@@ -62,7 +62,7 @@ test('steady travel keeps rigid bones, a shared body frame and actual free-foot 
     assert.ok(Math.max(...hips)-Math.min(...hips)<7);
     assert.ok(plantedPairs>40,'Natural tuning cannot hide foot skating by removing support declarations');
   }
-  assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.upperLeg,48);assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.lowerLeg,47);
+  assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.upperLeg,43);assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.lowerLeg,42);
 });
 
 test('a real acceleration sequence starts and turns in either direction without extending the first support into a split',()=>{

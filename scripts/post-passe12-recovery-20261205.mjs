@@ -1467,3 +1467,92 @@ recovery.push([COSTUME_LOCKER_SUCCESSORS_20261229, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY COSTUME_LOCKER_SUCCESSORS_20261229
+// BEGIN POST-PASSE-12 RECOVERY BODY_POSTURE_SUCCESSORS_20261230
+import { BODY_POSTURE_SUCCESSORS_20261230 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([BODY_POSTURE_SUCCESSORS_20261230, {
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "042120ce441c93aeb126191be864422215ede1d0ecd94bf03effa71922bdaf6c": [[0, 213785]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "29f7edc866815f8020908ec3178f1b1cfd9d6f2d35f610f7b33213a55b3b8639": [[0, 451785], "| Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Ennemis et escouade ne flottent pas |\n", [452311, 739894]]
+  },
+  "package.json": {
+    "94c306877717e1920b0bf2c22925f75ab0b28c26fd80029d5f61e66af09066d0": [[0, 9678], "    \"test:weather-play:v188\": \"node --test scripts/verify-weather-play-v188.mjs scripts/verify-place-vfx-v188.mjs scripts/verify-place-walls-v188.mjs scripts/verify-crew-painted-v188.mjs scripts/verify-escort-behaviour-v188.mjs scripts/verify-squad-launcher-v188.mjs scripts/verify-crew-gestures-v188.mjs scripts/verify-pathogen-v188.mjs scripts/verify-decipher-v188.mjs scripts/verify-zero-gravity-v188.mjs scripts/verify-body-effort-v188.mjs scripts/verify-port-plan-v188.mjs scripts/verify-sheet-repair-v188.mjs scripts/verify-cinema-plates-v188.mjs scripts/verify-story-vfx-v188.mjs scripts/verify-port-interiors-v188.mjs scripts/verify-placed-mines-v188.mjs scripts/verify-secondary-fire-coop-v188.mjs scripts/verify-player-catalog-text-v188.mjs scripts/verify-cassius-terminal-v188.mjs\",\n", [10509, 46306]]
+  },
+  "scripts/verify-annex-campaigns-v188.mjs": {
+    "c9b6bb201871650f383ec20f7dc8b8474d3ed8b28a454b64ecdeaead54b7d65d": [[0, 9993], [10644, 19182]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "fd97b0d104b883cde583c9b487655eda9f608786525a7cf788846e966948414b": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints');\n", [20564, 48937]]
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "fdc0967b5d8253898e20b956308c0ff9e5f2a6f11146a151babc8a5e3682e063": [[0, 3578], [4211, 37953], "      const {a,b,c,d,e,f}=layer.matrix;\n", [37989, 38087], "      for(const contact of ['ankle','sole']){\n        const source=boot[contact],target=legs[side][contact];\n        assert.ok(Math.hypot(a*source.x+c*source.y+e-target.x,b*source.x+d*source.y+f-target.y)<1e-6,\n          `Rain/${facing}/${mode.id}/${side}: ${contact} stays at its native solved contact.`);\n      }\n", [38135, 38150], "test('V165 directional boot admission keeps all twelve historical lower-body transforms byte-identical',()=>{\n", [38246, 39635], [39757, 39926], "    '5ba388bf4d8885ad9c3c85de4cdecb98546ba38621ee32b87fc54105df6accba');\n", [39999, 47532]]
+  },
+  "scripts/verify-human-natural-gait-v139.mjs": {
+    "b993134c6123a2a57ef4af7b6a91f29cbcf99e7aa3abc14800018bcf71d9ce88": [[0, 3485], "        close(distance(leg.hip,leg.knee),24);close(distance(leg.knee,leg.ankle),23.5);\n", [3572, 4474], "  assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.upperLeg,48);assert.equal(PLAYER_TRANSIT_PRESENTATION_V128.lowerLeg,47);\n", [4595, 9547]]
+  },
+  "scripts/verify-player-allies-contacts-v165.mjs": {
+    "f7b66481301c443a84625d3d053d65e177d10fd8db25bd888027a7cea59adfed": [[0, 8326], "        close(length(leg.hip, leg.knee), 24, 'Femur remains rigid');\n        close(length(leg.knee, leg.ankle), 23.5, 'Tibia remains rigid');\n", [8468, 10906], "        close(length(leg.hip, leg.knee), 24); close(length(leg.knee, leg.ankle), 23.5);\n", [10994, 11817], "    if (adjusted) assert.ok(Math.abs(state.stopOffsets[adjusted]) < 1e-6, 'The released boot returns beneath the physical body');\n", [11947, 14998], "        close(length(leg.hip, leg.knee), 24); close(length(leg.knee, leg.ankle), 23.5);\n", [15086, 25304]]
+  },
+  "scripts/verify-player-arm-phase-v167.mjs": {
+    "d9f87786c8fa989fe35033e0969dc0631a6fbcb2dee727d820fe7de8048d8a5e": [[0, 1743], "    far:pose.support.x-rig.shoulders.far.x+rig.facing*8*rig.scale};\n", [1811, 3707], "      const legSeparation=(legs.near.ankle.x-legs.near.hip.x)-(legs.far.ankle.x-legs.far.hip.x);\n", [3928, 6592]]
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "5f8728035c65b1a7bb5f598380f4b6d9f4f223210cbf3ecfe6c2f65f5883c950": [[0, 7937], "      close(Math.hypot(hip.x-resolved.legs[side].knee.x,hip.y-resolved.legs[side].knee.y),24);\n      close(Math.hypot(resolved.legs[side].knee.x-resolved.legs[side].ankle.x,resolved.legs[side].knee.y-resolved.legs[side].ankle.y),23.5);\n", [8173, 15267]]
+  },
+  "scripts/verify-player-colonial-art-v129.mjs": {
+    "2dc2f19d26f38b8e20ea3194e658c6789e0b3ce94115001ff127419f8c7739a4": [[0, 1590], [2223, 16743], "      pointClose(transform(m, PLAYER_COLONIAL_LEG_DEFINITIONS_V129[item.preset.slots.legs].parts[side].boot.sole), foot.point);\n", [16862, 18839]]
+  },
+  "scripts/verify-player-human-coherence-v160.mjs": {
+    "7a70df6a58d9907536bfa65392fecd187bbd8ab9cb7d7741d09297ef591137df": [[0, 5787], "    same(transform(head.matrix,modular.anatomical.family==='upright'?{x:143,y:292}:{x:451,y:291}),transform(rig.bodyRig.matrix,anchors.neck),'A resized head keeps its actual neck socket');\n", [6066, 8431], "      const {rig}=resolve(subject,state);for(const side of ['near','far']){const leg=rig.legs[side],contact=rig.contacts.feet[side];close(distance(leg.hip,leg.knee),24,'Femur');close(distance(leg.knee,leg.ankle),23.5,'Tibia');\n", [8658, 10438], "  const knee=solvePlayerArmIKV125({x:0,y:0},{x:0,y:47.5},{upper:24,fore:23.5},-1);assert.equal(knee.jointLimits,null);assert.ok(knee.flexionDegrees<1,'Full leg support is admitted; elbow design bounds are not universal knee limits');\n", [10672, 22058]]
+  },
+  "scripts/verify-player-locomotion-rig-v129.mjs": {
+    "542ba6a0da7988ed264cd18db280c6f2da27d0ad6a5928212bc112a7b9581fd6": [[0, 1085], [1786, 22596], "        samePoint(transform(layer.matrix, part.proximal), from); samePoint(transform(layer.matrix, part.distal), to);\n", [22852, 26296]]
+  },
+  "scripts/verify-player-motion-v188.mjs": {
+    "6f62e7b3ef8ea774bf53383417db8dc0d4f9733db72f35f6f2fa8ca24647be2b": [[0, 15535], "    const nearHand = hands.grip.x - drawn.shoulders.near.x - 8 * drawn.scale, farHand = hands.support.x - drawn.shoulders.far.x + 8 * drawn.scale;\n", [15682, 28310]]
+  },
+  "scripts/verify-player-transit-rig-v128.mjs": {
+    "d56bc8303b7c699875da37c68a3ce0738587e01d88ae8c3fca89329d70b79bde": [[0, 829], [1462, 18819], "      assert.ok(alphaAt(get(`${side}-boot`),l.sole)>220,'The declared sole touches an actual opaque boot pixel.');\n      pointClose(transform(get(`${side}-boot`).matrix,PLAYER_LEG_PARTS_V128[appearance.slots.legs][side].boot.sole),l.sole);\n", [19106, 22084]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "6db8eccc7f35eb6d268f3770290f75d861d4b65558472185c1e4c5d17431f3cc": [[0, 55026], "  'scripts/verify-zero-gravity-v188.mjs',\n", [55108, 148966]]
+  },
+  "scripts/verify-squad-motion-rig-v188.mjs": {
+    "60a70c0ff323bbb0587abbbd7ef903a3d235112d10faee378c066cbf188ab0fb": [[0, 27347], "    assert.equal(on.damage, off.damage);\n", [27744, 32376]]
+  },
+  "src/hadal-player-art-v188.js": {
+    "7cc75eefd3b187c166368d037696865cc8072eefd827b8b0cd4da818ee33c5f3": [[0, 4320], "  thoraxScale: .75, pelvisBelowWaist: 9,\n", [4362, 14970]]
+  },
+  "src/held-weapon-profiles-v125.js": {
+    "6a72f4d3665c552f5486c08683d52f1f21492df955049221f6b2030552451920": [[0, 1004], "  pistol: .24, smg: .38, rifle: .48, shotgun: .52, heavy: .62, launcher: .56,\n", [1082, 3124], "  23: { grip: [585, 855], muzzle: [634, 736], support: [389, 736], reload: [389, 736],\n", [3309, 12734]]
+  },
+  "src/held-weapon-renderer-v125.js": {
+    "8c89de9adecae32224fe5b58c5e919997c93e5473e1f62466553a4b30620ead2": [[0, 380], "import { HELD_GRIP_STYLES_V188, heldGripStyleV188, oneHandGripV188, hipHarnessGripV188, hipHarnessAnchorV188,\n", [539, 10584], "  const rotation = targetAngle - nativeBoreAngle + reloadTilt;\n", [10691, 11416], [11800, 14670], "  const restHand = foregrip || point(geometry.farShoulder.x + vector.facing * geometry.standingHeight * .04,\n    geometry.farShoulder.y + geometry.standingHeight * .25);\n", [14841, 19460]]
+  },
+  "src/human-motion-v136.js": {
+    "3bec918e71fe53842e004beb3374990262b701a961f76c7aaecca6b440bd9fdf": [[0, 2583], "export const HUMAN_PELVIS_HEIGHT_V136 = Object.freeze({ standing: 104, crouching: 52 });\n// Hip-to-ankle lengths fit the existing 193px standing stature and belt. They\n", [2764, 2842], "export const HUMAN_LEG_DIMENSIONS_V136 = Object.freeze({ upperLeg: 48, lowerLeg: 47 });\n"]
+  },
+  "src/player-action-rig-v127.js": {
+    "7a904c7c0ae4ed2ec2799569f97dc71bfde31e0f0fa98f2f2f8317756a954c75": [[0, 17681], "  const home = { near: local('near', 8, 53), far: local('far', -8, 53) };\n", [17755, 23147], "      const gestureBody = { ...rig, neutralGrip: local('near', 22 + 25 * thrust, 20) };\n", [23258, 27074], "    near = local('near', -7, 58); far = local('far', -3, 58);\n", [27136, 33117]]
+  },
+  "src/player-body-rig-v125.js": {
+    "f437841aae4077020f3e23ce8b28180fd56f73096245be548bcbf26cb2f2bb1c": [[0, 18055], "    armLengths: { near: { upper: 31 * scale, fore: 33 * scale }, far: { upper: 31 * scale, fore: 33 * scale } },\n", [18320, 21357], "  return point(shoulder.x - bodyRig.facing * (10 * bodyRig.scale + sway),\n    shoulder.y + 56 * bodyRig.scale);\n", [21504, 25555], "    const handReach = Math.min(8 * bodyRig.scale, length * .3);\n", [25656, 32054], "    arms[side].shoulder, arms[side].elbow, 15 * bodyRig.scale, bodyRig.facing);\n", [32134, 32219], "    arms[side].elbow, arms[side].wrist, 11.5 * bodyRig.scale, bodyRig.facing);\n", [32298, 32419], "    arms[side].wrist, arms[side].hand, 10 * bodyRig.scale, bodyRig.facing);\n", [32495, 32546], [32651, 33013], "  drawHand('far'); drawHand('near');\n", [33086, 33347]]
+  },
+  "src/player-human-proportions-v160.js": {
+    "e9dda6a8c2a79947eb6ba87461078bcc6be0b907bd7e04492f24927a842341e1": [[0, 483], [735, 780], [938, 3937]]
+  },
+  "src/player-locomotion-rig-v129.js": {
+    "1bde66a5a82b91f33a5dd317b0a457b7d81a71b1b9ab45c1a233ea37af52b80e": [[0, 2430], "  walk: { stride: 176, ...HUMAN_GAIT_PROFILES_V133.walk },\n  run: { stride: 216, ...HUMAN_GAIT_PROFILES_V133.run },\n", [2546, 16340], "    const hipDelta = facing * (PLAYER_HUMAN_PROPORTIONS_V160.hips[side]\n      - PLAYER_HUMAN_PROPORTIONS_V160.hips[retained]) * scale;\n", [16475, 21756], "  const sole = point(center + facing * (PLAYER_HUMAN_PROPORTIONS_V160.hips[side]\n", [21837, 28919], "    const height = crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing;\n", [29237, 34529], "    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + postureOffset.y + 28 * s, supportY);\n", [34670, 44771]]
+  },
+  "src/player-modular-rig-v126.js": {
+    "1eb28b0a948c0d30dd0f4a2bc168cc608f67a26cd124e0261e46a8258f2fcad7": [[63, 9589], [10300, 13471], "  const headMatrix=compose(m,attachment(headPart.neck,anatomical.neck,headScale,headScale,finite(anatomical.headAngle)));\n", [14054, 16408], "  layers.push(layer('bare-head','head',null,HEAD_BACK,upright?'bare-head-upright':'bare-head-forward',headPart,headMatrix));\n", [17599, 21222], [21273, 22973], "  const grip=swing?point(bodyRig.shoulders.near.x+f*8*s+swing.near.x,bodyRig.shoulders.near.y+55*s+swing.near.y)\n    :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);\n  const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)\n    :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);\n", [23362, 24143], [25037, 25095], [25454, 29638], "    const width=(sleeve?18:kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;\n", [29721, 30120], "    const matrix=armMatrix(p,from,to,width,bodyRig.facing);\n    if(matrix)draw(layer(`${side}-${kind}`,'arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,`${side}-${type}`,p,matrix));\n", [30446, 31053], [31189, 31441], [32501, 34545], "  drawArm('near','fore');drawArm('far','hand');drawArm('near','hand');\n", [34628, 34989], "    headV188:resolved.layers.some(l=>l.id==='bare-head')?identityGeometry():null, // where the drawn face is (pathogen-v188.js)\n", [35149, 35346]]
+  },
+  "src/player-transit-rig-v128.js": {
+    "83d7f6d65c6afe9231fed9aa3f5585b224bf746951b246c0cbed9589ab826fc6": [[63, 11141], [12573, 19109], "        segmentMatrix(p.upper,pose.hip,pose.knee,25*s,facing),asset));\n      layers.push(legLayer(`${side}-shin`,itemId,`${side}-lower-leg`,p.lower,\n        segmentMatrix(p.lower,pose.knee,pose.ankle,20*s,facing),asset));\n", [19436, 19508], "        segmentMatrix(p.boot,pose.ankle,pose.sole,32*s,facing),asset));\n", [19561, 21920], "    angle=.09;waist=point(center-f*(wallGrip?4:C.climbWaistStandoff)*s,F-98*s);contacts.ladderId=String(ladder.id||actor.ladderId||'')||null;\n", [22076, 22206], "    angle=mix(.57,0,standing);waist=point(center,F-mix(51,101,standing)*s);\n", [22281, 30402]]
+  },
+  "sw.js": {
+    "e9238b99639e68acb171eb95c05c578d7d22db9288a46fa76bb5ba26b4950ca9": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints';\n", [578, 34900], "  '/src/sheet-repair-v188.js', '/src/cinema-plates-v188.js', '/src/place-walls-v188.js', '/src/archive-persona-looks-v188.js', '/src/crew-painted-v188.js', '/src/civilian-rig-v188.js', '/src/escort-behaviour-v188.js', '/src/squad-launcher-v188.js', '/src/carried-things-v188.js', '/src/hub-seated-crew-v188.js',\n", [35245, 76225]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY BODY_POSTURE_SUCCESSORS_20261230

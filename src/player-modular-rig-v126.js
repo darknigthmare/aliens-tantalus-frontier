@@ -1,3 +1,4 @@
+import { straightLimbV188 } from './player-limb-axes-v188.js';
 import { getPlayerCostumeBackV185 } from './player-costume-parts-v185.js';
 import { getPlayerCostumeBackV184 } from './player-costume-parts-v184.js';
 import { getPlayerCostumeBackV183 } from './player-costume-parts-v183.js';
@@ -175,6 +176,16 @@ const nativeSeamPolygon = (bodyRig, anatomical) => {
     point(source.x+source.width,cut.at(-1).y),point(source.x+source.width,bottom),point(source.x,bottom)];
 };
 
+const outline=values=>values.map(p=>point(...p));
+// Inside of an open collar, seen past the neck of a leaning head: shade instead of the scenery behind the body.
+const COLLAR={x:2,y:6,rx:12,ry:6.5,turn:.45};
+const NECK_COLUMN=freeze({ // on the head art, in source pixels: under the jaw, without the drawn edge
+  upright:{column:outline([[95,212],[126,222],[134,246],[166,270],[156,294],[122,284],[82,258]]),
+    head:outline([[60,60],[275,60],[275,320],[164,320],[156,293],[122,283],[82,257],[60,246]])},
+  forward:{column:outline([[398,222],[426,238],[430,266],[456,288],[444,291],[424,287],[384,247]]),
+    head:outline([[360,90],[600,90],[600,325],[458,325],[446,290],[424,286],[384,246],[360,236]])}
+});
+
 /** This resolver is pure and deliberately accepts the existing body rig. A
  * cosmetic choice cannot alter the V125 firing origin, collision or pose.
  * Readiness is all-or-nothing, independently of the numeric body geometry.
@@ -217,7 +228,11 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   const torsoMatrix=compose(m,triangle(torsoPart.joints,{...sourceShoulders,waist:anatomical.waist}));
   const upright=anatomical.family==='upright', headPart=PLAYER_MODULAR_RIG_PARTS_V126.head[upright?'upright':'forward'];
   const headScale=PLAYER_HUMAN_PROPORTIONS_V160.headAttachmentScale;
-  const headMatrix=compose(m,attachment(headPart.neck,anatomical.neck,headScale,headScale,finite(anatomical.headAngle)));
+const lowCollar=slots.torso==='torso-smartgunner-v129'; // its collar sits lower and further back than the others
+  // The head of the leaning pictures was pinned clear of the collar (neck in the air when aiming, face inside the
+  // collar when crouched): it is set where its neck enters the garment.
+  const [neckX,neckY]=anatomical.family==='forward'?[-6,0]:anatomical.family==='compact'?[7,-8]:lowCollar?[-6,5]:[0,0];
+  const headMatrix=compose(m,attachment(headPart.neck,point(anatomical.neck.x+neckX,anatomical.neck.y+neckY),headScale,headScale,finite(anatomical.headAngle)));
   // The pack follows the spine late (V188 presentation); zero without it.
   const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y)+finite(bodyRig.motionPackAngleV188);
   const layers=[];
@@ -251,7 +266,19 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
       {clipPolygon:seam,clipMatrix:m,sourceSeparation:'authored-trouser-piece'}));
   }
   // Neck is behind the selected collar; no old head remains underneath it.
-  layers.push(layer('bare-head','head',null,HEAD_BACK,upright?'bare-head-upright':'bare-head-forward',headPart,headMatrix));
+  // There the painted neck would end in the air: its own column is repeated downwards behind the garment, and the head
+  // leaves out the drawn edge it ends on.
+  const neckArt=lowCollar||!upright?NECK_COLUMN[upright?'upright':'forward']:null;
+  if(neckArt) {
+    const art=PLAYER_MODULAR_RIG_PARTS_V126.head.upright,under=upright?headMatrix
+      :compose(m,attachment(art.neck,point(anatomical.neck.x+neckX-4,anatomical.neck.y+neckY+3),headScale*1.12,headScale*1.12,finite(anatomical.headAngle)+.12));
+    for(const drop of upright?[120,80,40]:[96,48]) {
+      const lower=compose(under,{a:1,b:0,c:0,d:1,e:upright?-drop*.45:18-drop*.3,f:drop});
+      layers.push(layer(`neck-base-${drop}`,'head',null,HEAD_BACK,'neck-base',art,lower,{clipPolygon:NECK_COLUMN.upright.column,clipMatrix:lower,...(drop===96?{collarV188:transformPoint(m,point(anatomical.neck.x+neckX+COLLAR.x,anatomical.neck.y+neckY+COLLAR.y)),collarScaleV188:Math.hypot(m.a,m.b),collarTurnV188:Math.atan2(m.b,m.a)}:{})}));
+    }
+  }
+  layers.push(layer('bare-head','head',null,HEAD_BACK,upright?'bare-head-upright':'bare-head-forward',headPart,headMatrix,
+    neckArt?{clipPolygon:neckArt.head,clipMatrix:headMatrix}:{}));
   const belt=bodyRig.modularBeltV142;
   // Separate the jacket at the actual trouser belt. The original full-body
   // atlas's lower seam is below the femoral heads; leaving that old jacket
@@ -306,6 +333,7 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
 /** A genuinely empty pair of hands, with the same two-bone solver and lengths
  * as held weapons. No inventory object or invisible weapon is required.
  */
+const REST=PLAYER_HUMAN_PROPORTIONS_V160.arm.rest;
 export function createPlayerNeutralPoseV126(bodyRig) {
   if(!bodyRig?.eligible || !validPoint(bodyRig.shoulders?.near) || !validPoint(bodyRig.shoulders?.far)) return null;
   const s=bodyRig.scale,f=bodyRig.facing;
@@ -329,10 +357,10 @@ export function createPlayerNeutralPoseV126(bodyRig) {
   // With observed V188 motion each hand opposes the solved leg, travels
   // further with speed and folds its forearm on the forward swing.
   const swing=playerEmptyHandSwingV188(bodyRig);
-  const grip=swing?point(bodyRig.shoulders.near.x+f*8*s+swing.near.x,bodyRig.shoulders.near.y+55*s+swing.near.y)
-    :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
-  const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)
-    :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
+  const grip=swing?point(bodyRig.shoulders.near.x+f*8*s+swing.near.x,bodyRig.shoulders.near.y+REST*s+swing.near.y)
+    :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+REST*s);
+  const support=swing?point(bodyRig.shoulders.far.x-f*2*s+swing.far.x,bodyRig.shoulders.far.y+REST*s+swing.far.y)
+    :point(bodyRig.shoulders.far.x-f*2*s-sway,bodyRig.shoulders.far.y+REST*s);
   return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
 }
 
@@ -347,8 +375,22 @@ function armMatrix(p,from,to,width,facing) {
   return {a,b,c,d,e:from.x-a*p.proximal.x-c*p.proximal.y,f:from.y-b*p.proximal.x-d*p.proximal.y};
 }
 const ARMHOLE=/^torso-(smartgunner-v129|.*-v1(65|8\d))$/;
+// An upper sleeve is painted past the elbow, and that end stuck out behind a bent arm like an open stump. The joint is
+// round: the sleeve stops on a circle about the elbow, which the forearm then covers.
+function clipElbow(ctx,{from,elbow,radius}) {
+  if(typeof ctx.arc!=='function')return;
+  const length=Math.hypot(elbow.x-from.x,elbow.y-from.y)||1,x=(elbow.x-from.x)/length,y=(elbow.y-from.y)/length,w=radius*2.6,start=point(from.x-x*radius*3,from.y-y*radius*3);
+  ctx.beginPath();ctx.moveTo(start.x-y*w,start.y+x*w);ctx.lineTo(elbow.x-y*radius,elbow.y+x*radius);ctx.lineTo(elbow.x+y*radius,elbow.y-x*radius);ctx.lineTo(start.x+y*w,start.y-x*w);ctx.closePath();
+  const angle=Math.atan2(y,x);ctx.moveTo(elbow.x+radius*Math.cos(angle+Math.PI/2),elbow.y+radius*Math.sin(angle+Math.PI/2));
+  ctx.arc(elbow.x,elbow.y,radius,angle+Math.PI/2,angle-Math.PI/2,true);ctx.closePath();ctx.clip();
+}
 function drawLayer(ctx,images,l,dye=null) {
   ctx.save();
+  if(l.collarV188 && ctx.ellipse) {
+    const c=l.collarV188,k=l.collarScaleV188,f=l.matrix.a*l.matrix.d-l.matrix.b*l.matrix.c<0?-1:1;
+    ctx.fillStyle='#1b1a19';ctx.beginPath();ctx.ellipse(c.x,c.y,COLLAR.rx*k,COLLAR.ry*k,f*COLLAR.turn+(f<0?l.collarTurnV188-Math.PI:l.collarTurnV188),0,Math.PI*2);ctx.fill();
+  }
+  if(l.elbowV188)clipElbow(ctx,l.elbowV188);
   if(l.clipPolygon) {
     const poly=l.clipPolygon.map(p=>transformPoint(l.clipMatrix,p));
     ctx.beginPath();ctx.moveTo(poly[0].x,poly[0].y);
@@ -407,14 +449,15 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     const sleeve=armhole && side==='near' && kind==='upper';
     const from=sleeve?armhole:kind==='upper'?arm.shoulder:kind==='fore'?arm.elbow:arm.wrist;
     const to=kind==='upper'?arm.elbow:kind==='fore'?arm.wrist:arm.hand;
-    const width=(sleeve?18:kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;
+    const width=(sleeve?20:kind==='upper'?17:kind==='fore'?13.5:12)*bodyRig.scale;
     if(identity?.drawArm) { // a character of an archive only brings a head: its clothes stay the real ones
       ctx.save();identity.drawArm(ctx,{side,kind,type,from,to,width,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
       layers.push({id:`${side}-${kind}`,slot:'arms',itemId:identity.slots?.arms||null,imageKey:null,part:`${side}-${type}`,identityV188:true});
       return;
     }
-    const matrix=armMatrix(p,from,to,width,bodyRig.facing);
-    if(matrix)draw(layer(`${side}-${kind}`,'arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,`${side}-${type}`,p,matrix));
+    const matrix=armMatrix(straightLimbV188(p,resolved.armAsset),from,to,width,bodyRig.facing);
+    if(matrix)draw(layer(`${side}-${kind}`,'arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,`${side}-${type}`,p,matrix,
+      kind==='upper'?{elbowV188:{from,elbow:to,radius:width*.44}}:{}));
   };
   const identityGeometry=()=>{
     const m=bodyRig.matrix,a=resolved.anatomical,s=bodyRig.sourceFrame.sourceShoulders;
@@ -423,11 +466,22 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     return {facing:bodyRig.facing,scale:bodyRig.scale,family:a.family,
       near:transformPoint(m,s.near),far:transformPoint(m,s.far),waist:transformPoint(m,a.waist),
       neck:transformPoint(head.matrix,hp.neck),ear:transformPoint(head.matrix,hp.ear),nose:transformPoint(head.matrix,hp.nose),collar:aperture('neck'),
+      bareV188:head && {layer:head,image:imageFrom(options.images,head.imageKey),part:hp}, // the painted neck of the player's own head
       belt:validPoint(bodyRig.modularBeltV142)?point(bodyRig.modularBeltV142.x,bodyRig.modularBeltV142.y):null};
   };
   ctx.save();
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
   drawArm('far','upper');drawArm('far','fore');
+  if(armhole) { // behind the cut shoulder, the same sleeve a little wider: its seam never opens on the scenery
+    const p=resolved.armParts.near.upper,matrix=armMatrix(straightLimbV188(p,resolved.armAsset),point(armhole.x+bodyRig.facing*4*bodyRig.scale,armhole.y-8*bodyRig.scale),arms.near.elbow,19*bodyRig.scale,bodyRig.facing);
+    if(matrix)drawLayer(ctx,options.images,layer('near-upper-seam','arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,'near-upper',p,matrix,{elbowV188:{from:armhole,elbow:arms.near.elbow,radius:8.8*bodyRig.scale}}),options.identityV188?.dye);
+  }
+  // A far hand that holds nothing hangs beyond the body; painted last it floated over the groin.
+  const farTarget=arms.far.hand,farFree=hasAction
+    ?options.handPose.handKinds?.far!=='grip' && farTarget.y-arms.far.shoulder.y>34*bodyRig.scale
+      && (farTarget.x-arms.far.shoulder.x)*bodyRig.facing<14*bodyRig.scale
+    :bodyRig.bodyPoseV188!=='float' && (!hasWeapon || !validPoint(weaponPose.support));
+  if(farFree)drawArm('far','hand');
   if(!openArmhole)drawArm('near','upper');
   let identityLegs=false;
   for(const l of resolved.layers) {
@@ -467,13 +521,13 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     ctx.save();options.drawActionProps(ctx);ctx.restore();
     for(const prop of options.actionPropLayers || [])layers.push(prop);
   }
-  drawArm('near','fore');drawArm('far','hand');drawArm('near','hand');
+  drawArm('near','fore');if(!farFree)drawArm('far','hand');drawArm('near','hand');
   ctx.restore();
   return {...resolved,drawn:true,fallback:false,reason:null,fallbackReason:null,arms,layers,
     motionV188:bodyRig.presentedV188||null,drawnBodyRigV188:bodyRig===options.bodyRig?null:bodyRig,
     sheetId:`player.echo9-marine.modular-v126.${bodyRig.atlas}`,frame:bodyRig.frame,
     facing:bodyRig.facing,pivot:bodyRig.pivot,unarmed:!hasWeapon,
-    headV188:resolved.layers.some(l=>l.id==='bare-head')?identityGeometry():null, // where the drawn face is (pathogen-v188.js)
+    headV188:resolved.layers.some(l=>l.id==='bare-head')?(({bareV188,...where})=>where)(identityGeometry()):null, // where the drawn face is (pathogen-v188.js)
     ...(identity?{identityV188:identity.crewId||null}:{}),
     effectiveSlots:{...(resolved.effectiveSlots || resolved.requestedSlots)},hiddenBakedParts:['head','helmet','torso','arms','back']};
 }

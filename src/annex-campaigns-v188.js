@@ -34,7 +34,7 @@ const idsOf = def => [...def.missions.map(entry => entry.id), ...Object.keys(def
 
 // —— Constants [PROPOSÉ] ——
 export const ANNEX_CAMPAIGN_RULES_V188 = Object.freeze({
-  callGapDays: 3, treatmentsMax: 5, treatmentMission: 'fever-3-3-vaccin', treatmentsGiven: 2, treatmentContractGift: 1, filterMission: 'fever-a-park',
+  callGapDays: 3, treatmentsMax: 5, treatmentMission: 'fever-3-3-vaccin', treatmentsGiven: 2, firstTreatmentMission: 'fever-a-noor', firstTreatment: 1, treatmentContractGift: 1, filterMission: 'fever-a-park',
   dealPressure: 1, specimenPressure: 1, evidenceTotal: 7
 });
 const PHASES = Object.freeze(['call', 'accepted']);
@@ -262,6 +262,8 @@ export function applyAnnexOperationResultV188(save, { success, campaignId, resul
   write(save, def.id, (next, all) => {
     next.done = [...next.done, campaignId];
     if (Object.keys(record).length) next.records[campaignId] = record;
+    // The colony post that treated Noor leaves its last dose, before Moreau’s protocol is found.
+    if (campaignId === R.firstTreatmentMission) all.treatments = Math.min(R.treatmentsMax, all.treatments + R.firstTreatment);
     if (campaignId === R.treatmentMission) all.treatments = Math.min(R.treatmentsMax, all.treatments + R.treatmentsGiven);
   });
   for (const [key, values] of Object.entries(def.recordFx[campaignId] || {})) applyFx(save, values[record[key]]);

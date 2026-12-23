@@ -1358,6 +1358,9 @@ import { WEAPON_SHAPES_BASELINE_20261228, WEAPON_SHAPES_SUCCESSORS_20261228, rev
 // BEGIN POST-PASSE-12 IMPORT COSTUME_LOCKER_SUCCESSORS_20261229
 import { COSTUME_LOCKER_BASELINE_20261229, COSTUME_LOCKER_SUCCESSORS_20261229, reviewedCostumeLocker20261229 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT COSTUME_LOCKER_SUCCESSORS_20261229
+// BEGIN POST-PASSE-12 IMPORT BODY_POSTURE_SUCCESSORS_20261230
+import { BODY_POSTURE_BASELINE_20261230, BODY_POSTURE_SUCCESSORS_20261230, reviewedBodyPosture20261230 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT BODY_POSTURE_SUCCESSORS_20261230
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3834,3 +3837,33 @@ test('post-passe-12 tail link COSTUME_LOCKER_SUCCESSORS_20261229 admits exactly 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST COSTUME_LOCKER_SUCCESSORS_20261229
+
+// BEGIN POST-PASSE-12 TEST BODY_POSTURE_SUCCESSORS_20261230
+test('post-passe-12 tail link BODY_POSTURE_SUCCESSORS_20261230 admits exactly its reviewed bytes', () => {
+  assert.equal(BODY_POSTURE_BASELINE_20261230, '5c8925378c54792b28786ce7298b774367d63e19');
+  assert.deepEqual(Object.keys(BODY_POSTURE_SUCCESSORS_20261230), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-annex-campaigns-v188.mjs", "scripts/verify-audit-v143.mjs", "scripts/verify-costume-atlases-v165.mjs", "scripts/verify-human-natural-gait-v139.mjs", "scripts/verify-player-allies-contacts-v165.mjs", "scripts/verify-player-arm-phase-v167.mjs", "scripts/verify-player-body-alignment-v142.mjs", "scripts/verify-player-colonial-art-v129.mjs", "scripts/verify-player-human-coherence-v160.mjs", "scripts/verify-player-locomotion-rig-v129.mjs", "scripts/verify-player-motion-v188.mjs", "scripts/verify-player-transit-rig-v128.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-squad-motion-rig-v188.mjs", "src/hadal-player-art-v188.js", "src/held-weapon-profiles-v125.js", "src/held-weapon-renderer-v125.js", "src/human-motion-v136.js", "src/player-action-rig-v127.js", "src/player-body-rig-v125.js", "src/player-human-proportions-v160.js", "src/player-locomotion-rig-v129.js", "src/player-modular-rig-v126.js", "src/player-transit-rig-v128.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(BODY_POSTURE_SUCCESSORS_20261230)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedBodyPosture20261230(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedBodyPosture20261230(path, digest), /Broken body\-posture source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST BODY_POSTURE_SUCCESSORS_20261230

@@ -270,7 +270,8 @@ export function resolvePlayerBodyRigV125({ actor, sample = null, timeSeconds = 0
     // The lower anatomic point is measured on the actual trouser/thigh art.
     pouch: point(pivot.x + facing * 6 * scale, pivot.y - standingHeight * (actor.crouching ? .29 : .49)
       + PLAYER_HUMAN_PROPORTIONS_V160.servicePouchDrop * scale),
-    armLengths: { near: { upper: 31 * scale, fore: 33 * scale }, far: { upper: 31 * scale, fore: 33 * scale } },
+    armLengths: { near: { upper: PLAYER_HUMAN_PROPORTIONS_V160.arm.upper * scale, fore: PLAYER_HUMAN_PROPORTIONS_V160.arm.fore * scale },
+      far: { upper: PLAYER_HUMAN_PROPORTIONS_V160.arm.upper * scale, fore: PLAYER_HUMAN_PROPORTIONS_V160.arm.fore * scale } },
     scale, sourceScaleX: horizontal, sourceScaleY: vertical, locomotionMotionV133: { ...motion, lean },
     standingHeight, bodyHeight: standingHeight, poseHeight: nativePoseHeight * vertical,
     gait: pose.gait, moving: pose.moving, crouching: Boolean(actor.crouching), timeSeconds: now, peekRise,
@@ -317,8 +318,8 @@ function handTarget(bodyRig, pose, side) {
   if (validPoint(pose.support)) return pose.support;
   const shoulder = bodyRig.shoulders.far;
   const sway = bodyRig.locomotionMotionV133?.moving ? Math.sin(bodyRig.locomotionMotionV133.cycles * Math.PI * 2) * .8 * bodyRig.scale : 0;
-  return point(shoulder.x - bodyRig.facing * (10 * bodyRig.scale + sway),
-    shoulder.y + 56 * bodyRig.scale);
+  return point(shoulder.x - bodyRig.facing * (2 * bodyRig.scale + sway),
+    shoulder.y + PLAYER_HUMAN_PROPORTIONS_V160.arm.rest * bodyRig.scale);
 }
 
 /** Obstacle retraction can put a long gun's grip a few pixels below the normal
@@ -383,7 +384,7 @@ export function resolvePlayerArmPoseV125(bodyRig, weaponPose) {
     if (!ik) return null;
     const dx = ik.hand.x - ik.elbow.x, dy = ik.hand.y - ik.elbow.y;
     const length = Math.max(1e-8, Math.hypot(dx, dy));
-    const handReach = Math.min(8 * bodyRig.scale, length * .3);
+    const handReach = Math.min(PLAYER_HUMAN_PROPORTIONS_V160.arm.hand * bodyRig.scale, length * .3);
     arms[side] = { ...ik, ...fitting, wrist: point(ik.hand.x - dx / length * handReach, ik.hand.y - dy / length * handReach),
       service: side === 'far' && (validPoint(weaponPose.serviceHand) || !validPoint(weaponPose.support)) };
   }
@@ -496,13 +497,14 @@ export function drawPlayerBodyRigV125(ctx, options = {}) {
   const arms = resolvePlayerArmPoseV125(bodyRig, weaponPose);
   if (!arms) return { drawn: false, bodyRig, reason: 'arm-pose-invalid' };
   const drawUpper = side => drawPart(ctx, armImage, PLAYER_ARM_PARTS_V125[side].upper,
-    arms[side].shoulder, arms[side].elbow, 15 * bodyRig.scale, bodyRig.facing);
+    arms[side].shoulder, arms[side].elbow, 17 * bodyRig.scale, bodyRig.facing);
   const drawFore = side => drawPart(ctx, armImage, PLAYER_ARM_PARTS_V125[side].fore,
-    arms[side].elbow, arms[side].wrist, 11.5 * bodyRig.scale, bodyRig.facing);
+    arms[side].elbow, arms[side].wrist, 13.5 * bodyRig.scale, bodyRig.facing);
   const drawHand = side => drawPart(ctx, armImage, PLAYER_ARM_PARTS_V125[side][arms[side].service ? 'service' : 'grip'],
-    arms[side].wrist, arms[side].hand, 10 * bodyRig.scale, bodyRig.facing);
+    arms[side].wrist, arms[side].hand, 12 * bodyRig.scale, bodyRig.facing);
   ctx.save();
   drawUpper('far'); drawFore('far');
+  if (!validPoint(weaponPose.support)) drawHand('far'); // a free hand hangs on its own side of the body
   drawUpper('near');
   for (const layer of resolvePlayerNativeBodyLayersV160(bodyRig, {
     images: options.images, appearance: options.appearance || options.actor?.appearanceV126
@@ -511,7 +513,7 @@ export function drawPlayerBodyRigV125(ctx, options = {}) {
   options.drawWeapon(ctx, weaponPose);
   ctx.restore();
   drawFore('near');
-  drawHand('far'); drawHand('near');
+  if (validPoint(weaponPose.support)) drawHand('far'); drawHand('near');
   ctx.restore();
   return { drawn: true, fallback: false, reason: null, schema: 125,
     bodyRig, arms, sheetId: bodyRig.id, frame: bodyRig.frame, facing: bodyRig.facing,

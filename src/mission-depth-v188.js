@@ -138,8 +138,10 @@ export function withMissionDepthRoomsV188(Base) {
       const section = this.missionDepthSectionV188;
       if (!section || !this.player) return super.update(delta);
       // Keys are taken over the whole hold floor, airborne too (no crouch or aim change mid-jump); depth steps on the ground only.
-      const p1 = overDepthSectionV188(section, this.player);
-      const p2 = this.coopEnabled && overDepthSectionV188(section, this.coop);
+      // Without gravity, up and down belong to the body in the air.
+      const floats = actor => Boolean(actor && !actor.grounded && !actor.climbing && this.weightlessV188?.(actor));
+      const p1 = overDepthSectionV188(section, this.player) && !floats(this.player);
+      const p2 = this.coopEnabled && overDepthSectionV188(section, this.coop) && !floats(this.coop);
       const held = this.keys || new Set();
       const pressed = keys => keys.some(code => held.has(code));
       const axis = map => (pressed(map.back) ? 1 : 0) - (pressed(map.front) ? 1 : 0);

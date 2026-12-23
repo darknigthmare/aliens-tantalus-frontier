@@ -3,7 +3,7 @@ import { HUMAN_VISUAL_CONTRACT_V133 } from './human-visual-contract-v133.js';
 import { getPlayerArmReachV160, nearestReachableWeaponGripV160,
   interpolatePlayerArmTargetV160 } from './player-arm-constraints-v160.js';
 import { getReloadPresentationProgressV163 } from './reload-presentation-v163.js';
-import { HELD_GRIP_STYLES_V188, heldGripStyleV188, oneHandGripV188, hipHarnessGripV188, hipHarnessAnchorV188,
+import { HELD_GRIP_STYLES_V188, heldGripStyleV188, oneHandGripV188, hipHarnessGripV188, hipHarnessAnchorV188, heldCarryV188, turnedGripV188, heldRestTiltV188,
   drawHipHarnessV188 } from './held-grip-styles-v188.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
@@ -161,7 +161,7 @@ export function getHeldWeaponPoseV125({ actor, descriptor, aim, bodyRig = null, 
   const nativeBoreAngle = Math.atan2(profile.boreAxis.y, profile.boreAxis.x * reflection);
   const reloadEnvelope = reload.active ? Math.sin(Math.PI * reload.progress) : 0;
   const reloadTilt = -vector.facing * .36 * reloadEnvelope;
-  const rotation = targetAngle - nativeBoreAngle + reloadTilt;
+  const rotation = targetAngle - nativeBoreAngle + reloadTilt - vector.facing * heldRestTiltV188(profile);
   const cos = Math.cos(rotation), sin = Math.sin(rotation);
   const matrix = { a: cos * scale * reflection, b: sin * scale * reflection,
     c: -sin * scale, d: cos * scale, e: 0, f: 0 };
@@ -173,6 +173,10 @@ export function getHeldWeaponPoseV125({ actor, descriptor, aim, bodyRig = null, 
   const handY = geometry.neutralGrip.y - geometry.shoulder.y;
   let grip = point(geometry.shoulder.x + Math.cos(aimTurn) * handX - Math.sin(aimTurn) * handY,
     geometry.shoulder.y + Math.sin(aimTurn) * handX + Math.cos(aimTurn) * handY);
+  const carry = bodyRig?.gestureGripV188 ? null : heldCarryV188(profile, scale, geometry.standingHeight);
+  // Over a low cover the cheek goes down to the weapon: the barrel clears the edge the eyes look over.
+  if (carry && bodyRig?.stance === 'cover-peek') carry.down = Math.min(carry.down, 11);
+  if (carry) grip = turnedGripV188(geometry.shoulder, carry, aimTurn, vector.facing);
   // V188 (Q-M7, Q-M8): a pistol at the end of the extended near arm; the M56 smartgun at the hip on its harness.
   const gripStyle = heldGripStyleV188(profile);
   if (gripStyle === 'one-hand') grip = oneHandGripV188(geometry, vector);
@@ -213,8 +217,8 @@ export function getHeldWeaponPoseV125({ actor, descriptor, aim, bodyRig = null, 
   const foregrip = atPivot(profile, matrix, profile.supportPivot);
   const reloadPort = atPivot(profile, matrix, profile.reloadPivot);
   const ejectionPort = atPivot(profile, matrix, profile.ejectionPivot);
-  const restHand = foregrip || point(geometry.farShoulder.x + vector.facing * geometry.standingHeight * .04,
-    geometry.farShoulder.y + geometry.standingHeight * .25);
+  const restHand = foregrip || point(geometry.farShoulder.x - vector.facing * geometry.standingHeight * .008,
+    geometry.farShoulder.y + geometry.standingHeight * .30);
   const service = servicePose(reload, restHand, reloadPort, geometry.pouch, actor, geometry);
   const muzzle = muzzleWithPorts(atPivot(profile, matrix, profile.muzzlePivot), grip, direction, ejectionPort, reloadPort);
   const harness = gripStyle === 'hip-harness' ? { slot: HELD_GRIP_STYLES_V188.hipHarness.slot, status: HELD_GRIP_STYLES_V188.hipHarness.status,

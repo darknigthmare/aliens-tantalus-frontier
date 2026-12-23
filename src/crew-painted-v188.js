@@ -30,12 +30,25 @@ export const CREW_PAINTED_V188 = F(Object.fromEntries([
   one('leila-s-rensen', 'franchise-fireteam-flightsuit', { upper: '#4d5650', legs: '#3a414a' }, [130, 57], [151.8, 57.5], [[108, 31], [158, 31], [158, 48], [151, 70], [146, 72], [132, 74], [124, 70], [110, 61]]),
   one('cal-mercer', 'franchise-fireteam-seegson-maintenance', { legs: '#2c3035' }, [118.3, 73.2], [142.7, 79.2], [[108, 46], [149, 46], [149, 66], [143, 90], [134, 94], [126, 95], [112, 82], [108, 74]])
 ]));
-/** Pure. Slots worn on the articulated body: the wardrobe pieces, never its helmet (the head brings its own headgear). */
-/** Bare neck between a head and the open collar of a wardrobe torso (the collar is drawn over it). */
+/** Bare neck between a head and the open collar of a wardrobe torso (the collar is drawn over it): the neck and nape of
+ * the player's own painted head, dyed to the skin of the character. A plain shape stands in while that picture is away. */
 export function drawNeckV188(ctx, g, skin) {
-  if (!g.collar) return; const [r, q, b] = rgb(skin), unit = Math.hypot(g.nose.x - g.ear.x, g.nose.y - g.ear.y), f = g.facing < 0 ? -1 : 1, x = g.ear.x + f * unit * .12, y = g.ear.y + unit * .5;
+  const bare = g.bareV188, p = bare?.part, f = g.facing < 0 ? -1 : 1, unit = Math.hypot(g.nose.x - g.ear.x, g.nose.y - g.ear.y);
+  if (p && bare.image?.complete && typeof document !== 'undefined') {
+    const top = p.ear.y + 14, s = { x: p.source.x, y: top, width: p.source.width, height: p.source.y + p.source.height - top };
+    const piece = dyedPiece(bare.image, s, `neck|${bare.layer.imageKey}|${s.x}|${skin}`, null, skin), m = bare.layer.matrix;
+    if (piece) {
+      if (g.collar) { ctx.fillStyle = '#1a1b1d'; ctx.beginPath(); ctx.ellipse(g.collar.x, g.collar.y, unit * .5, unit * .3, .5 * f, 0, Math.PI * 2); ctx.fill(); } // inside of the collar
+      ctx.save(); ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+      // Only the column under the jaw: the player's chin must not show beside another face.
+      const x = p.ear.x, limit = p.ear.x + (p.nose.x - p.ear.x) * .5; ctx.beginPath(); ctx.moveTo(s.x, top); ctx.lineTo(limit, top); ctx.lineTo(limit, p.neck.y - 40); ctx.lineTo(x + 66, p.neck.y - 6); ctx.lineTo(x + 66, s.y + s.height); ctx.lineTo(s.x, s.y + s.height); ctx.closePath(); ctx.clip();
+      ctx.drawImage(piece, s.x, s.y, s.width, s.height); ctx.restore(); return;
+    }
+  }
+  if (!g.collar) return; const [r, q, b] = rgb(skin), x = g.ear.x + f * unit * .12, y = g.ear.y + unit * .5;
   ctx.lineCap = 'round'; for (const [w, k, dx] of [[.96, .42, 0], [.72, .66, f * unit * .06]]) { ctx.strokeStyle = `rgb(${r * k | 0},${q * k | 0},${b * k | 0})`; ctx.lineWidth = unit * w; ctx.beginPath(); ctx.moveTo(x + dx, y); ctx.lineTo(g.collar.x + dx, g.collar.y + unit * .1); ctx.stroke(); }
 }
+/** Pure. Slots worn on the articulated body: the wardrobe pieces, never its helmet (the head brings its own headgear). */
 export const crewPaintedSlotsV188 = slug => { const entry = CREW_PAINTED_V188[slug]; return entry ? { ...getCostumeOutfitV165(entry.outfit).slots, helmet: null, mask: null, back: null, ...entry.slots } : null; };
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));

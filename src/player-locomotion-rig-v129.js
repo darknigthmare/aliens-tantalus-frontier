@@ -34,8 +34,8 @@ export const PLAYER_LOCOMOTION_PRESENTATION_V129 = freeze({
   schema: 129, ...HUMAN_LEG_DIMENSIONS_V136, settleDuration: .12,
   stopRecoveryDurationV165: .16, stopRecoveryLiftV165: 6,
   stopRecoveryMaxSpreadV165: 58,
-  walk: { stride: 176, ...HUMAN_GAIT_PROFILES_V133.walk },
-  run: { stride: 216, ...HUMAN_GAIT_PROFILES_V133.run },
+  walk: { stride: 158, ...HUMAN_GAIT_PROFILES_V133.walk },
+  run: { stride: 194, ...HUMAN_GAIT_PROFILES_V133.run },
   crouch: { stride: 80, ...HUMAN_GAIT_PROFILES_V133.crouch },
   artStatus: 'independent-pelvis-thigh-shin-boot-parts'
 });
@@ -239,8 +239,8 @@ export function advancePlayerLocomotionStateV129(previous, actor, timeSeconds,
     // Exponential braking can leave the retained support behind the pelvis.
     // Place only the free boot as close to neutral as the compact stance
     // permits; neither the retained support nor the physical actor moves.
-    const hipDelta = facing * (PLAYER_HUMAN_PROPORTIONS_V160.hips[side]
-      - PLAYER_HUMAN_PROPORTIONS_V160.hips[retained]) * scale;
+    const hipDelta = facing * (PLAYER_HUMAN_PROPORTIONS_V160.feet[side]
+      - PLAYER_HUMAN_PROPORTIONS_V160.feet[retained]) * scale;
     const limit = C.stopRecoveryMaxSpreadV165 * scale;
     const targetOffset = clamp(0, shapes[retained].offset - hipDelta - limit,
       shapes[retained].offset - hipDelta + limit);
@@ -326,7 +326,7 @@ function stepContact(actor, state, side, scale, facing, crouching, staticAction)
   const floor = actor.y + actor.h, center = actor.x + actor.w / 2;
   const { phase, swing, lift, offset, angle, swinging, hasStride, recovering, recoveryProgress }
     = stepShape(state, side, scale, crouching, staticAction);
-  const sole = point(center + facing * (PLAYER_HUMAN_PROPORTIONS_V160.hips[side]
+  const sole = point(center + facing * (PLAYER_HUMAN_PROPORTIONS_V160.feet[side]
     + PLAYER_HUMAN_PROPORTIONS_V160.soleFromAnkle) * scale + offset, floor - lift);
   return { point: sole, planted: !recovering && lift < 1e-7 && (!state.moving || !swinging || !hasStride),
     phase, swing, lift, recovering, recoveryProgress, support: 'ground', ...footFromSole(sole, scale, facing, angle) };
@@ -416,7 +416,9 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     // panel still connects to the actual authored belt above it. Anatomical
     // support below can lower these hips only as far as real leg reach needs.
     const center = hadalPelvis?.x ?? actor.x + actor.w / 2;
-    const height = crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing;
+    // Knees unlock while walking: the hips travel a little lower than at rest, which keeps their rise and fall small.
+    const height = crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing
+      - (4 + 3 * smoothHumanStepV136((Math.abs(finite(actor.vx)) - 100) / 90)) * motionEnvelope;
     hips.near = point(center + f * hipOffset.near * s + postureOffset.x, (hadalPelvis?.y ?? floor - height * s) + pelvisBob * s + postureOffset.y);
     hips.far = point(center + f * hipOffset.far * s + postureOffset.x, hips.near.y);
   }
@@ -499,7 +501,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
       const without = Math.max(hips.near.y - postureOffset.y, ...reachY(postureOffset.x));
       postureResidualY = postureOffset.y - (supportY - without);
     }
-    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + postureOffset.y + 28 * s, supportY);
+    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + postureOffset.y + 28 * s, Math.max(supportY, floor - 90 * s));
     hips.near.y = hips.far.y = pelvisY;
   }
   for (const side of ['near', 'far']) {
