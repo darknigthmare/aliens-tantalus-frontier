@@ -172,6 +172,22 @@ export const PORT_PLAN_POSTS_V188 = Object.freeze({
   'nell-hartigan': { evening: [22.4, 38.4], night: [18.8, 38.6, 46, 53] },
   'milo-hartigan': { morning: [26.6, 48.6], noon: [46.4, 42.6], afternoon: [43.6, 46], evening: [24, 38.8] }
 });
+/** Same hours, for those who work or eat inside one of the five interiors: [place, x, z] or [place, x, z, x2] in the side
+ * section (51 px = 1 m). Whoever is inside is not in front of the door as well. */
+export const PORT_INTERIOR_POSTS_V188 = Object.freeze({
+  'adele-sarrazin': { noon: ['hall', 360, -8], evening: ['hall', 360, -8] },
+  'tomas-wren': { morning: ['warehouse', 360, -12], noon: ['hall', 420, -8] },
+  'lucia-ferro': { morning: ['infirmary', 510, -14], noon: ['infirmary', 760, -12], evening: ['hall', 420, -8], night: ['infirmary', 390, -14] },
+  'radek-novotny': { noon: ['hall', 480, -8], afternoon: ['warehouse', 420, -14], evening: ['hall', 480, -8] },
+  'ivo-santini': { noon: ['hall', 780, -8], evening: ['hall', 780, -8] },
+  'maren-holt': { noon: ['hall', 720, -8], evening: ['hall', 720, -8] },
+  'dalia-moreau': { morning: ['hall', 1010, -10], noon: ['hall', 1010, -10], afternoon: ['hall', 1010, -10], evening: ['hall', 1010, -10] },
+  'piotr-hale': { morning: ['processor', 420, -14, 540], noon: ['hall', 540, -8], afternoon: ['processor', 1090, -14], evening: ['hall', 540, -8] },
+  'elias-brandt': { noon: ['hall', 840, -8] },
+  'samuel-crane': { evening: ['shelter', 700, -14] },
+  'milo-hartigan': { noon: ['hall', 660, -8] }
+});
+export const portHasInteriorV188 = id => ['infirmary', 'hall', 'processor', 'warehouse', 'shelter'].includes(id);
 const EXTRA_WALKS = Object.freeze([[11, 38.6, 43, 50.8], [80, 50.4, 58, 41], [36, 30, 82, 30], [24, 55.6, 57, 53], [48, 26, 48, 60], [90, 53, 66, 53.4], [6, 49.6, 30, 53]]);
 const EXTRA_ART = ['asph-npc-docker', 'asph-npc-merchant', 'asph-npc-technician'];
 /** The people outside at this hour: the named ones at their posts, then passers-by as the port fills up. */
@@ -179,7 +195,7 @@ export function createPortPlanCrowdV188(view, grid) {
   const phase = portPhaseV188(view?.hour), crowd = [];
   const add = (entry, id, art, h, lamp = false) => { const [x, y, x2, y2] = entry, path = x2 === undefined ? null : findPortPathV188(grid, { x, y }, { x: x2, y: y2 });
     crowd.push({ id, art, h, x: path ? path[0].x : x, y: path ? path[0].y : y, path, at: 0, way: 1, wait: 1 + crowd.length * .6, facing: crowd.length % 2 ? 1 : -1, moving: false, phase: 0, lamp }); };
-  for (const entry of PORT_RESIDENTS_V188) { const post = PORT_PLAN_POSTS_V188[entry.id]?.[phase]; if (post) add(post, entry.id, entry.art, entry.h, phase === 'night' && post.length === 4); }
+  for (const entry of PORT_RESIDENTS_V188) { const post = !PORT_INTERIOR_POSTS_V188[entry.id]?.[phase] && PORT_PLAN_POSTS_V188[entry.id]?.[phase]; if (post) add(post, entry.id, entry.art, entry.h, phase === 'night' && post.length === 4); }
   const passers = phase === 'night' ? 0 : Math.min(EXTRA_WALKS.length, Math.floor((Number(view?.population) || 0) / (phase === 'evening' ? 8 : 4)));
   for (let i = 0; i < passers; i++) add(EXTRA_WALKS[i], null, EXTRA_ART[i % 3], [89, 87, 90][i % 3]);
   return crowd;
@@ -198,7 +214,7 @@ export function stepPortPlanCrowdV188(crowd, delta, marine = null) {
 
 // —— What the marine can do here ——
 export const PORT_PLAN_TEXT_V188 = Object.freeze({
-  title: t('PORT-MÉRIDIEN // LA COLONIE', 'PORT-MÉRIDIEN // THE COLONY'), room: t('La colonie', 'The colony'), enter: t('ENTRER DANS LA COLONIE', 'ENTER THE COLONY'), leave: t('REDESCENDRE AU QUAI', 'GO BACK DOWN TO THE QUAY'), look: t('REGARDER', 'LOOK AT'),
+  title: t('PORT-MÉRIDIEN // LA COLONIE', 'PORT-MÉRIDIEN // THE COLONY'), room: t('La colonie', 'The colony'), enter: t('ENTRER DANS LA COLONIE', 'ENTER THE COLONY'), leave: t('REDESCENDRE AU QUAI', 'GO BACK DOWN TO THE QUAY'), look: t('REGARDER', 'LOOK AT'), inside: t('ENTRER', 'ENTER'),
   idle: t('A/D W/S marcher · MAJ courir · E parler, regarder', 'A/D W/S walk · SHIFT run · E talk, look'), works: t('Chantier en cours', 'Work in progress'), level: t('Chantier', 'Site'), damaged: t('à rétablir', 'to be restored')
 });
 export const portPlanTextV188 = (key, language = 'fr') => PORT_PLAN_TEXT_V188[key]?.[L(language)] || '';
@@ -209,6 +225,7 @@ export function portPlanContactV188(marine, crowd, view, language = 'fr') {
   if (Math.abs(marine.x - PORT_PLAN_ENTRY_V188.x) < 3.6 && marine.y > PORT_PLAN_ENTRY_V188.y - .6) return { action: 'port-visit:quay', description: portPlanTextV188('leave', lang) };
   const door = PORT_BUILDINGS_V188.map(entry => ({ entry, at: portDoorV188(entry) })).filter(({ at }) => at && near(at, 1.5)).sort((a, b) => Math.hypot(a.at.x - marine.x, a.at.y - marine.y) - Math.hypot(b.at.x - marine.x, b.at.y - marine.y))[0];
   if (!door) return null;
+  if (portHasInteriorV188(door.entry.id)) return { action: `port-visit:inside:${door.entry.id}`, description: `${portPlanTextV188('inside', lang)} · ${door.entry.name[lang]}` };
   return door.entry.id === 'board' ? { action: 'port-visit:board', description: lang === 'en' ? 'READ THE SITE BOARD' : 'LIRE LE PANNEAU DES CHANTIERS' } : { action: `port-visit:building:${door.entry.id}`, description: `${portPlanTextV188('look', lang)} · ${door.entry.name[lang]}` };
 }
 /** The card of a building: what is seen there, then the state of its site. */
