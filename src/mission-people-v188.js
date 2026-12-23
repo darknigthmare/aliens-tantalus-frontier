@@ -48,6 +48,12 @@ export const MISSION_PEOPLE_V188 = F({
 /** Captain Tobiah Rask, in the return scenes of « La Saison des Reines ». */
 export const RASK_V188 = one(null, 0, WY, face('#c99f80', '#4a4038', 'short', { beard: '#5b5046' }));
 
+/** Grue's two salvagers and the three technicians the Tantalus sends, on Asphodèle station. */
+export const STATION_PEOPLE_V188 = F({
+  salvagers: F([one(null, 0, 'crucible-salvager-v188', face('#b98f6d', '#2c211a', 'short', { beard: '#3b2d23' })), one(null, 0, 'crucible-salvager-v188', face('#6b4735', '#17110e', 'bun'))]),
+  technicians: F([one(null, 0, TECH, face('#dcb497', '#6a4527', 'swept')), one(null, 0, TECH, face('#84594a', '#1a1310', 'long')), one(null, 0, TECH, face('#c9a07f', '#55524c', 'shaved', { beard: '#6b665e' }))])
+});
+
 const LEGS = F({ ...PLAYER_COLONIAL_LEG_DEFINITIONS_V129, ...PLAYER_COSTUME_LEG_DEFINITIONS_V165 });
 const W = 44, H = 92, ROOM = F({ w: 150, h: 128, foot: 118, density: 2 });
 const outfits = new Map(PLAYER_APPEARANCE_PRESETS_ALL_V165.map(preset => [preset.id, preset]));

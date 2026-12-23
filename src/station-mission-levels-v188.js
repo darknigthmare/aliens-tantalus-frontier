@@ -41,6 +41,7 @@
 //   the power routing (two feeds for three circuits), the seal countdown of S3;
 // - to define: final art of the placeholder slots (station-level-art-v188.js), voices of
 //   CASSIUS and Idris Kwan.
+import { drawMissionPersonV188, STATION_PEOPLE_V188 } from './mission-people-v188.js';
 import { stationLevelPlacesV188, stationS2RearPlacesV188 } from './station-level-places-v188.js';
 import { drawStationLevelSlotV188, STATION_LEVEL_REUSED_PNGS_V188 } from './station-level-art-v188.js';
 import { normalizeStationV188, stationGrueAtDockV188, recordStationS1SalvagersV188 } from './station-asphodele-v188.js';
@@ -989,9 +990,12 @@ export function withStationMissionLevelsV188(Base) {
       const level = this.stationLevelV188;
       if (!level || !ctx) return;
       const p = level.places, pr = level.progress, id = level.campaignId, loader = this.stationLoaderV188, { decks } = p;
+      const px = this.player ? this.player.x + this.player.w / 2 : 0, single = { salvagers: 'station-salvager', technicians: 'station-technician' };
+      // Each one has their own face; the shared figure only stands in while the pieces load.
+      const person = (group, i, x) => { if (!drawMissionPersonV188(ctx, STATION_PEOPLE_V188[group][i], { x, feetY: decks.low, facing: px < x ? -1 : 1, time: this.animationTime || 0, reduced: Boolean(this.accessibilityRuntime?.reducedMotion) })) drawStationLevelSlotV188(ctx, loader, single[group], x - 22, decks.low); };
       ctx.save();
       try {
-        if (id === 'station-s1' && pr.salvagers !== 'forced') for (let i = 0; i < 2; i++) drawStationLevelSlotV188(ctx, loader, 'station-salvager', p.salvagers.x - 22 + i * 48, decks.low);
+        if (id === 'station-s1' && pr.salvagers !== 'forced') for (let i = 0; i < 2; i++) person('salvagers', i, p.salvagers.x + i * 48);
         if (id === 'station-s3') {
           for (const egg of pr.eggs) drawStationLevelSlotV188(ctx, loader, 'station-xeno-egg', egg.x - 20, decks.low, { state: egg.state, burnt: egg.state === 'burnt' });
           if (!pr.tag) drawStationLevelSlotV188(ctx, loader, 'station-kessler-tag', p.tag.x - 10, decks.low);
@@ -999,9 +1003,9 @@ export function withStationMissionLevelsV188(Base) {
         if (id === 'station-s4') {
           const phase = this.stationPhaseIdV188();
           // S9-2: allied salvagers stand by the dock bulkhead from the hold on; Grue herself comes aboard with the team.
-          if (level.grue === 'ally' && (phase === 'hold' || pr.arrived)) for (let i = 0; i < 2; i++) drawStationLevelSlotV188(ctx, loader, 'station-salvager', p.grue.x - 22 + i * 48, decks.low);
+          if (level.grue === 'ally' && (phase === 'hold' || pr.arrived)) for (let i = 0; i < 2; i++) person('salvagers', i, p.grue.x + i * 48);
           if (pr.arrived) {
-            for (let i = 0; i < 3; i++) drawStationLevelSlotV188(ctx, loader, 'station-technician', p.arrival.x + 60 + i * 52, decks.low);
+            for (let i = 0; i < 3; i++) person('technicians', i, p.arrival.x + 82 + i * 52);
             if (level.grueAllied) drawStationLevelSlotV188(ctx, loader, 'station-grue', p.arrival.x + 230, decks.low);
             // S9-5: the volunteer colonists walk in from the collar behind the team (count from the save, at most six figures).
             for (const figure of this.stationVolunteerFiguresV188()) drawStationLevelSlotV188(ctx, loader, 'station-volunteer-colonist', figure.x - 22, decks.low, { index: figure.index });

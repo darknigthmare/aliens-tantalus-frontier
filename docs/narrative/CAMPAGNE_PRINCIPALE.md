@@ -3656,7 +3656,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Tenue Seegson (archive 002) | Okonedo | **[PRÉSENT]** V188 : tenue de travail de Sevastopol (`archive-persona-looks-v188.js`) |
 | Tenue de colon d'Hadley's Hope (archive 004) | Akintola, colons | **[PRÉSENT]** V188 : portée par Akintola et à l'Armurerie (adaptation originale, pas une copie) |
 | Tenue d'expédition W-Y | Viret, Rask | **[FAIT]** V188 (2026-12-23) : portable, et portée par Viret (missions 1.5 et « Le dernier message ») et par Rask (scènes de retour) ; `src/mission-people-v188.js` |
-| Tenue de récupérateur Crucible | Grue, récupérateurs | **[PARTIEL]** V188 : « Récupérateur du Crucible », portable, et portée par le foreur du camp et Dov Renner ; Grue garde sa planche |
+| Tenue de récupérateur Crucible | Grue, récupérateurs | **[PARTIEL]** V188 : « Récupérateur du Crucible », portable, et portée par le foreur du camp, Dov Renner et les deux récupérateurs de la station ; Grue garde sa planche |
 | Scaphandre HADAL | Nacre-7 | Art modulaire [PRÉSENT] dans le chapitre local Abysse Noir ; arc Nacre-7 proposé distinct |
 
 Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` compose des pièces séparées de la garde-robe et les reteint au moment du dessin (`src/player-outfit-dyes-v188.js`). Coupes et couleurs sont [PROPOSÉ]. « Tenue de bureau » (Asch, Halloran, Burke, l'avocat de Gateway) complète la série ; seize rencontres où l'on parlait à une borne montrent désormais la personne (`src/mission-people-v188.js`).

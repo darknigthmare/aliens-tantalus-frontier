@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { MISSION_PEOPLE_V188, RASK_V188, missionPersonOutfitV188, missionPeopleNowV188 } from '../src/mission-people-v188.js';
+import { STATION_PEOPLE_V188, MISSION_PEOPLE_V188, RASK_V188, missionPersonOutfitV188, missionPeopleNowV188 } from '../src/mission-people-v188.js';
 import { annexMissionSpecV188 } from '../src/annex-missions-v188.js';
 import { worldMissionSpecV188 } from '../src/world-missions-v188.js';
 import { CINEMATICS_V188 } from '../src/story-cinematics-v188.js';
@@ -61,4 +61,11 @@ test('the fourteen return scenes are painted, in both languages, without a produ
     assert.equal(new QueensSceneLoaderV188().draw(strict(), slot, 640, 280), true, `${slot}: a dark frame while loading`);
   }
   assert.doesNotMatch(readFileSync(new URL('src/queens-cinematics-v188.js', root), 'utf8'), /'PROVISOIRE|'PLACEHOLDER/);
+});
+
+test('on the station, each salvager and each technician has their own face and real work clothes', () => {
+  assert.deepEqual([STATION_PEOPLE_V188.salvagers.length, STATION_PEOPLE_V188.technicians.length], [2, 3]);
+  const people = [...STATION_PEOPLE_V188.salvagers, ...STATION_PEOPLE_V188.technicians];
+  assert.equal(new Set(people.map(person => JSON.stringify(person.look))).size, people.length);
+  for (const person of people) assert.ok(missionPersonOutfitV188(person), person.outfit);
 });

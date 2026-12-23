@@ -5374,7 +5374,7 @@ export const CIVILIAN_STANCE_SUCCESSORS_20261231 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: 'b38c8d68f0e0b83901c1d0f12c4bff69a8e21a5a879231f0c56fb827aac4b5b5',
-    currentSha256: 'dda07f0c3d0dec23ab0d61eae97a87784fa00a398f5ff9e86607a7e759901ded'
+    currentSha256: 'a3ddf5101af172fe39a36920dec57d0680c028e1bc8d2d6ccabb1dfc1afb9ef9'
   }),
   'package.json': Object.freeze({
     previousSha256: 'ead175ecb7505627154e3b212618e162c59dc4d1d01ebbd4f2b05079dc9ffb30',
