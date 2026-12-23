@@ -332,13 +332,38 @@ function stepContact(actor, state, side, scale, facing, crouching, staticAction)
     phase, swing, lift, recovering, recoveryProgress, support: 'ground', ...footFromSole(sole, scale, facing, angle) };
 }
 
+/** V188 body pose (weightless drift, walk against the wind): the complete upper
+ * body turns about its own belt before weapon, hips and legs are solved, so the
+ * drawn torso, the grip and the muzzle stay one frame. No length changes. */
+function tiltPlayerBodyV188(bodyRig, anatomical, tilt, facing) {
+  if (!(Math.abs(tilt) > 1e-6)) return bodyRig;
+  const m = bodyRig.matrix, B = transform(m, anatomical.waist), angle = facing * tilt, cos = Math.cos(angle), sin = Math.sin(angle);
+  const turn = p => point(B.x + cos * (p.x - B.x) - sin * (p.y - B.y), B.y + sin * (p.x - B.x) + cos * (p.y - B.y));
+  const origin = turn(point(m.e, m.f)), matrix = { a: cos * m.a - sin * m.b, b: sin * m.a + cos * m.b,
+    c: cos * m.c - sin * m.d, d: sin * m.c + cos * m.d, e: origin.x, f: origin.y };
+  const shoulders = { near: turn(bodyRig.shoulders.near), far: turn(bodyRig.shoulders.far) };
+  return { ...bodyRig, matrix, shoulders,
+    torsoAxisV160: getPlayerTorsoAxisV160(matrix, anatomical, facing) || bodyRig.torsoAxisV160,
+    neutralGrip: validPoint(bodyRig.neutralGrip) ? turn(bodyRig.neutralGrip) : bodyRig.neutralGrip,
+    // The eyes stay on the way ahead: the neck gives most of the angle back.
+    modularAnchorsV127: { ...anatomical, headAngle: finite(anatomical.headAngle) - tilt * .72 } };
+}
+/** A free leg from its joint angles (trunk frame, forward positive), toes pointed. */
+function floatFootV188(hip, pose, side, scale, facing) {
+  const thigh = pose[side] - pose.tilt, shin = thigh - pose[`${side}Knee`];
+  const knee = point(hip.x + facing * Math.sin(thigh) * C.upperLeg * scale, hip.y + Math.cos(thigh) * C.upperLeg * scale);
+  const ankle = point(knee.x + facing * Math.sin(shin) * C.lowerLeg * scale, knee.y + Math.cos(shin) * C.lowerLeg * scale);
+  const foot = footFromSole(point(0, 0), scale, facing, clamp(-shin + .42, -.4, 1.75)), dx = ankle.x - foot.ankle.x, dy = ankle.y - foot.ankle.y;
+  return Object.fromEntries(['ankle', 'sole', 'heel', 'toe'].map(key => [key, point(foot[key].x + dx, foot[key].y + dy)]));
+}
+
 /** Decorate an already selected V125/V127 body. A support-owned rigid weight
  * transfer moves its complete upper body and authoritative weapon together;
  * appearance choices never alter that geometry, bones, feet or collision.
  * Transit V128 keeps its own ladder, casualty and revival contacts. */
 export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = actor?.appearanceV126,
   images = null, locomotionState = null, legDefinitions = {}, groundSupport = null, motionState = null,
-  postureState = null } = {}) {
+  postureState = null, bodyPose = null } = {}) {
   // Weapon resolution and drawing both call this decorator. Always solve from
   // the same immutable native frame; a second draw cannot apply the weight
   // transfer again or gradually move the thorax away from its own legs.
@@ -358,10 +383,13 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // gait, sole targets, bone lengths and collision continue to own support.
   const hadalPelvis = bodyRig.hadalPresentationV188?.preserveContacts === false
     && validPoint(bodyRig.hadalPresentationV188.pelvis) ? bodyRig.hadalPresentationV188.pelvis : null;
-  const grounded = actor.grounded === true;
+  const grounded = actor.grounded === true, nativeRig = bodyRig;
+  const pose = bodyPose?.schema === 188 && !bodyRig.hadalPresentationV188 && (bodyPose.kind === 'float') !== grounded ? bodyPose : null;
+  if (pose) bodyRig = tiltPlayerBodyV188(bodyRig, anatomical, finite(pose.tilt), f);
   const waist = transform(bodyRig.matrix, anatomical.waist);
   const crouching = Boolean(bodyRig.crouching || bodyRig.stance === 'working-kneel');
-  const staticAction = Boolean(bodyRig.actionV127 && !bodyRig.moving);
+  // V188 held gestures stand on both boots: the ordinary supported pelvis, not the hip line of the aiming picture.
+  const staticAction = Boolean(bodyRig.actionV127 && !bodyRig.actionV127.standingV188 && !bodyRig.moving);
   const state = locomotionState?.schema === 129 && Number.isFinite(locomotionState.cycles)
     && C[locomotionState.gait] ? locomotionState : fallbackState(actor, bodyRig);
   const motionEnvelope = humanMotionEnvelopeV136(state, state.stride);
@@ -378,6 +406,11 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   const postureFeet = samplePlayerPostureFeetV188(postureState, bodyRig);
   const hips = { near: point(waist.x + f * hipOffset.near * s + postureOffset.x, waist.y + hipDrop * s + postureOffset.y),
     far: point(waist.x + f * hipOffset.far * s + postureOffset.x, waist.y + hipDrop * s + postureOffset.y) };
+  if (pose?.kind === 'float') for (const side of ['near', 'far']) {
+    // The pelvis belongs to the turned trunk.
+    const x = f * hipOffset[side] * s, y = hipDrop * s, cos = Math.cos(f * pose.tilt), sin = Math.sin(f * pose.tilt);
+    hips[side] = point(waist.x + cos * x - sin * y + postureOffset.x, waist.y + sin * x + cos * y + postureOffset.y);
+  }
   if (grounded && !staticAction) {
     // Keep the articulated skeleton over its physical foot axis; the pelvis
     // panel still connects to the actual authored belt above it. Anatomical
@@ -410,7 +443,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // legs use it; the V129 feet (and the service pouch bound to that thigh)
   // stay as above, and nothing changes without an observed state.
   const motion = motionState?.schema === 188 ? motionState : null;
-  if (motion && !grounded && !bodyRig.actionV127) {
+  if (motion && !grounded && !bodyRig.actionV127 && pose?.kind !== 'float') {
     const extension = smooth((finite(actor.vy) + 80) / 240);
     const base = { extension,
       near: { forward: 12, clearance: mix(20, 3, extension), angle: mix(-.12, .04, extension) },
@@ -424,6 +457,10 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
       if (lowest > limit) foot = footFromSole(point(air[side].sole.x, air[side].sole.y - (lowest - limit)), s, f, air[side].angle);
       requestedFeet[side].airV188 = { ...foot, airSplitV188: air.split };
     }
+  }
+  if (pose?.kind === 'float') for (const side of ['near', 'far']) {
+    const foot = floatFootV188(hips[side], pose, side, s, f), lowest = Math.max(foot.heel.y, foot.toe.y, foot.sole.y) - floor + PLAYER_MOTION_V188.airborne.deckMargin * s;
+    requestedFeet[side].airV188 = lowest > 0 ? Object.fromEntries(Object.entries(foot).map(([key, p]) => [key, point(p.x, p.y - lowest)])) : foot;
   }
   // V188 secondary motion is opt-in: without an observed state (tests of the
   // V129 contract, reduced motion, previews) the legacy flat boots remain.
@@ -575,7 +612,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     stopRecoveryV165: state.stopRecoveryV165 ? { ...state.stopRecoveryV165,
       duration: C.stopRecoveryDurationV165, progress: clamp((state.time - state.stopRecoveryV165.startedAt) / C.stopRecoveryDurationV165),
       owner: 'single-observed-simulation-stop', collisionMoved: false } : null, legs, contacts };
-  const decorated = finalizeHadalPlayerBodyV188({ ...bodyRig, baseBodyRigV160: bodyRig, matrix: bodyMatrix,
+  const decorated = finalizeHadalPlayerBodyV188({ ...bodyRig, baseBodyRigV160: nativeRig, ...(pose ? { bodyPoseV188: pose.kind } : {}), matrix: bodyMatrix,
     torsoAxisV160: bodyRig.torsoAxisV160 || getPlayerTorsoAxisV160(bodyMatrix, anatomical, f),
     shoulders: bodyShoulders, neutralGrip: transfersWeight ? translated(bodyRig.neutralGrip) : bodyRig.neutralGrip,
     pouch: servicePouch,

@@ -9,6 +9,7 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexWaterV188, annexResultRecordV188 } from './annex-missions-v188.js';
 import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
+import { DECIPHER_RULES_V188 as READ, isDecipherHoldV188, isDecipherMapV188, decipherConfidenceV188, decipherMapConfidenceV188, decipherIndexV188 } from './decipher-v188.js';
 import { WEAPONS } from './weapons-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
@@ -67,7 +68,7 @@ export function withAnnexMissionsV188(Base) {
       // Its clothes too, never the player's own choices: a modular outfit of the catalogue, or the plain uniform.
       if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume)?.slots } };
       const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
-      if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity));
+      if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity || spec?.env.zero));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
       const setup = options.annexCampaignsV188 || {}, p = annexPlacesV188(this);
       const filterMax = setup.filters ? R.exposure.upgradedFilterSeconds : R.exposure.filterSeconds;
@@ -292,14 +293,19 @@ export function withAnnexMissionsV188(Base) {
       const m = this.annexMissionV188, holding = m.runtime.holding;
       if (!holding) return;
       const held = this.keys?.has('KeyE'), near = this.annexNearV188(this.player, holding.x, R.reach + 10);
+      // Deciphering (§16.1): once the general sense is read, letting go ends the reading at the confidence reached.
+      const reads = holding.step && isDecipherHoldV188(m.id, holding.step), readEntry = reads && this.annexPhaseV188().steps.find(item => item.key === holding.step);
+      const closeReading = () => { const index = decipherConfidenceV188(m.progress.holdProgress[holding.key]); m.progress.counts[`read-${holding.step}`] = index; m.runtime.holding = null; this.completeAnnexStepV188(readEntry, null, `${say(readEntry.message)} ${pick('Confiance', 'Confidence')} : ${index} %`.replace(' : ', pick(' : ', ': ')).replace(' %', pick(' %', '%'))); };
+      if (readEntry && (!held || !near) && (m.progress.holdProgress[holding.key] || 0) >= 1) { closeReading(); return; }
       if (!held && !near) { m.runtime.holding = null; return; }
       const hit = this.annexInterruptedV188();
       // Surgery (§18.5): a hit does not only pause the gesture, it starts it over.
       if (hit && holding.strict && m.progress.holdProgress[holding.key]) { m.progress.holdProgress[holding.key] = 0; this.annexSayV188(pick('Le geste a tremblé. On recommence.', 'The hand shook. Start again.'), 3); }
       holding.paused = !held || !near || hit;
       if (holding.paused) return;
-      const value = Math.min(1, (m.progress.holdProgress[holding.key] || 0) + dt / holding.seconds);
+      const value = Math.min(readEntry ? READ.longer : 1, (m.progress.holdProgress[holding.key] || 0) + dt / holding.seconds);
       m.progress.holdProgress[holding.key] = value;
+      if (readEntry) { if (value >= READ.longer) closeReading(); return; }
       if (value < 1) return;
       m.runtime.holding = null;
       if (holding.decon) { delete m.progress.holdProgress[holding.key]; this.annexDecontaminateV188(); return; }
@@ -507,7 +513,7 @@ export function withAnnexMissionsV188(Base) {
     updateAnnexDefenceV188(dt, entry) {
       const m = this.annexMissionV188, d = m.runtime.defence ||= { remaining: this.mireProtocolV188 === 'cold-chain' && m.spec.catalog.objective === 'capture a live organism' ? Math.max(PROTOCOLS.captureFloor, entry.seconds - PROTOCOLS.captureSeconds) : entry.seconds, x: m.places.at(entry.at), inside: false };
       d.inside = Math.abs(centre(this.player) - d.x) <= R.defendRadius && Math.abs(feet(this.player) - m.places.groundAt(d.x)) < 260;
-      if (d.inside && (d.remaining -= dt) <= 0) { m.runtime.defence = null; this.completeAnnexStepV188(entry); }
+      if (d.inside && (d.remaining -= dt) <= 0) { m.runtime.defence = null; if (isDecipherMapV188(m.id, entry.key)) m.progress.counts[`read-${entry.key}`] = decipherMapConfidenceV188(d.hits || 0); this.completeAnnexStepV188(entry); }
     }
     // —— Triage (§17.3) ——
     testAnnexPersonV188(id) {
@@ -531,6 +537,7 @@ export function withAnnexMissionsV188(Base) {
       if (this.annexLoaderV188(actor)) amount = Number(amount) * ANNEX_LOADER_V188.taken;
       const total = () => (Number(actor?.health) || 0) + (Number(actor?.armor) || 0), before = total(), result = super.damagePlayer(actor, amount, options), m = this.annexMissionV188;
       if (m && actor && total() < before) {
+        if (m.runtime.defence && (this.mission?.elapsed || 0) - m.lastHitAt > 1) m.runtime.defence.hits = (m.runtime.defence.hits || 0) + 1; // one blow, however many ticks
         m.lastHitAt = this.mission?.elapsed || 0;
         // Contact with a pathogen form also exposes (missions with decontamination posts).
         if (m.spec.env.decon && !m.spec.env.cold && actor === this.player && this.annexContactsV188().some(enemy => enemy.biology === 'pathogen' && Math.abs(centre(enemy) - centre(actor)) < 120)) m.progress.exposure = Math.min(100, m.progress.exposure + R.exposure.hit);
@@ -557,7 +564,7 @@ export function withAnnexMissionsV188(Base) {
       const percent = key => `${m.runtime.holding?.key === key && m.runtime.holding.paused ? pick('INTERROMPU ', 'INTERRUPTED ') : ''}${Math.round((pr.holdProgress[key] || 0) * 100)} %`;
       const add = (key, x, prompt, data, reach) => { if (this.annexNearV188(actor, x, reach)) list.push({ kind: 'annex-mission-v188', category: 'action', key, target: { x: x - 20, y: p.groundAt(x) - 60, w: 40, h: 60 }, distance: Math.abs(centre(actor) - x), prompt, hold: Boolean(data.seconds), data: { ...data, key, x } }); };
       if (open?.kind === 'look') add(open.key, p.at(open.at), say(open.label), { step: open });
-      if (open?.kind === 'hold') add(open.key, p.at(open.at), `${say(open.label)} · ${percent(open.key)}`, { step: open, seconds: open.seconds, strict: open.strict });
+      if (open?.kind === 'hold') add(open.key, p.at(open.at), isDecipherHoldV188(m.id, open.key) && pr.holdProgress[open.key] ? `${say(open.label)} · ${pick('CONFIANCE', 'CONFIDENCE')} ${decipherConfidenceV188(pr.holdProgress[open.key])} %${pr.holdProgress[open.key] >= 1 ? pick(' · LÂCHER POUR CONCLURE', ' · LET GO TO CONCLUDE') : ''}` : `${say(open.label)} · ${percent(open.key)}`, { step: open, seconds: open.seconds, strict: open.strict });
       if (open?.kind === 'choice') for (const option of open.options) add(`${open.key}:${option.value}`, p.at(option.at), say(option.label), { step: open, option });
       if (open?.kind === 'triage') for (const person of pr.queue) {
         if (person.state === 'waiting') add(`test:${person.id}`, person.x, `${pick('TESTER', 'TEST')} · ${percent(`test:${person.id}`)}`, { person: person.id, seconds: R.triage.seconds }, 60);
@@ -605,14 +612,14 @@ export function withAnnexMissionsV188(Base) {
     }
     annexMissionResultV188() {
       const m = this.annexMissionV188;
-      return m ? Object.freeze({ campaignId: m.id, replay: m.replay, finished: m.finished, treatmentsLeft: m.treatments, record: annexResultRecordV188(m.progress) }) : null;
+      return m ? Object.freeze({ campaignId: m.id, replay: m.replay, finished: m.finished, treatmentsLeft: m.treatments, record: { ...annexResultRecordV188(m.progress), ...(decipherIndexV188(m.id, m.progress.counts) === null ? {} : { confidence: decipherIndexV188(m.id, m.progress.counts) }) } }) : null;
     }
     annexHudLinesV188() {
       const m = this.annexMissionV188, pr = m.progress, open = this.annexOpenStepV188(), lines = [];
       if (m.runtime.boss?.alive) lines.push(`${say(open?.label)} · ${Math.max(1, Math.round(m.runtime.boss.health / m.runtime.boss.maxHealth * 100))} %`);
       if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : m.spec.env.hunter.repel ? pick('ELLE NE MEURT PAS · TIREZ POUR LA FAIRE RECULER', 'IT WILL NOT DIE · FIRE TO DRIVE IT BACK') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
       const d = m.runtime.defence;
-      if (d) lines.push(d.inside ? `${pick('TENIR', 'HOLD')} ${Math.ceil(d.remaining)} s` : pick('REVENEZ DANS LA ZONE À TENIR', 'GET BACK TO THE ZONE'));
+      if (d) lines.push(d.inside ? `${pick('TENIR', 'HOLD')} ${Math.ceil(d.remaining)} s${isDecipherMapV188(m.id, open?.key) ? ` · ${pick('LECTURE', 'READING')} ${decipherMapConfidenceV188(d.hits || 0)} %` : ''}` : pick('REVENEZ DANS LA ZONE À TENIR', 'GET BACK TO THE ZONE'));
       const specimen = this.annexSpecimenV188();
       if (specimen) lines.push(specimen.annexV188.weak ? pick('À BOUT · APPROCHEZ, MAINTENEZ E', 'SPENT · CLOSE IN, HOLD E') : `${pick('AFFAIBLIR SANS TUER', 'WEAKEN, DO NOT KILL')} · ${Math.round(specimen.health / specimen.maxHealth * 100)} %`);
       if (open?.kind === 'clear') lines.push(`${open.live ? pick('CAPTURÉS', 'CAPTURED') : open.stopOnly ? pick('UNITÉS ARRÊTÉES', 'UNITS STOPPED') : pick('CONTACTS', 'CONTACTS')} ${pr.counts[open.key] || 0}/${open.count}`);
@@ -626,6 +633,7 @@ export function withAnnexMissionsV188(Base) {
       if (m.spec.env.model) lines.push(`${pick('FIDÉLITÉ DU MODÈLE', 'MODEL FIDELITY')} ${this.annexModelGapV188() ? 41 : 93} %`);
       if (m.spec.env.unarmed && !m.spec.env.persona) lines.push(pick('SANS ARME', 'UNARMED'));
       if (m.spec.env.gravity) lines.push(`${pick('GRAVITÉ', 'GRAVITY')} ${Math.round(annexGravityV188(m.spec) * 100)} %`);
+      if (this.zeroStateLineV188?.()) lines.push(this.zeroStateLineV188());
       if (!lines.length || (open && !['clear', 'escort', 'triage', 'defend', 'boss'].includes(open.kind) && lines.length < 3)) lines.unshift(this.annexMissingV188() || pick('RETOUR AU DROPSHIP', 'BACK TO THE DROPSHIP'));
       if (pr.critical !== null) lines.unshift(`${pick('SEUIL ATTEINT · TRAITEMENT DANS', 'THRESHOLD · TREATMENT WITHIN')} ${Math.ceil(pr.critical)} s`);
       return lines;

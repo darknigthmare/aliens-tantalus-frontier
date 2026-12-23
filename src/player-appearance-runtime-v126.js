@@ -177,7 +177,7 @@ export function withPlayerAppearanceV126(Base) {
       const registered = adaptHadalPlayerBodyV188(base, { context });
       return resolvePlayerLocomotionRigV129({ actor, bodyRig: registered, appearance: actor?.appearanceV126,
         images: this.images, locomotionState: actor?.playerLocomotionStateV129,
-        motionState: actor?.playerMotionStateV188, postureState: actor?.playerPostureStateV188,
+        motionState: actor?.playerMotionStateV188, postureState: actor?.playerPostureStateV188, bodyPose: actor?.bodyPoseV188,
         legDefinitions: this.playerAppearanceLegDefinitionsV188(context),
         groundSupport: playerAppearanceGroundSupportV129(actor,
           [...(this.platforms || []), ...(this.walls || []), ...(this.covers || []),

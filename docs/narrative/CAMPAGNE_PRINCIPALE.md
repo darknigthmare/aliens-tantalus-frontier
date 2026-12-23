@@ -3356,7 +3356,7 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 | 1.1 Camp de Grue | Camp sur astéroïde, hublot avec l'épave **[À CRÉER]** | Survivants Crucible **[À CRÉER]** | — | — | — |
 | 1.2 La brèche | Couloirs en croissant, corps de récupérateurs **[À CRÉER]** | — | Déplacement en gravité faible **[À CRÉER]** | Poussière en suspension **[À CRÉER]** | Gravité faible **[À CRÉER]** |
 | 1.3 Baie aux ampoules | Baie, ampoules **[À CRÉER]** | Récupérateur contaminé, forme pâle **[PRÉSENT]** (néomorphe) | Transformation d'un humain **[À CRÉER]** | Liquide noir qui se répand **[À CRÉER]** | Éviter de briser (collision) **[À CRÉER]** |
-| 1.4 Siège du pilote | Siège colossal, pilote fossilisé **[À CRÉER]** | DAVID-8R **[PRÉSENT]** | DAVID touchant la console **[À CRÉER]** | Carte stellaire projetée **[À CRÉER]** | Déchiffrage avec indice de confiance **[À CRÉER]** |
+| 1.4 Siège du pilote | Siège colossal, pilote fossilisé **[À CRÉER]** | DAVID-8R **[PRÉSENT]** | DAVID touchant la console **[À CRÉER]** | Carte stellaire projetée **[À CRÉER]** | Déchiffrage avec indice de confiance **[PRÉSENT]** |
 | 1.5 Expédition Viret | Caisses de prélèvement **[À CRÉER]** | Viret, techniciens W-Y **[À CRÉER]** | — | Contamination qui gagne **[À CRÉER]** | Escorte **[CODE]** |
 | 2.1-2.5 Pangaea | Canopée, marais, falaises, monolithe **[À CRÉER]** ; fond `planet-exterior` **[PRÉSENT]** | Faune géante, castes Sauria, Porte-Ruche Colosse **[DETTE]** (`dedicated-dinosaur-and-sauria-art`, `complete-prehistoric-corpus`) | Troupeau en mouvement **[DETTE]** | Pathogène sur la végétation **[À CRÉER]** | Nids, hôtes sains, boss **[CODE]** (chapitre) ; guidage de troupeau **[À CRÉER]** |
 | 3.1 Le dôme | Dôme sous la neige **[À CRÉER]** | — | Ouverture du dôme **[À CRÉER]** | Neige **[À CRÉER]** | — |
@@ -3687,19 +3687,19 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Animation | Utilisée dans | Statut |
 | --- | --- | --- |
-| Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [À CRÉER] |
+| Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Ennemis et escouade ne flottent pas |
 | Nage en scaphandre | Nacre-7 | [DETTE] ; nage simple [CODE] |
 | Brancardage à deux | Colonie, *Clémence* | [À CRÉER] |
-| Portage d'un blessé, d'une tête synthétique | Plusieurs | [CODE] (`carry`) ; poses dédiées [À CRÉER] |
+| Portage d'un blessé, d'une tête synthétique | Plusieurs | [EXISTANT] V188 : blessé porté en travers des épaules ; tête synthétique [À CRÉER] |
 | Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [PARTIEL] V188 : geste d'outil commun ; pose dédiée [À CRÉER] (planche d'outil présente) |
-| Manœuvre de vanne, de levier lourd | Campagne 4, archive 006 | [À CRÉER] |
-| Test biologique (scanner tenu) | Campagnes 4, C3 | [À CRÉER] (planche `pathogen-scanner` présente) |
+| Manœuvre de vanne, de levier lourd, soudure | Campagne 4, archive 006 | [EXISTANT] V188 (`body-effort-v188.js`), formes [PROPOSÉ] |
+| Test biologique (scanner tenu) | Campagnes 4, C3 | [EXISTANT] V188 (`body-effort-v188.js`) |
 | Chirurgie d'urgence (retrait d'embryon) | Campagne 5 | [À CRÉER] |
-| Marche contre le vent | Archive 004 | [À CRÉER] |
+| Marche contre le vent | Archive 004 | [EXISTANT] V188 : corps penché, pas plus courts, en extérieur par vent fort |
 | Poses assises et au poste (équipage) | Quêtes du Tantalus | [À CRÉER] |
 | Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [À CRÉER] |
 | Civils escortés : suivre, s'arrêter, paniquer | Colonie, MIRE | [À CRÉER] |
-| Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [À CRÉER] pour chaque personnage utilisé en 2.5D |
+| Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [PARTIEL] V188 : déplacement fait, silhouettes de profil ; planches de face et de dos [À CRÉER] |
 
 ### 38.11 VFX — manques
 
@@ -3731,12 +3731,12 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | État de campagne `storyCampaign` (drapeaux `story-*`, dossier QZ17) | [EXISTANT] V188 (`story-campaign-v188.js`, `story-dossier-v188.js`) |
 | Gestion de colonie (chantiers, population, paliers, événements) | [EXISTANT] V188 (`colony-reconstruction-v188.js`, `colony-life-v188.js`) |
 | Second hub Asphodèle (navigation, modules, PNJ) | [EXISTANT] V188 (`asphodele-hub-v188.js`) ; art partiel |
-| Vue plan au sol 2.5D (§40) | [À CRÉER] |
+| Vue plan au sol 2.5D (§40) | [PARTIEL] V188 : V3 de Port-Méridien (spec 026) ; V2 [À CRÉER] |
 | Voyage galactique avec temps et carburant | [EXISTANT] V188 (`galaxy-travel-v188.js`, `voyage-v188.js`) |
 | Archives MIRE en sauvegarde isolée, protocoles | [EXISTANT] V188 (`world-archive-v188.js`, `mire-protocols-v188.js`) |
-| Gravité faible, apesanteur | [PARTIEL] V188 : gravité faible dans 11 missions, jusqu'au saut flottant ; pas d'apesanteur totale |
-| Accès aux systèmes avec indice de confiance | [À CRÉER] |
-| Contamination, traitement, transformation d'un Marine | [À CRÉER] |
+| Gravité faible, apesanteur | [EXISTANT] V188 : gravité faible dans 11 missions, apesanteur totale dans trois ; valeurs [PROPOSÉ] |
+| Accès aux systèmes avec indice de confiance | [EXISTANT] V188 (`decipher-v188.js`) : fresques (rester pour mieux lire), carte du pilote (chaque coup reçu fait perdre des signes) ; indice gardé et dit au débriefing. Valeurs [PROPOSÉ] |
+| Contamination, traitement, transformation d'un Marine | [EXISTANT] V188 (`pathogen-v188.js`) |
 | Test biologique avec incertitude | [PARTIEL] V188 : file de tri de `site-pallas` et de *Fièvre noire* |
 | Capture d'organisme vivant | [EXISTANT] V188 (spec 022) : affaiblir sans tuer, puis perche et cage, dans `builders-l-capture` ; chef de `queens-a-echantillon` par la règle générale |
 | Commande d'arrêt synthétique | [EXISTANT] V188 : missions du Chœur, archives et suites (`stepAnnexStopV188`) |

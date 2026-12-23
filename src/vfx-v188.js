@@ -75,7 +75,7 @@ export function addVfxDecalV188(pool, x, y, width = 18, slot = 'acid-burn') {
 }
 
 /** Advances particles and decals. `onLand(p)` is called once for a landing particle (acid). */
-export function stepVfxPoolV188(pool, dt, { onLand = null, onDecalSmoke = null } = {}) {
+export function stepVfxPoolV188(pool, dt, { onLand = null, onDecalSmoke = null, gravity = 1 } = {}) {
   if (!pool || !(dt > 0)) return;
   if (pool.freeze > 0) { pool.freeze = Math.max(0, pool.freeze - dt); return; } // presentation hit-stop
   const items = pool.items;
@@ -84,7 +84,7 @@ export function stepVfxPoolV188(pool, dt, { onLand = null, onDecalSmoke = null }
     p.age += dt;
     let dead = p.age >= p.life;
     if (!dead) {
-      p.vy += def.gravity * dt;
+      p.vy += def.gravity * gravity * dt;
       if (def.drag) { const k = Math.max(0, 1 - def.drag * dt); p.vx *= k; p.vy *= def.gravity ? 1 : k; }
       p.x += p.vx * dt; p.y += p.vy * dt;
       if (def.oriented && (p.vx || p.vy) && p.kind !== 'muzzle-star' && p.kind !== 'muzzle-flame') p.angle = Math.atan2(p.vy, p.vx);
@@ -293,7 +293,7 @@ export function withVfxV188(Base) {
       const result = super.update(delta);
       if (!this.vfxV188Enabled || !this.vfxV188 || !this.running || this.paused || !(delta > 0)) return result;
       const dt = Math.min(VFX_V188.maxStep, delta), reduced = this.vfxReducedV188();
-      stepVfxPoolV188(this.vfxV188, dt, {
+      stepVfxPoolV188(this.vfxV188, dt, { gravity: this.sceneWeightlessV188?.() ? 0 : 1, // nothing falls where nothing weighs
         onLand: p => { addVfxDecalV188(this.vfxV188, p.x, p.y, 10 + p.size * 3, p.kind === 'synthetic' ? 'synthetic-pool' : 'acid-burn'); },
         onDecalSmoke: d => { if (!reduced || d.seed % 2) this.vfxEmitV188('acid-smoke', d.x + (this.vfxRandomV188() - .5) * d.w * .6, d.y - 2, { angle: -Math.PI / 2, spread: .5, speed: 24, life: .9, size: 5 }); }
       });

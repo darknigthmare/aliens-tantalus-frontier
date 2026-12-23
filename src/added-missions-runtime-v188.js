@@ -368,11 +368,12 @@ export function withAddedMissionsV188(Base) {
     addedGravityV188(actor = this.player) {
       const m = this.addedMissionV188;
       if (!m?.spec.gravity || !actor) return 1;
+      if (this.weightlessV188?.(actor)) return 0; // the hub itself: zero-gravity-v188.js moves the body
       return addedGravityAtV188(m.spec, (centre(actor) - m.places.x0) / Math.max(1, m.places.x1 - m.places.x0));
     }
     updatePlayer(player, delta, controls) {
       const g = this.addedMissionV188 ? this.addedGravityV188(player) : 1;
-      if (!(g < 1) || !player) return super.updatePlayer(player, delta, controls);
+      if (!(g < 1) || !player || g === 0) return super.updatePlayer(player, delta, controls);
       const x0 = player.x, result = super.updatePlayer(player, delta, controls), dt = Math.max(0, Number(delta) || 0);
       if (!player.grounded) { const lift = (1 - g) * R.gravity.standard * dt; player.vy -= lift; player.y -= lift * dt / 2; }
       const speed = 1 - (1 - R.gravity.speedAtMinimum) * (1 - g) / (1 - R.gravity.minimum);
@@ -614,7 +615,7 @@ export function withAddedMissionsV188(Base) {
     }
     addedHudLinesV188() {
       const m = this.addedMissionV188, pr = m.progress, ph = this.addedPhaseV188(), en = lang() === 'en', lines = [];
-      if (m.spec.gravity) lines.push(`${en ? 'GRAVITY' : 'GRAVITÉ'} ${Math.round(this.addedGravityV188() * 100)} %`);
+      if (m.spec.gravity) lines.push(this.zeroStateLineV188?.() || `${en ? 'GRAVITY' : 'GRAVITÉ'} ${Math.round(this.addedGravityV188() * 100)} %`);
       if (ph?.observation && !pr.spotted) lines.push(`${en ? 'DETECTION' : 'DÉTECTION'} ${Math.round(pr.detection)} %${this.player?.crouching ? '' : en ? ' · CROUCH (S)' : ' · S'.replace(' · S', ' · ACCROUPI (S)')}`);
       const defence = m.runtime.defence;
       if (defence) lines.push(`${en ? 'POWER BACK IN' : 'COURANT DANS'} ${Math.ceil(defence.remaining)} s · ${en ? 'STALLS' : 'ÉTALS'} ${pr.stalls.filter(s => s.integrity > 0).length}/${pr.stalls.length}`);

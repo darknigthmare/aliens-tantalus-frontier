@@ -2,6 +2,7 @@
 // mission locks, results and decisions, crises aboard, debriefs, endings, passengers taken on. Pure rules, no DOM.
 // Every campaign runs on the same rules; what differs is its data (annex-synth/builders/fever/bench-v188.js).
 // Additive save field: `annexCampaignsV188`. An older save simply has received no call. Values and lines: [PROPOSÉ].
+import { decipherDebriefV188 } from './decipher-v188.js';
 import { ANNEX_CAMPAIGNS_V188, annexMissionSpecV188 } from './annex-missions-v188.js';
 import { addColonyPopulationV188 } from './colony-missions-v188.js';
 import { mainCampaignCompleteV188, queensCampaignCompleteV188, queensConsequencesV188, queensStateV188 } from './side-campaign-queens-v188.js';
@@ -345,7 +346,7 @@ export function annexBeatV188(save, language = 'fr', { fuel = null, days = null 
       const listed = [...arc.order, ...def.missions.filter(entry => entry.arc === arc.arc && entry.giver).map(entry => entry.id)], due = listed.find(id => state.done.includes(id) && unseen(id));
       if (due) {
         const mission = annexMissionSpecV188(due), returned = mission?.returned || def.chapters[due]?.returned || null;
-        return out(def, 'scene', due, { art: mission?.art || def.art, cinematic: def.cinematics[due] || null, title: nameOf(def, due)[lang], text: returned?.[lang] || null });
+        return out(def, 'scene', due, { art: mission?.art || def.art, cinematic: def.cinematics[due] || null, title: nameOf(def, due)[lang], text: decipherDebriefV188(due, returned?.[lang] || null, state.records[due], lang) });
       }
       const choice = def.choices.find(entry => entry.arc === arc.arc && state.done.includes(entry.after) && wanted(entry, state) && !state.choices[entry.id]);
       if (choice) return out(def, 'choice', choice.id, { art: choice.art, cinematic: choice.cinematic || null, title: choice.title[lang], text: choice.text[lang], options: Object.entries(choice.options).map(([id, option]) => ({ id, label: option.label[lang] })) });
