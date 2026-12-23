@@ -29,6 +29,7 @@ import { KEY_ACTIONS_V188, defaultKeyBindingsV188, buildKeyTranslationV188 } fro
 import { createDefaultSave, getProcurementQuote, procureCatalogItem, canAfford } from '../src/save.js';
 import { WEAPON_SECONDARY_MODES_V188, SECONDARY_FIRE_WEAPON_IDS_V188, SECONDARY_FIRE_CODE_V188, SECONDARY_FIRE_GAMEPAD_BUTTON_V188,
   resolveSecondaryModeV188, SECONDARY_FIRE_LABEL_V188, SECONDARY_FIRE_STATUS_V188 } from '../src/weapon-secondary-fire-v188.js';
+import { placedMineSpecV188 } from '../src/placed-mines-v188.js';
 import { MissionGamepadInputV77 } from '../src/mission-input-v77.js';
 import { missionV136 } from './forge-native-host-v136.mjs';
 
@@ -171,6 +172,8 @@ test('thrown devices: only the eight declared rows get the thrown action; each t
       let frames = 0; while (total(actor) === before && frames++ < 240) { engine.fire(actor); engine.update(STEP); }
       engine.keys.delete('ShiftLeft');
       assert.equal(before - total(actor), 1, id + ' one device per throw');
+      // T409: the three mines are put down and wait for a hostile (verify-placed-mines-v188.mjs).
+      if (placedMineSpecV188(id)) { assert.equal(engine.weaponProjectilesV130.length, 0, id); assert.equal(messages.filter(event => event.type === 'mine-placed-v188').length, 1, id); continue; }
       run(engine, 240);
       const exploded = messages.filter(event => event.type === 'grenade-exploded-v130' && event.weaponId === id);
       assert.equal(exploded.length, 1, id + ' explodes once');
@@ -211,7 +214,7 @@ test('every lot-C weapon is playable in a mission: fires, spends exactly its sho
 
 test('secondary fire: the mode table cites its sources and keeps documented / proposed / to define apart', () => {
   assert.deepEqual(WEAPON_SECONDARY_MODES_V188.map(mode => mode.id), ['m41a-u1-30mm-pump', 'm41a2-avp2010-grenade', 'f90-sl40-grenade', 'draco-grenade',
-    'ripley-m240-flame', 'lot-d-pump-grenade', 'ripley-mark-2-flame', 'zx76-both-barrels', 'vp78-single-shot']);
+    'ripley-m240-flame', 'lot-d-pump-grenade', 'ripley-mark-2-flame', 'zx76-both-barrels', 'vp78-single-shot', 'm90-barrel-spin', 'm59b-auto-target']);
   for (const mode of WEAPON_SECONDARY_MODES_V188) {
     assert.ok(Object.isFrozen(mode) && mode.sources.every(url => /^https:\/\//.test(url)) && mode.documented.length && mode.proposed.length && mode.toDefine.length, mode.id);
     assert.ok(!/1:1/.test(JSON.stringify(mode)), mode.id);
@@ -224,7 +227,7 @@ test('secondary fire: the mode table cites its sources and keeps documented / pr
   assert.equal(resolveSecondaryModeV188('weapon-002-m41a2-pulse-rifle'), null);
   assert.equal(resolveSecondaryModeV188('weapon-262-hudson-pulse-rifle-legendary'), null);
   assert.deepEqual(SECONDARY_FIRE_WEAPON_IDS_V188.filter(id => !m41a.includes(id)), ['weapon-202-draco-double-burner', 'weapon-212-covenant-thales-f90-sl40',
-    'weapon-225-vp78-pistol', 'weapon-226-zx-76-shotgun', 'weapon-227-m41a-2-pulse-rifle', 'weapon-266-ripley-m41a-m240-combination',
+    'weapon-225-vp78-pistol', 'weapon-226-zx-76-shotgun', 'weapon-227-m41a-2-pulse-rifle', 'weapon-228-m59-b-smartgun', 'weapon-235-m-90-minigun', 'weapon-266-ripley-m41a-m240-combination',
     'weapon-308-harrington-automatic-rifle', 'weapon-310-m41-darnall-prototype', 'weapon-312-m41e-pulse-rifle', 'weapon-313-ripley-pulse-rifle-mark-2']);
   assert.equal(getArsenalProfileV188('weapon-001-m41a-pulse-rifle').fire.modes.includes('underbarrel-30mm-native-secondary-fire-v188'), true);
 });

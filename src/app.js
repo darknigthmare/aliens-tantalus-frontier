@@ -269,6 +269,7 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { COSTUME_LOCKER_PAIRS_V188, COSTUME_LOCKER_TEXT_V188, costumeCombinationNameV188, costumeTermV188, costumeTermsHtmlV188 } from './costume-locker-v188.js';
+import { SECONDARY_FIRE_PAIRS_V188 } from './weapon-secondary-fire-v188.js';
 import { PLACED_MINE_PAIRS_V188 } from './placed-mines-v188.js';
 import { FLARE_PAIRS_V188 } from './flares-v188.js';
 import { installAutoTranslationV185, registerCatalogPairsV188 } from './i18n-auto-v185.js';
@@ -1971,7 +1972,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),

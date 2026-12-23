@@ -28,14 +28,21 @@ import { M41A_UNDERBARREL_HOST_V174, M41A_UNDERBARREL_SOURCE_V174, createM41AUnd
 export const SECONDARY_FIRE_SCHEMA_V188 = 188;
 /** Default key of the `secondaryFire` action (the game listens for this code; the remap layer translates). */
 export const SECONDARY_FIRE_CODE_V188 = 'KeyN';
+/** Second operator (local co-op): the key right of the crouch key (Comma), left-stick press of the second gamepad. */
+export const SECONDARY_FIRE_COOP_CODE_V188 = 'Period';
 /** Standard-mapping gamepad button: left-stick press. It is also the speed-reload modifier of the opt-in
  * physical magazines pilot; while that pilot is on the button keeps that role only. */
 export const SECONDARY_FIRE_GAMEPAD_BUTTON_V188 = 10;
 export const SECONDARY_FIRE_LABEL_V188 = Object.freeze({ fr: 'TIR SEC.', en: 'ALT FIRE' });
 export const SECONDARY_FIRE_STATUS_V188 = Object.freeze({
   pump: Object.freeze({ fr: 'POMPE', en: 'PUMP' }), reload: Object.freeze({ fr: 'RECHARGE', en: 'RELOAD' }),
-  empty: Object.freeze({ fr: 'VIDE', en: 'EMPTY' }), ready: Object.freeze({ fr: 'PRÊT', en: 'READY' })
+  empty: Object.freeze({ fr: 'VIDE', en: 'EMPTY' }), ready: Object.freeze({ fr: 'PRÊT', en: 'READY' }),
+  on: Object.freeze({ fr: 'ACTIVE', en: 'ON' }), off: Object.freeze({ fr: 'COUPÉE', en: 'OFF' })
 });
+export const SECONDARY_FIRE_PAIRS_V188 = Object.freeze([
+  ['Tir secondaire : touche N pour J1, touche point pour J2. R recharge le lance-grenades quand le chargeur du fusil est plein.',
+    'Secondary fire: N key for P1, full stop key for P2. R reloads the grenade launcher when the rifle magazine is full.']
+]);
 const freeze = value => {
   if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
   for (const child of Object.values(value)) freeze(child);
@@ -100,8 +107,19 @@ export const WEAPON_SECONDARY_MODES_V188 = freeze([
   { id: 'vp78-single-shot', hosts: ['weapon-225-vp78-pistol'], kind: 'primary-volley', rounds: 1, recovery: 0.22, cue: null,
     label: { fr: 'COUP/COUP', en: 'SINGLE' }, sources: [AVP2010],
     documented: ['coup par coup ou rafale de trois (liste AvPGalaxy d’Aliens vs Predator 2010)'],
-    proposed: ['un coup du chargeur principal par pression', 'récupération 0,22 s'], toDefine: ['sélecteur de tir du jeu d’origine'] }
+    proposed: ['un coup du chargeur principal par pression', 'récupération 0,22 s'], toDefine: ['sélecteur de tir du jeu d’origine'] },
+  // T404: two documented modes that spend no round of their own.
+  { id: 'm90-barrel-spin', hosts: ['weapon-235-m-90-minigun'], kind: 'barrel-spin', warm: 0.3, noise: 320, noiseEvery: 0.5, cue: null,
+    label: { fr: 'ROTATION', en: 'SPIN' }, task: 'T404', sources: ['https://www.avpgalaxy.net/games/avp2/marine-weapons/'],
+    documented: ['en tir secondaire, les canons tournent à vide et le tir principal part sans délai (liste AvPGalaxy d’Aliens versus Predator 2)'],
+    proposed: ['touche maintenue', 'bruit de 320 px toutes les 0,5 s'], toDefine: ['durée réelle de mise en rotation (« quelques secondes » dans la liste, 0,22 s ici)'] },
+  { id: 'm59b-auto-target', hosts: ['weapon-228-m59-b-smartgun'], kind: 'auto-target', range: 620, half: 30, cue: 'tracker-near',
+    label: { fr: 'VISÉE AUTO', en: 'AUTO-AIM' }, task: 'T404', sources: [AVP2010],
+    documented: ['tir à visée automatique ou tir libre (liste AvPGalaxy d’Aliens vs Predator 2010)'],
+    proposed: ['une pression bascule d’un mode à l’autre, tir libre au départ', 'suivi à 30° de part et d’autre de l’arme, 620 px', 'agit pendant le tir ou la visée'],
+    toDefine: ['suivi et cadence du jeu d’origine'] }
 ]);
+const FEEDLESS = new Set(['primary-volley', 'barrel-spin', 'auto-target']);
 const modesById = new Map(WEAPON_SECONDARY_MODES_V188.map(mode => [mode.id, mode]));
 const modeByWeapon = new Map();
 for (const weapon of WEAPONS) {
@@ -119,7 +137,7 @@ export const getSecondaryModeV188 = id => modesById.get(id) || null;
 
 // —— Feed (own counter). V174 contract for the M41A, generic tube/tank otherwise ——
 function createFeed(mode, role, weaponId, loaded = mode.capacity, reserve = mode.startReserve) {
-  if (mode.kind === 'primary-volley') return null;
+  if (FEEDLESS.has(mode.kind)) return null;
   if (!whole(loaded) || !whole(reserve) || loaded > mode.capacity || reserve > mode.maxReserve) return null;
   if (mode.engine === 'v174') {
     const state = createM41AUnderbarrelV174({ ownerId: role, weaponInstanceId: role + ':' + weaponId, capacity: mode.capacity,
@@ -186,7 +204,7 @@ function captureFeed(feed) {
 }
 /** Refuses anything outside the mode's own bounds: a tampered counter never restores. */
 function restoreFeed(raw, mode, role, weaponId) {
-  if (!raw || typeof raw !== 'object' || mode.kind === 'primary-volley') return null;
+  if (!raw || typeof raw !== 'object' || FEEDLESS.has(mode.kind)) return null;
   if (mode.engine === 'v174') {
     if (raw.engine !== 'v174') return null;
     const state = restoreM41AUnderbarrelV174(raw.v174, { ownerId: role, instanceId: role + ':' + weaponId });
@@ -217,31 +235,35 @@ export function withSecondaryFireV188(Base) {
       this.secondaryFireEnabledV188 = options.secondaryFireV188 !== false;
       this.secondaryProjectilesV188 = []; this.secondarySerialV188 = 0;
       this.secondaryStatsV188 = { requests: 0, shots: 0, grenades: 0, streams: 0, volleys: 0, pumps: 0, reloads: 0, interrupted: 0, explosions: 0, resupplied: 0 };
-      this.secondaryHeldPrevV188 = false; this.secondaryAvailabilityV188 = null;
-      if (this.player) delete this.player.secondaryFireV188;
+      this.secondaryHeldPrevV188 = false; this.secondaryHeldPrevCoopV188 = false; this.secondaryAvailabilityV188 = null;
+      for (const actor of [this.player, this.coop]) if (actor) delete actor.secondaryFireV188;
       const result = super.start(options);
-      this.syncSecondaryFireV188(this.player);
+      this.syncSecondaryFireV188(this.player); this.syncSecondaryFireV188(this.coop);
       return result;
     }
 
-    /** The secondary mode of the primary weapon the player holds, or null (the player only: see the completion doc). */
+    /** The two operators have a secondary fire, each with its own feed; AI squad mates do not. */
+    secondaryRoleV188(actor) { return actor && actor === this.player ? 'player' : actor && actor === this.coop && this.coopEnabled ? 'coop' : null; }
+
+    /** The secondary mode of the primary weapon the operator holds, or null. */
     secondaryModeForV188(actor = this.player) {
-      if (!this.secondaryFireEnabledV188 || !actor || actor !== this.player || actor.inVehicle || actor.weaponMode !== 'rifle'
-        || this.neuro?.active) return null;
+      if (!this.secondaryFireEnabledV188 || !this.secondaryRoleV188(actor) || actor.inVehicle || actor.weaponMode !== 'rifle'
+        || this.neuro?.active && actor === this.player) return null;
       return resolveSecondaryModeV188(this.reloadWeaponV77?.(actor));
     }
 
     /** Keep the record on the weapon held; a different primary drops it. Never creates rounds on a kept record. */
     syncSecondaryFireV188(actor = this.player) {
-      if (!actor || actor !== this.player) return null;
+      const role = this.secondaryRoleV188(actor);
+      if (!role) return null;
       const mode = this.secondaryModeForV188(actor), weaponId = mode ? this.reloadWeaponV77(actor)?.id || this.reloadWeaponV77(actor) : null;
       const record = actor.secondaryFireV188;
       if (!mode) {
-        if (record && actor.weaponMode === 'rifle' && !actor.inVehicle && !this.neuro?.active) delete actor.secondaryFireV188;
+        if (record && actor.weaponMode === 'rifle' && !actor.inVehicle && !(this.neuro?.active && role === 'player')) delete actor.secondaryFireV188;
         return null;
       }
       if (record && record.weaponId === weaponId && record.modeId === mode.id) return record;
-      actor.secondaryFireV188 = { schema: 188, weaponId, modeId: mode.id, feed: createFeed(mode, 'player', weaponId),
+      actor.secondaryFireV188 = { schema: 188, weaponId, modeId: mode.id, feed: createFeed(mode, role, weaponId),
         cooldown: 0, pumpDue: null, reload: null };
       return actor.secondaryFireV188;
     }
@@ -262,6 +284,8 @@ export function withSecondaryFireV188(Base) {
       if (!record || !this.secondaryAllowedV188(actor)) return false;
       this.secondaryStatsV188.requests++;
       if (mode.kind === 'primary-volley') return edge ? this.fireSecondaryVolleyV188(actor, mode, record) : false;
+      if (mode.kind === 'barrel-spin') return this.spinSecondaryBarrelV188(actor, mode, record);
+      if (mode.kind === 'auto-target') return edge ? this.toggleAutoTargetV188(actor, mode, record) : false;
       const feed = record.feed;
       if (!feed || record.cooldown > 1e-9) return false;
       if (pendingOf(feed)) return false;
@@ -269,6 +293,48 @@ export function withSecondaryFireV188(Base) {
       if (pumpOwed(feed)) return false;
       if (mode.kind === 'grenade') return edge ? this.fireSecondaryGrenadeV188(actor, mode, record) : false;
       return this.fireSecondaryStreamV188(actor, mode, record);
+    }
+
+    /** M-90: the barrels turn without firing; the V131 rotary profile then skips its spin-up. */
+    spinSecondaryBarrelV188(actor, mode, record) {
+      const profile = resolveWeaponActionProfileV131(record.weaponId), thermal = profile?.kind === 'rotary' && this.thermalWeaponV131?.(actor, profile);
+      if (!thermal || thermal.overheated || !(actor.ammo > 0)) return false;
+      thermal.warm = Math.max(finite(thermal.warm), mode.warm);
+      if (record.cooldown <= 1e-9) { record.cooldown = mode.noiseEvery; this.emitEnemyNoiseV130?.(actor, mode.noise, 'rotary'); }
+      return true;
+    }
+    secondarySpinningV188(actor, record) {
+      const profile = resolveWeaponActionProfileV131(record.weaponId);
+      return finite(profile && this.weaponThermalV131?.get(actor)?.get(profile.weaponId)?.warm) > 0;
+    }
+
+    toggleAutoTargetV188(actor, mode, record) {
+      record.auto = !record.auto;
+      if (mode.cue) this.audio?.cue?.(mode.cue);
+      this.onEvent?.({ type: 'secondary-auto-target-v188', weaponId: record.weaponId, active: record.auto });
+      return true;
+    }
+    /** Smartgun, auto-targeting on: while firing or aiming the weapon follows the nearest visible hostile near its line. */
+    resolvePlayerCombatAimV83(actor = this.player) {
+      const aim = super.resolvePlayerCombatAimV83(actor), record = actor?.secondaryFireV188;
+      if (!record?.auto || !aim || !this.running) return aim;
+      const mode = this.secondaryModeForV188(actor);
+      if (mode?.kind !== 'auto-target' || mode.id !== record.modeId || actor.climbing || actor.reloading
+        || !(actor.aimingV124 || actor.pointerAimV83 || this.keys?.has(actor === this.coop ? 'KeyO' : 'KeyF'))) return aim;
+      const from = { x: actor.x + actor.w / 2, y: actor.y + actor.h * .38, w: 0, h: 0 }, limit = Math.cos(mode.half * Math.PI / 180), places = world(this);
+      let best = null;
+      for (const enemy of list(this.enemies)) {
+        if (!activeEnemy(enemy)) continue;
+        const dx = enemy.x + enemy.w / 2 - from.x, dy = enemy.y + enemy.h * .45 - from.y, distance = Math.hypot(dx, dy);
+        if (distance < 1 || distance > mode.range || best && distance >= best.distance || (dx * aim.x + dy * aim.y) / distance < limit) continue;
+        if (collectProjectileCollisionsV83(from, { x: dx, y: dy }, { ...places, enemies: [] })[0]) continue;
+        best = { distance, x: dx / distance, y: dy / distance, enemy };
+      }
+      record.targetId = best?.enemy.id ?? null;
+      if (!best) return aim;
+      const followed = Object.freeze({ ...aim, x: best.x, y: best.y, angleRadians: Math.atan2(best.y, best.x), facing: best.x < 0 ? -1 : 1, active: true, autoTargetV188: true });
+      actor.combatAimV83 = followed; actor.facing = followed.facing;
+      return followed;
     }
 
     secondaryAimV188(actor) {
@@ -347,34 +413,52 @@ export function withSecondaryFireV188(Base) {
     }
 
     fire(actor = this.player) {
-      if (actor === this.player && actor.secondaryFireV188?.reload) this.cancelSecondaryReloadV188(actor);
+      if (actor?.secondaryFireV188?.reload && this.secondaryRoleV188(actor)) this.cancelSecondaryReloadV188(actor);
       return super.fire(actor);
     }
 
     reload(actor = this.player) {
       const result = super.reload(actor);
-      if (result && actor === this.player && actor.secondaryFireV188?.reload) this.cancelSecondaryReloadV188(actor);
-      return result;
+      if (!this.secondaryRoleV188(actor)) return result;
+      if (result) { if (actor.secondaryFireV188?.reload) this.cancelSecondaryReloadV188(actor); return result; }
+      // The reload key with nothing to reload in the primary tops up a partly emptied launcher or tank.
+      const record = actor.secondaryFireV188, mode = record?.feed && this.secondaryModeForV188(actor);
+      const primaryDone = finite(actor.ammo) >= finite(actor.magazineSize, Infinity) || finite(actor.ammo) > 0 && finite(actor.ammoReserve) < 1;
+      if (!mode || mode.id !== record.modeId || !primaryDone || actor.reloading || record.cooldown > 1e-9 || !this.secondaryAllowedV188(actor)) return result;
+      return this.beginSecondaryReloadV188(actor, mode, record);
     }
 
     collectSupply(actor, supply) {
       const result = super.collectSupply(actor, supply);
-      const record = actor === this.player ? actor.secondaryFireV188 : null, mode = record && getSecondaryModeV188(record.modeId);
+      const record = this.secondaryRoleV188(actor) ? actor.secondaryFireV188 : null, mode = record && getSecondaryModeV188(record.modeId);
       // An ammunition crate also tops up the secondary reserve, within the mode's own ceiling.
       if (result && supply?.type === 'ammo' && record?.feed && mode) this.secondaryStatsV188.resupplied += addReserveFeed(record.feed, mode, mode.supply);
       return result;
     }
 
-    advanceSecondaryFireV188(delta) {
-      const actor = this.player, record = this.syncSecondaryFireV188(actor);
+    // —— Manual pump option (weapon-arsenal-runtime-v188.js): the launcher's stroke waits for the same key ——
+    secondaryPumpDueV188(actor = this.player) {
+      const record = actor?.secondaryFireV188;
+      return Boolean(this.pumpManualV188?.(actor) && record?.feed && !record.reload && this.secondaryModeForV188(actor)?.id === record.modeId && pumpOwed(record.feed));
+    }
+    pumpDueV188(actor = this.player) { return Boolean(super.pumpDueV188?.(actor)) || this.secondaryPumpDueV188(actor); }
+    requestPumpV188(actor = this.player) {
+      if (super.requestPumpV188?.(actor)) return true;
+      if (this.paused || this.mission?.state !== 'active' || !this.secondaryPumpDueV188(actor)) return false;
+      actor.secondaryFireV188.pumpRequested = true;
+      return true;
+    }
+
+    advanceSecondaryFireV188(delta, actor = this.player) {
+      const first = actor === this.player, record = this.syncSecondaryFireV188(actor);
       const available = Boolean(record);
-      if (available !== this.secondaryAvailabilityV188) {
+      if (first && available !== this.secondaryAvailabilityV188) {
         this.secondaryAvailabilityV188 = available;
         this.secondaryInputV188?.onAvailability?.(available, record ? getSecondaryModeV188(record.modeId) : null);
       }
-      const held = Boolean(this.keys?.has(SECONDARY_FIRE_CODE_V188));
-      const edge = held && !this.secondaryHeldPrevV188;
-      this.secondaryHeldPrevV188 = held;
+      const previous = first ? 'secondaryHeldPrevV188' : 'secondaryHeldPrevCoopV188', held = Boolean(this.keys?.has(first ? SECONDARY_FIRE_CODE_V188 : SECONDARY_FIRE_COOP_CODE_V188));
+      const edge = held && !this[previous];
+      this[previous] = held;
       if (!record) return;
       const mode = getSecondaryModeV188(record.modeId);
       record.cooldown = Math.max(0, finite(record.cooldown) - Math.max(0, finite(delta)));
@@ -392,8 +476,8 @@ export function withSecondaryFireV188(Base) {
       }
       if (record.feed && pumpOwed(record.feed) && !record.reload) {
         if (record.pumpDue === null) record.pumpDue = finite(this.animationTime) + finite(mode.pump, 0.5);
-        if (finite(this.animationTime) + 1e-9 >= record.pumpDue && this.secondaryAllowedV188(actor) && pumpFeed(record.feed)) {
-          record.pumpDue = null; this.secondaryStatsV188.pumps++;
+        if (finite(this.animationTime) + 1e-9 >= record.pumpDue && (record.pumpRequested || !this.pumpManualV188?.(actor)) && this.secondaryAllowedV188(actor) && pumpFeed(record.feed)) {
+          record.pumpDue = null; record.pumpRequested = false; this.secondaryStatsV188.pumps++;
           this.audio?.cue?.('weapon-dry-fire');
           this.onEvent?.({ type: 'secondary-pump-v188', mode: mode.id, weaponId: record.weaponId });
         }
@@ -403,8 +487,8 @@ export function withSecondaryFireV188(Base) {
 
     update(delta) {
       const live = this.running && !this.paused && !this.enemyAtlasLoadingPausedV65 && this.mission?.state === 'active';
-      if (live) this.advanceSecondaryFireV188(delta);
-      else this.secondaryHeldPrevV188 = Boolean(this.keys?.has(SECONDARY_FIRE_CODE_V188));
+      if (live) { this.advanceSecondaryFireV188(delta, this.player); if (this.coopEnabled && this.coop) this.advanceSecondaryFireV188(delta, this.coop); }
+      else { this.secondaryHeldPrevV188 = Boolean(this.keys?.has(SECONDARY_FIRE_CODE_V188)); this.secondaryHeldPrevCoopV188 = Boolean(this.keys?.has(SECONDARY_FIRE_COOP_CODE_V188)); }
       return super.update(delta);
     }
 
@@ -452,6 +536,7 @@ export function withSecondaryFireV188(Base) {
         for (const projectile of this.secondaryProjectilesV188) ctx.fillRect(projectile.x, projectile.y, projectile.w, projectile.h);
         ctx.restore();
       }
+      if (ctx) this.drawAutoTargetV188(ctx);
       return result;
     }
 
@@ -459,56 +544,79 @@ export function withSecondaryFireV188(Base) {
     secondaryHudTextV188(actor = this.player) {
       const record = actor?.secondaryFireV188, mode = record && this.secondaryModeForV188(actor);
       if (!record || !mode || mode.id !== record.modeId) return null;
-      const en = this.secondaryInputV188?.language?.() === 'en', key = this.secondaryInputV188?.keyLabel?.() || 'N', pick = entry => en ? entry.en : entry.fr;
+      const en = this.secondaryInputV188?.language?.() === 'en', key = actor === this.coop ? '.' : this.secondaryInputV188?.keyLabel?.() || 'N', pick = entry => en ? entry.en : entry.fr;
       const head = `[${key}] ${pick(mode.label)}`;
+      if (mode.kind === 'auto-target') return `${head} · ${pick(record.auto ? SECONDARY_FIRE_STATUS_V188.on : SECONDARY_FIRE_STATUS_V188.off)}`;
+      if (mode.kind === 'barrel-spin') return `${head} · ${pick(this.secondarySpinningV188(actor, record) ? SECONDARY_FIRE_STATUS_V188.on : SECONDARY_FIRE_STATUS_V188.ready)}`;
       if (!record.feed) return `${head} · ${finite(actor.ammo)}/${mode.rounds}`;
       const state = record.reload ? SECONDARY_FIRE_STATUS_V188.reload : pumpOwed(record.feed) ? SECONDARY_FIRE_STATUS_V188.pump
         : loadedOf(record.feed) < 1 ? SECONDARY_FIRE_STATUS_V188.empty : SECONDARY_FIRE_STATUS_V188.ready;
       return `${head} ${loadedOf(record.feed)}/${reserveOf(record.feed)} · ${pick(state)}`;
     }
 
+    /** Auto-targeting: a bracket on the hostile the smartgun follows (shape, not colour alone). */
+    drawAutoTargetV188(ctx) {
+      for (const actor of [this.player, this.coopEnabled ? this.coop : null]) {
+        const record = actor?.secondaryFireV188;
+        if (!record?.auto || !record.targetId || !actor.combatAimV83?.autoTargetV188) continue;
+        const enemy = list(this.enemies).find(entry => entry.id === record.targetId && entry.alive);
+        if (!enemy) continue;
+        const x = enemy.x - 5, y = enemy.y - 5, w = enemy.w + 10, h = enemy.h + 10, c = 12;
+        ctx.save(); ctx.strokeStyle = '#ffb45c'; ctx.lineWidth = 2; ctx.beginPath();
+        for (const [px, py, sx, sy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) { ctx.moveTo(px + sx * c, py); ctx.lineTo(px, py); ctx.lineTo(px, py + sy * c); }
+        ctx.stroke(); ctx.restore();
+      }
+    }
+
     drawHud(ctx) {
       const result = super.drawHud(ctx);
-      const text = this.secondaryHudTextV188(this.player);
-      if (!ctx || !text || this.player?.alive === false || typeof ctx.fillText !== 'function') return result;
+      const text = this.player?.alive === false ? null : this.secondaryHudTextV188(this.player);
+      const second = this.coopEnabled && this.coop?.alive ? this.secondaryHudTextV188(this.coop) : null;
+      if (!ctx || !text && !second || typeof ctx.fillText !== 'function') return result;
       ctx.save();
       // Right end of the fourth line of the status block (the area under the block belongs to the squad list).
       ctx.font = '12px monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#f2e3a6'; ctx.fillText(text, 446, 99);
+      ctx.fillStyle = '#f2e3a6'; if (text) ctx.fillText(text, 446, 99);
+      if (second) ctx.fillText(second, 798, 72); // right end of the co-op panel
       ctx.restore();
       return result;
     }
 
-    // —— persistence (additive: `player.secondaryFireV188` in the mission resume) ——
+    // —— persistence (additive: `player.secondaryFireV188` and `coop.secondaryFireV188` in the mission resume) ——
     captureResumeState() {
       const state = super.captureResumeState();
-      const record = this.player?.secondaryFireV188, feed = record?.feed && captureFeed(record.feed);
-      if (state?.player && record && feed) state.player.secondaryFireV188 = { schema: 188, weaponId: record.weaponId, modeId: record.modeId, feed };
+      for (const role of ['player', 'coop']) {
+        const record = this[role]?.secondaryFireV188, feed = record?.feed && captureFeed(record.feed);
+        if (state?.[role] && record && feed) state[role].secondaryFireV188 = { schema: 188, weaponId: record.weaponId, modeId: record.modeId, feed };
+        else if (state?.[role] && record?.auto) state[role].secondaryFireV188 = { schema: 188, weaponId: record.weaponId, modeId: record.modeId, auto: true };
+      }
       return state;
     }
 
     applyResumeState(rawState) {
       const result = super.applyResumeState(rawState);
       if (!result?.applied) return result;
-      const actor = this.player;
       let secondaryFireRestoredV188 = false;
-      if (actor) {
+      for (const role of ['player', 'coop']) {
+        const actor = this[role];
+        if (!actor) continue;
         delete actor.secondaryFireV188;
-        const record = this.syncSecondaryFireV188(actor), mode = record && getSecondaryModeV188(record.modeId), raw = rawState?.player?.secondaryFireV188;
+        const record = this.syncSecondaryFireV188(actor), mode = record && getSecondaryModeV188(record.modeId), raw = rawState?.[role]?.secondaryFireV188;
+        if (record && mode?.kind === 'auto-target' && raw?.schema === 188 && raw.weaponId === record.weaponId && raw.modeId === record.modeId) record.auto = raw.auto === true;
         if (record?.feed && raw?.schema === 188 && raw.weaponId === record.weaponId && raw.modeId === record.modeId) {
-          const feed = restoreFeed(raw.feed, mode, 'player', record.weaponId);
-          if (feed) { record.feed = feed; record.pumpDue = pumpOwed(feed) ? finite(this.animationTime) : null; secondaryFireRestoredV188 = true; }
+          const feed = restoreFeed(raw.feed, mode, role, record.weaponId);
+          if (feed) { record.feed = feed; record.pumpDue = pumpOwed(feed) ? finite(this.animationTime) : null; secondaryFireRestoredV188 ||= role === 'player'; }
         }
       }
       return { ...result, secondaryFireRestoredV188 };
     }
 
     /** Read-only state for the HUD, QA and the dev shooting range. */
-    getSecondaryFireStateV188() {
-      const actor = this.player, record = actor?.secondaryFireV188, mode = record ? getSecondaryModeV188(record.modeId) : null;
+    getSecondaryFireStateV188(actor = this.player) {
+      const record = actor?.secondaryFireV188, mode = record ? getSecondaryModeV188(record.modeId) : null;
       return { available: Boolean(record && this.secondaryModeForV188(actor)), mode, weaponId: record?.weaponId || null, kind: mode?.kind || null,
         ownFeed: Boolean(record?.feed), loaded: record?.feed ? loadedOf(record.feed) : null, reserve: record?.feed ? reserveOf(record.feed) : null,
-        capacity: mode?.capacity ?? null, needsPump: Boolean(record?.feed && pumpOwed(record.feed)), reloading: Boolean(record?.reload),
+        capacity: mode?.capacity ?? null, needsPump: Boolean(record?.feed && pumpOwed(record.feed)), auto: Boolean(record?.auto), reloading: Boolean(record?.reload),
         cooldown: finite(record?.cooldown), projectiles: this.secondaryProjectilesV188?.length || 0, hud: this.secondaryHudTextV188(actor),
         stats: { ...(this.secondaryStatsV188 || {}) } };
     }
