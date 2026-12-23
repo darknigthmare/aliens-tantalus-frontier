@@ -82,7 +82,15 @@ export const AUDIO_CUES_V188 = Object.freeze([
   cue('ambience-hive', 'ambience', 6, 18933, { tone: 'hive' }),
   cue('ambience-reactor', 'ambience', 6, 18934, { tone: 'reactor' }),
   cue('ambience-medical', 'ambience', 6, 18935, { tone: 'medical' }),
-  cue('ambience-greenhouse', 'ambience', 6, 18936, { tone: 'greenhouse' })
+  cue('ambience-greenhouse', 'ambience', 6, 18936, { tone: 'greenhouse' }),
+  cue('ambience-m577', 'ambience', 6, 18937, { tone: 'engine' }),
+  // Vehicles and the long jump (6)
+  cue('vehicle-release', 'vehicle', 1.1, 18941, { tone: 'clamp' }),
+  cue('vehicle-docking', 'vehicle', 1.6, 18942, { tone: 'clamp', seal: 1 }),
+  cue('vehicle-dropship', 'vehicle', 2.8, 18943, { tone: 'jet', rise: 0 }),
+  cue('vehicle-dropship-liftoff', 'vehicle', 2.8, 18944, { tone: 'jet', rise: 1 }),
+  cue('vehicle-entry', 'vehicle', 3, 18945, { tone: 'entry' }),
+  cue('travel-jump', 'vehicle', 3, 18946, { tone: 'jump' })
 ]);
 
 export const AUDIO_CUE_IDS_V188 = Object.freeze(AUDIO_CUES_V188.map(entry => entry.id));
@@ -155,11 +163,24 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
         if (score.tone === 'wind') v = low * (.75 + .3 * Math.sin(tau * cycles(.17) * t) + .2 * Math.sin(tau * cycles(.5) * t + 1)) + .035 * high;
         if (score.tone === 'deep') { deep += (low - deep) * .02; v = 3.2 * deep + .1 * Math.sin(tau * cycles(38) * t) * (.6 + .4 * Math.sin(tau * cycles(.33) * t)); }
         if (score.tone === 'hive') v = .45 * low * (.45 + .4 * Math.sin(tau * cycles(.33) * t) ** 2) + .16 * Math.sin(tau * cycles(44) * t) * Math.max(0, Math.sin(tau * cycles(.83) * t)) ** 3;
+        // Heavy six-wheeled carrier: firing strokes, gearbox whine, loose plates.
+        if (score.tone === 'engine') { const fire = (t * 24) % 1; v = .5 * low + .34 * Math.sin(tau * cycles(48) * t) * Math.exp(-fire * 2.4) + .15 * Math.sin(tau * cycles(24) * t)
+          + .035 * Math.sin(tau * cycles(620) * t + 2 * Math.sin(tau * cycles(.5) * t)) + (n > .997 ? .35 * n : 0); }
         if (score.tone === 'reactor') v = (.34 * Math.sin(tau * cycles(42) * t) + .16 * Math.sin(tau * cycles(84) * t)) * (.7 + .3 * Math.sin(tau * cycles(1) * t)) + .3 * low;
         if (score.tone === 'medical') { const beat = t % 1.5; v = .22 * low + .05 * Math.sin(tau * cycles(100) * t) + (beat < .09 ? .11 * Math.sin(tau * 988 * beat) * Math.sin(Math.PI * beat / .09) : 0); }
         if (score.tone === 'greenhouse') { const drop = (t + .35 * Math.sin(tau * cycles(.33) * t)) % 1; v = .26 * low + .03 * high + (drop < .07 ? .2 * Math.sin(tau * (900 + 5200 * drop) * drop) * Math.exp(-drop * 45) : 0); }
         if (score.tone === 'hum') v = .25 * Math.sin(tau * cycles(50) * t) + .12 * Math.sin(tau * cycles(150) * t)
           + .06 * Math.sin(tau * cycles(1210) * t) * (.5 + .5 * Math.sin(tau * cycles(.75) * t)) + .05 * low;
+        break;
+      }
+      case 'vehicle': {
+        const x = t / d;
+        if (score.tone === 'clamp') { const hit = Math.exp(-t * 9); v = hit * (.5 * Math.sin(tau * (52 * t - 9 * t * t)) + .3 * low + .22 * Math.sin(tau * 213 * t) + .15 * Math.sin(tau * 347 * t))
+          + (score.seal && t > .5 ? .28 * high * Math.exp(-(t - .5) * 4) : .1 * high * Math.exp(-t * 6)); }
+        if (score.tone === 'jet') { const push = score.rise ? .35 + .65 * x : .8 + .2 * Math.sin(tau * 1.3 * t); v = push * (.62 * low + .2 * high) + .1 * push * Math.sin(tau * (190 * t + (score.rise ? 34 * t * t : 0)));
+          v *= env(t, d, .3) * (x > .6 ? (1 - x) / .4 : 1); }
+        if (score.tone === 'entry') v = (.85 * low * (1 + .5 * Math.sin(tau * 17 * t)) + .22 * high) * Math.sin(Math.PI * Math.min(1, x)) ** .7;
+        if (score.tone === 'jump') v = (.26 * Math.sin(tau * (44 * t + 13 * t * t)) + .13 * Math.sin(tau * (66 * t + 19.5 * t * t)) + .16 * low) * Math.min(1, t / 1.6) * (x > .82 ? (1 - x) / .18 : 1);
         break;
       }
       case 'cry': {
@@ -207,7 +228,7 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
     samples[i] = v;
   }
   // Noise beds: the end melts into the mirrored start, so the loop has no click.
-  if (/^(vent|wind|deep|hive|reactor|medical|greenhouse)$/.test(score.tone || '')) for (let i = 0, fade = Math.round(sampleRate * .3); i < fade; i++) {
+  if (/^(engine|vent|wind|deep|hive|reactor|medical|greenhouse)$/.test(score.tone || '')) for (let i = 0, fade = Math.round(sampleRate * .3); i < fade; i++) {
     const at = frames - fade + i, mix = i / fade; samples[at] = samples[at] * Math.sqrt(1 - mix) + samples[fade - i] * Math.sqrt(mix);
   }
   let peak = 0; for (const value of samples) peak = Math.max(peak, Math.abs(value));

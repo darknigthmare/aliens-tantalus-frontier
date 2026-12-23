@@ -17,10 +17,10 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('the 40 cues follow the bible §56.4 families and extend the V184 slots', () => {
-  assert.equal(AUDIO_CUES_V188.length, 67); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 67);
+  assert.equal(AUDIO_CUES_V188.length, 74); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 74);
   assert.equal(AUDIO_CUE_IDS_V188[40], 'container-knock', 'Act III extra cue (bible §5.3)');
   const families = {}; for (const cue of AUDIO_CUES_V188) families[cue.family] = (families[cue.family] || 0) + 1;
-  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 10, cry: 15, weapon: 21 });
+  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 11, vehicle: 6, cry: 15, weapon: 21 });
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(0, 10), ['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory']);
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(10), AUDIO_CUE_IDS_V188);
   assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm']);
@@ -88,7 +88,7 @@ test('AudioDirector plays a known cue (file or synth) and changes mood without s
   assert.equal(audio.cue('not-a-cue'), false);
   let fallbacks = 0; audio.playEffect = (id, fallback) => { fallbacks += typeof fallback === 'function' ? 1 : 0; return id; };
   for (const id of AUDIO_CUE_IDS_V188) assert.equal(audio.cue(id), id);
-  assert.equal(fallbacks, 67);
+  assert.equal(fallbacks, 74);
   let stoppedEffects = 0; audio.stopEffects = () => { stoppedEffects++; }; audio.stopMusic = () => {}; audio.playScene = async () => true;
   assert.equal(audio.setMusicMoodV188('alert'), true); assert.equal(audio.scene, 'alert');
   assert.equal(audio.setMusicMoodV188('alert'), false); assert.equal(audio.setMusicMoodV188('nope'), false);
@@ -114,7 +114,7 @@ test('a mission has a continuous bed: weather outside, ventilation or relay insi
   const rain = { rain: 1, weather: 'rain' };
   assert.equal(ambienceCueV188({ outdoor: true, profile: rain }), 'ambience-rain'); assert.equal(ambienceCueV188({ outdoor: true, profile: { rain: 0, weather: 'dust' } }), 'ambience-wind');
   assert.equal(ambienceCueV188({ outdoor: true, profile: { airless: true } }), null); assert.equal(ambienceCueV188({ profile: rain, templateId: 'colony-multiroute' }), 'ambience-rain-roof');
-  assert.equal(ambienceCueV188({ templateId: 'ship-interior-vertical', profile: rain }), 'ambience-ventilation'); assert.equal(ambienceCueV188({ hive: true }), 'ambience-hive');
+  assert.equal(ambienceCueV188({ templateId: 'ship-interior-vertical', profile: rain }), 'ambience-ventilation'); assert.equal(ambienceCueV188({ hive: true }), 'ambience-hive'); assert.equal(ambienceCueV188({ vehicle: true, outdoor: true, profile: rain }), 'ambience-m577');
   const { engine } = await fixture(), beds = [];
   engine.audio = { cue() {}, shot() {}, tracker() {}, hit() {}, alarm() {}, ambience: id => beds.push(id) };
   tick(engine, 1 / 60); assert.ok(AUDIO_CUE_IDS_V188.includes(beds[0])); const count = beds.length;

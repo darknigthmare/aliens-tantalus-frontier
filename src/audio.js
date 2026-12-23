@@ -5,6 +5,9 @@ import { AudioAssetBankV77, emptyAudioManifestV77, normalizeAudioManifestV77, AU
 export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene } = {}) {
   return viewBefore === 'play' && viewAfter === 'play' && AUDIO_SLOTS_V77.music.includes(sceneBefore) ? sceneBefore : viewScene;
 }
+// The recorded flight sounds, with the former tones until the file is decoded.
+const VEHICLE_CUES_V188 = Object.freeze({ 'shot:release': 'vehicle-release', 'shot:undock': 'vehicle-release', 'shot:docking': 'vehicle-docking', 'shot:entry': 'vehicle-entry',
+  'shot:powered-descent': 'vehicle-dropship', 'shot:approach': 'vehicle-dropship', 'shot:liftoff': 'vehicle-dropship-liftoff', 'shot:climb': 'vehicle-dropship-liftoff', 'shot:ascent': 'vehicle-dropship-liftoff' });
 const level = (value, fallback = 1) => Number.isFinite(Number(value)) ? Math.max(0, Math.min(1, Number(value))) : fallback;
 export class AudioDirector {
   constructor({ manifestUrl = '/assets/audio/manifest.json', fetchImpl = globalThis.fetch?.bind(globalThis),
@@ -212,6 +215,7 @@ export class AudioDirector {
       lift: () => this.tone(58, 0.4, 'triangle', 0.05, id === 'lift-arrive' ? -10 : 18),
       alarm: () => this.tone(id === 'alarm-countdown' ? 880 : 380, 0.25, 'sawtooth', 0.06, 40),
       ambience: () => false,
+      vehicle: () => this.tone(54, 0.6, 'sawtooth', 0.05, 20), travel: () => this.tone(44, 1.2, 'triangle', 0.07, 60),
       cry: () => this.tone(id === 'cry-queen' ? 210 : 520, 0.3, 'sawtooth', 0.05, -160),
       weapon: () => this.tone(id === 'weapon-reload' || id === 'weapon-dry-fire' ? 1800 : 120, 0.05, 'square', 0.06, -30),
       container: () => this.tone(70, 0.18, 'triangle', 0.09, -20)
@@ -239,6 +243,11 @@ export class AudioDirector {
       'insertion-warning': [[880, 0.12, 'square', 0.05, 0], [660, 0.12, 'square', 0.05, 0]]
     }[cue];
     if (!tones) return false;
+    const vehicle = VEHICLE_CUES_V188[cue];
+    if (vehicle && this.playEffect(vehicle)) return true;
+    return this.insertionTonesV188(tones);
+  }
+  insertionTonesV188(tones) {
     const generation = this.sceneGeneration;
     tones.forEach((args, index) => {
       if (!index) { this.tone(...args); return; }

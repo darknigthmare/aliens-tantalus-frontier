@@ -813,6 +813,83 @@
           }
         ],
         "fallback": "synth"
+      },
+      "ambience-m577": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-m577.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "cfdec4804686d0c2e03cff39c822476577997b84e5c15af47d114bf5b8880a2e"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "vehicle-release": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/vehicle-release.wav",
+            "mime": "audio/wav",
+            "bytes": 48554,
+            "sha256": "644570ac2916158e1ce1936866754b710b6733987aac31f34a169e0f311588e7"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "vehicle-docking": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/vehicle-docking.wav",
+            "mime": "audio/wav",
+            "bytes": 70604,
+            "sha256": "dc4dd157cdc02c4bceba28fe98ad979a0ec81676d0078ee8084f6357e82606fb"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "vehicle-dropship": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/vehicle-dropship.wav",
+            "mime": "audio/wav",
+            "bytes": 123524,
+            "sha256": "aee0ce6d80a72255c68a519468fb9032d9249481bf8233d311b1d0ad4c1f5644"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "vehicle-dropship-liftoff": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/vehicle-dropship-liftoff.wav",
+            "mime": "audio/wav",
+            "bytes": 123524,
+            "sha256": "9c060d663666e68576b996a79faeaf9be566e441491e9db8217937df4949b3d2"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "vehicle-entry": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/vehicle-entry.wav",
+            "mime": "audio/wav",
+            "bytes": 132344,
+            "sha256": "113d45525a65faf9255eadba3528680147128461b48c03e4d5cc0897a339a28d"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "travel-jump": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/travel-jump.wav",
+            "mime": "audio/wav",
+            "bytes": 132344,
+            "sha256": "6d8388ae8c6d5a81149fba77db4a23fa232803f850993fd0aa6ed5fbd8be834f"
+          }
+        ],
+        "fallback": "synth"
       }
     },
     "music": {

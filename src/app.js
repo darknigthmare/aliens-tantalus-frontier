@@ -1179,7 +1179,7 @@ const voyageUiV188 = createVoyageUiV188({
   canAct: () => !standaloneContext && !creatorOwnerV84 && !saveSystem.recoveryNeeded && ownsTimelineV84(hubOwnerV84 || currentOwnerV84()),
   runTimedMutation: (mutation, message) => runTimedMutation(mutation, message, { travelV188: true }), commitCandidate: mutate => commitCandidateV188(mutate),
   captureHubPose: () => captureHubPoseV84(), refreshHub: () => { if (activeView === 'hub') showView('hub'); },
-  playCinematic: (id, context) => playStoryCinematicV188(id, { once: false, record: false, context }),
+  playCinematic: (id, context) => { audio.cue('travel-jump'); return playStoryCinematicV188(id, { once: false, record: false, context }); },
   showView: name => showView(name), hubEngine,
   arrivalExtras: settlement => settleJumpArrivalExtrasV188(settlement),
   // The « deck alert » wake is the hub's own crisis system: one hostile synthetic unit, wherever the hub routes it.

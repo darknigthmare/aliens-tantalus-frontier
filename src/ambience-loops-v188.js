@@ -4,7 +4,8 @@ import { outdoorZoneV188 } from './weather-play-v188.js';
 
 const INDOOR_RAIN = /colony|outpost|port|surface/i, RELAY = /relay|station|reactor|industrial/i;
 /** Pure: the bed for a place, or null for silence (vacuum). */
-export function ambienceCueV188({ outdoor = false, profile = null, templateId = '', hive = false, underwater = false, storm = false } = {}) {
+export function ambienceCueV188({ outdoor = false, profile = null, templateId = '', hive = false, underwater = false, vehicle = false, storm = false } = {}) {
+  if (vehicle) return 'ambience-m577';
   if (underwater) return 'ambience-underwater';
   const rain = profile && !profile.airless && (profile.rain > 0 || storm && profile.weather === 'overcast');
   if (outdoor) {
@@ -24,7 +25,7 @@ export function withAmbienceLoopsV188(Base) {
     currentAmbienceV188() {
       const templateId = this.missionLevelRuntime?.templateId || '', visual = this.missionLevelVisualState;
       return ambienceCueV188({ templateId, profile: this.weatherPlayProfileV188, storm: Boolean(visual?.storm), hive: Boolean(this.isHiveMissionV131?.()),
-        underwater: this.campaign?.id === 'special-black-abyss-v131',
+        vehicle: Boolean(this.isApcConvoyV121?.() || this.isAct5RaceV188?.()), underwater: this.campaign?.id === 'special-black-abyss-v131',
         outdoor: Boolean(this.routeDepotExteriorV188?.() || outdoorZoneV188(templateId, visual?.activeZoneId)) });
     }
     update(delta) {
