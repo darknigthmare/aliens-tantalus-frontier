@@ -47,6 +47,9 @@ export function buildPlaceableDockModelV86(engine, role = 'player') {
       disabled: !canAct || Boolean(task || fieldAction) || availability?.ok === false || (issued.length ? carried.length < 1
         || (typeof engine.canManipulatePlaceableV86 === 'function' && !engine.canManipulatePlaceableV86(actor)) : !reusable && finite(item.remaining) < 1) };
   });
+  // V188: hand flares (flares-v188.js), carried by every operator, last entry of the bar.
+  const flares = engine.flareDockItemV188?.(actor);
+  if (flares) items.push({ ...flares, disabled: flares.disabled || !canAct || Boolean(task || fieldAction) });
   const nearby = instances.filter(item => ['deployed', 'spent'].includes(item.status) && item.onGround === true && item.health > 0 && Math.hypot(
     finite(item.x) + finite(item.w) / 2 - finite(actor?.x) - finite(actor?.w) / 2,
     finite(item.y) + finite(item.h) / 2 - finite(actor?.y) - finite(actor?.h) / 2

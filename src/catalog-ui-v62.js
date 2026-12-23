@@ -24,6 +24,7 @@ import { resolveWeaponReferenceCoverageV122 as resolveWeaponReferenceCoverageV12
 import { groupLabelV188, catalogValueLabelV188 } from './group-glossary-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { WEAPONS as WEAPONS_V188 } from './weapons-v188.js';
+import { playerCatalogTextV188 } from './player-catalog-text-v188.js';
 import { mountProvisionalPlaqueV188 } from './weapon-class-art-v188.js';
 import { arsenalDocumentedRateV188, getArsenalProfileV188 } from './weapon-arsenal-v188.js';
 
@@ -966,6 +967,10 @@ export class CatalogWorkbenchV62 {
         : stats, { status: 'gameplay', ...valueOptions });
       gameplaySection.append(gameplayData); this.detail.append(gameplaySection);
     }
+    // V188: what the weapon is, without the catalogue's research notes (RM-5); developer mode keeps the whole text.
+    const weaponText = record.catalog === 'weapons' && WEAPONS_V188.find(weapon => weapon.id === record.id)?.description;
+    if (weaponText) { const sheet = this.renderSection('DESCRIPTION', 'description');
+      sheet.append(createElement(this.document, 'p', 'catalog-v62__fact-note', this.developerModeV110 ? weaponText : playerCatalogTextV188(weaponText))); this.detail.append(sheet); }
     this.renderCombatBehaviorV89(record);
     this.renderBehaviorProfileV119(record);
 

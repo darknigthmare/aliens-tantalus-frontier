@@ -45,6 +45,7 @@ import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { HUB_CRISIS_CLEARED_TOAST_V188, velezM41aReminderDueV188, markVelezM41aReminderV188, velezM41aReminderTextV188, destroyedSiteV188 } from './story-coherence-decisions-v188.js';
 import { openCassiusTerminalV188 } from './cassius-terminal-v188.js';
+import { playerCatalogPairsV188 } from './player-catalog-text-v188.js';
 import { PLAYER_BRIEF_PAIRS_V188, playerBriefV188 } from './player-briefs-v188.js';
 import { withHubAmbienceV188 } from './ambience-loops-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
@@ -272,6 +273,9 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { COSTUME_LOCKER_PAIRS_V188, COSTUME_LOCKER_TEXT_V188, costumeCombinationNameV188, costumeTermV188, costumeTermsHtmlV188 } from './costume-locker-v188.js';
+import { SECONDARY_FIRE_PAIRS_V188 } from './weapon-secondary-fire-v188.js';
+import { PLACED_MINE_PAIRS_V188 } from './placed-mines-v188.js';
+import { FLARE_PAIRS_V188 } from './flares-v188.js';
 import { installAutoTranslationV185, registerCatalogPairsV188 } from './i18n-auto-v185.js';
 import { WEAPON_LOT_D_PAIRS_V188 } from './weapon-catalog-lot-d-v188.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
@@ -1972,7 +1976,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
@@ -6532,6 +6536,11 @@ function setupLanguageV185() {
       try { syncSaveLanguageV188(saveSystem, language); } catch (error) { toast(error.message); }
     });
   }
+  // The English weapon sheets come from the reviewed catalogue, cleaned like the French ones; loaded only in English.
+  const weaponSheetsEnglishV188 = () => { if (currentLanguageV185() === 'en') void Promise.all([import('./i18n-en-catalog-v185.js'), import('./weapons-v188.js'), import('./weapon-catalog-lot-d-v188.js')])
+    .then(([{ EN_CATALOG_V185: catalog }, { WEAPONS: weapons }, { WEAPON_LOT_D_PAIRS_V188: lotD }]) => { const own = new Map(lotD); registerCatalogPairsV188(playerCatalogPairsV188(weapons, fr => own.get(fr) || catalog[fr])); }).catch(() => {}); };
+  weaponSheetsEnglishV188();
+  document.addEventListener(LANGUAGE_EVENT_V185, weaponSheetsEnglishV188);
   document.addEventListener(LANGUAGE_EVENT_V185, () => {
     if (select) select.value = currentLanguageV185();
     if (VIEW_META[activeView]) retranslateStandardLabelV185(byId('view-title'), `view.${activeView}`, VIEW_META[activeView][1]);

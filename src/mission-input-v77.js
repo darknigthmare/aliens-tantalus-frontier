@@ -6,7 +6,7 @@ const axis = (pad, index) => Number.isFinite(pad.axes?.[index]) ? pad.axes[index
 const controls = [
   // V188: `secondary` is the secondary-fire action (left-stick press; see weapon-secondary-fire-v188.js).
   { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', fire: 'KeyF', interact: 'KeyE', jump: 'Space', secondary: 'KeyN' },
-  { left: 'KeyJ', right: 'KeyL', up: 'KeyI', down: 'KeyK', fire: 'KeyO', jump: 'KeyU' }
+  { left: 'KeyJ', right: 'KeyL', up: 'KeyI', down: 'KeyK', fire: 'KeyO', jump: 'KeyU', secondary: 'Period' }
 ];
 
 /** Two stable player slots; a held/reconnected button cannot synthesize a fresh action. */

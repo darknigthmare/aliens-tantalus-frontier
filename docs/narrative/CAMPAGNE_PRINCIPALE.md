@@ -3720,7 +3720,8 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Bruit vidéo de caméra casque, écran `MODÈLE INTERROMPU` | [À CRÉER] |
 | Explosion silencieuse dans l'espace | [EXISTANT] V188, navette de *Feu de quarantaine* vue du hublot (`src/place-vfx-v188.js`) |
 | Effondrement de terrain, poussière | [À CRÉER] |
-| Fusées éclairantes, projecteurs | [À CRÉER] |
+| Fusées éclairantes | [EXISTANT] V188 : trois par opérateur, 20 s, lumière de scène [PROPOSÉ] (`src/flares-v188.js`) |
+| Projecteurs | [À CRÉER] |
 | Feu, vapeur, eau, radiation, brèche de vide, givre, obscurité, arc électrique, acide au sol | [PRÉSENT] |
 
 ### 38.12 Gameplay et systèmes — manques
