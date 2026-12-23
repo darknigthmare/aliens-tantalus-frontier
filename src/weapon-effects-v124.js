@@ -225,9 +225,9 @@ function depenetrate(body, hit) {
   if (inward < 0) { body.vx -= inward * side.nx; body.vy -= inward * side.ny; }
 }
 
-function stepBody(body, seconds, world, runtime) {
-  const displacement = { x: body.vx * seconds, y: body.vy * seconds + WEAPON_EFFECT_LIMITS_V124.gravity * seconds * seconds * .5 };
-  body.vy += WEAPON_EFFECT_LIMITS_V124.gravity * seconds;
+function stepBody(body, seconds, world, runtime, gravity = WEAPON_EFFECT_LIMITS_V124.gravity) {
+  const displacement = { x: body.vx * seconds, y: body.vy * seconds + gravity * seconds * seconds * .5 };
+  body.vy += gravity * seconds;
   body.angle += body.spin * seconds;
   const hit = firstProjectileObstacleV83({ x: body.x - body.radius, y: body.y - body.radius,
     w: body.radius * 2, h: body.radius * 2 }, displacement, world);
@@ -247,7 +247,7 @@ function stepBody(body, seconds, world, runtime) {
     && (Math.abs(body.vy) < 34 && Math.abs(body.vx) < 28 || body.bounces >= 6)) settle(body, hit, runtime);
 }
 
-export function updateWeaponEffectsV124(runtime, delta, { world = {}, timeSeconds, paused = false } = {}) {
+export function updateWeaponEffectsV124(runtime, delta, { world = {}, timeSeconds, paused = false, weightless = false } = {}) {
   if (!runtime || paused || !Number.isFinite(delta) || delta < 0) return false;
   const now = Number.isFinite(timeSeconds) ? Math.max(0, timeSeconds) : runtime.time + delta;
   if (now < runtime.time) return false;
@@ -261,7 +261,7 @@ export function updateWeaponEffectsV124(runtime, delta, { world = {}, timeSecond
     if (body.resting && restoreRestingSupport(body, geometry)) { body.updatedAt = now; continue; }
     const steps = Math.max(1, Math.ceil(elapsed / WEAPON_EFFECT_LIMITS_V124.maximumPhysicsStep));
     const seconds = elapsed / steps;
-    for (let index = 0; index < steps && !body.resting && !body.expired; index++) stepBody(body, seconds, geometry, runtime);
+    for (let index = 0; index < steps && !body.resting && !body.expired; index++) stepBody(body, seconds, geometry, runtime, weightless ? 0 : undefined);
     body.updatedAt = now;
   }
   runtime.time = now;

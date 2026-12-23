@@ -93,7 +93,7 @@ export const WORLD_ARCHIVE_V188 = Object.freeze([
     'Un module perd sa gravité artificielle. Remettre en route les stabilisateurs en traversant un module où les objets flottent.|A module is losing its artificial gravity. Restart the stabilisers by crossing a module where objects float.',
     'Ilan Varga (journal) : « Le module C flotte. Quarante boîtes de Petri aussi. L’une est ouverte. »|Ilan Varga (log): "Module C is floating. So are forty Petri dishes. One of them is open."',
     'Trente-neuf boîtes retrouvées. Ilan a cherché la quarantième jusqu’au matin.|Thirty-nine dishes found. Ilan looked for the fortieth until morning.',
-    { year: 2142, after: 'mire-renaissance-1', art: 'ring', env: role(ILAN, [[.55, .75]], { gravity: .3 }), phases: [
+    { year: 2142, after: 'mire-renaissance-1', art: 'ring', env: role(ILAN, [[.55, .75]], { zero: { from: .16, to: .92, until: 's2' } }), phases: [
       phase('float', 'Traverser le module|Cross the module', [reach('float', .5, 'Vous poussez une chaise du bout du doigt. Elle part pour longtemps.|You push a chair with one fingertip. It leaves for a long time.')]),
       phase('stab', 'Relancer les stabilisateurs|Restart the stabilisers', [hold('s1', .64, 5, 'RELANCER LE STABILISATEUR 1|RESTART STABILISER 1', 'Les objets hésitent.|The objects hesitate.'), hold('s2', .84, 5, 'RELANCER LE STABILISATEUR 2|RESTART STABILISER 2', 'Tout tombe à la fois. Sauf une chose, qui met un peu plus de temps.|Everything falls at once. Except one thing, which takes a little longer.')]), back('Finir le quart|Finish the shift')] }),
   m('mire-renaissance-3', 'R', RENAISSANCE, 'bench1', 'L’échantillon 14|Sample 14', 'recover black-box data', 'ship', 'horror',

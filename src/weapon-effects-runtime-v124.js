@@ -268,7 +268,7 @@ export function withWeaponEffectsV124(Base) {
         emitWeaponCycleEffectsV124(runtime, { ...event, aim, muzzle, timeSeconds: now });
         return false;
       });
-      updateWeaponEffectsV124(runtime, delta, { world: this.weaponEffectsWorldV124(), timeSeconds: finite(this.animationTime) });
+      updateWeaponEffectsV124(runtime, delta, { world: this.weaponEffectsWorldV124(), timeSeconds: finite(this.animationTime), weightless: Boolean(this.sceneWeightlessV188?.()) });
     }
 
     update(delta) {

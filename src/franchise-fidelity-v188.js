@@ -42,7 +42,7 @@ export function withFranchiseFidelityV188(Base) {
       const biological = Boolean(enemy?.alive) && acidBloodEnemyV188(enemy);
       const result = super.defeatEnemy(enemy, owner);
       // The Lethe survival operation keeps its own persistent pools.
-      if (biological && enemy.alive === false && !this.alienSurvivalV70 && Array.isArray(this.hazards)) this.layAcidBloodV188(enemy);
+      if (biological && enemy.alive === false && !this.alienSurvivalV70 && Array.isArray(this.hazards)) { if (this.weightlessV188?.(enemy)) this.floatAcidBloodV188(enemy); else this.layAcidBloodV188(enemy); }
       return result;
     }
     layAcidBloodV188(enemy) {

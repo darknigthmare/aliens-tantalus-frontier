@@ -36,7 +36,8 @@ export function humanGaitKindV133(actor) {
  * supported stature, not the width or cell size of the source atlas. */
 export function humanGaitStrideV133(actor, gait, scale) {
   const stature = Math.min(Math.max(24, finite(actor?.h, 92)), 193 * Math.max(.1, finite(scale, .5)));
-  return stature * humanGaitProfileV136(actor, gait).heightStride;
+  // V188: shorter steps against a strong wind (body-effort-v188.js), taken up at rest only.
+  return stature * humanGaitProfileV136(actor, gait).heightStride * clamp(finite(actor?.gaitStrideScaleV188, 1), .5, 1);
 }
 export function sampleHumanGaitV133(actor, scale) {
   const gait = humanGaitKindV133(actor), profile = humanGaitProfileV136(actor, gait);

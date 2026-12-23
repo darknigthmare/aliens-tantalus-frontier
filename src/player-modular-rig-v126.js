@@ -309,6 +309,11 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
 export function createPlayerNeutralPoseV126(bodyRig) {
   if(!bodyRig?.eligible || !validPoint(bodyRig.shoulders?.near) || !validPoint(bodyRig.shoulders?.far)) return null;
   const s=bodyRig.scale,f=bodyRig.facing;
+  if(bodyRig.bodyPoseV188==='float'){
+    // Weightless arms rise in front of the chest by themselves (neutral body posture).
+    const grip=point(bodyRig.shoulders.near.x+f*31*s,bodyRig.shoulders.near.y+27*s),support=point(bodyRig.shoulders.far.x+f*22*s,bodyRig.shoulders.far.y+37*s);
+    return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
+  }
   const gait=bodyRig.locomotionV129;
   const active=gait && ['walk','run','crouch-move','settling'].includes(gait.mode)
     && Number.isFinite(gait.phase) && Number.isFinite(gait.presentationV136?.duty);

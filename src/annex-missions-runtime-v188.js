@@ -67,7 +67,7 @@ export function withAnnexMissionsV188(Base) {
       // Its clothes too, never the player's own choices: a modular outfit of the catalogue, or the plain uniform.
       if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume)?.slots } };
       const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
-      if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity));
+      if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity || spec?.env.zero));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
       const setup = options.annexCampaignsV188 || {}, p = annexPlacesV188(this);
       const filterMax = setup.filters ? R.exposure.upgradedFilterSeconds : R.exposure.filterSeconds;
@@ -627,6 +627,7 @@ export function withAnnexMissionsV188(Base) {
       if (m.spec.env.model) lines.push(`${pick('FIDÉLITÉ DU MODÈLE', 'MODEL FIDELITY')} ${this.annexModelGapV188() ? 41 : 93} %`);
       if (m.spec.env.unarmed && !m.spec.env.persona) lines.push(pick('SANS ARME', 'UNARMED'));
       if (m.spec.env.gravity) lines.push(`${pick('GRAVITÉ', 'GRAVITY')} ${Math.round(annexGravityV188(m.spec) * 100)} %`);
+      if (this.zeroStateLineV188?.()) lines.push(this.zeroStateLineV188());
       if (!lines.length || (open && !['clear', 'escort', 'triage', 'defend', 'boss'].includes(open.kind) && lines.length < 3)) lines.unshift(this.annexMissingV188() || pick('RETOUR AU DROPSHIP', 'BACK TO THE DROPSHIP'));
       return lines;
     }
