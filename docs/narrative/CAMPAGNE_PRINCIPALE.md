@@ -3912,14 +3912,14 @@ Reprises du contrat du homeworld de Yautja, adaptées à ce moteur Canvas 2D :
 
 | Tâche | Statut |
 | --- | --- |
-| Mode de pièce `ground-plane` (V2, V3) distinct du « 2.5d » de présentation actuel | [À CRÉER] |
-| Intégrateur de déplacement 8 directions avec collisions par empreinte | [À CRÉER] |
-| Tri des sprites par pivot avant | [À CRÉER] |
-| Routines des PNJ sur grille au sol (le système actuel suit le sol 2D) | [À CRÉER] |
-| Caméra V3 avec défilement en deux axes | [À CRÉER] |
-| Transitions de porte V1 ↔ V2/V3 | [À CRÉER] |
+| Mode de pièce `ground-plane` distinct du « 2.5d » de présentation actuel | V3 : [EXISTANT] V188 (`port-plan-v188.js`) ; V2 : [À CRÉER] |
+| Intégrateur de déplacement 8 directions avec collisions par empreinte | [EXISTANT] V188 |
+| Tri des sprites par pivot avant | [EXISTANT] V188 |
+| Routines des PNJ sur grille au sol | [EXISTANT] V188 (A* huit directions) |
+| Caméra V3 avec défilement en deux axes | [EXISTANT] V188 |
+| Transitions de porte V1 ↔ V2/V3 | V1 ↔ V3 : [EXISTANT] V188 (quai ↔ colonie) ; V2 : [À CRÉER] |
 | Planches 8 directions pour le joueur et chaque PNJ présent en V2/V3 | [À CRÉER] |
-| Tests : empreintes sans chevauchement, chemins vers chaque porte et poste, aller-retour, reprise (sur le modèle de `audit-homeworld-geometry-v64.mjs` du dépôt Yautja) | [À CRÉER] |
+| Tests : empreintes sans chevauchement, chemins vers chaque porte et poste, aller-retour, reprise (sur le modèle de `audit-homeworld-geometry-v64.mjs` du dépôt Yautja) | V3 : [EXISTANT] V188 (`verify-port-plan-v188.mjs`) |
 
 ---
 
@@ -4076,7 +4076,7 @@ Construits : plan (anneau + rayon A, en V2, sans vue V3, Q23 A), quais (V2), pon
 | **Indicateurs** | Population, moral, air, eau, énergie, sécurité, stabilité et infestation (valeurs existantes du monde) |
 | **Effets des campagnes** | Réfugiés de MIRE-9 et du *Bonne-Espérance*, serre d'Asphodèle, *Clémence* comme hôpital, recrues |
 
-> **État V188 (spec 019, 2026-12-22) — [PARTIEL].** Les six événements sont jouables au Commandement : un appel toutes les deux opérations, deux réponses, chacun une fois (`src/colony-life-v188.js`, valeurs [PROPOSÉ]). **Spec 020 (2026-12-22) :** le quai se visite depuis le hangar, à l'heure de l'horloge du Tantalus ; jour, soir et nuit, douze habitants nommés et leurs routines (`src/port-life-v188.js`) ; la nuit, l'intrusion passe avant les autres appels. Reste : plan à 35° et ses neuf quartiers.
+> **État V188 (spec 019, 2026-12-22) — [PARTIEL].** Les six événements sont jouables au Commandement : un appel toutes les deux opérations, deux réponses, chacun une fois (`src/colony-life-v188.js`, valeurs [PROPOSÉ]). **Spec 020 (2026-12-22) :** le quai se visite depuis le hangar, à l'heure de l'horloge du Tantalus ; jour, soir et nuit, douze habitants nommés et leurs routines (`src/port-life-v188.js`) ; la nuit, l'intrusion passe avant les autres appels. **Spec 026 (2026-12-23) :** plan à 35° de la colonie, neuf quartiers, 22 bâtiments à états de chantier, marche en huit directions, routines par chemins au sol, nuit et pluie (`src/port-plan-v188.js`, `src/port-plan-art-v188.js`) ; dimensions et disposition [PROPOSÉ]. Reste : intérieurs V1, rues de mission V2, planches de personnages en huit directions.
 
 ### 43.4 Bilan de Port-Méridien
 

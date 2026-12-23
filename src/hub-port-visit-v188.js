@@ -1,6 +1,7 @@
 // V188 spec 020 — the visit to Port-Méridien (bible §43.3). Outermost hub layer: it replays the finished quay
 // of `hub-port-meridien-v90.js` (same floor, props, colliders, shop) with the hour of the ship's clock and the
 // inhabitants of `port-life-v188.js`. The quay's own mission state is neither read nor written, nothing is saved.
+import { HubGame as PlayerRenderer } from './hub-game.js';
 import { createPortMeridienV90, PORT_RECEIPT_V90, PORT_CIVILIANS_SAFE_V188 } from './port-meridien-v90.js';
 import { PORT_SCENE_V188 } from './hub-port-meridien-v90.js';
 import { depthToScreenOffsetV188 } from './hub-depth-rooms-v188.js';
@@ -8,8 +9,12 @@ import { PROLOGUE_ART_V188, PROLOGUE_ART_SOURCE_RECTS_V188, PROLOGUE_ART_ANCHORS
 import { AsphodeleHubAssetLoaderV188, drawAsphodeleActorV188 } from './asphodele-hub-slots-v188.js';
 import { PORT_PHASES_V188, portPhaseV188, portClockTextV188, createPortCrowdV188, stepPortCrowdV188, nearestPortResidentV188, getPortResidentV188, portVisitTextV188 } from './port-life-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { PORT_PLAN_ENTRY_V188, PORT_PLAN_SPEED_V188, PORT_PLAN_SCALE_V188, createPortGridV188, createPortPlanCrowdV188, portPlanBlocksV188, portPlanContactV188, portPlanTextV188, stepPortPlanCrowdV188, stepPortWalkerV188 } from './port-plan-v188.js';
+import { PORT_PLAN_WORLD_PX_V188, drawPortPlanHudV188, drawPortPlanLightV188, drawPortPlanRainV188, drawPortPlanV188, portPlanToScreenV188 } from './port-plan-art-v188.js';
 
 export const PORT_VISIT_RETURN_X_V188 = 188, PORT_VISIT_BOARD_X_V188 = 2310, PORT_VISIT_POST_REACH_V188 = 60;
+export const PORT_VISIT_COLONY_X_V188 = 2474; // the passage up to the colony, at the east end of the quay
+const PLAN_FIGURE = PORT_PLAN_SCALE_V188 * .82 / 51 * 1.12; // the quay's figures (51 px a metre) on the plan, slightly enlarged to stay readable
 const STANDING = ['adele-sarrazin-standing', 'tomas-wren-standing', 'lucia-ferro-standing', 'resident-child-standing'];
 const NIGHT_SKY = 'port-meridien-night-approach', FLOOR = 624;
 // Tint of the whole quay, then the lamps cut through it: [colour, strength of the lamps].
@@ -24,11 +29,12 @@ export function withPortVisitV188(Base) {
     start(state = {}, options = {}) {
       const visit = options.portVisitV188 && !options.editorProject ? options.portVisitV188 : null;
       this.portVisitV188 = visit ? { hour: Number(visit.hour) || 0, phase: portPhaseV188(visit.hour) } : null;
+      this.portPlanV188 = null; this.portPlanViewV188 = visit?.plan || null;
       this.portCrowdV188 = visit ? createPortCrowdV188(visit.hour) : null;
       if (visit) this.preloadPortVisitV188();
       super.start(state, visit ? { ...options, openingV88: { ...options.openingV88, phase: 'ready' }, onboardingV84: { ...options.onboardingV84, phase: 'complete' },
         portMeridienV90: finishedQuay(), asphodeleSaveViewV188: null } : options);
-      if (visit && !this.isPortMeridienV90?.()) this.portVisitV188 = this.portCrowdV188 = null; // a Forge session never lands here
+      if (visit && !this.isPortMeridienV90?.()) this.portVisitV188 = this.portCrowdV188 = this.portPlanViewV188 = null; // a Forge session never lands here
     }
     isPortVisitV188() { return Boolean(this.portVisitV188 && this.isPortMeridienV90?.()); }
     preloadPortVisitV188() {
@@ -44,13 +50,37 @@ export function withPortVisitV188(Base) {
 
     // —— Contacts: an inhabitant first, then the ramp and the board ——
     portVisitContactV188() {
+      if (this.isPortPlanV188()) { const contact = portPlanContactV188(this.portPlanV188.marine, this.portPlanV188.crowd, this.portPlanV188.view, language());
+        return contact?.person ? { ...contact, description: `${portVisitTextV188('talk', language())} ${getPortResidentV188(contact.person).name.toUpperCase()}` } : contact; }
       if (!this.isPortVisitV188() || !this.player?.grounded || this.player.climbing || this.player.y + this.player.h < FLOOR - 5) return null;
       const marine = { x: this.player.x + this.player.w / 2, z: Number(this.player.depthZ) || 0 };
       const actor = nearestPortResidentV188(this.portCrowdV188, marine);
       if (actor) return { action: `port-visit:talk:${actor.id}`, description: `${portVisitTextV188('talk', language())} ${getPortResidentV188(actor.id).name.toUpperCase()}` };
       if (Math.abs(marine.x - PORT_VISIT_RETURN_X_V188) <= PORT_VISIT_POST_REACH_V188) return { action: 'port-visit:return', description: portVisitTextV188('back', language()) };
       if (Math.abs(marine.x - PORT_VISIT_BOARD_X_V188) <= PORT_VISIT_POST_REACH_V188 && marine.z >= -24) return { action: 'port-visit:board', description: portVisitTextV188('board', language()) };
+      if (this.portPlanViewV188 && Math.abs(marine.x - PORT_VISIT_COLONY_X_V188) <= PORT_VISIT_POST_REACH_V188) return { action: 'port-visit:colony', description: portPlanTextV188('enter', language()) };
       return null;
+    }
+    // —— The colony on the ground plane (spec 026): same visit, other camera ——
+    isPortPlanV188() { return Boolean(this.portPlanV188 && this.isPortVisitV188()); }
+    enterPortPlanV188() {
+      if (!this.portPlanViewV188 || this.isPortPlanV188()) return false;
+      const view = this.portPlanViewV188, blocks = portPlanBlocksV188(view), grid = createPortGridV188(blocks);
+      this.portPlanV188 = { view, blocks, crowd: createPortPlanCrowdV188(view, grid), cache: new Map(), marine: { x: PORT_PLAN_ENTRY_V188.x, y: PORT_PLAN_ENTRY_V188.y - 1.2, facing: 1, moving: false }, camera: null,
+        quay: { x: this.player.x, depthZ: this.player.depthZ, facing: this.player.facing } };
+      this.keys.clear(); this.statusKey = ''; this.emitStatus(); return true;
+    }
+    leavePortPlanV188() {
+      if (!this.portPlanV188) return false; const { quay } = this.portPlanV188;
+      Object.assign(this.player, { x: quay.x, depthZ: quay.depthZ, facing: -1, vx: 0 }); this.portPlanV188 = null; this.keys.clear(); this.statusKey = ''; this.emitStatus(); return true;
+    }
+    stepPortPlanV188(delta) {
+      const dt = Math.max(0, Math.min(.1, Number(delta) || 0)), plan = this.portPlanV188, held = this.keys, on = (...codes) => codes.some(code => held.has(code));
+      this.animationTime += dt; const dx = Number(on('KeyD', 'ArrowRight')) - Number(on('KeyA', 'ArrowLeft')), dy = Number(on('KeyS', 'ArrowDown')) - Number(on('KeyW', 'ArrowUp')), run = on('ShiftLeft', 'ShiftRight');
+      const next = stepPortWalkerV188(plan.marine, { dx, dy, run }, dt, plan.blocks), speed = dt ? next.walked / dt : 0; Object.assign(plan.marine, { x: next.x, y: next.y, moving: speed > .3 }); if (dx) plan.marine.facing = dx;
+      // The figure's own stride follows the metres walked, whatever the direction.
+      const facing = plan.marine.facing; Object.assign(this.player, { facing, vx: plan.marine.moving ? facing * speed * 270 / PORT_PLAN_SPEED_V188.walk : 0, vy: 0, grounded: true, climbing: false, crouching: false }); this.player.x += facing * next.walked * 51;
+      stepPortPlanCrowdV188(plan.crowd, dt, plan.marine); this.emitStatus();
     }
     portContactV90() { return this.isPortVisitV188() ? false : super.portContactV90?.() ?? false; }
     nearestInteraction() { return this.isPortVisitV188() ? this.portVisitContactV188() : super.nearestInteraction(); }
@@ -58,12 +88,20 @@ export function withPortVisitV188(Base) {
       if (!this.isPortVisitV188()) return super.interact();
       if (!this.running || !this.player.alive) return false;
       const contact = this.portVisitContactV188();
+      if (contact?.action === 'port-visit:colony') return this.enterPortPlanV188();
+      if (contact?.action === 'port-visit:quay') return this.leavePortPlanV188();
       if (contact) { this.onAction?.(contact); return true; }
+      if (this.isPortPlanV188()) return false;
       return super.interact(); // the ladder and the open shop keep their own contact
     }
     submitPortV90(action) { return this.isPortVisitV188() ? true : super.submitPortV90(action); }
     persist() { return this.isPortVisitV188() ? undefined : super.persist(); }
+    setControl(control, active) {
+      if (this.isPortPlanV188() && ['up', 'down'].includes(control)) { const code = control === 'up' ? 'KeyW' : 'KeyS'; if (active) this.keys.add(code); else this.keys.delete(code); return; }
+      return super.setControl(control, active);
+    }
     update(delta) {
+      if (this.isPortPlanV188()) { if (this.running && this.player) this.stepPortPlanV188(delta); return; }
       super.update(delta);
       if (this.isPortVisitV188() && this.running && this.player) stepPortCrowdV188(this.portCrowdV188, delta, { x: this.player.x + this.player.w / 2, z: Number(this.player.depthZ) || 0 });
     }
@@ -71,6 +109,7 @@ export function withPortVisitV188(Base) {
       if (!this.isPortVisitV188()) return super.statusPrompt();
       const contact = this.portVisitContactV188();
       if (contact) return `E · ${contact.description}`;
+      if (this.isPortPlanV188()) return portPlanTextV188('idle', language());
       const inherited = super.statusPrompt();
       return !inherited || /^A\/D /.test(inherited) ? portVisitTextV188('idle', language()) : inherited;
     }
@@ -78,12 +117,28 @@ export function withPortVisitV188(Base) {
       if (!this.isPortVisitV188()) return super.emitStatus();
       if (!this.player) return;
       const lang = language();
-      this.onStatus({ deck: this.state.deck, deckName: portVisitTextV188('ground', lang), roomId: 'port-meridien-quay', roomName: portVisitTextV188('room', lang),
+      this.onStatus({ deck: this.state.deck, deckName: portVisitTextV188('ground', lang), roomId: 'port-meridien-quay', roomName: this.isPortPlanV188() ? portPlanTextV188('room', lang) : portVisitTextV188('room', lang),
         health: this.player.health, threats: 0, prompt: this.statusPrompt(), route: { source: 'PORT-MÉRIDIEN', nodeCount: 1 } });
     }
     getSnapshot() {
       if (!this.isPortVisitV188()) return super.getSnapshot();
+      const plan = this.portPlanV188; if (plan) return { ...super.getSnapshot(), portPlanV188: { x: plan.marine.x, y: plan.marine.y, people: plan.crowd.length } };
       return { ...super.getSnapshot(), portVisitV188: { ...this.portVisitV188, residents: this.portCrowdV188.map(({ id, x, z, moving }) => ({ id, x: Math.round(x), z, moving })) } };
+    }
+
+    draw() {
+      if (!this.isPortPlanV188()) return super.draw();
+      if (!this.ctx || !this.player) return;
+      const ctx = this.ctx, plan = this.portPlanV188, light = this.portLightV188(), time = this.animationTime || 0, reduced = Boolean(this.reducedMotion), lang = language(), at = portPlanToScreenV188(plan.marine.x, plan.marine.y), { w, h } = PORT_PLAN_WORLD_PX_V188;
+      const camera = plan.camera = { x: Math.round(Math.max(0, Math.min(w - 1280, at.x - 640))), y: Math.round(Math.max(0, Math.min(h - 720 + 60, at.y - 390))) };
+      ctx.save(); ctx.clearRect(0, 0, 1280, 720); ctx.fillStyle = '#0a0d0e'; ctx.fillRect(0, 0, 1280, 720);
+      const figure = (px, py, draw) => { ctx.save(); ctx.translate(px, py); ctx.scale(PLAN_FIGURE, PLAN_FIGURE); draw(); ctx.restore(); };
+      const actors = [...plan.crowd.map(actor => ({ x: actor.x, y: actor.y, draw: (c, px, py) => figure(px, py, () => this.drawPortFigureV188(c, actor, 0, 0)) })), { x: plan.marine.x, y: plan.marine.y, draw: (c, px, py) => figure(px, py, () => { c.translate(-(this.player.x + this.player.w / 2), -(this.player.y + this.player.h)); PlayerRenderer.prototype.drawPlayer.call(this, c); }) }];
+      drawPortPlanV188(ctx, plan, { camera, light, time, reduced, marine: plan.marine, actors });
+      drawPortPlanLightV188(ctx, plan, { camera, light, marine: plan.marine, carriers: plan.crowd.filter(actor => actor.lamp).map(actor => [actor.x + actor.facing * .8, actor.y]) });
+      if (Math.floor(plan.view.day) % 3 !== 0) drawPortPlanRainV188(ctx, camera, time, reduced);
+      drawPortPlanHudV188(ctx, plan, { marine: plan.marine, title: portPlanTextV188('title', lang), line: this.portVisitHeaderV188().line, language: lang });
+      this.drawSinglePromptV71(ctx, this.statusPrompt()); ctx.restore();
     }
 
     // —— Drawing, called by the quay's own pass ——
@@ -106,27 +161,28 @@ export function withPortVisitV188(Base) {
       const phase = this.portVisitV188.phase, meal = phase === 'noon' || phase === 'evening';
       drawCanteenV188(ctx, meal, this.reducedMotion ? 0 : this.animationTime || 0);
       drawSchoolV188(ctx, phase === 'morning');
+      if (this.portPlanViewV188) drawColonyPassageV188(ctx, language(), this.portLightV188() !== 'day');
     }
     portVisitItemsV188(ctx) {
       if (!this.isPortVisitV188()) return null;
       return this.portCrowdV188.map(actor => ({ z: actor.z, draw: () => this.drawPortResidentV188(ctx, actor) }));
     }
-    drawPortResidentV188(ctx, actor) {
-      const feetY = FLOOR + depthToScreenOffsetV188(actor.z);
+    drawPortResidentV188(ctx, actor) { this.drawPortFigureV188(ctx, actor, actor.x, FLOOR + depthToScreenOffsetV188(actor.z)); }
+    drawPortFigureV188(ctx, actor, x, feetY) {
       if (actor.art.startsWith('asph-npc-')) {
-        drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, actor.x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion) });
+        drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion) });
       } else {
         const image = this.portVisitImageV188(actor.art), rect = PROLOGUE_ART_SOURCE_RECTS_V188[actor.art], foot = PROLOGUE_ART_ANCHORS_V188[actor.art]?.foot;
         ctx.save();
-        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(actor.x, feetY + 1, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, feetY + 1, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
         if (image && rect && foot) {
           const scale = actor.h / (foot[1] - rect[1]);
-          ctx.translate(actor.x, feetY); ctx.scale(scale * (actor.facing < 0 ? -1 : 1), scale);
+          ctx.translate(x, feetY); ctx.scale(scale * (actor.facing < 0 ? -1 : 1), scale);
           ctx.drawImage(image, rect[0], rect[1], rect[2], rect[3], rect[0] - foot[0], rect[1] - foot[1], rect[2], rect[3]);
-        } else { ctx.fillStyle = '#5b574d'; ctx.fillRect(actor.x - 11, feetY - actor.h, 22, actor.h); }
+        } else { ctx.fillStyle = '#5b574d'; ctx.fillRect(x - 11, feetY - actor.h, 22, actor.h); }
         ctx.restore();
       }
-      if (actor.lamp) { ctx.fillStyle = '#ffe9b0'; ctx.fillRect(actor.x + actor.facing * 15 - 2, feetY - 46, 5, 8); }
+      if (actor.lamp) { ctx.fillStyle = '#ffe9b0'; ctx.fillRect(x + actor.facing * 15 - 2, feetY - 46, 5, 8); }
     }
     /** Dusk and night: one dark sheet over the quay, holed by its lamps and by the watch. */
     drawPortVisitLightV188(ctx, camera) {
@@ -157,6 +213,14 @@ export function withPortVisitV188(Base) {
   };
 }
 
+/** East end of the quay: an open passage in the port wall, steps going up to the colony (51 px = 1 m). */
+function drawColonyPassageV188(ctx, lang, night) {
+  const x = PORT_VISIT_COLONY_X_V188, w = 138, h = 148, top = FLOOR - h;
+  ctx.save(); ctx.fillStyle = '#4b5051'; ctx.fillRect(x - w / 2 - 14, top - 16, w + 28, h + 16); ctx.fillStyle = '#6a6f6e'; ctx.fillRect(x - w / 2 - 14, top - 16, w + 28, 4); ctx.fillStyle = night ? '#1a2027' : '#59656a'; ctx.fillRect(x - w / 2, top, w, h);
+  for (let i = 0; i < 9; i++) { const k = i / 9; ctx.fillStyle = `rgb(${96 - i * 6},${98 - i * 6},${94 - i * 6})`; ctx.fillRect(x - w / 2 + k * 22, FLOOR - 9 - i * 9, w - k * 44, 9); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x - w / 2 + k * 22, FLOOR - 2 - i * 9, w - k * 44, 2); }
+  for (let i = 0; i < 11; i++) { ctx.fillStyle = i % 2 ? '#c99c37' : '#1f2121'; ctx.fillRect(x - w / 2 - 14 + i * 15.1, top - 12, 15.1, 6); }
+  ctx.fillStyle = '#ffe2ae'; ctx.fillRect(x - 26, top + 4, 52, 4); ctx.font = '700 12px ui-monospace, monospace'; ctx.textAlign = 'center'; const label = lang === 'en' ? 'COLONY' : 'COLONIE'; ctx.fillStyle = '#071015'; ctx.fillRect(x - 40, top - 42, 80, 22); ctx.fillStyle = '#edcf92'; ctx.fillText(label, x, top - 26); ctx.restore();
+}
 /** The canteen under the catwalk: trestle table 3.5 m, two burners, trays at meal times (51 px = 1 m). */
 function drawCanteenV188(ctx, meal, time) {
   const x = 1276, w = 178, top = FLOOR - 40;

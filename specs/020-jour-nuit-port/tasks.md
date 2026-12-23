@@ -6,5 +6,5 @@
 - [x] T2004 Statut de Vega et d'Inez en partie libre (ferme T1905)
 - [x] T2005 Biomes d'Echo Basin (ferme T111)
 - [x] T2006 Tests et entrées de développement
-- [ ] T2007 Plan à 35° et neuf quartiers (§43.1)
+- [x] T2007 Plan à 35° et neuf quartiers (§43.1) → spec 026
 - [ ] T2008 Portraits et voix propres des neuf nouveaux habitants

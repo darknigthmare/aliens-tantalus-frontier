@@ -148,6 +148,7 @@ async function runLaunch() {
       hub.onAction({ action: 'navigate:operations', id: 'dropship-hangar', roomId: 'dropship-hangar', name: 'UD-4L', description: 'UD-4L' });
       (await waitFor(() => document.querySelector('[data-port-visit-v188="ready"]'), { label: 'port visit choice' })).click();
       await waitFor(() => hub.isPortVisitV188?.() && hub.running, { label: 'port visit' });
+      if (launch.portPlan) { hub.enterPortPlanV188(); state.landed = 'hub:port-meridien-colony'; return; } // spec 026
       state.landed = 'hub:port-meridien-quay'; return;
     }
     state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; await openVoyageStep(launch); return;

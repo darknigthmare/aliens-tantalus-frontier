@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -815,7 +815,7 @@ const SHELL = Object.freeze([
   '/src/world-faithful-works-v188.js', '/src/weapons-v188.js', '/src/held-weapon-standins-v188.js',
   '/src/world-missions-v188.js',
   '/src/world-missions-state-v188.js',
-  '/src/mire-protocols-v188.js', '/src/crew-enlist-v188.js', '/src/ship-life-quests-v188.js', '/src/ship-life-v188.js', '/src/campaign-rewards-runtime-v188.js', '/src/new-game-plus-v188.js', '/src/colony-life-v188.js', '/src/port-life-v188.js', '/src/hub-port-visit-v188.js',
+  '/src/mire-protocols-v188.js', '/src/crew-enlist-v188.js', '/src/ship-life-quests-v188.js', '/src/ship-life-v188.js', '/src/campaign-rewards-runtime-v188.js', '/src/new-game-plus-v188.js', '/src/colony-life-v188.js', '/src/port-life-v188.js', '/src/hub-port-visit-v188.js', '/src/port-plan-v188.js', '/src/port-plan-art-v188.js',
   '/src/asphodele-missions-v188.js',
   '/src/asphodele-hub-v188.js',
   '/src/asphodele-hub-slots-v188.js',

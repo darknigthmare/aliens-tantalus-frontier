@@ -142,6 +142,7 @@ import {
 } from './hub-annex-services-v71.js';
 import { advanceGalaxy, resolveHubCrisisEvent } from './world-crisis.js';
 import { withHubDepthRoomsV188 } from './hub-depth-runtime-v188.js';
+import { portPlanViewV188, portBuildingCardV188 } from './port-plan-v188.js';
 import { withPortVisitV188 } from './hub-port-visit-v188.js';
 import { portVisitStatusV188, portVisitTextV188, portResidentCardV188, portBoardV188 } from './port-life-v188.js';
 import { TitleVfxV188 } from './title-vfx-v188.js';
@@ -2215,7 +2216,7 @@ let portVisitOwnerV188 = null;
 function portVisitOptionsV188() {
   if (!portVisitOwnerV188) return null;
   if (!ownsTimelineV84(portVisitOwnerV188) || portVisitStatusV188(saveSystem.data) !== 'ready') { portVisitOwnerV188 = null; return null; }
-  return { hour: saveSystem.data.clock.hour };
+  return { hour: saveSystem.data.clock.hour, plan: portPlanViewV188(saveSystem.data) };
 }
 function appendPortVisitChoiceV188() {
   const status = portVisitStatusV188(saveSystem.data); if (status === 'hub-closed') return;
@@ -2244,7 +2245,7 @@ function handlePortVisitV188(interaction) {
     portVisitOwnerV188 = null; hubEngine.stop(false); showView('hub');
     toast(portVisitTextV188('returned', lang)); return true;
   }
-  const card = action === 'talk' ? portResidentCardV188(saveSystem.data, id, hubEngine.portVisitV188.hour, lang) : action === 'board' ? portBoardV188(saveSystem.data, lang) : null;
+  const card = action === 'talk' ? portResidentCardV188(saveSystem.data, id, hubEngine.portVisitV188.hour, lang) : action === 'board' ? portBoardV188(saveSystem.data, lang) : action === 'building' ? portBuildingCardV188(saveSystem.data, id, lang) : null;
   if (!card) return false;
   hubEngine.pause();
   openContentSceneDialogV188({ language: lang, title: card.title, text: card.text, options: [{ id: 'close', label: portVisitTextV188('close', lang) }],

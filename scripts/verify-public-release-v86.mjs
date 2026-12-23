@@ -970,6 +970,8 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-weather-play-v188.mjs',
   'scripts/verify-place-vfx-v188.mjs',
   'scripts/verify-pathogen-v188.mjs',
+  'scripts/verify-port-plan-v188.mjs',
+  'specs/026-plan-port-meridien/spec.md', 'specs/026-plan-port-meridien/tasks.md',
   'scripts/verify-placed-mines-v188.mjs',
   'scripts/verify-secondary-fire-coop-v188.mjs',
   'scripts/verify-player-catalog-text-v188.mjs',
