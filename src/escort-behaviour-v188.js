@@ -120,3 +120,9 @@ export function drawCarriedV188(ctx, group, { feetY, time = 0, rest = false } = 
   const mid = drawLitterV188(ctx, ends[0], ends[1]);
   drawPatientV188(ctx, mid, facing, patient.row || 0, time);
 }
+/** Every civilian standing in the current mission, wherever that mission keeps them: { x } in world px. */
+export function escortedPeopleV188(engine) {
+  const gone = new Set(['lost', 'aboard', 'boarded']), progress = [engine.annexMissionV188, engine.addedMissionV188, engine.storyQuaiNordV188, engine.colonyLevelV188, engine.colonySiegeV188].map(layer => layer?.progress);
+  const shelter = engine.colonySiegeV188?.places?.shelter, huddled = Number.isFinite(shelter) ? [-110, 0, 110].map(dx => ({ x: shelter + dx })) : [];
+  return huddled.concat(progress.flatMap(pr => pr ? [pr.followers, pr.queue, pr.survivors, pr.civilians].flatMap(group => Array.isArray(group) ? group : []) : []).filter(person => person && Number.isFinite(person.x) && !gone.has(person.state)));
+}
