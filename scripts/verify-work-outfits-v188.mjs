@@ -1,6 +1,7 @@
 // Bible §38.7: the working clothes are complete, translated, saved under their own ids, and drawn from admitted pieces.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { WORK_OUTFIT_ITEMS_V188, WORK_OUTFIT_PRESETS_V188, WORK_OUTFIT_VARIANTS_V188, WORK_OUTFIT_PAIRS_V188, playerRigSlotsV188, workOutfitV188 } from '../src/player-work-outfits-v188.js';
 import { workOutfitDyeV188, dyePixelsV188 } from '../src/player-outfit-dyes-v188.js';
 import { PLAYER_APPEARANCE_ITEMS_V126, equipPlayerAppearancePresetV129, getPlayerAppearanceItemV126, getPlayerAppearanceSelectedPresetV129, normalizePlayerAppearanceV126 } from '../src/player-appearance-v126.js';
@@ -32,6 +33,7 @@ test('only the pieces worn are dyed: never the hands, nor another piece', () => 
 });
 test('both languages, and no production note on a player screen', () => {
   for (const [fr, en] of WORK_OUTFIT_PAIRS_V188) { assert.ok(fr && en); assert.doesNotMatch(`${fr} ${en}`, /PROPOSÉ|V188|placeholder|sprite/i); }
+  assert.match(readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), /registerCatalogPairsV188\(\[[^\]]*WORK_OUTFIT_PAIRS_V188/);
   for (const persona of Object.values(ARCHIVE_PERSONAS_V188)) if (persona.outfit) assert.ok(workOutfitV188(persona.outfit));
 });
 test('a character of an archive has their own hands: the skin of the face, on every sleeve', () => {

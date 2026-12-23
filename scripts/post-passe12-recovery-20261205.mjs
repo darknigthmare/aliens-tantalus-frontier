@@ -1598,6 +1598,9 @@ recovery.push([CIVILIAN_STANCE_SUCCESSORS_20261231, {
   "scripts/verify-public-release-v86.mjs": {
     "486e30e36fe431cbb65719befdc5ba627abc2895d4a54eb45e051e0e89ecffcb": [[0, 55026], "  'scripts/verify-zero-gravity-v188.mjs', 'scripts/verify-body-posture-v188.mjs',\n", [55148, 149006]]
   },
+  "src/app.js": {
+    "f79a5cbd6633cfdf675a7cd64e6bfda20b96333d6384c47911b4eced2dc28614": [[0, 26926], [26998, 135641], "registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);\n", [135943, 455893]]
+  },
   "src/archive-persona-looks-v188.js": {
     "7ca27f89d689160d40cef0203f0b915e7aa2adbca8aad866aa223a084ad9ade8": [[0, 693], "const who = (name, costume, look) => [name, F({ costume, look: F({ headgear: 'none', ...look }) })];\n", [967, 2056], "  who('Ruben Akintola', 'franchise-bishop-utility', { skin: '#4c3123', hair: '#120e0c', hairStyle: 'fade' }),\n", [2197, 2354], "  who('Nadia Ferreira', 'franchise-fireteam-seegson-maintenance', { skin: '#b98560', hair: '#241712', hairStyle: 'bun' })\n", [2500, 3802]]
   },

@@ -5400,6 +5400,10 @@ export const CIVILIAN_STANCE_SUCCESSORS_20261231 = Object.freeze({
     previousSha256: '486e30e36fe431cbb65719befdc5ba627abc2895d4a54eb45e051e0e89ecffcb',
     currentSha256: '5c5cc13661b3258a7b69cb15bc4ba14f5632d7bb341d33db2455a2cf10c426c6'
   }),
+  'src/app.js': Object.freeze({
+    previousSha256: 'f79a5cbd6633cfdf675a7cd64e6bfda20b96333d6384c47911b4eced2dc28614',
+    currentSha256: '5852b7c6de83564745a6fbda60b25cf56173b83123c885a2dd16d32196497c2f'
+  }),
   'src/archive-persona-looks-v188.js': Object.freeze({
     previousSha256: '7ca27f89d689160d40cef0203f0b915e7aa2adbca8aad866aa223a084ad9ade8',
     currentSha256: '7e8b9941033a6a46ff6089c87a2b48ce454f04134d07e366eca6345b532d6d62'

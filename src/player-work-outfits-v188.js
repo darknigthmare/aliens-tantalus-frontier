@@ -3,7 +3,6 @@
 // saved selection stays readable. The body rigs only know the original piece (`playerRigSlotsV188`), hence the same cut,
 // joints and length; colour is applied when the piece is drawn (player-outfit-dyes-v188.js).
 // Data only. Cuts and colours are adaptations of the project [PROPOSÉ]; none is presented as a costume of the works.
-import { registerCatalogPairsV188 } from './i18n-auto-v185.js';
 
 const F = Object.freeze;
 const SLOT_NAMES = F({ helmet: ['Coiffe', 'Headgear'], torso: ['Haut', 'Top'], arms: ['Manches', 'Sleeves'], legs: ['Pantalon', 'Trousers'], back: ['Dos', 'Back'] });
@@ -38,7 +37,6 @@ for (const [slug, name, nameEn, description, descriptionEn, pieces] of SOURCES) 
   pairs.push([name, nameEn], [description, descriptionEn]);
 }
 export const WORK_OUTFIT_ITEMS_V188 = F(items), WORK_OUTFIT_PRESETS_V188 = F(presets), WORK_OUTFIT_VARIANTS_V188 = F(variants), WORK_OUTFIT_PAIRS_V188 = F(pairs);
-registerCatalogPairsV188(pairs);
 
 const bySlug = new Map(presets.map(preset => [preset.id, preset]));
 export const workOutfitV188 = id => bySlug.get(id) || null;
