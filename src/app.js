@@ -44,11 +44,12 @@ import { filterStoryQuaiNordCampaignsV188, storyQuaiNordLockReasonV188, storyQua
 import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { HUB_CRISIS_CLEARED_TOAST_V188, velezM41aReminderDueV188, markVelezM41aReminderV188, velezM41aReminderTextV188, destroyedSiteV188 } from './story-coherence-decisions-v188.js';
+import { openCassiusTerminalV188 } from './cassius-terminal-v188.js';
 import { withHubAmbienceV188 } from './ambience-loops-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
   asphodeleLockTextV188, asphodeleTextV188, bringRelayOnlineV188, relayRoomOpenV188, asphodeleRelayReadyV188, gruePactPendingV188, chooseGruePactV188, kesslerTagPendingV188,
-  kesslerTagInLockerV188, depositKesslerTagV188, cassiusCoreLineV188, memorialTextV188, asphodeleHubSummaryV188, stationCinematicDueV188, doorLockV188 } from './asphodele-hub-v188.js';
+  kesslerTagInLockerV188, depositKesslerTagV188, memorialTextV188, asphodeleHubSummaryV188, stationCinematicDueV188, doorLockV188 } from './asphodele-hub-v188.js';
 import { ASPHODELE_SIDE_MISSIONS_V188, ASPHODELE_CONTRACTS_V188, ASPHODELE_SIDE_NAMES_EN_V188, ASPHODELE_CONTRACT_NAMES_EN_V188, asphodeleMissionLockReasonV188,
   asphodeleMissionLockTextV188, applyAsphodeleOperationResultV188, contractCountV188, RELAY_DRIFT_KEY_V188, ASPHODELE_NIGHT_MISSIONS_V188, ASPHODELE_NIGHT_NAMES_EN_V188,
   asphodeleStationIndicesV188, asphodeleContractEffectTextV188 } from './asphodele-missions-v188.js';
@@ -2316,7 +2317,10 @@ function handleAsphodeleActionV188(interaction) {
   if (action === 'return') return returnFromAsphodeleV188();
   if (action === 'locked') { toast(asphodeleLockTextV188(interaction.reason, lang)); return true; }
   if (action === 'board') return openAsphodeleBoardV188();
-  if (action === 'cassius') return openAsphodeleDialogV188({ title: 'CASSIUS', text: cassiusCoreLineV188(saveSystem.data, lang), slot: 'cassius-core' });
+  if (action === 'cassius') {
+    hubEngine.pause();
+    openCassiusTerminalV188({ save: saveSystem.data, language: lang, audio, onClose: () => { if (activeView === 'hub' && !activeHubStation) hubEngine.resume(); } }); return true;
+  }
   if (action === 'relay') {
     const title = en ? 'Relay room' : 'Salle des relais';
     if (relayRoomOpenV188(saveSystem.data) && !asphodeleRelayReadyV188(saveSystem.data)) {

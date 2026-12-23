@@ -281,7 +281,7 @@ export function withHubAsphodeleV188(Base) {
       ctx.fillStyle = 'rgba(2,9,12,.92)'; ctx.fillRect(18, 18, 1244, 62);
       ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#dce9dd'; ctx.fillText(`ASPHODÈLE // ${label(room.name).toUpperCase()}`, 34, 45);
       ctx.font = '600 13px ui-monospace, monospace'; ctx.fillStyle = '#edcf92';
-      ctx.fillText(language === 'en' ? `${room.view} · ${room.kind === 'depth' ? 'corridor walked in depth' : 'profile module'} · the UD-4L waits at airlock 1` : `${room.view} · ${room.kind === 'depth' ? 'couloir parcouru en profondeur' : 'module de profil'} · l’UD-4L attend au sas 1`, 34, 68);
+      ctx.fillText(language === 'en' ? 'The UD-4L waits at airlock 1' : 'L’UD-4L attend au sas 1', 34, 68);
       const feet = this.player.y + this.player.h + depthToScreenOffsetV188(this.player.depthZ);
       ctx.save(); if (feet >= 650) ctx.translate(0, 126 - 662);
       PhysicalHub.prototype.drawSinglePromptV71.call(this, ctx, this.statusPrompt());

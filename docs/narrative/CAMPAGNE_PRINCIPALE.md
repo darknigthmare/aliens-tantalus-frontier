@@ -3555,7 +3555,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Missions par planète | Juges et avocats de l'ICC, équipe militaire de Fiorina, équipe de relevé de LV-1201, équipe Hyperdyne | 4 groupes | PNJ de décor | [À CRÉER] |
 | Génériques | Colons (hommes, femmes, âgés, enfants), ouvriers, mineurs, pêcheurs, scientifiques, détenus, opérateurs de raffinerie, récupérateurs Crucible, techniciens de station, patients, colons en hypersommeil | ≥ 14 silhouettes | PNJ de décor, variantes de couleur | [À CRÉER] |
 | Synthétiques originaux | Synthétique d'accueil de Kéos, vieux synthétique, synthétique de maintenance industrielle (boss) | 3 | Lot ennemi ou PNJ | [À CRÉER] |
-| IA | CASSIUS (interface, pas de corps) | 1 | Interface animée | [À CRÉER] |
+| IA | CASSIUS (interface, pas de corps) | 1 | Interface animée | [PARTIEL] V188 : terminal du pont de contrôle (`cassius-terminal-v188.js`, 2026-12-23) : état, secteurs, archives, parole ; trois comportements selon la décision de S2. Voix enregistrée absente. |
 
 **Total : 30 personnages nommés (dont une IA), 4 groupes de PNJ de mission et au moins 14 silhouettes génériques à créer, plus des poses supplémentaires pour l'équipage.**
 
@@ -3765,7 +3765,7 @@ Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 67 bruitages de synth�
 | Carte galactique avec temps et carburant | [EXISTANT] V188 |
 | Table de reconstruction de Port-Méridien | [EXISTANT] V188 |
 | Vue de gestion de la colonie (plan au sol, §43) | [À CRÉER] |
-| Interface de CASSIUS | [À CRÉER] |
+| Interface de CASSIUS | [PARTIEL] V188 : terminal au pont de contrôle ; lignes de texte [PROPOSÉ] |
 | Tableau du dossier QZ17 | [EXISTANT] V188 |
 | Manifeste fret / passagers | [EXISTANT] V188 (`m577-manifest-ui-v188.js`) |
 | Choix de protocole MIRE, indice de fidélité | [EXISTANT] V188 |
