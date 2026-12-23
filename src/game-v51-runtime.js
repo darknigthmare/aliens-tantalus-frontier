@@ -2619,7 +2619,7 @@ export class GameEngine {
     const weaponResource = this.weaponActionHudLabelV130?.(this.player) || `MUN ${this.player.ammo}/${this.player.ammoReserve}`;
     ctx.fillText(`PV ${Math.ceil(this.player.health)}  ARM ${Math.ceil(this.player.armor)}  ${weaponResource}`, 34, 60);
     ctx.fillStyle = '#8ea898';
-    ctx.fillText(`SECTEUR ${this.room + 1}/6 · ${this.phaseLabel()}`, 34, 81);
+    ctx.fillText(`SECTEUR ${this.room + 1}/6 · ${this.phaseLabel()}`, 34, 81, 414);
     ctx.fillText(`MÉD ${this.inventory.medkits} · RÉCUP ${this.inventory.salvage} · TRACK ${Math.round(this.tracker.energy)}%`, 34, 99);
     const progress = clamp(this.player.x / (WORLD_WIDTH - 200), 0, 1);
     ctx.fillStyle = 'rgba(3, 10, 8, .74)'; ctx.fillRect(474, 20, 332, 20);

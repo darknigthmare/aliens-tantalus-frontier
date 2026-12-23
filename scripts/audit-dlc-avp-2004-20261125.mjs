@@ -5060,7 +5060,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'src/added-missions-runtime-v188.js': Object.freeze({
     previousSha256: '648e93b24c3c00373a142fe6abf3991d0d634e157d003d793e4143c7ad42fc0c',
-    currentSha256: '93253084a4b4a5a7c10c3add4d0e58abc0b6ae773ddb1d9f59ac5ee4704f8b0a'
+    currentSha256: 'bf8c741a836d677abfc82fa23c44a138d141f03e518f86ef2eb226ec851c2c56'
   }),
   'src/app.js': Object.freeze({
     previousSha256: '072d9478f940ba9afc4bacafd56a38806e5f9f2f9d0e172cb29c1496d679b942',
@@ -5086,9 +5086,17 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
     previousSha256: '2a1fa1581b701ac34c0fa76561259891b1a0528e52927abb3855282a2f3ad085',
     currentSha256: '39c2092d2def90e434e6db55143bcf0a40be356cd465065fd0d19a7b7bf60bc0'
   }),
+  'src/game-complete-core.js': Object.freeze({
+    previousSha256: '287b638b3caf82cc8aceaacbe2e21837b5fb47f8535b08ebf486a61bf1f3d77a',
+    currentSha256: '3e9e7d06d75c14e408b9989b54cc831bddc30a8af8aecb3b7ac74f6f2e325629'
+  }),
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '9f46e38d008bbf57f27f1bf227c6446b2df95ae99044d55f109689fc6bb33938',
     currentSha256: '08d237e3f747d6cc991530dbac618c7aaa7760d3eb2c551329455aa9a409e0ce'
+  }),
+  'src/game-v51-runtime.js': Object.freeze({
+    previousSha256: 'ebd5a58404abeb3a59d3778b67f8ca3231204ed4d2e443947b7ab4d2627f5c09',
+    currentSha256: 'b711c7003318fd5f2525ee6be2d2e73b37561b094fcfdbe2c7a6d857041a7759'
   }),
   'src/game-v52-runtime.js': Object.freeze({
     previousSha256: '2ce0bf78145f0d918f0481c032955462df4f6a19cb314b84934e5f7287614516',
@@ -5156,7 +5164,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb',
-    currentSha256: '9693fc9485ace40f44809a9c35cd04e72effe3d825ad53aa84ae968730393ae4'
+    currentSha256: 'b5c68b780e7503eb65f28bc36570d2218944536b5c8d8fd71f0e130bf8bb98a1'
   })
 });
 export function reviewedCostumeLocker20261229(path, endpoint) {

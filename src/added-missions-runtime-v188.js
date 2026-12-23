@@ -9,6 +9,7 @@
 // a detection meter (`story-recuperation`), drainage ditch or noisy fence (`story-route-depot`),
 // escort, defence of stalls, nest clearing. Every scenery element is a named Canvas primitive.
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
+import { drawAddedCommandoV188, drawAddedDebrisV188, drawAddedMissionFormV188, drawAddedStallV188, drawAddedTransportV188 } from './added-mission-forms-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { holdSparksV188 } from './body-effort-v188.js';
@@ -658,23 +659,25 @@ export function withAddedMissionsV188(Base) {
           if (!['inspect', 'hold', 'observe', 'choice', 'clear'].includes(item.kind)) continue;
           const x = p.at(item.at), doneStep = pr.done.includes(item.key) || pr.values[item.key];
           ctx.globalAlpha = phaseIndex === m.phase ? 1 : .45;
+          if (drawAddedMissionFormV188(ctx, item.key, x, y, { done: Boolean(doneStep) })) continue;
+          if (item.key === 'family') { for (const [dx, row] of [[-26, 1], [2, 0], [28, 2]]) drawColonyCivilianV188(ctx, { x: x + dx, feetY: y, row, pose: 'idle', facing: dx > 10 ? -1 : 1 }); continue; }
           ctx.fillStyle = doneStep ? '#3e4a40' : item.kind === 'choice' ? '#3a2f22' : '#55605a'; ctx.fillRect(x - 24, y - 54, 48, 54);
           ctx.fillStyle = doneStep ? '#5fd18b' : '#d8c27a'; ctx.fillRect(x - 6, y - 48, 12, 6);
         }
         ctx.globalAlpha = 1;
         if (m.runtime.holding && !m.runtime.holding.paused) { const item = ph.steps.find(s => s.key === m.runtime.holding.key); if (item) drawWeldSparksV188(ctx, p.at(item.at), y - 40, this.mission?.elapsed || 0, holdSparksV188(this)); }
-        for (const stall of pr.stalls) { ctx.fillStyle = stall.integrity > 0 ? '#7a5b34' : '#2a2420'; ctx.fillRect(stall.x - 40, y - 46, 80, 46); ctx.fillStyle = '#c9a54a'; ctx.fillRect(stall.x - 40, y - 52, 80 * stall.integrity / R.defence.integrity, 4); }
+        for (const stall of pr.stalls) { drawAddedStallV188(ctx, stall.x, y, stall.integrity); ctx.fillStyle = '#c9a54a'; ctx.fillRect(stall.x - 40, y - 98, 80 * stall.integrity / R.defence.integrity, 4); }
         for (const f of pr.followers) if (f.state === 'follow') drawColonyCivilianV188(ctx, { x: f.x, feetY: y, row: f.row, pose: f.moving ? 'walk' : 'idle', facing: f.facing || 1 });
         if (ph?.observation || m.spec.phases.some(entry => entry.observation) && m.phase >= m.spec.phases.findIndex(entry => entry.observation)) {
           const obs = m.spec.phases.find(entry => entry.observation);
-          ctx.fillStyle = '#2b3138'; ctx.fillRect(p.at(.62) - 90, y - 150, 360, 110); // company transport (primitive)
-          ctx.fillStyle = '#c8ccd2'; for (const at of obs.observation.commandos) ctx.fillRect(p.at(at) - 10, y - 88, 20, 88);
+          drawAddedTransportV188(ctx, p.at(.62) - 90, y);
+          for (const at of obs.observation.commandos) drawAddedCommandoV188(ctx, p.at(at), y, at < .62 ? 1 : -1);
           if (ph?.observation) for (const s of this.addedSentriesV188(ph)) {
-            ctx.fillStyle = '#e8eef4'; ctx.fillRect(s.x - 11, y - 92, 22, 92);
+            drawAddedCommandoV188(ctx, s.x, y, s.facing);
             ctx.fillStyle = 'rgba(255,220,140,.12)'; ctx.beginPath(); ctx.moveTo(s.x, y - 70); ctx.lineTo(s.x + s.facing * R.observation.coneRange, y - 150); ctx.lineTo(s.x + s.facing * R.observation.coneRange, y); ctx.closePath(); ctx.fill();
           }
         }
-        for (const d of pr.debris) { ctx.fillStyle = '#6d726e'; ctx.fillRect(d.x + Math.sin(d.phase) * 18, d.y + Math.cos(d.phase * .7) * 24, 18, 10); }
+        for (const d of pr.debris) drawAddedDebrisV188(ctx, d.x + Math.sin(d.phase) * 18, d.y + Math.cos(d.phase * .7) * 24, d.phase * .6);
       } finally { ctx.restore(); }
     }
     // —— Q-IF-4 (2026-12-05): « La route du dépôt » drawn outdoors in the rain (route-depot-exterior-v188.js) ——

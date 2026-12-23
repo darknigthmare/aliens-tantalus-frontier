@@ -435,16 +435,18 @@ export class GameEngine extends CatalogGameEngine {
   drawHud(ctx) {
     super.drawHud(ctx);
     if (!this.objectiveRuntime) return;
+    // V188: a phase without counter would repeat its own title; one line is enough then.
+    const label = this.phaseLabel(), progress = this.objectiveProgressText(), single = progress === label, height = single ? 32 : 52;
     ctx.fillStyle = 'rgba(3, 10, 8, .84)';
-    ctx.fillRect(474, 94, 332, 52);
+    ctx.fillRect(474, 94, 332, height);
     ctx.strokeStyle = '#668b71';
-    ctx.strokeRect(474.5, 94.5, 332, 52);
+    ctx.strokeRect(474.5, 94.5, 332, height);
     ctx.fillStyle = '#9be0ae';
     ctx.font = 'bold 11px monospace';
-    ctx.fillText(this.phaseLabel(), 488, 114);
+    ctx.fillText(label, 488, 114, 306);
+    if (single) return;
     ctx.fillStyle = '#a9bbae';
-    const progress = this.objectiveProgressText();
-    ctx.fillText(progress, 488, 135);
+    ctx.fillText(progress, 488, 135, 306);
   }
 
   objectiveProgressText() {
