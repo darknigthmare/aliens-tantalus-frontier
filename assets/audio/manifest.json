@@ -527,6 +527,259 @@
           }
         ],
         "fallback": "synth"
+      },
+      "weapon-smg": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-smg.wav",
+            "mime": "audio/wav",
+            "bytes": 13274,
+            "sha256": "1e1554c51140db8500021e61648eed5c7a15ccbfbb2c33db70c1f8a9159b0d6e"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-heavy-rifle": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-heavy-rifle.wav",
+            "mime": "audio/wav",
+            "bytes": 30914,
+            "sha256": "6460778dfa747dd89f164ce7c8300bc51a5fcae4da457554635dcb6eb40ee22b"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-rotary": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-rotary.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "4ded08af48131de9fa6b8126eb4c64e09bc9b7e8c323c44430210afc3f659361"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-bolt": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-bolt.wav",
+            "mime": "audio/wav",
+            "bytes": 17684,
+            "sha256": "e2b88342285e427f3217b93410e1289b3322881d4a3478793b9ca45521bdecaf"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-bow": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-bow.wav",
+            "mime": "audio/wav",
+            "bytes": 19890,
+            "sha256": "b13516b8b0bc34a7958e4e55308fbb3e493eba46d5ee6b200fa838636f85429c"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-rocket": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-rocket.wav",
+            "mime": "audio/wav",
+            "bytes": 48554,
+            "sha256": "54f8db75afb7edbc4b4a22779548fd8a7225aa81f2eb55bb87cf059928e17594"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-plasma": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-plasma.wav",
+            "mime": "audio/wav",
+            "bytes": 18566,
+            "sha256": "fca9e018f3667210d75e03f1675e4dfc811536aef89e48c2b696b1044d5ad362"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-laser": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-laser.wav",
+            "mime": "audio/wav",
+            "bytes": 13274,
+            "sha256": "b143d46c6748ab52b2fd3ee709afbc64db64791d05825f9f5078f957cb8aef68"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-electric": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-electric.wav",
+            "mime": "audio/wav",
+            "bytes": 17684,
+            "sha256": "689fc360f2620440f85f56fe88473b944611c52ad80a4e5d4076c4c3e1b3c01e"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-sonic": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-sonic.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "20c3a2d48cf0704b0ec6329f4480e6ab05dc5ce27c86b3a3d0ac029cfc89a4f7"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-spray": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-spray.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "4831ff432453191c317626c2ce7c8a98308a7e658ea06b2f84731896e924fb1d"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-throw": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-throw.wav",
+            "mime": "audio/wav",
+            "bytes": 13274,
+            "sha256": "967b37139474499f3d1d3f83429523de507ad1c86ed676cd0ab8563bc61a1b8e"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "weapon-swing": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/weapon-swing.wav",
+            "mime": "audio/wav",
+            "bytes": 11510,
+            "sha256": "b5b59e864ea0f82c17d9c6be9c95bfc8ee1f8d5cd475a5cfa517e1ee1e2ebf9c"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-praetorian": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-praetorian.wav",
+            "mime": "audio/wav",
+            "bytes": 52964,
+            "sha256": "4b5051367321670e0d7bb68fe006b0116454f2f0508837293a46b708ca176b5c"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-lurker": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-lurker.wav",
+            "mime": "audio/wav",
+            "bytes": 35324,
+            "sha256": "134990b7dd029e19d2a20d19dc0a17604058283b668b5c627c2dccc5a3a43d9a"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-neomorph": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-neomorph.wav",
+            "mime": "audio/wav",
+            "bytes": 33120,
+            "sha256": "85a162b7dd48cd06df76b31358d3326f6d400273bebfab3b3c63b34ae1960d56"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-pathogen": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-pathogen.wav",
+            "mime": "audio/wav",
+            "bytes": 48554,
+            "sha256": "377f6288eaf25582cda44298184aa14e0a175c84dc7de5408842855a5f864820"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-beast": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-beast.wav",
+            "mime": "audio/wav",
+            "bytes": 39734,
+            "sha256": "7dff124369fa39103feb418580c01bf9c9ddf37ec44e0f5ab0deead2f3410403"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-synthetic": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-synthetic.wav",
+            "mime": "audio/wav",
+            "bytes": 39734,
+            "sha256": "9cd1b59f0598f8cb3aec96b4db5cc0043d56b003e7d419d0e907bf411ce2d2bd"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "cry-ovomorph": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/cry-ovomorph.wav",
+            "mime": "audio/wav",
+            "bytes": 52964,
+            "sha256": "4aafcfdf3494f6f5a7f1ff49deb5706082539a6d0b65078a34f8ec7a0bb38b98"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-wind": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-wind.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "b0b8ef2652cf2778300236e6deb1beddfe13daeab84ed21940f61d32738f26cd"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-underwater": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-underwater.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "4c408b4b12bf0673673258ccda8043dbb2b025c832868a82dc95726a842620e5"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-hive": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-hive.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "ceeeb54780e6aade14db9b23c7d31cf3ea4fe916220b589755b11bab1a8ea9cb"
+          }
+        ],
+        "fallback": "synth"
       }
     },
     "music": {
