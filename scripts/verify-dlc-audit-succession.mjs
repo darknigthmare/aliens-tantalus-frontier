@@ -1361,6 +1361,9 @@ import { COSTUME_LOCKER_BASELINE_20261229, COSTUME_LOCKER_SUCCESSORS_20261229, r
 // BEGIN POST-PASSE-12 IMPORT BODY_POSTURE_SUCCESSORS_20261230
 import { BODY_POSTURE_BASELINE_20261230, BODY_POSTURE_SUCCESSORS_20261230, reviewedBodyPosture20261230 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT BODY_POSTURE_SUCCESSORS_20261230
+// BEGIN POST-PASSE-12 IMPORT CIVILIAN_STANCE_SUCCESSORS_20261231
+import { CIVILIAN_STANCE_BASELINE_20261231, CIVILIAN_STANCE_SUCCESSORS_20261231, reviewedCivilianStance20261231 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT CIVILIAN_STANCE_SUCCESSORS_20261231
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3867,3 +3870,33 @@ test('post-passe-12 tail link BODY_POSTURE_SUCCESSORS_20261230 admits exactly it
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST BODY_POSTURE_SUCCESSORS_20261230
+
+// BEGIN POST-PASSE-12 TEST CIVILIAN_STANCE_SUCCESSORS_20261231
+test('post-passe-12 tail link CIVILIAN_STANCE_SUCCESSORS_20261231 admits exactly its reviewed bytes', () => {
+  assert.equal(CIVILIAN_STANCE_BASELINE_20261231, '08153399a82232b1166440da06999bd9b93376d2');
+  assert.deepEqual(Object.keys(CIVILIAN_STANCE_SUCCESSORS_20261231), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "src/civilian-rig-v188.js"]);
+  for (const [path, receipt] of Object.entries(CIVILIAN_STANCE_SUCCESSORS_20261231)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedCivilianStance20261231(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedCivilianStance20261231(path, digest), /Broken civilian\-stance source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST CIVILIAN_STANCE_SUCCESSORS_20261231

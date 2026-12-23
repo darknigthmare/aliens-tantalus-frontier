@@ -1571,3 +1571,14 @@ recovery.push([BODY_POSTURE_SUCCESSORS_20261230, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY BODY_POSTURE_SUCCESSORS_20261230
+// BEGIN POST-PASSE-12 RECOVERY CIVILIAN_STANCE_SUCCESSORS_20261231
+import { CIVILIAN_STANCE_SUCCESSORS_20261231 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([CIVILIAN_STANCE_SUCCESSORS_20261231, {
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "142c451c143f938c58d0db54258ed88a76f306d3c10c5c105155a40250a0d25b": [[0, 214403]]
+  },
+  "src/civilian-rig-v188.js": {
+    "cf95d7d626729bfcc15ff54c891f2476b1badb322daf274205bf7680d0ec3bbf": [[0, 3389], "  return { x, facing: facing < 0 ? -1 : 1, v: 0, low: 0, lowV: 0, lean: 0, swing: null, lead: 'near', walked: 0, feet: { near: x - 4 * (facing < 0 ? -1 : 1), far: x + 5 * (facing < 0 ? -1 : 1) } };\n", [3602, 3604], "const REST = { near: -4, far: 5 }, KNEELING = { near: -11, far: 10 };\n", [3674, 10409], [10745, 11089], [11393, 12825], [12894, 12944], [13146, 14073]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY CIVILIAN_STANCE_SUCCESSORS_20261231
