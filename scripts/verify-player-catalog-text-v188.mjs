@@ -25,3 +25,4 @@ test('the forty weapons of the first armoury have a sheet, shared by their grade
   assert.equal(CORE_WEAPON_SHEETS_V188.length, 40);
   for (const weapon of WEAPONS.filter(entry => !entry.description)) { const sheet = coreWeaponSheetV188(weapon.id); assert.ok(sheet && weapon.id.includes(sheet.id), `${weapon.id} -> ${sheet?.id}`); assert.equal(playerCatalogTextV188(sheet.fr), sheet.fr); assert.ok(sheet.en.length > 40); }
 });
+test('the armoury module links in full (its imports exist)', async () => { assert.ok((await import('../src/catalog-ui-v62.js')).createCatalogWorkbenchV62); });

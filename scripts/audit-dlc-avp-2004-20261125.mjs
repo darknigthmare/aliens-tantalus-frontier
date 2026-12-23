@@ -5060,7 +5060,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'src/catalog-ui-v62.js': Object.freeze({
     previousSha256: '5af5b94de131a98489cdc75beab84c1dd2d2262752f4f6e535e183636fdd19c8',
-    currentSha256: '9af5a9f418b7f2e766eb3e6e17cfe0ac09de756244948026ed0b25aef26cf394'
+    currentSha256: '53beeb30c08bb72eda6b623da54e7733e6551dfd7fa52afc00f94a9509d90cfc'
   }),
   'src/costume-ui-v119.js': Object.freeze({
     previousSha256: '1977c1b7b51e9e96219847db3c207fe754b5ec4f563fa0b93dddf7128e55fc26',
