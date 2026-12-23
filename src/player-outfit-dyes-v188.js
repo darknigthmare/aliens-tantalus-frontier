@@ -23,12 +23,17 @@ export function dyedPieceV188(image, s, key, cloth, skin) {
   if (dyed.size > 224) dyed.delete(dyed.keys().next().value);
   dyed.set(key, canvas); return canvas;
 }
-/** The dye of the pieces worn, for the modular compositor; null when every piece keeps its own colours. Hands stay as painted. */
-export function workOutfitDyeV188(slots) {
-  if (!slots || !Object.values(slots).some(id => Object.hasOwn(WORK_OUTFIT_VARIANTS_V188, id || ''))) return null;
+// Sleeves whose cloth is close to a skin tone: only the hand is recognised as skin beside them.
+const WARM_SLEEVES = /^arms-(rain-|romulus|ripley-bomber|navarro|working-joe|fireteam-seegson|fury|uscm|marine)/;
+/** The dye of the pieces worn, for the modular compositor; null when every piece keeps its own colours. `skin`: complexion
+ * of the character whose head is drawn on this body, so that the hands are theirs and not the player's. */
+export function workOutfitDyeV188(slots, skin = null) {
+  if (!slots || !skin && !Object.values(slots).some(id => Object.hasOwn(WORK_OUTFIT_VARIANTS_V188, id || ''))) return null;
   return (l, image) => {
-    const id = slots[l.slot], look = WORK_OUTFIT_VARIANTS_V188[id]; if (!look || look.base !== l.itemId || l.slot === 'arms' && /-(grip|service)$/.test(l.part)) return null;
-    const cloth = l.slot === 'legs' && look.boots && /boot|foot/.test(`${l.id} ${l.part}`) ? look.boots : look.cloth;
-    return cloth ? dyedPieceV188(image, l.sourceRect, `${id}|${l.imageKey}|${l.part}|${l.sourceRect.x},${l.sourceRect.y}|${cloth}`, cloth, l.slot === 'arms' && !look.covered && !/upper/.test(l.part) ? 'keep' : null) : null;
+    const id = slots[l.slot], own = Object.hasOwn(WORK_OUTFIT_VARIANTS_V188, id || '') ? WORK_OUTFIT_VARIANTS_V188[id] : null, look = own?.base === l.itemId ? own : null;
+    const arms = l.slot === 'arms', hand = arms && /-(grip|service)$/.test(l.part);
+    const cloth = !look || hand ? null : l.slot === 'legs' && look.boots && /boot|foot/.test(`${l.id} ${l.part}`) ? look.boots : look.cloth;
+    const bare = arms && (hand || !WARM_SLEEVES.test(l.itemId) && !/upper/.test(l.part) || !look && !WARM_SLEEVES.test(l.itemId)), tone = bare ? skin || (cloth ? 'keep' : null) : null;
+    return cloth || tone ? dyedPieceV188(image, l.sourceRect, `${look ? id : l.itemId}|${l.imageKey}|${l.part}|${l.sourceRect.x},${l.sourceRect.y}|${cloth}|${tone}`, cloth, tone) : null;
   };
 }

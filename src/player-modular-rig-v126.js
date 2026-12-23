@@ -433,7 +433,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   const arms=resolvePlayerArmPoseV125(bodyRig,weaponPose);
   if(!arms)return {...resolved,drawn:false,fallback:true,reason:'arm-pose-invalid',fallbackReason:'arm-pose-invalid',layers:[]};
   const layers=[];
-  const dye=options.identityV188?.dye || workOutfitDyeV188(options.appearance?.slots);
+  const dye=options.identityV188?.dye || workOutfitDyeV188(options.appearance?.slots,options.identityV188?.skin);
   const draw=l=>{drawLayer(ctx,options.images,l,dye);layers.push(l);};
   // V188 (owner decision Q-M5): an optional identity painter replaces the
   // bare head, helmet, mask, torso and arm pieces of a named squad mate with

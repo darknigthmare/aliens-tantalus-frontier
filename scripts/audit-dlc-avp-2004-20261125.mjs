@@ -5426,7 +5426,7 @@ export const CIVILIAN_STANCE_SUCCESSORS_20261231 = Object.freeze({
   }),
   'src/player-modular-rig-v126.js': Object.freeze({
     previousSha256: 'ed0b3c2b01e1b4110a86ee9e17324118f40ca1af414a0cc02fd1051068931c5c',
-    currentSha256: 'f762288b6be11d01779aa84071a9269e178e56206e64615d0231d4c96dd7eec3'
+    currentSha256: 'b391acdb85ce7318c407b39bc972124e8edc8e66cf5d5fe43474ef804b6c76da'
   }),
   'sw.js': Object.freeze({
     previousSha256: 'f7557cd2a0e5b5e3c5bef3f07086421bfbc6e4a99f133f08c4cd41458460a7c8',

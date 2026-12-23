@@ -34,3 +34,13 @@ test('both languages, and no production note on a player screen', () => {
   for (const [fr, en] of WORK_OUTFIT_PAIRS_V188) { assert.ok(fr && en); assert.doesNotMatch(`${fr} ${en}`, /PROPOSÉ|V188|placeholder|sprite/i); }
   for (const persona of Object.values(ARCHIVE_PERSONAS_V188)) if (persona.outfit) assert.ok(workOutfitV188(persona.outfit));
 });
+test('a character of an archive has their own hands: the skin of the face, on every sleeve', () => {
+  const made = []; globalThis.document = { createElement: () => ({ getContext: () => ({ drawImage() {}, putImageData() {}, getImageData: () => ({ data: made[made.push(new Uint8ClampedArray([200, 140, 100, 255])) - 1] }) }) }) };
+  try {
+    for (const itemId of ['arms-rain-jacket-v165', 'arms-bishop-utility-v165']) {
+      const dye = workOutfitDyeV188({ arms: itemId }, '#4c3123');
+      assert.ok(dye({ slot: 'arms', itemId, part: 'near-service', imageKey: itemId, sourceRect: { x: 0, y: 0, width: 1, height: 1 } }, {}));
+      assert.ok(made.at(-1)[0] < 90 && made.at(-1)[0] > made.at(-1)[2], `${itemId}: ${made.at(-1)}`);
+    }
+  } finally { delete globalThis.document; }
+});
