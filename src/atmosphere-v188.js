@@ -21,6 +21,8 @@ export const WEATHER_V188 = Object.freeze({
   storm: weather(.8, 1.5, 1.5, { rain: 1, fog: .3, lightning: 1, tint: [205, 225, 235] }),
   rain: weather(.78, 1.25, .8, { rain: .72, fog: .3, lightning: .12, tint: [215, 228, 235] }),
   'acid-rain': weather(.8, 1.2, .7, { rain: .6, fog: .42, tint: [235, 220, 150], acid: true }),
+  // Mission « La pluie noire » (pathogen-v188.js): the drops carry the black fluid.
+  'black-rain': weather(.86, 1.35, .7, { rain: .8, fog: .4, tint: [168, 176, 180], black: true }),
   snow: weather(.8, .95, .9, { snow: 1, fog: .42, tint: [150, 160, 172], air: .62 }),
   dust: weather(.55, .8, 1.7, { dust: 1, fog: .22, tint: [255, 205, 160] }),
   haze: weather(.72, 1, .35, { fog: 1, tint: [225, 235, 175] }),
@@ -189,7 +191,10 @@ export class AtmosphereV188 {
   }
   ensureTiles() {
     if (this.tiles) return this.tiles; const p = this.profile, drop = mix(scale(p.sun, 1.2), [200, 215, 225], .55), tiles = this.tiles = {};
-    if (p.rain || p.weather === 'overcast') tiles.rain = precipitationTile('rain', 150, this.seed, p.acid ? [214, 206, 130] : drop);
+    if (p.rain || p.weather === 'overcast') tiles.rain = precipitationTile('rain', 150, this.seed, p.acid ? [214, 206, 130] : p.black ? [9, 10, 14] : drop);
+    // Black drops are lost on a dark street: each carries a thin cold glint on its edge.
+    if (p.black && tiles.rain) { const pair = makeCanvas(tiles.rain.width, tiles.rain.height), both = pair?.getContext('2d'), glint = precipitationTile('rain', 150, this.seed, [176, 194, 204]);
+      if (both && glint) { both.drawImage(glint, 1.8, 0); both.globalAlpha = .5; both.drawImage(glint, 1.8, 0); both.globalAlpha = 1; for (const dx of [-1.2, 0, 0, .5, -.6]) both.drawImage(tiles.rain, dx, 0); tiles.rain = pair; } }
     if (p.snow) tiles.snow = precipitationTile('snow', 210, this.seed, [232, 240, 248]);
     tiles.fog = noiseMaskCanvasV188({ color: scale(p.horizon, 1.15), contrast: 1.7, floor: .4 });
     if (p.dust) tiles.dust = noiseMaskCanvasV188({ field: 'detail', color: scale(p.horizon, 1.45), contrast: 1.6, floor: .45 });
@@ -210,13 +215,13 @@ export class AtmosphereV188 {
   }
   drawGpuWeather(ctx, camera, front) {
     if (!this.gpu?.ready) return false; const p = this.profile, o = this.outdoor;
-    return this.gpu.drawWeather(ctx, { camera: [camera.x, camera.y], time: this.time % 4096, wind: this.wind, rain: this.rain * o, snow: p.snow * o, fog: (p.fog + this.storm * .1) * o, dust: p.dust * (1 + this.storm * .5) * o, front: Number(front), still: this.reduced ? 0 : 1,
+    return this.gpu.drawWeather(ctx, { camera: [camera.x, camera.y], time: this.time % 4096, wind: this.wind, rain: p.black ? 0 : this.rain * o, snow: p.snow * o, fog: (p.fog + this.storm * .1) * o, dust: p.dust * (1 + this.storm * .5) * o, front: Number(front), still: this.reduced ? 0 : 1,
       fogColor: scale(p.horizon, 1.15 / 255), dustColor: scale(p.horizon, 1.45 / 255), dropColor: p.acid ? [.84, .81, .51] : p.snow ? [.91, .94, .97] : [.72, .8, .85] }, this.gpuScale);
   }
   /** Between the relief and the decks: fog banks, distant precipitation. */
   drawBehind(ctx, camera) {
     if (this.outdoor <= .01 || this.airless) return; const p = this.profile, tiles = this.ensureTiles(), t = this.time, o = this.outdoor, still = this.reduced ? .15 : 1;
-    if (this.drawGpuWeather(ctx, camera, false)) return;
+    if (this.drawGpuWeather(ctx, camera, false)) { if (p.black) this.weatherPass(ctx, 'behind', half => this.precipitation(half, camera, [0, 1], o)); return; }
     const drift = this.wind * t * 14 * still, fog = p.fog + this.storm * .1;
     this.weatherPass(ctx, 'behind', half => {
       if (fog > .05) this.fillTile(half, tiles.fog, fog * .24 * o, { sx: 7, sy: 1.9, x: -camera.x * .22 - drift, y: 330 - camera.y * .12 });
@@ -227,7 +232,9 @@ export class AtmosphereV188 {
   /** In front of the decks and actors: near precipitation, blown dust, ground mist. Kept thin: the play stays readable. */
   drawFront(ctx, camera) {
     if (this.outdoor <= .01 || this.airless) return; const p = this.profile, tiles = this.ensureTiles(), t = this.time, o = this.outdoor, still = this.reduced ? .15 : 1;
-    if (this.quality.rainLayers > 1 && this.drawGpuWeather(ctx, camera, true)) return;
+    if (this.quality.rainLayers > 1 && this.drawGpuWeather(ctx, camera, true)) { if (p.black) this.blackRain(ctx, camera, o); return; }
+    // The subject of its mission: this rain keeps one near layer at every quality.
+    if (p.black && this.quality.rainLayers < 2) { this.blackRain(ctx, camera, o); return; }
     // Nothing to lay in front at this quality: the pass itself is what costs.
     if (this.quality.rainLayers < 2 && !p.dust && !(this.quality.fogLayers > 1 && p.fog > .1)) return;
     this.weatherPass(ctx, 'front', half => {
@@ -236,10 +243,11 @@ export class AtmosphereV188 {
       if (this.quality.fogLayers > 1 && p.fog > .1) this.fillTile(half, tiles.fog, p.fog * .11 * o, { sx: 9, sy: 1.6, x: -camera.x * 1.1 - this.wind * t * 26 * still, y: 520 - camera.y });
     });
   }
+  blackRain(ctx, camera, outdoor) { this.weatherPass(ctx, 'front', half => this.precipitation(half, camera, [2], outdoor)); }
   precipitation(ctx, camera, layers, outdoor) {
     const tiles = this.tiles, rain = this.rain, wind = this.wind, t = this.time;
     for (const layer of layers) {
-      const depth = [.5, .8, 1.25, 1.9][layer], alpha = [.34, .42, .4, .22][layer] * outdoor;
+      const depth = [.5, .8, 1.25, 1.9][layer], alpha = [.34, .42, .4, .22][layer] * outdoor * (this.profile.black ? 2.6 : 1);
       if (rain > .03 && tiles.rain) this.fillTile(ctx, tiles.rain, alpha * rain * (this.reduced ? .5 : 1), { sx: depth * .8, sy: depth, angle: Math.min(.5, .05 + wind * .16), x: -camera.x * depth * .6 + layer * 97, y: t * (this.reduced ? 260 : 900) * depth - camera.y * depth * .6 });
       if (this.profile.snow && tiles.snow) this.fillTile(ctx, tiles.snow, alpha * 1.5, { sx: depth, sy: depth, x: -camera.x * depth * .6 - t * wind * 62 * depth + Math.sin(t * .7 + layer) * 18, y: t * (this.reduced ? 26 : 66) * depth - camera.y * depth * .6 });
     }
@@ -260,7 +268,7 @@ export class AtmosphereV188 {
       const n = Math.round(this.quality.splashes * rain * (this.reduced ? .3 : 1)), acid = this.profile.acid; ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 1;
       for (let i = 0; i < n; i++) {
         const phase = this.time * 3.4 + i * .618, cycle = Math.floor(phase), life = phase - cycle, s = open[Math.floor(hash(i * 3.3 + cycle * 7.1) * open.length)], x = s.x0 + hash(i * 1.9 + cycle * 2.3) * (s.x1 - s.x0), a = (1 - life) * .55;
-        ctx.strokeStyle = acid ? `rgba(222,214,140,${a})` : `rgba(205,222,232,${a})`; ctx.beginPath(); ctx.ellipse(x, s.y + 1, 1.5 + life * 6, .6 + life * 1.3, 0, Math.PI, TAU); ctx.moveTo(x - 2 - life * 3, s.y - life * 7 * (1 - life) * 2); ctx.lineTo(x - 2.6 - life * 3, s.y - 1 - life * 8 * (1 - life) * 2); ctx.moveTo(x + 2 + life * 3, s.y - life * 6 * (1 - life) * 2); ctx.lineTo(x + 2.6 + life * 3, s.y - 1 - life * 7 * (1 - life) * 2); ctx.stroke();
+        ctx.strokeStyle = acid ? `rgba(222,214,140,${a})` : this.profile.black ? `rgba(8,9,13,${Math.min(1, a * 1.7)})` : `rgba(205,222,232,${a})`; ctx.beginPath(); ctx.ellipse(x, s.y + 1, 1.5 + life * 6, .6 + life * 1.3, 0, Math.PI, TAU); ctx.moveTo(x - 2 - life * 3, s.y - life * 7 * (1 - life) * 2); ctx.lineTo(x - 2.6 - life * 3, s.y - 1 - life * 8 * (1 - life) * 2); ctx.moveTo(x + 2 + life * 3, s.y - life * 6 * (1 - life) * 2); ctx.lineTo(x + 2.6 + life * 3, s.y - 1 - life * 7 * (1 - life) * 2); ctx.stroke();
       }
     }
     ctx.restore();

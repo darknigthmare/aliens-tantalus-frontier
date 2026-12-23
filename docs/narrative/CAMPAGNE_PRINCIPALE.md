@@ -3705,8 +3705,8 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | VFX | Statut |
 | --- | --- |
-| Pluie, neige, poussière, brouillard, vent | [EXISTANT] V188 (`skyline-v188.js`, effets en jeu `weather-play-v188.js`) ; pluie noire [À CRÉER] |
-| Liquide noir (écoulement, flaque, contamination), spores en suspension, éruptions cutanées | [À CRÉER] |
+| Pluie, neige, poussière, brouillard, vent | [EXISTANT] V188 (`skyline-v188.js`, effets en jeu `weather-play-v188.js`)  ; pluie noire sur Pallas Rift (`pathogen-art-v188.js`) |
+| Liquide noir (coulures, flaque, croissance), spores en suspension, veines sur la peau | [EXISTANT] V188 : jauge d'exposition pour chaque membre de l'escouade et le joueur 2, 40 s pour décontaminer ou injecter une dose, sinon perte puis Néomorphe (spores) ou Abomination (liquide), ou évacuation d'un personnage du récit ; valeurs et formes [PROPOSÉ] (`src/pathogen-v188.js`, `src/pathogen-art-v188.js`) |
 | Liquide synthétique blanc | [EXISTANT] V188 : impact et flaque qui s'étale puis sèche (`impact-synthetic`, `synthetic-pool`, `vfx-slots-v188.js`), en Canvas |
 | Bulles, particules sous-marines, faisceau de lampe sous l'eau | [EXISTANT] V188, *Abysse Noir* (`src/place-vfx-v188.js`) |
 | Torpilles | [À CRÉER] |

@@ -300,7 +300,7 @@ export function buildSquadRoleRuntime(member = {}) {
   });
 }
 
-function createSquadActor(member, index, leader) {
+export function createSquadActor(member, index, leader) {
   const profile = buildSquadRoleRuntime(member);
   const spriteId = member.recruitV85 ? 'player.echo9-marine.locomotion' : CREW_SPRITE_IDS[member.id] || CREW_SPRITE_IDS['crew-01-mara-vega'];
   const actor = {

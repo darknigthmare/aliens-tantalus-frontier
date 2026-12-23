@@ -337,6 +337,7 @@ export function withPlayerAppearanceV126(Base) {
         bodyRig, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;
       actor.playerMotionVisualV188 = playerMotionVisualV188(render);
+      actor.playerHeadV188 = render.headV188 || null;
       return render.drawn ? render : super.drawPlayerBodyCompositionV125(ctx, actor, { ...options, bodyRig });
     }
 
@@ -372,6 +373,7 @@ export function withPlayerAppearanceV126(Base) {
         actor.playerActionVisualV127 = status.action;
         actor.playerLocomotionVisualV129 = status.locomotion;
         actor.playerMotionVisualV188 = playerMotionVisualV188(render);
+        actor.playerHeadV188 = render.headV188 || null;
         actor.heldWeaponVisualV125 = null;
         actor.heldWeaponVisualV95 = null;
         return render.drawn ? render : null;
@@ -397,6 +399,7 @@ export function withPlayerAppearanceV126(Base) {
         bodyRig: readyBody, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;
       actor.playerMotionVisualV188 = playerMotionVisualV188(render);
+      actor.playerHeadV188 = render.headV188 || null;
       actor.heldWeaponVisualV125 = null;
       return render.drawn ? render : null;
     }
