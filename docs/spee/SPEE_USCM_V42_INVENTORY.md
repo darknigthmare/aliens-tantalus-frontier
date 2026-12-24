@@ -1,0 +1,2 @@
+# V42 — Inventaire
+Instances uniques localement, profils, slots, condition, équipement, transfert immuable entre deux inventaires, capacité en nombre d'objets. Pas de registre global ni transaction V22, poids, piles, accessoires imbriqués, réparation, sauvegarde ou import Alien_Base. Prévoir snapshot public filtré autorisé, identifiants stables, provenance par œuvre, droits séparés, aucun secret ni catalogue privé brut. Tests écrits non exécutés. Aucun merge/deploy.
