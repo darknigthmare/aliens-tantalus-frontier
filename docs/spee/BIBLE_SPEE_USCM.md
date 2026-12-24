@@ -120,3 +120,10 @@ Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
 ## Addendum V65 — Dossier maître de lancement
 - [Lancement, index des packs et prompt atomique](SPEE_USCM_V65_LANCEMENT.md)
 A01 seul en premier. Ordre proposé non certifié; registre consolidé et audit topologique restent ouverts.
+
+## Addendum V66 — Registre vérifié et dépendances
+- [Registre lot 1](SPEE_USCM_V66_REGISTRE_LOT1.md)
+- [Registre lot 2](SPEE_USCM_V66_REGISTRE_LOT2.md)
+- [Registre lot 3](SPEE_USCM_V66_REGISTRE_LOT3.md)
+- [Audit statique et vagues](SPEE_USCM_V66_DEPENDANCES.md)
+269 tickets, 269 IDs uniques, 0 références inconnues, 0 bloqués au tri. A01 seul en premier; aucune validation runtime.
