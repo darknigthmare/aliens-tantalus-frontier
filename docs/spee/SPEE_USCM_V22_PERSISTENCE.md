@@ -1,0 +1,2 @@
+# V22 — Registre et persistance
+Registre ESM indépendant, identité, contenance acyclique, transactions immuables, consommation, révision, refus doublons, codec versionné et adaptateur Storage injecté. Limites : mono-écrivain, pas de CAS inter-onglets, pas de migration V21 (schémas distincts), pas de capacité physique ni journal compacté, plafond 4096 événements et 1 Mio; pas de coordination atomique avec state.mjs. Tests écrits : node --test scripts/verify-spee-ledger-v22.mjs. Aucun test exécuté, aucun déploiement.
