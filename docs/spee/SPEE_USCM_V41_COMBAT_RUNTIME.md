@@ -1,0 +1,2 @@
+# V41 — Combat abstrait
+Profils injectés, munitions, cadence abstraite, rechargement instantané, événements de tir fictifs, dégâts V36, protection fractionnaire, détecteur de mouvements par distance. Aucun profil canon importé, projectile physique, collision de tir, animation, audio, consommation ledger, IA ou HUD raccordé. Tests écrits non exécutés. Aucun merge/deploy.
