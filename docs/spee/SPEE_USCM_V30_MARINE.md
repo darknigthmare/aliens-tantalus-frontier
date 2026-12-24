@@ -1,0 +1,2 @@
+# V30 — Contrôleur Marine
+Prototype cinématique local, pas fixe fourni par hôte, marche/course, saut, gravité configurable, contact hauteur, poses FPS/TPS. Pas de capsule, murs, pentes, plafond, animation, caméra anti-clipping ni raccord navigateur. Valeurs originales provisoires. Tests écrits. Validation cumulée à effectuer; aucun merge/deploy.
