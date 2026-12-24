@@ -82,3 +82,11 @@ Aucun nouveau runtime ni test exécuté durant cette phase documentaire.
 - [Pack 11 — Armes et équipements](SPEE_USCM_V60_PACK_11_ARMES_EQUIPEMENTS.md)
 - [Pack 12 — Animations et interactions](SPEE_USCM_V60_PACK_12_ANIMATIONS.md)
 Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
+
+## Addendum V61 — Espèces, IA, ruches et colonies
+32 sous-tickets supplémentaires; tous critères ouverts.
+- [Pack 13 — Espèces et castes](SPEE_USCM_V61_PACK_13_ESPECES.md)
+- [Pack 14 — Intelligence artificielle](SPEE_USCM_V61_PACK_14_IA.md)
+- [Pack 15 — Ruches et infestations](SPEE_USCM_V61_PACK_15_RUCHES.md)
+- [Pack 16 — Colonies et stations](SPEE_USCM_V61_PACK_16_COLONIES.md)
+Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
