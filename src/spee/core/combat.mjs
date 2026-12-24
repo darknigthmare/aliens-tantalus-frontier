@@ -1,0 +1,9 @@
+// Abstract fictional game combat, no real-world ballistic model.
+import {injure} from './vitals.mjs';
+export function createWeapon(profile){if(typeof profile.id!=='string'||!profile.id||!Number.isSafeInteger(profile.capacity)||profile.capacity<1||!Number.isFinite(profile.damage)||profile.damage<0||!Number.isFinite(profile.cooldown)||profile.cooldown<=0)throw Error('Invalid profile');return {profile:{...profile},loaded:profile.capacity,reserve:0,cooldown:0};}
+export function tickWeapon(w,dt){if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid tick');return {...w,cooldown:Math.max(0,w.cooldown-dt)};}
+export function fire(w){if(w.cooldown>0||w.loaded===0)return {weapon:w,event:null};return {weapon:{...w,loaded:w.loaded-1,cooldown:w.profile.cooldown},event:{type:'fictional-hit-request',damage:w.profile.damage,weaponId:w.profile.id}};}
+export function reload(w){const n=Math.min(w.reserve,w.profile.capacity-w.loaded);return {...w,loaded:w.loaded+n,reserve:w.reserve-n};}
+export function supply(w,n){if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(w.reserve+n))throw Error('Invalid supply');return {...w,reserve:w.reserve+n};}
+export function resolveHit(vitals,region,damage,armor=0){if(!Number.isFinite(damage)||damage<0||!Number.isFinite(armor)||armor<0||armor>1)throw Error('Invalid hit');return injure(vitals,region,damage*(1-armor));}
+export function trackerContacts(origin,entities,range){if(!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isFinite)||!Number.isFinite(range)||range<=0)throw Error('Invalid tracker');return entities.filter(e=>e.moving&&Array.isArray(e.position)&&e.position.length===3&&e.position.every(Number.isFinite)).map(e=>({id:e.id,offset:e.position.map((v,i)=>v-origin[i])})).map(e=>({...e,distance:Math.hypot(...e.offset)})).filter(e=>e.distance<=range).sort((a,b)=>a.distance-b.distance);}
