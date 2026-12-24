@@ -2,13 +2,14 @@
 export function box(id,min,max){if(typeof id!=='string'||!id||![min,max].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))||!min.every((v,i)=>v<max[i]))throw Error('Invalid box');return {id,min:[...min],max:[...max]};}
 export function moveBody(position,delta,obstacles,{radius=.32,height=1.8}={}){
  if(![position,delta].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))||!Number.isFinite(radius)||radius<=0||!Number.isFinite(height)||height<2*radius)throw Error('Invalid body');
+ const EPS=1e-9;
  const p=[...position],lo=[-radius,0,-radius],hi=[radius,height,radius],blocked=[false,false,false];
  for(const axis of [0,2,1]){
  let d=delta[axis];if(!d)continue;
  for(const b of obstacles){
  if(![0,1,2].filter(i=>i!==axis).every(i=>p[i]+hi[i]>b.min[i]&&p[i]+lo[i]<b.max[i]))continue;
- if(d>0&&p[axis]+hi[axis]<=b.min[axis])d=Math.min(d,b.min[axis]-p[axis]-hi[axis]);
- if(d<0&&p[axis]+lo[axis]>=b.max[axis])d=Math.max(d,b.max[axis]-p[axis]-lo[axis]);
+ if(d>0&&p[axis]+hi[axis]<=b.min[axis]+EPS)d=Math.min(d,Math.max(0,b.min[axis]-p[axis]-hi[axis]));
+ if(d<0&&p[axis]+lo[axis]>=b.max[axis]-EPS)d=Math.max(d,Math.min(0,b.max[axis]-p[axis]-lo[axis]));
  }
  blocked[axis]=d!==delta[axis];p[axis]+=d;
  }
