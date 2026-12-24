@@ -143,3 +143,7 @@ Sous-lots LORE-08; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V70 — Véhicules terrestres, aériens et industriels 1:1
 - [12 sous-lots véhicules et contrats](SPEE_USCM_V70_VEHICULES_1TO1.md)
 Sous-lots LORE-04; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
+
+## Addendum V71 — Arsenal et équipements 1:1
+- [12 sous-lots arsenal et équipements](SPEE_USCM_V71_EQUIPEMENTS_1TO1.md)
+89 notices armes et 103 équipements candidates, non manquants confirmés. Sous-lots LORE-05; aucun asset ni runtime produit.
