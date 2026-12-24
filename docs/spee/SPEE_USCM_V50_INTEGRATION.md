@@ -1,0 +1,2 @@
+# V50 — Intégration verticale logique
+Scénario original de test: transit 2 ticks, production différée, évolution ruche, escouade, déploiement et extraction logiques. Six modules raccordés. Aucun combat, objectif, retour au croiseur, rendu, sauvegarde durable ou mission jouable. Horloge limitée à deux événements journaliers; ne pas considérer comme scheduler continu. Tests écrits non exécutés. Aucun merge/deploy.
