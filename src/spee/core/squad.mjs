@@ -1,0 +1,10 @@
+import {createVitals,mobility} from './vitals.mjs';
+export const KITS=Object.freeze(['gunner','demolisher','technician','doc','recon','phalanx','lancer']);
+const ORDERS=['follow','hold','move','regroup','evacuate'];
+export function createSquad(id,capacity=4){if(typeof id!=='string'||!id||!Number.isInteger(capacity)||capacity<1||capacity>12)throw Error('Invalid squad');return {id,capacity,members:[],order:{type:'hold'},formation:'column'};}
+export function recruit(s,{id,name,kit='gunner',rank='unverified',role='rifleman'}){if(typeof id!=='string'||!id||typeof name!=='string'||!name||!KITS.includes(kit)||s.members.length>=s.capacity||s.members.some(m=>m.id===id))throw Error('Invalid recruit');return {...s,members:[...s.members,{id,name,kit,rank,role,vitals:createVitals(),position:[0,0,0],status:'active'}]};}
+export function issueOrder(s,type,target=null){if(!ORDERS.includes(type)||(type==='move'&&(!Array.isArray(target)||target.length!==3||!target.every(Number.isFinite))))throw Error('Invalid order');return {...s,order:{type,target:Array.isArray(target)?[...target]:null}};}
+export function setFormation(s,formation){if(!['column','line','wedge'].includes(formation))throw Error('Invalid formation');return {...s,formation};}
+export function formationSlots(s,spacing=2){if(!Number.isFinite(spacing)||spacing<=0)throw Error('Invalid spacing');return s.members.filter(m=>m.status==='active'&&m.vitals.health>0).map((m,i)=>({id:m.id,offset:s.formation==='line'?[(i-(s.members.length-1)/2)*spacing,0,0]:s.formation==='wedge'?[i===0?0:(i%2?1:-1)*Math.ceil(i/2)*spacing,0,-Math.ceil(i/2)*spacing]:[0,0,-i*spacing]}));}
+export function readiness(s){const active=s.members.filter(m=>m.status==='active'&&m.vitals.health>0);return {active:active.length,averageMobility:active.length?active.reduce((a,m)=>a+mobility(m.vitals),0)/active.length:0,averageStress:active.length?active.reduce((a,m)=>a+m.vitals.stress,0)/active.length:0};}
+export function evacuate(s,id){if(!s.members.some(m=>m.id===id&&m.status==='active'&&m.vitals.health>0))throw Error('Invalid evacuation');return {...s,members:s.members.map(m=>m.id===id?{...m,status:'evacuated'}:m)};}
