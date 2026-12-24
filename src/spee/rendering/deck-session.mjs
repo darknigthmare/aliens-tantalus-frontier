@@ -1,0 +1,6 @@
+import {createTrainingDeck,moveBody} from '../core/collision.mjs';
+import {createMarine,stepMarine,cameraPose} from '../core/marine.mjs';
+export function createDeckSession(){
+ let open=false,deck=createTrainingDeck(),marine={...createMarine(),z:-5},mode='fps';
+ return {get state(){return {marine:{...marine},open,mode};},get deck(){return createTrainingDeck(open);},toggleDoor(){if(Math.abs(marine.z)<.6)return false;open=!open;deck=createTrainingDeck(open);return true;},setMode(v){if(!['fps','tps'].includes(v))throw Error('Invalid mode');mode=v;},turn(delta){if(!Number.isFinite(delta))throw Error('Invalid turn');marine.yaw+=delta;},step(input,dt){const next=stepMarine(marine,input,dt);const p=[marine.x,marine.y,marine.z];const result=moveBody(p,[next.x-p[0],next.y-p[1],next.z-p[2]],deck.obstacles);marine={...next,x:result.position[0],y:result.position[1],z:result.position[2],vy:result.blocked[1]?0:next.vy,grounded:result.grounded||next.grounded};return this.state;},camera(){const pose=cameraPose(marine,mode);if(mode==='tps'){const d=pose.position.map((v,i)=>v-pose.target[i]);const r=moveBody(pose.target,d,deck.obstacles,{radius:.1,height:.2});pose.position=r.position;}return pose;}};
+}
