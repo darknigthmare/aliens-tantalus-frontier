@@ -98,3 +98,12 @@ Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
 - [Pack 19 — Factions et diplomatie](SPEE_USCM_V62_PACK_19_FACTIONS.md)
 - [Pack 20 — Carrière militaire USCM](SPEE_USCM_V62_PACK_20_CARRIERE_USCM.md)
 Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
+
+## Addendum V63 — Escouades, missions, survie, interfaces et audio/VFX
+43 sous-tickets supplémentaires; tous critères ouverts. Les dépendances inter-packs doivent être vérifiées par A01 avant implémentation.
+- [Pack 21 — Escouades, compagnons et équipages](SPEE_USCM_V63_PACK_21_ESCOUADES.md)
+- [Pack 22 — Missions et campagnes](SPEE_USCM_V63_PACK_22_MISSIONS.md)
+- [Pack 23 — Survie, blessures et médecine fictive](SPEE_USCM_V63_PACK_23_SURVIE.md)
+- [Pack 24 — HUD, interfaces et expérience utilisateur](SPEE_USCM_V63_PACK_24_INTERFACES.md)
+- [Pack 25 — Audio, VFX et SFX AAA](SPEE_USCM_V63_PACK_25_AUDIO_VFX.md)
+Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
