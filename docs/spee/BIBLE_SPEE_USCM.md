@@ -107,3 +107,12 @@ Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
 - [Pack 24 — HUD, interfaces et expérience utilisateur](SPEE_USCM_V63_PACK_24_INTERFACES.md)
 - [Pack 25 — Audio, VFX et SFX AAA](SPEE_USCM_V63_PACK_25_AUDIO_VFX.md)
 Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
+
+## Addendum V64 — Historique, AVP, parité NMS, persistance et QA
+45 sous-tickets supplémentaires; 30 packs documentés, 250 sous-tickets et 19 tickets principaux. Tous critères ouverts; les dépendances inter-packs doivent être auditées avant exécution. La couverture documentaire des packs ne prouve ni exhaustivité canon/NMS ni jeu terminé.
+- [Pack 26 — Contenus historiques et fidélité 1:1](SPEE_USCM_V64_PACK_26_HISTORIQUE.md)
+- [Pack 27 — Extensions AVP facultatives](SPEE_USCM_V64_PACK_27_AVP.md)
+- [Pack 28 — Parité fonctionnelle No Man's Sky](SPEE_USCM_V64_PACK_28_PARITE_NMS.md)
+- [Pack 29 — Sauvegardes universelles](SPEE_USCM_V64_PACK_29_PERSISTANCE.md)
+- [Pack 30 — Optimisation, tests et livraison](SPEE_USCM_V64_PACK_30_QA.md)
+Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
