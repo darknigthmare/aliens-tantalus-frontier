@@ -90,3 +90,11 @@ Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
 - [Pack 15 — Ruches et infestations](SPEE_USCM_V61_PACK_15_RUCHES.md)
 - [Pack 16 — Colonies et stations](SPEE_USCM_V61_PACK_16_COLONIES.md)
 Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
+
+## Addendum V62 — Construction, économie, factions et carrière USCM
+36 sous-tickets supplémentaires; tous critères ouverts. Les dépendances inter-packs doivent être résolues par A01 avant implémentation.
+- [Pack 17 — Construction et terraformage](SPEE_USCM_V62_PACK_17_CONSTRUCTION.md)
+- [Pack 18 — Économie, industrie et commerce](SPEE_USCM_V62_PACK_18_ECONOMIE.md)
+- [Pack 19 — Factions et diplomatie](SPEE_USCM_V62_PACK_19_FACTIONS.md)
+- [Pack 20 — Carrière militaire USCM](SPEE_USCM_V62_PACK_20_CARRIERE_USCM.md)
+Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
