@@ -73,3 +73,12 @@ Ces quatre packs font partie intégrante de la Bible; appliquer le prompt maîtr
 - [Pack 06_ATMOSPHERES](SPEE_USCM_V59_PACK_06_ATMOSPHERES.md)
 - [Pack 07_OCEANS](SPEE_USCM_V59_PACK_07_OCEANS.md)
 Aucun nouveau runtime ni test exécuté durant cette phase documentaire.
+
+## Addendum V60 — Vaisseaux, véhicules, personnages, équipements et animations
+40 sous-tickets supplémentaires; tous critères ouverts.
+- [Pack 08 — Vaisseaux et cockpits](SPEE_USCM_V60_PACK_08_VAISSEAUX.md)
+- [Pack 09 — Véhicules et dropships](SPEE_USCM_V60_PACK_09_VEHICULES.md)
+- [Pack 10 — Personnages modulaires](SPEE_USCM_V60_PACK_10_PERSONNAGES.md)
+- [Pack 11 — Armes et équipements](SPEE_USCM_V60_PACK_11_ARMES_EQUIPEMENTS.md)
+- [Pack 12 — Animations et interactions](SPEE_USCM_V60_PACK_12_ANIMATIONS.md)
+Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
