@@ -1,0 +1,11 @@
+import {createDeckSession} from './deck-session.mjs';
+export function createDeckView(T,canvas){
+ const session=createDeckSession(),renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.05,100);
+ scene.background=new T.Color(0x101820);scene.add(new T.HemisphereLight(0xb9d7ef,0x35312b,2));
+ const light=new T.PointLight(0xffffff,35,20);light.position.set(0,2.7,-5);scene.add(light);
+ const light2=new T.PointLight(0xffffff,35,20);light2.position.set(0,2.7,5);scene.add(light2);
+ const mat=new T.MeshStandardMaterial({color:0x68777c,roughness:.8}),doorMat=new T.MeshStandardMaterial({color:0x9b713c});const meshes=[];
+ function rebuild(){for(const m of meshes){scene.remove(m);m.geometry.dispose();}meshes.length=0;for(const b of session.deck.obstacles){const m=new T.Mesh(new T.BoxGeometry(...b.max.map((v,i)=>v-b.min[i])),b.id==='door'?doorMat:mat);m.position.set(...b.max.map((v,i)=>(v+b.min[i])/2));scene.add(m);meshes.push(m);}}
+ rebuild();const avatar=new T.Mesh(new T.CapsuleGeometry(.3,1.1,4,8),new T.MeshStandardMaterial({color:0x465b42}));scene.add(avatar);
+ return {session,toggleDoor(){if(session.toggleDoor())rebuild();},resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},render(){const s=session.state,p=session.camera();camera.position.set(...p.position);camera.lookAt(...p.target);avatar.position.set(s.marine.x,s.marine.y+.85,s.marine.z);avatar.visible=s.mode==='tps';renderer.render(scene,camera);},dispose(){for(const m of meshes)m.geometry.dispose();avatar.geometry.dispose();avatar.material.dispose();mat.dispose();doorMat.dispose();renderer.dispose();}};
+}
