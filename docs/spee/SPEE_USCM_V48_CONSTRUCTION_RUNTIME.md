@@ -1,0 +1,2 @@
+# V48 — Construction
+Placement rectangulaire sur grille locale, contrôle chevauchement, consommation V47, activation, bilan électrique global, démolition sans remboursement provisoire. Cibles: colonies, bases USCM, stations, hangars, laboratoires, terraformage. Pas de terrain 3D, réseaux électriques topologiques, support vital, durée de chantier, sauvegarde, rendu, droits fonciers ou profils officiels. Tests écrits non exécutés. Aucun merge/deploy.
