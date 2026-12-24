@@ -1,0 +1,8 @@
+// Logical compartment graph; conservative connectivity, not geometric portal clipping.
+export function createDeckNetwork(){return {rooms:[{id:'aft',circuit:'a'},{id:'fore',circuit:'b'}],portals:[{id:'door',a:'aft',b:'fore',open:false}],circuits:{a:true,b:true},emergency:true};}
+export function reachable(s,start){const ids=new Set(s.rooms.map(r=>r.id));if(!ids.has(start))throw Error('Unknown room');const seen=new Set([start]),queue=[start];while(queue.length){const a=queue.shift();for(const p of s.portals){if(!p.open)continue;const b=p.a===a?p.b:p.b===a?p.a:null;if(b!==null&&ids.has(b)&&!seen.has(b)){seen.add(b);queue.push(b);}}}return [...seen];}
+export function setPortal(s,id,open){if(typeof open!=='boolean'||!s.portals.some(p=>p.id===id))throw Error('Invalid portal');return {...s,portals:s.portals.map(p=>p.id===id?{...p,open}:p)};}
+export function setCircuit(s,id,on){if(typeof on!=='boolean'||!Object.hasOwn(s.circuits,id))throw Error('Invalid circuit');return {...s,circuits:{...s.circuits,[id]:on}};}
+export function roomLighting(s,id){const r=s.rooms.find(r=>r.id===id);if(!r)throw Error('Unknown room');return s.circuits[r.circuit]?'normal':s.emergency?'emergency':'dark';}
+export function advanceDoor(position,target,dt,speed=1){if(![position,target,dt,speed].every(Number.isFinite)||position<0||position>1||target<0||target>1||dt<0||speed<=0)throw Error('Invalid door motion');return position+Math.sign(target-position)*Math.min(Math.abs(target-position),dt*speed);}
+export function terminalCommand(s,{room,action,target,on}){if(roomLighting(s,room)!=='normal')throw Error('Terminal unpowered');if(action==='circuit')return setCircuit(s,target,on);if(action==='portal')return setPortal(s,target,on);throw Error('Unknown command');}
