@@ -131,3 +131,7 @@ A01 seul en premier. Ordre proposé non certifié; registre consolidé et audit 
 ## Addendum V67 — Lore manquant et fidélité 1:1
 - [Audit de couverture et 12 prompts LORE](SPEE_USCM_V67_LORE_AUDIT.md)
 Les notices candidates ne sont pas des manquants confirmés. Priorité au diff réel privé, props, classes de vaisseaux et technologies à sous-classer. Aucun export de notices privées, aucune certification automatique.
+
+## Addendum V68 — Production biologique 1:1
+- [12 sous-lots biologiques et prompts](SPEE_USCM_V68_BIOLOGIE_1TO1.md)
+Sous-lots LORE-02; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
