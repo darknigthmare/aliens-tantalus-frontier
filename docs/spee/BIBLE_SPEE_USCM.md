@@ -139,3 +139,7 @@ Sous-lots LORE-02; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V69 — Classes de vaisseaux et flotte 1:1
 - [12 sous-lots flotte et contrats](SPEE_USCM_V69_FLOTTE_1TO1.md)
 Sous-lots LORE-08; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
+
+## Addendum V70 — Véhicules terrestres, aériens et industriels 1:1
+- [12 sous-lots véhicules et contrats](SPEE_USCM_V70_VEHICULES_1TO1.md)
+Sous-lots LORE-04; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
