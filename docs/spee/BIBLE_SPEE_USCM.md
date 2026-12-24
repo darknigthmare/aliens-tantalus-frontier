@@ -65,3 +65,11 @@ Lecture obligatoire pour Codex et Claude Code avant tout lot. Les annexes suivan
 - [Pack 02_REFERENTIELS](SPEE_USCM_V58_PACK_02_REFERENTIELS.md)
 - [Pack 03_RENDER_AAA](SPEE_USCM_V58_PACK_03_RENDER_AAA.md)
 Les trois packs V58 détaillent 23 sous-tickets; tous restent à auditer et valider. Aucun nouveau runtime ni test exécuté dans cette phase documentaire.
+
+## Addendum V59 — Univers, planètes, atmosphères et océans
+Ces quatre packs font partie intégrante de la Bible; appliquer le prompt maître et la norme V57. 31 sous-tickets supplémentaires, tous à auditer et valider.
+- [Pack 04_GALAXIE](SPEE_USCM_V59_PACK_04_GALAXIE.md)
+- [Pack 05_PLANETES](SPEE_USCM_V59_PACK_05_PLANETES.md)
+- [Pack 06_ATMOSPHERES](SPEE_USCM_V59_PACK_06_ATMOSPHERES.md)
+- [Pack 07_OCEANS](SPEE_USCM_V59_PACK_07_OCEANS.md)
+Aucun nouveau runtime ni test exécuté durant cette phase documentaire.
