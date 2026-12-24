@@ -135,3 +135,7 @@ Les notices candidates ne sont pas des manquants confirmés. Priorité au diff r
 ## Addendum V68 — Production biologique 1:1
 - [12 sous-lots biologiques et prompts](SPEE_USCM_V68_BIOLOGIE_1TO1.md)
 Sous-lots LORE-02; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
+
+## Addendum V69 — Classes de vaisseaux et flotte 1:1
+- [12 sous-lots flotte et contrats](SPEE_USCM_V69_FLOTTE_1TO1.md)
+Sous-lots LORE-08; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
