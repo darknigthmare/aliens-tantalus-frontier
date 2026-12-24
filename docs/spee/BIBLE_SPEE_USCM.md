@@ -116,3 +116,7 @@ Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
 - [Pack 29 — Sauvegardes universelles](SPEE_USCM_V64_PACK_29_PERSISTANCE.md)
 - [Pack 30 — Optimisation, tests et livraison](SPEE_USCM_V64_PACK_30_QA.md)
 Phase documentaire uniquement; aucun nouveau runtime ni test exécuté.
+
+## Addendum V65 — Dossier maître de lancement
+- [Lancement, index des packs et prompt atomique](SPEE_USCM_V65_LANCEMENT.md)
+A01 seul en premier. Ordre proposé non certifié; registre consolidé et audit topologique restent ouverts.
