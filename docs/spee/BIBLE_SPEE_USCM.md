@@ -127,3 +127,7 @@ A01 seul en premier. Ordre proposé non certifié; registre consolidé et audit 
 - [Registre lot 3](SPEE_USCM_V66_REGISTRE_LOT3.md)
 - [Audit statique et vagues](SPEE_USCM_V66_DEPENDANCES.md)
 269 tickets, 269 IDs uniques, 0 références inconnues, 0 bloqués au tri. A01 seul en premier; aucune validation runtime.
+
+## Addendum V67 — Lore manquant et fidélité 1:1
+- [Audit de couverture et 12 prompts LORE](SPEE_USCM_V67_LORE_AUDIT.md)
+Les notices candidates ne sont pas des manquants confirmés. Priorité au diff réel privé, props, classes de vaisseaux et technologies à sous-classer. Aucun export de notices privées, aucune certification automatique.
