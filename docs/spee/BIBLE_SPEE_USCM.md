@@ -53,3 +53,15 @@ P5 atlas étendu, factions, économie, colonies, bases, missions, événements p
 P6 lieux et variantes par œuvre, campagnes historiques, intégration 2D, accessibilité, optimisation; QA visuelle et audio, GPU réel, profil mémoire et FPS. Cible proposée 60 FPS desktop et 30 FPS mode réduit; mesurer avant certification.
 P7 audit des mises à jour No Man's Sky, feature par feature, adapter ou justifier exclusion; inclure flottes, expéditions, construction, exploration sous-marine, épaves, économie, compagnons compatibles avec Alien, météo extrême, agriculture/colonisation, multijoueur seulement après architecture et tests. Ne pas revendiquer exhaustivité avant inventaire sourcé.
 Chaque lot : code + tests + documentation + preuves + limites + PR distincte. Statuts RESEARCH, SPECIFIED, IMPLEMENTED, TESTED, VISUALLY_VERIFIED. Ne jamais confondre fiche, asset et gameplay. Ne pas fusionner automatiquement ni déployer sans validation.
+
+
+## Addendum normatif V57–V58 — Dossier de prompts intégré à la Bible
+Lecture obligatoire pour Codex et Claude Code avant tout lot. Les annexes suivantes font partie intégrante de cette Bible et complètent les chapitres précédents; la norme de fidélité prévaut sur toute adaptation contradictoire. Le moteur 2D demeure le défaut. A01 audit seul en premier, puis tickets selon dépendances. Aucun merge ni publication sans autorisation.
+- [Prompt maître](SPEE_USCM_V57_PROMPT_MAITRE.md)
+- [Norme fidélité absolue 1:1 et AAA](SPEE_USCM_V57_NORME_FIDELITE_AAA.md)
+- [19 tickets de lancement](SPEE_USCM_V57_TICKETS_CODEX.md)
+- [Prompts A01 et F01](SPEE_USCM_V57_PROMPTS_A01_F01.md)
+- [Pack 01_ARCHITECTURE](SPEE_USCM_V58_PACK_01_ARCHITECTURE.md)
+- [Pack 02_REFERENTIELS](SPEE_USCM_V58_PACK_02_REFERENTIELS.md)
+- [Pack 03_RENDER_AAA](SPEE_USCM_V58_PACK_03_RENDER_AAA.md)
+Les trois packs V58 détaillent 23 sous-tickets; tous restent à auditer et valider. Aucun nouveau runtime ni test exécuté dans cette phase documentaire.
