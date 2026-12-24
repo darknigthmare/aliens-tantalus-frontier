@@ -1,0 +1,55 @@
+# ALIENS: Tantalus Frontier — SPEE USCM
+Statut : proposition de conception, aucun runtime livré. 2026-12-24.
+
+## Objectif
+Mode 3D spatial et terrestre parallèle au metroidvania existant, USCM en faction principale. Ne supprimer aucun mode, chapitre, DLC ni sauvegarde. Réutiliser les mécanismes génériques du SPEE Yautja, pas son identité de chasseur. Les autres factions restent simulées; extensions jouables séparées possibles.
+
+## Sources et audit préalable obligatoire
+- https://github.com/darknigthmare/alien_base/blob/main/README.md : registre historique et registre entities/bindings, snapshots versionnés, export-registry-snapshot.mjs, provenance et stats propres au jeu. Dépôt privé : aucune donnée privée brute, URL d'accès ou clé dans le client ou dépôt public. Export autorisé et filtré seulement.
+- https://github.com/darknigthmare/Yautja_Base/blob/main/README.md : exports verified/licensed/full, liens Alien, identités stables, références AVP optionnelles.
+- https://github.com/darknigthmare/yautja-la-longue-chasse/pull/476 : réserves continues, relief, IA, session, extraction.
+- PR 477–484 du même dépôt : rites (à remplacer), présence, blessures, déplacement vertical, physique secondaire, arène, matériaux/LOD, atmosphère et étoiles. PR ouvertes et empilées : ne pas considérer main comme équivalent à leur contenu. Auditer leurs dépendances, commits, fichiers, tests, bibles et PR SPEE ultérieures avant portage. La liste n'est pas exhaustive.
+- https://freeleaguepublishing.com/games/alien/ ; https://freeleaguepublishing.com/shop/alien-rpg-2/colonial-marines-operations-manual/ : cadre de campagne et références à dépouiller, pas de copie des livres.
+- Tantalus : README.md indisponible à la lecture initiale. Inspecter arborescence, package, routes, moteur, sauvegardes, bibles, branches et PR avant tout changement runtime. Produire matrice source/ref/path/symbol/test/licence/portabilité/statut. Ne pas inventer les chemins existants.
+
+## Boucle principale
+Briefing -> préparation escouade et cargaison -> carte stellaire -> transit FTL/hypersommeil -> orbite -> reconnaissance -> descente en dropship -> APC/patrouille -> objectif -> extraction -> décontamination -> rapport, soins, réparations, promotion. Le joueur peut explorer hors mission; le monde continue à évoluer à une granularité simulée. Échec, abandon et décès ont des conséquences configurables; aucun blocage définitif de la campagne 2D.
+
+## Architecture cible (chemins proposés, à adapter après audit)
+- spee/core : seed, horloge, unités SI, coordonnées locales/origin rebasing, streaming, LOD, collision, navigation, sauvegarde, événements.
+- spee/space : atlas, systèmes, orbites, atmosphères, vol, FTL, docking, trafic, stations.
+- spee/surface : terrain déterministe, biomes, météo, structures, véhicules, intérieur, sous-sol.
+- spee/uscm : escouade, ordres, équipement, soins, logistique, missions, carrière.
+- spee/hive : cycle biologique, perception, population, infestation, comportements par caste.
+- spee/content : adaptateurs de snapshots, registre de provenance, variantes par œuvre/époque, assets.
+- spee/ui : HUD rétrofuturiste, carte, terminaux, options, accessibilité.
+Séparer simulation et rendu. Interfaces proposées WorldSeed, EntityRef, SectorState, MissionState, CrewState, ShipState, HiveState, SaveEnvelope. Pas de dépendance circulaire entre core et factions. Feature flag désactivable; chargement paresseux. Sauvegarde SPEE séparée et versionnée, migration testée, retour 2D sans perte. Échanges 2D/3D explicites et transactionnels.
+
+## Monde
+Atlas hiérarchique galaxie/secteur/système/astre/région/structure/pièce. Coordonnées fictionnelles distinctes des données astronomiques réelles. Core Systems, Outer Veil, Frontier, zones contestées. Planètes, lunes, astéroïdes, anneaux, stations, épaves, colonies, mines, terraformeurs, laboratoires, ruines. Chaque monde a gravité, pression, température, composition atmosphérique, cycle jour/nuit, météo, ressources, faction, trafic, population, contamination. Génération par seed + version; conserver les modifications par delta. Les lieux nommés sont des zones authored prioritaires sur le procédural. LV-426/Hadley's Hope, LV-223, Fiorina 161, Sevastopol, LV-895, Renaissance, Terre, Tantalus, Planet 4 et Origae-6 : vérifier dates, disponibilité et géographie; ne pas mélanger événements incompatibles. Mode historique/scénarios séparés de la chronologie libre.
+
+## Vaisseaux et véhicules
+Conestoga/Sulaco, Nostromo, Prometheus, Covenant, autres classes du registre; UD-4 Cheyenne, M577 APC, P-5000 Power Loader, véhicules scientifiques et industriels. Extérieur et intérieur cohérents, dimensions sourcées ou marquées interprétées, cockpit, sièges, sas, hangar, armurerie, infirmerie, hypersommeil, réacteur, soutes, maintenance, alimentation et pression par compartiment. Navigation, carburant, avaries, réparation, arrimage, abordage, EVA, récupération, remorquage. Transitions sol/orbite sans écran lorsque réalisable; fallback explicite. Pas de téléportation silencieuse. Les classes distinctes ont géométrie, fonctions et animations propres.
+
+## USCM
+Classes : fusilier, chef d'escouade, smartgunner, médecin, technicien, pilote, reconnaissance, synthétique de soutien. Personnalisation morphologie, uniforme, armure, casque, marquages, sacs, accessoires, équipement par époque. Escouade persistante : compétences, fatigue, stress, blessures, loyauté, expérience, décès et remplacement. Ordres suivre/tenir/regrouper/interagir/évacuer; IA de couverture et navigation multi-niveaux. Caméra première et troisième personne proposées. M41A, M56, lance-flammes, armes secondaires, détecteur de mouvement, lampes, tourelles et outils : variantes référencées, animation, son, VFX, munitions et état. Stats de gameplay locales, jamais déclarées canon. Soins localisés, armure, oxygène, stress, contamination, infirmerie. Grade, habilitations, décorations, discipline, rapport et choix narratifs.
+
+## Xénomorphes et autres organismes
+Registre par œuvre : œuf, facehugger, chestburster, adulte, drone/warrior, runner, reine, variantes de jeux et hybrides selon leur continuité. Hôtes et stades persistants, nids, résine, cocons, expansion de ruche, déplacements murs/plafonds/conduits, perception bruit et proximité, embuscades, retrait, réactions aux dégâts, sang acide simulé dans le jeu. Ne pas fusionner toutes les castes en canon unique. Pathogène et organismes Prometheus/Covenant distincts. Synthétiques, humains, Ingénieurs, Yautja optionnels AVP, autres espèces sourcées. Rencontres rares et écologie crédible; pas de xénomorphes sur toutes les planètes.
+
+## Factions et missions
+United Americas/USCM, Weyland-Yutani, Seegson selon époque, UPP, Three World Empire, colons, mercenaires, pirates, scientifiques, synthétiques. Réputation distincte par faction, commerce, contrats, embargo, territoires, conflits, évacuations. Missions : signal perdu, sauvetage, reconnaissance, escorte, défense, récupération, enquête, épave, quarantaine, réparation, extraction, recherche, colonisation, opérations militaires, exploration de ruines. Générateur à préconditions, objectifs alternatifs, états de succès/échec, conséquences persistantes. Événements hors écran bornés; pas de destruction arbitraire des lieux historiques. Construction de bases, énergie, eau, oxygène, ateliers, stockage, sécurité, équipage, ravitaillement. Flotte et expéditions autonomes optionnelles.
+
+## Direction artistique
+Rétrofuturisme industriel, CRT, interfaces monochromes, câbles, métal usé, éclairage d'urgence, brouillard, silhouettes lisibles, spatialisation sonore, silence en vide selon contexte. Modèles 3D et sprites 2D liés par ID mais validés indépendamment. Matériaux PBR, LOD, rig, animations, collisions, VFX/SFX, variantes et vues de référence. Aucun asset licencié copié sans autorisation; aucune fidélité 1:1 déclarée sans comparaison visuelle documentée. Réduire flashs, secousses, gore et volume indépendamment.
+
+## Plan de production et critères
+P0 audit complet + matrice SPEE/Alien, refs SHA et licence; aucun portage aveugle.
+P1 route isolée et feature flag, seed, sauvegarde, snapshot filtré; tests déterminisme, migration, retour 2D.
+P2 tranche verticale : un croiseur original de classe référencée, un système, une lune, un dropship, un site colonial, une escouade, une rencontre xéno, une extraction. Test navigateur de bout en bout sans téléportation de QA dans le parcours nominal.
+P3 vol/orbite/atmosphère, docking, véhicules, intérieurs et EVA; tests collision, pression, transitions et reprise.
+P4 IA escouade/ruche, cycle biologique, combat, blessures, inventaire, logistique; tests états et absence de duplication.
+P5 atlas étendu, factions, économie, colonies, bases, missions, événements persistants; tests génération et simulation hors écran.
+P6 lieux et variantes par œuvre, campagnes historiques, intégration 2D, accessibilité, optimisation; QA visuelle et audio, GPU réel, profil mémoire et FPS. Cible proposée 60 FPS desktop et 30 FPS mode réduit; mesurer avant certification.
+P7 audit des mises à jour No Man's Sky, feature par feature, adapter ou justifier exclusion; inclure flottes, expéditions, construction, exploration sous-marine, épaves, économie, compagnons compatibles avec Alien, météo extrême, agriculture/colonisation, multijoueur seulement après architecture et tests. Ne pas revendiquer exhaustivité avant inventaire sourcé.
+Chaque lot : code + tests + documentation + preuves + limites + PR distincte. Statuts RESEARCH, SPECIFIED, IMPLEMENTED, TESTED, VISUALLY_VERIFIED. Ne jamais confondre fiche, asset et gameplay. Ne pas fusionner automatiquement ni déployer sans validation.
