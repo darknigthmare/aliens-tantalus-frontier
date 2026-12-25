@@ -225,3 +225,7 @@ Versionnage SPEE proposé indépendant du jeu historique; tickets repères non e
 ## Addendum V90 — Consolidation et index général
 - [Index physique consolidé et arbitrages](SPEE_USCM_V90_INDEX_CONSOLIDE.md)
 118 documents Markdown au snapshot pré-V90; 0 destinations locales non résolues par contrôle simple. Ancres et liens internes aux annexes non vérifiés. A01 reste première étape; aucun runtime ni test exécuté.
+
+## Addendum V91 — Prompts parents LORE
+- [12 prompts parents et critères spécifiques](SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md)
+Missions V67 conservées, 12 annexes métier accessibles; parents de coordination, pas nouvelles tâches indépendantes. Aucun runtime ni test exécuté.
