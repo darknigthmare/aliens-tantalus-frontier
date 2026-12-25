@@ -1,0 +1,7 @@
+# V136 — A01 baseline statique
+Snapshot 617181033d738958d586131800bd0d0c3bce17e6; arbre non tronqué, 14199 blobs, 167 Markdown docs/spee, 18 workflows. CI SPEE run 51765722584 observé in_progress, conclusion null. Aucun PASS présumé.
+## Contrats vérifiés
+Workflow blob 8fe0a1688098e85e1ab332d0bc109ea144f5d3cb: Ubuntu, Node22, node --test scripts/verify-spee-*.mjs, timeout 10min, push branche et PR filtrée. Pas build Vite ni test navigateur dans ce workflow.
+V55 blob da8afd6df3e9cdf2323156af2956408ab30bc373: quatre tests écrits (mission/récompense unique, extraction précoce, checkpoint, précondition reconnaissance). V56 blob c8a2366520c4e1992d1a79c9670b74d844403de0: deux tests écrits (gates spatiales, déplacement/interaction/retour). Vite config be94784ce4fdcaac8ab5551a363717e0fe6a866d: entrées orbit/deck, pas page colony. 
+## Baseline à exécuter
+Figer SHA; node --test scripts/verify-spee-*.mjs; build preview depuis tools/spee-preview après installation dépendances; vérifier navigateur orbit/deck, captures, erreurs console, mémoire et teardown; identifier commandes 2D depuis workflows dédiés, vérifier profils/sauvegardes/DLC avant toute modification. Ne pas lancer scripts destructifs. Conserver logs bruts, SHA, environnement et résultats. A01 reste UNASSESSED/partiel, pas clôturé. V137 vérifier run et logs; V138 baseline 2D. Aucun runtime modifié, aucun test exécuté directement, aucun merge/déploiement. V122 absent et liens Bible V105+ en attente.
