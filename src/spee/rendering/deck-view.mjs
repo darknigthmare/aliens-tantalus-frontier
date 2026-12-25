@@ -1,5 +1,5 @@
 import {createDeckSession} from './deck-session.mjs';
-export function createDeckView(T,canvas,session=createDeckSession()){
+export function createDeckView(T,canvas,session=createDeckSession(),mission=null){
  const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.05,100);
  scene.background=new T.Color(0x101820);scene.add(new T.HemisphereLight(0xb9d7ef,0x35312b,2));
  const light=new T.PointLight(0xffffff,35,20);light.position.set(0,2.7,-5);scene.add(light);
@@ -7,5 +7,13 @@ export function createDeckView(T,canvas,session=createDeckSession()){
  const mat=new T.MeshStandardMaterial({color:0x68777c,roughness:.8}),doorMat=new T.MeshStandardMaterial({color:0x9b713c});const meshes=[];
  function rebuild(){for(const m of meshes){scene.remove(m);m.geometry.dispose();}meshes.length=0;for(const b of session.deck.obstacles){const m=new T.Mesh(new T.BoxGeometry(...b.max.map((v,i)=>v-b.min[i])),b.id==='door'?doorMat:mat);m.position.set(...b.max.map((v,i)=>(v+b.min[i])/2));scene.add(m);meshes.push(m);}}
  rebuild();const avatar=new T.Mesh(new T.CapsuleGeometry(.3,1.1,4,8),new T.MeshStandardMaterial({color:0x465b42}));scene.add(avatar);
- return {session,toggleDoor(){if(session.toggleDoor())rebuild();},resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},render(){const s=session.state,p=session.camera();camera.position.set(...p.position);camera.lookAt(...p.target);avatar.position.set(s.marine.x,s.marine.y+.85,s.marine.z);avatar.visible=s.mode==='tps';renderer.render(scene,camera);},dispose(){for(const m of meshes)m.geometry.dispose();avatar.geometry.dispose();avatar.material.dispose();mat.dispose();doorMat.dispose();renderer.dispose();}};
+ const markers=[];
+ if(mission){
+  for(const [z,color,kind] of [[3,0x55bbff,'survey'],[7,0xcc7755,'contact'],[-5,0x55cc88,'extract']]){
+   const geometry=kind==='contact'?new T.CapsuleGeometry(.35,1.2,4,8):kind==='survey'?new T.BoxGeometry(.6,1,.4):new T.RingGeometry(.65,.85,32);
+   const material=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.3,side:T.DoubleSide});
+   const mesh=new T.Mesh(geometry,material);mesh.position.set(kind==='survey'?.9:0,kind==='contact'?1:kind==='survey'?.5:.03,z);if(kind==='extract')mesh.rotation.x=-Math.PI/2;scene.add(mesh);markers.push({mesh,kind});
+  }
+ }
+ return {session,toggleDoor(){if(session.toggleDoor())rebuild();},resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},render(){const s=session.state,p=session.camera();camera.position.set(...p.position);camera.lookAt(...p.target);avatar.position.set(s.marine.x,s.marine.y+.85,s.marine.z);avatar.visible=s.mode==='tps';if(mission){const w=mission.operation.world;for(const {mesh,kind} of markers){mesh.visible=w.phase==='surface'&&(kind==='contact'?w.contact.health>0:kind==='survey'?w.mission.objectives[0].status==='pending':true);}}renderer.render(scene,camera);},dispose(){for(const {mesh} of markers){mesh.geometry.dispose();mesh.material.dispose();}for(const m of meshes)m.geometry.dispose();avatar.geometry.dispose();avatar.material.dispose();mat.dispose();doorMat.dispose();renderer.dispose();}};
 }
