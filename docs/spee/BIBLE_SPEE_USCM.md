@@ -269,3 +269,7 @@ Titre retenu par utilisateur, remplace Frontier Command (nom de travail V101). [
 ## Addendum V103 — Architecture coloniale 1:1
 - [Catalogue Hadley's Hope et contrats architecturaux](SPEE_USCM_V103_ARCHITECTURE_1TO1.md)
 30 entrées locales de recherche, sources RPG/scénarios distinctes, géométrie attestée séparée des extensions originales. 12 addenda de prompts; aucun asset ni test produit.
+
+## Addendum V104 — Population coloniale persistante
+- [Population, familles, routines et synthétiques](SPEE_USCM_V104_POPULATION.md)
+Références V75 prioritaires, rôles originaux distingués, population partagée RTS/FPS, 12 addenda POP104. Aucun nouveau dépouillement primaire ni runtime/test exécuté.
