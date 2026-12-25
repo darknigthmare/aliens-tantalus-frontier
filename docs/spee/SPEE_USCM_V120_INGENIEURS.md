@@ -1,0 +1,12 @@
+# V120 — Ingénieurs et technologies extraterrestres — USCM : THE PERPETUAL CONQUEST
+V69/V72/V74 relues; appliquer V68/V75/V77/V82/V83/V85. Aucun nouveau dépouillement primaire. Candidats: Space Jockey Alien 1979, Ingénieur sacrifié et survivant Prometheus, habitants Planet 4 Covenant (identité à qualifier), variantes comics/RPG/jeux. Ne pas fusionner automatiquement Space Jockey, Ingénieur, individus et populations; continuités distinctes.
+## Anatomie et costumes
+Fiches par individu/variante: proportions, visage, peau, morphologie, tenue, armure biomécanique, casque, posture, échelle attestée, animations et voix. Modèles 2D/3D, rig dédié si nécessaire, matériaux et LOD; droits et revue humaine. Pas de taille canon inventée.
+## Vaisseaux et architectures
+Épave LV-426, Juggernaut LV-223, appareil de Covenant, structures Planet 4, complexes LV-223, salle des urnes, salle de contrôle, siège pilote, cryostase, hologrammes, portes et reliefs. Identités/classes à vérifier; distinguer plans attestés, estimés et connecteurs originaux. Intérieurs visitables, accès et interactions contextualisés; pas de reconstruction universelle.
+## Artefacts et expéditions
+Urnes, inscriptions, interfaces biomécaniques, dispositifs holographiques, instruments et archives. Recherche et phénomènes biologiques exclusivement fictifs et abstraits; aucune procédure réelle. Marine escorte scientifiques, cartographie, observe, documente, récupère objets autorisés, secourt et revient au hub. Rencontres non systématiquement hostiles, dialogues originaux distincts; langues inconnues non traduites arbitrairement comme canon. Technologie utilisable uniquement si scénario/qualification autorise.
+## Contrats
+EngineerRef {id,sourceRef,continuity,epoch,variantIds}; AlienSite {id,worldId,sourceRef,geometryEvidence,accessState}; ArtifactInstance {id,refId,siteId,holderId,state,revision}; SurveyRecord {id,siteId,observations,evidence,asOfTick}; InterfaceState {id,siteId,profileRef,state,revision}. Identité unique, transfert atomique, événements idempotents, sauvegarde/reprise, streaming V06, lieux historiques protégés.
+## Prompts
+ENG120-01 sources; 02 identités/anatomies; 03 costumes; 04 vaisseaux; 05 intérieurs; 06 architectures; 07 artefacts; 08 interfaces; 09 expéditions; 10 rencontres; 11 assets/persistance; 12 QA. Addenda SHP69/TEC72/LOC74/BIO68/3D83/CERT85, pas nouveaux tickets V99/V115. Tests provenance, continuité, accès, transfert unique, sauvegarde, LOD, non-régression 2D. Aucun asset/runtime/test/merge/déploiement.
