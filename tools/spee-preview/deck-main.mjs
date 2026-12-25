@@ -37,8 +37,10 @@ try{
  const resize=()=>view.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
  const toggle=()=>view.session.setMode(view.session.state.mode==='fps'?'tps':'fps');
  const door=()=>{if(Math.abs(view.session.state.marine.z)<=2)view.toggleDoor();};
- const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright',' ','shift','e','v']);
- listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;e.preventDefault();keys.add(k);if(!e.repeat&&k==='e')door();if(!e.repeat&&k==='v')toggle();});
+ const posture=()=>{const modes=['standing','crouched','prone'];const next=modes[(modes.indexOf(view.session.state.posture)+1)%modes.length];view.session.setPosture(next);};
+ const postureButton=document.createElement('button');postureButton.textContent='Posture (C)';document.querySelector('aside').append(postureButton);listen(postureButton,'click',posture);
+ const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright',' ','shift','e','v','c']);
+ listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;e.preventDefault();keys.add(k);if(!e.repeat&&k==='e')door();if(!e.repeat&&k==='v')toggle();if(!e.repeat&&k==='c')posture();});
  listen(window,'keyup',e=>keys.delete(e.key.toLowerCase()));listen(window,'blur',()=>keys.clear());
  listen(window,'resize',resize);listen(document.querySelector('#door'),'click',door);listen(document.querySelector('#mode'),'click',toggle);
  listen(canvas,'click',()=>canvas.requestPointerLock?.());listen(document,'mousemove',e=>{if(document.pointerLockElement===canvas){view.session.turn(-e.movementX*.002);view.session.look(-e.movementY*.002);}});
@@ -56,6 +58,6 @@ try{
   listen(window,'blur',()=>touchKeys.clear());listen(document,'visibilitychange',()=>{if(document.hidden)touchKeys.clear();});
  }
  const has=(...k)=>k.some(x=>keys.has(x)||touchKeys.has(x));let last=performance.now(),acc=0;
- function loop(now){acc+=Math.min(.1,(now-last)/1000);last=now;while(acc>=1/60){view.session.turn((Number(has('arrowleft'))-Number(has('arrowright')))*.025);view.session.look((Number(has('look-up'))-Number(has('look-down')))*.025);view.session.step({forward:Number(has('w','z','arrowup'))-Number(has('s','arrowdown')),side:Number(has('d'))-Number(has('a','q')),jump:has(' '),sprint:has('shift')},1/60);acc-=1/60;}view.render();const s=view.session.state;status.textContent=s.mode.toUpperCase()+' · Porte '+(s.open?'ouverte':'fermée');if(colony){const w=colony.operation.world;updateHud(w);}frame=requestAnimationFrame(loop);}
+ function loop(now){acc+=Math.min(.1,(now-last)/1000);last=now;while(acc>=1/60){view.session.turn((Number(has('arrowleft'))-Number(has('arrowright')))*.025);view.session.look((Number(has('look-up'))-Number(has('look-down')))*.025);view.session.step({forward:Number(has('w','z','arrowup'))-Number(has('s','arrowdown')),side:Number(has('d'))-Number(has('a','q')),jump:has(' '),sprint:has('shift')},1/60);acc-=1/60;}view.render();const s=view.session.state;status.textContent=s.mode.toUpperCase()+' · '+({standing:'Debout',crouched:'Accroupi',prone:'Allongé'}[s.posture]||'')+' · Porte '+(s.open?'ouverte':'fermée');if(colony){const w=colony.operation.world;updateHud(w);}frame=requestAnimationFrame(loop);}
  resize();frame=requestAnimationFrame(loop);listen(window,'pagehide',cleanup,{once:true});
 }catch(e){cleanup();status.textContent='Initialisation impossible : '+e.message;}
