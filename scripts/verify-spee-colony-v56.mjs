@@ -133,5 +133,29 @@ test('6-sector integrates torch battery, door welder blocking portal, flamethrow
  assert.equal(restored.state.gear.torchOn,true);
  assert.equal(restored.state.stalker.mode,'flee_vent');
 });
+test('6-sector turrets trigger Stalker vent bypass, EMP stuns Working Joe, and distressSeed tracks pressured extraction',()=>{
+ const s=createSilentColonySixSectorSession(null,{distressSeed:2179});
+ assert.equal(s.state.distress.phase,'complex_exploration');
+ // Two deployed UA 571-C turrets cause Stalker to reroute through S1<->S4 vent
+ const t1=s.deployTurret();
+ const t2=s.deployTurret();
+ assert.equal(t1.ok,true);
+ assert.equal(t2.ok,true);
+ assert.equal(t2.stalkerRoute.usedVent,true);
+ assert.ok(t2.stalkerRoute.path.includes('vent-s1-s4'));
+ assert.equal(s.state.lastCallout.trigger,'turret_bypassed');
+ // EMP pulse stuns Working Joe in S4 while WY Mercenary resists EMP
+ const emp=s.triggerEmpPulse();
+ assert.deepEqual(emp.stunnedIds,['working-joe-s4']);
+ // Completing survey in S5 switches distress mission into pressured_extraction countdown
+ const atS5=createSilentColonySixSectorSession({...s.checkpoint(),marine:{...s.state.marine,x:5,z:5}});
+ assert.equal(atS5.useTerminal('med-survey'),true);
+ assert.equal(atS5.state.distress.phase,'pressured_extraction');
+ assert.ok(atS5.state.extractionRemainingSec>0);
+ const atS6=createSilentColonySixSectorSession({...atS5.checkpoint(),marine:{...atS5.state.marine,x:0,z:14}});
+ assert.equal(atS6.useTerminal('extract-beacon'),true);
+ assert.equal(atS6.state.distress.phase,'extracted');
+});
+
 
 

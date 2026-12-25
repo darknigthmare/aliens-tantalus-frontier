@@ -67,6 +67,17 @@ export function createSixSectorDeckView(T,canvas,session){
  });
  const stalkerMesh=new T.Mesh(new T.CapsuleGeometry(.34,1.35,4,8),new T.MeshStandardMaterial({color:0x1b2226,emissive:0x662211,emissiveIntensity:.4}));
  scene.add(stalkerMesh);
+ const enemyMeshes={
+  'working-joe-s4':new T.Mesh(new T.CapsuleGeometry(.3,1.15,4,8),new T.MeshStandardMaterial({color:0xd8b888,emissive:0x8a4b18,emissiveIntensity:.35})),
+  'wy-merc-s3':new T.Mesh(new T.CapsuleGeometry(.3,1.15,4,8),new T.MeshStandardMaterial({color:0x2b3640,emissive:0xb88628,emissiveIntensity:.35}))
+ };
+ for(const m of Object.values(enemyMeshes))scene.add(m);
+ const turretSlots=[0,1].map(()=>{
+  const mat=new T.MeshStandardMaterial({color:0x556b4d,emissive:0x22aa44,emissiveIntensity:.5});
+  const mesh=new T.Mesh(new T.BoxGeometry(.48,.85,.48),mat);
+  mesh.visible=false;scene.add(mesh);
+  return {mesh,mat};
+ });
  const avatar=new T.Mesh(new T.CapsuleGeometry(.3,1.1,4,8),new T.MeshStandardMaterial({color:0x465b42}));
  scene.add(avatar);
  function refreshLighting(){
@@ -103,6 +114,18 @@ export function createSixSectorDeckView(T,canvas,session){
     d.material.color.setHex(welded?0xd97724:pt?.open?0x339966:0x8c6334);
     d.material.emissive.setHex(welded?0xaa4400:pt?.open?0x114422:0x331111);
    }
+   for(const e of s.enemies){
+    const mesh=enemyMeshes[e.id];
+    if(!mesh)continue;
+    mesh.visible=e.hp>0;
+    mesh.position.set(e.position[0],.95,e.position[2]);
+    mesh.material.emissive.setHex(e.mode==='emp_stunned'?0x33aaff:e.archetype==='working_joe'?0x8a4b18:0xb88628);
+   }
+   for(let i=0;i<turretSlots.length;i++){
+    const t=s.turrets[i],slot=turretSlots[i];
+    slot.mesh.visible=Boolean(t);
+    if(t){slot.mesh.position.set(t.position[0],.42,t.position[2]);slot.mat.emissive.setHex(t.disrupted?0xaa3322:0x22aa44);}
+   }
    const height=({standing:1.8,crouched:1.2,prone:.65}[s.posture]??1.8);
    avatar.scale.set(1,height/1.7,1);
    avatar.position.set(s.marine.x,s.marine.y+height/2,s.marine.z);
@@ -117,10 +140,69 @@ export function createSixSectorDeckView(T,canvas,session){
    for(const m of staticMeshes)m.geometry.dispose();
    for(const d of doorMeshes){d.mesh.geometry.dispose();d.material.dispose();}
    for(const t of terminalMeshes){t.mesh.geometry.dispose();t.material.dispose();}
+   for(const m of Object.values(enemyMeshes)){m.geometry.dispose();m.material.dispose();}
+   for(const slot of turretSlots){slot.mesh.geometry.dispose();slot.mat.dispose();}
    stalkerMesh.geometry.dispose();stalkerMesh.material.dispose();
    avatar.geometry.dispose();avatar.material.dispose();
    wallMat.dispose();ductMat.dispose();renderer.dispose();
   }
  };
 }
+
+// 3D browser view for 4-deck modular USCM Hub VESTA-6 (V171).
+export function createVesta6HubView(T,canvas,hub){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.05,80);
+ const deckColors={A:0x10202b,B:0x142228,C:0x1e1d18,D:0x221512};
+ const ambient=new T.HemisphereLight(0xaacbe0,0x22262a,1.5);scene.add(ambient);
+ const lamp=new T.PointLight(0xffffff,38,24);lamp.position.set(0,2.8,0);scene.add(lamp);
+ const roomMat=new T.MeshStandardMaterial({color:0x526570,roughness:.82});
+ const shellMeshes=[
+  new T.Mesh(new T.BoxGeometry(20,.4,20),roomMat),
+  new T.Mesh(new T.BoxGeometry(20,.4,20),roomMat),
+  new T.Mesh(new T.BoxGeometry(.4,3.4,20),roomMat),
+  new T.Mesh(new T.BoxGeometry(.4,3.4,20),roomMat),
+  new T.Mesh(new T.BoxGeometry(20,3.4,.4),roomMat),
+  new T.Mesh(new T.BoxGeometry(20,3.4,.4),roomMat)
+ ];
+ const shellPos=[[0,-.2,0],[0,3.4,0],[-9.8,1.6,0],[9.8,1.6,0],[0,1.6,-9.8],[0,1.6,9.8]];
+ shellMeshes.forEach((m,i)=>{m.position.set(...shellPos[i]);scene.add(m);});
+ const elevatorMesh=new T.Mesh(new T.BoxGeometry(3.2,3.1,2.2),new T.MeshStandardMaterial({color:0x364a56,emissive:0x163242,emissiveIntensity:.4}));
+ elevatorMesh.position.set(0,1.55,0);scene.add(elevatorMesh);
+ const stationMeshes=[0,1,2,3].map(i=>{
+  const mat=new T.MeshStandardMaterial({color:0x55bbff,emissive:0x3377aa,emissiveIntensity:.5});
+  const mesh=new T.Mesh(new T.BoxGeometry(1.1,1.1,.6),mat);
+  mesh.position.set(-5+i*3.3,.55,5.5);scene.add(mesh);
+  return {mesh,mat};
+ });
+ let yaw=0;
+ return {
+  turn(delta){yaw+=delta;},
+  move(forward,side,dt){hub.move((Math.sin(yaw)*forward+Math.cos(yaw)*side)*dt*4,(Math.cos(yaw)*forward-Math.sin(yaw)*side)*dt*4);},
+  resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
+  render(){
+   const s=hub.state;
+   scene.background=new T.Color(deckColors[s.deck]??0x101820);
+   const lightMode=s.lighting[s.deck];
+   lamp.color.setHex(lightMode==='emergency'?0xff3322:0xeef7ff);
+   lamp.intensity=lightMode==='normal'?38:lightMode==='emergency'?12:0;
+   for(let i=0;i<stationMeshes.length;i++){
+    const st=s.stations[i];
+    stationMeshes[i].mesh.visible=Boolean(st);
+    const visited=st&&s.stationsVisited.includes(st);
+    stationMeshes[i].mat.color.setHex(visited?0x44cc88:0x55bbff);
+   }
+   camera.position.set(s.marine.x,1.65,s.marine.z);
+   camera.lookAt(s.marine.x+Math.sin(yaw),1.6,s.marine.z+Math.cos(yaw));
+   renderer.render(scene,camera);
+  },
+  dispose(){
+   for(const m of shellMeshes)m.geometry.dispose();
+   roomMat.dispose();
+   elevatorMesh.geometry.dispose();elevatorMesh.material.dispose();
+   for(const st of stationMeshes){st.mesh.geometry.dispose();st.mat.dispose();}
+   renderer.dispose();
+  }
+ };
+}
+
 
