@@ -163,3 +163,7 @@ Sous-lots LORE-07; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V75 — Personnages et synthétiques 1:1
 - [12 sous-lots personnages et contrats](SPEE_USCM_V75_PERSONNAGES_1TO1.md)
 95 notices personnages et 65 synthétiques candidates, non manquants confirmés. Sous-lots LORE-09; aucun asset ni runtime produit.
+
+## Addendum V76 — Factions, organisations, protocoles et culture 1:1
+- [12 sous-lots factions et contrats](SPEE_USCM_V76_FACTIONS_1TO1.md)
+56 notices organisations et 27 protocoles candidates, non manquants confirmés. Sous-lots LORE-10; aucun asset ni runtime produit.
