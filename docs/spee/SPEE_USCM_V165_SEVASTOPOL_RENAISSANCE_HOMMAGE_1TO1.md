@@ -2,7 +2,7 @@
 
 Statut : addendum documentaire (`UNASSESSED`), hors snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md) (720 IDs).
 
-**Décision propriétaire (2026-12-25) — Rôle d'hommage uniquement :** *Sevastopol Station*, *Jackson's Star* et *Renaissance Station* sont des **lieux hommage et Archives historiques isolées**, **jamais** les planètes ou stations principales de la campagne *USCM : The Perpetual Conquest*. La trame principale se joue sur des **mondes frontaliers originaux** conçus au plus proche du 1:1 (voir [V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
+**Décision propriétaire (2026-12-25) — Lieux physiques hommage dans leur système solaire réel :** *Sevastopol Station* (en orbite de la géante gazeuse *KG-348*, système *Zeta Reticuli*) ainsi que *Jackson's Star (LV-410)* et *Renaissance Station* (dans son anneau planétaire) sont de **vrais lieux physiques placés à leur bonne place dans leur système solaire et dans l'univers *Alien*** (`role: 'physical_homage_site'`, `physicalLocation: true`, `mainCampaignAllowed: false`), visitables librement (et rejouables en *Archive historique* pour 2137/2142), mais **jamais** les planètes ou stations principales de la campagne *USCM : The Perpetual Conquest* ([V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
 
 Légende : `1TO1_REF` (**[ATTESTÉ]**) · `UE_REF` (**[UE/RPG]**) · `ORIGINAL_CONNECTOR` (**[ORIGINAL/SPEE]** — au plus proche du 1:1 Seegson / WY pour les liaisons non montrées) · **[À VÉRIFIER]**.
 
@@ -47,7 +47,8 @@ Légende : `1TO1_REF` (**[ATTESTÉ]**) · `UE_REF` (**[UE/RPG]**) · `ORIGINAL_C
 
 ## 4. Contrats proposés
 ```text
-HomageSiteSpec   {id, workRef, continuityId, epochId, role:'homage_archive_only', mainCampaignAllowed:false, saveNamespace}
+HomageSiteSpec   {id, workRef, continuityId, epochId, starSystem, parentBody, galaxyCell[3],
+                  role:'physical_homage_site', physicalLocation:true, mainCampaignAllowed:false, saveNamespace}
 ZeroGZoneState   {compartmentId, gravityActive:boolean, cycleIntervalSec|null, acidCloudVolumes[], anchorSockets[]}
 TransitCarState  {stationId, lineId, currentTower, targetTower, doorsLocked, powerCircuitId}
 ```
@@ -57,7 +58,7 @@ Addenda documentaires (`UNASSESSED`, hors snapshot gelé V135 de 720 IDs) rattac
 
 | ID | Objet | Preuve attendue |
 |---|---|---|
-| HOM165-01 | Verrou `role:'homage_archive_only'` empêchant *Sevastopol*/*Renaissance* d'entrer en trame principale | Test filtre atlas/campagne |
+| HOM165-01 | Position stellaire réelle (`Zeta Reticuli / KG-348`, `LV-410`) + verrou `physical_homage_site` / `mainCampaignAllowed:false` | Test filtre atlas/campagne + `resolveSystem()` |
 | HOM165-02 | Plan modulaire 1:1 *Lorenz*, *San Cristobal* et *Solomons* (*Sevastopol*) | Boucles furtives + connecteurs marqués |
 | HOM165-03 | Plan 1:1 *Seegson Synthetics*, *Engineering* et *APOLLO Core* | Couplage circuits + *Working Joes* |
 | HOM165-04 | Système de navettes *Transit* sur rail + plateformes EVA face à *KG-348* | Tests déplacement sans téléportation |

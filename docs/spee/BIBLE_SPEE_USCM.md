@@ -324,15 +324,15 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V144 — Plan de production assets Silent Colony](SPEE_USCM_V144_PLAN_ASSETS.md)
 - [V145 — Gate de production et prompt maître](SPEE_USCM_V145_GATE_PRODUCTION.md)
 
-## Addenda V146–V169 — Développement cohérent du lore Alien, fiches 1:1, quêtes et audit A01/H01
-264 nouveaux addenda documentaires (`22` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *Sevastopol*, *Fiorina 161*, *LV-223*, *Planet 4*, *Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont des **sites hommage / Archives secondaires** ; la trame principale se joue sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
+## Addenda V146–V175 — Lore Alien, fiches 1:1, systèmes dynamiques, IA adaptative & prototypes
+336 nouveaux addenda documentaires (`28` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
 - [V146 — Chronologie multi-continuités et ponts transmedia](SPEE_USCM_V146_CHRONOLOGIE_CONTINUITES.md)
 - [V147 — Géopolitique, factions, corporations et directives](SPEE_USCM_V147_GEOPOLITIQUE_FACTIONS.md)
 - [V148 — Atlas stellaire, secteurs, colonies et lieux emblématiques](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md)
 - [V149 — Taxonomie biologique, pathogène noir et écologie](SPEE_USCM_V149_BIOLOGIE_PATHOGENE_ECOLOGIE.md)
 - [V150 — Architecture navale, « Cassette Futurism » et vie à bord](SPEE_USCM_V150_VAISSEAUX_TECHNOLOGIE_VIE_BORD.md)
 - [V151 — Doctrine narrative, ton horrifique, campagne étoffée et pont Tantalus 2D](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md)
-- [V152 — Consolidation lore, matrice de complétude V01–V169 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
+- [V152 — Consolidation lore, matrice de complétude V01–V175 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
 - [V153 — Doctrine militaire USCM, arsenal fictif et véhicules tactiques](SPEE_USCM_V153_DOCTRINE_USCM_ARSENAL_VEHICULES.md)
 - [V154 — Synthétiques, androïdes industriels, IA centrales et éthique artificielle](SPEE_USCM_V154_SYNTHETIQUES_IA_ETHIQUE.md)
 - [V155 — Civilisation des Ingénieurs, archéologie xéno et mystère cosmique](SPEE_USCM_V155_INGENIEURS_ARCHEOLOGIE_MYSTERE.md)
@@ -350,4 +350,11 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V167 — Catalogue détaillé 1:1 / au plus proche du 1:1 des 65 structures du City Builder](SPEE_USCM_V167_CITYBUILDER_65_BATIMENTS_1TO1.md)
 - [V168 — Fil rouge conducteur, architecture des quêtes (rôles & mécaniques) et 21 expéditions USCM](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)
 - [V169 — Reçu d'audit A01 / H01 : Yautja_Base, Alien_Base, Vite, Chromium & Prototype 6 secteurs](SPEE_USCM_V169_AUDIT_A01_H01_YAUTJA_ALIEN_BASE.md)
+- [V170 — Bible Audio 1:1, Motion Tracker M314, Lumière/Torches/Soudeuses, Munitions & UI CRT](SPEE_USCM_V170_AUDIO_TRACKER_LUMIERE_UI_DIEGETIQUE.md)
+- [V171 — Hub modulaire 4 ponts VESTA-6 (Plans 1:1 / NEAR_1TO1, ascenseur, sas & routines)](SPEE_USCM_V171_HUB_4_PONTS_VESTA6.md)
+- [V172 — Moteur de quêtes (QuestRecord), lieux hommage physiques & boucle missions dynamiques (4 phases)](SPEE_USCM_V172_MOTEUR_QUETES_MISSIONS_DYNAMIQUES.md)
+- [V173 — Clôture partielle des 8 lots H01 sur snapshots autorisés Alien_Base & Yautja_Base](SPEE_USCM_V173_CLOTURE_PARTIELLE_H01_ALIEN_BASE.md)
+- [V174 — Noyau logique City Builder 5 m × 5 m des 65 structures (3 kits, 5 flux & compartiments)](SPEE_USCM_V174_NOYAU_CITYBUILDER_5M_65_STRUCTURES.md)
+- [V175 — IA adaptative Xénomorphe (2 niveaux), Ennemis variés & Environnements hostiles](SPEE_USCM_V175_IA_ADAPTATIVE_ENNEMIS_ENVIRONNEMENTS_HOSTILES.md)
+
 

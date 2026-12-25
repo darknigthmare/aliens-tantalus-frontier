@@ -1,8 +1,8 @@
 # V168 — Fil rouge conducteur, architecture des quêtes (rôles & mécaniques) et 21 expéditions USCM — USCM : THE PERPETUAL CONQUEST
 
-Statut : addendum documentaire (`UNASSESSED`), hors snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md) (720 IDs). Développe la structure complète de campagne et de quêtes à partir de [V14](SPEE_USCM_V14_MISSIONS.md), [V113](SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md) et [V151](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md), en intégrant la décision propriétaire du **2026-12-25** : **les lieux connus de la franchise sont des sites hommage / Archives secondaires, jamais les planètes principales de la campagne**.
+Statut : addendum documentaire (`UNASSESSED`), hors snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md) (720 IDs). Développe la structure complète de campagne et de quêtes à partir de [V14](SPEE_USCM_V14_MISSIONS.md), [V113](SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md) et [V151](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md), en intégrant la décision propriétaire du **2026-12-25** : **les lieux connus de la franchise existent physiquement sur leurs planètes/stations respectives à leur vraie position dans leur système solaire et dans l'univers (lieux hommage visitables), mais ne sont jamais les planètes principales de la campagne**.
 
-Légende : `1TO1_GRAMMAR` (fidèle à la grammaire *Alien*) · `NEAR_1TO1` (`[ORIGINAL/SPEE]` au plus proche du 1:1 sur mondes originaux) · `HOMAGE_ONLY` (site canon isolé hors trame principale).
+Légende : `1TO1_GRAMMAR` (fidèle à la grammaire *Alien*) · `NEAR_1TO1` (`[ORIGINAL/SPEE]` au plus proche du 1:1 sur mondes originaux) · `PHYSICAL_HOMAGE` (lieu canon physique dans son vrai système stellaire, hors fil rouge principal).
 
 ## 1. Théâtre principal original : la Marche d'Ophir (`OR-*`, zéro collision)
 Pour ne jamais réécrire *LV-426*, *Sevastopol*, *Fiorina 161* ou *Tantalus Reach* (`TR-*` 2D), la trame principale d'*USCM : The Perpetual Conquest* se déploie dans un secteur frontalier original (**[PROPOSÉ / ORIGINAL/SPEE]**), vérifié à `0` collision dans le dépôt :
@@ -16,7 +16,7 @@ Pour ne jamais réécrire *LV-426*, *Sevastopol*, *Fiorina 161* ou *Tantalus Rea
 | `OR-36` | **Silene** | Lune basaltique sèche abritant des **Vestiges** biomécaniques silencieux | Ch. 08 (expédition archéologique et dilemme `SiteDisclosure`) |
 | `OR-41` | **Solstice & Réseau d'Ophir** | Planète de frontière colonisable et ses lunes minières/orbitales | Ch. 09–12 (city builder incarné P1–P5, multicolonies, flotte et carrière ouverte) |
 
-*Statut des planètes/stations connues de la franchise* : *LV-426*, *LV-223*, *Planet 4*, *Fiorina 161*, *Sevastopol*, *Jackson's Star / Renaissance*, *USM Auriga*, *LV-895* et *Lethe* restent accessibles **uniquement en mode Archives historiques / Hommages optionnels** ([V158](SPEE_USCM_V158_ARCHIVES_HISTORIQUES_AVP_NMS.md), [V159](SPEE_USCM_V159_HADLEYS_HOPE_PROCESSEUR_1TO1.md), [V165](SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md), [V166](SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md)), jamais imposés dans le fil rouge.
+*Statut physique des planètes/stations connues de la franchise* : *LV-426* et *LV-223* (*Zeta² Reticuli* / *Calpamos*), *Sevastopol* (*Zeta Reticuli* / *KG-348*), *Fiorina 161* (secteur *Neroid*), *Jackson's Star / Renaissance* (*LV-410*), *Planet 4*, *LV-895*, *Lethe* et *USM Auriga* (ère `2381`) existent **physiquement à leur véritable position astronomique dans la galaxie** ([V148](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md), [V159](SPEE_USCM_V159_HADLEYS_HOPE_PROCESSEUR_1TO1.md), [V165](SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md), [V166](SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md)), visitables librement en exploration spatiale (et en *Archives historiques* pour les reconstitutions d'époque), **jamais** imposés comme mondes du fil rouge principal.
 
 ---
 

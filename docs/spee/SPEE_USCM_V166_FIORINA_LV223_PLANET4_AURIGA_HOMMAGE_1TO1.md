@@ -2,7 +2,7 @@
 
 Statut : addendum documentaire (`UNASSESSED`), hors snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md) (720 IDs).
 
-**Décision propriétaire (2026-12-25) — Rôle d'hommage uniquement :** *Fiorina 161*, *LV-223*, *Planet 4* et *USM Auriga* (tout comme *LV-426* [V159](SPEE_USCM_V159_HADLEYS_HOPE_PROCESSEUR_1TO1.md) et *Sevastopol*/*Renaissance* [V165](SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md)) sont des **sites hommage / Archives historiques** et **non** les planètes principales de la campagne *USCM : The Perpetual Conquest*. Ils s'ouvrent comme scénarios isolés ou hommages optionnels sans altérer le fil rouge original ([V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
+**Décision propriétaire (2026-12-25) — Lieux physiques hommage dans leur système solaire réel :** *Fiorina 161* (secteur *Neroid*), *LV-223* (orbite *Calpamos*, *Zeta² Reticuli*), *Planet 4* (système d'origine *Covenant*) et *USM Auriga* (ère verrouillée `2381`) sont de **vrais lieux physiques placés à leur véritable position dans leur système solaire respectif et dans l'univers *Alien*** (`role: 'physical_homage_site'`, `physicalLocation: true`, `mainCampaignAllowed: false`), visitables physiquement en voyage spatial selon l'ère active (ou en *Archive historique* d'époque), et **non** les planètes principales de la campagne *USCM : The Perpetual Conquest* ([V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
 
 Légende : `1TO1_REF` (**[ATTESTÉ]**) · `UE_REF` (**[UE/RPG]**) · `ORIGINAL_CONNECTOR` (**[ORIGINAL/SPEE]**) · **[À VÉRIFIER]**.
 
@@ -46,9 +46,9 @@ Légende : `1TO1_REF` (**[ATTESTÉ]**) · `UE_REF` (**[UE/RPG]**) · `ORIGINAL_C
   4. **Nid de la Reine clonée & pont d'évacuation** : chambre biologique dense où surgit le *Newborn*, puis sas d'éjection atmosphérique sur le *Betty*.
 - **Interdits de cohérence** : **aucune** arme, tenue ou créature d'*Auriga* (2381) ne fuit vers l'époque USCM 2179 ni vers la trame principale.
 
-## 5. Règle de cohérence commune aux 4 hommages
+## 5. Règle de cohérence commune aux 4 hommages physiques
 - Toute liaison architecturale non filmée est balisée `ORIGINAL_CONNECTOR` et calquée sur les matériaux du lieu.
-- Chaque archive porte `role: 'homage_archive_only'` et `mainCampaignAllowed: false` : le joueur découvre ces lieux par le menu « Archives historiques » ou via un déblocage d'archives de recherche, **jamais** comme étapes obligatoires de la quête principale sur les mondes originaux.
+- Chaque site porte `role: 'physical_homage_site'`, `physicalLocation: true`, `mainCampaignAllowed: false` et ses coordonnées réelles dans son système solaire (`galaxy.mjs` / `resolveSystem()`) : le joueur peut s'y rendre physiquement par voyage spatial selon l'ère active (ou rejouer les événements d'époque en *Archive historique* isolée), **jamais** comme planètes principales du fil rouge sur la *Marche d'Ophir*.
 
 ## 6. Contrats proposés
 ```text
@@ -63,7 +63,7 @@ Addenda documentaires (`UNASSESSED`, hors snapshot gelé V135 de 720 IDs) rattac
 
 | ID | Objet | Preuve attendue |
 |---|---|---|
-| HOM166-01 | Verrou `homage_archive_only` sur *Fiorina 161*, *LV-223*, *Planet 4*, *Auriga* | Zéro inclusion dans la quête principale |
+| HOM166-01 | Position stellaire réelle + verrou `physical_homage_site` / `mainCampaignAllowed:false` sur *Fiorina 161*, *LV-223*, *Planet 4*, *Auriga* | Zéro inclusion dans la quête principale + coordonnées vérifiées |
 | HOM166-02 | Plan 1:1 *Fiorina 161* (plage EEV, dortoirs, tunnels coupe-feu, fonderie) | Zéro arme à feu + boucles de piégeage |
 | HOM166-03 | Mécaniques `UnarmedTrapNode` (portes manuelles, pistons, plomb, eau froide) | Tests coordination pièges contre *Runner* |
 | HOM166-04 | Plan 1:1 *LV-223* (vallée, dôme, salle des urnes, *Orrery* du *Juggernaut*) | Séparation Weyland Corp / WY |
