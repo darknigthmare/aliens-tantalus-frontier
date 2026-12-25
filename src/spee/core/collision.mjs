@@ -30,3 +30,51 @@ export function createColonyDeck(doorOpen=false){
   box('service-cabinet',[-5.7,0,4],[-4.5,2,5.2])
  ]};
 }
+
+// Original 6-sector Silent Colony layout (V163): loop connectivity + prone maintenance ducts.
+export function createSilentColonySixSectorDeck(openPortals={}){
+ const open=id=>Boolean(openPortals[id]);
+ const obstacles=[
+  box('floor',[-12,-.5,-18],[12,0,18]),box('ceiling',[-12,3,-18],[12,3.5,18]),
+  box('wall-west',[-12,0,-18],[-11.7,3,18]),box('wall-east',[11.7,0,-18],[12,3,18]),
+  box('wall-south',[-12,0,-18],[12,3,-17.7]),box('wall-north',[-12,0,17.7],[12,3,18]),
+  // S1 (z -18..-10) separated from S2/S3 (z -10..0); portal at x=-6..-4, prone duct at x=-11..-9.5
+  box('wall-s1-w',[-11.7,0,-10.15],[-11,3,-9.85]),
+  box('duct-s1-s4-roof',[-11,.8,-10.15],[-9.5,3,0.15]),
+  box('duct-s1-s4-wall',[-9.5,0,-9.85],[-9.2,3,-0.15]),
+  box('wall-s1-mid',[-9.5,0,-10.15],[-6,3,-9.85]),
+  box('wall-s1-e',[-4,0,-10.15],[11.7,3,-9.85]),
+  // Spine x=0 splitting S2/S3 (z -10..0) and S4/S5 (z 0..10); doors at z=-6..-4 and z=4..6
+  box('spine-1',[-.15,0,-9.85],[.15,3,-6]),
+  box('spine-2',[-.15,0,-4],[.15,3,4]),
+  box('spine-3',[-.15,0,6],[.15,3,9.85]),
+  // Cross wall z=0 separating S2/S3 from S4/S5; doors at x=-6..-4 (S2-S4) and x=4..6 (S3-S5)
+  box('cross-w',[-9.5,0,-.15],[-6,3,.15]),
+  box('cross-mid',[-4,0,-.15],[4,3,.15]),
+  box('cross-e',[6,0,-.15],[11.7,3,.15]),
+  // Extraction wall z=10 separating S4/S5 from S6 (z 10..18); doors at x=-6..-4 and x=4..6
+  box('ext-w',[-11.7,0,9.85],[-6,3,10.15]),
+  box('ext-mid',[-4,0,9.85],[4,3,10.15]),
+  box('ext-e',[6,0,9.85],[11.7,3,10.15])
+ ];
+ const doors=[
+  ['airlock-north',[-6,0,-10.15],[-4,3,-9.85]],
+  ['admin-habitat',[-.15,0,-6],[.15,3,-4]],
+  ['admin-service',[-6,0,-.15],[-4,3,.15]],
+  ['habitat-research',[4,0,-.15],[6,3,.15]],
+  ['service-research',[-.15,0,4],[.15,3,6]],
+  ['extract-west',[-6,0,9.85],[-4,3,10.15]],
+  ['extract-east',[4,0,9.85],[6,3,10.15]]
+ ];
+ for(const [id,min,max] of doors)if(!open(id))obstacles.push(box('door:'+id,min,max));
+ const sectors=[
+  {id:'S1',name:'Arrivée',circuit:'a',bounds:{minX:-11.7,maxX:11.7,minZ:-17.7,maxZ:-10}},
+  {id:'S2',name:'Accueil',circuit:'a',bounds:{minX:-11.7,maxX:0,minZ:-10,maxZ:0}},
+  {id:'S3',name:'Habitat',circuit:'b',bounds:{minX:0,maxX:11.7,minZ:-10,maxZ:0}},
+  {id:'S4',name:'Services',circuit:'b',bounds:{minX:-11.7,maxX:0,minZ:0,maxZ:10}},
+  {id:'S5',name:'Recherche',circuit:'c',bounds:{minX:0,maxX:11.7,minZ:0,maxZ:10}},
+  {id:'S6',name:'Extraction',circuit:'c',bounds:{minX:-11.7,maxX:11.7,minZ:10,maxZ:17.7}}
+ ];
+ return {id:'original-uscm-silent-colony-v163',spawn:[-5,0,-14],sectors,obstacles};
+}
+

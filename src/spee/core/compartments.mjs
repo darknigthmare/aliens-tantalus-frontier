@@ -25,3 +25,27 @@ export function tickColonyPortals(s,dt){
  if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid portal tick');
  return {...s,portals:s.portals.map(p=>{const position=s.circuits[p.circuit]?advanceDoor(p.position,p.target,dt):p.position;return {...p,position,open:position===1&&p.target===1};})};
 }
+
+// Original 6-sector Silent Colony compartment network (V163); compatible with colony portal helpers.
+export function createSilentColonySixSectorNetwork(){
+ return {
+  rooms:[
+   {id:'S1',circuit:'a'},{id:'airlock-north-chamber',circuit:'a'},{id:'S2',circuit:'a'},
+   {id:'S3',circuit:'b'},{id:'S4',circuit:'b'},{id:'S5',circuit:'c'},{id:'S6',circuit:'c'}
+  ],
+  circuits:{a:true,b:true,c:true},
+  emergency:true,
+  portals:[
+   {id:'airlock-north-outer',a:'S1',b:'airlock-north-chamber',circuit:'a',kind:'airlock',group:'airlock-north',open:false,locked:false,position:0,target:0},
+   {id:'airlock-north-inner',a:'airlock-north-chamber',b:'S2',circuit:'a',kind:'airlock',group:'airlock-north',open:false,locked:false,position:0,target:0},
+   {id:'admin-habitat',a:'S2',b:'S3',circuit:'a',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'admin-service',a:'S2',b:'S4',circuit:'b',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'habitat-research',a:'S3',b:'S5',circuit:'b',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'service-research',a:'S4',b:'S5',circuit:'b',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'extract-west',a:'S4',b:'S6',circuit:'c',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'extract-east',a:'S5',b:'S6',circuit:'c',kind:'sliding',open:false,locked:false,position:0,target:0},
+   {id:'duct-s1-s4',a:'S1',b:'S4',circuit:'b',kind:'low-duct',posture:'prone',open:true,locked:false,position:1,target:1}
+  ]
+ };
+}
+

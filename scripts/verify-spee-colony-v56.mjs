@@ -8,7 +8,8 @@ test('extracted checkpoint cannot settle mission again',()=>{const s=createColon
 
 test('colony maintenance passage admits prone posture only',()=>{
  const s=createColonySession(),c=s.checkpoint();
- const atEntrance={...c.deck,open:true,marine:{...c.deck.marine,x:3,z:1,y:0,vy:0,grounded:true,yaw:0}};
+ const atEntrance={...c.deck,open:true,doorPosition:1,doorTarget:1,marine:{...c.deck.marine,x:3,z:1,y:0,vy:0,grounded:true,yaw:0}};
+ assert.throws(()=>createColonySession({...c,deck:{...c.deck,open:true}}));
  for(const posture of ['standing','crouched','prone']){
   const session=createColonySession({...c,deck:{...atEntrance,posture}});
   for(let i=0;i<60;i++)session.deck.step({forward:1,side:0},.05);
@@ -19,6 +20,15 @@ test('colony maintenance passage admits prone posture only',()=>{
    assert.deepEqual(createColonySession(session.checkpoint()).deck.state,session.deck.state);
   }else assert.ok(session.deck.state.marine.z<=1.68+1e-8);
  }
+});
+test('colony terminals require proximity and powered source circuit',()=>{
+ const s=createColonySession(),c=s.checkpoint();
+ assert.equal(s.useTerminal('arrival-power'),false);
+ const nearArrival=createColonySession({...c,deck:{...c.deck,marine:{...c.deck.marine,x:-2,z:-3}}});
+ assert.equal(nearArrival.useTerminal('arrival-power'),true);
+ assert.equal(nearArrival.deck.power.circuits.b,false);
+ const nearMaint=createColonySession({...nearArrival.checkpoint(),deck:{...nearArrival.checkpoint().deck,open:true,doorPosition:1,doorTarget:1,marine:{...c.deck.marine,x:-2,z:3}}});
+ assert.equal(nearMaint.useTerminal('maintenance-power'),false);
 });
 test('posture and pitch survive checkpoint; pitch remains bounded',()=>{
  const s=createColonySession();assert.equal(s.deck.setPosture('crouched'),true);
@@ -51,3 +61,51 @@ test('locked colony portal rejects requests and invalid ticks fail',()=>{
  assert.equal(requestColonyPortal(s,'service-door',true).accepted,false);
  assert.throws(()=>requestColonyPortal(s,'unknown',true));assert.throws(()=>tickColonyPortals(s,-1));
 });
+
+import {createSilentColonySixSectorSession} from '../src/spee/rendering/colony-session.mjs';
+test('6-sector Silent Colony enforces north airlock interlock and loop layout',()=>{
+ const s=createSilentColonySixSectorSession();
+ assert.equal(s.deck.sectors.length,6);
+ assert.equal(s.state.sector,'S1');
+ assert.equal(s.requestPortal('airlock-north-outer',true).accepted,true);
+ assert.equal(s.requestPortal('airlock-north-inner',true).reason,'interlock');
+});
+test('6-sector S1->S4 maintenance duct admits prone posture only',()=>{
+ const base=createSilentColonySixSectorSession().checkpoint();
+ for(const posture of ['standing','crouched','prone']){
+  const s=createSilentColonySixSectorSession({...base,posture,marine:{...base.marine,x:-10.25,z:-11.2,yaw:0}});
+  for(let i=0;i<260;i++)s.step({forward:1,side:0},.05);
+  if(posture==='prone')assert.equal(s.state.sector,'S4');
+  else assert.equal(s.state.sector,'S1');
+ }
+});
+test('6-sector terminals gate circuit power, survey, contact, extraction and checkpoint v2',()=>{
+ const s=createSilentColonySixSectorSession();
+ const atS4=createSilentColonySixSectorSession({...s.checkpoint(),marine:{...s.state.marine,x:-5,z:5}});
+ assert.equal(atS4.useTerminal('maintenance-power'),true);
+ assert.equal(atS4.state.lighting.S5,'emergency');
+ const atS5Unpowered=createSilentColonySixSectorSession({...atS4.checkpoint(),marine:{...atS4.state.marine,x:5,z:5}});
+ assert.equal(atS5Unpowered.useTerminal('med-survey'),false);
+ atS5Unpowered.setSectorPower('c',true);
+ assert.equal(atS5Unpowered.useTerminal('med-survey'),true);
+ const atContact=createSilentColonySixSectorSession({...atS5Unpowered.checkpoint(),marine:{...atS5Unpowered.state.marine,x:7,z:7}});
+ atContact.step({forward:0,side:0},.05);
+ assert.equal(atContact.state.creature.mode,'engage');
+ for(let i=0;i<4;i++)assert.equal(atContact.attack(),true);
+ const atS6=createSilentColonySixSectorSession({...atContact.checkpoint(),marine:{...atContact.state.marine,x:0,z:14}});
+ assert.equal(atS6.useTerminal('extract-beacon'),true);
+ assert.equal(atS6.operation.world.mission.status,'success');
+ const restored=createSilentColonySixSectorSession(JSON.parse(JSON.stringify(atS6.checkpoint())));
+ assert.deepEqual(restored.state,atS6.state);
+ assert.deepEqual(restored.operation,atS6.operation);
+});
+test('6-sector predator AI ignores silent crouched marine in S1 and hears sprinting',()=>{
+ const s=createSilentColonySixSectorSession();
+ assert.equal(s.setPosture('crouched'),true);
+ s.step({forward:1,side:0,sprint:true},.05);
+ assert.equal(s.state.creature.mode,'patrol');
+ assert.equal(s.setPosture('standing'),true);
+ s.step({forward:1,side:0,sprint:true},.05);
+ assert.equal(s.state.creature.mode,'investigate');
+});
+
