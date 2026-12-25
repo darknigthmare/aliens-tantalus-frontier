@@ -5,3 +5,24 @@ test('walk through door survey engage return',()=>{const s=createColonySession()
 test('checkpoint restores pose, camera, door and survey',()=>{const s=createColonySession();s.deck.toggleDoor();for(let i=0;i<53;i++)s.deck.step({forward:1,side:0},.05);assert.equal(s.interact(),true);s.deck.setMode('tps');s.deck.turn(.25);const restored=createColonySession(JSON.parse(JSON.stringify(s.checkpoint())));assert.deepEqual(restored.deck.state,s.deck.state);assert.deepEqual(restored.operation,s.operation);assert.equal(restored.interact(),false);});
 test('checkpoint rejects invalid version and intersecting pose',()=>{const s=createColonySession();const c=s.checkpoint();assert.throws(()=>createColonySession({...c,version:2}));assert.throws(()=>createColonySession({...c,deck:{...c.deck,marine:{...c.deck.marine,x:100}}}));assert.throws(()=>createColonySession({...c,deck:{...c.deck,marine:{...c.deck.marine,z:0}}}));});
 test('extracted checkpoint cannot settle mission again',()=>{const s=createColonySession();assert.equal(s.extract(),true);const restored=createColonySession(s.checkpoint());assert.equal(restored.extract(),false);assert.deepEqual(restored.operation,s.operation);});
+
+test('colony maintenance passage admits prone posture only',()=>{
+ const s=createColonySession(),c=s.checkpoint();
+ const atEntrance={...c.deck,open:true,marine:{...c.deck.marine,x:3,z:1,y:0,vy:0,grounded:true,yaw:0}};
+ for(const posture of ['standing','crouched','prone']){
+  const session=createColonySession({...c,deck:{...atEntrance,posture}});
+  for(let i=0;i<60;i++)session.deck.step({forward:1,side:0},.05);
+  if(posture==='prone'){
+   assert.ok(session.deck.state.marine.z>2.32);
+   assert.equal(session.deck.setPosture('standing'),false);
+   assert.equal(session.deck.setPosture('crouched'),false);
+   assert.deepEqual(createColonySession(session.checkpoint()).deck.state,session.deck.state);
+  }else assert.ok(session.deck.state.marine.z<=1.68+1e-8);
+ }
+});
+test('posture and pitch survive checkpoint; pitch remains bounded',()=>{
+ const s=createColonySession();assert.equal(s.deck.setPosture('crouched'),true);
+ s.deck.look(100);assert.equal(s.deck.state.pitch,1.4);
+ const restored=createColonySession(s.checkpoint());assert.equal(restored.deck.state.posture,'crouched');assert.equal(restored.deck.state.pitch,1.4);
+ restored.deck.look(-100);assert.equal(restored.deck.state.pitch,-1.4);
+});
