@@ -26,3 +26,28 @@ test('posture and pitch survive checkpoint; pitch remains bounded',()=>{
  const restored=createColonySession(s.checkpoint());assert.equal(restored.deck.state.posture,'crouched');assert.equal(restored.deck.state.pitch,1.4);
  restored.deck.look(-100);assert.equal(restored.deck.state.pitch,-1.4);
 });
+
+import {createColonyPortalNetwork,requestColonyPortal,tickColonyPortals,setCircuit,reachable} from '../src/spee/core/compartments.mjs';
+test('airlock interlock covers opening and closing motion',()=>{
+ let s=createColonyPortalNetwork();
+ let r=requestColonyPortal(s,'inner-airlock',true);assert.equal(r.accepted,true);s=r.state;
+ assert.equal(requestColonyPortal(s,'outer-airlock',true).reason,'interlock');
+ s=tickColonyPortals(s,.5);assert.equal(s.portals.find(p=>p.id==='inner-airlock').position,.5);
+ assert.equal(reachable(s,'service').includes('airlock'),false);
+ s=tickColonyPortals(s,.5);assert.equal(reachable(s,'service').includes('airlock'),true);
+ s=requestColonyPortal(s,'inner-airlock',false).state;
+ assert.equal(requestColonyPortal(s,'outer-airlock',true).accepted,false);
+ s=tickColonyPortals(s,1);assert.equal(requestColonyPortal(s,'outer-airlock',true).accepted,true);
+});
+test('portal motion pauses on power loss and resumes after restoration',()=>{
+ let s=requestColonyPortal(createColonyPortalNetwork(),'service-door',true).state;
+ s=tickColonyPortals(s,.25);s=setCircuit(s,'a',false);
+ assert.equal(requestColonyPortal(s,'service-door',false).accepted,false);
+ s=tickColonyPortals(s,1);assert.equal(s.portals[0].position,.25);
+ s=setCircuit(s,'a',true);s=tickColonyPortals(s,.75);assert.equal(s.portals[0].open,true);
+});
+test('locked colony portal rejects requests and invalid ticks fail',()=>{
+ const s=createColonyPortalNetwork();s.portals[0].locked=true;
+ assert.equal(requestColonyPortal(s,'service-door',true).accepted,false);
+ assert.throws(()=>requestColonyPortal(s,'unknown',true));assert.throws(()=>tickColonyPortals(s,-1));
+});
