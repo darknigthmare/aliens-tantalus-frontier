@@ -221,3 +221,7 @@ Entrée A01 audit uniquement; 461 entrées hiérarchiques, dépendances étendue
 ## Addendum V89 — Plan de livraison jouable
 - [12 jalons de versions et portes de sortie](SPEE_USCM_V89_LIVRAISONS.md)
 Versionnage SPEE proposé indépendant du jeu historique; tickets repères non exhaustifs. Aucun build, runtime ni test exécuté.
+
+## Addendum V90 — Consolidation et index général
+- [Index physique consolidé et arbitrages](SPEE_USCM_V90_INDEX_CONSOLIDE.md)
+118 documents Markdown au snapshot pré-V90; 0 destinations locales non résolues par contrôle simple. Ancres et liens internes aux annexes non vérifiés. A01 reste première étape; aucun runtime ni test exécuté.
