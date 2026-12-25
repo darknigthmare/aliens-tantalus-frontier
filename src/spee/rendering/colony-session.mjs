@@ -4,7 +4,7 @@ import {createMarine,stepMarine,cameraPose} from '../core/marine.mjs';
 import {createScenario,advanceScenario,deployScenario,survey,engage,finishScenario,saveScenario,loadScenario} from '../core/scenario.mjs';
 import {createCreature,stepCreature,tensionStep,createAdaptiveXenomorph,stepAdaptiveXenomorph,routeAroundTurrets,createEnemyUnit,stepEnemyUnit} from '../core/xeno-ai.mjs';
 import {createFieldGear,scanMotionTracker,stepTorch,consumeAmmo,useFlamethrower,weldDoor,cutWeld,createHostileEnvironment,stepHostileEnvironment} from '../core/field-gear.mjs';
-import {createSquad,recruit,triggerSquadCallout} from '../core/squad.mjs';
+import {createSquad,recruit,triggerSquadCallout,issueTacticalOrder,stepSquadStress} from '../core/squad.mjs';
 import {generateDistressMission,advanceDistressPhase} from '../core/quests.mjs';
 import {createDeckSession} from './deck-session.mjs';
 const TERMINALS=Object.freeze([{id:'arrival-power',x:-2,z:-3,source:'a',target:'b'},{id:'maintenance-power',x:-2,z:3,source:'b',target:'a'}].map(Object.freeze));
@@ -73,6 +73,7 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
  ];
  let stalkerRoute={path:['S5','S4','S2','S1'],rerouted:false,usedVent:false};
  let squad=buildDefaultFireteam();
+ let squadPositions={lindholm:[-3.6,0,-14.6],zielinski:[-6.4,0,-14.6],alden3:[-5,0,-15.6]};
  let lastCallout=null;
  let distress=null;
  let extractionElapsedSec=0;
@@ -106,6 +107,8 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
   if(Array.isArray(checkpoint.turrets))turrets=structuredClone(checkpoint.turrets);
   if(Array.isArray(checkpoint.enemies))enemies=structuredClone(checkpoint.enemies);
   if(checkpoint.stalkerRoute)stalkerRoute=structuredClone(checkpoint.stalkerRoute);
+  if(checkpoint.squad)squad=structuredClone(checkpoint.squad);
+  if(checkpoint.squadPositions)squadPositions=structuredClone(checkpoint.squadPositions);
   if(checkpoint.distress)distress=structuredClone(checkpoint.distress);
   if(Number.isFinite(checkpoint.extractionElapsedSec))extractionElapsedSec=checkpoint.extractionElapsedSec;
   if(checkpoint.lastCallout)lastCallout=structuredClone(checkpoint.lastCallout);
@@ -167,6 +170,8 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
     stalkerRoute:structuredClone(stalkerRoute),
     turrets:structuredClone(turrets),
     enemies:structuredClone(enemies),
+    squad:structuredClone(squad),
+    squadPositions:structuredClone(squadPositions),
     gear:structuredClone(gear),
     environment:structuredClone(environment),
     distress:structuredClone(distress),
@@ -191,12 +196,29 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
    return structuredClone(environment);
   },
   toggleTorch(){gear={...gear,torchOn:!gear.torchOn&&gear.torchBattery>0};return gear.torchOn;},
+  issueSquadOrder(type,assigneeId=null){
+   const r=issueTacticalOrder(squad,{type,assigneeId,position:[marine.x,0,marine.z]});
+   if(!r.accepted)return {ok:false,reason:r.reason};
+   squad=r.squad;
+   const targetId=assigneeId??(type==='weld_airlock'?'alden3':type==='cover_rear'?'zielinski':'lindholm');
+   if(type==='cover_rear')squadPositions[targetId]=[marine.x-1.2,0,Math.max(-16.5,marine.z-1.6)];
+   else if(type==='hold_lz'){squadPositions.lindholm=[-1.5,0,13.5];squadPositions.zielinski=[1.5,0,13.5];squadPositions.alden3=[0,0,15];lastCallout=triggerSquadCallout(squad,'extraction_countdown');}
+   else if(type==='weld_airlock'){
+    const door=nearestDoor()??SIX_DOOR_ANCHORS[0];
+    squadPositions[targetId]=[door.x,0,door.z-1.2];
+    const w=weldDoor(gear,door.id,1.2);gear=w.gear;
+    if(w.sealed){this.requestPortal(door.id,false);recomputeStalkerRoute();lastCallout=triggerSquadCallout(squad,'door_welded');}
+   }else if(type==='deploy_turret'){
+    squadPositions[targetId]=[marine.x+1.1,0,marine.z];
+    this.deployTurret();
+   }
+   return {ok:true,order:structuredClone(squad.tacticalOrder),squadPositions:structuredClone(squadPositions)};
+  },
   deployTurret(){
    if(turrets.length>=2)return {ok:false,reason:'max_turrets'};
    const sector=sixSectorOf(marine.x,marine.z);
    const turret={id:'ua571-'+(turrets.length+1),sector,position:[marine.x,0,marine.z],ammo:200,disrupted:environment.turretsDisrupted};
    turrets=[...turrets,turret];
-   // Stalker observes sentry turret placement and adapts if repeated
    stalker=stepAdaptiveXenomorph(stalker,0.5,{turretDetected:true,turretEdgeId:sector==='S2'||sector==='S1'?'e-s2-s1':'e-s4-s2',ventAvailable:true});
    recomputeStalkerRoute();
    if(stalker.adaptation.turret>=2)lastCallout=triggerSquadCallout(squad,'turret_bypassed');
@@ -275,6 +297,7 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
    gear=envStep.gear;
    turrets=turrets.map(t=>({...t,disrupted:environment.turretsDisrupted}));
    enemies=enemies.map(e=>({...stepEnemyUnit(e,dt,{visibleTarget:sector===e.sector,empPulse:environment.synthDisrupted&&e.empVulnerable,coverAvailable:true}),sector:e.sector,position:e.position}));
+   squad=stepSquadStress(squad,dt,{threatLevel:tension,darkness:roomLighting(network,sector)==='dark'&&!gear.torchOn,empJammed:environment.empInterference>=0.75,safeZone:sector==='S1'||sector==='S6'});
    if(distress?.phase==='pressured_extraction')extractionElapsedSec+=dt;
    const noisy=posture==='standing'&&Boolean(input.sprint)&&(Math.abs(input.forward)+Math.abs(input.side)>0);
    const s5Lit=roomLighting(network,'S5')!=='dark'||gear.torchOn;
@@ -326,7 +349,7 @@ export function createSilentColonySixSectorSession(checkpoint=null,{distressSeed
    operation=engage(operation);
    return true;
   },
-  checkpoint(){return {version:2,operation:saveScenario(operation),marine:{...marine},posture,mode,pitch,adminLogRead,network:structuredClone(network),creature:structuredClone(creature),stalker:structuredClone(stalker),stalkerRoute:structuredClone(stalkerRoute),turrets:structuredClone(turrets),enemies:structuredClone(enemies),gear:structuredClone(gear),environment:structuredClone(environment),distress:structuredClone(distress),extractionElapsedSec,lastCallout:structuredClone(lastCallout),tension};}
+  checkpoint(){return {version:2,operation:saveScenario(operation),marine:{...marine},posture,mode,pitch,adminLogRead,network:structuredClone(network),creature:structuredClone(creature),stalker:structuredClone(stalker),stalkerRoute:structuredClone(stalkerRoute),turrets:structuredClone(turrets),enemies:structuredClone(enemies),squad:structuredClone(squad),squadPositions:structuredClone(squadPositions),gear:structuredClone(gear),environment:structuredClone(environment),distress:structuredClone(distress),extractionElapsedSec,lastCallout:structuredClone(lastCallout),tension};}
  };
 }
 

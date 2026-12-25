@@ -78,6 +78,12 @@ export function createSixSectorDeckView(T,canvas,session){
   mesh.visible=false;scene.add(mesh);
   return {mesh,mat};
  });
+ const squadMeshes={
+  lindholm:new T.Mesh(new T.CapsuleGeometry(.28,1.1,4,8),new T.MeshStandardMaterial({color:0x4a6646,emissive:0x1b3a1d,emissiveIntensity:.35})),
+  zielinski:new T.Mesh(new T.CapsuleGeometry(.28,1.1,4,8),new T.MeshStandardMaterial({color:0x666a4d,emissive:0x2b321d,emissiveIntensity:.35})),
+  alden3:new T.Mesh(new T.CapsuleGeometry(.28,1.1,4,8),new T.MeshStandardMaterial({color:0xcad6dc,emissive:0x336688,emissiveIntensity:.4}))
+ };
+ for(const m of Object.values(squadMeshes))scene.add(m);
  const avatar=new T.Mesh(new T.CapsuleGeometry(.3,1.1,4,8),new T.MeshStandardMaterial({color:0x465b42}));
  scene.add(avatar);
  function refreshLighting(){
@@ -126,6 +132,11 @@ export function createSixSectorDeckView(T,canvas,session){
     slot.mesh.visible=Boolean(t);
     if(t){slot.mesh.position.set(t.position[0],.42,t.position[2]);slot.mat.emissive.setHex(t.disrupted?0xaa3322:0x22aa44);}
    }
+   for(const [id,mesh] of Object.entries(squadMeshes)){
+    const pos=s.squadPositions?.[id];
+    mesh.visible=Boolean(pos);
+    if(pos)mesh.position.set(pos[0],.92,pos[2]);
+   }
    const height=({standing:1.8,crouched:1.2,prone:.65}[s.posture]??1.8);
    avatar.scale.set(1,height/1.7,1);
    avatar.position.set(s.marine.x,s.marine.y+height/2,s.marine.z);
@@ -142,6 +153,7 @@ export function createSixSectorDeckView(T,canvas,session){
    for(const t of terminalMeshes){t.mesh.geometry.dispose();t.material.dispose();}
    for(const m of Object.values(enemyMeshes)){m.geometry.dispose();m.material.dispose();}
    for(const slot of turretSlots){slot.mesh.geometry.dispose();slot.mat.dispose();}
+   for(const m of Object.values(squadMeshes)){m.geometry.dispose();m.material.dispose();}
    stalkerMesh.geometry.dispose();stalkerMesh.material.dispose();
    avatar.geometry.dispose();avatar.material.dispose();
    wallMat.dispose();ductMat.dispose();renderer.dispose();

@@ -1,12 +1,17 @@
 import * as T from 'three';
 import {createDeckView,createSixSectorDeckView,createVesta6HubView} from '../../src/spee/rendering/deck-view.mjs';
 import {createColonyBuilderView} from '../../src/spee/rendering/colony-builder-view.mjs';
+import {createVehicleOpsView,createHomageSiteView,createZeroGView} from '../../src/spee/rendering/special-views.mjs';
 import {createDiegeticAudioSynth} from '../../src/spee/rendering/audio-synth.mjs';
 import {createColonySession,createSilentColonySixSectorSession} from '../../src/spee/rendering/colony-session.mjs';
 import {VESTA6_DECKS,createVesta6HubSession} from '../../src/spee/core/hub-vesta6.mjs';
 import {createFranchiseHomageAtlas} from '../../src/spee/core/galaxy.mjs';
-import {generateDistressMission,advanceDistressPhase} from '../../src/spee/core/quests.mjs';
+import {generateDistressMission} from '../../src/spee/core/quests.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../../src/spee/core/citybuilder-catalog.mjs';
+import {createVehicleOpsSession} from '../../src/spee/core/vehicle-ops.mjs';
+import {createHadleysHopeHomageSession,createSevastopolMedHomageSession,SEVASTOPOL_REWIRABLE} from '../../src/spee/core/homage-sites.mjs';
+import {createZeroGCompartment} from '../../src/spee/core/zero-g-acid.mjs';
+import {CANONICAL_ASSET_SPECS_V178,buildCanonicalGlbAsset,validateGlbBinary} from '../../src/spee/core/glb-builder.mjs';
 
 const params=new URLSearchParams(location.search);
 const missionParam=params.get('mission'),modeParam=params.get('mode');
@@ -28,7 +33,7 @@ function addAudioToggle(container){
 }
 
 try{
- // MODE A: 4-Deck Modular Hub VESTA-6 + Physical Homage Star Map + 4-Phase Distress Mission Launcher
+ // MODE 1: 4-Deck Modular Hub VESTA-6 + Physical Homage Star Map + Distress Launcher + GLB Inspector
  if(missionParam==='hub-vesta6'){
   const saveKey='uscm.spee.hub-vesta6.checkpoint.v1';
   let hub=null,message='';
@@ -56,8 +61,15 @@ try{
   listen(nextSig,'click',()=>{distressSeed+=17;distress=generateDistressMission(distressSeed);message='Nouveau signal : '+distress.id+' ('+distress.worldId+')';});
   const launchBtn=document.createElement('a');launchBtn.textContent='Accepter & Descente orbitale UD-4L';panel.append(launchBtn);
   const syncLaunch=()=>{launchBtn.href='./deck.html?mission=silent-colony-6&distress='+distress.seed;};
-  syncLaunch();
-  listen(nextSig,'click',syncLaunch);
+  syncLaunch();listen(nextSig,'click',syncLaunch);
+  for(const [label,href] of [['Visiter Hommage LV-426 (Zeta² Reticuli)','./deck.html?mission=homage-hadley'],['Visiter Hommage Sevastopol (KG-348)','./deck.html?mission=homage-sevastopol'],['Opérations UD-4L / M577 / P-5000','./deck.html?mission=vehicle-ops']]){
+   const a=document.createElement('a');a.textContent=label;a.href=href;panel.append(a);
+  }
+  const glbBtn=document.createElement('button');glbBtn.textContent='Générer & vérifier 5 actifs GLB 2.0';panel.append(glbBtn);
+  listen(glbBtn,'click',()=>{
+   const summaries=Object.keys(CANONICAL_ASSET_SPECS_V178).map(id=>{const g=buildCanonicalGlbAsset(id);const v=validateGlbBinary(g.bytes);return id+':'+v.byteLength+'o/'+v.triangles+'tri';});
+   message='GLB 2.0 OK ('+summaries.length+') : '+summaries[0];
+  });
   const saveBtn=document.createElement('button');saveBtn.textContent='Sauvegarder Hub';panel.append(saveBtn);
   listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hub.checkpoint()));message='Checkpoint Hub enregistré';});
   const resLink=document.createElement('a');resLink.textContent='Reprendre Hub';resLink.href='./deck.html?mission=hub-vesta6&resume=1';panel.append(resLink);
@@ -68,7 +80,7 @@ try{
   listen(window,'resize',resize);resize();
   let last=performance.now(),lastHud='';
   function hubLoop(now){
-   const dt=Math.min(.05,(now-last)/1000);last=now;
+   const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
    activeView.turn((Number(keys.has('arrowleft'))-Number(keys.has('arrowright')))*dt*2);
    activeView.move(Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),Number(keys.has('d'))-Number(keys.has('a')||keys.has('q')),dt);
    activeView.render();
@@ -86,7 +98,165 @@ try{
   }
   frame=requestAnimationFrame(hubLoop);
  }
- // MODE B: Interactive 3D RTS <-> FPS City Builder (5m x 5m, 65 V167 structures, 3 Alien kits)
+ // MODE 2: Continuous USCM Vehicle Operations (UD-4L Dropship -> M577 APC -> P-5000 Power Loader)
+ else if(missionParam==='vehicle-ops'){
+  const saveKey='uscm.spee.vehicle-ops.checkpoint.v1';
+  let vops=null,message='';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint véhicules absent');vops=createVehicleOpsSession(JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  vops??=createVehicleOpsSession();
+  activeView=createVehicleOpsView(T,canvas,vops);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent='Opérations Véhicules 1:1 — UD-4L · M577 · P-5000';
+  const panel=document.createElement('section');aside.append(panel);
+  const bLand=document.createElement('button');bLand.textContent='Poser UD-4L (Touchdown)';panel.append(bLand);
+  listen(bLand,'click',()=>{message=vops.completeDropNow()?'UD-4L posé — Rampe ouverte, M577 prêt':'Déjà posé';});
+  const bAcid=document.createElement('button');bAcid.textContent='Basculer Pluie acide';panel.append(bAcid);
+  listen(bAcid,'click',()=>{const on=vops.setAcidRain(!vops.state.acidRainActive);message='Pluie acide : '+(on?'ACTIVE (M577 blindé)':'OFF');});
+  const bLoader=document.createElement('button');bLoader.textContent='Embarquer P-5000 Power Loader';panel.append(bLoader);
+  listen(bLoader,'click',()=>{const r=vops.deployPowerLoader();message=r.ok?'P-5000 actif — récupérer caisse fret':'Action : '+r.reason;});
+  const bPick=document.createElement('button');bPick.textContent='Saisir caisse fret (P-5000)';panel.append(bPick);
+  listen(bPick,'click',()=>{const r=vops.pickupCargoCrate();message=r.ok?'Caisse reactor-cell chargée':'Indisponible : '+r.reason;});
+  const bDel=document.createElement('button');bDel.textContent='Livrer caisse en baie';panel.append(bDel);
+  listen(bDel,'click',()=>{const r=vops.deliverCargoCrate();message=r.ok?'Livraison P-5000 terminée !':'Indisponible : '+r.reason;});
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder Véhicules';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(vops.checkpoint()));message='Checkpoint véhicules enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre Véhicules';rLink.href='./deck.html?mission=vehicle-ops&resume=1';panel.append(rLink);
+  const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright']);
+  listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;e.preventDefault();keys.add(k);});
+  listen(window,'keyup',e=>keys.delete(e.key.toLowerCase()));listen(window,'blur',()=>keys.clear());
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let last=performance.now(),lastHud='';
+  function vLoop(now){
+   const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
+   const thr=Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown'));
+   const str=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('q')||keys.has('arrowleft'));
+   if(vops.state.stage==='ud4l_drop')vops.stepDrop(dt,{burnThrust:0.85});
+   else if(vops.state.stage==='m577_drive')vops.stepApc(dt,{throttle:thr,steer:str});
+   else if(vops.state.stage==='p5000_load')vops.stepLoader(dt,{throttle:thr,steer:str});
+   activeView.render();
+   const s=vops.state;
+   status.textContent='VÉHICULES · Phase : '+s.stage+' · Alt UD-4L : '+s.altitudeM+' m';
+   const key=JSON.stringify([s.stage,Math.round(s.altitudeM),s.cratePicked,s.crateDelivered,s.acidRainActive,message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent='Phase '+s.stage+' · Rampe : '+(s.rampOpen?'OUVERTE':'fermée')+' · '+message;
+    trackerEl.textContent='UD-4L Petrel-1 : alt '+s.altitudeM+' m · Carburant '+Math.round(s.dropship.fuel)+'\nM577 APC : pos ('+Math.round(s.apc.position[0])+','+Math.round(s.apc.position[1])+') · Pluie acide : '+(s.acidRainActive?'OUI (protégé)':'non')+'\nP-5000 Loader : caisse='+(s.crateDelivered?'livrée':s.cratePicked?'portée':'au sol');
+    document.querySelector('#mission-equipment').textContent='Combinaison EVA : '+Math.round(s.marineSuitIntegrity)+'%';
+    document.querySelector('#mission-contact').textContent='Chaîne physique Pont C -> UD-4L -> M577 -> P-5000 (V160)';
+   }
+   frame=requestAnimationFrame(vLoop);
+  }
+  frame=requestAnimationFrame(vLoop);
+ }
+ // MODE 3: Physical Homage Sites (Hadley's Hope LV-426 & Sevastopol San Cristobal KG-348)
+ else if(missionParam==='homage-hadley'||missionParam==='homage-sevastopol'){
+  const isHadley=missionParam==='homage-hadley';
+  const saveKey=isHadley?'uscm.spee.homage-hadley.checkpoint.v1':'uscm.spee.homage-sevastopol.checkpoint.v1';
+  let hom=null,message='';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint hommage absent');hom=isHadley?createHadleysHopeHomageSession(JSON.parse(raw)):createSevastopolMedHomageSession(JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  hom??=(isHadley?createHadleysHopeHomageSession():createSevastopolMedHomageSession());
+  activeView=createHomageSiteView(T,canvas,hom);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent=isHadley?'Hommage physique 1:1 — Hadley\'s Hope (LV-426 / Zeta² Reticuli)':'Hommage physique 1:1 — Sevastopol San Cristobal (KG-348)';
+  const panel=document.createElement('section');aside.append(panel);
+  if(isHadley){
+   for(const z of hom.zones){
+    const b=document.createElement('button');b.textContent=z.id+' · '+z.name;panel.append(b);
+    listen(b,'click',()=>{const r=hom.moveToZone(z.id);message=r.moved?'Zone '+r.zone:'Bloqué : '+r.reason;});
+   }
+   const wBtn=document.createElement('button');wBtn.textContent='Souder barricade Medlab';panel.append(wBtn);
+   listen(wBtn,'click',()=>{const r=hom.weldBarricade('medlabDoor');message='Barricade soudée · Mouvement dans faux-plafond HH103-05 ! ('+r.stalkerMode+')';});
+   const pBtn=document.createElement('button');pBtn.textContent='Scanner Processeur atmosphérique';panel.append(pBtn);
+   listen(pBtn,'click',()=>{const r=hom.scanProcessorUplink();message=r.note;});
+  }else{
+   for(const sys of SEVASTOPOL_REWIRABLE){
+    const b=document.createElement('button');b.textContent='Rewire : '+sys;panel.append(b);
+    listen(b,'click',()=>{const r=hom.toggleRewire(sys);message=r.ok?'Rewire '+sys+' -> '+(r.enabled?'ON':'OFF'):'Budget énergie saturé ('+r.usedPower+'/'+r.powerUnits+')';});
+   }
+   const eBtn=document.createElement('button');eBtn.textContent='Mine EMP (Working Joe)';panel.append(eBtn);
+   listen(eBtn,'click',()=>{const r=hom.triggerEmpMine();message='Working Joe -> '+r.workingJoeMode;});
+   const mBtn=document.createElement('button');mBtn.textContent='Accéder bloc opératoire';panel.append(mBtn);
+   listen(mBtn,'click',()=>{const r=hom.moveRoom('san-cristobal-operating');message=r.moved?'Bloc opératoire atteint (dossier récupéré)':'Accès refusé : '+r.reason;});
+  }
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder Hommage';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hom.checkpoint()));message='Checkpoint hommage enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre Hommage';rLink.href='./deck.html?mission='+missionParam+'&resume=1';panel.append(rLink);
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let lastHud='';
+  function hLoop(){
+   activeView.render();
+   const s=hom.state,m=hom.meta;
+   status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+(isHadley?s.zone:s.room);
+   const key=JSON.stringify([s,message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent=m.parentBody+' ['+m.galaxyCell.join(',')+'] · mainCampaignAllowed=false · '+message;
+    trackerEl.textContent=isHadley
+     ?'Zone : '+s.zone+' · Faux-plafond actif : '+(s.overheadContactsActive?'OUI (contacts au-dessus!)':'calme')+'\nBarricades : '+JSON.stringify(s.barricades)+' · IA : '+s.stalker.mode
+     :'Salle : '+s.room+' · Rewire '+s.usedPower+'/'+s.powerUnits+' : '+JSON.stringify(s.rewire)+'\nWorking Joe : '+s.workingJoe.mode+' · Traqueur : '+s.stalker.mode+' · Armes USCM interdites';
+    document.querySelector('#mission-equipment').textContent='Ère verrouillée : '+m.eraLock+' · Lieu physique réel (hors fil rouge)';
+    document.querySelector('#mission-contact').textContent=isHadley?'Processeur : '+(s.processorAlert?'ALERTE':'nominal'):'Dossier San Cristobal : '+(s.logRecovered?'récupéré':'en attente');
+   }
+   frame=requestAnimationFrame(hLoop);
+  }
+  frame=requestAnimationFrame(hLoop);
+ }
+ // MODE 4: 0-G / 1-G Floating Molecular Acid Corridor (USCSS Alcor OR-14 / Alien: Romulus)
+ else if(missionParam==='zero-g-alcor'){
+  const saveKey='uscm.spee.zero-g-alcor.checkpoint.v1';
+  let zg=null,message='';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint 0-G absent');zg=createZeroGCompartment(JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  zg??=createZeroGCompartment();
+  activeView=createZeroGView(T,canvas,zg);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent='Couloir 0-G & Acide flottant — USCSS Alcor (OR-14 / Romulus)';
+  const panel=document.createElement('section');aside.append(panel);
+  const gBtn=document.createElement('button');gBtn.textContent='Basculer Gravité (0-G / 1-G)';panel.append(gBtn);
+  listen(gBtn,'click',()=>{const on=zg.toggleGravity();synth.setEvaFilter(!on);message='Gravité : '+(on?'1-G (acide tombe sur coque)':'0-G (nappes flottantes 3D)');});
+  const aBtn=document.createElement('button');aBtn.textContent='Simuler tir (nuage acide)';panel.append(aBtn);
+  listen(aBtn,'click',()=>{const n=zg.spawnAcidCloud([0,1.4,0],2);message='Sang acide en suspension : '+n+' nappes';});
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder 0-G';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(zg.checkpoint()));message='Checkpoint 0-G enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre 0-G';rLink.href='./deck.html?mission=zero-g-alcor&resume=1';panel.append(rLink);
+  const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright',' ','shift']);
+  listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;e.preventDefault();keys.add(k);});
+  listen(window,'keyup',e=>keys.delete(e.key.toLowerCase()));listen(window,'blur',()=>keys.clear());
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let last=performance.now(),lastHud='';
+  function zgLoop(now){
+   const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
+   const tx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('q')||keys.has('arrowleft'));
+   const ty=Number(keys.has(' '))-Number(keys.has('shift'));
+   const tz=Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown'));
+   zg.step(dt,{thrust:[tx,ty,tz],autoCycle:true});
+   activeView.render();
+   const s=zg.state;
+   status.textContent='ALCOR · '+(s.gravityActive?'1-G':'0-G APESANTEUR')+' · Coque '+Math.round(s.hullIntegrity)+'%';
+   const key=JSON.stringify([s.gravityActive,Math.round(s.hullIntegrity),Math.round(s.suitIntegrity),s.droplets.length,Math.round(s.nextFlipSec),message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent='Gravité : '+(s.gravityActive?'1-G':'0-G')+' · Inversion dans '+s.nextFlipSec+'s · '+message;
+    trackerEl.textContent='Nappes acide actives : '+s.droplets.length+' · Coque : '+Math.round(s.hullIntegrity)+'% · EVA : '+Math.round(s.suitIntegrity)+'%\nPosition 6DOF : ('+s.marinePos.map(n=>n.toFixed(1)).join(', ')+')';
+    document.querySelector('#mission-equipment').textContent='ZQSD + Espace/Shift (poussée verticale 0-G)';
+    document.querySelector('#mission-contact').textContent='Sas atteint : '+(s.reachedAirlock?'OUI':'en progression');
+   }
+   frame=requestAnimationFrame(zgLoop);
+  }
+  frame=requestAnimationFrame(zgLoop);
+ }
+ // MODE 5: Interactive 3D RTS <-> FPS City Builder (5m x 5m, 65 V167 structures, 3 Alien kits)
  else if(modeParam==='colony-builder'){
   const saveKey='uscm.spee.colony-builder.checkpoint.v1';
   let colony=null,message='';
@@ -132,7 +302,7 @@ try{
   listen(window,'resize',resize);resize();
   let last=performance.now(),lastHud='';
   function builderLoop(now){
-   const dt=Math.min(.05,(now-last)/1000);last=now;
+   const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
    activeView.step({forward:Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),side:Number(keys.has('d'))-Number(keys.has('a')||keys.has('q')),turn:Number(keys.has('arrowleft'))-Number(keys.has('arrowright'))},dt);
    activeView.render();
    const b=colonyResourceBudget(colony);
@@ -149,7 +319,7 @@ try{
   }
   frame=requestAnimationFrame(builderLoop);
  }
- // MODE C: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ optional dynamic distress seed)
+ // MODE 6: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ 3D squad orders + distress seed)
  else{
   const isSixSector=missionParam==='silent-colony-6';
   const distressParam=params.get('distress');
@@ -187,6 +357,9 @@ try{
     ['Découper soudure',()=>{const r=sixColony.cutNearbyDoor();if(r.ok)synth.playWelderArc();message=r.ok?'Soudure découpée ('+r.portalId+')':'Découpe : '+(r.reason||'aucune soudure');}],
     ['Poser tourelle UA 571-C (U)',()=>{const r=sixColony.deployTurret();message=r.ok?'Tourelle '+r.turret.id+' posée ('+r.turret.sector+') · Route IA : '+r.stalkerRoute.path.join('->'):'Tourelles : '+r.reason;}],
     ['Impulsion EMP',()=>{const r=sixColony.triggerEmpPulse();synth.playEmpStatic(0.9);message='EMP : étourdis = '+(r.stunnedIds.join(',')||'aucun');}],
+    ['Ordre : Couvrir arrière',()=>{const r=sixColony.issueSquadOrder('cover_rear','zielinski');message=r.ok?'Zielinski couvre l\'arrière':'Ordre refusé : '+r.reason;}],
+    ['Ordre : ALDEN-3 souder sas',()=>{const r=sixColony.issueSquadOrder('weld_airlock','alden3');if(r.ok)synth.playWelderArc();message=r.ok?'ALDEN-3 a soudé le sas':'Ordre refusé : '+r.reason;}],
+    ['Ordre : Tenir S6 (LZ)',()=>{const r=sixColony.issueSquadOrder('hold_lz','lindholm');message=r.ok?'Escouade en périmètre LZ S6':'Ordre refusé : '+r.reason;}],
     ['Terminal (T)',()=>{const r=sixColony.useNearestTerminal();message=r.ok?'Terminal activé : '+r.terminalId:'Aucun terminal alimenté proche';}],
     ['Lance-flammes (R)',()=>{const r=sixColony.fireFlamethrower();if(r.ok)synth.playFlamethrowerWhoosh();message=r.ok?'M240 actif · Traqueur -> '+r.stalkerMode:'Carburant épuisé';}],
     ['Météo (Clair/Acide/EMP)',()=>{const kinds=['clear','acid_rain','emp_storm'];const next=kinds[(kinds.indexOf(sixColony.state.environment.kind)+1)%kinds.length];sixColony.setEnvironment(next,0.8);if(next==='emp_storm')synth.playEmpStatic(0.8);message='Environnement : '+next;}]
@@ -207,11 +380,12 @@ try{
     const trText=tr.jammed?'M314 : BROUILLAGE EMP (portée '+tr.rangeM+'m)':tr.silent?'M314 : SILENCE (immobile ou absent)':'M314 : BIP '+tr.nearestM+'m · '+tr.pingIntervalMs+'ms ('+tr.contacts.length+' écho'+(tr.contacts.length>1?'s':'')+')';
     const dText=s.distress?' · Détresse ['+s.distress.phase+']'+(s.extractionRemainingSec!==null?' T-'+s.extractionRemainingSec+'s':''):'';
     const eSummary=s.enemies.map(e=>e.archetype+':'+e.mode).join(' | ');
+    const sqSummary=s.squad.members.map(m=>m.id+':'+(m.stressState||'steady')).join(' · ');
     const callout=s.lastCallout?'\nRADIO '+s.lastCallout.memberName+' : '+s.lastCallout.text:'';
-    const key=JSON.stringify([s.sector,w.phase,w.mission.objectives,s.gear.ammoLoaded,s.gear.ammoReserve,Math.round(s.gear.torchBattery),Math.round(s.gear.welderFuel),s.gear.torchOn,s.stalker.mode,s.stalkerRoute.path,s.turrets.length,eSummary,s.environment.kind,Math.round(s.tension*100),trText,dText,callout,message]);
+    const key=JSON.stringify([s.sector,w.phase,w.mission.objectives,s.gear.ammoLoaded,s.gear.ammoReserve,Math.round(s.gear.torchBattery),Math.round(s.gear.welderFuel),s.gear.torchOn,s.stalker.mode,s.stalkerRoute.path,s.turrets.length,eSummary,sqSummary,s.squad.tacticalOrder?.type,s.environment.kind,Math.round(s.tension*100),trText,dText,callout,message]);
     if(key===lastHud)return;lastHud=key;
     document.querySelector('#mission-phase').textContent='Secteur '+s.sector+' · Phase : '+w.phase+dText+' · '+message;
-    trackerEl.textContent=trText+'\nENV : '+s.environment.kind+' · IA Traqueur : '+s.stalker.mode+' ('+s.stalkerRoute.path.join('->')+') · Tension : '+Math.round(s.tension*100)+'%\nUnités : '+eSummary+callout;
+    trackerEl.textContent=trText+'\nENV : '+s.environment.kind+' · IA Traqueur : '+s.stalker.mode+' ('+s.stalkerRoute.path.join('->')+') · Tension : '+Math.round(s.tension*100)+'%\nUnités : '+eSummary+'\nEscouade 3D : '+sqSummary+(s.squad.tacticalOrder?' [Ordre: '+s.squad.tacticalOrder.type+']':'')+callout;
     document.querySelector('#mission-objectives').replaceChildren(...w.mission.objectives.map(o=>{const li=document.createElement('li');li.textContent=({survey:'Reconnaissance S5',contact:'Contact S5'}[o.id]||o.id)+' : '+o.status;return li;}));
     document.querySelector('#mission-equipment').textContent='Munitions : '+s.gear.ammoLoaded+'/'+s.gear.ammoReserve+' · M240 : '+Math.round(s.gear.flamethrowerFuel)+'% · Torche : '+(s.gear.torchOn?'ON ':'OFF ')+Math.round(s.gear.torchBattery)+'% · Soudeuse : '+Math.round(s.gear.welderFuel)+'% · Tourelles : '+s.turrets.length+'/2';
     document.querySelector('#mission-contact').textContent='Conduit S1<->S4 (Allongé) · Portes soudées : '+Object.keys(s.gear.doorSeals).length+' · Journal S2 : '+(s.adminLogRead?'lu':'non lu');

@@ -156,6 +156,35 @@ test('6-sector turrets trigger Stalker vent bypass, EMP stuns Working Joe, and d
  assert.equal(atS6.useTerminal('extract-beacon'),true);
  assert.equal(atS6.state.distress.phase,'extracted');
 });
-
-
-
+test('6-sector 3D squadmates accept cover_rear, ALDEN-3 weld_airlock, hold_lz and persist in checkpoint v2',()=>{
+ const s=createSilentColonySixSectorSession();
+ assert.deepEqual(Object.keys(s.state.squadPositions).sort(),['alden3','lindholm','zielinski']);
+ // Cover rear repositions Zielinski behind marine
+ const rear=s.issueSquadOrder('cover_rear','zielinski');
+ assert.equal(rear.ok,true);
+ assert.equal(rear.order.type,'cover_rear');
+ assert.equal(s.state.squad.tacticalOrder.assigneeId,'zielinski');
+ // ALDEN-3 welds nearest airlock, sealing portal and triggering door_welded callout
+ const weld=s.issueSquadOrder('weld_airlock','alden3');
+ assert.equal(weld.ok,true);
+ assert.equal(s.requestPortal('airlock-north-outer',true).reason,'welded');
+ assert.equal(s.state.lastCallout.trigger,'door_welded');
+ // Under EMP storm + darkness in S2, human squadmates gain stress while ALDEN-3 remains stress=0
+ const inDarkS2=createSilentColonySixSectorSession({...s.checkpoint(),marine:{...s.state.marine,x:-5,z:-5}});
+ inDarkS2.setLighting('dark');
+ inDarkS2.setEnvironment('emp_storm',0.85);
+ for(let i=0;i<20;i++)inDarkS2.step({forward:0,side:0},0.05);
+ const alden=inDarkS2.state.squad.members.find(m=>m.id==='alden3');
+ const ziel=inDarkS2.state.squad.members.find(m=>m.id==='zielinski');
+ assert.equal(alden.vitals.stress,0);
+ assert.equal(alden.stressState,'steady');
+ assert.ok(ziel.vitals.stress>0);
+ // Hold LZ moves all 3 squadmates to S6 perimeter and survives checkpoint v2
+ const lz=inDarkS2.issueSquadOrder('hold_lz','lindholm');
+ assert.equal(lz.ok,true);
+ assert.equal(inDarkS2.state.squadPositions.lindholm[2],13.5);
+ assert.equal(inDarkS2.state.squadPositions.alden3[2],15);
+ const restored=createSilentColonySixSectorSession(JSON.parse(JSON.stringify(inDarkS2.checkpoint())));
+ assert.deepEqual(restored.state.squad,inDarkS2.state.squad);
+ assert.deepEqual(restored.state.squadPositions,inDarkS2.state.squadPositions);
+});
