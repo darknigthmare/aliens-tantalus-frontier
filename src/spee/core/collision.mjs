@@ -20,3 +20,13 @@ export function createTrainingDeck(doorOpen=false){
  if(!doorOpen)obstacles.push(box('door',[-1,0,-.15],[1,3,.15]));
  return {id:'original-uscm-training-deck',spawn:[0,0,-5],obstacles};
 }
+
+// Original experimental colony annex: shared geometry for collision and rendering.
+export function createColonyDeck(doorOpen=false){
+ const deck=createTrainingDeck(doorOpen);
+ return {...deck,id:'original-uscm-colony-annex',obstacles:[...deck.obstacles,
+  box('maintenance-low-roof',[2,.8,2],[5.7,3,5]),
+  box('maintenance-divider',[1.7,0,2],[2,3,5]),
+  box('service-cabinet',[-5.7,0,4],[-4.5,2,5.2])
+ ]};
+}
