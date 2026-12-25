@@ -245,3 +245,7 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 ## Addendum V94 — Contrats 2D par identité
 - [12 contrats 2D82 approfondis](SPEE_USCM_V94_CONTRATS_2D.md)
 425 fiches cumulées; contrats et tests spécifiques, instanciation par identité après audit. Aucun asset ni test produit.
+
+## Addendum V95 — Contrats 3D AAA par identité
+- [12 contrats 3D83 approfondis](SPEE_USCM_V95_CONTRATS_3D.md)
+437 fiches cumulées; contrats et tests spécifiques, instanciation après audit. Aucun modèle ni benchmark produit.
