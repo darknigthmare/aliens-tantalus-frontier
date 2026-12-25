@@ -36,6 +36,7 @@ try{
  }
  const lightingButton=document.createElement('button');lightingButton.textContent='Éclairage : normal';document.querySelector('aside').append(lightingButton);
  listen(lightingButton,'click',()=>{const modes=['normal','emergency','dark'];const mode=modes[(modes.indexOf(view.lighting)+1)%modes.length];view.setLighting(mode);lightingButton.textContent='Éclairage : '+({normal:'normal',emergency:'secours',dark:'panne'}[mode]);});
+ for(const [id,label] of [['a','Arrivée'],['b','Maintenance']]){const b=document.createElement('button');const refresh=()=>{b.textContent=label+' : '+(view.power.circuits[id]?'ON':'OFF');};refresh();document.querySelector('aside').append(b);listen(b,'click',()=>{view.setSectorPower(id,!view.power.circuits[id]);refresh();lightingButton.textContent='Éclairage : '+view.lighting;});listen(lightingButton,'click',refresh);}
  const resize=()=>view.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
  const toggle=()=>view.session.setMode(view.session.state.mode==='fps'?'tps':'fps');
  const door=()=>{if(Math.abs(view.session.state.marine.z)<=2)view.toggleDoor();};
