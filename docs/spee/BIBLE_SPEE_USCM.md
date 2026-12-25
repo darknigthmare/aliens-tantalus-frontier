@@ -171,3 +171,7 @@ Sous-lots LORE-07; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V77 — Animations, VFX, SFX et interfaces 1:1
 - [12 sous-lots audiovisuels et contrats](SPEE_USCM_V77_AUDIOVISUEL_1TO1.md)
 Sous-lots LORE-11; 120 sous-lots documentaires V68–V77 à consolider. Aucun asset ni runtime produit.
+
+## Addendum V78 — Registre consolidé LORE
+- [120 sous-lots vérifiés et rattachements](SPEE_USCM_V78_REGISTRE_LORE.md)
+120 IDs uniques extraits des dix annexes; dépendances exécutables et doublons fonctionnels à vérifier V79. Aucun runtime ni test exécuté.
