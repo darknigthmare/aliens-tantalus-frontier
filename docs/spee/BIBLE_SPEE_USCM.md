@@ -195,3 +195,7 @@ Lots initiaux à subdiviser par identité après audit; conventions moteur à v�
 ## Addendum V83 — Prompts de production 3D AAA
 - [12 prompts 3D et critères d'acceptation](SPEE_USCM_V83_PROMPTS_3D.md)
 Lots initiaux à subdiviser après audit; GLB/glTF et budgets V06 proposés, aucun asset ni test produit.
+
+## Addendum V84 — Intégration gameplay
+- [Prompt maître et 12 lots gameplay](SPEE_USCM_V84_PROMPTS_GAMEPLAY.md)
+Réutilisation des modules V81; contrats et ordre proposés, aucun runtime ni test exécuté.
