@@ -249,3 +249,7 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 ## Addendum V95 — Contrats 3D AAA par identité
 - [12 contrats 3D83 approfondis](SPEE_USCM_V95_CONTRATS_3D.md)
 437 fiches cumulées; contrats et tests spécifiques, instanciation après audit. Aucun modèle ni benchmark produit.
+
+## Addendum V96 — Contrats d'intégration gameplay
+- [12 contrats GP84 approfondis](SPEE_USCM_V96_CONTRATS_GAMEPLAY.md)
+449 fiches cumulées; champs conceptuels et tests spécifiques, API à vérifier A01. Aucun runtime ni test exécuté.
