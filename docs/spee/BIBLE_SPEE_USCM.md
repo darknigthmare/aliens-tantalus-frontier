@@ -211,3 +211,9 @@ Graphe explicite V66 uniquement; extensions et conflits à qualifier. Aucun agen
 ## Addendum V87 — Super-prompt de lancement global
 - [Prompt maître Codex intégral](SPEE_USCM_V87_SUPER_PROMPT.md)
 Entrée A01 audit uniquement; 461 entrées hiérarchiques, dépendances étendues à qualifier. Aucun agent lancé ni runtime modifié.
+
+## Addendum V88 — 269 prompts individuels techniques
+- [Lot 1 — 81 prompts](SPEE_USCM_V88_PROMPTS_LOT1.md)
+- [Lot 2 — 90 prompts](SPEE_USCM_V88_PROMPTS_LOT2.md)
+- [Lot 3 — 98 prompts](SPEE_USCM_V88_PROMPTS_LOT3.md)
+269 IDs uniques, missions, dépendances, preuves et annexes V66 conservées. Fiches générées avec protocole commun; chemins et tests précis à qualifier après A01. Extensions LORE non atomisées. Aucun runtime ni test exécuté.
