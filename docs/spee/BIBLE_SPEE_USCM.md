@@ -187,3 +187,7 @@ Libellés non normalisés; aucune exhaustivité ni absence runtime déduite. Sou
 ## Addendum V81 — Inventaire physique réel
 - [Snapshot Git, comptages et matrice de qualification](SPEE_USCM_V81_INVENTAIRE_REEL.md)
 Audit statique par extension; aucun manquant individuel confirmé ni test exécuté.
+
+## Addendum V82 — Prompts de production 2D
+- [12 prompts de production et critères d'acceptation](SPEE_USCM_V82_PROMPTS_2D.md)
+Lots initiaux à subdiviser par identité après audit; conventions moteur à vérifier. Aucun asset ni test produit.
