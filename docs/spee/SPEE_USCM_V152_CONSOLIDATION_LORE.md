@@ -37,15 +37,16 @@ Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branc
 | Audit partiel H01 | [V173](SPEE_USCM_V173_CLOTURE_PARTIELLE_H01_ALIEN_BASE.md) (`VER173-01..12`) | Bilan des 8 lots `H01-VER-01..08` contre `84` maîtres `Alien_Base` + `33` liens `Yautja_Base` |
 | Noyau City Builder 5 m | [V174](SPEE_USCM_V174_NOYAU_CITYBUILDER_5M_65_STRUCTURES.md) (`CBK174-01..12`) | `citybuilder-catalog.mjs` : `65` profils, 3 kits, 5 flux, pont vers `compartments.mjs` |
 | IA adaptative & Aléas | [V175](SPEE_USCM_V175_IA_ADAPTATIVE_ENNEMIS_ENVIRONNEMENTS_HOSTILES.md) (`AIA175-01..12`) | Traqueur adaptatif (*Isolation*) vs Essaim intelligent, *Working Joes*, mercenaires, pluie acide, EMP |
+| Coopération escouade | [V176](SPEE_USCM_V176_COOPERATION_ESCOUADE_ORDRES_TACTIQUES.md) (`SQD176-01..12`) | 5 ordres tactiques USCM, stress/panique, leader *Lindholm*, immunité `ALDEN-3`, callouts |
+| Reçu gate complet 3D | [V177](SPEE_USCM_V177_RECU_GATE_COMPLET_PREVIEW_3D.md) | QA Chromium `8/8` parcours (`0` erreur), WebAudio synth, Hub `VESTA-6`, City Builder 3D, build public |
 
 ## 2. Comptage consolidé (sans altérer les snapshots gelés)
 - **Snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md)** : `461` (V99) + `163` (V115) + `96` (V135) = **`720` IDs** (inchangés).
-- **Nouveaux addenda documentaires (`28` annexes × `12`)** : **`336` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 056` tâches indépendantes).
-- **Total documentaire avant déduplication** : `720 + 336 = 1 056` identifiants (hors subdivisions `CB133` et `ART144`).
+- **Nouveaux addenda documentaires (`29` annexes × `12`)** : **`348` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 068` tâches indépendantes).
+- **Total documentaire avant déduplication** : `720 + 348 = 1 068` identifiants (hors subdivisions `CB133` et `ART144`).
 
 ## 3. État technique vérifié le 2026-12-25
-- **Prototypes runtime & tests SPEE** : `6` secteurs *Silent Colony* branchés en preview 3D (`?mission=silent-colony-6`), *Motion Tracker* / torches / soudeuses / munitions / pluie acide / EMP (`field-gear.mjs`), IA adaptative 2 niveaux + *Working Joes* + mercenaires (`xeno-ai.mjs`), Hub 4 ponts `VESTA-6` (`hub-vesta6.mjs`), Moteur quêtes & boucle détresse 4 phases + atlas hommage physique (`quests.mjs`, `galaxy.mjs`), et noyau City Builder `65` structures (`citybuilder-catalog.mjs`).
-- **Baseline 2D non-régression ([V138](SPEE_USCM_V138_NON_REGRESSION_2D.md))** : **`692/692 pass`, `0 fail`** (`test:alien-base` `49`, `test:audit` `134`, `test:player` `294`, `test:ship` `86`, `test:tantalus` `129`).
-- **Build Vite `tools/spee-preview` + QA Playwright Chromium** : vérifié sur `orbit`, `deck`, `silent-colony` et `silent-colony-6` (+ `resume=1`), `0` erreur console/page, sentinelle 2D intacte.
-- **Admission release (`npm run check`)** : toutes les annexes, modules `src/spee/core/` et verifiers `scripts/verify-spee-*.mjs` inscrits dans `SPEE_SOURCE_FILES_V150` en source-only, exclus du build public.
-- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` hors scope du jeton VM, certification `VERIFIED_1TO1` = `0`, modèles 3D `.glb`/`.gltf` = `0`.
+- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`167/167` PASS**, `0` fail (`40` modules ESM : 6 secteurs + tourelles *UA 571-C* + *Working Joes*/mercenaires, WebAudio synth diégétique, Hub 4 ponts `VESTA-6`, City Builder `65` structures 3D RTS/FPS, quêtes & boucle détresse 4 phases, escouade USCM).
+- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`8/8` parcours)** : **PASS**, `0` erreur console / `0` erreur page sur `orbit`, `deck`, `hub-vesta6`, `silent-colony-6&distress=2179`, `colony-builder` et toutes leurs reprises `resume=1` (sentinelle 2D `atf_sentinel_v1` intacte).
+- **Build public 2D (`npm run build` + `npm run check:built`) & `npm run check`** : vérifiés sans fuite SPEE dans `dist/` (`SPEE_SOURCE_FILES_V150` source-only).
+- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM, certification `VERIFIED_1TO1` = `0`, modèles 3D `.glb`/`.gltf` = `0`.

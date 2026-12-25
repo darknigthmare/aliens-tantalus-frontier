@@ -324,15 +324,15 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V144 — Plan de production assets Silent Colony](SPEE_USCM_V144_PLAN_ASSETS.md)
 - [V145 — Gate de production et prompt maître](SPEE_USCM_V145_GATE_PRODUCTION.md)
 
-## Addenda V146–V175 — Lore Alien, fiches 1:1, systèmes dynamiques, IA adaptative & prototypes
-336 nouveaux addenda documentaires (`28` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
+## Addenda V146–V177 — Lore Alien, fiches 1:1, systèmes dynamiques, IA adaptative, escouade & preview 3D
+348 nouveaux addenda documentaires (`29` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
 - [V146 — Chronologie multi-continuités et ponts transmedia](SPEE_USCM_V146_CHRONOLOGIE_CONTINUITES.md)
 - [V147 — Géopolitique, factions, corporations et directives](SPEE_USCM_V147_GEOPOLITIQUE_FACTIONS.md)
 - [V148 — Atlas stellaire, secteurs, colonies et lieux emblématiques](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md)
 - [V149 — Taxonomie biologique, pathogène noir et écologie](SPEE_USCM_V149_BIOLOGIE_PATHOGENE_ECOLOGIE.md)
 - [V150 — Architecture navale, « Cassette Futurism » et vie à bord](SPEE_USCM_V150_VAISSEAUX_TECHNOLOGIE_VIE_BORD.md)
 - [V151 — Doctrine narrative, ton horrifique, campagne étoffée et pont Tantalus 2D](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md)
-- [V152 — Consolidation lore, matrice de complétude V01–V175 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
+- [V152 — Consolidation lore, matrice de complétude V01–V177 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
 - [V153 — Doctrine militaire USCM, arsenal fictif et véhicules tactiques](SPEE_USCM_V153_DOCTRINE_USCM_ARSENAL_VEHICULES.md)
 - [V154 — Synthétiques, androïdes industriels, IA centrales et éthique artificielle](SPEE_USCM_V154_SYNTHETIQUES_IA_ETHIQUE.md)
 - [V155 — Civilisation des Ingénieurs, archéologie xéno et mystère cosmique](SPEE_USCM_V155_INGENIEURS_ARCHEOLOGIE_MYSTERE.md)
@@ -356,5 +356,8 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V173 — Clôture partielle des 8 lots H01 sur snapshots autorisés Alien_Base & Yautja_Base](SPEE_USCM_V173_CLOTURE_PARTIELLE_H01_ALIEN_BASE.md)
 - [V174 — Noyau logique City Builder 5 m × 5 m des 65 structures (3 kits, 5 flux & compartiments)](SPEE_USCM_V174_NOYAU_CITYBUILDER_5M_65_STRUCTURES.md)
 - [V175 — IA adaptative Xénomorphe (2 niveaux), Ennemis variés & Environnements hostiles](SPEE_USCM_V175_IA_ADAPTATIVE_ENNEMIS_ENVIRONNEMENTS_HOSTILES.md)
+- [V176 — Coopération escouade IA / multijoueur, ordres tactiques USCM, stress individuel & répliques](SPEE_USCM_V176_COOPERATION_ESCOUADE_ORDRES_TACTIQUES.md)
+- [V177 — Reçu de validation complet : Preview 3D (8 parcours), WebAudio, Build public & Gate release](SPEE_USCM_V177_RECU_GATE_COMPLET_PREVIEW_3D.md)
+
 
 
