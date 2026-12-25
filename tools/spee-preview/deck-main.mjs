@@ -1,7 +1,15 @@
 import * as T from 'three';
 import {createDeckView} from '../../src/spee/rendering/deck-view.mjs';
 import {createColonySession} from '../../src/spee/rendering/colony-session.mjs';
-const colony=new URLSearchParams(location.search).get('mission')==='silent-colony'?createColonySession():null;
+const params=new URLSearchParams(location.search),saveKey='uscm.spee.silent-colony.checkpoint.v1';
+let resumeError='',colony=null;
+if(params.get('mission')==='silent-colony'){
+ if(params.get('resume')==='1'){
+  try{const raw=localStorage.getItem(saveKey);if(!raw||raw.length>3*1024*1024)throw Error('Checkpoint absent ou trop volumineux');colony=createColonySession(JSON.parse(raw));}
+  catch(e){resumeError='Reprise impossible : '+e.message+' — nouvelle session temporaire, sauvegarde conservée.';}
+ }
+ colony??=createColonySession();
+}
 const canvas=document.querySelector('#view'),status=document.querySelector('#status');
 let view,frame=0;const keys=new Set(),listeners=[];
 function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);listeners.push([target,type,fn,opts]);}
@@ -10,7 +18,12 @@ try{
  view=createDeckView(T,canvas,colony?.deck,colony);
  const missionPanel=document.createElement('section');
  if(colony){document.querySelector('aside').append(missionPanel);for(const [label,action] of [['Reconnaissance','interact'],['Contact (prototype)','attack'],['Extraction','extract']]){const b=document.createElement('button');b.textContent=label;missionPanel.append(b);listen(b,'click',()=>{try{const ok=colony[action]();message=ok?'Action effectuée':'Action indisponible ici';}catch(e){message=e.message;}});}}
- let message='',lastHud='';
+ let message=resumeError,lastHud='';
+ if(colony){
+  const save=document.createElement('button');save.textContent='Sauvegarder';missionPanel.append(save);
+  listen(save,'click',()=>{try{if(localStorage.getItem(saveKey)!==null&&!confirm('Remplacer le checkpoint Silent Colony existant ?'))return;const raw=JSON.stringify(colony.checkpoint());if(raw.length>3*1024*1024)throw Error('Checkpoint trop volumineux');localStorage.setItem(saveKey,raw);message='Checkpoint enregistré';}catch(e){message='Sauvegarde impossible : '+e.message;}});
+  for(const [label,href] of [['Reprendre','./deck.html?mission=silent-colony&resume=1'],['Nouvelle mission','./deck.html?mission=silent-colony']]){const link=document.createElement('a');link.textContent=label;link.href=href;missionPanel.append(link);}
+ }
  const hud=document.querySelector('#mission-hud');
  if(colony)hud.hidden=false;
  function updateHud(w){
