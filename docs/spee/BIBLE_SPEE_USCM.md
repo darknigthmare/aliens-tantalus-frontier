@@ -273,3 +273,81 @@ Titre retenu par utilisateur, remplace Frontier Command (nom de travail V101). [
 ## Addendum V104 — Population coloniale persistante
 - [Population, familles, routines et synthétiques](SPEE_USCM_V104_POPULATION.md)
 Références V75 prioritaires, rôles originaux distingués, population partagée RTS/FPS, 12 addenda POP104. Aucun nouveau dépouillement primaire ni runtime/test exécuté.
+
+## Addenda V105–V115 — Industrie, expansion galactique et consolidation
+Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ en attente ») :
+- [V105 — Industrie et chaînes de production](SPEE_USCM_V105_INDUSTRIE.md)
+- [V106 — Terraformage et évolution planétaire](SPEE_USCM_V106_TERRAFORMAGE.md)
+- [V107 — Administration, juridictions et politique](SPEE_USCM_V107_ADMINISTRATION.md)
+- [V108 — Défense coloniale et crises](SPEE_USCM_V108_DEFENSE_CRISES.md)
+- [V109 — Commerce interplanétaire et fret](SPEE_USCM_V109_COMMERCE.md)
+- [V110 — Gestion multicolonies](SPEE_USCM_V110_MULTICOLONIES.md)
+- [V111 — Flottes militaires et civiles](SPEE_USCM_V111_FLOTTES.md)
+- [V112 — Expansion territoriale galactique](SPEE_USCM_V112_EXPANSION_GALACTIQUE.md)
+- [V113 — Campagne et prologue](SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md)
+- [V114 — Guerre interstellaire dynamique](SPEE_USCM_V114_GUERRE_DYNAMIQUE.md)
+- [V115 — Consolidation](SPEE_USCM_V115_CONSOLIDATION.md) et [Registre addenda V115](SPEE_USCM_V115_ADDENDA.json) (624 IDs cumulés avec V99).
+
+## Addenda V116–V124 — Fiches métier 1:1 (incluant V122 comblé)
+- [V116 — Organisation et carrière USCM 1:1](SPEE_USCM_V116_ORGANISATION_USCM.md)
+- [V117 — Arsenal fictif et armurerie](SPEE_USCM_V117_ARMES_EQUIPEMENTS.md)
+- [V118 — Véhicules terrestres et atmosphériques](SPEE_USCM_V118_VEHICULES.md)
+- [V119 — Castes xénomorphes et ruches](SPEE_USCM_V119_XENOMORPHES.md)
+- [V120 — Ingénieurs et technologies extraterrestres](SPEE_USCM_V120_INGENIEURS.md)
+- [V121 — Synthétiques, robots et IA](SPEE_USCM_V121_SYNTHETIQUES_IA.md)
+- [V122 — Médecine, survie, cryogénie et bio-confinement](SPEE_USCM_V122_MEDECINE_SURVIE_CRYOGENIE.md) *(annexe créée pour combler l'absence V122 ; `MED122-01..12`, `UNASSESSED`, hors snapshot gelé V135)*
+- [V123 — Interfaces et terminaux](SPEE_USCM_V123_INTERFACES_TERMINAUX.md)
+- [V124 — Animations, VFX et SFX](SPEE_USCM_V124_ANIMATIONS_VFX_SFX.md)
+
+## Addenda V125–V135 — Audits statiques et registre consolidé
+- [V125 — Audit structurel des manquants](SPEE_USCM_V125_AUDIT_MANQUANTS.md)
+- [V126 — Comparaison Alien_Base / SPEE](SPEE_USCM_V126_COMPARAISON_ALIEN_BASE.md)
+- [V127 — Comparaison SPEE Yautja / USCM](SPEE_USCM_V127_COMPARAISON_YAUTJA.md)
+- [V128 — Audit sprites et textures](SPEE_USCM_V128_AUDIT_SPRITES_TEXTURES.md)
+- [V129 — Pipeline 3D et admission](SPEE_USCM_V129_PIPELINE_3D.md)
+- [V130 — Audit audio et animations](SPEE_USCM_V130_AUDIT_AUDIO_ANIMATIONS.md)
+- [V131 — Audit moteur planétaire](SPEE_USCM_V131_AUDIT_MOTEUR_PLANETAIRE.md)
+- [V132 — Audit menus et sauvegardes](SPEE_USCM_V132_AUDIT_MENUS_SAUVEGARDES.md)
+- [V133 — Audit city builder](SPEE_USCM_V133_AUDIT_CITYBUILDER.md)
+- [V134 — Audit campagne, prologue et vaisseau-hub](SPEE_USCM_V134_AUDIT_CAMPAGNE_HUB.md)
+- [V135 — Registre de production consolidé](SPEE_USCM_V135_REGISTRE_PRODUCTION.md) et [Registre addenda V135](SPEE_USCM_V135_ADDENDA.json) (**720 IDs gelés** : 461 V99 + 163 V115 + 96 V135).
+
+## Addenda V136–V145 — Contrats de lancement, vertical slice et gate
+- [V136 — A01 baseline statique](SPEE_USCM_V136_BASELINE_A01.md)
+- [V137 — Preuves CI SPEE](SPEE_USCM_V137_PREUVES_CI.md) *(run historique `134/134` sur `61718103`)*
+- [V138 — Non-régression 2D](SPEE_USCM_V138_NON_REGRESSION_2D.md)
+- [V139 — Contrats techniques A02 lanceur indépendant](SPEE_USCM_V139_CONTRATS_LANCEUR.md)
+- [V140 — Contrats sauvegardes indépendantes H02/SAV](SPEE_USCM_V140_CONTRATS_SAUVEGARDES.md)
+- [V141 — Architecture vaisseau-hub D01/D02](SPEE_USCM_V141_ARCHITECTURE_HUB.md)
+- [V142 — Contrats Marine modulaire E01/CHR/ANI](SPEE_USCM_V142_MARINE_MODULAIRE.md)
+- [V143 — Vertical slice Silent Colony](SPEE_USCM_V143_VERTICAL_SLICE.md)
+- [V144 — Plan de production assets Silent Colony](SPEE_USCM_V144_PLAN_ASSETS.md)
+- [V145 — Gate de production et prompt maître](SPEE_USCM_V145_GATE_PRODUCTION.md)
+
+## Addenda V146–V169 — Développement cohérent du lore Alien, fiches 1:1, quêtes et audit A01/H01
+264 nouveaux addenda documentaires (`22` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *Sevastopol*, *Fiorina 161*, *LV-223*, *Planet 4*, *Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont des **sites hommage / Archives secondaires** ; la trame principale se joue sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
+- [V146 — Chronologie multi-continuités et ponts transmedia](SPEE_USCM_V146_CHRONOLOGIE_CONTINUITES.md)
+- [V147 — Géopolitique, factions, corporations et directives](SPEE_USCM_V147_GEOPOLITIQUE_FACTIONS.md)
+- [V148 — Atlas stellaire, secteurs, colonies et lieux emblématiques](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md)
+- [V149 — Taxonomie biologique, pathogène noir et écologie](SPEE_USCM_V149_BIOLOGIE_PATHOGENE_ECOLOGIE.md)
+- [V150 — Architecture navale, « Cassette Futurism » et vie à bord](SPEE_USCM_V150_VAISSEAUX_TECHNOLOGIE_VIE_BORD.md)
+- [V151 — Doctrine narrative, ton horrifique, campagne étoffée et pont Tantalus 2D](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md)
+- [V152 — Consolidation lore, matrice de complétude V01–V169 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
+- [V153 — Doctrine militaire USCM, arsenal fictif et véhicules tactiques](SPEE_USCM_V153_DOCTRINE_USCM_ARSENAL_VEHICULES.md)
+- [V154 — Synthétiques, androïdes industriels, IA centrales et éthique artificielle](SPEE_USCM_V154_SYNTHETIQUES_IA_ETHIQUE.md)
+- [V155 — Civilisation des Ingénieurs, archéologie xéno et mystère cosmique](SPEE_USCM_V155_INGENIEURS_ARCHEOLOGIE_MYSTERE.md)
+- [V156 — Société coloniale, économie de la Frontière et vie quotidienne](SPEE_USCM_V156_SOCIETE_COLONIALE_ECONOMIE_FRONTIERE.md)
+- [V157 — Horreur de survie, furtivité, paysage sonore, IA prédatrice et directeur de tension](SPEE_USCM_V157_HORREUR_FURTIVITE_DIRECTEUR_TENSION.md)
+- [V158 — Archives historiques, mode AVP opt-in et filtrage de parité No Man's Sky](SPEE_USCM_V158_ARCHIVES_HISTORIQUES_AVP_NMS.md)
+- [V159 — Fiches architecturales 1:1 de Hadley's Hope (LV-426) et du Processeur atmosphérique](SPEE_USCM_V159_HADLEYS_HOPE_PROCESSEUR_1TO1.md)
+- [V160 — Plans et compartiments 1:1 des vaisseaux et véhicules clés](SPEE_USCM_V160_VAISSEAUX_VEHICULES_PLANS_1TO1.md)
+- [V161 — Fiches 1:1 d'arsenal, combinaisons EVA, détecteurs et props iconiques](SPEE_USCM_V161_ARSENAL_EVA_PROPS_1TO1.md)
+- [V162 — Fiches anatomiques et comportementales 1:1 du bestiaire & faune](SPEE_USCM_V162_BESTIAIRE_ANATOMIE_COMPORTEMENT_1TO1.md)
+- [V163 — Plan détaillé de Silent Colony (6 secteurs + 8 rôles originaux) & uniformes 1:1](SPEE_USCM_V163_SILENT_COLONY_UNIFORMES_1TO1.md)
+- [V164 — Audit de levée des points « À VÉRIFIER », matrice de déduplication (936 IDs) et reçu tests 143/143](SPEE_USCM_V164_AUDIT_VERIFICATION_DEDUPLICATION.md)
+- [V165 — Sites hommage 1:1 : Sevastopol Station & Renaissance Station / Jackson's Star](SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md)
+- [V166 — Sites hommage 1:1 : Fiorina 161, LV-223, Planet 4 & USM Auriga](SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md)
+- [V167 — Catalogue détaillé 1:1 / au plus proche du 1:1 des 65 structures du City Builder](SPEE_USCM_V167_CITYBUILDER_65_BATIMENTS_1TO1.md)
+- [V168 — Fil rouge conducteur, architecture des quêtes (rôles & mécaniques) et 21 expéditions USCM](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)
+- [V169 — Reçu d'audit A01 / H01 : Yautja_Base, Alien_Base, Vite, Chromium & Prototype 6 secteurs](SPEE_USCM_V169_AUDIT_A01_H01_YAUTJA_ALIEN_BASE.md)
+
