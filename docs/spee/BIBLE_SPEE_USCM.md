@@ -262,3 +262,6 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 ## Addendum V101 — Deux jeux distincts et city builder incarné
 - [Exigences prioritaires V101](SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md)
 Le SPEE est un jeu distinct accessible depuis un lanceur commun, avec titre propre à valider, intro, menu et prologue indépendants. Marine incarné, hub vaisseau, missions galactiques en temps réel contre factions et organismes variés. Console physique de gestion, vue RTS/city builder, chantiers progressifs animés, population, économie, réseaux et crises persistantes. V101 précise les tickets existants; aucun runtime produit.
+
+## Addendum V102 — USCM : THE PERPETUAL CONQUEST
+Titre retenu par utilisateur, remplace Frontier Command (nom de travail V101). [City builder approfondi](SPEE_USCM_V102_CITYBUILDER.md) : catalogue initial, progression, chantiers, population, économie, réseaux, console RTS et 12 addenda de prompts. Aucun runtime ni test exécuté.
