@@ -1,6 +1,6 @@
 import {createDeckSession} from './deck-session.mjs';
-export function createDeckView(T,canvas){
- const session=createDeckSession(),renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.05,100);
+export function createDeckView(T,canvas,session=createDeckSession()){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.05,100);
  scene.background=new T.Color(0x101820);scene.add(new T.HemisphereLight(0xb9d7ef,0x35312b,2));
  const light=new T.PointLight(0xffffff,35,20);light.position.set(0,2.7,-5);scene.add(light);
  const light2=new T.PointLight(0xffffff,35,20);light2.position.set(0,2.7,5);scene.add(light2);
