@@ -34,6 +34,8 @@ try{
   document.querySelector('#mission-equipment').textContent='Équipement expérimental : '+w.weapon.loaded+' / '+w.weapon.reserve;
   document.querySelector('#mission-contact').textContent='Contact (état prototype) : '+w.contact.health+' %';
  }
+ const lightingButton=document.createElement('button');lightingButton.textContent='Éclairage : normal';document.querySelector('aside').append(lightingButton);
+ listen(lightingButton,'click',()=>{const modes=['normal','emergency','dark'];const mode=modes[(modes.indexOf(view.lighting)+1)%modes.length];view.setLighting(mode);lightingButton.textContent='Éclairage : '+({normal:'normal',emergency:'secours',dark:'panne'}[mode]);});
  const resize=()=>view.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
  const toggle=()=>view.session.setMode(view.session.state.mode==='fps'?'tps':'fps');
  const door=()=>{if(Math.abs(view.session.state.marine.z)<=2)view.toggleDoor();};
