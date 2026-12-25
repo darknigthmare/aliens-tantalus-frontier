@@ -217,3 +217,7 @@ Entrée A01 audit uniquement; 461 entrées hiérarchiques, dépendances étendue
 - [Lot 2 — 90 prompts](SPEE_USCM_V88_PROMPTS_LOT2.md)
 - [Lot 3 — 98 prompts](SPEE_USCM_V88_PROMPTS_LOT3.md)
 269 IDs uniques, missions, dépendances, preuves et annexes V66 conservées. Fiches générées avec protocole commun; chemins et tests précis à qualifier après A01. Extensions LORE non atomisées. Aucun runtime ni test exécuté.
+
+## Addendum V89 — Plan de livraison jouable
+- [12 jalons de versions et portes de sortie](SPEE_USCM_V89_LIVRAISONS.md)
+Versionnage SPEE proposé indépendant du jeu historique; tickets repères non exhaustifs. Aucun build, runtime ni test exécuté.
