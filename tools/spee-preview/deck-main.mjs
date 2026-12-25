@@ -7,7 +7,7 @@ let view,frame=0;const keys=new Set(),listeners=[];
 function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);listeners.push([target,type,fn,opts]);}
 function cleanup(){cancelAnimationFrame(frame);for(const [t,k,f,o] of listeners)t.removeEventListener(k,f,o);view?.dispose();}
 try{
- view=createDeckView(T,canvas,colony?.deck);
+ view=createDeckView(T,canvas,colony?.deck,colony);
  const missionPanel=document.createElement('section');
  if(colony){document.querySelector('aside').append(missionPanel);for(const [label,action] of [['Reconnaissance','interact'],['Contact (prototype)','attack'],['Extraction','extract']]){const b=document.createElement('button');b.textContent=label;missionPanel.append(b);listen(b,'click',()=>{try{const ok=colony[action]();message=ok?'Action effectuée':'Action indisponible ici';}catch(e){message=e.message;}});}}
  let message='';
