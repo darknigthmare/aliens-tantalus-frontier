@@ -207,3 +207,7 @@ Axes indépendants et preuves obligatoires; aucun test exécuté ni certificatio
 ## Addendum V86 — Ordonnancement Codex
 - [Vagues techniques recalculées et coordination](SPEE_USCM_V86_ORDONNANCEMENT.md)
 Graphe explicite V66 uniquement; extensions et conflits à qualifier. Aucun agent lancé ni runtime modifié.
+
+## Addendum V87 — Super-prompt de lancement global
+- [Prompt maître Codex intégral](SPEE_USCM_V87_SUPER_PROMPT.md)
+Entrée A01 audit uniquement; 461 entrées hiérarchiques, dépendances étendues à qualifier. Aucun agent lancé ni runtime modifié.
