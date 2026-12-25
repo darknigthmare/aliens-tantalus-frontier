@@ -191,3 +191,7 @@ Audit statique par extension; aucun manquant individuel confirmé ni test exécu
 ## Addendum V82 — Prompts de production 2D
 - [12 prompts de production et critères d'acceptation](SPEE_USCM_V82_PROMPTS_2D.md)
 Lots initiaux à subdiviser par identité après audit; conventions moteur à vérifier. Aucun asset ni test produit.
+
+## Addendum V83 — Prompts de production 3D AAA
+- [12 prompts 3D et critères d'acceptation](SPEE_USCM_V83_PROMPTS_3D.md)
+Lots initiaux à subdiviser après audit; GLB/glTF et budgets V06 proposés, aucun asset ni test produit.
