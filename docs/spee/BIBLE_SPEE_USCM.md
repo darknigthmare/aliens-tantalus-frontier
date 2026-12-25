@@ -167,3 +167,7 @@ Sous-lots LORE-07; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V76 — Factions, organisations, protocoles et culture 1:1
 - [12 sous-lots factions et contrats](SPEE_USCM_V76_FACTIONS_1TO1.md)
 56 notices organisations et 27 protocoles candidates, non manquants confirmés. Sous-lots LORE-10; aucun asset ni runtime produit.
+
+## Addendum V77 — Animations, VFX, SFX et interfaces 1:1
+- [12 sous-lots audiovisuels et contrats](SPEE_USCM_V77_AUDIOVISUEL_1TO1.md)
+Sous-lots LORE-11; 120 sous-lots documentaires V68–V77 à consolider. Aucun asset ni runtime produit.
