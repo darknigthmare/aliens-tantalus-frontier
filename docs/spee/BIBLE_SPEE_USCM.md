@@ -253,3 +253,12 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 ## Addendum V96 — Contrats d'intégration gameplay
 - [12 contrats GP84 approfondis](SPEE_USCM_V96_CONTRATS_GAMEPLAY.md)
 449 fiches cumulées; champs conceptuels et tests spécifiques, API à vérifier A01. Aucun runtime ni test exécuté.
+
+## Consolidation V97–V100
+- [SPEE_USCM_V97_CONTRATS_CERTIFICATION.md](SPEE_USCM_V97_CONTRATS_CERTIFICATION.md)
+- [SPEE_USCM_V98_GRAPHE_ETENDU.md](SPEE_USCM_V98_GRAPHE_ETENDU.md)
+- [SPEE_USCM_V99_SUIVI.md](SPEE_USCM_V99_SUIVI.md)
+- [SPEE_USCM_V100_PACK_LANCEMENT.md](SPEE_USCM_V100_PACK_LANCEMENT.md)
+## Addendum V101 — Deux jeux distincts et city builder incarné
+- [Exigences prioritaires V101](SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md)
+Le SPEE est un jeu distinct accessible depuis un lanceur commun, avec titre propre à valider, intro, menu et prologue indépendants. Marine incarné, hub vaisseau, missions galactiques en temps réel contre factions et organismes variés. Console physique de gestion, vue RTS/city builder, chantiers progressifs animés, population, économie, réseaux et crises persistantes. V101 précise les tickets existants; aucun runtime produit.
