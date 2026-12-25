@@ -199,3 +199,7 @@ Lots initiaux à subdiviser après audit; GLB/glTF et budgets V06 proposés, auc
 ## Addendum V84 — Intégration gameplay
 - [Prompt maître et 12 lots gameplay](SPEE_USCM_V84_PROMPTS_GAMEPLAY.md)
 Réutilisation des modules V81; contrats et ordre proposés, aucun runtime ni test exécuté.
+
+## Addendum V85 — Certification AAA et fidélité 1:1
+- [Prompt maître, 12 lots QA et matrice de décision](SPEE_USCM_V85_CERTIFICATION_AAA.md)
+Axes indépendants et preuves obligatoires; aucun test exécuté ni certification délivrée.
