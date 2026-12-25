@@ -1,11 +1,16 @@
 import * as T from 'three';
 import {createDeckView} from '../../src/spee/rendering/deck-view.mjs';
+import {createColonySession} from '../../src/spee/rendering/colony-session.mjs';
+const colony=new URLSearchParams(location.search).get('mission')==='silent-colony'?createColonySession():null;
 const canvas=document.querySelector('#view'),status=document.querySelector('#status');
 let view,frame=0;const keys=new Set(),listeners=[];
 function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);listeners.push([target,type,fn,opts]);}
 function cleanup(){cancelAnimationFrame(frame);for(const [t,k,f,o] of listeners)t.removeEventListener(k,f,o);view?.dispose();}
 try{
- view=createDeckView(T,canvas);
+ view=createDeckView(T,canvas,colony?.deck);
+ const missionPanel=document.createElement('section');
+ if(colony){document.querySelector('aside').append(missionPanel);for(const [label,action] of [['Reconnaissance','interact'],['Contact (prototype)','attack'],['Extraction','extract']]){const b=document.createElement('button');b.textContent=label;missionPanel.append(b);listen(b,'click',()=>{try{const ok=colony[action]();message=ok?'Action effectuée':'Action indisponible ici';}catch(e){message=e.message;}});}}
+ let message='';
  const resize=()=>view.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
  const toggle=()=>view.session.setMode(view.session.state.mode==='fps'?'tps':'fps');
  const door=()=>{if(Math.abs(view.session.state.marine.z)<=2)view.toggleDoor();};
@@ -16,6 +21,6 @@ try{
  listen(canvas,'click',()=>canvas.requestPointerLock?.());listen(document,'mousemove',e=>{if(document.pointerLockElement===canvas)view.session.turn(-e.movementX*.002);});
  listen(canvas,'webglcontextlost',e=>{e.preventDefault();cleanup();status.textContent='Contexte GPU perdu : rechargez la page.';});
  const has=(...k)=>k.some(x=>keys.has(x));let last=performance.now(),acc=0;
- function loop(now){acc+=Math.min(.1,(now-last)/1000);last=now;while(acc>=1/60){view.session.turn((Number(has('arrowleft'))-Number(has('arrowright')))*.025);view.session.step({forward:Number(has('w','z','arrowup'))-Number(has('s','arrowdown')),side:Number(has('d'))-Number(has('a','q')),jump:has(' '),sprint:has('shift')},1/60);acc-=1/60;}view.render();const s=view.session.state;status.textContent=s.mode.toUpperCase()+' · Porte '+(s.open?'ouverte':'fermée');frame=requestAnimationFrame(loop);}
+ function loop(now){acc+=Math.min(.1,(now-last)/1000);last=now;while(acc>=1/60){view.session.turn((Number(has('arrowleft'))-Number(has('arrowright')))*.025);view.session.step({forward:Number(has('w','z','arrowup'))-Number(has('s','arrowdown')),side:Number(has('d'))-Number(has('a','q')),jump:has(' '),sprint:has('shift')},1/60);acc-=1/60;}view.render();const s=view.session.state;status.textContent=s.mode.toUpperCase()+' · Porte '+(s.open?'ouverte':'fermée');if(colony){const w=colony.operation.world;status.textContent+=' · '+w.phase+' · '+w.mission.objectives.map(o=>o.id+': '+o.status).join(' / ')+' · '+message;}frame=requestAnimationFrame(loop);}
  resize();frame=requestAnimationFrame(loop);listen(window,'pagehide',cleanup,{once:true});
 }catch(e){cleanup();status.textContent='Initialisation impossible : '+e.message;}
