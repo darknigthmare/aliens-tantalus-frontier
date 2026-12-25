@@ -203,3 +203,7 @@ Réutilisation des modules V81; contrats et ordre proposés, aucun runtime ni te
 ## Addendum V85 — Certification AAA et fidélité 1:1
 - [Prompt maître, 12 lots QA et matrice de décision](SPEE_USCM_V85_CERTIFICATION_AAA.md)
 Axes indépendants et preuves obligatoires; aucun test exécuté ni certification délivrée.
+
+## Addendum V86 — Ordonnancement Codex
+- [Vagues techniques recalculées et coordination](SPEE_USCM_V86_ORDONNANCEMENT.md)
+Graphe explicite V66 uniquement; extensions et conflits à qualifier. Aucun agent lancé ni runtime modifié.
