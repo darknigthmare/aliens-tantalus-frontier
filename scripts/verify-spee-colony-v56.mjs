@@ -108,4 +108,30 @@ test('6-sector predator AI ignores silent crouched marine in S1 and hears sprint
  s.step({forward:1,side:0,sprint:true},.05);
  assert.equal(s.state.creature.mode,'investigate');
 });
+test('6-sector integrates torch battery, door welder blocking portal, flamethrower repelling Stalker, and EMP jamming M314',()=>{
+ const base=createSilentColonySixSectorSession().checkpoint();
+ // Position marine right next to airlock-north-outer (-5, -11.5)
+ const s=createSilentColonySixSectorSession({...base,marine:{...base.marine,x:-5,z:-11.5}});
+ assert.equal(s.toggleTorch(),true);
+ for(let i=0;i<10;i++)s.step({forward:0,side:0},.05);
+ assert.ok(s.state.gear.torchBattery<100);
+ // Weld door seals it and blocks portal opening until cut
+ const weld=s.weldNearbyDoor(1.5);
+ assert.equal(weld.ok,true);
+ assert.equal(s.requestPortal(weld.portalId,true).reason,'welded');
+ assert.equal(s.cutNearbyDoor(2).ok,true);
+ assert.equal(s.requestPortal(weld.portalId,true).accepted,true);
+ // Flamethrower drives Stalker into vent
+ const flame=s.fireFlamethrower(0.5);
+ assert.equal(flame.ok,true);
+ assert.equal(flame.stalkerMode,'flee_vent');
+ // EMP storm jams Motion Tracker M314 and persists across checkpoint v2
+ s.setEnvironment('emp_storm',0.85);
+ assert.equal(s.scanTracker().jammed,true);
+ const restored=createSilentColonySixSectorSession(JSON.parse(JSON.stringify(s.checkpoint())));
+ assert.equal(restored.state.environment.kind,'emp_storm');
+ assert.equal(restored.state.gear.torchOn,true);
+ assert.equal(restored.state.stalker.mode,'flee_vent');
+});
+
 

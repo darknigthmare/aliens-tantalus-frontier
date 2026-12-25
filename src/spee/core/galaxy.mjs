@@ -24,3 +24,53 @@ export function resolveSystem(seed,cell,authored=new Map()){
  if(entry.id!==generated.id||!entry.sourceRef||!['CANON_REFERENCE','ORIGINAL_AUTHORED'].includes(entry.provenance))throw Error('Invalid authored override');
  return structuredClone(entry);
 }
+
+// Physical franchise homage sites at their real astronomical places in their star systems (Owner decision 2026-12-25).
+// Visitable physically in-universe (subject to eraLock), never allowed as main campaign planets (Marche d'Ophir OR-11..41).
+export function createFranchiseHomageAtlas(seed=2179){
+ if(!Number.isSafeInteger(seed))throw Error('Invalid atlas seed');
+ const specs=[
+  {cell:[39,0,-1],starSystem:'Zeta² Reticuli',sourceRef:'SPEE_USCM_V159_HADLEYS_HOPE_PROCESSEUR_1TO1.md',eraRange:[2093,2184],bodies:[
+   {id:'calpamos',kind:'gas_giant',name:'Calpamos',moons:[
+    {id:'lv-426',name:'LV-426 (Acheron / Hadley\'s Hope)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2179_ALIENS'},
+    {id:'lv-223',name:'LV-223 (Complexe Ingénieur)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2093_PROMETHEUS'}
+   ]}
+  ]},
+  {cell:[39,1,-1],starSystem:'Zeta Reticuli (Secteur KG-348)',sourceRef:'SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md',eraRange:[2137,2184],bodies:[
+   {id:'kg-348',kind:'gas_giant',name:'KG-348',stations:[
+    {id:'sevastopol-station',name:'Sevastopol Station (Seegson)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2137_ISOLATION'}
+   ]}
+  ]},
+  {cell:[52,-4,8],starSystem:'Fiorina 16 (Secteur Neroid)',sourceRef:'SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md',eraRange:[2179,2184],bodies:[
+   {id:'fiorina-161',kind:'planet',name:'Fiorina « Fury » 161',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2179_ALIEN3'}
+  ]},
+  {cell:[65,2,-6],starSystem:'Système LV-410 (Jackson\'s Star)',sourceRef:'SPEE_USCM_V165_SEVASTOPOL_RENAISSANCE_HOMMAGE_1TO1.md',eraRange:[2142,2184],bodies:[
+   {id:'lv-410',kind:'planet',name:'Jackson\'s Star (LV-410)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2142_ROMULUS',stations:[
+    {id:'renaissance-station',name:'Renaissance Station (Remus / Romulus)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2142_ROMULUS'}
+   ]}
+  ]},
+  {cell:[112,-9,14],starSystem:'Secteur Origae / Covenant',sourceRef:'SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md',eraRange:[2104,2184],bodies:[
+   {id:'planet-4',kind:'planet',name:'Planet 4 (Cité Ingénieur)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2104_COVENANT'}
+  ]},
+  {cell:[0,0,120],starSystem:'Orbite Sol / Secteur USM (2381)',sourceRef:'SPEE_USCM_V166_FIORINA_LV223_PLANET4_AURIGA_HOMMAGE_1TO1.md',eraRange:[2381,2381],bodies:[
+   {id:'usm-auriga',kind:'station',name:'USM Auriga (Verrou 2381)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2381_USM'}
+  ]}
+ ];
+ const authored=new Map();
+ for(const s of specs){
+  const id=GENERATOR+':'+seed+':'+s.cell.join(',');
+  authored.set(id,{
+   id,generator:GENERATOR,seed,cell:[...s.cell],
+   provenance:'CANON_REFERENCE',
+   sourceRef:s.sourceRef,
+   starSystem:s.starSystem,
+   physicalLocation:true,
+   homageSite:true,
+   mainCampaignAllowed:false,
+   eraRange:[...s.eraRange],
+   planets:structuredClone(s.bodies)
+  });
+ }
+ return authored;
+}
+

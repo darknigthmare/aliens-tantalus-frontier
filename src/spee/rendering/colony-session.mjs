@@ -1,19 +1,29 @@
 import {createColonyDeck,createSilentColonySixSectorDeck,moveBody} from '../core/collision.mjs';
 import {createSilentColonySixSectorNetwork,requestColonyPortal,tickColonyPortals,setCircuit,roomLighting} from '../core/compartments.mjs';
-import {createMarine,stepMarine} from '../core/marine.mjs';
+import {createMarine,stepMarine,cameraPose} from '../core/marine.mjs';
 import {createScenario,advanceScenario,deployScenario,survey,engage,finishScenario,saveScenario,loadScenario} from '../core/scenario.mjs';
-import {createCreature,stepCreature,tensionStep} from '../core/xeno-ai.mjs';
+import {createCreature,stepCreature,tensionStep,createAdaptiveXenomorph,stepAdaptiveXenomorph} from '../core/xeno-ai.mjs';
+import {createFieldGear,scanMotionTracker,stepTorch,consumeAmmo,useFlamethrower,weldDoor,cutWeld,createHostileEnvironment,stepHostileEnvironment} from '../core/field-gear.mjs';
 import {createDeckSession} from './deck-session.mjs';
 const TERMINALS=Object.freeze([{id:'arrival-power',x:-2,z:-3,source:'a',target:'b'},{id:'maintenance-power',x:-2,z:3,source:'b',target:'a'}].map(Object.freeze));
 export function createColonySession(checkpoint=null){if(checkpoint!==null&&(checkpoint?.version!==1||typeof checkpoint.operation!=='string'||!checkpoint.deck))throw Error('Invalid colony checkpoint');let operation=checkpoint===null?deployScenario(advanceScenario(createScenario(),2).state):loadScenario(checkpoint.operation);if(!['surface','extracted'].includes(operation.world.phase))throw Error('Invalid colony phase');const deck=createDeckSession(checkpoint?.deck??null,createColonyDeck);return {deck,get terminals(){return TERMINALS.map(t=>({...t}));},useTerminal(id){const t=TERMINALS.find(x=>x.id===id);if(!t||operation.world.phase!=='surface')return false;const p=deck.state.marine;if(Math.hypot(p.x-t.x,p.z-t.z)>1.5||!deck.power.circuits[t.source])return false;deck.setSectorPower(t.target,!deck.power.circuits[t.target]);return true;},checkpoint(){return {version:1,operation:saveScenario(operation),deck:deck.state};},get operation(){return structuredClone(operation);},interact(){if(operation.world.phase!=='surface')return false;const p=deck.state.marine;if(Math.hypot(p.x,p.z-3)>1.5)return false;if(operation.world.mission.objectives[0].status!=='pending')return false;operation=survey(operation);return true;},attack(){if(operation.world.phase!=='surface'||operation.world.contact.health<=0||operation.world.mission.objectives[0].status!=='complete')return false;const p=deck.state.marine;if(Math.hypot(p.x,p.z-7)>3||!deck.state.open)return false;operation=engage(operation);return true;},extract(){const p=deck.state.marine;if(operation.world.phase!=='surface'||Math.hypot(p.x,p.z+5)>1.5)return false;operation=finishScenario(operation);return true;}};}
 
-const POSTURE_SPECS=Object.freeze({standing:{height:1.8,speed:1},crouched:{height:1.2,speed:.55},prone:{height:.65,speed:.3}});
+const POSTURE_SPECS=Object.freeze({standing:{height:1.8,eye:1.65,speed:1},crouched:{height:1.2,eye:1.05,speed:.55},prone:{height:.65,eye:.45,speed:.3}});
 const SIX_TERMINALS=Object.freeze([
  {id:'arrival-power',sector:'S1',x:-5,z:-12,circuit:'a',action:'toggle_circuit',target:'b'},
  {id:'admin-log',sector:'S2',x:-5,z:-5,circuit:'a',action:'read_log'},
  {id:'maintenance-power',sector:'S4',x:-5,z:5,circuit:'b',action:'toggle_circuit',target:'c'},
  {id:'med-survey',sector:'S5',x:5,z:5,circuit:'c',action:'survey'},
  {id:'extract-beacon',sector:'S6',x:0,z:14,circuit:'c',action:'extract'}
+].map(Object.freeze));
+const SIX_DOOR_ANCHORS=Object.freeze([
+ {id:'airlock-north-outer',doorId:'airlock-north',x:-5,z:-10},
+ {id:'admin-habitat',doorId:'admin-habitat',x:0,z:-5},
+ {id:'admin-service',doorId:'admin-service',x:-5,z:0},
+ {id:'habitat-research',doorId:'habitat-research',x:5,z:0},
+ {id:'service-research',doorId:'service-research',x:0,z:5},
+ {id:'extract-west',doorId:'extract-west',x:-5,z:10},
+ {id:'extract-east',doorId:'extract-east',x:5,z:10}
 ].map(Object.freeze));
 function sixSectorOf(x,z){if(z<-10)return 'S1';if(z>=10)return 'S6';return z<0?(x<0?'S2':'S3'):(x<0?'S4':'S5');}
 function openPortalMap(net){
@@ -35,34 +45,135 @@ export function createSilentColonySixSectorSession(checkpoint=null){
  let network=createSilentColonySixSectorNetwork();
  let marine={...createMarine(),x:-5,z:-14};
  let posture='standing';
+ let mode='fps';
+ let pitch=0;
  let adminLogRead=false;
  let creature=createCreature('silent-colony-contact-1','drone');
+ let stalker=createAdaptiveXenomorph('silent-colony-stalker','drone');
+ let gear=createFieldGear();
+ let environment=createHostileEnvironment('clear',0);
  let tension=.15;
+ let stalkerPos=[7,0,7];
+ let clockSec=0;
  if(checkpoint!==null){
   if(checkpoint?.version!==2||typeof checkpoint.operation!=='string'||!checkpoint.marine||!Array.isArray(checkpoint.network?.portals)||!checkpoint.network?.circuits||!checkpoint.creature||typeof checkpoint.creature.mode!=='string'||!Object.hasOwn(POSTURE_SPECS,checkpoint.posture)||!Number.isFinite(checkpoint.tension)||checkpoint.tension<0||checkpoint.tension>1)throw Error('Invalid 6-sector checkpoint');
   operation=loadScenario(checkpoint.operation);
   if(!['surface','extracted'].includes(operation.world.phase))throw Error('Invalid colony phase');
   const m=checkpoint.marine;
   if(typeof m.grounded!=='boolean'||![m.x,m.y,m.z,m.vy,m.yaw].every(Number.isFinite)||Math.abs(m.x)>11.38||Math.abs(m.z)>17.38||m.y<0||m.y>1.2)throw Error('Invalid 6-sector marine pose');
+  if(checkpoint.mode!==undefined&&!['fps','tps'].includes(checkpoint.mode))throw Error('Invalid 6-sector mode');
+  if(checkpoint.pitch!==undefined&&(!Number.isFinite(checkpoint.pitch)||Math.abs(checkpoint.pitch)>1.4))throw Error('Invalid 6-sector pitch');
   network=structuredClone(checkpoint.network);
   posture=checkpoint.posture;
+  mode=checkpoint.mode??'fps';
+  pitch=checkpoint.pitch??0;
   adminLogRead=Boolean(checkpoint.adminLogRead);
   creature=structuredClone(checkpoint.creature);
+  if(checkpoint.stalker)stalker=structuredClone(checkpoint.stalker);
+  if(checkpoint.gear)gear=structuredClone(checkpoint.gear);
+  if(checkpoint.environment)environment=createHostileEnvironment(checkpoint.environment.kind,checkpoint.environment.intensity);
   tension=checkpoint.tension;
   const candidate=createSilentColonySixSectorDeck(openPortalMap(network));
   if(overlapsObstacles(m,candidate,POSTURE_SPECS[posture].height))throw Error('Checkpoint intersects obstacle');
   marine={x:m.x,y:m.y,z:m.z,vy:m.vy,yaw:m.yaw,grounded:m.grounded};
  }
  const currentDeck=()=>createSilentColonySixSectorDeck(openPortalMap(network));
+ const nearestDoor=()=>{
+  let best=null,bestD=Infinity;
+  for(const a of SIX_DOOR_ANCHORS){const d=Math.hypot(marine.x-a.x,marine.z-a.z);if(d<bestD){bestD=d;best=a;}}
+  return bestD<=2.8?best:null;
+ };
+ const scanTracker=()=>{
+  const stalkerMoving=operation.world.contact.health>0&&!['ambush','patrol'].includes(stalker.mode);
+  const contacts=[
+   {id:'steam-pipe-s4',position:[-7,1.4,4],speed:network.circuits.b?0.75:0,kind:'false_positive',falsePositive:true},
+   {id:stalker.id,position:stalkerPos,speed:stalkerMoving?2.2:0,kind:'hostile'}
+  ];
+  return scanMotionTracker([marine.x,marine.y,marine.z],contacts,{empInterference:environment.empInterference,ambientNoise:environment.ambientNoise});
+ };
  return {
   get deck(){return currentDeck();},
   get terminals(){return SIX_TERMINALS.map(t=>({...t}));},
-  get state(){return {marine:{...marine},sector:sixSectorOf(marine.x,marine.z),posture,adminLogRead,network:structuredClone(network),lighting:Object.fromEntries(['S1','S2','S3','S4','S5','S6'].map(id=>[id,roomLighting(network,id)])),creature:structuredClone(creature),tension};},
+  get doorAnchors(){return SIX_DOOR_ANCHORS.map(d=>({...d}));},
+  get power(){return structuredClone(network);},
+  get state(){
+   const tracker=scanTracker();
+   return {
+    marine:{...marine},
+    sector:sixSectorOf(marine.x,marine.z),
+    posture,mode,pitch,
+    open:Object.values(openPortalMap(network)).some(Boolean),
+    adminLogRead,
+    network:structuredClone(network),
+    lighting:Object.fromEntries(['S1','S2','S3','S4','S5','S6'].map(id=>[id,roomLighting(network,id)])),
+    creature:structuredClone(creature),
+    stalker:structuredClone(stalker),
+    stalkerPos:[...stalkerPos],
+    gear:structuredClone(gear),
+    environment:structuredClone(environment),
+    tracker,
+    tension
+   };
+  },
   get operation(){return structuredClone(operation);},
+  setMode(v){if(!['fps','tps'].includes(v))throw Error('Invalid mode');mode=v;},
+  turn(delta){if(!Number.isFinite(delta))throw Error('Invalid turn');marine.yaw+=delta;},
+  look(delta){if(!Number.isFinite(delta))throw Error('Invalid look');pitch=Math.max(-1.4,Math.min(1.4,pitch+delta));},
   setPosture(v){if(!Object.hasOwn(POSTURE_SPECS,v))throw Error('Invalid posture');if(!marine.grounded||overlapsObstacles(marine,currentDeck(),POSTURE_SPECS[v].height))return false;posture=v;return true;},
-  requestPortal(id,open){const r=requestColonyPortal(network,id,open);if(r.accepted)network=r.state;return r.accepted?{accepted:true}:{accepted:false,reason:r.reason};},
+  setLighting(m){if(!['normal','emergency','dark'].includes(m))throw Error('Invalid lighting');network={...network,emergency:m!=='dark',circuits:{a:m==='normal',b:m==='normal',c:m==='normal'}};},
+  setEnvironment(kind,intensity=0.8){environment=createHostileEnvironment(kind,intensity);return structuredClone(environment);},
+  toggleTorch(){gear={...gear,torchOn:!gear.torchOn&&gear.torchBattery>0};return gear.torchOn;},
+  requestPortal(id,open){
+   if(open&&(gear.doorSeals[id]??0)>=25)return {accepted:false,reason:'welded'};
+   const r=requestColonyPortal(network,id,open);
+   if(r.accepted)network=r.state;
+   return r.accepted?{accepted:true}:{accepted:false,reason:r.reason};
+  },
+  toggleNearbyDoor(){
+   const a=nearestDoor();
+   if(!a)return {accepted:false,reason:'no_door_nearby'};
+   const p=network.portals.find(x=>x.id===a.id);
+   return this.requestPortal(a.id,!(p?.target===1||p?.open));
+  },
+  weldNearbyDoor(dt=1.2){
+   const a=nearestDoor();
+   if(!a)return {ok:false,reason:'no_door_nearby'};
+   // Force door closed before welding if unsealed
+   this.requestPortal(a.id,false);
+   const res=weldDoor(gear,a.id,dt);
+   gear=res.gear;
+   if(res.noiseEmitted){
+    stalker=stepAdaptiveXenomorph(stalker,0.5,{audibleTarget:[marine.x,marine.y,marine.z],doorWelded:res.sealed,ventAvailable:true});
+   }
+   return {ok:res.sealed,portalId:a.id,integrity:res.integrity,reason:res.reason??null};
+  },
+  cutNearbyDoor(dt=1.2){
+   const a=nearestDoor();
+   if(!a)return {ok:false,reason:'no_door_nearby'};
+   const res=cutWeld(gear,a.id,dt);
+   gear=res.gear;
+   return {ok:res.cleared,portalId:a.id,integrity:res.integrity,reason:res.reason??null};
+  },
+  fireFlamethrower(dt=0.5){
+   const f=useFlamethrower(gear,dt);
+   gear=f.gear;
+   if(!f.active)return {ok:false,reason:f.reason};
+   stalker=stepAdaptiveXenomorph(stalker,0.5,{visibleTarget:[marine.x,marine.y,marine.z],flamethrowerActive:true,ventAvailable:true});
+   return {ok:true,stalkerMode:stalker.mode,fuel:gear.flamethrowerFuel};
+  },
   setSectorPower(circuit,on){network=setCircuit(network,circuit,on);},
+  scanTracker,
+  camera(){
+   const deck=currentDeck();
+   const pose=cameraPose(marine,mode);
+   const offset=POSTURE_SPECS[posture].eye-1.65;
+   pose.position[1]+=offset;pose.target[1]+=offset;
+   if(mode==='fps'){pose.target=[pose.position[0]+Math.sin(marine.yaw)*Math.cos(pitch),pose.position[1]+Math.sin(pitch),pose.position[2]+Math.cos(marine.yaw)*Math.cos(pitch)];}
+   if(mode==='tps'){const d=pose.position.map((v,i)=>v-pose.target[i]);const r=moveBody(pose.target,d,deck.obstacles,{radius:.1,height:.2});pose.position=r.position;}
+   return pose;
+  },
   step(input,dt){
+   clockSec+=dt;
    const spec=POSTURE_SPECS[posture];
    network=tickColonyPortals(network,dt);
    const deck=currentDeck();
@@ -70,11 +181,27 @@ export function createSilentColonySixSectorSession(checkpoint=null){
    const r=moveBody([marine.x,marine.y,marine.z],[next.x-marine.x,next.y-marine.y,next.z-marine.z],deck.obstacles,{radius:.32,height:spec.height});
    marine={...next,x:r.position[0],y:r.position[1],z:r.position[2],vy:r.blocked[1]?0:next.vy,grounded:r.grounded||next.grounded};
    const sector=sixSectorOf(marine.x,marine.z);
+   const torchStep=stepTorch(gear,gear.torchOn,dt,{empInterference:environment.empInterference});
+   gear=torchStep.gear;
+   const envStep=stepHostileEnvironment(environment,gear,dt,{sheltered:sector!=='S1'&&sector!=='S6'});
+   gear=envStep.gear;
    const noisy=posture==='standing'&&Boolean(input.sprint)&&(Math.abs(input.forward)+Math.abs(input.side)>0);
-   const visible=sector==='S5'&&operation.world.contact.health>0&&roomLighting(network,'S5')!=='dark';
+   const s5Lit=roomLighting(network,'S5')!=='dark'||gear.torchOn;
+   const visible=sector==='S5'&&operation.world.contact.health>0&&s5Lit;
    creature=stepCreature(creature,dt,{visibleTarget:visible?[marine.x,marine.y,marine.z]:null,audibleTarget:noisy?[marine.x,marine.y,marine.z]:null,nearTarget:visible&&Math.hypot(marine.x-7,marine.z-7)<3});
-   tension=tensionStep(tension,dt,{encounter:creature.mode==='pursue'||creature.mode==='engage',safe:sector==='S1'||sector==='S6'});
+   stalker=stepAdaptiveXenomorph(stalker,dt,{visibleTarget:visible?[marine.x,marine.y,marine.z]:null,audibleTarget:noisy?[marine.x,marine.y,marine.z]:null,nearTarget:visible&&Math.hypot(marine.x-7,marine.z-7)<3,ventAvailable:true});
+   stalkerPos=[7+Math.sin(clockSec*0.7)*1.8,0,6.5+Math.cos(clockSec*0.5)*1.5];
+   tension=tensionStep(tension,dt,{encounter:creature.mode==='pursue'||creature.mode==='engage'||stalker.mode==='ambush_strike',safe:sector==='S1'||sector==='S6'});
    return this.state;
+  },
+  useNearestTerminal(){
+   for(const t of SIX_TERMINALS){
+    if(Math.hypot(marine.x-t.x,marine.z-t.z)<=1.8){
+     const ok=this.useTerminal(t.id);
+     return {ok,terminalId:t.id};
+    }
+   }
+   return {ok:false,terminalId:null};
   },
   useTerminal(id){
    const t=SIX_TERMINALS.find(x=>x.id===id);
@@ -89,10 +216,14 @@ export function createSilentColonySixSectorSession(checkpoint=null){
   attack(){
    if(operation.world.phase!=='surface'||operation.world.contact.health<=0||operation.world.mission.objectives[0].status!=='complete')return false;
    if(sixSectorOf(marine.x,marine.z)!=='S5'||Math.hypot(marine.x-7,marine.z-7)>3.5)return false;
+   const shot=consumeAmmo(gear,4);
+   if(!shot.fired)return false;
+   gear=shot.gear;
    operation=engage(operation);
    return true;
   },
-  checkpoint(){return {version:2,operation:saveScenario(operation),marine:{...marine},posture,adminLogRead,network:structuredClone(network),creature:structuredClone(creature),tension};}
+  checkpoint(){return {version:2,operation:saveScenario(operation),marine:{...marine},posture,mode,pitch,adminLogRead,network:structuredClone(network),creature:structuredClone(creature),stalker:structuredClone(stalker),gear:structuredClone(gear),environment:structuredClone(environment),tension};}
  };
 }
+
 
