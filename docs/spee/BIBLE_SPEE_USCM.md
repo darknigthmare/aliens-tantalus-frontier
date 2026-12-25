@@ -151,3 +151,7 @@ Sous-lots LORE-04; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V72 — Technologies humaines et extraterrestres 1:1
 - [12 sous-lots technologies et contrats](SPEE_USCM_V72_TECHNOLOGIES_1TO1.md)
 Sous-lots LORE-06; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
+
+## Addendum V73 — Props, mobilier et accessoires 1:1
+- [12 sous-lots props et contrats](SPEE_USCM_V73_PROPS_1TO1.md)
+Sous-lots LORE-07; candidats à vérifier, pas manquants confirmés. Aucun asset ni runtime produit.
