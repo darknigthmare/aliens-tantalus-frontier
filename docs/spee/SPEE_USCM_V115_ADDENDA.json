@@ -1,0 +1,1710 @@
+{
+  "schema": "spee.addenda.v1",
+  "baseRegistryBlob": "fdeb65da4f7950883a2768847b04f1b7b8db5d26",
+  "baseCount": 461,
+  "addendaCount": 163,
+  "notice": "Proposed family-level mappings, not exact dependencies or independent tasks; source files contain grouped prompts. No runtime assessment.",
+  "entries": [
+    {
+      "id": "V101-01",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-02",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-03",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-04",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-05",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-06",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "V101-07",
+      "source": "SPEE_USCM_V101_IDENTITE_CAMPAGNE_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "D01",
+        "D02",
+        "F02",
+        "G01",
+        "G02",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-01",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-02",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-03",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-04",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-05",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-06",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-07",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-08",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-09",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-10",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-11",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CB102-12",
+      "source": "SPEE_USCM_V102_CITYBUILDER.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-09",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-01",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-02",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-03",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-04",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-05",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-06",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-07",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-08",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-09",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-10",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-11",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ARCH103-12",
+      "source": "SPEE_USCM_V103_ARCHITECTURE_1TO1.md",
+      "proposedParentCandidates": [
+        "LOC74-01",
+        "GP84-09"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-01",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-02",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-03",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-04",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-05",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-06",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-07",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-08",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-09",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-10",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-11",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "POP104-12",
+      "source": "SPEE_USCM_V104_POPULATION.md",
+      "proposedParentCandidates": [
+        "CHR75-11",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-01",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-02",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-03",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-04",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-05",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-06",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-07",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-08",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-09",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-10",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-11",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "IND105-12",
+      "source": "SPEE_USCM_V105_INDUSTRIE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "VEH70-07",
+        "PRP73-06"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-01",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-02",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-03",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-04",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-05",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-06",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-07",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-08",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-09",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-10",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-11",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TER106-12",
+      "source": "SPEE_USCM_V106_TERRAFORMAGE.md",
+      "proposedParentCandidates": [
+        "TEC72-05",
+        "G01",
+        "G02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-01",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-02",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-03",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-04",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-05",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-06",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-07",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-08",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-09",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-10",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-11",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "ADM107-12",
+      "source": "SPEE_USCM_V107_ADMINISTRATION.md",
+      "proposedParentCandidates": [
+        "FAC76-01",
+        "G01",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-01",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-02",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-03",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-04",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-05",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-06",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-07",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-08",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-09",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-10",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-11",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "DEF108-12",
+      "source": "SPEE_USCM_V108_DEFENSE_CRISES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "F02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-01",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-02",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-03",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-04",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-05",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-06",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-07",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-08",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-09",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-10",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-11",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "TRD109-12",
+      "source": "SPEE_USCM_V109_COMMERCE.md",
+      "proposedParentCandidates": [
+        "FAC76-06",
+        "SHP69-03",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-01",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-02",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-03",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-04",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-05",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-06",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-07",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-08",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-09",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-10",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-11",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "MCL110-12",
+      "source": "SPEE_USCM_V110_MULTICOLONIES.md",
+      "proposedParentCandidates": [
+        "G01",
+        "G02",
+        "GP84-10"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-01",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-02",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-03",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-04",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-05",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-06",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-07",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-08",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-09",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-10",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-11",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "FLT111-12",
+      "source": "SPEE_USCM_V111_FLOTTES.md",
+      "proposedParentCandidates": [
+        "D01",
+        "D02",
+        "M01"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-01",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-02",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-03",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-04",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-05",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-06",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-07",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-08",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-09",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-10",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-11",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "EXP112-12",
+      "source": "SPEE_USCM_V112_EXPANSION_GALACTIQUE.md",
+      "proposedParentCandidates": [
+        "G01",
+        "M01",
+        "GP84-02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-01",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-02",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-03",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-04",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-05",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-06",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-07",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-08",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-09",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-10",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-11",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "CAM113-12",
+      "source": "SPEE_USCM_V113_CAMPAGNE_PROLOGUE.md",
+      "proposedParentCandidates": [
+        "A02",
+        "M01",
+        "F01",
+        "J02"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-01",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-02",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-03",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-04",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-05",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-06",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-07",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-08",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-09",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-10",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-11",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "id": "WAR114-12",
+      "source": "SPEE_USCM_V114_GUERRE_DYNAMIQUE.md",
+      "proposedParentCandidates": [
+        "F02",
+        "G01",
+        "M01",
+        "GP84-07"
+      ],
+      "status": "UNASSESSED"
+    }
+  ]
+}
