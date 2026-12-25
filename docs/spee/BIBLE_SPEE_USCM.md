@@ -237,3 +237,7 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 - [Lot 4 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT4.md)
 - [Lot 5 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT5.md)
 120 IDs uniques, missions V68–77 conservées, rattachements V79 proposés. 401 fiches techniques/LORE cumulées; aucune production ni test exécuté.
+
+## Addendum V93 — Recherche documentaire par œuvre
+- [12 prompts MED80 approfondis](SPEE_USCM_V93_PROMPTS_RECHERCHE.md)
+413 fiches cumulées; critères par média et registre privé. Aucun corpus nouvellement inspecté ni runtime/test exécuté.
