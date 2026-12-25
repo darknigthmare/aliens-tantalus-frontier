@@ -175,3 +175,7 @@ Sous-lots LORE-11; 120 sous-lots documentaires V68–V77 à consolider. Aucun as
 ## Addendum V78 — Registre consolidé LORE
 - [120 sous-lots vérifiés et rattachements](SPEE_USCM_V78_REGISTRE_LORE.md)
 120 IDs uniques extraits des dix annexes; dépendances exécutables et doublons fonctionnels à vérifier V79. Aucun runtime ni test exécuté.
+
+## Addendum V79 — Raccordement technique LORE
+- [120 sous-lots, prérequis et responsabilités](SPEE_USCM_V79_DEPENDANCES_LORE.md)
+Identifiants techniques vérifiés; dépendances proposées par famille, non graphe complet. Aucun runtime ni test exécuté.
