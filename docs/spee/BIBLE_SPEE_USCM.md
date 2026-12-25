@@ -241,3 +241,7 @@ Missions V67 conservées, 12 annexes métier accessibles; parents de coordinatio
 ## Addendum V93 — Recherche documentaire par œuvre
 - [12 prompts MED80 approfondis](SPEE_USCM_V93_PROMPTS_RECHERCHE.md)
 413 fiches cumulées; critères par média et registre privé. Aucun corpus nouvellement inspecté ni runtime/test exécuté.
+
+## Addendum V94 — Contrats 2D par identité
+- [12 contrats 2D82 approfondis](SPEE_USCM_V94_CONTRATS_2D.md)
+425 fiches cumulées; contrats et tests spécifiques, instanciation par identité après audit. Aucun asset ni test produit.
