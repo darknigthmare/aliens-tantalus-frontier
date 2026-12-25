@@ -179,3 +179,7 @@ Sous-lots LORE-11; 120 sous-lots documentaires V68–V77 à consolider. Aucun as
 ## Addendum V79 — Raccordement technique LORE
 - [120 sous-lots, prérequis et responsabilités](SPEE_USCM_V79_DEPENDANCES_LORE.md)
 Identifiants techniques vérifiés; dépendances proposées par famille, non graphe complet. Aucun runtime ni test exécuté.
+
+## Addendum V80 — Couverture par œuvre et média
+- [Audit de métadonnées et 12 lots de recherche](SPEE_USCM_V80_COUVERTURE_MEDIAS.md)
+Libellés non normalisés; aucune exhaustivité ni absence runtime déduite. Sous-lots LORE-12 proposés.
