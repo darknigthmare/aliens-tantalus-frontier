@@ -183,3 +183,7 @@ Identifiants techniques vérifiés; dépendances proposées par famille, non gra
 ## Addendum V80 — Couverture par œuvre et média
 - [Audit de métadonnées et 12 lots de recherche](SPEE_USCM_V80_COUVERTURE_MEDIAS.md)
 Libellés non normalisés; aucune exhaustivité ni absence runtime déduite. Sous-lots LORE-12 proposés.
+
+## Addendum V81 — Inventaire physique réel
+- [Snapshot Git, comptages et matrice de qualification](SPEE_USCM_V81_INVENTAIRE_REEL.md)
+Audit statique par extension; aucun manquant individuel confirmé ni test exécuté.
