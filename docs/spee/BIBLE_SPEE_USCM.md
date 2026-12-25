@@ -229,3 +229,11 @@ Versionnage SPEE proposé indépendant du jeu historique; tickets repères non e
 ## Addendum V91 — Prompts parents LORE
 - [12 prompts parents et critères spécifiques](SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md)
 Missions V67 conservées, 12 annexes métier accessibles; parents de coordination, pas nouvelles tâches indépendantes. Aucun runtime ni test exécuté.
+
+## Addendum V92 — 120 prompts spécialisés LORE
+- [Lot 1 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT1.md)
+- [Lot 2 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT2.md)
+- [Lot 3 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT3.md)
+- [Lot 4 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT4.md)
+- [Lot 5 — 24 prompts](SPEE_USCM_V92_PROMPTS_LORE_LOT5.md)
+120 IDs uniques, missions V68–77 conservées, rattachements V79 proposés. 401 fiches techniques/LORE cumulées; aucune production ni test exécuté.
