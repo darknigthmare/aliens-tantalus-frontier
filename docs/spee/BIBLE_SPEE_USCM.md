@@ -265,3 +265,7 @@ Le SPEE est un jeu distinct accessible depuis un lanceur commun, avec titre prop
 
 ## Addendum V102 — USCM : THE PERPETUAL CONQUEST
 Titre retenu par utilisateur, remplace Frontier Command (nom de travail V101). [City builder approfondi](SPEE_USCM_V102_CITYBUILDER.md) : catalogue initial, progression, chantiers, population, économie, réseaux, console RTS et 12 addenda de prompts. Aucun runtime ni test exécuté.
+
+## Addendum V103 — Architecture coloniale 1:1
+- [Catalogue Hadley's Hope et contrats architecturaux](SPEE_USCM_V103_ARCHITECTURE_1TO1.md)
+30 entrées locales de recherche, sources RPG/scénarios distinctes, géométrie attestée séparée des extensions originales. 12 addenda de prompts; aucun asset ni test produit.
