@@ -159,3 +159,7 @@ Sous-lots LORE-07; candidats à vérifier, pas manquants confirmés. Aucun asset
 ## Addendum V74 — Lieux, planètes et architectures 1:1
 - [12 sous-lots lieux et contrats spatiaux](SPEE_USCM_V74_LIEUX_1TO1.md)
 121 notices candidates, non manquants confirmés. Sous-lots LORE-03; aucun asset ni runtime produit.
+
+## Addendum V75 — Personnages et synthétiques 1:1
+- [12 sous-lots personnages et contrats](SPEE_USCM_V75_PERSONNAGES_1TO1.md)
+95 notices personnages et 65 synthétiques candidates, non manquants confirmés. Sous-lots LORE-09; aucun asset ni runtime produit.
