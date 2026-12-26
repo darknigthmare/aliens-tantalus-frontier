@@ -738,7 +738,7 @@ Le projet référence déjà une « Ruche expérimentale du Tantalus » (`hive-m
 3. **CIN-60 « Dernier départ »** : le M577 quitte le complexe sous la pluie avec les derniers ouvriers.
 4. Course APC **[PARTIEL] V188** : `act5-last-run`, M577 et deux remorques attelées (§5.11).
 5. Point médian **[PARTIEL] V188** : le pont cède sous les deux remorques ; lâcher celle du fret ou celle des colons en retard, en conduisant.
-6. Poursuite de Reine **[PARTIEL] V188** : `act5-depot-queen`, la Reine du dépôt poursuit le convoi ; sprite à produire (substitut Canvas).
+6. Poursuite de Reine **[PARTIEL] V188** : `act5-depot-queen`, la Reine du dépôt poursuit le convoi ; image existante de la Reine, vérifiée en jeu le 2026-12-26.
 7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2). **[PARTIEL] V188 (2026-11-28)** : siège jouable, évacuation jouable sur la ligne « Céder » (§56.22).
 8. Si la colonie est protégée : face-à-face au quai avec l'équipe de récupération. Le joueur ne gagne pas en tirant : il gagne si le dossier est assez solide pour que les commandos reçoivent l'ordre de se retirer (ou si l'ICC est saisie via Asphodèle, §7). **[PARTIEL] V188 (spec 010, 2026-11-22)** : avec *Tenir la colonie*, ce face-à-face est une audience sans tir avec la Directrice Halloran, par la liaison QZ du quai (§5.11, « Audience au quai »).
 
@@ -5953,6 +5953,8 @@ Vérification : `scripts/verify-body-posture-v188.mjs`.
 - **Traversée** : Ilan Varga a un visage et un corps, caché derrière une caisse puis au travail. Une alerte de pont allume les gyrophares et l'alarme. L'équipage parle des jours dormis à 30, 120 et 365 jours (§13.6) **[PROPOSÉ]**.
 - **Bioforge** : Inez Harlow et BISHOP-9 observent depuis la galerie ; les cuves montrent la créature en file ; sas, douche et incinérateur s'entendent.
 - **Face-à-face** : BISHOP-9 et Inez montrent leur propre visage.
+- **Bioforge** : cellule purgée, l'opérateur monte par les échelles jusqu'à la galerie d'observation et parle à Inez Harlow et BISHOP-9. Sur petit écran, la caméra se rapproche.
+- **Contrats pendant les trajets** : une demande devient pressante, est annoncée au réveil et rapporte plus une fois ; ignorée, une autre équipe la prend. Valeurs **[PROPOSÉ]**.
 - **M577** : en mission, le véhicule est l'image de profil déjà utilisée dans les séquences de l'Acte V, à l'échelle, avec ses roues qui tournent. Échelle inchangée, 8,8 m **[À VÉRIFIER]**.
 - **Écrans** : un seul filtre (`src/player-wording-v188.js`) retire les notes de fabrication de tout texte affiché, en français et en anglais ; les données gardent leurs mentions d'origine. Le registre de production est devenu « Opérations spéciales ». Les galeries de références restent dans le mode développeur.
 

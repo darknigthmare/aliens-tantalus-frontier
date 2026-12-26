@@ -15,6 +15,7 @@ import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, completeWakeAboa
 import { deliverTravelMessagesV188, travelMessagesListV188, normalizeTravelMessagesV188 } from '../src/travel-messages-v188.js';
 import { VOYAGE_STOWAWAY_QUEST_V188, VOYAGE_STOWAWAY_ID_V188, VOYAGE_STOWAWAY_NPC_V188, stowawayAboardV188, voyageStowawayV188 } from '../src/voyage-stowaway-v188.js';
 import { crewQuestActionsV188, acceptCrewQuestV188, crewQuestStepV188, answerCrewQuestStepV188, crewQuestDoneV188, crewQuestsSnapshotV188, crewQuestNotesV188 } from '../src/crew-quests-v188.js';
+import { driftContractsV188, pressingContractsV188, pressingReportLinesV188, applyPressingContractResultV188, pressingMarkV188 } from '../src/contract-drift-v188.js';
 import { withHubVoyageV188 } from '../src/hub-voyage-v188.js';
 import { bindChartInputV188, createChartViewV188 } from '../src/star-map-view-v188.js';
 import { buildDevCatalogV188 } from '../devtools/dev-catalog-v188.js';
@@ -168,4 +169,23 @@ test('dev launcher: the stowaway aboard and ashore, and the landing sites, throu
     assert.equal(save.voyageV188.landingSites[campaignId], site, id); assert.equal(save.strategy.plannedCampaignId, campaignId);
     assert.ok(session.injections.includes('landing-site-chosen'));
   }
+});
+
+// —— T025: local contracts during a trip ——
+test('T025: a trip makes an available local contract pressing, once per jump; answering it pays once', () => {
+  const save = ready(), arrive = (jumps, days) => { save.voyageV188 = normalizeVoyageV188({ ...save.voyageV188, jumps, lastArrival: { jumpAt: 1, originId: COCYTE, destinationId: NACRE, departDay: 1, arriveDay: 1 + days, days, ly: 7, kind: 'sector' } }); return driftContractsV188(save); };
+  assert.equal(arrive(1, 11), false, 'no local contract is open before C1');
+  save.galaxy.completedCampaignIds.push('colony-c1');
+  assert.equal(arrive(2, 1), false, 'a transfer inside a system changes nothing');
+  assert.equal(arrive(3, 11), true); assert.equal(driftContractsV188(save), false, 'once per arrival');
+  const [id] = pressingContractsV188(save); assert.ok(id); assert.equal(pressingContractsV188(save).length, 1);
+  assert.match(pressingReportLinesV188(save, 'fr')[0], /Demande pressante/); assert.match(pressingReportLinesV188(save, 'en')[0], /Pressing request/);
+  assert.doesNotMatch(pressingReportLinesV188(save, 'en')[0], /PURGE DU|RONDE|SCELLER/); assert.ok(pressingMarkV188(save, id, 'fr'));
+  assert.deepEqual(pressingContractsV188(migrateSave(JSON.parse(JSON.stringify(save)), 1)), [id], 'kept by the save');
+  const stability = save.galaxy.worldState[COCYTE].stability = 40;
+  assert.equal(applyPressingContractResultV188(save, { success: false, campaignId: id }), null);
+  assert.ok(applyPressingContractResultV188(save, { success: true, campaignId: id })); assert.ok(save.galaxy.worldState[COCYTE].stability > stability);
+  assert.equal(applyPressingContractResultV188(save, { success: true, campaignId: id }), null, 'paid once');
+  assert.equal(arrive(4, 20), true); const second = pressingContractsV188(save); assert.ok(second.length >= 1);
+  assert.equal(arrive(5, 11), true); assert.ok(pressingReportLinesV188(save, 'fr').some(line => /autre équipe/.test(line))); assert.ok(!pressingContractsV188(save).some(key => second.includes(key)));
 });

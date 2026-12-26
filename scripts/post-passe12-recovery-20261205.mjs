@@ -1814,3 +1814,35 @@ recovery.push([CONTROL_ARCH_SUCCESSORS_20270102, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY CONTROL_ARCH_SUCCESSORS_20270102
+// BEGIN POST-PASSE-12 RECOVERY CONTROL_ARCH_SUCCESSORS_20270103
+import { CONTROL_ARCH_SUCCESSORS_20270103 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([CONTROL_ARCH_SUCCESSORS_20270103, {
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "41c20a9af9e1bf4aab32c4686117a9ece37cfd7b53f9d38097c30b6fbd623db6": [[0, 79121], "6. Poursuite de Reine **[PARTIEL] V188** : `act5-depot-queen`, la Reine du dépôt poursuit le convoi ; sprite à produire (substitut Canvas).\n", [79287, 752489], [752857, 753384]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes');\n", [20688, 49061]]
+  },
+  "scripts/verify-bioforge-lab-v188.mjs": {
+    "955fd2249135be38ace0829b428455a3984722c938f71854a686d5d14dd2ad23": [[0, 36404]]
+  },
+  "specs/013-bioforge/spec.md": {
+    "d8dafe6d9759641fe4b873f5258b729e793f5ea5fdf4dbdbb7d2dd4a188d6f88": [[0, 2569], "- **FR-003 Passerelles.** Les passerelles et échelles de la cellule sont dessinées ; elles sont signalées comme réservées aux spécimens (l'opérateur n'escalade pas).\n", [2831, 8134]]
+  },
+  "specs/013-bioforge/tasks.md": {
+    "cfc35b7d521f4a0bd34746d252f914c6414bf08bd071bed93c10273e873e36e7": [[0, 2091], "- [ ] T102 Galerie d'observation praticable : exige d'agrandir le monde (validateurs V87 et V132 bornés à 2880 px) et une migration de sauvegarde.\n", [2317, 3708], "- [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.\n", [3896, 4056], "- [ ] T107 Escalade des échelles par l'opérateur (les passerelles restent réservées aux spécimens).\n"]
+  },
+  "specs/015-voyage-interstellaire/tasks.md": {
+    "cf8bbdc47461126e8a4522fe50802c5332a8eaf5c8bb9514ea9ae34a427d8395": [[0, 6962], "- [ ] T025 **Contrats** : la simulation existante ne fait pas évoluer de contrats ; le résumé d'arrivée rapporte infestation, stabilité, alertes et routes ouvertes.\n", [7289, 8399]]
+  },
+  "src/app.js": {
+    "48d2f9a771dabd2adb4fb256a88c1286a8832905accd5b8a6d57b455244244c0": [[0, 104], [198, 126570], "  list(snapshot.contracts.map(row => ({ ...row, done: row.count > 0 })), row => ` · ×${row.count}`);\n", [126723, 136202], "const SCREEN_PAIRS_V188 = [['APPARENCE', 'APPEARANCE'], ['ALERTE DE PONT · CONFINEMENT', 'DECK ALERT · CONTAINMENT'], ...[1, 2, 3, 4, 5].map(n => [`ALERTE · PONT ${n}`, `ALERT · DECK ${n}`]), ...Array.from({ length: 12 }, (_, i) => [`COÛT ACTIF UNITAIRE ${i + 1}/12`, `UNIT ACTIVE COST ${i + 1}/12`]), ...Array.from({ length: 12 }, (_, i) => [`MAX SIMULTANÉ ${i + 1}/12`, `MAX SIMULTANEOUS ${i + 1}/12`]), ['BUDGET ACTIF 12', 'ACTIVE BUDGET 12'], ['ACCESSIBLE À BORD', 'ON BOARD'], ['Le vaisseau et ses annexes : infirmerie, armurerie, serre, quartiers, ateliers et hangar.', 'The ship and her annexes: infirmary, armoury, greenhouse, quarters, workshops and hangar.'], ['Laboratoire de simulation à bord : choisissez une créature et son nombre, imprimez, combattez, purgez.', 'Shipboard simulation laboratory: pick a creature and its number, print, fight, purge.'], ['ARGOS // INITIALISATION', 'ARGOS // INITIALISING'], ['INDISPONIBLE', 'UNAVAILABLE'], ['JOUABLES', 'PLAYABLE'], ['Opération indisponible.', 'Operation unavailable.'], ['OPÉRATIONS', 'OPERATIONS'], ['USS TANTALUS // DOSSIERS SPÉCIAUX', 'USS TANTALUS // SPECIAL FILES'], ['Opérations spéciales', 'Special operations'], ['Missions hors campagne et services de bord. Une seule opération peut être engagée à la fois.', 'Missions outside the campaign and shipboard services. Only one operation can be under way at a time.'], ['SAUVEGARDE // ACCESSIBILITÉ', 'SAVE // ACCESSIBILITY']];\n", [138643, 163175], "      .map(row => ({ id: row.entry.id, label: nameOf(row.entry).replace(/^(ASPHODÈLE|CONTRAT|CONTRACT) · /, '') }));\n", [163350, 345091], [345257, 351645], [351694, 459727]]
+  },
+  "src/bioforge-lab-runtime-v188.js": {
+    "5b79dd3ec9b1397113cbea25e71a3f63bfee481ea170ec67c0decfbb7a23bcbb": [[0, 1358], "  BIOFORGE_EXIT_DECON_SECONDS_V188, BIOFORGE_LAB_PHASE_LABELS_V188\n", [1460, 1619], "  drawBioforgeLabCaptionV188, stepBioforgeLabAmbienceV188, BIOFORGE_LAB_FOREGROUND_ALPHA_V188\n", [1738, 1778], [1845, 2305], [3498, 16495], [19648, 19872], [20623, 20660], [21216, 22929], [23280, 26350], "        egress: mode === 'egress', vfx: this.bioforgeLabVfxV188,\n", [26456, 26584], [27652, 31389], "            ? 'PURGE CONFIRMÉE · D : REJOINDRE LE SAS DE SORTIE' : 'PURGE CONFIRMÉE · TERMINAL : RETOUR AU HUB';\n", [31603, 31678], [31887, 33617]]
+  },
+  "sw.js": {
+    "d94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes';\n", [702, 39949], [39982, 77049]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY CONTROL_ARCH_SUCCESSORS_20270103

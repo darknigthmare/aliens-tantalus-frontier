@@ -16,12 +16,13 @@ import {
   BIOFORGE_ENTRY_MIST_SECONDS_V188, createBioforgeExitDeconV188, stepBioforgeExitDeconV188, isInsideBioforgeExitBoothV188,
   resolveBioforgeLabInteractionV188, getBioforgeTankDisplayV188, getBioforgeAdmissionBoardV188, getBioforgeLabZoneV188,
   buildBioforgeColdStorageReportV188, buildBioforgeAnalysisReportV188, buildBioforgeIncineratorReportV188, bioforgeCarePolicyLinesV188,
-  BIOFORGE_EXIT_DECON_SECONDS_V188, BIOFORGE_LAB_PHASE_LABELS_V188
+  BIOFORGE_EXIT_DECON_SECONDS_V188, BIOFORGE_LAB_PHASE_LABELS_V188, BIOFORGE_OBSERVATION_GALLERY_V188
 } from './bioforge-lab-layout-v188.js';
 import {
   createBioforgeLabVfxV188, drawBioforgeLabBackV188, drawBioforgeLabPartitionsV188, drawBioforgeLabFrontV188,
-  drawBioforgeLabCaptionV188, stepBioforgeLabAmbienceV188, BIOFORGE_LAB_FOREGROUND_ALPHA_V188
+  drawBioforgeLabCaptionV188, stepBioforgeLabAmbienceV188, BIOFORGE_LAB_FOREGROUND_ALPHA_V188, BIOFORGE_OBSERVERS_V188
 } from './bioforge-lab-render-v188.js';
+import { readPlayerControlsV124 } from './player-control-v124.js';
 import { restoreBioforgePlayerPhysicalV87 } from './bioforge-physical-state-v87.js';
 
 export const BIOFORGE_AMBULATORY_KEYS_V188 = Object.freeze(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyE']);
@@ -30,6 +31,19 @@ export const BIOFORGE_LAB_CAPTION_SECONDS_V188 = 4;
 const MOVE_KEYS = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight']);
 const PHASE_LABELS_V188 = BIOFORGE_LAB_PHASE_LABELS_V188;
 const VIEW_W = 1280;
+// The way up after a purge: the gallery floor behind its glass and the ladder that reaches it from the right catwalk.
+const G = BIOFORGE_OBSERVATION_GALLERY_V188;
+export const BIOFORGE_GALLERY_FLOOR_V188 = Object.freeze({ id: 'gallery-floor', x: G.x, y: G.y + G.h, w: G.w, h: 10, roomId: 'containment-arena', oneWay: true, galleryV188: true });
+export const BIOFORGE_GALLERY_LADDER_V188 = Object.freeze({ id: 'gallery-ladder', x: 2130, top: G.y + G.h, bottom: 470, w: 52, roomId: 'containment-arena', galleryV188: true });
+export const BIOFORGE_CLIMB_SPEED_V188 = 150;
+export const BIOFORGE_OBSERVER_TALK_V188 = Object.freeze({
+  'crew-09-inez-harlow': Object.freeze({ prompt: 'E : PARLER À INEZ HARLOW', lines: Object.freeze([
+    'INEZ HARLOW : « D’ici, on en apprend plus en dix secondes qu’en dix rapports. »',
+    'INEZ HARLOW : « Il n’a jamais regardé la porte. Il regardait la vitre. Nous. »']) }),
+  'crew-05-bishop-9': Object.freeze({ prompt: 'E : PARLER À BISHOP-9', lines: Object.freeze([
+    'BISHOP-9 : « Vitrage intact, pression stable. Vous pouvez approcher sans risque. »',
+    'BISHOP-9 : « Cellule stérile. Je préfère le vérifier deux fois. »']) })
+});
 
 function labRandom(seed = 188) {
   let value = seed >>> 0 || 1;
@@ -285,12 +299,64 @@ export function withBioforgeContainmentLabV188(Base) {
       }
     }
 
+    /**
+     * T107/T102: once the cell is purged, the operator may climb to the catwalks and on to the observation gallery.
+     * During a trial the ladders stay the specimens' (no shelter above them). Bounds and save fields are unchanged.
+     */
+    bioforgeAccessOpenV188() { return this.bioforgeRootV80?.activeSession?.phase === 'return'; }
+    syncBioforgeGalleryV188() {
+      const open = this.bioforgeAccessOpenV188(), there = this.platforms?.some(entry => entry.galleryV188);
+      if (open === Boolean(there) || !this.platforms || !this.ladders) return open;
+      this.platforms = this.platforms.filter(entry => !entry.galleryV188); this.ladders = this.ladders.filter(entry => !entry.galleryV188);
+      if (open) { this.platforms.push({ ...BIOFORGE_GALLERY_FLOOR_V188 }); this.ladders.push({ ...BIOFORGE_GALLERY_LADDER_V188 }); }
+      return open;
+    }
+    updateBioforgePlayerV80(delta) {
+      const actor = this.player, open = this.syncBioforgeGalleryV188(), feet = actor ? actor.y + actor.h : 0;
+      const input = open && actor?.alive ? readPlayerControlsV124(this, actor, { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', jump: 'Space', fire: 'KeyF' }) : null;
+      const steer = input ? Number(input.down) - Number(input.up) : 0;
+      if (!input || steer || input.direction) this.bioforgeAutoClimbV188 = 0;
+      const direction = steer || this.bioforgeAutoClimbV188 || 0, center = actor ? actor.x + actor.w / 2 : 0;
+      const ladder = input && this.ladders.find(entry => Math.abs(center - entry.x - entry.w / 2) < 34 && feet >= entry.top - 2 && feet <= entry.bottom + 2
+        && (direction >= 0 || feet > entry.top + .01) && (direction <= 0 || feet < entry.bottom - .01));
+      if (ladder && direction) actor.climbing = true;
+      if (actor?.climbing && (!ladder || this.queueJump > 0 || actor.jumpBuffer > 0)) { actor.climbing = false; actor.ladderId = null; }
+      const start = actor ? { x: actor.x, y: actor.y } : null, wasGallery = feet <= BIOFORGE_GALLERY_FLOOR_V188.y + 2;
+      super.updateBioforgePlayerV80(delta);
+      if (!actor) return;
+      if (actor.climbing && ladder) {
+        actor.ladderId = ladder.id; actor.vx = 0; actor.vy = 0; actor.crouching = false;
+        actor.x = start.x + (ladder.x + ladder.w / 2 - actor.w / 2 - start.x) * -Math.expm1(-delta * 12);
+        actor.y = Math.max(ladder.top - actor.h, Math.min(ladder.bottom - actor.h, start.y + direction * BIOFORGE_CLIMB_SPEED_V188 * delta));
+        const reached = actor.y + actor.h; actor.grounded = direction < 0 && reached <= ladder.top || direction > 0 && reached >= ladder.bottom;
+        if (actor.grounded) { actor.climbing = false; actor.ladderId = null; this.bioforgeAutoClimbV188 = 0; }
+      } else if (open && wasGallery) { // the gallery is a closed corridor behind its glass
+        actor.x = Math.max(BIOFORGE_GALLERY_FLOOR_V188.x + 6, Math.min(BIOFORGE_GALLERY_FLOOR_V188.x + BIOFORGE_GALLERY_FLOOR_V188.w - actor.w - 6, actor.x));
+      }
+    }
+    bioforgeInGalleryV188() { return this.bioforgeAccessOpenV188() && Boolean(this.player) && this.player.y + this.player.h <= BIOFORGE_GALLERY_FLOOR_V188.y + 40; }
+
     getBioforgeLabModeV188() {
       if (this.bioforgeAmbulatoryV188) return this.bioforgeAmbulatoryV188;
       return this.running && this.bioforgeRootV80.activeSession?.phase === 'configuration' ? 'session' : null;
     }
 
+    /** E at a ladder climbs or goes down on its own (touch screens and gamepads have no « down » here). */
+    resolveBioforgeLadderV188() {
+      const actor = this.player; if (!actor?.grounded || !this.bioforgeAccessOpenV188()) return null;
+      const center = actor.x + actor.w / 2, feet = actor.y + actor.h;
+      const ladder = this.ladders?.find(entry => Math.abs(center - entry.x - entry.w / 2) < 30 && (Math.abs(feet - entry.top) < 3 || Math.abs(feet - entry.bottom) < 3));
+      if (!ladder) return null;
+      const up = Math.abs(feet - ladder.bottom) < 3;
+      return { id: ladder.id, kind: 'ladder', direction: up ? -1 : 1, x: ladder.x + ladder.w / 2, y: Math.max(90, feet - 150), prompt: up ? 'E : MONTER' : 'E : DESCENDRE' };
+    }
     resolveBioforgeLabPromptV188() {
+      const ladder = this.resolveBioforgeLadderV188(); if (ladder) return ladder;
+      if (this.bioforgeInGalleryV188()) {
+        const center = this.player.x + this.player.w / 2;
+        const near = BIOFORGE_OBSERVERS_V188.map(([crewId, dx]) => ({ crewId, x: BIOFORGE_GALLERY_FLOOR_V188.x + dx, gap: Math.abs(BIOFORGE_GALLERY_FLOOR_V188.x + dx - center) })).sort((a, b) => a.gap - b.gap)[0];
+        return near.gap < 60 ? { id: near.crewId, kind: 'observer', x: near.x, y: 84, prompt: BIOFORGE_OBSERVER_TALK_V188[near.crewId].prompt } : null;
+      }
       const target = resolveBioforgeLabInteractionV188(this.bioforgeLevelV80, this.player,
         { mode: this.getBioforgeLabModeV188(), stage: this.bioforgeTransferStageV80 });
       // A running or finished exit cycle needs no further press.
@@ -325,6 +391,8 @@ export function withBioforgeContainmentLabV188(Base) {
     useBioforgeLabInteractionV188(target) {
       const root = this.bioforgeRootV80;
       let report = null;
+      if (target.kind === 'ladder') { this.bioforgeAutoClimbV188 = target.direction; return true; }
+      if (target.kind === 'observer') { const talk = BIOFORGE_OBSERVER_TALK_V188[target.id], turn = this.bioforgeTalkTurnV188 = (this.bioforgeTalkTurnV188 || 0) + 1; this.setBioforgeLabCaptionV188(talk.lines[turn % talk.lines.length]); return true; }
       if (target.kind === 'cold-storage') report = buildBioforgeColdStorageReportV188(root, this.bioforgeCarePolicyV188 || null);
       else if (target.kind === 'analysis') report = buildBioforgeAnalysisReportV188(root);
       else if (target.kind === 'incinerator') {
@@ -365,11 +433,27 @@ export function withBioforgeContainmentLabV188(Base) {
         stage: this.bioforgeTransferStageV80, time: Number(this.animationTime || 0),
         reducedMotion: Boolean(this.reducedMotion || this.accessibilityRuntime?.reducedMotion),
         tanks: cache.tanks, board: cache.board, policyLine: bioforgeCarePolicyLinesV188(this.bioforgeCarePolicyV188)?.board || null, exitDecon: this.bioforgeExitDeconV188, entryMist: this.bioforgeEntryMistV188,
-        egress: mode === 'egress', vfx: this.bioforgeLabVfxV188,
+        egress: mode === 'egress', inGallery: this.bioforgeInGalleryV188(), vfx: this.bioforgeLabVfxV188,
         prompt: this.running && !this.paused && this.player?.alive ? this.resolveBioforgeLabPromptV188() : null
       };
     }
 
+    /** T105: on a small screen the camera comes closer to the operator; the readouts keep their size. Drawing only. */
+    bioforgeZoomV188() {
+      const shown = Number(this.canvas?.clientWidth) || 0;
+      return shown > 0 && shown < 720 ? Math.min(1.75, Math.max(1, 680 / shown)) : 1;
+    }
+    draw() {
+      const zoom = this.bioforgeZoomV188(), ctx = this.ctx;
+      if (zoom === 1 || !ctx || !this.player) return super.draw();
+      const k = Number(this.canvas.width || 1280) / VIEW_W, view = VIEW_W / zoom, tall = 720 / zoom, { player } = this;
+      const left = Math.max(0, Math.min(VIEW_W - view, player.x + player.w / 2 - Number(this.camera?.x || 0) - view / 2));
+      const top = Math.max(0, Math.min(690 - tall, player.y + player.h - tall * .78));
+      this.bioforgeZoomStateV188 = { zoom, left, top };
+      ctx.save(); ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      ctx.scale(zoom, zoom); ctx.translate(-left * k, -top * k);
+      try { return super.draw(); } finally { ctx.restore(); this.bioforgeZoomStateV188 = null; }
+    }
     drawBioforgeStationsV80(ctx) {
       const view = this.buildBioforgeLabViewV188();
       drawBioforgeLabBackV188(ctx, view);
@@ -435,12 +519,14 @@ export function withBioforgeContainmentLabV188(Base) {
         case 'return':
           return this.getBioforgeAmbulatoryModeV188() === 'egress' || (this.bioforgeAmbulatoryArmedV188 && this.player?.alive
             && this.player.x >= 1300 && !this.bioforgeEgressDoneV188)
-            ? 'PURGE CONFIRMÉE · D : REJOINDRE LE SAS DE SORTIE' : 'PURGE CONFIRMÉE · TERMINAL : RETOUR AU HUB';
+            ? this.player?.x < 2460 ? 'PURGE CONFIRMÉE · D : SAS DE SORTIE · E À L’ÉCHELLE : GALERIE' : 'PURGE CONFIRMÉE · D : REJOINDRE LE SAS DE SORTIE' : 'PURGE CONFIRMÉE · TERMINAL : RETOUR AU HUB';
         default: return null;
       }
     }
 
     drawBioforgeHudV80(ctx) {
+      const state = this.bioforgeZoomStateV188; // back to the screen for everything drawn after the world
+      if (state) { ctx.translate(state.left, state.top); ctx.scale(1 / state.zoom, 1 / state.zoom); }
       const snapshot = this.getBioforgeSnapshotV80();
       // Top right: the reduced terminal occupies the top-left corner of the view.
       const w = 500, x = VIEW_W - w - 18, y = 16;

@@ -9,6 +9,7 @@ import { CHART_SECTORS_V188, CHART_LANDMARKS_V188, CLOSED_ZONES_V188, worldChart
 import { createChartViewV188, fitChartViewV188, sectorChartViewV188, chartToScreenV188, zoomChartViewV188, chartZoomBandV188, bodyOffsetV188, drawStarChartV188,
   drawSystemViewV188, drawOrbitViewV188, drawTitleOrbitV188, drawTitleDiscV188, bindChartInputV188, CHART_ZOOM_LIMITS_V188, VOYAGE_ART_SLOTS_V188 } from './star-map-view-v188.js';
 import { getJumpReadinessV115, getShipWorldIdV116 } from './galaxy-jump-v115.js';
+import { driftContractsV188, pressingReportLinesV188 } from './contract-drift-v188.js';
 import { voyageStateV188, confirmVoyageV188, cancelVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, markArrivalSeenV188, voyageSequenceIdV188,
   wakeEventV188, wakeChoicesV188, resolveWakeChoiceV188, completeWakeAboardV188, bindWakeCrisisV188, jumpGuidanceV188, offChartGuidanceV188, voyageTextV188, voyageRouteLineV188,
   navigatorCommentV188, voyageLogV188, VOYAGE_LOG_HEADING_V188, watchReportV188, worldSectorNameV188, voyageSuppliesCostV188, landingSitesV188, selectedLandingSiteV188,
@@ -222,7 +223,7 @@ export function createVoyageUiV188(deps) {
     const report = watchReportV188(save(), lang(), nameOf);
     if (!report) return null;
     deps.commitCandidate(candidate => markArrivalSeenV188(candidate, 'report'));
-    return openDialog({ slot: 'voyage-watch-report', title: report.heading, text: [...report.lines, ...report.changes].join('\n'),
+    return openDialog({ slot: 'voyage-watch-report', title: report.heading, text: [...report.lines, ...pressingReportLinesV188(save(), lang()), ...report.changes].join('\n'),
       options: [{ id: 'orbit', label: en() ? 'ORBIT VIEW' : 'VUE ORBITALE' }], dismissLabel: en() ? 'CLOSE' : 'FERMER',
       onChoose: () => { if (thenOrbit) setTimeout(openOrbitView, 0); return null; } });
   }
@@ -327,7 +328,7 @@ export function createVoyageUiV188(deps) {
       return play.then(getUp).then(() => { syncHub(); const transit = voyageStateV188(save()).transit;
         if (transit?.phase === 'card') openWakeCard(); else toast(wakeObjective()); return 'wake'; });
     }
-    deps.commitCandidate(candidate => finalizeArrivalV188(candidate, { messages }));
+    deps.commitCandidate(candidate => { const done = finalizeArrivalV188(candidate, { messages }); return driftContractsV188(candidate) || done; });
     const sequence = voyageSequenceIdV188(save(), { alwaysFull: deps.alwaysFull(), first: result.voyage?.sequenceFirst === true });
     const play = lieDown().then(() => skipSequence ? 'skipped' : deps.playCinematic(sequence, tripContext()));
     return play.then(getUp).then(() => { syncHub(); renderTitleOrbit(); openWatchReport(); return 'arrived'; });
@@ -349,7 +350,7 @@ export function createVoyageUiV188(deps) {
   /** Keeps a saved wake coherent after a reload: a deck alert whose crisis is gone lets the trip resume. */
   function reconcile() {
     const data = save(), transit = voyageStateV188(data).transit;
-    if (data.voyageV188?.lastArrival?.before) deps.commitCandidate(candidate => finalizeArrivalV188(candidate));
+    if (data.voyageV188?.lastArrival?.before) deps.commitCandidate(candidate => { const done = finalizeArrivalV188(candidate); return driftContractsV188(candidate) || done; });
     if (transit?.wakeId === 'intruder' && transit.phase === 'aboard' && !(data.hub?.activeCrisis && data.hub.activeCrisis.resolved !== true)) deps.commitCandidate(candidate => completeWakeAboardV188(candidate));
   }
   function syncHub() {

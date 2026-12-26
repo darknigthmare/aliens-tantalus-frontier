@@ -549,3 +549,17 @@ test('integration: composition order, shell, admission and frozen Forge sources'
     assert.equal(Object.hasOwn(AUDIT_DEFERRED_FORGE_SOURCES_V162, path), false, path);
   }
 });
+
+test('T102/T107: after the purge the operator climbs to the observation gallery and back; never during a trial', async () => {
+  const subject = await purgedInCell(), { engine } = subject, feet = () => engine.player.y + engine.player.h;
+  subject.key('keydown', 'KeyD'); simulate(engine, .05); subject.key('keyup', 'KeyD');
+  const climb = (code, seconds) => { subject.key('keydown', code); simulate(engine, seconds); subject.key('keyup', code); simulate(engine, .1); };
+  await walk(subject, 2286 - 21); climb('KeyW', 1.6); assert.equal(Math.round(feet()), 470, 'on the right catwalk'); assert.equal(engine.player.grounded, true);
+  await walk(subject, 2156 - 21); climb('KeyW', 1.8); assert.equal(Math.round(feet()), 274, 'on the gallery floor'); assert.equal(engine.bioforgeInGalleryV188(), true);
+  await walk(subject, 1320 + 262 - 21); assert.equal(engine.resolveBioforgeLabPromptV188().kind, 'observer'); press(subject); assert.match(engine.bioforgeLabCaptionV188.text, /BISHOP-9/);
+  await walk(subject, 2156 - 21); assert.equal(engine.resolveBioforgeLabPromptV188().prompt, 'E : DESCENDRE'); press(subject); simulate(engine, 1.8); assert.equal(Math.round(feet()), 470, 'E alone goes down, for touch screens');
+  engine.canvas.clientWidth = 390; assert.ok(engine.bioforgeZoomV188() > 1.5); engine.draw(); engine.canvas.clientWidth = 1280; assert.equal(engine.bioforgeZoomV188(), 1);
+  await walk(subject, 2380); simulate(engine, .6); assert.equal(Math.round(feet()), 620, 'back on the cell floor');
+  engine.bioforgeRootV80.activeSession.phase = 'combat'; engine.syncBioforgeGalleryV188();
+  assert.equal(engine.platforms.some(entry => entry.galleryV188) || engine.ladders.some(entry => entry.galleryV188), false, 'the way up is closed during a trial');
+});

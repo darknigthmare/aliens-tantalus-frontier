@@ -1370,6 +1370,9 @@ import { PAINTED_RETURNS_BASELINE_20270101, PAINTED_RETURNS_SUCCESSORS_20270101,
 // BEGIN POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270102
 import { CONTROL_ARCH_BASELINE_20270102, CONTROL_ARCH_SUCCESSORS_20270102, reviewedControlArch20270102 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270102
+// BEGIN POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270103
+import { CONTROL_ARCH_BASELINE_20270103, CONTROL_ARCH_SUCCESSORS_20270103, reviewedControlArch20270103 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270103
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3966,3 +3969,33 @@ test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270102 admits exactly it
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270102
+
+// BEGIN POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270103
+test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270103 admits exactly its reviewed bytes', () => {
+  assert.equal(CONTROL_ARCH_BASELINE_20270103, '4e679526f83e22872cf09018356a6edc0268b8a9');
+  assert.deepEqual(Object.keys(CONTROL_ARCH_SUCCESSORS_20270103), ["docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-bioforge-lab-v188.mjs", "specs/013-bioforge/spec.md", "specs/013-bioforge/tasks.md", "specs/015-voyage-interstellaire/tasks.md", "src/app.js", "src/bioforge-lab-runtime-v188.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(CONTROL_ARCH_SUCCESSORS_20270103)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedControlArch20270103(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedControlArch20270103(path, digest), /Broken control\-arch source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270103

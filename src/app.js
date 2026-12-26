@@ -1,4 +1,5 @@
 import { launchHorsDesOmbresV010, HORS_DES_OMBRES_EVENT_V010 } from './hors-des-ombres-launch-v010.js';
+import { pressingMarkV188, applyPressingContractResultV188 } from './contract-drift-v188.js';
 import { sharedGpuAtmosphereV188 } from './gpu-atmosphere-v188.js';
 import { framedExpeditionEntryV188 } from './dlc-voice-v188.js';
 import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV188, COLONY_TIERS_V188, colonyRescuedV188,
@@ -1878,7 +1879,7 @@ function colonyMissionsPanelPartsV188(lang) {
   heading(en ? 'SIDE MISSIONS' : 'ANNEXES');
   list(snapshot.sides, row => (row.giver ? ` · ${row.giver}` : '') + (row.id === 'colony-a-crucible' && snapshot.grue ? ` · ${COLONY_DECISION_TEXT_V188.grue.options[snapshot.grue][lang]}` : ''));
   heading(en ? 'LOCAL CONTRACTS (REPEATABLE)' : 'CONTRATS LOCAUX (REJOUABLES)');
-  list(snapshot.contracts.map(row => ({ ...row, done: row.count > 0 })), row => ` · ×${row.count}`);
+  list(snapshot.contracts.map(row => ({ ...row, done: row.count > 0 })), row => ` · ×${row.count}${pressingMarkV188(saveSystem.data, row.id, lang)}`);
   const hint = document.createElement('p'); hint.className = 'hint'; hint.dataset.colonyEffectsV188 = 'true';
   const walls = snapshot.wallsBonus;
   hint.textContent = `${snapshot.localValidation ? (en ? 'Site levels are validated by local missions.' : 'Les niveaux des chantiers sont validés par les missions locales.') : (en ? 'Until C1, any successful operation on Cocyte validates a level.' : 'Jusqu’à C1, toute opération réussie sur Cocyte valide un niveau.')}`
@@ -1986,7 +1987,13 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-const SCREEN_PAIRS_V188 = [['APPARENCE', 'APPEARANCE'], ['ALERTE DE PONT · CONFINEMENT', 'DECK ALERT · CONTAINMENT'], ...[1, 2, 3, 4, 5].map(n => [`ALERTE · PONT ${n}`, `ALERT · DECK ${n}`]), ...Array.from({ length: 12 }, (_, i) => [`COÛT ACTIF UNITAIRE ${i + 1}/12`, `UNIT ACTIVE COST ${i + 1}/12`]), ...Array.from({ length: 12 }, (_, i) => [`MAX SIMULTANÉ ${i + 1}/12`, `MAX SIMULTANEOUS ${i + 1}/12`]), ['BUDGET ACTIF 12', 'ACTIVE BUDGET 12'], ['ACCESSIBLE À BORD', 'ON BOARD'], ['Le vaisseau et ses annexes : infirmerie, armurerie, serre, quartiers, ateliers et hangar.', 'The ship and her annexes: infirmary, armoury, greenhouse, quarters, workshops and hangar.'], ['Laboratoire de simulation à bord : choisissez une créature et son nombre, imprimez, combattez, purgez.', 'Shipboard simulation laboratory: pick a creature and its number, print, fight, purge.'], ['ARGOS // INITIALISATION', 'ARGOS // INITIALISING'], ['INDISPONIBLE', 'UNAVAILABLE'], ['JOUABLES', 'PLAYABLE'], ['Opération indisponible.', 'Operation unavailable.'], ['OPÉRATIONS', 'OPERATIONS'], ['USS TANTALUS // DOSSIERS SPÉCIAUX', 'USS TANTALUS // SPECIAL FILES'], ['Opérations spéciales', 'Special operations'], ['Missions hors campagne et services de bord. Une seule opération peut être engagée à la fois.', 'Missions outside the campaign and shipboard services. Only one operation can be under way at a time.'], ['SAUVEGARDE // ACCESSIBILITÉ', 'SAVE // ACCESSIBILITY']];
+const SCREEN_PAIRS_V188 = [['E : MONTER', 'E: CLIMB'], ['E : DESCENDRE', 'E: GO DOWN'], ['E : PARLER À INEZ HARLOW', 'E: TALK TO INEZ HARLOW'], ['E : PARLER À BISHOP-9', 'E: TALK TO BISHOP-9'],
+  ['INEZ HARLOW : « D’ici, on en apprend plus en dix secondes qu’en dix rapports. »', 'INEZ HARLOW: “You learn more from here in ten seconds than from ten reports.”'],
+  ['INEZ HARLOW : « Il n’a jamais regardé la porte. Il regardait la vitre. Nous. »', 'INEZ HARLOW: “It never looked at the door. It was looking at the glass. At us.”'],
+  ['BISHOP-9 : « Vitrage intact, pression stable. Vous pouvez approcher sans risque. »', 'BISHOP-9: “Glass intact, pressure stable. You may come closer safely.”'],
+  ['BISHOP-9 : « Cellule stérile. Je préfère le vérifier deux fois. »', 'BISHOP-9: “Cell sterile. I prefer to check twice.”'],
+  ['PURGE CONFIRMÉE · D : SAS DE SORTIE · E À L’ÉCHELLE : GALERIE', 'PURGE CONFIRMED · D: EXIT AIRLOCK · E AT THE LADDER: GALLERY'],
+  ['APPARENCE', 'APPEARANCE'], ['ALERTE DE PONT · CONFINEMENT', 'DECK ALERT · CONTAINMENT'], ...[1, 2, 3, 4, 5].map(n => [`ALERTE · PONT ${n}`, `ALERT · DECK ${n}`]), ...Array.from({ length: 12 }, (_, i) => [`COÛT ACTIF UNITAIRE ${i + 1}/12`, `UNIT ACTIVE COST ${i + 1}/12`]), ...Array.from({ length: 12 }, (_, i) => [`MAX SIMULTANÉ ${i + 1}/12`, `MAX SIMULTANEOUS ${i + 1}/12`]), ['BUDGET ACTIF 12', 'ACTIVE BUDGET 12'], ['ACCESSIBLE À BORD', 'ON BOARD'], ['Le vaisseau et ses annexes : infirmerie, armurerie, serre, quartiers, ateliers et hangar.', 'The ship and her annexes: infirmary, armoury, greenhouse, quarters, workshops and hangar.'], ['Laboratoire de simulation à bord : choisissez une créature et son nombre, imprimez, combattez, purgez.', 'Shipboard simulation laboratory: pick a creature and its number, print, fight, purge.'], ['ARGOS // INITIALISATION', 'ARGOS // INITIALISING'], ['INDISPONIBLE', 'UNAVAILABLE'], ['JOUABLES', 'PLAYABLE'], ['Opération indisponible.', 'Operation unavailable.'], ['OPÉRATIONS', 'OPERATIONS'], ['USS TANTALUS // DOSSIERS SPÉCIAUX', 'USS TANTALUS // SPECIAL FILES'], ['Opérations spéciales', 'Special operations'], ['Missions hors campagne et services de bord. Une seule opération peut être engagée à la fois.', 'Missions outside the campaign and shipboard services. Only one operation can be under way at a time.'], ['SAUVEGARDE // ACCESSIBILITÉ', 'SAVE // ACCESSIBILITY']];
 registerCatalogPairsV188([...SCREEN_PAIRS_V188, ...PLAYER_BRIEF_PAIRS_V188, ...WORK_OUTFIT_PAIRS_V188, ...HIVE_CHAPTER_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: (id, options) => playStoryCinematicV188(id, options), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
@@ -2305,7 +2312,7 @@ function openAsphodeleBoardV188() {
     const lines = rows.filter(row => row.lock).map(row => `${nameOf(row.entry)} : ${asphodeleMissionLockTextV188(row.lock, lang)}`);
     const doneLines = rows.filter(row => row.done && !row.entry.replayableV188).map(row => `${nameOf(row.entry)} : ${asphodeleTextV188('boardDone', lang)}`);
     const options = rows.filter(row => !row.lock && !(row.done && !row.entry.replayableV188))
-      .map(row => ({ id: row.entry.id, label: nameOf(row.entry).replace(/^(ASPHODÈLE|CONTRAT|CONTRACT) · /, '') }));
+      .map(row => ({ id: row.entry.id, label: nameOf(row.entry).replace(/^(ASPHODÈLE|CONTRAT|CONTRACT) · /, '') + pressingMarkV188(saveSystem.data, row.entry.id, lang) }));
     return { text: [relay, ...doneLines, ...lines].join(' · '), options: [...options, { id: 'back', label: en ? 'BACK' : 'RETOUR' }] };
   };
   const home = { text: relay, options: [{ id: 'side', label: en ? 'STATION MISSIONS' : 'MISSIONS DE LA STATION' }, { id: 'contracts', label: en ? 'LOCAL CONTRACTS' : 'CONTRATS LOCAUX' }, close] };
@@ -4843,6 +4850,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   const mireRewardV188 = applyMireArchiveRewardV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 colony lot (bible §6.2): a colony mission pays its colony reward once; a contract validates its own site.
   const colonyMissionV188 = applyColonyMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
+  const pressingPaidV188 = applyPressingContractResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId }, document.documentElement.lang);
   // V188 dedicated colony levels: converts killed in C4 cost Port-Méridien stability [PROPOSÉ]; the C4 decision is unchanged.
   applyColonyLevelResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonyLevelResultV188?.() || null });
   // V188 station levels (owner decision 2026-11-23, S9-2): the first successful S1 records how Grue's salvagers were passed; S4 reads it.
@@ -4891,6 +4899,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   if (colonyMissionV188?.population) toast(document.documentElement.lang === 'en' ? `Port-Méridien: +${colonyMissionV188.population} people for the sites.` : `Port-Méridien : +${colonyMissionV188.population} personnes pour les chantiers.`);
   if (colonyChangeV188?.damaged) toast(document.documentElement.lang === 'en' ? `Port-Méridien: a site lost one functioning level (${colonySiteV188(colonyChangeV188.damaged)}).` : `Port-Méridien : un chantier perd un niveau de fonctionnement (${colonySiteV188(colonyChangeV188.damaged)}).`);
   if (mireRewardV188) toast(mireArchiveRewardTextV188(mireRewardV188, document.documentElement.lang));
+  if (pressingPaidV188) toast(pressingPaidV188);
   if (addedMissionV188?.text) toast(addedMissionV188.text);
   if (asphodeleContractV188) toast(asphodeleContractEffectTextV188(candidate, asphodeleContractV188, document.documentElement.lang === 'en' ? 'en' : 'fr'));
   if (queensChangeV188?.kind === 'contract') toast(document.documentElement.lang === 'en' ? `${world?.name || 'Nacre-7'}: local contract done (${queensCampaignNameV188(operation.campaignId, 'en')} ×${queensChangeV188.count}).` : `${world?.name || 'Nacre-7'} : contrat local accompli (${queensCampaignNameV188(operation.campaignId, 'fr')} ×${queensChangeV188.count}).`);

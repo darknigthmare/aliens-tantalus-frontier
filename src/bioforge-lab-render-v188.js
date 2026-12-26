@@ -126,7 +126,7 @@ function drawPartitions(ctx, view, { lightsOnly = false, structureOnly = false }
 
 function drawCatwalks(ctx, view) {
   for (const platform of view.platforms) {
-    if (platform.floor || !visible(platform.x, platform.w, view)) continue;
+    if (platform.galleryV188 || platform.floor || !visible(platform.x, platform.w, view)) continue;
     rect(ctx, '#2c3532', platform.x, platform.y, platform.w, platform.h);
     ctx.fillStyle = '#151c1a';
     for (let x = platform.x + 4; x < platform.x + platform.w - 4; x += 10) ctx.fillRect(x, platform.y + 5, 5, platform.h - 9);
@@ -149,6 +149,7 @@ function drawCatwalks(ctx, view) {
 }
 
 // Who watches from the gallery (spec 013 T108): Inez Harlow and BISHOP-9, from their own sheets; standing cell of each one.
+export const BIOFORGE_OBSERVERS_V188 = Object.freeze([['crew-09-inez-harlow', 180], ['crew-05-bishop-9', 262]]);
 const OBSERVERS = [['crew-09-inez-harlow', 180, false], ['crew-05-bishop-9', 262, true]], observerSheets = new Map();
 function drawObserver(ctx, crewId, x, floorY, mirrored) {
   const source = getNpcDialoguePortraitV168(crewId)?.source; let image = observerSheets.get(source);
@@ -167,6 +168,10 @@ function drawGallery(ctx, view) {
     ctx.beginPath(); ctx.arc(ox, g.y + g.h - 74, 9, 0, Math.PI * 2); ctx.fill();
     ctx.fillRect(ox - 11, g.y + g.h - 64, 22, 64);
   }
+  if (!view.inGallery) drawGalleryGlass(ctx, g);
+}
+/** Rail, armoured glass and mullions: over the observers, and over the operator who climbed up there. */
+function drawGalleryGlass(ctx, g) {
   rect(ctx, '#2a3633', g.x, g.y + g.h - 26, g.w, 26);
   ctx.save(); ctx.globalAlpha = .22; rect(ctx, '#8fc9c0', g.x, g.y, g.w, g.h);
   ctx.globalAlpha = .12; ctx.fillStyle = '#e6fffa';
@@ -378,6 +383,7 @@ export function drawBioforgeLabPartitionsV188(ctx, view) {
 /** World-space front layer: VFX particles and the interaction prompt. */
 export function drawBioforgeLabFrontV188(ctx, view) {
   if (!ctx || !view?.level) return;
+  if (view.inGallery) drawGalleryGlass(ctx, BIOFORGE_OBSERVATION_GALLERY_V188);
   if (view.vfx) drawVfxParticlesV188(ctx, view.vfx, { x: view.cameraX, y: 0, w: VIEW_W, h: 720 }, { reducedMotion: view.reducedMotion });
   const prompt = view.prompt;
   if (prompt) {
@@ -385,7 +391,7 @@ export function drawBioforgeLabFrontV188(ctx, view) {
     ctx.font = 'bold 12px monospace';
     const width = Math.max(120, (ctx.measureText?.(prompt.prompt)?.width || prompt.prompt.length * 7) + 20);
     const x = Math.max(view.cameraX + 8, Math.min(view.cameraX + VIEW_W - width - 8, prompt.x - width / 2));
-    const y = view.level.world.floorY - 178;
+    const y = prompt.y ?? view.level.world.floorY - 178;
     rect(ctx, 'rgba(4,10,8,.9)', x, y, width, 24); frame(ctx, '#d8bd79', x, y, width, 24, 1);
     label(ctx, prompt.prompt, x + width / 2, y + 16, { size: 12, color: '#f2dfa6', align: 'center', bold: true });
     ctx.restore();

@@ -165,6 +165,9 @@ export function normalizeVoyageV188(raw) {
   }
   state.lastArrival = normalizeArrival(raw.lastArrival);
   state.stowaway = normalizeStowaway(raw.stowaway);
+  // T025: local contracts made pressing by the last trip (contract-drift-v188.js); additive, absent before the first one.
+  if (raw.pressing && typeof raw.pressing === 'object') { const ids = list => (Array.isArray(list) ? list : []).filter(id => typeof id === 'string' && /^(?:colony-l|station-c)-[a-z0-9-]{1,40}$/.test(id)).slice(0, 2);
+    state.pressing = { jump: int(raw.pressing.jump, 0, 1e6), ids: ids(raw.pressing.ids), gone: ids(raw.pressing.gone) }; }
   state.log = (Array.isArray(raw.log) ? raw.log : []).filter(entry => entry && typeof entry === 'object' && ['confirm', 'cancel', 'depart', 'wake', 'choice', 'arrive', 'ration'].includes(entry.kind))
     .map(entry => ({ day: int(entry.day, 1, 1e6, 1), hour: int(entry.hour, 0, 23), kind: entry.kind,
       ...(worldKnown(entry.a) ? { a: entry.a } : {}), ...(worldKnown(entry.b) ? { b: entry.b } : {}),

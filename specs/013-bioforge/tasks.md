@@ -18,11 +18,11 @@
 ## Reste (non livré, à ne pas déclarer terminé)
 
 - [ ] T101 Images définitives des emplacements `bioforge-lab-*` et `liquid-bubble` (dessin Canvas). Les cuves montrent la créature réellement en file (2026-12-26).
-- [ ] T102 Galerie d'observation praticable : exige d'agrandir le monde (validateurs V87 et V132 bornés à 2880 px) et une migration de sauvegarde.
+- [x] T102 Galerie d'observation praticable (2026-12-26) : après la purge, échelle depuis la passerelle droite, sol derrière la vitre, Inez Harlow et BISHOP-9 répondent (E). Le monde garde ses 2 880 px ; aucune migration.
 - [x] T103 Quête `ship-bioforge` « Ce qu'on garde en vie » (décision du 2026-11-23) : débat Inez / BISHOP-9 joué comme face-à-face sans tir (entrée `ship-bioforge-care` de la spec 010), choix de conservation enregistré dans `crewQuestsV188`, protocole affiché au stockage froid et sous la file d'admission, accès narratif à la Bioforge (conservé pour les sauvegardes qui l'ont déjà utilisée). Bible §8.6.
 - [x] T108 Inez et BISHOP-9 visibles dans la galerie d'observation, portraits du débat tirés de leur planche (2026-12-26). Voix : non faites (enregistrement humain).
 - [ ] T109 Effet de jeu du protocole sur les règles de session, s'il est souhaité (question B7) : aujourd'hui texte, loyauté, stress et recherche seulement.
 - [x] T104 Reprise exacte pendant la sortie (PASS3) : rechargement réel `SaveSystem` de la position, des ressources et de la décontamination partielle ou terminée ; franchissement et retour au hub persistés une seule fois (`scripts/verify-bioforge-lab-v188.mjs`, QA `scripts/qa-bioforge-lab-v188.mjs`). Le checkpoint reste additif à `runtimeV81` et ne crédite aucun temps hors ligne ; une fermeture brutale sans événement de cycle de vie peut perdre les dernières 0,5 s. Preuve : `docs/development/BIBLES_CONTINUATION_PASS3_20261202.json`, lot `bioforge-egress` (198 tests Node, 40 contrôles sur le build statique de cette passe).
-- [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.
+- [x] T105 Lisibilité mobile (2026-12-26) : caméra rapprochée jusqu'à ×1,75 sous 720 px d'affichage, bandeaux à leur taille. Vu en émulation Chromium, pas sur un téléphone réel.
 - [x] T106 Son des cycles : sas, douche de sortie, incinérateur (`src/bioforge-lab-sound-v188.js`, synthèse du projet, 2026-12-26). Écoute humaine à faire.
-- [ ] T107 Escalade des échelles par l'opérateur (les passerelles restent réservées aux spécimens).
+- [x] T107 Échelles (2026-12-26) : W/S ou E après la purge ; fermées pendant un essai, où elles restent celles des spécimens.
