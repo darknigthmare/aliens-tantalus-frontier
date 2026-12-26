@@ -33,7 +33,7 @@ export function classifyBranchDiffPaths(paths){
  const speeIsolated=[],legacyReleasePlumbing=[],unexpectedLegacyRuntime=[];
  for(const p of paths){
   if(!p)continue;
-  if(p.startsWith('docs/spee/')||p.startsWith('src/spee/')||p.startsWith('tools/spee-preview/')||p==='.github/workflows/spee-validation.yml'||/^scripts\/(?:verify|audit|generate|export)-spee-/.test(p)){
+  if(p.startsWith('docs/spee/')||p.startsWith('src/spee/')||p.startsWith('tools/spee-preview/')||p==='.github/workflows/spee-validation.yml'||/^scripts\/(?:verify|audit|generate|export|compose)-spee-/.test(p)){
    speeIsolated.push(p);
   }else if(LEGACY_HASH_PINNED_FILES.includes(p)||p==='.gitignore'){
    legacyReleasePlumbing.push(p);

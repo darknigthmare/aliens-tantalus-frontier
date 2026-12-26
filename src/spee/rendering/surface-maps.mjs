@@ -77,7 +77,7 @@ void RE_Direct_Under(const in IncidentLight L,const in vec3 P,const in vec3 N,co
   f=f.replace('#include <opaque_fragment>',`
 ${k.sheen?`{float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.2);outgoingLight+=${k.sheen}*fr*(reflectedLight.indirectDiffuse+reflectedLight.directDiffuse*.5+vec3(.012));}`:''}
 ${k.planar?`if(uPlanarOn>0.&&vUpW>.9){vec2 uv=vP.xy/vP.w;float wet=smoothstep(.44,.66,fb(vec3(vW.xz*.42,2.)));float fr=mix(.05,1.,pow(1.-saturate(dot(normal,normalize(vViewPosition))),4.));vec2 j=(normal-nonPerturbedNormal).xy*.05;vec3 rc=vec3(0.);float bl=mix(.011,.0018,wet);for(int i=0;i<6;i++){float a=float(i)*2.4+h31(vec3(gl_FragCoord.xy,1.))*6.28,q=sqrt((float(i)+.5)/6.)*bl;rc+=min(texture2D(uPlanar,uv+j+vec2(cos(a),sin(a))*q).rgb,vec3(4.));}outgoingLight=mix(outgoingLight,rc/6.,fr*(.22+.6*wet)*uPlanarOn);}`:''}
-if(uCaustic>0.){float up=saturate(vUpW*.6+.4);outgoingLight+=diffuseColor.rgb*vec3(.55,.95,1.)*caust(vW.xz*.22+vW.y*.07,uTime*.55)*up*uCaustic;}
+if(uCaustic>0.){float up=saturate(vUpW*.6+.4);outgoingLight+=(diffuseColor.rgb*2.6+.035)*vec3(.5,.95,1.)*caust(vW.xz*.22+vW.y*.07,uTime*.55)*up*uCaustic;}
 #include <opaque_fragment>`);
   s.fragmentShader=f;
  };
