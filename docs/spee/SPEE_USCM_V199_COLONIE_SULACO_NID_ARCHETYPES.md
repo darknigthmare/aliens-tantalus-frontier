@@ -8,6 +8,7 @@ Aucune fiche n'est déclarée `VERIFIED_1TO1` : cette mention demande une signat
 | Panneau de Hadley's Hope (`hh_sign`) | Nom, population 158 et salut de l'édition spéciale | Cadre, police et proportions interprétés, aucune photo exploitable trouvée |
 | Nid (`hive_wall_a/b`, `hive_arch`, `hive_roof`, `hive_floor`) | Photos de plateau, monsterlegacy.net/2015/02/22/starbeast-aliens/ | Panneaux répétés tous les 2,5 m ; pas encore de colons pris dans la résine |
 | USS Sulaco, salles et équipements (`uss_sulaco`, `sulaco_*`) | Sources citées en tête de `build_ships.py` et `build_sulaco_rooms.py` | VESTA-6 est un autre Conestoga : même matériel, plan de ponts du jeu |
+| Archives du Nostromo et du Sulaco (`authoredShip` dans `site.mjs`, `nostromo_*`, `uscss_nostromo`, `narcissus`) | Images de film et maquettes, sources en tête de `build_ships.py` et `build_sulaco_rooms.py` | Enchaînement des pièces adapté au jeu ; portes communes à la colonie ; plafonds du Nostromo encore génériques ; console de passerelle, casiers, douche, armurerie interprétés faute d'image nette |
 | UD-4L, poste de pilotage et soute (`ud4l_cockpit`, `ud4l_hold`) | Sources citées en tête de `build_ud4l_interior.py` | Écrans fixes ; la soute n'est pas encore visitable à pied |
 | Marines : 15 emplacements, 14 archétypes (`marine-kit.mjs`) | Fiches V142 et V161, photos citées dans `human_field.py` | Tissus sans plis animés |
 | Big Chap, néomorphe, crusher, prédalien | Planches avpcentral.com et monsterlegacy.net | Squelette commun aux autres castes ; néomorphe simplifié |

@@ -177,9 +177,51 @@ function missionHadley(m,seed){
  site.spots=rooms.filter(q=>!street.includes(q.id)&&q.kind!==C&&q.id!=='ops').sort((a,b)=>depth.get(a.id)-depth.get(b.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
  return site;
 }
+// The two ships of the archives, laid out after the films instead of drawn at random.
+Object.assign(PROP_SIZE,{nmess:[2.9,1,2.9],nconsole:[2.5,2.34,.9],nseat:[.78,1.4,.7],floodtall:[1.3,2.6,1.05]});
+function authoredShip(m,seed,{rooms:R,links:L,goals,height,extra}){
+ const rooms=R.map(([id,gx,gz,kind,props=[],o={}])=>({id,gx,gz,kind,props,fit:[],vent:false,...o})),links=L.map(([a,b,gap])=>gap?{a,b,wide:true,gap}:{a,b});
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',height,seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
+ const block=(x,z,w,d,h)=>site.boxes.push({id:'q'+site.boxes.length,min:[x-w/2,0,z-d/2],max:[x+w/2,h,z+d/2],mat:'prop'});
+ const solid=(kind,x,z,yaw=0,room=null)=>{const [w,h,d]=propSize(kind),t=Math.abs(Math.sin(yaw))>.5;site.props.push({kind,x,y:0,z,yaw,room});block(x,z,t?d:w,t?w:d,h);};
+ for(const l of site.lamps)l.flicker=false;site.decor=[];
+ extra(site,{at,block,solid,show:(id,x,z,yaw=0)=>site.decor.push({id,x,z,yaw}),lamp:(x,y,z)=>site.lamps.push({x,y,z,flicker:false,bare:true})});
+ const depth=roomDepths(rooms,links,'pad');
+ site.points=m.objectives.map(o=>{const [id,dx,dz]=goals[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id};});
+ site.spots=rooms.filter(q=>q.id!=='pad'&&q.kind!=='corridor'&&q.id!=='muthur').sort((a,b)=>depth.get(b.id)-depth.get(a.id)).map(q=>({x:q.x+2.6,z:q.z-3,room:q.id,depth:depth.get(q.id)}));return site;
+}
+// Passages: a narrow floor between solid sides.
+const passage=(site,rooms,model,step)=>{site.passages=[];site.corridor={id:model,step};for(const q of rooms){const z=site.links.some(l=>[l.a,l.b].includes(q.id)&&site.rooms.some(r=>r.id!==q.id&&[l.a,l.b].includes(r.id)&&r.gx===q.gx));site.passages.push({x:q.x,z:q.z,axis:z?'z':'x'});
+ for(const s of [-1,1]){const a=s<0?-4.8:1.12,b=s<0?-1.12:4.8;site.boxes.push({id:'c'+site.boxes.length,min:z?[q.x+a,0,q.z-4.8]:[q.x-4.8,0,q.z+a],max:z?[q.x+b,2.6,q.z+4.8]:[q.x+4.8,2.6,q.z+b],mat:'prop'});}const l=site.lamps.find(l=>l.room===q.id);if(l)l.y=2.3;}};
+const N1='nostromo_maze_panel',N2='nostromo_wall_ribbed',C0='corridor';
+const missionNostromo=(m,seed)=>authoredShip(m,seed,{height:2.8,
+ rooms:[['pad',0,0,'cryo',[],{lining:N1}],['a1',0,1,C0],['mess',0,2,'mess',[],{lining:N2}],['a2',-1,2,C0],['muthur',-2,2,'control'],['a3',0,3,C0],['bridge',0,4,'bridge',[],{lining:N2}],['a4',1,2,C0],['ward',2,2,'ward',['medbed',null,'crt','medbed'],{lining:N1}],['a5',2,3,C0],['stores',2,4,'storage',['crate','barrel','shelf','crate'],{lining:N2}],['a6',2,5,C0],['engine',2,6,'engine',['generator',null,'pipes','generator'],{lining:N2}],['a7',1,6,C0],['lock',0,6,'services',['locker','locker',null,null],{lining:N1}],['a8',0,5,C0]],
+ links:[['pad','a1'],['a1','mess'],['mess','a2'],['a2','muthur'],['mess','a3'],['a3','bridge'],['mess','a4'],['a4','ward'],['ward','a5'],['a5','stores'],['stores','a6'],['a6','engine'],['engine','a7'],['a7','lock'],['bridge','a8'],['a8','lock']],
+ goals:{no_mother:['muthur',1.2,0],no_coolant:['stores',0,0],no_scuttle:['engine',0,-2.6],no_narcissus:['lock',-3.2,0]},
+ extra(site,{at,block,solid,show}){
+  site.look='nostromo';passage(site,site.rooms.filter(q=>q.kind===C0),'nostromo_corridor',2.5);
+  const p=at('pad');show('nostromo_cryo_hub',p.x,p.z-1);for(let i=1;i<8;i++)show('nostromo_cryopod',p.x,p.z-1,i*Math.PI/4);block(p.x,p.z-1,1.8,1.8,1.4);for(let i=1;i<8;i++){const a=i*Math.PI/4;block(p.x+Math.sin(a)*1.8,p.z-1+Math.cos(a)*1.8,1.1,1.1,1);}site.spawn={x:p.x,z:p.z+2.6};site.exit={x:p.x+3.4,z:p.z+3.2};
+  const g=at('mess');solid('nmess',g.x,g.z,0,'mess');
+  const u=at('muthur');Object.assign(site.lamps.find(l=>l.room==='muthur'),{x:u.x+3.6,y:2.4});show('nostromo_muthur',u.x,u.z,Math.PI/2);block(u.x-1.95,u.z,.5,4.2,2.6);for(const s of [-1,1]){block(u.x-.3,u.z+s*2,3.6,.5,2.6);}
+  const b=at('bridge');for(const s of [-1,1]){show('nostromo_bridge_port',b.x+4.6*s,b.z,-s*Math.PI/2);for(const o of [-2.6,2.6])solid('nconsole',b.x+s*2.1,b.z+o,o>0?0:Math.PI,'bridge');for(const o of [-1.35,1.35])solid('nseat',b.x+s*2.1,b.z+o,o>0?0:Math.PI,'bridge');}
+  const e=at('engine');solid('column3',e.x,e.z+1.2,0,'engine');
+  const k=at('lock');show('nostromo_airlock_wall',k.x-4.55,k.z,Math.PI/2);
+ }});
+const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true};return authoredShip(m,seed,{height:8.2,
+ rooms:[['pad',0,0,'hangar',[],H],['h2',1,0,'hangar',[],H],['h3',0,1,'hangar',[],H],['h4',1,1,'hangar',[],H],['h5',0,2,'hangar',[],H],['h6',1,2,'hangar',[],H]],
+ links:[['pad','h2',CELL],['pad','h3',CELL],['h2','h4',CELL],['h3','h4',CELL],['h3','h5',CELL],['h4','h6',CELL],['h5','h6',CELL]],
+ goals:{su_loader:['pad',2.4,-2.2],su_queen:['h4',0,0],su_airlock:['h3',3.9,2.4]},
+ extra(site,{at,block,solid,show,lamp}){
+  site.look='vesta6';for(const q of site.rooms)for(const a of [-2.5,2.5])for(const b of [-2.5,2.5])if(!(q.id==='h3'&&a<0&&b>0))show('sulaco_hangar_floor',q.x+a,q.z+b);
+  show('sulaco_airlock',-2.5,12.5);block(-2.5,12.5,5,5.5,1);
+  solid('loader',2.4,-3.9,0,'pad');solid('missilerack',-3.1,-.6,0,'pad');solid('missilecart',13,-2.6,.0,'h2');solid('powercart',6.2,-4,0,'h2');solid('cratebay',-3.4,3,Math.PI/2,'pad');solid('cratebay',13.4,28,-Math.PI/2,'h6');solid('bomblift',-3.6,22,0,'h5');solid('kiosk',8.2,-3.9,0,'h2');
+  site.ship={x:11,z:18.5,full:true};block(11,18.5,3,14,3.4);show('sulaco_dropship_crane',11,18.5);
+  for(const [x,z] of [[-3.6,6.5],[3.6,26.5],[13.6,8]]){solid('flood',x,z,x<5?Math.PI/2:-Math.PI/2);lamp(x+(x<5?1:-1),2.5,z);}
+  for(const z of [2.5,7.5,22.5])show('sulaco_catwalk',14.75,z,-Math.PI/2);show('sulaco_bay_door',-4.7,17.5,Math.PI/2);show('sulaco_chain_hoist',4,14);
+ }});};
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
