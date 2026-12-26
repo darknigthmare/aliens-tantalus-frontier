@@ -324,15 +324,15 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V144 — Plan de production assets Silent Colony](SPEE_USCM_V144_PLAN_ASSETS.md)
 - [V145 — Gate de production et prompt maître](SPEE_USCM_V145_GATE_PRODUCTION.md)
 
-## Addenda V146–V181 — Lore Alien, fiches 1:1, GLB 2.0 (15 actifs), Fil rouge Ch. 01–03, 6 Hommages 3D, Bio XX121 & Pont 2D/3D
-372 nouveaux addenda documentaires (`31` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
+## Addenda V146–V183 — Lore Alien, fiches 1:1, GLB 2.0 PBR UV, Fil rouge Ch. 01–08, 8 Hommages 3D, Guerre Multi-colonies, AVP Opt-In & Lanceur 2D/3D
+384 nouveaux addenda documentaires (`32` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
 - [V146 — Chronologie multi-continuités et ponts transmedia](SPEE_USCM_V146_CHRONOLOGIE_CONTINUITES.md)
 - [V147 — Géopolitique, factions, corporations et directives](SPEE_USCM_V147_GEOPOLITIQUE_FACTIONS.md)
 - [V148 — Atlas stellaire, secteurs, colonies et lieux emblématiques](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md)
 - [V149 — Taxonomie biologique, pathogène noir et écologie](SPEE_USCM_V149_BIOLOGIE_PATHOGENE_ECOLOGIE.md)
 - [V150 — Architecture navale, « Cassette Futurism » et vie à bord](SPEE_USCM_V150_VAISSEAUX_TECHNOLOGIE_VIE_BORD.md)
 - [V151 — Doctrine narrative, ton horrifique, campagne étoffée et pont Tantalus 2D](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md)
-- [V152 — Consolidation lore, matrice de complétude V01–V181 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
+- [V152 — Consolidation lore, matrice de complétude V01–V183 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
 - [V153 — Doctrine militaire USCM, arsenal fictif et véhicules tactiques](SPEE_USCM_V153_DOCTRINE_USCM_ARSENAL_VEHICULES.md)
 - [V154 — Synthétiques, androïdes industriels, IA centrales et éthique artificielle](SPEE_USCM_V154_SYNTHETIQUES_IA_ETHIQUE.md)
 - [V155 — Civilisation des Ingénieurs, archéologie xéno et mystère cosmique](SPEE_USCM_V155_INGENIEURS_ARCHEOLOGIE_MYSTERE.md)
@@ -362,6 +362,8 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V179 — Reçu de validation complet : Pipeline GLB 2.0, Véhicules 1:1, Hommages 3D, 0-G Acide & QA 16 parcours](SPEE_USCM_V179_RECU_GATE_GLB_VEHICULES_HOMMAGES.md)
 - [V180 — Rendu GLB 2.0 réel (15 actifs 1:1), Fil rouge Marche d'Ophir Ch. 01–03, 6 Sites Hommage Physiques, Écologie XX121/Pathogène, Pont 2D/3D & Harnais H01](SPEE_USCM_V180_GLB15_CAMPAGNE_OPHIR_HOMMAGES_BIO_PONT.md)
 - [V181 — Reçu de validation complet : 15 GLB 2.0 rendus 3D, Marche d'Ophir Ch. 01–03, 6 Hommages Physiques & QA 26 parcours](SPEE_USCM_V181_RECU_GATE_V180_24_PARCOURS.md)
+- [V182 — Textures PBR Cassette Futurism (UV), Marche d'Ophir Ch. 04–08 & Loyauté, 8 Hommages Physiques, Guerre Multi-colonies, AVP Opt-In & Lanceur Double-Jeu](SPEE_USCM_V182_TEXTURES_PBR_OPHIR_CH08_GUERRE_AVP_LANCEUR.md)
+- [V183 — Reçu de validation complet : Textures PBR UV, Marche d'Ophir Ch. 01–08, 8 Hommages Physiques, Guerre Multi-colonies, AVP Opt-In & QA 33 parcours](SPEE_USCM_V183_RECU_GATE_V182_33_PARCOURS.md)
 
 
 
