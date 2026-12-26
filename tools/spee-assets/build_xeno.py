@@ -195,7 +195,7 @@ class Xeno:
         if c.get('shield'):   # crusher: a raised fan of fused plates over a small face, scalloped at the rim
             nu, nv = 60, 40; V = []
             def ps(a_, b_, lay):
-                rib = math.cos(a_ * PI * 5); w_ = .080 + .270 * float(ss(0, .85, b_)); e = 1 + .10 * rib * float(ss(.55, 1, b_)) - .16 * a_ * a_; th = (.040 * (1 - b_ ** 3) + .012) * (1 - .4 * a_ * a_); y = .075 + .46 * b_ * e - .06 * a_ * a_ * b_; z = .150 - .46 * b_ ** .8 + .20 * b_ * b_ - .13 * a_ * a_ * float(ss(0, .6, b_)); d_ = th * (1 if lay else -.8) + (.020 * rib + .008 * math.cos(b_ * 34)) * float(ss(.05, .3, b_)); return at(a_ * w_, y + d_ * .35, z + d_)
+                rib = math.cos(a_ * PI * 5); w_ = .115 + .200 * float(ss(0, .75, b_)); e = 1 + .06 * rib * float(ss(.55, 1, b_)) - .16 * a_ * a_; th = (.058 * (1 - b_ ** 4) + .020) * (1 - .4 * a_ * a_); y = .070 + .33 * b_ * e - .06 * a_ * a_ * b_; z = .165 - .50 * b_ ** .9 + .08 * b_ * b_ - .13 * a_ * a_ * float(ss(0, .6, b_)); d_ = th * (1 if lay else -.8) + (.020 * rib + .008 * math.cos(b_ * 34)) * float(ss(.05, .3, b_)); return at(a_ * w_, y + d_ * .35, z + d_)
             for lay in (0, 1): V += [ps(i / nu * 2 - 1, jv / nv, lay) for jv in range(nv + 1) for i in range(nu + 1)]
             N, M_ = nu + 1, nv + 1; g = lambda l, jv, i: l * N * M_ + jv * N + i; F = [(g(l, jv, i), g(l, jv, i + 1), g(l, jv + 1, i + 1), g(l, jv + 1, i))[::1 if l else -1] for l in (0, 1) for jv in range(nv) for i in range(nu)]
             rim = [(0, i) for i in range(N)] + [(jv, nu) for jv in range(1, M_)] + [(nv, i) for i in range(nu - 1, -1, -1)] + [(jv, 0) for jv in range(nv - 1, 0, -1)]; F += [(g(0, *p), g(0, *q), g(1, *q), g(1, *p)) for p, q in zip(rim, rim[1:] + rim[:1])]; s.add(V, F, 'head', 'plate')

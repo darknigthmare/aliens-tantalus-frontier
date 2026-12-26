@@ -3,7 +3,7 @@ Origin: middle of the hull axis (a ship in space has no floor); the Narcissus an
 Shapes are typed in as readings on side views: SIDE(px, py) turns a reading into metres."""
 from colony_parts import *
 from build_apc import bar
-import random
+import random, bmesh
 
 class Skin:
     """Raised plating: a surface function f(u, v) is cut into random cells, each a slab without its hidden back."""
@@ -254,8 +254,187 @@ def _arc(c, r0, r1, t0, t1, z0, z1, slot, n=6, bev=.1):
     rg = [[(c[0] + r * math.cos(t0 + (t1 - t0) * i / n), c[1] + r * math.sin(t0 + (t1 - t0) * i / n), z) for r, z in ((r0, z0), (r1, z0), (r1, z1), (r0, z1))] for i in range(n + 1)]
     o = loft('ac', rg, slot, smooth=False); return bevel(o, bev, 1) if bev else o
 
+# ---- USCSS Nostromo ----------------------------------------------------------------------------------------------------------------
+def secs(P, S, st, size, slot='hull', bev=.3, plate=True, cap=(1, 1), skip_side=(), **k):
+    """Body through sections [(z, [(x, y)...])], all with the same number of points; every flank and the end caps are plated."""
+    m = len(st[0][1]); V = [(x, y, z) for z, pts in st for x, y in pts]; n = len(st); F = [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for i in range(n - 1) for j in range(m)] + [tuple(range(m))[::-1], tuple((n - 1) * m + j for j in range(m))]
+    o = mesh('se', V, F, slot); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
+    if bev: bevel(o, bev, 1)
+    P.append(o)
+    if plate:
+        for i in range(n - 1):
+            c = sum((Vector(v) for v in V[i * m:(i + 2) * m]), Vector()) / (2 * m)
+            for j in range(m):
+                if j in skip_side: continue
+                q = [Vector(V[a]) for a in F[i * m + j]]; quad(S, q, size, c, **k)
+    return o
+def quad(S, q, size, c, **k):
+    q = [Vector(p) for p in q]; f = lambda u, v: q[0].lerp(q[1], u).lerp(q[3].lerp(q[2], u), v)
+    if min((q[1] - q[0]).length + (q[2] - q[3]).length, (q[3] - q[0]).length + (q[2] - q[1]).length) > size: S.patch(f, size, out=tuple(c), **k)
+def fr_(P, c, r, u, w, h, d, depth=4, slot='hull', bars=(4, 3), star=False, cc=.12):
+    """Mouth of a duct: toothed frame w x h of width d, dark throat, crossing bars; star: struts from a square core as on the turret."""
+    f = Wall(c, r, u, P); o = oct_(0, -h / 2, w, h, min(w, h) * cc); f.ring(o, d, -depth + .05, .7, slot, .5); i = inset(o, d); f.poly(i, -depth, -depth + .3, 'dark', 0); f.ring(inset(o, d * .5), d, -depth + .1, -.3, 'hull2', 0); W, H = w - 2 * d, h - 2 * d
+    for e in range(int((2 * w + 2 * h) / 2.2)):
+        t = e * 2.2; q = (t - w / 2, h / 2 - d / 2) if t < w else (t - w - w / 2, -h / 2 + d / 2) if t < 2 * w else (-w / 2 + d / 2, t - 2 * w - h / 2) if t < 2 * w + h else (w / 2 - d / 2, t - 2 * w - h - h / 2); q = (max(-w / 2 + d, min(w / 2 - d, q[0])) if abs(q[1]) > h / 2 - d else q[0], max(-h / 2 + d, min(h / 2 - d, q[1])) if abs(q[0]) > w / 2 - d else q[1]); f.box(q[0], q[1], .28 if t < 2 * w else d * .7, d * .7 if t < 2 * w else .28, .6, .95, 'hull2', 0)
+    if star:
+        a, b = W * .2, H * .2; f.ring([(-a, -b), (a, -b), (a, b), (-a, b)], .5, -1.6, -.4, slot, .2); [f.beam((x * a, y * b), (x * W / 2, y * H / 2), .7, 1.4, slot, -2, 0) for x in (-1, 1) for y in (-1, 1)]; [f.beam((x, -H / 2), (x, H / 2), .5, .8, slot, -2.2, 0) for x in (-W * .32, 0, W * .32)]; [f.beam((-W / 2, y), (W / 2, y), .5, .8, slot, -2.2, 0) for y in (-H * .3, 0, H * .3)]; [f.poly([(x * a * .1, 0), (x * a * .9, b * .7), (x * a * .9, -b * .7)][::x], -1.4, -.5, slot, 0) for x in (-1, 1)]
+    else: [f.beam((-W / 2 + W * i / bars[0], -H / 2), (-W / 2 + W * i / bars[0], H / 2), .7, 1.2, slot, -1.6, 0) for i in range(1, bars[0])]; [f.beam((-W / 2, -H / 2 + H * i / bars[1]), (W / 2, -H / 2 + H * i / bars[1]), .7, 1.1, slot, -1.7, 0) for i in range(1, bars[1])]
+    return f
+def spears(P, a, b, n, spread, r, slot='steel', rnd=None):
+    """Bundle of thin masts of unequal length carried by a slab at the root."""
+    a, b = Vector(a), Vector(b); d = (b - a); sd = d.normalized().cross(Vector((0, 1, 0))).normalized(); up = sd.cross(d.normalized())
+    for i in range(n): o = sd * (i - (n - 1) / 2) * spread + up * ((i % 2) - .5) * spread * .7; L = rnd.uniform(.62, 1); P.append(cylab(a + o, a + o + d * L, r, r * .55, slot)); P.append(bar('sp', a + o * .9, a + o * .9 + d * L * .5, r * 2.6, r * 2.2, 'hull2', 0))
+    P.append(bar('sp', a - d * .05, a + d * .2, spread * n * .9, spread * 1.6, 'hull', .1)); P.append(bar('sp', a + d * .2, a + d * .34, spread * n * .6, spread * 1.1, 'hull2', .1))
+def cylab(a, b, r0, r1, slot, n=8):
+    a, b = Vector(a), Vector(b); q = (b - a).normalized().to_track_quat('Z', 'Y'); return loft('cy', [[p + q @ Vector((math.cos(i / n * math.tau) * r, math.sin(i / n * math.tau) * r, 0)) for i in range(n)] for p, r in ((a, r0), (b, r1))], slot)
+
+def nozzle(P, x, y, z, r, L, petals=8, slot='hull', honey=True, gap=.0):
+    """Drive unit facing -Z: ribbed drum, ring of petals, honeycomb of small bells inside. z: where it leaves the hull."""
+    P.append(tor([(r * .8, z), (r * .98, z), (r * .98, z - L * .4), (r * .9, z - L * .45), (r * .9, z - L * .62), (r * .78, z - L * .62), (r * .78, z - L * .3), (r * .7, z - L * .3)], slot, (x, y), 40)); P.append(cyl('nz', r * .8, .6, 'dark', (x, y, z - L * .3), axis='z', n=32)); [P.append(tor([(r * .97, z - L * q), (r * 1.03, z - L * q), (r * 1.03, z - L * (q + .03)), (r * .97, z - L * (q + .03))], 'hull2', (x, y), 40)) for q in (.08, .18, .28, .38)]
+    for i in range(petals):
+        t = i / petals * math.tau + math.pi / petals; w = math.pi / petals * .8; a = [(x + math.cos(t + k) * R, y + math.sin(t + k) * R, zz) for R, zz in ((r * .93, z - L * .5), (r * 1.16, z - L), (r * 1.04, z - L), (r * .82, z - L * .5)) for k in (-w, w)]; P.append(hull('pe', a, slot, .12, 1)); c = Vector((math.cos(t), math.sin(t), 0)); P.append(bar('pr', Vector((x, y, z - L * .52)) + c * r * .95, Vector((x, y, z - L * .93)) + c * r * 1.13, r * .12, r * .06, 'hull2', 0))
+    if honey:
+        g = r * .7 / 2.6
+        for i in range(-3, 4):
+            for j in range(-3, 4):
+                u, v = (i + j * .5) * g, j * g * .866
+                if math.hypot(u, v) < r * .68: P.append(tor([(g * .3, z - L * .3), (g * .46, z - L * .44), (g * .4, z - L * .44), (g * .24, z - L * .3)], 'steel', (x + u, y + v), 6))
+
+def nostromo():
+    """Tug USCSS Nostromo alone, without the refinery: 244 m, bow +Z, origin on the axis of the main hull."""
+    S, P, C = Skin(11), [], []; R = random.Random(5); K = dict(gap=.1, skip=.1, h=(.1, .42), mix=(('hull', 95), ('hull2', 3), ('clad', 2))); SC = Skin(12)
+    # Main hull: faceted spindle.
+    sec = lambda hw, t, b, k=.5: [(hw * k, t), (hw, t - (t - b) * .42), (hw * .62, b), (-hw * .62, b), (-hw, t - (t - b) * .42), (-hw * k, t)]
+    secs(C, SC, [(-66, sec(20, 15, -13)), (-15, sec(22.5, 18, -14)), (28, sec(21.5, 15.5, -13.5)), (62, sec(16, 8, -12, .46)), (82, sec(12.5, 5, -11, .5))], 4.6, **K)
+    secs(C, SC, [(-20, [(8, -13), (6, -19), (-6, -19), (-8, -13)]), (52, [(8, -12), (5, -16), (-5, -16), (-8, -12)])], 3, 'hull2', **K); [C.append(cyl('ub', 1.6, 70, 'steel', (x, -14.5, 16), axis='z', n=12)) for x in (-9.5, 9.5)]
+    # Head: two square cheeks, jaw drawn in to the back, bridge beak between and above.
+    ch = lambda x0, x1, y0, y1, c=1.6: [(x0, y1), (x1 - c, y1), (x1, y1 - c), (x1, y0 + c), (x1 - c, y0), (x0, y0)]
+    secs(P, S, [(66, ch(4, 15, -11, 5)), (78, ch(3.5, 18.5, -13, 8)), (104, ch(5, 17, -10.5, 4.5)), (107, ch(5.6, 16.2, -9.7, 3.6))], 2.6, **K); secs(P, S, [(70, ch(4, 14, -17, -10, 1)), (84, ch(4, 15.5, -19, -12, 1)), (99, ch(5, 13, -13, -10, 1))], 2.6, **K)
+    f = Wall((10.9, -3, 107), (1, 0, 0), (0, 1, 0), P); f.poly(oct_(0, -5.6, 8.6, 11.2, 1.1), 0, .9, 'hull', .15, .2); f.poly(oct_(0, -3.6, 6.6, 7.6, .9), .9, 1.2, 'hull', .1, .1); [f.box(R.uniform(-3.4, 3.4), R.uniform(-4.8, 4.8), R.uniform(.5, 1.6), R.uniform(.4, 1.3), .9, 1.35, R.choice(('hull', 'hull2')), 0) for _ in range(14)]; P.append(tor([(2.4, 108), (3.1, 108), (3.1, 109.8), (2.7, 110.3), (2.4, 110.3)], 'hull2', (10.9, -3), 28)); [P.append(_arc((10.9, -3), 3.05, 3.4, a, a + .22, 108.2, 109.9, 'hull', 2, 0)) for a in [i * math.tau / 14 for i in range(14)]]
+    f = Wall((17.6, -2, 91), (0, 0, -1), (0, 1, 0), P)
+    f = Wall((9, 0, 90), (0, 0, 1), (0, 1, 0), []); [P.append(cyl('jp', 1.0, 10, 'steel', (5 + i * 2.1, -14.6 + i * .4, 98), axis='z', n=10)) for i in range(4)]; nozzle(P, 9, -14.5, 70, 2.8, 6, 8, honey=False)
+    # Horn to starboard, dish to port, on geared necks.
+    for s in (-1, 1): C.append(lathe('nk', [(0, 0), (2.3, 0), (2.3, 2), (1.8, 2.2), (1.8, 3.2), (2.2, 3.4), (2.2, 4.6), (1.5, 5), (1.3, 6.4), (0, 6.4)], 'steel', (s * 10.9, -3, 109.5), n=26, axis='z') if False else tor([(.1, 109.5), (2.3, 109.5), (2.3, 111.5), (1.8, 111.8), (1.8, 112.8), (2.2, 113), (2.2, 114.2), (1.5, 114.6), (1.3, 116), (.1, 116)], 'steel', (s * 10.9, -3), 26)); [C.append(_arc((s * 10.9, -3), 2.1, 2.5, a, a + .2, 113, 114.2, 'hull2', 1, 0)) for a in [i * math.tau / 12 for i in range(12)]]
+    C.append(tor([(.9, 115.5), (1.5, 115.5), (1.35, 119), (1.6, 120.5), (2.6, 122.6), (2.6, 123.2), (2.1, 123.2), (1.1, 120.8), (.5, 119)], 'hull', (-10.9, -3), 28)); C.append(tor([(.2, 115), (.6, 115), (.7, 117.6), (3.3, 119.6), (3.4, 119.9), (3.1, 120), (.6, 118.4), (.2, 118.4)], 'hull', (10.9, -3), 32)); C.append(cylab((10.9, -3, 118), (10.9, -3, 121), .35, .2, 'steel')); [C.append(cylab((10.9 + math.cos(a) * 2.6, -3 + math.sin(a) * 2.6, 119.2), (10.9, -3, 121), .12, .1, 'steel', 5)) for a in (.5, 2.6, 4.7)]
+    bk = lambda hw, y0, y1, k: [(hw * k, y1), (hw, y0 + (y1 - y0) * .5), (hw * .7, y0), (-hw * .7, y0), (-hw, y0 + (y1 - y0) * .5), (-hw * k, y1)]
+    secs(C, SC, [(70, bk(10, 3, 9, .7)), (88, bk(9.5, 1, 11.5, .6)), (104, bk(8, .5, 9.6, .5)), (113, bk(4.6, 1.5, 7, .55)), (116.5, bk(3, 2.6, 5.6, .7))], 2.2, **K)
+    C.append(hull('bn', [(x, y, z) for x in (-1.5, 1.5) for y, z in ((3, 116), (5.6, 116), (5.4, 118), (3.4, 118))], 'hull2', .2, 1)); [C.append(cylab((x, 4.3, 118), (x, 4.2, 120.4), .3, .2, 'steel')) for x in (-.8, .8)]
+    for s in (-1, 1):                                        # bridge windows on the flanks of the beak, lit
+        a, b = Vector((s * 8, 5.05, 104)), Vector((s * 4.6, 4.25, 113)); d = (b - a).normalized(); u = Vector((-s * 4, 4.5, 0)); w = Wall(a.lerp(b, .5) + Vector((-s * .55, .9, 0)), d * -s, u, C); w.poly([(-3.4, -.9), (3.4, -.9), (2.6, 1.0), (-2.6, 1.0)], 0, .75, 'hull2', .1); [w.box(-1.9 + i * 1.27, .05, .95, .8, .75, .9, 'window', 0) for i in range(4)]
+        for i, r in enumerate((.55, .45, .4)): C.append(tube('pp', [(s * (3 + i * 1.3), 9.8, 74), (s * (3 + i * 1.3), 12.4 - i * .5, 82), (s * (4.2 + i * 1.3), 12 - i * .7, 90), (s * (5.4 + i * 1.3), 10 - i * .9, 96), (s * (6.5 + i * 1.3), 7.4 - i, 101)], r, 'steel', 8, 1))
+        [C.append(cyl('hd', 1.1, .8, 'hull2', (s * 5.4, 10.4, z), n=16, bev=.1)) for z in (72, 77)]; w = Wall((s * 1.4, 11.6, 86), (1, 0, 0), (0, 0, -1), C); [w.box(R.uniform(-1.2, 1.2), R.uniform(-8, 10), R.uniform(.8, 2), R.uniform(.8, 3), -.6, R.uniform(.3, 1.1), R.choice(('hull', 'hull2', 'steel')), 0) for _ in range(16)]
+    C.append(cylab((0, 11, 100), (0, 13.6, 100), .3, .2, 'steel')); C.append(box('mt', (4, .5, .8), 'hull', (0, 13.4, 100), bev=.1))
+    # Chin masts and the bundles under the belly.
+    r = random.Random(2); spears(C, (0, -14, 94), (0, -27, 146), 5, 1.0, .42, rnd=r); C.append(box('cb', (9, 5, 12), 'hull2', (0, -13, 91), bev=.6))
+    for z in (58, 44, 30): spears(P, (11, -11, z), (30, -23, z + 15), 5, .75, .26, rnd=r)
+    # Wing roots between hull and side engines.
+    secs(P, S, [(-58, [(18, 10), (48, 8), (48, -9), (18, -11)]), (-8, [(20, 12.5), (48, 9.5), (48, -9), (20, -12)]), (22, [(20, 9), (48, 6), (48, -5), (20, -8)]), (30, [(19, 4), (48, 3), (48, -2), (19, -3)])], 4.6, skip_side=(1,), **K)
+    fw = Wall((34, 11.4, -30), (1, 0, 0), (0, .02, -1), P); [fw.box(-9 + i * 2.4, 0, .5, 34, -.4, .5, 'hull2', 0) for i in range(8)]
+    # Side engine: long plated body, tapering forward, hexagonal in section.
+    X = 62; ns = lambda a, b, t, bo, c=3.0: [(X + a + c, t), (X + b - c, t), (X + b, t - c), (X + b, bo + c), (X + b - c, bo), (X + a + c, bo), (X + a, bo + c), (X + a, t - c)]
+    secs(P, S, [(-44, ns(-17, 18, 17, -22)), (-3, ns(-17, 18, 17, -22)), (38, ns(-15, 16, 7, -21)), (48, ns(-13, 13, 2, -16))], 5.0, small=.13, **K)
+    secs(P, S, [(-68, ns(-15.5, 16.5, 15, -20.5)), (-44, ns(-15.5, 16.5, 15, -20.5))], 3, plate=False)
+    for (x, y, nx, ny, n, w) in ((X + .5, 15, 0, 1, 9, 27), (X + .5, -20.5, 0, -1, 9, 27), (X + 16.5, -2.7, 1, 0, 10, 31), (X - 15.5, -2.7, -1, 0, 10, 31)):     # ribs
+        t = Vector((-ny, nx, 0)); [P.append(box('ri', (1.7, 1.5, 24) if ny else (1.5, 1.7, 24), 'hull', tuple(Vector((x, y, -56)) + t * (i - (n - 1) / 2) * w / (n - 1)), bev=.35, seg=1)) for i in range(n)]
+    fl = lambda pts, sl='hull': P.append(hull('fp', pts, sl, .3, 1))                                                       # four broad flaps round the bell
+    for (dx, dy) in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        c = Vector((X + .5, -2.7, 0)); n = Vector((dx, dy, 0)); t = Vector((-dy, dx, 0)); a = 17.2 if dy else 15.6; ln = 38 if dy > 0 else 34; hw = (13, 11, 8.5); q = lambda k, z, d: c + n * (a + d) + t * k + Vector((0, 0, z)); fl([q(s * hw[i], (-66, -88, -68 - ln)[i], (0, .8, 2.6)[i] - e) for s in (-1, 1) for i in range(3) for e in (0, 2)]); w = Wall(tuple(q(0, -80, .6)), tuple(t), (0, 0, 1) if True else 0, []); fN = Wall(tuple(q(0, -80, .5)), tuple(t), (0, 0, -1), P); fN = fN if fN.n.dot(n) > 0 else Wall(fN.o, -fN.r, fN.u, P)
+        [fN.box(u, v, w_, h_, 0, .7, 'hull', .1) for u, v, w_, h_ in ((-5, -5, 5, 6), (4, -6, 6, 4), (0, 8, 9, 5), (6, 3, 3, 5), (-6, 4, 3, 6))]; [fN.box((-12.2, 12.2)[i], -4, .7, 18, -.2, .8, 'hull2', 0) for i in (0, 1)]
+    nozzle(P, X + .5, -2.7, -68, 13, 26, 10); P.append(hull('fi', [(X + a, y, z) for a in (-5, 7) for y, z in ((-21, -42), (-21, -14), (-33, -20), (-31, -26))], 'hull', .5, 1))
+    # Mouths of the side engine: raised box with a barred window above, long square pod turned down below.
+    qm = lambda M, pts: [tuple(M @ Vector(p)) for p in pts]; M = Matrix.Translation((X - 1.5, 5.5, 44)) @ Matrix.Rotation(.06, 4, 'X'); P.append(hull('ck', [(X - a, y, z) for a in (15.6, 17.4) for y, z in ((14, 26), (13.6, 63), (3, 66), (-6, 58), (-8, 40), (-4, 26))], 'hull', .3, 1))
+    def turned(M, st, size=3):
+        k = len(P); T0 = Skin(R.random()); secs(P, T0, st, size, **K)
+        for o in P[k:]: o.matrix_world = M @ o.matrix_world
+        for sl, (V, F) in T0.M.items(): W, G = S.M.setdefault(sl, ([], [])); a = len(W); W += [M @ p for p in V]; G += [tuple(i + a for i in f) for f in F]
+    b8 = lambda hw, hh, c, dx=0, dy=0: [(dx + hw - c, dy + hh), (dx + hw, dy + hh - c), (dx + hw, dy - hh + c), (dx + hw - c, dy - hh), (dx - hw + c, dy - hh), (dx - hw, dy - hh + c), (dx - hw, dy + hh - c), (dx - hw + c, dy + hh)]
+    turned(M, [(-24, b8(12, 5, 2, 0, 3)), (0, b8(14, 9, 2.4)), (13, b8(13.8, 8.8, 2.4))]); k = len(P); fr_(P, (0, 0, 18), (1, 0, 0), (0, 1, 0), 27.2, 17.2, 2.4, 5, bars=(4, 3))
+    for o in P[k:]: o.matrix_world = M @ o.matrix_world
+    M = Matrix.Translation((X, -2.6, 47.5)) @ Matrix.Rotation(.7, 4, 'X'); turned(M, [(-13, b8(12, 8, 2)), (-2, b8(13.4, 11.3, 2)), (17, b8(12.6, 11, 2))]); k = len(P); fr_(P, (0, 0, 23), (1, 0, 0), (0, 1, 0), 24.8, 21.6, 1.5, 6, bars=(3, 3))
+    for o in P[k:]: o.matrix_world = M @ o.matrix_world
+    # Upper turret on its round neck.
+    C.append(loft('nc', [[(math.cos(t) * rx, y, 12 + math.sin(t) * rz) for t in [i / 40 * math.tau for i in range(40)]] for y, rx, rz in ((13, 21, 27), (19, 18.5, 24), (22, 17.5, 22), (29, 21, 25), (32, 21, 26))], 'hull', smooth=False)); [C.append(tube('np', [(s * (15.5 + i), 16, 30 - i * 5), (s * (17.5 + i), 21, 31 - i * 5), (s * (16 + i), 27, 32 - i * 5), (s * (14.5 + i), 31, 33 - i * 5)], .9, 'steel', 8, 1)) for s in (-1, 1) for i in range(3)]
+    SC.patch(lambda u, v: (math.cos(u * math.tau) * (18.5 + (2.5 * v if v > .3 else 1.6 - 5 * v)) , 19 + 11 * v, 12 + math.sin(u * math.tau) * (24 + (1.6 * v if v > .3 else 2 - 5 * v))), 3, out=(0, 24, 12), regular=(16, 1), **K)
+    tw = lambda hw, y0, y1, k=.72, c=4: [(hw * k, y1), (hw, y1 - c), (hw, y0 + c * .8), (hw * .82, y0), (-hw * .82, y0), (-hw, y0 + c * .8), (-hw, y1 - c), (-hw * k, y1)]
+    secs(C, SC, [(-32, tw(19, 32, 42)), (-24, tw(23.5, 30, 44)), (28, tw(25, 30, 44.5)), (42, tw(23, 30, 43, .8))], 4.0, small=.14, **K)
+    for s in (-1, 1): bb = [(s * a, b) for a, b in ((4, 42.5), (20, 42.5), (22.5, 40), (22.5, 32), (20, 29.5), (4, 29.5), (2.6, 31), (2.6, 41))][::s]; secs(C, SC, [(36, bb), (56, [(x, y - .4) for x, y in bb])], 4.0, **K); fr_(C, (s * 12.6, 35.6, 61), (1, 0, 0), (0, 1, 0), 19.4, 12.8, 1.6, 6, star=True, cc=.14); nozzle(C, s * 14, 37.5, -30, 6.6, 17, 8)
+    C.append(hull('tc', [(x, y, z) for x in (-1.6, 1.6) for y, z in ((30, 40), (43, 40), (42, 57), (34, 60), (30, 54))], 'hull2', .4, 1)); C.append(cyl('tc', 1.7, 4.2, 'steel', (0, 38, 56), axis='x', n=20, bev=.2)); [C.append(box('tc', (3.6, .5, 1), 'hull', (0, 31.5 + i, 57.5 + i * .3), bev=0)) for i in range(4)]
+    oc = lambda r, y, k=1.12: [(math.cos(t) * r, y, 0 + math.sin(t) * r * k) for t in [math.pi / 8 + i * math.pi / 4 for i in range(8)]]
+    C.append(hull('dk', oc(17.5, 44) + oc(16.5, 46), 'hull', .3, 1)); rg = [oc(17, 45.6), oc(17, 48), oc(14.2, 48), oc(14.2, 45.6)]; C.append(mesh('or', [p for q in rg for p in q], [(i * 8 + j, i * 8 + (j + 1) % 8, (i + 1) % 4 * 8 + (j + 1) % 8, (i + 1) % 4 * 8 + j)[::-1] for i in range(4) for j in range(8)], 'hull')); [C.append(bar('ot', Vector((math.cos(t) * 15, 48.1, math.sin(t) * 16.8)), Vector((math.cos(t) * 15.9, 48.1, math.sin(t) * 17.8)), .35, .4, 'hull2', 0)) for t in [i / 56 * math.tau for i in range(56)]]
+    C.append(cyl('or', 12.4, .8, 'hull2', (0, 46.2, 0), n=48)); C.append(lathe('or', [(12.6, 46), (12.6, 47.2), (11, 47.2), (11, 46)], 'hull', n=48)); C.append(cyl('or', 2.8, 1.2, 'hull', (0, 46.8, 0), n=28, bev=.3)); C.append(cyl('or', 1.2, 1.6, 'steel', (0, 46.9, 0), n=20, bev=.2)); [C.append(box('sp', (3.4, .9, 8), 'hull', (math.sin(t) * 7, 46.8, math.cos(t) * 7), (0, t, 0), bev=.2, seg=1)) for t in [i * math.pi / 3 + .3 for i in range(6)]]
+    for s in (-1, 1):
+        C.append(tube('bp', [(s * 20.5, 43.6, -14), (s * 20.8, 45, -10), (s * 20.8, 45.2, 12), (s * 18, 45.4, 21), (s * 15, 45, 26)], 1.1, 'steel', 10, 1)); C.append(box('bx', (7.5, 2.2, 12), 'hull', (s * 5, 45, -25), bev=.4)); [C.append(box('bx', (5, .5, 1.2), 'hull2', (s * 5, 46.3, -29 + i * 3), bev=0)) for i in range(4)]
+        for i, (x, z, a) in enumerate(((5.8, 25, .12), (12.6, 21, .5))): C.append(box('by', (5.6, 1.4, 10), 'hull', (s * x, 45.2, z), (.1, s * a, 0), bev=.3)); C.append(cyl('bz', 1.4, 1, 'steel', (s * x, 46, z + 1.6), n=18, bev=.15)); [C.append(box('bw', (4, .4, .5), 'hull2', (s * x, 46.1, z - 3 + j * 1.0), (.1, s * a, 0), bev=0)) for j in range(3)]
+        C.append(box('fn', (1.2, 2.2, 5), 'hull', (s * 9, 44.6, 44), bev=.3))
+    # Main drive at the back of the hull.
+    C.append(tor([(12, -64), (15, -64), (15.6, -72), (14.6, -80), (12, -80)], 'hull', (0, 1), 44)); nozzle(C, 0, 1, -78, 13, 26, 10); secs(C, SC, [(-72, [(9, 18), (9, 11), (-9, 11), (-9, 18)]), (-40, [(9, 20.5), (9, 13), (-9, 13), (-9, 20.5)]), (-18, [(9, 22), (9, 15), (-9, 15), (-9, 22)])], 3, 'hull2', **K)
+    f = Wall((21.2, 4.4, 45), (0, 0, -1), (0, 1, 0), P); L = []
+    f = Wall((6.2, 14.6, 42), (0, 0, -1), (-.35, .2, 0), C)
+    half = P + [o for o in S.out()]; o = join(both(half) + C + SC.out(), 'raw', False)
+    for v in o.data.vertices:                                # head a little taller and longer than first drawn; then the whole ship brought to its 244 m
+        x, y, z = v.co
+        if z > 60 and abs(x) < 35: k = min(1, (z - 60) / 18); y = -14 + (y + 14) * (1 + .17 * k); x *= 1 + .08 * k; z = z + (z - 60) * .14 if z < 125 else z + 9.1
+        v.co = (x * 1.02, y * 1.02, z * 1.02)
+    return [snap(finish([o], 'uscss_nostromo', dist=8, rays=14), 16)]
+
+# ---- Narcissus ---------------------------------------------------------------------------------------------------------------------
+def narcissus():
+    """Shuttle Narcissus: delta with a forked nose, five windows across the brow, two engine cowls. Bow +Z, wing plane y 0. Length 18 m is a choice."""
+    P, C, S = [], [], Skin(4); body = []
+    from mathutils.bvhtree import BVHTree
+    H = lambda pts, sl='hull', b=.03, L=C: (L.append(hull('na', pts, sl, b, 1)), L[-1])[1]; mm = lambda pts: [(s * x, y, z) for x, y, z in pts for s in (-1, 1)]
+    a = H(mm([(2.3, .22, 6.1), (2.3, -.12, 6.1), (.3, .85, 6.1), (.3, -.55, 6.1), (7.6, .2, -3.1), (7.6, -.12, -3.1), (6.5, .55, -5.0), (6.5, -.2, -5.0), (2.6, 1.05, 2.4), (3.9, 1.7, -3.6), (3.9, 1.6, -5.4), (2.5, -1.1, 0), (2.5, -1.1, -5.6), (0, 1.35, 3.2)]))
+    b = H(mm([(1.5, 1.0, 3.2), (0, 1.2, 3.6), (2.55, .9, 2.3), (1.0, 2.0, 2.0), (1.95, 1.72, 1.25), (1.5, 2.55, -3.2), (3.3, 2.2, -3.6), (3.2, 2.1, -5.4), (1.5, 2.5, -5.4), (0, 1.0, -5.4)]))
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); T = [BVHTree.FromObject(o, dg) for o in (a, b)]; W0 = [o.matrix_world.copy() for o in (a, b)]
+    def y(x, z):
+        r = [t.ray_cast(Vector((x, 9, z)), Vector((0, -1, 0)))[0] for t in T]; r = [p.y for p in r if p]; return max(r) if r else 0
+    def panel(q, nu, nv, h=.035, gap=.045, sl='hull', sub=0, rnd=random.Random(3)):
+        """Raised panels inside a plan quadrilateral (x, z), laid on the skin."""
+        g = lambda u, v: Vector(q[0]).lerp(Vector(q[1]), u).lerp(Vector(q[3]).lerp(Vector(q[2]), u), v)
+        for i in range(nu):
+            for j in range(nv):
+                L0 = (g((i + 1) / nu, .5) - g(i / nu, .5)).length; L1 = (g(.5, (j + 1) / nv) - g(.5, j / nv)).length; du, dv = gap / L0 / nu, gap / L1 / nv; c = [g(u, v) for u, v in ((i / nu + du, j / nv + dv), ((i + 1) / nu - du, j / nv + dv), ((i + 1) / nu - du, (j + 1) / nv - dv), (i / nu + du, (j + 1) / nv - dv))]; p = [Vector((k.x, y(k.x, k.y), k.y)) for k in c]; n = (p[1] - p[0]).cross(p[3] - p[0]).normalized()
+                if n.y < 0: p = p[::-1]; n = -n
+                S.slab(p, n, h * rnd.uniform(.7, 1.2), sl, .04)
+                if sub and rnd.random() < sub: m = sum(p, Vector()) / 4; S.slab([m + (k - m) * .45 for k in p], n, h * 1.9, rnd.choice(('hull', 'hull2')), .05)
+    # Wing plating: long chevron strips along the leading edge, slanting ribs towards the root.
+    panel([(1.0, 5.9), (2.25, 5.9), (3.2, 4.1), (1.6, 4.0)], 2, 3, sub=.3); panel([(1.75, 3.7), (3.3, 3.9), (5.1, .75), (2.75, 1.7)], 3, 3, sub=.35); panel([(2.85, 1.4), (5.25, .5), (7.35, -3.0), (4.0, -3.0)], 1, 9); panel([(4.05, -3.3), (7.2, -3.3), (6.4, -4.8), (4.1, -5.1)], 9, 1, .06, sl='hull2', sub=.7); panel([(2.1, 1.1), (2.75, 1.0), (3.75, -3.2), (3.1, -3.2)], 1, 7, sub=.5)
+    panel([(1.0, 1.0), (1.8, .7), (2.9, -3.3), (1.0, -3.3)], 1, 5, sub=.2); panel([(1.0, -3.5), (3.0, -3.7), (3.0, -5.2), (1.0, -5.2)], 5, 1, sub=.2)
+    half = S.out(); S = Skin(6); panel([(-.7, .8), (.7, .8), (.7, -2.6), (-.7, -2.6)], 1, 9, .06); panel([(-.8, 5.8), (.8, 5.8), (1.3, 3.75), (-1.3, 3.75)], 5, 6, .06, .05, 'hull2', sub=.6)
+    f = Wall((0, y(0, -.9) + .06, -.9), (1, 0, 0), (0, y(0, -2.4) - y(0, .6), -3), C); [f.box(s * .82, 0, .12, 3.9, -.06, .07, 'hull', .02) for s in (-1, 1)]; f.P.extend([]); word13(C, f); C.append(cyl('ht', .62, .12, 'hull', (0, y(0, -4.2) + .05, -4.2), n=32, bev=.02)); C.append(cyl('ht', .42, .14, 'hull2', (0, y(0, -4.2) + .07, -4.2), n=28, bev=.02)); C.append(cyl('ht', .2, .18, 'hull', (0, y(0, -4.2) + .08, -4.2), n=20, bev=.02))
+    # Windows: raked brow of seven bays, the centre one blind.
+    lo = [(-2.45, 2.42), (-1.75, 2.98), (-1.0, 3.3), (-.32, 3.46), (.32, 3.46), (1.0, 3.3), (1.75, 2.98), (2.45, 2.42)]; hi = [(-1.88, 1.32), (-1.42, 1.72), (-.85, 1.98), (-.28, 2.08), (.28, 2.08), (.85, 1.98), (1.42, 1.72), (1.88, 1.32)]; V = lambda p, d=0: Vector((p[0], y(*p) + d, p[1]))
+    for i in range(7):
+        q = [V(lo[i]), V(lo[i + 1]), V(hi[i + 1]), V(hi[i])]; m = sum(q, Vector()) / 4; w = [m + (k - m) * .84 for k in q]; n = (q[1] - q[0]).cross(q[3] - q[0]).normalized(); C.append(plate('wf', [k + n * .02 for k in q], .05, 'hull2', .01)); C.append(plate('wg', [k + n * .055 for k in w], .03, 'hull' if i == 3 else 'dark' if False else 'glass', 0)); C.append(plate('wb', [k + n * .045 for k in w], .012, 'dark', 0)) if i != 3 else None
+    [C.append(bar('wm', V(lo[i], .06), V(hi[i], .06), .1, .06, 'hull', .015)) for i in range(8)]; [C.append(bar('wm', V(L[i], .05), V(L[i + 1], .05), .1, .07, 'hull', .015)) for L in (lo, hi) for i in range(7)]
+    # Forked nose, slotted edge band, wing-tip horns.
+    for s in (1,):
+        H([(.38, .8, 6.1), (2.3, .22, 6.1), (.38, .52, 8.8), (1.0, .5, 8.8), (1.36, .2, 8.8), (.38, -.7, 6.1), (2.3, -.12, 6.1), (.38, -.42, 8.8), (1.36, -.3, 8.8)], 'hull', .03, P); T2 = Wall((.38, .8, 6.1), (1.92, -.58, 0), (.0, -.35, 2.9), P); T2 = T2 if T2.n.y > 0 else T2
+        tri = [Vector((.55, .78, 6.35)), Vector((2.05, .32, 6.35)), Vector((.6, .5, 8.7))]; n = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized(); n = n if n.y > 0 else -n; m = sum(tri, Vector()) / 3; [P.append(bar('tr', m + (tri[i] - m) * k + n * .045, m + (tri[(i + 1) % 3] - m) * k + n * .045, .07, .06, 'hull2', 0)) for k in (.95, .55) for i in range(3)]; P.append(cyl('np', .34, .08, 'dark', (.87, .05, 8.8), axis='z', n=24)); P.append(tor([(.32, 8.7), (.42, 8.7), (.42, 8.95), (.32, 8.95)], 'hull', (.87, .05), 28))
+        A, B = Vector((2.3, .05, 6.1)), Vector((7.6, .04, -3.1)); P.append(bar('eb', A, B, .3, .16, 'hull', .02, up=(1, 0, .57))); [P.append(bar('es', A.lerp(B, (i + .15) / 13) + Vector((.075, 0, .045)), A.lerp(B, (i + .8) / 13) + Vector((.075, 0, .045)), .1, .06, 'dark', 0, up=(1, 0, .57))) for i in range(13)]
+        P.append(cyl('ti', .2, 1.9, 'hull', (7.5, .1, -3.6), axis='z', n=20, bev=.04)); H([(7.2, .3, -2.9), (7.8, .3, -2.9), (7.35, .3, -4.7), (7.85, .3, -4.7), (7.25, -.12, -2.9), (7.75, -.12, -2.9), (7.35, -.12, -4.7), (7.8, -.12, -4.7)], 'hull', .05, P); P.append(cyl('ti', .13, 2.1, 'dark', (7.5, .1, -3.6), axis='z', n=16))
+        # Engine cowl and its radiator.
+        rg = lambda z, hw, t, bo, c=.32: [(2.35 + p, q, z) for p, q in ((hw - c, t), (hw, t - c), (hw + .08, bo + .2), (hw - .1, bo), (-hw + .1, bo), (-hw - .08, bo + .2), (-hw, t - c), (-hw + c, t))]
+        P.append(loft('cw', [rg(-3.3, .85, 2.3, 1.2), rg(-4.9, .95, 2.75, .5), rg(-5.0, 1.02, 2.95, .4), rg(-7.0, 1.1, 3.15, .1), rg(-9.0, 1.1, 2.95, -.25), rg(-9.35, .98, 2.75, -.1)], 'hull', smooth=False)); g = Wall((2.35, 1.3, -9.35), (-1, 0, 0), (0, 1, 0), P); g.box(0, 0, 1.7, 2.5, 0, .3, 'hull2', .04); [g.box(0, -1.1 + i * .22, 1.76, .1, .3, .5, 'steel', .01) for i in range(11)]; P.append(bar('st', (2.35, 3.0, -4.95), (2.35, 3.02, -5.0), 1.6, .05, 'hull2', 0)) if False else None
+        q = Wall((2.35, 3.16, -7.9), (1, 0, 0), (0, -.19, -2), P); q = q if q.n.y > 0 else Wall(q.o, -q.r, q.u, P); q.box(0, 0, 1.3, 1.5, -.05, .04, 'hull', .02, .03); q.box(-.28, 0, .16, .7, .04, .05, 'hull2', 0); q.box(.2, .3, .4, .14, .04, .05, 'hull2', 0); q.box(.32, 0, .14, .7, .04, .05, 'hull2', 0); q.box(.2, 0, .3, .12, .04, .05, 'hull2', 0); e = Wall((3.46, 1.6, -7.3), (0, 0, -1), (0, 1, 0), P); e.poly([(-1.0, .5), (1.2, .7), (1.2, -.9), (.6, -.6)], -.05, .04, 'hull', .015, .03)
+        for q, z in ((1, 2.35 + 1.13), (-1, 2.35 - 1.13)): e = SDz(z, q, P); [e.box(-q * zz, yy, w, h, -.06, .03, 'hull', .012, .015) for zz, yy, w, h in ((-5.5, 1.9, .7, 1.3), (-6.35, 1.8, .7, 1.6), (-8.7, 1.4, .5, 2.2), (-5.9, .75, 1.6, .5))]
+        P.append(bar('jn', (1.6, 2.93, -4.95), (3.1, 2.93, -4.95), .12, .06, 'hull2', .01)); [P.append(bar('jn', (2.35 + k * .55, 3.0, -5.1), (2.35 + k * .55, 3.17, -6.9), .05, .05, 'hull2', .01)) for k in (-1, 0, 1)]
+        # Dark machinery between the cowls and behind the wing.
+        R = random.Random(9); [P.append(box('mc', (R.uniform(.15, .6), R.uniform(.1, .35), R.uniform(.15, .7)), R.choice(('hull2', 'hull2', 'steel', 'dark')), (x, y(x, z) + .02 if z > -5.2 else .4, z), bev=.015, seg=1)) for x, z in [(R.uniform(3.9, 6.1), R.uniform(-4.75, -3.6)) for _ in range(70)]]
+        P.append(cyl('ge', .22, 1.4, 'steel', (4.6, .9, -5.4), axis='x', n=16, bev=.02)); P.append(cyl('ge', .16, 1.6, 'steel', (5.6, .45, -5.1), axis='x', n=14, bev=.02)); P.append(lathe('rc', [(.12, 0), (.16, .08), (.1, .08), (.06, .02), (0, .02)], 'red', (2.05, y(2.05, 3.6) - .0, 3.6), n=16))
+    C.append(box('cn', (.76, .5, 2.6), 'hull2', (0, .1, 7.2), bev=.03)); [C.append(cyl('cn', .09, 2.4, 'steel', (x, .38, 7.2), axis='z', n=12)) for x in (-.16, .16)]; [C.append(box('cn', (.6, .14, .22), 'hull', (0, .42, 6.2 + i * .42), bev=.02)) for i in range(5)]
+    C.append(box('rb', (1.5, 1.6, .3), 'dark', (0, 1.2, -5.5), bev=.03)); [C.append(box('rr', (.06, 1.5, .14), 'steel', (-.65 + i * .13, 1.2, -5.7), bev=0)) for i in range(11)]
+    H(mm([(3.2, -.5, 2.5), (1.2, -.6, 6.0), (1.7, -1.7, 1.6), (1.7, -1.75, -4.2), (2.6, -.9, -5.4), (4.6, -.4, -3.6)]), 'hull', .05); [C.append(box('gd', (.9, .08, 2.2), 'hull', (s * 1.05, -1.78, -2.2), bev=.02)) for s in (-1, 1)]; C.append(box('gd', (.9, .08, 1.6), 'hull', (0, -1.4, 3.0), (-.24, 0, 0), bev=.02))
+    return [snap(finish(both(P + half) + C + S.out(), 'narcissus', dist=.8, rays=20), 512)]
+def SDz(x, s, P): return Wall((x, 0, 0), (0, 0, -s), (0, 1, 0), P)
+def word13(P, f):
+    """The black 13 of the dorsal hatch, stencil shapes read from the nose."""
+    for u, v, w, h in ((.36, 0, .16, 1.0), (-.36, 0, .16, 1.0), (-.12, .42, .4, .16), (-.12, 0, .34, .16), (-.12, -.42, .4, .16)): f.box(u, v, w, h, .05, .062, 'dark', 0)
+
 SHIP = lambda e, t, f=30, s=(1500, 620): (tuple(a / 10 for a in e), tuple(a / 10 for a in t), f, s)     # previews are drawn at a tenth of the size
 TABLE = {'uss_sulaco': (sulaco, {
     'side': SHIP((1800, 0, 0), (0, 0, 0), 12.6), 'top34': SHIP((427, 330, 468), (-4.5, -14, 15.7), 22.7, (1500, 1037)),
-    'front': SHIP((60, 20, 700), (0, 0, 60), 9, (760, 760)), 'rear': SHIP((250, 40, -520), (0, -8, -110), 17, (900, 753)), 'low': SHIP((260, -70, 330), (0, -5, 0), 52, (1300, 700)), 'top': SHIP((1, 1500, 0), (0, 0, 0), 15)}, .1)}
+    'front': SHIP((60, 20, 700), (0, 0, 60), 9, (760, 760)), 'rear': SHIP((250, 40, -520), (0, -8, -110), 17, (900, 753)), 'low': SHIP((260, -70, 330), (0, -5, 0), 52, (1300, 700)), 'top': SHIP((1, 1500, 0), (0, 0, 0), 15)}, .1),
+    'uscss_nostromo': (nostromo, {'side': SHIP((-480, 0, -20), (0, 5, 3), 30, (1300, 640)), 'q22': SHIP((-330, 62, 250), (0, 0, 12), 34, (1300, 720)), 'q11': SHIP((190, 95, 300), (0, 2, 35), 38, (1100, 760)), 'back': SHIP((60, 130, -330), (0, 0, -20), 34, (1100, 760)), 'low': SHIP((70, -60, 260), (0, 0, 50), 44, (1100, 760))}, .1),
+    'narcissus': (narcissus, {'ref': ((-8.5, 14, 13.5), (0, .2, -.6), 41, (960, 800)), 'front': ((0, 3.6, 24), (0, .6, 0), 38, (1200, 500)), 'back': ((-9, 7, -17), (0, .8, -2), 40, (1000, 700))})}
 if __name__ == '__main__': run(TABLE)

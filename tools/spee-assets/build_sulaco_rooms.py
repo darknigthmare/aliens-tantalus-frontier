@@ -1,7 +1,10 @@
 """Rooms of the USS Sulaco, the EEV and the rooms of the USCSS Nostromo, after stills of the films. Front +Z, floor y 0, metres.
 Repeatable pieces run along X over exactly 5 m (or 2.5 m) and stop flat at both ends, so that copies close up edge to edge."""
+import random
 from build_ud4l_interior import *
 
+_oct = oct_
+def oct_(u, v, w, h, c): return _oct(u, v, w, h, c) if c > .02 else [(u - w / 2, v), (u + w / 2, v), (u + w / 2, v + h), (u - w / 2, v + h)]
 def word(P, s, o, right, up, h, slot, t=.004, align='CENTER'):
     """Lettering with Blender's own sans font, as thin relief; o: middle of the base line."""
     c = bpy.data.curves.new('w', 'FONT'); c.body = s; c.size = h * 1.33; c.align_x = align; c.resolution_u = 2; c.extrude = t / 2; c.offset = h * .035; ob = bpy.data.objects.new('w', c); bpy.context.collection.objects.link(ob); bpy.context.view_layer.update()
@@ -269,6 +272,455 @@ def sulaco_crate_bay():
     for x in (-.35, .8): wire(P, 'web', .014, (x, .14, .66), (x, .62, .6), (x, 1.12 if x < 0 else 1.25, .45), (x, 1.5 if x < 0 else 1.25, .3), (x, 1.5 if x < 0 else 1.26, -.3), (x, 1.3, -.58))
     f = FR((0, .05, .652), P); haz(f, -1.18, -.04, 1.18, .04, 0, 14); return [finish([join(P, 'raw', False)], 'sulaco_crate_bay', dist=.4, rays=20)]
 
+# ---- Living quarters ---------------------------------------------------------------------------------------------------------------
+def foil(P, x, z, y0, y1, r=.075, dx=0, dz=0, seed=0):
+    """Hose wrapped in crumpled silver foil, hanging from y1 to y0."""
+    q = random.Random(seed); n = int((y1 - y0) / .045); R = []
+    for i in range(n + 1): t = i / n; c = Vector((x + dx * t * t, y1 + (y0 - y1) * t, z + dz * t * t)); w = r * (1 - .25 * t); R.append([c + Vector((math.cos(k / 11 * math.tau + i * .35) * w * q.uniform(.82, 1.14), q.uniform(-.014, .014), math.sin(k / 11 * math.tau + i * .35) * w * q.uniform(.82, 1.14))) for k in range(11)])
+    P.append(loft('fo', R, 'steel', smooth=False))
+def cryo_panel(f):
+    """The lit board at the foot of every capsule: clear sheet over cards, keys and two bar displays. f: centre of the .62 x .5 board."""
+    f.box(0, 0, .66, .52, -.05, .0, 'steel', .008); f.box(0, 0, .6, .46, 0, .004, 'dark', 0)
+    for u, v, w, h, q in ((-.17, .14, .1, .05, 'window'), (-.03, .13, .12, .04, 'window'), (-.05, .06, .13, .06, 'window'), (.1, .05, .11, .07, 'screen'), (-.22, .03, .06, .05, 'white'), (.2, .14, .08, .05, 'white'), (.2, -.15, .12, .04, 'screen'), (.07, -.17, .1, .035, 'screen'), (-.2, -.15, .07, .05, 'hull2')): f.box(u, v, w, h, .004, .012, q, .002)
+    keys(f, -.06, -.02, 3, 2, .035, .028, 'white', 'yellow', .004); [f.box(-.13 + i * .021, -.09, .012, .012, .004, .01, 'red' if i % 4 == 0 else 'lamp', 0) for i in range(14)]; [f.box(-.23 + i * .02, -.05 - (i % 3) * .018, .012, .012, .004, .01, ('red', 'yellow', 'lamp')[i % 3], 0) for i in range(6)]; [f.box(.0 + i * .024, .19, .015, .02, .004, .012, 'hull', 0) for i in range(10)]
+    P = f.P; o = f.at(-.29, .22, .0); P.append(lathe('kn', [(.026, 0), (.026, .02), (.02, .024), (.02, .045), (.032, .05), (.032, .068), (.0, .075)], 'red', n=14)); P[-1].matrix_world = Matrix.Translation(o) @ f.n.to_track_quat('Y', 'X').to_matrix().to_4x4()
+
+CA, CB = Vector((0, .98, .86)), Vector((0, 1.42, -1.32))       # axis of the capsule tube, foot to head
+def sulaco_cryopod():
+    """Hypersleep capsule of the Sulaco with its own console. Foot and console +Z, head -Z; capsules stand 1.25 m apart. `lid` lifts on the head end."""
+    P, L, G = [], [], []; ax = (CB - CA).normalized(); up = Vector((0, ax.z * -1, ax.y)) if False else ax.cross(Vector((1, 0, 0))).normalized(); up = up if up.y > 0 else -up; R = .43
+    c = lambda t, a, r=R, k=1.0: CA + (CB - CA) * t + Vector((math.cos(a) * r, 0, 0)) + up * (math.sin(a) * r * k)
+    # Side plates of the trough, with their double black outline, over a tapering keel.
+    out = [(1.02, .92), (.86, .98), (-1.4, 1.46), (-1.52, 1.3), (-1.2, .98), (-.5, .62), (.35, .5), (1.05, .5)]
+    for s in (-1, 1):
+        P.append(prism('sd', out, .03, 'steel', 'x', (s * .455, 0, 0), bev=.008, seg=1)); g = SD((s * .47, 0, 0), P, s); q = lambda z, y: (-s * z, y)
+        pl = lambda pts, w, sl, n=0, d=.008: [g.beam(q(*a), q(*b), w, d, sl, n, 0) for a, b in zip(pts, pts[1:])]
+        for d in (0, .045): pl([(.92 - d * 1.3, .78 - d), (.8 - d * .8, .6 + d * .2), (-.3, .74 + d * .9), (-.78 + d, 1.0 + d * .4)], .022, 'rubber', .001)
+        g.poly([q(a, b) for a, b in ((.5, .88), (.28, .9), (.4, .74))][::-s if False else (1 if s > 0 else -1)], 0, .006, 'glass', 0); pl([(.56, .88), (.42, .7), (.2, .93)], .022, 'rubber', .001)
+        # Outer rail: flat box beam on short posts.
+        A, B, C = (s * .55, .93, 1.02), (s * .55, 1.02, .6), (s * .55, 1.42, -1.36); P.append(bar('rl', B, C, .05, .13, 'steel', .008)); P.append(bar('rl', A, B, .05, .13, 'steel', .008)); P.append(bar('rl', (s * .55, .55, 1.06), (s * .55, .93, 1.02), .05, .07, 'steel', .008)); [bx(P, .1, .1, .05, 'steel', s * .5, 1.03 + (0.6 - z) * .204, z, .006) for z in (.5, .05, -.4, -.85, -1.25)]
+        [P.append(bar('rb', (s * .578, .985 + (.6 - z) * .204, z), (s * .578, 1.1 + (.6 - z) * .204 - .03, z), .02, .025, 'steel', .003)) for z in (.35, -.1, -.55, -1.0)]
+        bx(P, .07, .13, .17, 'hull2', s * .6, 1.35, -1.12, .01, (.2, 0, 0)); bx(P, .03, .06, .06, 'white', s * .64, 1.36, -1.1, .006); [wire(P, 'rubber', .012, (s * .6, 1.32, -1.2), (s * (.66 + i * .01), 1.3 - i * .03, -1.42), (s * (.6 + i * .01), 1.0 - i * .05, -1.6), (s * .4, .75 - i * .05, -1.45)) for i in range(3)]
+    P.append(hull('kl', [(x, y, z) for x, y, z in [(a * .46, b, d) for a in (-1, 1) for b, d in ((.62, 1.0), (.62, .35), (.72, -.45), (1.05, -1.2), (1.3, -1.48))] + [(a * .33, b, d) for a in (-1, 1) for b, d in ((.42, .95), (.4, .3), (.5, -.5), (.98, -1.3))]], 'hull', .015, 1)); P.append(hull('pd', [(a * w, y, z) for a in (-1, 1) for w, y, z in ((.36, 0, .92), (.36, .5, .98), (.36, .5, -.35), (.36, 0, -.12))], 'steel', .015, 1)); bx(P, .8, .05, 1.2, 'hull2', 0, .025, .38, .01)
+    # Padding: white quilted trough and the round bolster at the head.
+    n = 22; ring = lambda t, r, e: [c(t, math.pi + math.pi * i / n, r, .82) for i in range(n + 1)] + [c(t, math.tau - math.pi * i / n, r - .05 - e, .74) for i in range(n + 1)]
+    P.append(loft('pa', [ring(i / 28, .42, .014 * abs(math.sin(i / 28 * math.pi * 7))) for i in range(29)], 'pad')); bx(P, .5, .06, 1.7, 'pad', 0, 1.0, -.1, .03, (.2, 0, 0)); P.append(lathe('bo', [(0, -.19), (.16, -.17), (.3, -.1), (.35, 0), (.3, .1), (.16, .17), (0, .19)], 'pad', tuple(CB + Vector((0, .05, .16))), axis='z', n=26))
+    # Steel end caps: foot shroud, hooded head block.
+    arc = lambda t, r: [c(t, i / 20 * math.pi, r) for i in range(21)]
+    P.append(loft('fs', [arc(-.07, .4), arc(-.07, .455), arc(.0, .465), arc(.07, .455), arc(.07, .4)], 'steel', closed=False, cap=False)) if False else P.append(loft('fs', [[c(t, i / 20 * math.pi, R0) for i in range(21)] + [c(t, 0, R0) * .5 + c(t, math.pi, R0) * .5 - up * .02] for t, R0 in ((-.09, .36), (-.06, .445), (.045, .455))], 'steel')); P.append(loft('hs', [[c(t, i / 20 * math.pi, R0) for i in range(21)] + [c(t, 0, R0) * .5 + c(t, math.pi, R0) * .5 - up * .12] for t, R0 in ((.985, .47), (1.05, .475), (1.1, .4))], 'steel')); bx(P, 1.0, .3, .22, 'steel', 0, 1.42, -1.46, .03, (.2, 0, 0)); [bx(P, .16, .24, .3, 'steel', s * .46, 1.52, -1.4, .02, (.2, 0, 0)) for s in (-1, 1)]
+    P.append(hull('fw', [(x, y, z) for x in (-.45, .45) for y, z in ((.5, 1.04), (.93, 1.04), (.96, .84), (.5, .6))], 'steel', .012, 1))
+    # Foot console: sloping lit board, polished hood behind it.
+    prof(P, [(1.05, .5), (1.62, .42), (1.72, .56), (1.27, .9), (1.05, .92)], .66, 'steel', 0, .012); prof(P, [(.92, .86), (1.3, .9), (1.12, 1.24), (.98, 1.24), (.86, 1.0)], .74, 'steel', 0, .015); f = Wall((0, .735, 1.5), (1, 0, 0), (0, .34, -.45), P); f = f if f.n.y > 0 else Wall(f.o, -f.r, f.u, P); cryo_panel(f); [f.box(s * .335, 0, .02, .54, -.02, .05, 'steel', .004) for s in (-1, 1)]; g = Wall((0, 1.07, 1.215), (1, 0, 0), (0, .34, -.18), P); g.box(0, 0, .66, .3, 0, .006, 'steel', .003)
+    # Lid: black rubber frames, steel spine, two clear bays.
+    H = lambda t0, t1, a0, a1, r0, r1, sl, k=10: L.append(loft('fr', [[c(t, a, r) for t, r in ((t0, r0), (t0, r1), (t1, r1), (t1, r0))] for a in [a0 + (a1 - a0) * i / k for i in range(k + 1)]], sl))
+    for t0, t1, r1, sl in ((.05, .075, .452, 'rubber'), (.075, .1, .446, 'steel'), (.1, .118, .452, 'rubber'), (.485, .503, .455, 'rubber'), (.503, .535, .448, 'steel'), (.535, .548, .46, 'rubber'), (.548, .58, .448, 'steel'), (.58, .598, .455, 'rubber'), (.93, .948, .455, 'rubber'), (.948, .98, .46, 'steel')): H(t0, t1, .1, math.pi - .1, .42, r1, sl, 20)
+    for s in (0, 1):
+        A = lambda a: a if s == 0 else math.pi - a
+        for t0, t1 in ((.1, .5), (.58, .95)): H(t0, t1, A(.1), A(.2), .42, .452, 'steel', 2); H(t0, t1, A(.2), A(.24), .42, .458, 'rubber', 1)
+        H(.1, .5, A(1.27), A(1.32), .42, .456, 'rubber', 1)
+    H(.1, .5, 1.32, math.pi - 1.32, .42, .447, 'steel', 4)
+    G.append(loft('gl', [[c(t, .1 + (math.pi - .2) * i / 24, .437) for i in range(25)] + [c(t, math.pi - .1 - (math.pi - .2) * i / 24, .431) for i in range(25)] for t in (.09, .96)], 'glass'))
+    b = join(P, 'raw', False); l = finish(L, 'lid', tuple(CB), (b,), dist=.3, rays=16); g = finish(G, 'lid_glass', tuple(CB), dist=.05, rays=4, strength=0); return [finish([b], 'capsule', dist=.5, rays=20), l, g]
+
+def sulaco_wake_console():
+    """Free-standing revival desk of the capsule row: three of the lit foot boards side by side, monitor hood, telemetry leads."""
+    P = []; prof(P, [(-.4, 0), (.28, 0), (.34, .12), (.34, .62), (.46, .74), (.0, 1.02), (-.1, 1.3), (-.4, 1.3)], 2.2, 'steel', 0, .015); f = Wall((0, .885, .235), (1, 0, 0), (0, .28, -.46), P); f = f if f.n.y > 0 else Wall(f.o, -f.r, f.u, P)
+    for x in (-.72, 0, .72): g = Wall(f.at(x, 0, .012), f.r, f.u, P); cryo_panel(g)
+    h = Wall((0, 1.17, -.045), (1, 0, 0), (0, .28, -.1), P); [scr(h, x, 0, .5, .22, .0, .03) for x in (-.72, 0, .72)]; [keys(h, x, 0, 2, 4, .035, .03, 'white', 'red', 0) for x in (-.36, .36)]; g = FR((0, .35, .34), P); [g.poly(oct_(x, -.22, .64, .44, .05), 0, .015, 'steel', .006, .015) for x in (-.72, 0, .72)]; [g.slats(x, .12, .4, .1, 4, 'dark', .015, .01) for x in (-.72, .72)]; bx(P, 2.26, .08, .7, 'hull2', 0, .04, -.05, .01); bx(P, 2.24, .05, .34, 'hull2', 0, 1.325, -.24, .012)
+    for i, x in enumerate((-.9, -.8, .8, .9)): wire(P, ('red', 'yellow', 'white', 'orange')[i], .006, (x, 1.0, .1), (x, .85, .5), (x * 1.05, .4, .52), (x * 1.1, .3, .45)); P.append(cyl('el', .03, .008, 'white', (x * 1.1, .29, .45), axis='z', n=16))
+    return [finish([join(P, 'raw', False)], 'sulaco_wake_console', dist=.4, rays=20)]
+
+def ribhose(P, pts, r, slot='steel', ring=.05): hose(P, pts, r, slot, ring, 12)
+def sulaco_cryo_wall():
+    """5 m of the capsule room wall, 3.4 m high: machinery bay with its stacked arched ducts, chromed cylinder pairs, white panel with orange line."""
+    P = []; f = FR((0, 0, 0), P); f.box(0, 1.7, 5, 3.4, -.25, -.12, 'hull2', 0); q = random.Random(7)
+    for u, w in ((-1.95, 1.1), (.55, 1.1)):                   # white panels, orange line, louvre, lit window strip
+        f.box(u, 1.7, w, 3.4, -.12, 0, 'white', .01); [f.poly(oct_(u, v, w - .12, h, .05), 0, .025, 'white', .008, .02) for v, h in ((.12, .72), (.95, .62), (1.8, 1.4))]; f.box(u, 1.68, w, .045, 0, .03, 'orange', .006); f.slats(u + .3, 2.62, .26, .5, 9, 'hull2', .025, .02); f.box(u - .25, 2.6, .3, .62, .025, .04, 'hull2', .006); f.box(u, 1.26, .7, .36, .02, .06, 'steel', .01); [f.box(u + a, 1.26, .28, .24, .06, .07, 'lamp', .01) for a in (-.17, .17)]
+        for a in (-.47, .47): P.append(cyl('ch', .075, 1.5, 'steel', (u + a, .85, .16), n=22, bev=.01)); P.append(cyl('ch', .085, .05, 'steel', (u + a, 1.62, .16), n=22, bev=.008)); [P.append(cyl('ch', .08, .03, 'rubber', (u + a, y, .16), n=22)) for y in (.3, 1.3)]
+    for u in (-.7, 1.8):                                      # machinery bays
+        for k in range(7): r = .27 + k * .06; P.append(tube('ar', [(u + math.cos(a) * r, 1.55 + math.sin(a) * r * 2.0, .12 + .22 * math.sin(a) - k * .03) for a in [math.pi * i / 16 for i in range(17)]], .036 if k % 2 else .045, ('steel', 'gun', 'steel', 'hull2')[k % 4], 10, 0))
+        P.append(cyl('dr', .26, .34, 'steel', (u, 1.5, .12), axis='z', n=28, bev=.03)); P.append(cyl('dr', .15, .42, 'gun', (u, 1.5, .14), axis='z', n=24, bev=.02)); P.append(bolts('b', [(u + math.cos(a) * .22, 1.5 + math.sin(a) * .22, .29) for a in [i * math.tau / 12 for i in range(12)]], (0, 0, 1), .02, 'hull2', .015))
+        for i in range(26): x, y = u + q.uniform(-.62, .62), q.uniform(.3, 1.35); r = q.uniform(.045, .1); z = q.uniform(.06, .26); P.append(cyl('mc', r, q.uniform(.12, .3), q.choice(('steel', 'gun', 'gun', 'dark')), (x, y, z), axis=q.choice('xyz'), n=14, bev=.012)) if i % 3 else bx(P, r * 2.6, r * 1.8, .2, q.choice(('gun', 'hull2')), x, y, z, .015)
+        for i in range(7): x = u + q.uniform(-.6, .6); wire(P, q.choice(('steel', 'rubber', 'gun')), q.uniform(.014, .024), (x, .1, .2), (x + q.uniform(-.2, .2), .5, .34), (x + q.uniform(-.3, .3), .9, .36), (x + q.uniform(-.2, .2), 1.4, .28))
+        f.box(u, .2, 1.36, .1, -.1, .34, 'hull2', .015); f.box(u, 1.02, 1.36, .07, -.1, .2, 'hull2', .01); [P.append(tube('dc', [(u - .68, y, .1), (u, y + .04, .2), (u + .68, y, .1)], .055, 'dark', 10, 2)) for y in (2.98, 3.14)]; ribhose(P, [(u + .55, 3.38, .2), (u + .5, 2.8, .42), (u + .28, 2.35, .46), (u + .2, 1.95, .3)], .075)
+    f.box(0, 3.34, 5, .12, -.1, .3, 'hull2', 0); f.box(0, .05, 5, .1, -.12, .08, 'hull2', 0); return [finish([join(P, 'raw', False)], 'sulaco_cryo_wall', dist=.6, rays=20)]
+
+def sulaco_cryo_ceiling():
+    """2.5 m of the ceiling above the capsules (two capsules): beams, white terminal box with its chromed cylinders, foil hoses, blue coiled leads. Underside of the deck at y 3.4."""
+    P = []; f = CE((0, 3.4, 0), P); f.box(0, 0, 2.5, 5, -.1, 0, 'hull', 0); [bx(P, 2.5, .22, .16, 'hull2', 0, 3.3, z, 0) for z in (-2.3, 0, 2.3)]; f.corr(-1.25, -2.2, 1.25, -.1, 'clad', .125, .03, 0); [f.poly(oct_(x, .12, 1.18, 2.05, .08), 0, .03, 'hull', .01, .03) for x in (-.625, .625)]; bx(P, .16, .18, 5, 'hull2', -1.17, 3.31, 0, .0); [bx(P, .9, .04, .14, 'lamp', x, 3.35, 1.3, .01) for x in (-.625, .625)]
+    for i, x in enumerate((-.625, .625)):
+        k = len(P); bx(P, .8, .34, .5, 'white', 0, 0, 0, .025); bx(P, .86, .06, .56, 'white', 0, .12, 0, .012); bx(P, .86, .06, .56, 'white', 0, -.13, 0, .012); bx(P, .5, .36, .42, 'white', .04, -.36, .02, .02); g = FR((.04, -.36, .235), P); [g.box(a, .02, .14, .24, 0, .012, 'dark', .004) for a in (-.14, .04)]; [g.box(a, .02, .11, .2, .012, .016, 'hull2', 0) for a in (-.14, .04)]; bx(P, .15, .22, .2, 'white', .37, -.34, .1, .015); h = FR((.37, -.34, .202), P); haz(h, -.055, -.08, .055, .06, 0, 2, 'red', 'white'); g = FR((0, 0, .255), P); [g.slats(a, 0, .2, .14, 5, 'hull2', 0, .012) for a in (-.24, .24)]; fw(g, 'HS-%d' % (i + 7), 0, -.03, .06, 'dark', 0)
+        for a in (-.1, .16): P.append(cyl('cy', .085, .3, 'steel', (a, -.68, .02), n=22, bev=.01)); [P.append(cyl('cy', .088, .018, 'dark', (a, y, .02), n=22)) for y in (-.6, -.76)]; [wire(P, ('rubber', 'steel', 'hull2')[j % 3], .011, (a + (j - 1.5) * .03, -.82, .02), (a + (j - 1.5) * .07, -1.1, .05 * j), (a * 1.5 + (j - 1.5) * .1, -1.45, .1 + .06 * j), (a * 1.8 + (j - 1.5) * .12, -1.75, .2)) for j in range(4)]
+        [wire(P, 'hull2', .014, (.4 + j * .03, -.45, .1), (.44 + j * .03, -.9, .12), (.46 + j * .04, -1.3, .2), (.4 + j * .05, -1.7, .3)) for j in range(3)]; bx(P, .1, .4, .1, 'steel', 0, .3, 0, .01); at(P, k, T(x, 2.92, -.95))
+        foil(P, x - .33, -.35, 1.5, 3.38, .085, .1, .15, i + 3); coil(P, (x + .12, 3.38, -.3), (x + .2, 1.62, -.2), .055, 34, .008, 'clad', 9); coil(P, (x + .3, 3.38, -.42), (x + .26, 1.7, -.32), .05, 30, .008, 'clad', 9)
+        ribhose(P, [(x + .42, 3.38, -1.5), (x + .5, 2.9, -1.4), (x + .42, 2.45, -1.25), (x + .5, 2.2, -1.5)], .07)
+    return [finish([join(P, 'raw', False)], 'sulaco_cryo_ceiling', dist=.6, rays=16)]
+
+def sulaco_deck_grate():
+    """Raised grating between the capsules, cast in a star lattice. 1.25 x .8 m."""
+    P = []; f = FL((0, .06, 0), P); bx(P, 1.18, .01, .74, 'dark', 0, .012, 0, 0); f.ring(oct_(0, -.4, 1.25, .8, .015), .045, -.06, .004, 'hull2', .015); m, n = 9, 6; w, h = 1.16 / m, .71 / n
+    for i in range(m):
+        for j in range(n):
+            u, v = (i - (m - 1) / 2) * w, (j - (n - 1) / 2) * h; f.beam((u - w / 2, v - h / 2), (u + w / 2, v + h / 2), .014, .03, 'hull2', -.032, 0); f.beam((u - w / 2, v + h / 2), (u + w / 2, v - h / 2), .014, .029, 'hull2', -.032, 0)
+            if (i + j) % 2: f.beam((u, v - h / 2), (u, v + h / 2), .014, .028, 'hull2', -.032, 0)
+            else: f.beam((u - w / 2, v), (u + w / 2, v), .014, .028, 'hull2', -.032, 0)
+    return [finish([join(P, 'raw', False)], 'sulaco_deck_grate', dist=.15, rays=16)]
+
+def octdoor(f, u, v, w, h, slot='hull', k=0):
+    """Wall hatch with cut corners, as on both sides of the food wall: thick frame, raised lobes, handwheel recess."""
+    f.ring(oct_(u, v, w, h, w * .2), .07, 0, .07, 'hull', .03); f.poly(oct_(u, v + .09, w - .18, h - .18, w * .16), 0, .025, slot, .01, .02)
+    for a, b, r in ((-.13, .72, .15), (.1, .5, .13), (-.08, .27, .16)): o = [(u + a * w + math.cos(t) * r * w, v + b * h + math.sin(t) * r * w * 1.1) for t in [i * math.tau / 14 for i in range(14)]]; f.poly(o, .025, .05, slot, .01, .02); f.poly([(u + a * w + (x - u - a * w) * .45, v + b * h + (y - v - b * h) * .45) for x, y in o], .05, .056, 'dark', 0)
+def sulaco_food_wall():
+    """5 m end wall of the mess: three food dispensers with their round stores above, hatch with cut corners on each side."""
+    P = []; f = FR((0, 0, 0), P); f.box(0, 1.5, 5, 3, -.2, 0, 'hull', 0); f.box(0, 2.93, 5, .14, 0, .25, 'hull2', 0); f.box(0, .06, 5, .12, 0, .06, 'hull2', 0); octdoor(f, -1.95, .35, .85, 2.1); octdoor(f, 1.95, .35, .85, 2.1)
+    f.ring(oct_(0, .2, 2.7, 2.5, .22), .1, 0, .16, 'hull', .04)
+    for i in range(3):
+        u = (i - 1) * .82; f.box(u, 2.32, .74, .46, 0, .1, 'hull', .015); [P.append(cyl('st', .13, .03, 'white', f.at(u + a, 2.33, .11), axis='z', n=22, bev=.008)) for a in (-.18, .18)]; [P.append(cyl('st', .1, .035, 'glass', f.at(u + a, 2.33, .112), axis='z', n=20)) for a in (-.18, .18)]; f.box(u, 2.0, .7, .13, 0, .13, 'white', .01); [f.box(u - .27 + j * .135, 2.0, .1, .085, .13, .137, 'window' if (i + j) % 3 else 'lamp', .002) for j in range(5)]
+        f.box(u, 1.58, .74, .62, 0, .04, 'dark', .0); [f.box(u - .27 + j * .135, 1.74, .11, .22, .04, .16, 'steel', .01) for j in range(5)]; [f.poly([(u - .32 + j * .135 + a, 1.42 + b) for a, b in ((0, 0), (.1, 0), (.1, .16), (0, .16))], .04, .14, 'white', .008) for j in range(5)]
+        prof(P, [(.0, 1.22), (.36, 1.24), (.38, 1.28), (.14, 1.36), (.0, 1.36)], .74, 'steel', u, .008); f.box(u, .72, .76, .92, 0, .14, 'hull', .012, .02); f.box(u, .92, .6, .3, .14, .15, 'hull2', .004); f.slats(u, .5, .56, .3, 6, 'hull2', .14, .02); f.box(u + .22, .92, .1, .04, .15, .19, 'steel', .008); g = FR((u - .2, .92, .15), P); keys(g, 0, 0, 3, 3, .045, .038, 'white', 'red', 0)
+    for u in (-1.3, 1.3): [f.box(u, .55 + j * .42, .22, .16, 0, .05, 'white' if j % 2 else 'hull2', .01) for j in range(5)]; [f.box(u, .55 + j * .42, .14, .05, .05, .055, 'window', 0) for j in (1, 3)]
+    for u in (-2.4, 2.4): f.pipe([(u, .12, .08), (u, 2.86, .08)], .04, 'steel')
+    return [finish([join(P, 'raw', False)], 'sulaco_food_wall', dist=.5, rays=20)]
+
+def sulaco_mess_panels():
+    """5 m side wall of the mess: five backlit panels in chromed frames over blank lockers, fat lagged duct along the ceiling."""
+    P = []; f = FR((0, 0, 0), P); f.box(0, 1.5, 5, 3, -.2, 0, 'hull2', 0)
+    for i in range(5):
+        u = -2 + i; f.poly(oct_(u, .16, .84, .84, .05), 0, .06, 'hull', .012, .025); f.box(u, 1.62, .84, 1.12, 0, .08, 'steel', .012); f.box(u, 1.62, .72, 1.0, .08, .084, 'lamp', 0); f.ring(oct_(u, 1.12, .72, 1.0, .02), .03, .08, .1, 'steel', .01); [f.beam(a, b, .012, .004, 'hull2', .084, 0) for a, b in (((u - .2, 1.3), (u - .2, 1.9)), ((u + .12, 1.25), (u + .12, 1.75)), ((u - .2, 1.6), (u + .12, 1.5)))]; f.box(u, 1.08, .5, .05, .06, .1, 'dark', .006)
+        [P.append(cyl('ed', .035, 2.1, 'steel', (u + s * .46, 1.2, .1), n=14)) for s in (-1, 1)]; f.box(u, 2.36, .84, .2, 0, .14, 'hull', .012); f.slats(u, 2.36, .6, .11, 4, 'dark', .14, .012)
+    f.box(0, .06, 5, .12, 0, .1, 'white', 0); P.append(cyl('du', .24, 5, 'hull', (0, 2.72, .3), axis='x', n=26)); [P.append(cyl('du', .255, .05, 'steel', (-2.375 + i * .25, 2.72, .3), axis='x', n=26, bev=.008)) for i in range(20)]
+    return [finish([join(P, 'raw', False)], 'sulaco_mess_panels', dist=.5, rays=20)]
+
+def sulaco_mess_counter():
+    """Serving counter and cabinet of the mess: tall white steel case with sloping lit top, worktop on steel legs running 2.5 m, padded bench in front."""
+    P = []; prof(P, [(-.36, .0), (.36, 0), (.36, .92), (-.36, .92)], .74, 'hull', -.88, .012); prof(P, [(-.3, .94), (.34, .94), (.34, 1.14), (.12, 1.42), (-.3, 1.42)], .7, 'white', -.88, .015); f = Wall((-.88, 1.28, .235), (1, 0, 0), (0, .28, -.22), P); f = f if f.n.z > 0 else Wall(f.o, -f.r, f.u, P); f.box(0, 0, .56, .24, 0, .006, 'dark', .003); f.box(-.12, .02, .26, .14, .006, .012, 'lamp', .003); keys(f, .16, .02, 4, 4, .035, .03, 'white', 'yellow', .006); g = FR((-.88, .5, .36), P); g.poly(oct_(0, -.38, .6, .74, .04), 0, .015, 'hull', .006, .015); g.box(.22, .1, .03, .16, .015, .05, 'steel', .008)
+    bx(P, 1.76, .06, .8, 'white', .39, .92, 0, .015); bx(P, 1.76, .02, .84, 'steel', .39, .885, 0, .006); [P.append(cyl('lg', .025, .87, 'steel', (x, .44, z), n=14)) for x in (.2, 1.15) for z in (-.32, .32)]; [P.append(cyl('lg', .05, .02, 'steel', (x, .01, z), n=16)) for x in (.2, 1.15) for z in (-.32, .32)]; [P.append(bar('br', (x, .3, -.32), (x, .3, .32), .03, .03, 'steel', .004)) for x in (.2, 1.15)]
+    bx(P, 1.7, .08, .3, 'rubber', .42, .46, .78, .035); bx(P, 1.66, .03, .22, 'steel', .42, .405, .78, .005)
+    for x in (-.15, .95): P.append(cyl('bl', .022, .39, 'steel', (x, .2, .78), n=12)); P.append(cyl('bl', .1, .015, 'steel', (x, .008, .78), n=20))
+    for x in (.1, .6, 1.0): bx(P, .34, .02, .26, 'steel', x, .96, -.05, .008); [bx(P, .1, .03, .09, q, x + a, .975, -.05 + b, .012) for a, b, q in ((-.09, .05, 'yellow'), (.03, .05, 'cloth'), (-.05, -.06, 'white'))]; P.append(cyl('mu', .038, .09, 'white', (x + .13, 1.0, -.08), n=16, bev=.006))
+    return [finish([join(P, 'raw', False)], 'sulaco_mess_counter', dist=.4, rays=20)]
+
+def sulaco_locker_bank():
+    """2.5 m of ready-room lockers with louvred doors; the fourth door (`door`) opens, gear inside."""
+    P, D = [], []; W = .5; bx(P, 2.5, .14, .56, 'hull2', 0, .07, 0, 0); bx(P, 2.5, 2.0, .03, 'hull2', 0, 1.14, -.265, 0); bx(P, 2.5, .05, .58, 'hull', 0, 2.165, 0, 0); f = FR((0, 0, .26), P)
+    for i in range(6): bx(P, .035, 2.0, .54, 'hull', -2.5 / 2 + i * W + (.0175 if i == 0 else -.0175 if i == 5 else 0), 1.14, 0, .004)
+    def door(P, f, u, k):
+        f.box(u, 1.14, .46, 1.96, -.02, .012, 'hull', .006); f.poly(oct_(u, .24, .4, 1.8, .03), .012, .022, 'hull', .005, .012); [f.slats(u, v, .28, .2, 5, 'dark', .02, .015) for v in (.45, 1.86)]; f.box(u + .17, 1.15, .035, .14, .022, .05, 'steel', .008); f.box(u - .02, 1.55, .22, .07, .022, .027, 'white', .002); fw(f, 'L-%02d' % k, u - .02, 1.53, .042, 'dark', .027); f.box(u - .02, 1.3, .2, .14, .022, .026, 'dark' if k % 2 else 'web', .002)
+    for i in (0, 1, 2, 4): door(P, f, -1.0 + i * W, 21 + i)
+    x = .5; bx(P, .46, .02, .5, 'steel', x, 1.86, 0, .004); bx(P, .46, .02, .5, 'steel', x, .5, 0, .004); P.append(cyl('ra', .012, .46, 'steel', (x, 1.76, 0), axis='x', n=10)); [bx(P, .1, .8, .32, q, x + a, 1.3, -.02, .04, (0, 0, .03 * s)) for a, q, s in ((-.12, 'cloth', 1), (.02, 'armor', -1), (.14, 'web', 1))]; bx(P, .3, .2, .26, 'web', x, .62, .02, .05); P.append(lathe('he', [(.14, 0), (.145, .04), (.13, .1), (.08, .15), (0, .165)], 'armor', (x, 1.875, .02), n=20)); [bx(P, .11, .14, .28, 'rubber', x + a, .22, .02, .04) for a in (-.08, .08)]
+    g = FR((0, 0, .26), D); door(D, g, x, 24); bx(D, .3, .4, .004, 'white', x, 1.2, .238, 0); b = join(P, 'raw', False); d = finish(D, 'door', (x - .23, 1.14, .25), (b,), dist=.2, rays=16); return [finish([b], 'lockers', dist=.4, rays=20), d]
+
+def sulaco_shower():
+    """2.5 m of the shower bay: two heads on a chromed riser, pressed panels, half partition, drained grating floor."""
+    P = []; f = FR((0, 0, -.6), P); f.box(0, 1.25, 2.5, 2.5, -.12, 0, 'hull', 0); fl = FL((0, 0, 0), P); bx(P, 2.5, .04, 1.4, 'hull2', 0, .02, .1, 0); fl = FL((0, .055, .1), P); [fl.ring(oct_(x, -.66, 1.22, 1.32, .02), .04, -.015, .004, 'steel', .006) for x in (-.625, .625)]; [grate(fl, x, 0, 1.14, 1.24, 24, 8, 'steel', 0, .012, .008) for x in (-.625, .625)]
+    [f.poly(oct_(x, v, 1.14, h, .06), 0, .02, 'white', .008, .02) for x in (-.625, .625) for v, h in ((.1, .9), (1.06, 1.36))]
+    for x in (-.625, .625):
+        P.append(cyl('ri', .022, 1.25, 'steel', (x, 1.6, -.52), n=14)); P.append(tube('ar', [(x, 2.2, -.52), (x, 2.26, -.46), (x, 2.24, -.28)], .02, 'steel', 10, 2)); P.append(cyl('hd', .1, .035, 'steel', (x, 2.2, -.24), rot=(.25, 0, 0), n=24, r2=.06, bev=.006)); P.append(cyl('hd', .088, .006, 'dark', (x, 2.178, -.235), rot=(.25, 0, 0), n=20)); bx(P, .34, .12, .07, 'steel', x, 1.05, -.545, .02); [P.append(cyl('va', .042, .05, q, (x + a, 1.05, -.49), axis='z', n=16, bev=.008)) for a, q in ((-.11, 'red'), (.11, 'white'))]; bx(P, .22, .02, .12, 'steel', x + .32, 1.2, -.53, .004); bx(P, .08, .04, .05, 'white', x + .29, 1.23, -.53, .015); P.append(cyl('bo', .025, .13, 'yellow', (x + .37, 1.275, -.53), n=12, bev=.006))
+    for x in (-1.22, 0): bx(P, .045, 1.5, 1.2, 'hull', x, .95, 0, .012); bx(P, .06, .05, 1.24, 'steel', x, 1.72, 0, .012); P.append(cyl('ps', .025, 2.4, 'steel', (x, 1.2, .6), n=14)); g = SD((x + .0226, .95, 0), P, 1); g.poly(oct_(0, -.62, 1.0, 1.24, .08), 0, .012, 'white', .006, .015)
+    P.append(cyl('hr', .02, 2.5, 'steel', (0, 2.4, .6), axis='x', n=12)); [P.append(cyl('pi', r, 2.5, q, (0, y, -.54), axis='x', n=12)) for y, r, q in ((2.36, .035, 'orange'), (2.45, .03, 'steel'))]; bx(P, 1.2, .04, .12, 'lamp', 0, 2.44, -.38, .01); bx(P, 1.3, .06, .18, 'hull2', 0, 2.48, -.38, .01); P.append(plate('tw', [(.12, 1.76, .3), (.12, 1.2, .3), (.12, 1.2, -.05), (.12, 1.76, -.05)], .02, 'cloth', 0)) if False else bx(P, .075, .6, .4, 'pad', 0, 1.47, .2, .02)
+    return [finish([join(P, 'raw', False)], 'sulaco_shower', dist=.4, rays=20)]
+
+def sulaco_briefing_bench():
+    """2.5 m bench for the briefing: moulded seats on a steel beam, folding writing tablets."""
+    P = []; bx(P, 2.42, .1, .12, 'hull2', 0, .32, -.05, .012)
+    for x in (-.85, .85): bx(P, .08, .3, .1, 'hull2', x, .16, -.05, .01); bx(P, .1, .03, .56, 'steel', x, .015, -.03, .008); [P.append(cyl('b', .018, .012, 'dark', (x, .036, z), n=8)) for z in (-.26, .2)]
+    for i in range(4):
+        x = -.9375 + i * .625; prof(P, [(-.2, .4), (.24, .42), (.29, .455), (.25, .475), (-.16, .455), (-.26, .93), (-.3, .95), (-.31, .9), (-.24, .42)], .54, 'hull', x, .012); bx(P, .48, .05, .4, 'cloth', x, .485, .05, .022); bx(P, .46, .34, .05, 'cloth', x, .74, -.195, .022, (-.2, 0, 0)); bx(P, .1, .06, .1, 'steel', x, .39, -.05, .01)
+        P.append(bar('ar', (x + .3, .46, -.12), (x + .3, .68, -.1), .025, .05, 'steel', .005)); bx(P, .05, .03, .34, 'rubber', x + .3, .69, .04, .012); bx(P, .015, .22, .3, 'white', x + .33 if i < 3 else x + .3, .56, .05, .006) if i % 2 else None
+        bx(P, .1, .04, .004, 'white', x, .88, -.243, 0, (-.2, 0, 0))
+    return [finish([join(P, 'raw', False)], 'sulaco_briefing_bench', dist=.3, rays=20)]
+
+def sulaco_bridge_seat():
+    """Bridge chair on its floor rail: `seat` turns on the pedestal."""
+    P, S = [], []; [bx(P, .05, .04, 1.2, 'steel', x, .02, 0, .006) for x in (-.18, .18)]; bx(P, .5, .06, .5, 'hull2', 0, .07, 0, .015); P.append(cyl('pd', .13, .06, 'hull', (0, .13, 0), n=26, bev=.012)); P.append(cyl('pd', .07, .2, 'steel', (0, .24, 0), n=22)); hose(P, [(.1, .1, -.2), (.16, .2, -.26), (.1, .32, -.2)], .022)
+    bx(S, .5, .08, .5, 'hull2', 0, .37, 0, .02); k = len(S); pilot_seat(S); at(S, k, T(0, .2, 0, s=1.12))
+    for s in (-1, 1): prof(S, [(-.16, .6), (.3, .6), (.34, .68), (-.16, .7)], .11, 'hull', s * .33, .012); bx(S, .1, .035, .3, 'rubber', s * .33, .715, -.02, .014); g = FL((s * .33, .7, .24), S); keys(g, 0, .0, 3, 3, .028, .024, 'white', 'red', 0); bx(S, .05, .26, .1, 'hull2', s * .33, .5, -.05, .01)
+    p = join(P, 'raw', False); q = finish(S, 'seat', (0, .34, 0), (p,), dist=.2, rays=16); return [finish([p], 'pedestal', dist=.3, rays=16), q]
+
+def sulaco_bridge_console():
+    """2.5 m of bridge console: sloping desk, four tubes under a hood, overhead rail of repeaters."""
+    P = []; prof(P, [(-.45, 0), (.1, 0), (.16, .5), (.5, .62), (.52, .7), (.05, .84), (-.08, 1.24), (.02, 1.32), (-.02, 1.38), (-.45, 1.38)], 2.5, 'hull', 0, 0); f = Wall((0, .775, .285), (1, 0, 0), (0, .14, -.47), P); f = f if f.n.y > 0 else Wall(f.o, -f.r, f.u, P); f.box(0, 0, 2.4, .42, 0, .006, 'dark', .003)
+    for i, x in enumerate((-.9, -.3, .3, .9)): keys(f, x - .11, .02, 7, 6, .034, .028, 'white', 'yellow' if i % 2 else 'red', .006); switches(f, x + .14, .08, 4, 3, .036, .006); f.box(x + .14, -.1, .14, .1, .006, .012, 'screen', .002); [f.box(x - .22 + j * .03, .18, .02, .02, .006, .012, ('red', 'lamp', 'yellow', 'window')[(i + j) % 4], 0) for j in range(15)]
+    g = Wall((0, 1.04, -.01), (1, 0, 0), (0, .38, -.12), P); g.box(0, 0, 2.44, .36, -.01, .006, 'hull2', .003); [scr(g, x, .01, .46, .28, .006, .04) for x in (-.9, -.3, .3, .9)]; [dial(g, x, y, .04, .006) for x in (-.6, 0, .6) for y in (-.08, .04)]; b = FR((0, .28, .13), P); [b.poly(oct_(x, -.2, .54, .4, .04), -.02, .03, 'hull2', .008, .015) for x in (-.9, -.3, .3, .9)]
+    for x in (-1.1, 1.1): P.append(bar('ps', (x, 1.38, -.3), (x, 2.15, -.2), .06, .08, 'hull2', .01))
+    prof(P, [(-.4, 2.12), (.1, 2.16), (.14, 2.4), (-.4, 2.44)], 2.5, 'hull', 0, 0); h = Wall((0, 2.28, .125), (1, 0, 0), (0, .24, .04), P); [scr(h, x, 0, .3, .18, .0, .03) for x in (-1.0, -.6, .6, 1.0)]; keys(h, 0, .03, 14, 3, .05, .034, 'white', 'red', 0); [h.box(-.33 + i * .05, -.08, .03, .03, 0, .006, ('red', 'yellow', 'lamp')[i % 3], 0) for i in range(14)]
+    for x in (-.7, .1, .8): wire(P, 'rubber', .016, (x, 2.14, -.25), (x + .1, 1.95, -.3), (x - .05, 1.65, -.32), (x, 1.37, -.3))
+    return [finish([join(P, 'raw', False)], 'sulaco_bridge_console', dist=.4, rays=20)]
+
+def sulaco_corridor():
+    """2.5 m of gangway, 2.4 m clear and 2.6 m high, along X; open at both ends. Cut-corner section, ribs, padded kick panels, pipes and light troughs."""
+    P = []; w = 1.2
+    f = FL((0, 0, 0), P); f.box(0, 0, 2.5, 1.5, -.1, 0, 'hull2', 0); pts = [(-1.25 + .06 + i * .125, -.62 + j * .125) for i in range(20) for j in range(11)]; tread(P, [f.at(u, v) for u, v in pts], [int(i) % 2 for i in range(len(pts))]); [f.box(0, s * .97, 2.5, .44, -.1, -.03, 'dark', 0) for s in (-1, 1)]; [grate(f, 0, s * .97, 2.5, .42, 40, 4, 'steel', 0, .025, .008) for s in (-1, 1)]
+    for s in (-1, 1):
+        g = Wall((0, 0, -s * w), (s, 0, 0), (0, 1, 0), P); g.box(0, .95, 2.5, 1.9, -.12, -.03, 'hull', 0)
+        for u in (-.625, .625): g.poly(oct_(u, .14, 1.02, .66, .07), -.03, .035, 'pad', .02, .03); g.poly(oct_(u, .92, 1.02, .86, .08), -.03, .012, 'hull', .01, .025); g.poly(oct_(u, 1.02, .78, .5, .06), .012, .02, 'clad', .004, .008)
+        for u in (-1.25, 0, 1.25): a, b = max(u - .08, -1.25), min(u + .08, 1.25); g.poly([(a, 0), (b, 0), (b, 1.9), (a, 1.9)], -.03, .09, 'hull2', 0)
+        t = Wall((0, 1.9, -s * w), (s, 0, 0), (0, .7, s * .55), P); Lt = math.hypot(.7, .55); t.box(0, Lt / 2, 2.5, Lt, -.1, -.03, 'hull', 0); [t.box((max(u - .08, -1.25) + min(u + .08, 1.25)) / 2, Lt / 2, min(u + .08, 1.25) - max(u - .08, -1.25), Lt, -.03, .09, 'hull2', 0) for u in (-1.25, 0, 1.25)]; [t.box(u, .3, .86, .16, -.03, .02, 'hull2', .01) for u in (-.625, .625)]; [t.box(u, .3, .74, .09, .02, .03, 'lamp', .004) for u in (-.625, .625)]
+        for y, r, q in ((1.8, .035, 'steel'), (1.87, .02, 'orange')): P.append(cyl('pp', r, 2.5, q, (0, y, -s * (w - .13)), axis='x', n=12))
+    c = CE((0, 2.6, 0), P); c.box(0, 0, 2.5, 1.32, -.1, 0, 'hull2', 0); [P.append(cyl('dc', .13, 2.5, 'clad', (0, 2.5, z), axis='x', n=18)) for z in (-.32, .32)]; [P.append(cyl('dc', .14, .05, 'steel', (x, 2.5, z), axis='x', n=18, bev=.006)) for z in (-.32, .32) for x in (-.9, -.3, .3, .9)]; bx(P, 2.5, .05, .24, 'hull2', 0, 2.52, 0, 0); [bx(P, .9, .02, .13, 'lamp', x, 2.49, 0, .005) for x in (-.625, .625)]
+    g = Wall((0, 0, -w), (1, 0, 0), (0, 1, 0), P); fw(g, 'DECK C', .625, 1.6, .1, 'white', .013); g = Wall((0, 0, w), (-1, 0, 0), (0, 1, 0), P); g.box(-.625, 1.3, .3, .36, .02, .1, 'hull2', .015); k = FR((0, 0, 0), []); k = Wall(g.at(-.625, 1.3, .1), g.r, g.u, P); keys(k, 0, -.07, 3, 3, .06, .045, 'white', 'red', 0); scr(k, 0, .08, .22, .12, 0, .02)
+    return [finish([join(P, 'raw', False)], 'sulaco_corridor', dist=.8, rays=20)]
+
+def sulaco_corridor_door():
+    """Pressure door across the gangway (faces +Z, 2.4 m clear): cut-corner frame, two sliding leaves."""
+    P = []; sec = [(-1.25, 0), (1.25, 0), (1.25, 1.92), (.68, 2.66), (-.68, 2.66), (-1.25, 1.92)]; op = oct_(0, .06, 1.5, 2.12, .3); f = FR((0, 0, 0), P)
+    m = 48                                                    # bulkhead: outline of the gangway with the octagonal opening cut out
+    o = prism('bh', sec, .24, 'hull', 'z', bev=0); o = cut(o, prism('ct', op, 1, 'hull', 'z', bev=0)) or o; P.append(o)
+    for n, r in ((.12, (1, 0, 0)), (-.12, (-1, 0, 0))):
+        g = Wall((0, 0, n), r, (0, 1, 0), P); g.ring(oct_(0, -.02, 1.72, 2.28, .36), .11, 0, .07, 'hull2', .03); g.box(0, 2.42, .9, .2, 0, .05, 'hull2', .012); g.box(0, 2.42, .7, .1, .05, .056, 'window', .003); [g.box(s * 1.03, 1.0 + a, .24, .3, 0, .04, 'hull', .01, .02) for s in (-1, 1) for a in (-.66, .72)]; g.box(1.04, 1.2, .2, .32, 0, .07, 'hull2', .012); k = Wall(g.at(1.04, 1.2, .07), g.r, g.u, P); keys(k, 0, -.05, 3, 4, .045, .036, 'white', 'red', 0); k.box(0, .1, .14, .05, 0, .006, 'screen', 0); [haz(Wall(g.at(s * .8, .6, .07), g.u, -g.r, P), -.3, -.04, .7, .04, 0, 8) for s in (-1, 1)]; [P.append(cyl('hy', .035, .6, 'steel', g.at(s * 1.05, 1.95 if False else .85, .05), n=14)) for s in (-1,)]
+    bx(P, 1.5, .03, .3, 'steel', 0, .05, 0, .005); b = join(P, 'raw', False); out = []
+    for s in (-1, 1):
+        D = []
+        for n, r in ((.0, 1), (0, -1)):
+            g = Wall((0, 0, 0), (r, 0, 0), (0, 1, 0), D); q = s * r; h = [(q * .005, .06), (q * .52, .06), (q * .76, .3), (q * .76, 1.94), (q * .52, 2.18), (q * .005, 2.18)][::q]; g.poly(h, 0, .05, 'hull', .006); g.poly(inset(h, .1), .05, .065, 'white', .006, .015); g.box(q * .05, 1.12, .05, 2.1, .05, .06, 'dark', 0); g.poly(oct_(q * .4, 1.32, .4, .44, .07), .065, .08, 'hull2', .006, .012); g.slats(q * .4, .45, .36, .3, 6, 'hull2', .064, .012); g.box(q * .16, 1.1, .05, .26, .06, .1, 'steel', .01)
+            if q > 0: fw(g, 'C-04', q * .4, 1.5, .075, 'white', .08)
+        out.append(finish(D, 'leaf_l' if s > 0 else 'leaf_r', (s * .75, 0, 0), (b,), dist=.3, rays=16))
+    return [finish([b], 'frame', dist=.5, rays=20)] + out
+
+def sulaco_armory_cage():
+    """2.5 m of armoury cage: welded mesh in steel frames; `gate` hinged at one side, issue hatch in the fixed bay."""
+    P, G = [], []
+    def mesh_(f, u, v, w, h, p=.055): grate(f, u, v, w, h, round(w / p), round(h / p), 'steel', .004, .008, .005)
+    def frame(f, u, v, w, h): f.ring(oct_(u, v, w, h, .001), .045, -.022, .022, 'hull2', .004)
+    f = FR((0, 0, 0), P); [bx(P, .07, 2.5, .07, 'hull2', x, 1.25, 0, 0) for x in (-1.215, .28, 1.215)]; bx(P, 2.5, .08, .08, 'hull2', 0, 2.46, 0, 0); bx(P, 2.5, .05, .08, 'hull2', 0, .025, 0, 0)
+    frame(f, -.467, .06, 1.42, .92); mesh_(f, -.467, .52, 1.34, .84); frame(f, -.467, 1.5, 1.42, .92); mesh_(f, -.467, 1.96, 1.34, .84); bx(P, 1.42, .05, .5, 'steel', -.467, 1.0, .06, .01); [frame(f, x, 1.03, .38, .46) for x in (-.99, .06)]; [mesh_(f, x, 1.26, .3, .38) for x in (-.99, .06)]; frame(f, .747, 2.14, .86, .28); mesh_(f, .747, 2.28, .78, .2)
+    f.box(-.467, 2.3, .7, .16, .03, .045, 'yellow', .004); fw(f, 'ARMORY', -.467, 2.25, .09, 'dark', .045); g = FR((0, 0, 0), G); frame(g, .747, .06, .85, 2.06); frame(g, .747, 1.0, .85, .09); mesh_(g, .747, .54, .77, .9); mesh_(g, .747, 1.58, .77, 1.0); g.box(1.06, 1.05, .2, .3, -.03, .04, 'hull2', .012); k = FR((1.06, 1.08, .04), G); keys(k, 0, .03, 3, 3, .04, .034, 'white', 'red', 0); g.box(1.06, .95, .12, .03, .04, .08, 'steel', .008); [G.append(cyl('hg', .025, .14, 'steel', (.32, y, .02), n=12)) for y in (.3, 1.1, 1.9)]
+    b = join(P, 'raw', False); q = finish(G, 'gate', (.32, 0, .02), (b,), dist=.2, rays=12); return [finish([b], 'cage', dist=.3, rays=16), q]
+
+def sulaco_armory_bench():
+    """Armourer's bench: steel top with rubber mat, vice, swing lamp, bins, magazines and tool board."""
+    P = []; bx(P, 2.2, .06, .75, 'steel', 0, .9, 0, .01); bx(P, 1.2, .012, .55, 'rubber', -.1, .936, .04, .004); [bx(P, .07, .87, .07, 'hull2', x, .435, z, .008) for x in (-1.02, 1.02) for z in (-.3, .3)]; bx(P, 2.0, .04, .6, 'hull2', 0, .2, 0, .008); bx(P, .5, .62, .62, 'hull', .76, .55, 0, .01); f = FR((.76, .55, .31), P); [f.box(0, .2 - i * .2, .44, .17, 0, .015, 'hull', .006, .01) for i in range(3)]; [f.box(0, .2 - i * .2, .16, .025, .015, .04, 'steel', .006) for i in range(3)]
+    bx(P, 2.2, .95, .04, 'hull2', 0, 1.42, -.36, .008); f = FR((0, 1.42, -.34), P); [f.box(-1.0 + i * .1, .4 - j * .1, .012, .012, 0, .003, 'dark', 0) for i in range(21) for j in range(8)]
+    for i, (x, h) in enumerate(((-.95, .28), (-.86, .24), (-.77, .3), (-.68, .22), (-.58, .26))): P.append(cyl('tl', .013, h * .45, 'red' if i % 2 else 'yellow', f.at(x, .22, .02), n=10, bev=.003)); P.append(cyl('tl', .006, h * .6, 'steel', f.at(x, .22 - h * .5, .02), n=8))
+    f.box(-.2, .2, .5, .03, 0, .05, 'steel', .004); [f.box(-.4 + i * .1, .1, .06, .2, .005, .045, 'gun', .008, .004) for i in range(5)]; [f.box(-.4 + i * .1, .19, .05, .02, .01, .04, 'brass', .003) for i in range(5)]; [prof(P, [(-.33, y), (-.14, y), (-.14, y + .07), (-.2, y + .14), (-.33, y + .14)], .19, q, .32 + i * .21, .006) for i in range(4) for y, q in ((1.02, 'yellow' if i % 2 else 'red'), (1.22, 'hull'))]
+    bx(P, .14, .05, .16, 'hull2', -.85, .955, .24, .01); bx(P, .1, .1, .07, 'gun', -.85, 1.02, .22, .012); bx(P, .13, .08, .03, 'steel', -.85, 1.08, .27, .005); bx(P, .13, .08, .03, 'steel', -.85, 1.08, .33, .005); P.append(cyl('sc', .014, .26, 'steel', (-.85, 1.03, .36), axis='z', n=10)); P.append(cyl('sc', .007, .16, 'steel', (-.85, 1.03, .48), axis='x', n=8))
+    P.append(cyl('lb', .05, .03, 'hull2', (.55, .945, -.24), n=18)); P.append(bar('la', (.55, .95, -.24), (.45, 1.42, -.2), .02, .02, 'steel', .003)); P.append(bar('la', (.45, 1.42, -.2), (.15, 1.62, .05), .02, .02, 'steel', .003)); P.append(cyl('lh', .05, .12, 'yellow', (.13, 1.58, .07), rot=(.3, 0, .3), r2=.1, n=20) if False else lathe('lh', [(.02, .1), (.05, .09), (.1, 0), (.095, 0), (.045, .08), (.0, .085)], 'yellow', (.13, 1.52, .07), n=22)); P.append(cyl('lu', .05, .02, 'lamp', (.13, 1.54, .07), n=18))
+    bx(P, .62, .05, .06, 'gun', -.12, .975, .06, .012); bx(P, .3, .08, .06, 'gun', -.2, 1.0, .06, .014); bx(P, .05, .1, .05, 'gun', -.02, .99, .14, .012, (1.2, 0, 0)); [P.append(cyl('rd', .012, .05, 'brass', (.2 + i * .035, .965, .2), n=10)) for i in range(5)]; bx(P, .16, .12, .1, 'web', .42, 1.0, .1, .012); P.append(cyl('oi', .035, .13, 'red', (-.5, 1.0, -.1), n=16, bev=.008)); P.append(cyl('oi', .008, .06, 'steel', (-.5, 1.09, -.1), n=8))
+    return [finish([join(P, 'raw', False)], 'sulaco_armory_bench', dist=.35, rays=20)]
+
+# ---- EEV ---------------------------------------------------------------------------------------------------------------------------
+def eev_type337():
+    """Type 337 escape vehicle: slab with five berths side by side and the docking arm at the starboard end. Front +Z, top +Y, port +X; keel at y 0."""
+    P = []; X0, X1, AX, H = -3.2, 6.6, -6.6, 2.5; zf, zb = 2.9, -3.3
+    P.append(hull('sl', [(x, y, z) for x in (X0, X1 - .5) for y, z in ((H, 1.75), (H, zb + .7), (1.7, zb), (.5, zb), (0, zb + .7), (0, 1.9), (.45, zf), (.8, zf))] + [(X1, y, z) for y, z in ((1.95, 1.75), (1.95, zb + .9), (.6, zb + .7), (.5, 2.2), (.9, 2.4))], 'white', .05, 1))
+    f = FL((0, H, 0), P); pitch = 1.78; xs = [X0 + .95 + i * pitch for i in range(5)]
+    for i, x in enumerate(xs):                                # berth: flanked strips, teardrop blister cut off flat in front, twin panels, thruster cluster
+        f.box(x + pitch / 2, .75, .1, 4.3, 0, .06, 'white', .01) if i < 4 else None; f.box(x, .45, pitch - .22, 3.6, 0, .03, 'white', .01, .02); R = []
+        for t in [k / 12 for k in range(13)]: z = 1.0 - t * 2.35; w = .6 * math.sqrt(max(0, 1 - (max(0, t - .12) / .88) ** 1.8)) + .004; h = w * .82; R.append([(x + math.cos(a) * w, H + .02 + math.sin(a) * h, z) for a in [j / 14 * math.pi for j in range(15)]])
+        P.append(loft('bl', R, 'white')); P.append(mesh('bf', [(x + math.cos(a) * .55, H + .03 + math.sin(a) * .45, 1.004) for a in [j / 14 * math.pi for j in range(15)]], [tuple(range(15))], 'dark')); P.append(mesh('bf', [(x + math.cos(a) * .55, H + .03 + math.sin(a) * .45, 1.0) for a in [j / 14 * math.pi for j in range(15)]], [tuple(range(14, -1, -1))], 'dark')); [f.box(x + s * .3, -1.36, .42, .3, .03, .055, 'white', .012, .02) for s in (-1, 1)]; g = FL((x, H, zb + 1.3), P); g.box(0, 0, 1.3, .8, .03, .1, 'hull2', .02)
+        for a, b in ((-.42, .2), (0, -.1), (.42, .2), (-.2, .28), (.22, .28)):
+            c = (x + a, H, zb + 1.3 - b); P.append(cyl('th', .1, .3, 'gun', (c[0], H + .22, c[2]), n=14, bev=.02)); P.append(lathe('th', [(.05, 0), (.13, .16), (.115, .16), (.0, .03)], 'dark', (c[0], H + .36, c[2]), n=16)); [P.append(bar('fn', (c[0], H + .3, c[2]), (c[0] + math.cos(t) * .24, H + .2, c[2] + math.sin(t) * .24), .05, .09, 'gun', .01)) for t in (.5, 2.6, 4.7)]
+        wire(P, 'dark', .03, (x - .5, H + .12, zb + 1.5), (x - .2, H + .34, zb + 1.4), (x + .2, H + .3, zb + 1.2), (x + .5, H + .12, zb + 1.1))
+    # Sloping front: row of dark panels with the reaction jets, red lower edge.
+    g = Wall((0, H, 1.75), (1, 0, 0), (0, H - .8, -(zf - 1.75)), P); Ls = math.hypot(H - .8, zf - 1.75); n = 15; w = (X1 - .5 - X0 - .1) / n; g.box((X0 + X1 - .5) / 2, -Ls / 2, X1 - .5 - X0, Ls, 0, .02, 'hull2', 0)
+    for i in range(n):
+        u = X0 + .05 + (i + .5) * w; g.poly(oct_(u, -Ls + .1, w - .08, Ls - .2, .05), .02, .05, 'hull2', .012, .015)
+        if i % 4 == 1: P.append(lathe('jt', [(.13, 0), (.13, .05), (.07, .07), (.05, .02), (0, .02)], 'steel', n=18)); P[-1].matrix_world = Matrix.Translation(g.at(u, -Ls + .5, .05)) @ g.n.to_track_quat('Y', 'X').to_matrix().to_4x4()
+    b = Wall((0, .62, zf), (1, 0, 0), (0, 1, 0), P); b.box((X0 + X1 - .5) / 2, 0, X1 - .5 - X0 - .06, .3, 0, .03, 'red', .01); c = Wall((0, .22, (zf + 1.9) / 2), (1, 0, 0), (0, .45, zf - 1.9), P); c.box((X0 + X1 - .5) / 2, 0, X1 - .5 - X0 - .06, 1.0, 0, .03, 'red', .01); [bx(P, .5, .2, .3, 'hull2', x, .32, zf + .05, .03) for x in (-1.2, 1.6, 4.4)]
+    # Port end: hatch in its stepped recess.
+    q = 0; e = SD((X1, 0, 0), P, 1); e.ring([(-1.5, .75), (.9, .62), (1.8, .8), (1.8, 1.7), (.9, 1.85), (-1.2, 1.85)], .1, 0, .06, 'hull2', .04); e.poly([(-1.2, .95), (.7, .85), (1.45, 1.05), (1.4, 1.5), (.6, 1.68), (-.9, 1.68)], 0, .05, 'white', .015, .04); e.box(.2, 1.3, .5, .1, .05, .09, 'yellow', .01); [e.box(1.15, 1.05 + i * .14, .2, .05, .05, .08, 'dark', .006) for i in range(4)]
+    # Docking arm: long wedge, fluted throat, umbilical socket, hatch.
+    az0, az1 = -4.0, 6.0; o = [(AX, -4.0), (AX, 4.9), (AX + .8, az1), (X0 - .4, az1), (X0, 5.4), (X0, -4.0)]; P.append(hull('ar', [(x, y, z) for x, z in o for y in (.35, H + .25)] + [(x, 0, z) for x, z in ((AX + .4, -3.5), (AX + .4, 4.4), (AX + 1, 5.2), (X0 - .3, 4.8), (X0 - .3, -3.5))] + [], 'white', .05, 1)); t = H + .25; fa = FL((0, t, 0), P); xc = (AX + X0) / 2; w = X0 - AX
+    fa.ring([(xc - 1.3, -5.6), (xc + 1.1, -5.6), (xc + 1.35, -5.2), (xc + 1.35, 3.4), (xc - 1.3, 3.4)], .12, 0, .1, 'white', .06); P[-1].data.update()
+    ar = [o for o in P if o.name.startswith('ar')][-1]; cut(ar, prism('ct', [(5.5, t + .2), (5.42, t - .06), (2.7, t - 1.0), (2.35, t - 1.0), (2.35, t + .2)], 2.16, 'hull', 'x', (xc, 0, 0), bev=0)); sl = Vector((0, .94, 2.72)).normalized(); fs = Wall((xc, t - .53, 4.06), (1, 0, 0), tuple(-sl), P)
+    for s in (-1, 1): [bx(P, .09, .32 - i * .03, 5.0, 'white', xc + s * (1.12 - i * .13), t + .14 - i * .015, .1, .02) for i in range(3)]; [P.append(bar('fl', (xc + s * (.1 + i * .2), t + .1, 2.4), (xc + s * (.1 + i * .2), t - .95, 2.52), .1, .14, 'white', .015)) for i in range(5)]; [fs.beam((s * (.1 + i * .2), 1.3), (s * (.07 + i * .09), .4), .05, .05, 'white', 0, .01) for i in range(4)]; g = SD((xc + s * 1.08, t - .3, 3.0), P, -s); g.slats(0, 0, .9, .4, 4, 'white', 0, .04)
+    prof(P, [(2.3, t), (2.75, t), (2.4, t + .3), (-3.2, t + .3), (-3.2, t)], 1.75, 'white', xc, .03); fh = FL((xc, t + .3, 0), P); fh.poly([(-.55, -1.6), (.1, -1.6), (.1, -.7), (.55, -.4), (.55, 1.5), (.3, 1.8), (-.3, 1.8), (-.55, 1.5)], 0, .09, 'white', .02, .03); fh.poly(oct_(0, -.1, .8, 1.6, .22), .09, .12, 'white', .012, .02); fh.box(-.22, -1.1, .42, .6, .09, .11, 'hull', .008); [fh.box(-.22, -1.3 + i * .12, .3, .04, .11, .12, 'hull2', 0) for i in range(4)]; fw(fh, '337', .2, .9, .22, 'hull2', .12)
+    k = len(P); P.append(cyl('um', .62, .1, 'dark', (xc, t + .06, 4.45), n=36, bev=.02)); P.append(lathe('um', [(.6, 0), (.6, .16), (.55, .2), (.46, .2), (.42, .1), (.42, .0)], 'gun', (xc, t + .03, 4.45), n=36)); P.append(cyl('um', .16, .2, 'gun', (xc, t + .1, 4.45), n=20, bev=.02)); [P.append(cyl('um', .09, .16, 'steel', (xc + math.cos(a) * .28, t + .1, 4.45 + math.sin(a) * .28), n=14, bev=.012)) for a in [i * math.tau / 6 for i in range(6)]]
+    at(P, k, Matrix.Translation(fs.at(0, -.45, -.03)) @ fs.n.to_track_quat('Y', 'X').to_matrix().to_4x4() @ T(-xc, -t, -4.45))
+    fr = Wall((AX + 2.0, 1.4, az1), (1, 0, 0), (0, 1, 0), P); fr.box(-.1, -.1, 1.9, 1.6, 0, .02, 'red', .01); sd = SD((X0, 0, 0), P, 1); sd.box(-4.2, 1.5, .3, .35, 0, .02, 'hull2', .01)
+    # Four salvage clamps at the back, each with its shackle eye.
+    for x in (AX + .6, X0 + .9, 2.2, X1 - 1.1):
+        z0 = -3.9 if x < X0 else zb + .1; k = len(P); prof(P, [(.5, -.3), (-.4, -.9), (-1.5, .55), (-1.7, .95), (-1.45, 1.35), (-1.0, 1.35), (.3, .15)], .8, 'white', 0, .04); [P.append(cyl('ey', .24, .05, 'dark', (s * .41, .9, -1.32), axis='x', n=22)) for s in (-1, 1)]; [P.append(cyl('ey', .15, .1, 'steel', (s * .42, .9, -1.32), axis='x', n=18, bev=.015)) for s in (-1, 1)]; [bx(P, .03, .5, .4, 'hull2', s * .405, .0, -.5, .01, (-.7, 0, 0)) for s in (-1, 1)]; at(P, k, T(x, 1.9, z0))
+    for s, y in ((1, .02),): u = Wall((0, 0, 0), (1, 0, 0), (0, 0, 1), P); [u.box(X0 + 1 + i * 1.78, -.8, 1.5, 3.4, -.02, .04, 'red' if i % 2 else 'hull2', .02, .04) for i in range(5)]
+    return [finish([join(P, 'raw', False)], 'eev_type337', dist=1.2, rays=20)]
+
+# ---- USCSS Nostromo ----------------------------------------------------------------------------------------------------------------
+def rocta(w, h, c, y0=0, n=4, r=.18):
+    """Octagon w x h standing on y0, its eight corners rounded; list of (u, v)."""
+    p = [Vector(q) for q in _oct(0, y0, w, h, c)]; out = []
+    for i in range(8):
+        a, b, d = p[i - 1], p[i], p[(i + 1) % 8]; A, B = b + (a - b).normalized() * r, b + (d - b).normalized() * r; out += [tuple((A * (1 - t) ** 2) + b * (2 * t * (1 - t)) + B * t ** 2) for t in [k / n for k in range(n + 1)]]
+    return out
+def sweep(P, f, path, sec, slot):
+    """Moulding of cross-section sec [(outward, out of the wall)] run round a closed path of the frame f."""
+    m, n = len(path), len(sec); ctr = sum((Vector(p) for p in path), Vector((0, 0))) / m; V = []
+    for i, p in enumerate(path):
+        t = (Vector(path[(i + 1) % m]) - Vector(path[i - 1])).normalized(); q = Vector((t.y, -t.x)); q = q if q.dot(Vector(p) - ctr) > 0 else -q; V += [f.at(*(Vector(p) + q * a), b) for a, b in sec]
+    o = mesh('sw', V, [(i * n + j, i * n + (j + 1) % n, (i + 1) % m * n + (j + 1) % n, (i + 1) % m * n + j) for i in range(m) for j in range(n)], slot, True); fix(o); P.append(sharp(o, 40))
+def fix(o):
+    import bmesh
+    b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free()
+def cush(P, w, h, d, slot, x, y, z, bev, rot=(0, 0, 0)): P.append(box('cu', (w, h, d), slot, (x, y, z), rot, bev, 3))
+def roll(P, x0, x1, y, z, r, slot='pad', cap=True):
+    """Upholstered roll along X with its white end discs."""
+    n = 5; L = x1 - x0; pr = [(0, 0), (r * .9, .0), (r, .025)] + [q for i in range(1, n) for q in ((r, L * i / n - .012), (r * .955, L * i / n), (r, L * i / n + .012))] + [(r, L - .025), (r * .9, L), (0, L)]; o = lathe('ro', pr, slot, n=18); o.matrix_world = Matrix.Translation((x0, y, z)) @ Matrix.Rotation(-math.pi / 2, 4, 'Z'); P.append(o)
+    if cap: [P.append(cyl('rc', r * .92, .025, 'white', (x, y, z), axis='x', n=20, bev=.006)) for x in (x0 - .006, x1 + .006)]
+
+def nostromo_corridor():
+    """2.5 m of the upper gangway along X: thick rounded octagonal frames, padded rolls between them, lit egg-crate ceiling, grated floor."""
+    P = []; W, H, c = 2.3, 2.35, .52
+    for x, w in ((-1.25, .13), (0, .24), (1.25, .13)):
+        f = Wall((x, 0, 0), (0, 0, -1), (0, 1, 0), P); a, b = (0, .13) if x < 0 else (-.13, 0) if x > 0 else (-.12, .12)
+        sweep(P, f, rocta(W - .24, H - .12, c, .06), [(.3, a), (.03, a), (0, a + .03), (0, b - .03), (.03, b), (.3, b)] if x == 0 else [(.3, a), (0 if x < 0 else .03, a), (0, a + .03), (0, b - .03), (.03 if x < 0 else 0, b), (.3, b)], 'white')
+    for x0, x1 in ((-1.1, -.14), (.14, 1.1)):
+        for s in (-1, 1):
+            for i, y in enumerate((.65, .89, 1.13, 1.37, 1.61)): roll(P, x0, x1, y, s * (W / 2 + .03), .124)
+            for t in (.12, .56, 1.0): roll(P, x0, x1, 1.84 + t * .44, s * (W / 2 + .02 - t * .44), .124)
+            k = Wall(((x0 + x1) / 2, .1, s * (W / 2 - c + .12)), (-s, 0, 0) if s > 0 else (1, 0, 0), (0, .42, s * .42), P); k = k if k.n.y > 0 else Wall(k.o, -k.r, k.u, P); k.box(0, .28, x1 - x0 + .02, .62, -.06, 0, 'hull', 0); k.box(0, .28, x1 - x0 - .06, .5, 0, .035, 'pad', .02, .03)
+            g = Wall(((x0 + x1) / 2, 1.16, s * (W / 2 + .13)), (-s, 0, 0), (0, 1, 0), P); g = g if g.n.z * s < 0 else Wall(g.o, -g.r, g.u, P); g.box(0, 0, x1 - x0 + .1, 1.5, -.04, 0, 'hull2', 0)
+        c0 = CE(((x0 + x1) / 2, H - .02, 0), P); c0.box(0, 0, x1 - x0 + .1, 1.0, -.08, -.03, 'lamp', 0); grate(c0, 0, 0, x1 - x0 + .04, .98, 9, 9, 'white', .02, .045, .012)
+    f = FL((0, .055, 0), P); bx(P, 2.5, .03, 1.4, 'hull2', 0, -.0, 0, 0); grate(f, 0, 0, 2.5, 1.1, 28, 9, 'steel', 0, .03, .008); [bx(P, 2.5, .07, .08, 'white', 0, .025, s * .59, 0) for s in (-1, 1)]
+    g = Wall((-1.115, 0, 0), (0, 0, -1), (0, 1, 0), P); [g.box(-.09 + i * .09, 2.08, .075, .075, -.0, .012, 'red' if i % 2 else 'white', .003) for i in range(3)]
+    b = Wall((.62, 1.16, -(W / 2 - .1)), (1, 0, 0), (0, 1, 0), P); b.box(0, 0, .2, .52, -.1, .03, 'white', .025); b.box(0, .1, .13, .16, .03, .036, 'red', .003); fw(b, 'AIR', 0, .075, .04, 'white', .036); b.box(0, -.12, .12, .12, .03, .05, 'hull2', .01)
+    return [finish([join(P, 'raw', False)], 'nostromo_corridor', dist=.6, rays=20)]
+
+def nostromo_ladder():
+    """White cast ladder of the junction, rounded openings, 2.5 m."""
+    P = []; f = FR((0, 0, 0), P); o = prism('la', [(-.27, 0), (.27, 0), (.27, 2.5), (-.27, 2.5)], .075, 'white', 'z', bev=0)
+    for i in range(7): y = .1 + i * .345; cut(o, prism('ct', [(a, b) for a, b in rocta(.42, .27, .07, y, 2, .03)], .3, 'white', 'z', bev=0))
+    bevel(o, .012, 2); P.append(o); [bx(P, .1, .05, .1, 'hull', s * .24, .025, 0, .008) for s in (-1, 1)]; return [finish(P, 'nostromo_ladder', dist=.2, rays=16)]
+
+def nested(f, pts, k, w, g, n, d, slot='pad', fill=True):
+    """Set of k ridges following an outline inwards."""
+    for i in range(k): f.ring(inset(pts, i * (w + g)) if i else pts, w, n, n + d, slot, w * .25)
+    if fill: q = inset(pts, k * (w + g)); f.poly(q, n, n + d * 1.6, slot, .02, .05)
+def nostromo_maze_panel():
+    """Quilted wall of the hypersleep room: octagonal medallion with nested stepped ridges. 2.5 x 2.5 m."""
+    P = []; f = FR((0, 0, 0), P); f.box(0, 1.25, 2.5, 2.5, -.12, 0, 'white', 0); f.box(0, .07, 2.5, .14, 0, .06, 'white', 0); out = _oct(0, .16, 2.3, 2.26, .58); nested(f, out, 3, .035, .022, 0, .035, fill=False); inner = inset(out, .185); f.ring(inner, .05, 0, .06, 'pad', .02)
+    nested(f, trap(0, 1.56, .86, .5, .66), 5, .024, .018, 0, .045)
+    for s in (-1, 1):
+        m = [(.1, 1.0), (.3, .8), (.72, .8), (.93, 1.0), (.93, 1.36), (.72, 1.56), (.46, 1.54), (.4, 1.42), (.1, 1.42)]; m = [(s * a, b) for a, b in m][::s]; nested(f, m, 5, .022, .017, 0, .045)
+        for q in ([(.03, .4), (.5, .4), (.7, .6), (.68, .76), (.28, .76), (.08, .95), (.03, .95)], [(.76, .64), (.93, .8), (.93, .93), (.75, .76)], [(.47, 1.6), (.74, 1.6), (.93, 1.42), (.93, 1.74), (.55, 2.1), (.32, 2.1)]): f.poly([(s * a, b) for a, b in q][::s], 0, .055, 'pad', .02, .03)
+        [f.box(s * 1.2, y, .05, .3, 0, .03, 'white', .01) for y in (.5, 1.25, 2.0)]; f.pipe([(s * 1.235, .14, .02), (s * 1.235, 2.5, .02)], .018, 'white')
+    f.box(0, 1.49, .15, .11, 0, .07, 'white', .01); f.box(0, 1.49, .11, .07, .07, .074, 'dark', 0); f.box(0, 1.49, .08, .02, .074, .077, 'window', 0); f.box(0, .3, 1.1, .12, 0, .04, 'pad', .02); return [finish([join(P, 'raw', False)], 'nostromo_maze_panel', dist=.25, rays=20)]
+
+PL = 2.72                                                     # reach of a capsule from the centre of the star
+def nostromo_cryo_hub():
+    """Middle of the hypersleep star: octagonal white pylon, instrument face towards +Z. The seven capsules go at 45 k degrees, k = 1..7."""
+    P = []; R = lambda r, y: [(r * math.cos(a), y, r * math.sin(a)) for a in [math.pi / 8 + i * math.pi / 4 for i in range(8)]]
+    for a, b in ((R(.95, 0) + R(.95, .32), 'white'), (R(.88, .3) + R(.58, .86), 'white'), (R(.58, .84) + R(.5, 1.12), 'white'), (R(.56, 1.12) + R(.56, 1.2), 'white'), (R(.4, 1.2) + R(.3, 1.32), 'white'), (R(.2, 1.32) + R(.12, 1.42), 'hull')): P.append(hull('hb', a, b, .02, 1))
+    for i in range(8):
+        a = i * math.pi / 4; s, c = math.sin(a), math.cos(a); q = math.cos(math.pi / 8); f = Wall((s * .88 * q, .3, c * .88 * q), (c, 0, -s), (-s * .3 * q, .56, -c * .3 * q), P)
+        if i == 0: keys(f, 0, .42, 8, 2, .034, .026, 'hull', 'red', .002); f.box(0, .31, .32, .1, 0, .006, 'hull2', .003); [f.box(-.12 + k * .035, .31, .022, .04, .006, .012, ('white', 'lamp', 'yellow')[k % 3], 0) for k in range(8)]; f.box(0, .2, .13, .06, 0, .02, 'white', .008); f.box(0, .205, .1, .03, .02, .023, 'window', 0); switches(f, 0, .12, 6, 1, .045, .0)
+        g = Wall((s * .57 * q, .93, c * .57 * q), (c, 0, -s), (-s * .06, 1, -c * .06), P); g.box(0, .04, .16, .09, 0, .015, 'hull', .006); g.box(0, .04, .12, .055, .015, .018, 'dark', 0); g.box(0, .04, .09, .015, .018, .021, 'window', 0)
+        if i == 0: h = Wall((s * .955 * q, 0, c * .955 * q), (c, 0, -s), (0, 1, 0), P); h.box(0, .16, .2, .2, 0, .006, 'red', .003); h.box(0, .16, .17, .17, .006, .009, 'white', 0); h.poly([(-.05, .21), (0, .15), (.05, .21)][::-1], .009, .012, 'dark', 0); h.box(0, .12, .1, .014, .009, .012, 'red', 0)
+        [f.box(-.14 + k * .04, .575, .02, .03, -.01, .03, 'hull', .003) for k in range(8)]
+    return [finish([join(P, 'raw', False)], 'nostromo_cryo_hub', dist=.4, rays=20)]
+def nostromo_cryopod():
+    """One capsule of the star; origin at the centre of the star, feet towards +Z. `lid`: clear shell on a white rim hinged at the hub."""
+    P, L, G = [], [], []; z0, z1 = .72, PL; oval = lambda t, k=1.0: ((.33 * math.sin(t) * (1 + .06 * math.cos(t))) * k, 1.62 + (.84 + (k - 1) * .33) * -math.cos(t))
+    P.append(hull('pb', [(s * x, y, z) for s in (-1, 1) for x, y, z in ((.3, .3, z0), (.3, .62, z0), (.52, .3, 1.35), (.5, .66, 1.35), (.52, .3, z1 - .12), (.47, .6, z1 - .12), (.44, .3, z1), (.4, .54, z1))], 'white', .04, 2)); P.append(hull('pf', [(s * x, y, z) for s in (-1, 1) for x, y, z in ((.2, 0, .8), (.36, 0, 1.5), (.36, 0, 2.3), (.24, .32, .8), (.44, .32, 1.4), (.44, .32, 2.5))], 'white', .02, 1))
+    n = 36; body = P[0]; cut(body, loft('ct', [[(x, y, z) for x, z in [oval(i / n * math.tau, k) for i in range(n)]] for y, k in ((.42, .86), (.55, .98), (.9, 1.02))], 'pad', smooth=True)); P.append(loft('bd', [[(x, y, z) for x, z in [oval(i / n * math.tau, k) for i in range(n)]] for y, k in ((.405, .86), (.44, .84), (.45, .6))], 'pad')); bx(P, .34, .07, .22, 'pad', 0, .475, .98, .03)
+    ring = lambda k, y: [Vector((x, y, z)) for x, z in [oval(i / n * math.tau, k) for i in range(n + 1)]]
+    yr = lambda p: .645 + .0 * p.z; P.append(tube('rm', [Vector((p.x, .652, p.z)) for p in ring(1.03, 0)], .018, 'white', 8, 0)); f = SD((.505, .46, 1.9), P, 1); f.box(0, 0, 1.3, .012, -.01, .008, 'hull', 0); f = FR((0, .42, z1), P); f.box(0, 0, .3, .12, -.02, .012, 'hull', .006); fw(f, '723', 0, -.02, .05, 'dark', .012)
+    [L.append(tube('lr', [Vector((p.x, .69 + e, p.z)) for p in ring(1.03 + e, 0)], .014, 'white', 8, 0)) for e in (0, .05)]; [L.append(bar('lh', (s * .12, .7, .84), (s * .12, .72, .7), .03, .03, 'steel', .005)) for s in (-1, 1)]
+    prof_ = [(1.03, .69), (1.0, .8), (.86, .92), (.6, 1.0), (.3, 1.03), (.02, 1.035)]; G.append(loft('gs', [[(x, y, z) for x, z in [oval(i / n * math.tau, k) for i in range(n)]] for k, y in prof_], 'glass', cap=False)); H = (0, .7, .74); b = join(P, 'raw', False); return [finish([b], 'capsule', dist=.4, rays=20), finish(L, 'lid', H, dist=.1, rays=10), finish(G, 'lid_glass', H, dist=.05, rays=4, strength=0)]
+
+def nostromo_airlock_wall():
+    """5 m wall with the rounded airlock door in its octagonal recess, lamp slits, lockers and pressed pipework. `door` slides sideways."""
+    P = []; f = FR((0, 0, 0), P); H = 2.6; dw = rocta(1.3, 1.62, .27, .42, 5, .18); o = prism('w', [(-2.5, 0), (2.5, 0), (2.5, H), (-2.5, H)], .3, 'white', 'z', (0, 0, -.15), bev=0); cut(o, prism('ct', dw, 1.5, 'white', 'z', bev=0)); P.append(o)
+    octo = [(-1.2, .72), (-.62, .3), (.62, .3), (1.2, .72), (1.2, 1.72), (.62, 2.14), (-.62, 2.14), (-1.2, 1.72)]; f.ring(octo, .1, 0, .07, 'white', .04); sweep(P, f, dw, [(-.006, -.3), (-.006, .06), (.02, .085), (.07, .085), (.1, .05), (.1, 0)], 'white'); [f.poly([(s * a, b) for a, b in q][::s], 0, .025, 'white', .012, .02) for s in (-1, 1) for q in ([(.78, .72), (1.05, .84), (1.05, 1.6), (.78, 1.72)],)]
+    for s in (-1, 1):
+        f.box(s * 1.42, 1.28, .15, 1.12, 0, .02, 'white', .01); f.box(s * 1.42, 1.28, .09, 1.04, .02, .026, 'lamp', 0); [f.box(s * 1.42, .8 + i * .08, .1, .014, .026, .036, 'white', 0) for i in range(13)]
+        # Locker flap and monitor.
+        f.poly(_oct(s * 2.02, 1.28, .82, .74, .14), 0, .035, 'white', .015, .03); f.poly(_oct(s * 2.02, 1.36, .66, .56, .08), .035, .06, 'hull', .012, .015); f.box(s * 2.02, 1.8, .26, .13, .06, .1, 'hull', .012); f.box(s * 2.02, 1.4, .24, .08, .06, .1, 'hull', .012); f.poly([(s * 2.02 + a, 1.52 + b) for a, b in ((-.045, .03), (0, -.03), (.045, .03), (.02, .03), (.02, .07), (-.02, .07), (-.02, .03))], .06, .064, 'red', 0); r = rocta(.66, .5, .1, .7, 3, .05); f.ring([(s * 2.02 + a, b) for a, b in r], .06, 0, .05, 'white', .02); f.poly([(s * 2.02 + a, b) for a, b in inset(r, .07)], 0, .006, 'dark', 0)
+        for y, r0 in ((.42, .055), (.27, .06)): P.append(tube('pi', [(s * 1.62, y - .07, .0), (s * 1.7, y, .08), (s * 2.36, y, .08), (s * 2.46, y - .07, 0)], r0, 'white', 12, 1))
+        for q, y0 in (((.7, .08, 1.36, .6), 0), ((.62, 2.12, 1.36, 2.55), 1)):   # triangular pressed fields full of pipes
+            x0, a, x1, b = q; tr = [(x0, a), (x1, a), (x1, b)] if y0 == 0 else [(x0, b), (x1, a), (x1, b)]; tr = [(s * u, v) for u, v in tr]; tr = tr if area2(tr) > 0 else tr[::-1]; f.ring(tr, .025, 0, .03, 'white', .01); rr = random.Random(int(q[1] * 100) + s); cx, cy = sum(u for u, v in tr) / 3, sum(v for u, v in tr) / 3
+            for i in range(4): t = rr.uniform(.0, .55); m = [(cx + (u - cx) * (.25 + i * .15), cy + (v - cy) * (.25 + i * .15)) for u, v in tr]; P.append(tube('tp', [f.at(*m[0], .012), f.at(*m[1], .016), f.at(*m[2], .012)], .014, 'white', 7, 1))
+            P.append(cyl('tv', .05, .03, 'white', f.at(cx, cy, .02), axis='z', n=16, bev=.008))
+        [f.box(s * (1.62 + i * .33), 2.36, .3, .38, 0, .02, 'white', .01, .012) for i in range(3)]; [f.box(s * (1.62 + i * .33), 2.3, .09, .11, .02, .035, 'hull', .004) for i in range(3)]
+    f.box(0, 2.38, .92, .3, 0, .05, 'hull', .015); [f.box(-.18 + i * .16, 2.38, .1, .1, .05, .056, q, .003) for i, q in enumerate(('white', 'dark', 'dark'))]; [f.box(x, 2.34 + i * .06, .07, .03, .05, .056, 'dark', 0) for x in (-.36, .36) for i in range(2)]; f.box(0, .1, .74, .1, 0, .06, 'hull', .015); fw(f, 'AIRLOCK', 0, .215, .035, 'red', 0); f.box(-1.42, 1.98, .14, .14, 0, .03, 'hull', .008); [f.box(-1.45 + i * .06, 1.98 + j * .05 - .02, .03, .03, .03, .04, 'red' if i == j else 'white', .004) for i in range(2) for j in range(2)]
+    b = join(P, 'raw', False); D = []; g = FR((0, 0, -.2), D); g.poly(rocta(1.44, 1.76, .24, .35, 3, .1), -.06, 0, 'white', 0); [g.poly([(s * a, b_) for a, b_ in q][::s], 0, .025, 'white', .012, .025) for s in (-1, 1) for q in ([(.14, .6), (.46, .64), (.46, .84), (.14, .9)], [(.2, 1.0), (.46, .96), (.46, 1.42), (.2, 1.38)], [(.14, 1.52), (.46, 1.56), (.46, 1.78), (.14, 1.84)])]; [g.box(x, y, .09, .09, 0, .012, 'red', .003) for x, y in ((0, 1.22), (-.1, 1.62), (.1, 1.22), (-.1, .72))]; [g.box(x, y, .04, .05, .012, .015, 'white', 0) for x, y in ((0, 1.22), (-.1, 1.62), (.1, 1.22), (-.1, .72))]
+    return [finish([b], 'wall', dist=.4, rays=20), finish(D, 'door', (0, .38, -.2), dist=.2, rays=16)]
+
+def nostromo_muthur():
+    """Interface room of MU/TH/UR: twelve-sided dome of lamp panels, door bay to the back, three monitors. Seen from inside; clear radius 1.9 m, the open bay faces +Z."""
+    P = []; N = 12; R0 = 1.95; rnd = random.Random(6); lv = [(0, 1.95), (.42, 1.97), (.98, 1.97), (1.24, 1.95), (1.5, 1.9), (2.0, 1.62), (2.38, 1.16), (2.56, .62)]
+    P.append(cyl('fl', 2.05, .06, 'hull', (0, -.03, 0), n=N)); pt = lambda i, r, y: Vector((math.sin(i / N * math.tau) * r, y, math.cos(i / N * math.tau) * r)); LV, LF = [], []
+    for i in range(N):
+        if i == 0: continue                                   # way in for the camera and the player
+        a0, a1 = i - .5, i + .5; door = i == N // 2
+        for l, ((y0, r0), (y1, r1)) in enumerate(zip(lv, lv[1:])):
+            if door and y0 < 2.0: continue
+            q = [pt(a0, r0, y0), pt(a1, r0, y0), pt(a1, r1, y1), pt(a0, r1, y1)]; c = sum(q, Vector()) / 4; rt = (q[0] - q[1]).normalized(); up = ((q[2] + q[3]) - (q[0] + q[1])).normalized(); f = Wall(c, rt, up, P); f = f if f.n.dot(c - Vector((0, 1.2, 0))) < 0 else Wall(c, -rt, up, P)
+            h = ((q[2] + q[3]) / 2 - (q[0] + q[1]) / 2).length; wb, wt = (q[1] - q[0]).length, (q[2] - q[3]).length; f.poly([(-wb / 2 - .02, -h / 2 - .01), (wb / 2 + .02, -h / 2 - .01), (wt / 2 + .02, h / 2 + .01), (-wt / 2 - .02, h / 2 + .01)], -.06, 0, 'white', 0); mon = l == 2 - 1 and i in (3, 5, 7, 9)
+            cells = 2 if l in (1, 2, 3, 4, 5) else 1
+            for k in range(cells):
+                w = min(wb, wt) if l < 5 else (wb + wt) / 2; w -= .06; u = (k - (cells - 1) / 2) * w / cells
+                if mon and k == 0: f.box(u, 0, w / cells - .03, h - .06, 0, .05, 'white', .015, .02); f.box(u, 0, w / cells * .84, h * .74, .05, .056, 'hull2', .003); f.box(u, 0, w / cells * .72, h * .6, .056, .06, 'screen', .003); continue
+                cw, ch = w / cells - .03, h - .05
+                if cw < .12: continue
+                f.box(u, 0, cw, ch, 0, .025, 'white', .008, .012); nx, ny = max(2, int(cw / .052)), max(1, int(ch / .062)); full = rnd.random() > .35
+                for a in range(nx):
+                    for b in range(ny):
+                        if (not full and (a * 3 // nx) % 2 == 1) or rnd.random() < .12: continue
+                        x, y = u + (a - (nx - 1) / 2) * (cw - .06) / nx, (b - (ny - 1) / 2) * (ch - .05) / ny; j = len(LV); LV += [f.at(x + e, y + g, .0275) for e, g in ((-.0062, -.0085), (.0062, -.0085), (.0062, .0085), (-.0062, .0085))]; LF.append((j, j + 1, j + 2, j + 3))
+    P.append(mesh('lp', LV, LF, 'window')); top = CE((0, 2.56, 0), P); top.poly([(math.sin((i - .5) / N * math.tau) * .64, math.cos((i - .5) / N * math.tau) * .64) for i in range(N)][::-1], -.05, 0, 'white', 0); top.poly([(math.sin(i / 8 * math.tau) * .34, math.cos(i / 8 * math.tau) * .34) for i in range(8)][::-1], 0, .02, 'lamp', .008)
+    # Door bay: padded octagonal tunnel with the dark hatch.
+    f = Wall((0, 0, -1.86), (1, 0, 0), (0, 1, 0), P); [bx(P, .09, 2.02, .56, 'white', s * .55, 1.0, -2.03, .02) for s in (-1, 1)]; bx(P, 1.14, .1, .5, 'white', 0, 2.03, -2.05, .02); f = Wall((0, 0, -2.28), (1, 0, 0), (0, 1, 0), P); f.box(0, 1.0, 1.1, 2.05, -.06, 0, 'white', 0); sweep(P, f, rocta(.62, 1.42, .16, .32, 3, .05), [(0, 0), (0, .05), (.03, .08), (.12, .08), (.15, .04), (.15, 0)], 'pad'); f.poly(rocta(.62, 1.42, .16, .32, 2, .05), 0, .02, 'hull2', .004); [f.box(-.18 + i * .09, .6 + j * .12, .05, .07, .02, .03, 'dark', 0) for i in range(5) for j in range(9)]
+    for s in (-1, 1): f.beam((s * .5, 1.5), (s * .22, 1.98), .16, .36, 'pad', .02, .03); f.box(s * .44, 1.0, .1, .9, 0, .34, 'pad', .03)
+    # Lamp hood, console with keyboard, padded swivel chair.
+    P.append(hull('ho', [(s * x, y, z) for s in (-1, 1) for x, y, z in ((.42, 1.98, -1.72), (.3, 2.5, -.75), (.42, 2.08, -1.8), (.3, 2.56, -.75))], 'white', .01, 1)); prof(P, [(.95, 0), (.62, 0), (.62, .66), (.42, .74), (.44, .8), (.72, .86), (.8, 1.06), (.95, 1.06)], 1.3, 'white', 0, .02); g = Wall((0, .835, .58), (-1, 0, 0), (0, .06, .28), P); keys(g, 0, 0, 14, 4, .045, .04, 'white', 'hull', .002); g = Wall((0, .965, .755), (-1, 0, 0), (0, .2, .08), P); scr(g, -.34, 0, .3, .16, 0, .02); scr(g, .34, 0, .3, .16, 0, .02); keys(g, 0, 0, 5, 3, .04, .034, 'red', 'white', 0); h = FR((0, 0, .95), P); [h.poly(_oct(x, .12, .56, .8, .06), 0, .02, 'white', .01, .02) for x in (-.32, .32)]; [h.slats(x, .8, .4, .12, 4, 'hull', .02, .012) for x in (-.32, .32)]
+    k = len(P); nseat(P); at(P, k, T(0, 0, -.12)); return [finish([join(P, 'raw', False)], 'nostromo_muthur', dist=.5, rays=14)]
+
+def nseat(P):
+    """Cream padded chair of the ship's stations: winged headrest, deep arms; faces +Z."""
+    P.append(cyl('ns', .28, .05, 'white', (0, .025, 0), n=28, bev=.012)); P.append(cyl('ns', .06, .32, 'steel', (0, .2, 0), n=18)); bx(P, .52, .08, .5, 'white', 0, .37, 0, .03); cush(P, .46, .13, .48, 'pad', 0, .46, .02, .05)
+    for i, (y, w) in enumerate(((.64, .46), (.84, .48), (1.03, .46))): cush(P, w, .19, .12, 'pad', 0, y, -.23 - i * .025, .06, (-.13, 0, 0))
+    bx(P, .56, .7, .05, 'white', 0, .82, -.33, .02, (-.13, 0, 0)); cush(P, .32, .22, .11, 'pad', 0, 1.25, -.31, .06, (-.05, 0, 0)); bx(P, .4, .3, .05, 'white', 0, 1.24, -.38, .02, (-.05, 0, 0))
+    for s in (-1, 1): cush(P, .07, .2, .13, 'pad', s * .18, 1.25, -.27, .03, (0, s * -.5, 0)); cush(P, .11, .09, .4, 'pad', s * .32, .66, -.03, .035); bx(P, .07, .26, .34, 'white', s * .33, .5, -.04, .02)
+def nostromo_seat():
+    """Station chair of the Nostromo."""
+    P = []; nseat(P); return [finish(P, 'nostromo_seat', dist=.25, rays=20)]
+
+def nostromo_bridge_console():
+    """2.5 m of a bridge station: low desk crowded with keys and pin lights, bank of tubes, overhead instrument boom."""
+    P = []; prof(P, [(-.4, 0), (.18, 0), (.22, .5), (.46, .64), (.46, .7), (.04, .8), (-.02, 1.16), (.06, 1.22), (.02, 1.3), (-.4, 1.3)], 2.5, 'hull2', 0, 0); f = Wall((0, .753, .25), (1, 0, 0), (0, .1, -.42), P); f = f if f.n.y > 0 else Wall(f.o, -f.r, f.u, P); rnd = random.Random(8); f.box(0, 0, 2.42, .4, 0, .008, 'dark', .003)
+    for x in (-.95, -.32, .32, .95): keys(f, x - .1, -.04, 8, 5, .032, .026, 'white', 'yellow', .008); [f.box(x - .22 + i * .034, .12, .016, .016, .008, .02, ('red', 'yellow', 'lamp', 'window', 'red')[(i * 3 + int(x * 9)) % 5], 0) for i in range(14)]; switches(f, x + .15, .03, 4, 3, .036, .008); dial(f, x + .14, -.1, .035, .008); f.box(x + .22, -.1, .06, .06, .008, .014, 'screen', 0)
+    g = Wall((0, .98, .01), (1, 0, 0), (0, .36, -.06), P); g.box(0, 0, 2.44, .34, -.01, .008, 'hull', .003); [scr(g, x, 0, .34, .26, .008, .06, 'hull2') for x in (-1.0, -.6, .2, .62)]; [f2.box(0, 0, .3, .28, 0, .01, 'dark', .004) for f2 in (Wall(g.at(-.2, 0, .008), g.r, g.u, P), Wall(g.at(1.02, 0, .008), g.r, g.u, P))]; [keys(g, x, 0, 6, 6, .042, .038, 'white', 'red', .018) for x in (-.2, 1.02)]; b = FR((0, .25, .2), P); [b.poly(_oct(x, -.18, .56, .36, .05), -.01, .02, 'hull', .008, .015) for x in (-.95, -.32, .32, .95)]; [b.slats(x, 0, .4, .16, 5, 'dark', .02, .012) for x in (-.95, .32)]
+    # Overhead boom: boxes on a rail with cables.
+    bx(P, 2.5, .08, .1, 'steel', 0, 2.3, -.1, 0); [P.append(bar('up', (x, 1.28, -.3), (x, 2.3, -.12), .06, .07, 'hull2', .01)) for x in (-1.15, 1.15)]
+    for x, w, t in ((-.75, .5, .3), (-.12, .44, .25), (.5, .52, .35)): k = len(P); bx(P, w, .26, .34, 'hull2', 0, 0, 0, .02); h = FR((0, 0, .17), P); scr(h, -w * .2, 0, w * .42, .18, 0, .025); keys(h, w * .24, 0, 3, 5, .035, .03, 'white', 'red', 0); u = CE((0, -.13, 0), P); [u.box(-w * .3 + i * .06, .05, .025, .025, 0, .008, ('red', 'lamp', 'yellow')[i % 3], 0) for i in range(6)]; at(P, k, T(x, 2.08, .1, pitch=t)); wire(P, 'rubber', .018, (x, 2.16, -.05), (x + .1, 2.0, -.24), (x + .05, 1.6, -.33), (x + .1, 1.28, -.3)); wire(P, 'rubber', .012, (x + .1, 2.16, -.05), (x + .22, 1.9, -.26), (x + .16, 1.5, -.34), (x + .2, 1.28, -.3))
+    return [finish([join(P, 'raw', False)], 'nostromo_bridge_console', dist=.35, rays=20)]
+
+def nostromo_bridge_port():
+    """Round forward window of the bridge blister: stepped rings, four-way strut frame round a lozenge pane, instrument cluster hanging in the top. 3.2 m across."""
+    P, G = [], []; f = FR((0, 0, 0), P); C = (0, 1.7); R = 1.3; cir = lambda r, n=64: [(C[0] + r * math.sin(i / n * math.tau), C[1] + r * math.cos(i / n * math.tau)) for i in range(n)]
+    sweep(P, f, cir(R), [(0, -.35), (0, -.02), (.05, .03), (.12, .03), (.12, .0), (.17, .0), (.17, .09), (.24, .13), (.33, .13), (.36, .09), (.36, -.35)], 'hull2'); [f.box(C[0] + math.sin(a) * (R + .28), C[1] + math.cos(a) * (R + .28), .03, .03, .13, .14, 'steel', 0) for a in [i / 24 * math.tau for i in range(24)]]; [P.append(bar('ls', f.at(C[0] + math.sin(a) * (R - .012), C[1] + math.cos(a) * (R - .012), -.3), f.at(C[0] + math.sin(a) * (R - .012), C[1] + math.cos(a) * (R - .012), -.06), .02, .012, 'red' if i % 2 else 'window', 0)) for i, a in enumerate([-1.0 - i * .07 for i in range(12)])]
+    lo = [(-.62, 1.5), (-.5, 1.26), (.5, 1.26), (.62, 1.5), (.5, 1.74), (-.5, 1.74)]; lo = lo if area2(lo) > 0 else lo[::-1]; f.ring(lo, .07, -.33, -.2, 'hull2', .02)
+    for a, b in (((-.5, 1.74), (-.62, 2.84)), ((.5, 1.74), (.62, 2.84)), ((-.5, 1.26), (-.8, .66)), ((.5, 1.26), (.8, .66)), ((-.62, 1.5), (-1.29, 1.72)), ((.62, 1.5), (1.29, 1.72))): f.beam(a, b, .09, .12, 'hull2', -.33, .015); d = Vector(b) - Vector(a); [f.box(a[0] + d.x * t, a[1] + d.y * t, .05, .02, -.21, -.2, 'steel', 0) for t in (.25, .5, .75)]
+    for x, y, w, h in ((-.18, 2.62, .5, .3), (.3, 2.55, .42, .26), (0, 2.8, .9, .2)): bx(P, w, h, .4, 'hull2', x, y, -.05, .025); g = FR((x, y, .15), P); g.slats(-w * .22, 0, w * .4, h * .6, 4, 'dark', 0, .012); g.box(w * .2, 0, w * .3, h * .5, 0, .008, 'dark', .003)
+    [wire(P, 'rubber', .02, (x, 2.7, .1), (x + .12, 2.4, .16), (x + .3, 2.55, .12), (x + .36, 2.85, .06)) for x in (-.6, -.1, .3)]; G.append(cyl('pg', R + .03, .015, 'glass', (0, 1.7, -.34), axis='z', n=48)); return [finish([join(P, 'raw', False)], 'port', dist=.4, rays=20), finish(G, 'port_glass', dist=.05, rays=4, strength=0)]
+
+def nostromo_mess_table():
+    """Round white mess table with moulded stools and the big round ceiling lamp above it (`lamp` separate)."""
+    P, L = [], []; P.append(lathe('tb', [(0, .7), (.86, .7), (.93, .715), (.95, .74), (.93, .765), (0, .765)], 'white', n=56)); P.append(lathe('tb', [(0, 0), (.42, 0), (.42, .04), (.2, .1), (.15, .3), (.17, .58), (.34, .7), (0, .7)], 'white', n=36)); P.append(cyl('tc', .3, .012, 'hull', (0, .77, 0), n=36))
+    for i in range(6): a = i * math.tau / 6 + .26; x, z = math.sin(a) * 1.25, math.cos(a) * 1.25; P.append(lathe('st', [(0, 0), (.17, 0), (.17, .03), (.06, .08), (.055, .34), (.15, .4), (.2, .42), (0, .42)], 'white', (x, 0, z), n=24)); P.append(lathe('sc', [(0, .42), (.19, .42), (.21, .45), (.19, .485), (0, .49)], 'pad', (x, 0, z), n=26))
+    R = random.Random(3)
+    for i, (x, z, h, q) in enumerate(((-.12, .1, .3, 'web'), (.14, -.05, .24, 'yellow'), (.02, -.2, .2, 'orange'))): bx(P, .12, h * .6, .12, q, x, .775 + h * .3, z, .004); P.append(box('jr', (.135, h, .135), 'glass', (x, .775 + h / 2, z), bev=.006, seg=1)); bx(P, .14, .02, .14, 'white', x, .78 + h, z, .006)
+    for i in range(6): a = i * math.tau / 6 + .26; x, z = math.sin(a) * .64, math.cos(a) * .64; P.append(lathe('bo', [(0, .775), (.05, .775), (.09, .82), (.085, .82), (.045, .782), (0, .782)], 'white', (x, 0, z), n=22)); P.append(cyl('mu', .038, .09, 'white', (x + math.cos(a) * .17, .815, z - math.sin(a) * .17), n=18, bev=.006)); bx(P, .012, .004, .15, 'steel', x - math.cos(a) * .13, .772, z + math.sin(a) * .13, 0, (0, a, 0))
+    L.append(lathe('lm', [(0, 2.3), (.3, 2.3), (.62, 2.24), (.8, 2.16), (.82, 2.1), (.78, 2.09), (.74, 2.1), (0, 2.12)], 'white', n=56)); L.append(cyl('ll', .73, .015, 'lamp', (0, 2.105, 0), n=48)); L.append(lathe('lc', [(0, 2.02), (.17, 2.02), (.19, 2.04), (.19, 2.11), (0, 2.11)], 'white', n=36)); L.append(cyl('lc', .15, .012, 'lamp', (0, 2.018, 0), n=30)); L.append(cyl('ls', .06, .25, 'hull', (0, 2.42, 0), n=18)); return [finish([join(P, 'raw', False)], 'table', dist=.3, rays=20), finish(L, 'lamp', (0, 2.54, 0), dist=.3, rays=16)]
+
+def nostromo_wall_ribbed():
+    """2.5 m of junction wall with vertical tooth racks and round studs, as behind the ladder."""
+    P = []; f = FR((0, 0, 0), P); f.box(0, 1.25, 2.5, 2.5, -.12, 0, 'white', 0)
+    for i in range(5):
+        u = -1.0 + i * .5; f.box(u - .11, 1.25, .2, 2.3, 0, .06, 'white', .015, .015); f.box(u + .1, 1.25, .15, 2.3, 0, .012, 'dark', 0); [f.box(u + s * .075 + .1, 1.25, .02, 2.3, 0, .05, 'white', .004) for s in (-1, 1)]; [f.box(u + .1, .16 + j * .055, .12, .022, .012, .035, 'hull', 0) for j in range(40)]; P.append(cyl('sd', .06, .04, 'white', f.at(u - .11, 1.12, .07), axis='z', n=22, bev=.01))
+        if i % 2 == 0: P.append(cyl('kn', .04, .06, ('red', 'yellow', 'red')[i // 2], f.at(u + .1, 1.62 - i * .16, .05), axis='z', n=16, bev=.01)); P.append(cyl('kn', .06, .02, 'steel', f.at(u + .1, 1.62 - i * .16, .03), axis='z', n=20)); P.append(cyl('kn', .055, .05, 'hull2', f.at(u + .1, 1.8, .05), axis='z', n=18, bev=.01))
+    f.box(0, .05, 2.5, .1, 0, .08, 'hull', 0); f.box(0, 2.45, 2.5, .1, 0, .08, 'white', 0); return [finish([join(P, 'raw', False)], 'nostromo_wall_ribbed', dist=.3, rays=20)]
+
+V = lambda e, t=(0, 1.2, 0), f=44, w=800, h=640: {'q': (e, t, f, (w, h))}
+QUARTERS = {
+    'sulaco_cryopod': (sulaco_cryopod, {'q': ((2.3, 2.5, 3.5), (.1, .85, .1), 40, (900, 640)), 's': ((4.6, 1.5, .2), (0, .8, 0), 40, (900, 540))}),
+    'sulaco_wake_console': (sulaco_wake_console, V((1.4, 1.9, 2.8), (0, .75, 0))), 'sulaco_cryo_wall': (sulaco_cryo_wall, V((2.2, 1.7, 5.4), (0, 1.7, 0), 52)),
+    'sulaco_cryo_ceiling': (sulaco_cryo_ceiling, V((1.6, 1.3, 3.6), (0, 2.5, -.5), 54)), 'sulaco_deck_grate': (sulaco_deck_grate, V((.7, 1.2, 1.4), (0, 0, 0), 40, 640, 480)),
+    'sulaco_food_wall': (sulaco_food_wall, V((1.4, 1.6, 5.2), (0, 1.5, 0), 50)), 'sulaco_mess_panels': (sulaco_mess_panels, V((3.2, 1.6, 4.4), (0, 1.5, 0), 56)), 'sulaco_mess_counter': (sulaco_mess_counter, V((-1.6, 1.9, 3.4), (.1, .7, .2), 40)),
+    'sulaco_locker_bank': (sulaco_locker_bank, V((1.4, 1.6, 4.2), (0, 1.1, 0))), 'sulaco_shower': (sulaco_shower, V((1.4, 1.8, 4.2), (0, 1.2, 0))), 'sulaco_briefing_bench': (sulaco_briefing_bench, V((1.6, 1.6, 3.2), (0, .45, 0), 42, 800, 480)),
+    'sulaco_bridge_seat': (sulaco_bridge_seat, V((1.1, 1.5, 2.2), (0, .7, 0), 40, 560, 700)), 'sulaco_bridge_console': (sulaco_bridge_console, V((1.2, 1.7, 3.6), (0, 1.2, 0))), 'sulaco_corridor': (sulaco_corridor, V((3.4, 1.5, .25), (0, 1.25, 0), 60)),
+    'sulaco_corridor_door': (sulaco_corridor_door, V((1.5, 1.6, 4.4), (0, 1.3, 0))), 'sulaco_armory_cage': (sulaco_armory_cage, V((1.5, 1.6, 4.2), (0, 1.2, 0))), 'sulaco_armory_bench': (sulaco_armory_bench, V((1.3, 1.9, 3.0), (0, .95, 0), 42)),
+    'eev_type337': (eev_type337, {'ref': ((-9, 15, 15), (-1, 1, .8), 38, (1000, 640)), 'sch': ((9, 14, 16), (-.5, 1, .4), 38, (1000, 700))}),
+}
 HANGAR = {
     'sulaco_hangar_wall': (sulaco_hangar_wall, {'q': ((3.5, 1.8, 9), (0, 3.4, 0), 50, (760, 760))}),
     'sulaco_hangar_floor': (sulaco_hangar_floor, {'q': ((2.5, 3.4, 5.6), (0, 0, 0), 48, (860, 640))}),
@@ -286,4 +738,10 @@ HANGAR = {
     'sulaco_floodlight': (sulaco_floodlight, {'q': ((1.3, 1.9, 3.6), (0, 1.25, 0), 44, (460, 720))}),
     'sulaco_crate_bay': (sulaco_crate_bay, {'q': ((1.8, 1.9, 3.6), (0, .75, 0), 42, (800, 600))}),
 }
-if __name__ == '__main__': run({**HANGAR})
+NOSTROMO = {
+    'nostromo_corridor': (nostromo_corridor, V((1.9, 1.35, .15), (0, 1.15, 0), 78)), 'nostromo_ladder': (nostromo_ladder, V((1.2, 1.5, 3.6), (0, 1.25, 0), 44, 360, 640)), 'nostromo_maze_panel': (nostromo_maze_panel, V((.9, 1.4, 4.0), (0, 1.25, 0), 40, 700, 700)),
+    'nostromo_cryo_hub': (nostromo_cryo_hub, V((.6, 1.5, 3.2), (0, .65, 0), 36, 700, 640)), 'nostromo_cryopod': (nostromo_cryopod, V((2.4, 2.0, 3.8), (0, .5, 1.7), 38, 800, 600)), 'nostromo_airlock_wall': (nostromo_airlock_wall, V((0, 1.3, 5.0), (0, 1.3, 0), 52, 1100, 580)),
+    'nostromo_muthur': (nostromo_muthur, V((-.55, 1.5, 1.7), (.25, 1.5, -1), 92, 1000, 430)), 'nostromo_seat': (nostromo_seat, V((1.0, 1.3, 2.0), (0, .7, 0), 42, 560, 700)), 'nostromo_bridge_console': (nostromo_bridge_console, V((1.2, 1.8, 3.4), (0, 1.15, 0), 46)),
+    'nostromo_bridge_port': (nostromo_bridge_port, V((.6, 1.6, 4.8), (0, 1.7, 0), 44, 760, 700)), 'nostromo_mess_table': (nostromo_mess_table, V((1.6, 1.6, 3.8), (0, 1.1, 0), 46)), 'nostromo_wall_ribbed': (nostromo_wall_ribbed, V((1.2, 1.5, 3.8), (0, 1.25, 0), 44)),
+}
+if __name__ == '__main__': run({**NOSTROMO, **HANGAR, **QUARTERS})
