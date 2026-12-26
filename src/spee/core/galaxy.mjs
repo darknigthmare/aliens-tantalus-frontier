@@ -74,3 +74,23 @@ export function createFranchiseHomageAtlas(seed=2179){
  return authored;
 }
 
+export function createExtendedFranchiseHomageAtlas(seed=2179){
+ const authored=createFranchiseHomageAtlas(seed);
+ const cell=[88,-3,19];
+ const id=GENERATOR+':'+seed+':'+cell.join(',');
+ authored.set(id,{
+  id,generator:GENERATOR,seed,cell,
+  provenance:'CANON_REFERENCE',
+  sourceRef:'SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md',
+  starSystem:'Secteur Lethe / LV-895',
+  physicalLocation:true,
+  homageSite:true,
+  mainCampaignAllowed:false,
+  eraRange:[2198,2205],
+  planets:[
+   {id:'lethe',kind:'moon',name:'Lethe (Protocole Cerberus / USS Otago)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2198_DARK_DESCENT'},
+   {id:'lv-895',kind:'planet',name:'LV-895 (Station Katanga)',physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2202_FIRETEAM'}
+  ]
+ });
+ return authored;
+}

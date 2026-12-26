@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lanceur Double-Jeu — Tantalus Frontier 2D / USCM SPEE 3D</title>
+<style>
+body{margin:0;background:#081016;color:#d6e4dc;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:20px}
+main{max-width:960px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
+.card{background:#111d26;border:1px solid #2e5548;padding:14px}
+h1,h2{margin:0 0 8px;color:#8cffbe}
+pre{background:#07120d;border:1px solid #265941;padding:10px;white-space:pre-wrap;color:#7dffb3}
+button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#27404e;color:#eef7f2;text-decoration:none;border:1px solid #487364;cursor:pointer}
+</style>
+<main>
+ <h1>WEYLAND-YUTANI / USCM — Lanceur Double-Jeu Isolé (Prototype V182)</h1>
+ <p id="launcher-status" role="status">Initialisation du pont transactionnel...</p>
+ <section class="grid" id="game-cards"></section>
+ <section class="card">
+  <h2>Pont 2D/3D (Lecture seule schema 52) & Mode AVP Opt-In</h2>
+  <button id="btn-inspect-2d">Inspecter sauvegardes 2D (Read-Only)</button>
+  <button id="btn-sync-codex">Synchroniser Codex uscm.spee.*</button>
+  <button id="btn-avp-reject">Tester blocage AVP sur campagne Alien pure</button>
+  <button id="btn-avp-optin">Activer AVP Opt-In (Escarmouche isolée)</button>
+  <pre id="bridge-log"></pre>
+ </section>
+ <section class="card">
+  <h2>Accès direct modules USCM 3D (SPEE)</h2>
+  <a href="./deck.html?mission=hub-vesta6">Hub VESTA-6</a>
+  <a href="./deck.html?mission=campaign-ophir">Marche d'Ophir (Ch. 01–08)</a>
+  <a href="./deck.html?mission=frontier-war">Guerre Multi-colonies</a>
+  <a href="./deck.html?mission=silent-colony-6&distress=2179">Silent Colony 6s</a>
+  <a href="./deck.html?mission=vehicle-ops">Véhicules UD-4L / M577 / P-5000</a>
+  <a href="./deck.html?mission=zero-g-alcor">0-G Acide (OR-14)</a>
+  <a href="./deck.html?mode=colony-builder">City Builder 5 m</a>
+  <a href="./deck.html?mission=homage-hadley">Hommage LV-426</a>
+  <a href="./deck.html?mission=homage-sevastopol">Hommage Sevastopol</a>
+  <a href="./deck.html?mission=homage-fiorina">Hommage Fiorina 161</a>
+  <a href="./deck.html?mission=homage-lv223">Hommage LV-223</a>
+  <a href="./deck.html?mission=homage-planet4">Hommage Planet 4</a>
+  <a href="./deck.html?mission=homage-auriga">Hommage Auriga (2381)</a>
+  <a href="./deck.html?mission=homage-renaissance">Hommage Renaissance (LV-410)</a>
+  <a href="./deck.html?mission=homage-lethe">Hommage Lethe (LV-895)</a>
+ </section>
+</main>
+<script type="module" src="./launcher-main.mjs"></script>
+</html>

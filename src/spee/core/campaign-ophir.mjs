@@ -122,3 +122,157 @@ export function createOphirCampaignSession(checkpoint=null){
   }
  };
 }
+
+// Extended Marche d'Ophir Campaign: Chapters 01-08 (OR-11 -> OR-36) + 4 Crew Loyalty Quests & Ending Matrix (V168/V182).
+export const OPHIR_CHAPTERS_01_08=Object.freeze([
+ ...OPHIR_CHAPTERS_01_03,
+ {
+  id:'ch04-cendres-mining',chapter:4,worldId:'OR-17',homageSite:false,
+  title:'Ch. 04 — Avant-poste minier Cendres (OR-17)',
+  sceneRoute:'./deck.html?mission=silent-colony-6&distress=2180',
+  mechanics:['investigate_track','stealth_infiltrate'],
+  stages:['audit_seegson_sabotage','extract_miners'],
+  rewardCurrency:'uscm_req',rewardAmount:350
+ },
+ {
+  id:'ch05-borealis-relay',chapter:5,worldId:'OR-22',homageSite:false,
+  title:'Ch. 05 — Relais FTL Borealis & Blocus UPP (OR-22)',
+  sceneRoute:'./deck.html?mission=frontier-war',
+  mechanics:['clear_secure','diegetic_puzzle'],
+  stages:['counter_emp_jamming','restore_ftl_beacon'],
+  rewardCurrency:'uscm_req',rewardAmount:400
+ },
+ {
+  id:'ch06-styx-quarantine',chapter:6,worldId:'OR-27',homageSite:false,
+  title:'Ch. 06 — Station de quarantaine Styx (OR-27)',
+  sceneRoute:'./deck.html?mission=zero-g-alcor',
+  mechanics:['escort_protect','stealth_infiltrate'],
+  stages:['seal_bio_wing','purge_or_sample'],
+  rewardCurrency:'uscm_req',rewardAmount:450
+ },
+ {
+  id:'ch07-wy-upp-blockade',chapter:7,worldId:'OR-31',homageSite:false,
+  title:'Ch. 07 — Blocus corporatif WY / UPP (OR-31)',
+  sceneRoute:'./deck.html?mission=frontier-war',
+  mechanics:['clear_secure','fetch_delivery'],
+  stages:['board_blockade_frigate','seize_special_order'],
+  rewardCurrency:'uscm_req',rewardAmount:500
+ },
+ {
+  id:'ch08-solstice-hive',chapter:8,worldId:'OR-36',homageSite:false,
+  title:'Ch. 08 — Ruche centrale Solstice (OR-36)',
+  sceneRoute:'./deck.html?mission=vehicle-ops',
+  mechanics:['clear_secure','escort_protect','diegetic_puzzle'],
+  stages:['breach_processor_core','final_solstice_dilemma'],
+  rewardCurrency:'uscm_req',rewardAmount:750
+ }
+].map(c=>Object.freeze({...c,mechanics:Object.freeze([...c.mechanics]),stages:Object.freeze([...c.stages])})));
+
+export const CREW_LOYALTY_ARCS=Object.freeze([
+ {id:'loyalty-lindholm',memberId:'lindholm',title:'Loyauté — Sgt. Henrik Lindholm (Convoi perdu OR-17)',worldId:'OR-17',mechanics:['escort_protect'],stages:['recover_dogtags','debrief_lindholm'],rewardCurrency:'uscm_req',rewardAmount:180},
+ {id:'loyalty-zielinski',memberId:'zielinski',title:'Loyauté — Cpl. Tomasz Zielinski (Piste du Traqueur)',worldId:'OR-22',mechanics:['investigate_track'],stages:['track_vent_nest','calibrate_m314'],rewardCurrency:'uscm_req',rewardAmount:180},
+ {id:'loyalty-alden3',memberId:'alden3',title:'Loyauté — ALDEN-3 (Conflit DirectiveStack 937)',worldId:'OR-27',mechanics:['diegetic_puzzle'],stages:['audit_directive_stack','resolve_alden_protocol'],rewardCurrency:'uscm_req',rewardAmount:220},
+ {id:'loyalty-marceau',memberId:'marceau',title:'Loyauté — Dr. Hélène Marceau (Protocole Quarantaine)',worldId:'OR-27',mechanics:['fetch_delivery'],stages:['secure_medpod_serum','sign_ethics_report'],rewardCurrency:'civil_credits',rewardAmount:300}
+].map(a=>Object.freeze({...a,mechanics:Object.freeze([...a.mechanics]),stages:Object.freeze([...a.stages])})));
+
+function buildExtendedLedger(){
+ let l=createQuestLedger({uscmRequisitions:100,civilCredits:500});
+ for(const ch of OPHIR_CHAPTERS_01_08){
+  l=registerQuest(l,{id:ch.id,title:ch.title,role:'main',mechanics:[...ch.mechanics],worldId:ch.worldId,homageSite:false,stages:ch.stages.map(id=>({id})),rewardCurrency:ch.rewardCurrency,rewardAmount:ch.rewardAmount});
+ }
+ for(const arc of CREW_LOYALTY_ARCS){
+  l=registerQuest(l,{id:arc.id,title:arc.title,role:'major_side',mechanics:[...arc.mechanics],worldId:arc.worldId,homageSite:false,stages:arc.stages.map(id=>({id})),rewardCurrency:arc.rewardCurrency,rewardAmount:arc.rewardAmount});
+ }
+ return l;
+}
+
+export function createOphirExtendedCampaignSession(checkpoint=null){
+ let ledger=buildExtendedLedger();
+ let activeChapter=1;
+ let unlockedChapters=[1];
+ let choices={or12:null,aldenDirective:null,solsticeEnd:null};
+ let factionDelta={uscm:0,colonists:0,weyland_yutani:0,upp:0};
+ let loyalMembers=[];
+ if(checkpoint!==null){
+  if(checkpoint?.version!==2||!checkpoint.ledger||!Number.isSafeInteger(checkpoint.activeChapter)||checkpoint.activeChapter<1||checkpoint.activeChapter>8)throw Error('Invalid extended Ophir checkpoint');
+  ledger=structuredClone(checkpoint.ledger);
+  activeChapter=checkpoint.activeChapter;
+  unlockedChapters=[...(checkpoint.unlockedChapters??[1])];
+  choices={...choices,...checkpoint.choices};
+  factionDelta={...factionDelta,...checkpoint.factionDelta};
+  loyalMembers=[...(checkpoint.loyalMembers??[])];
+ }
+ const chByNum=n=>OPHIR_CHAPTERS_01_08.find(c=>c.chapter===n);
+ const computeEnding=()=>{
+  if(!OPHIR_CHAPTERS_01_08.every(c=>ledger.quests[c.id]?.status==='completed'))return 'in_progress';
+  if(choices.solsticeEnd==='orbital_purge'&&loyalMembers.length<2)return 'pyrrhic_quarantine';
+  if(choices.or12==='secure_wy_data'&&choices.aldenDirective==='obey_wy')return 'corporate_shadow';
+  if(loyalMembers.length>=3&&choices.or12==='rescue_survivors'&&choices.aldenDirective==='protect_crew')return 'frontier_free';
+  return 'uscm_shield';
+ };
+ return {
+  chapters:OPHIR_CHAPTERS_01_08,
+  loyaltyArcs:CREW_LOYALTY_ARCS,
+  get state(){
+   const cur=chByNum(activeChapter);
+   return {
+    activeChapter,activeChapterId:cur.id,activeWorldId:cur.worldId,activeSceneRoute:cur.sceneRoute,
+    unlockedChapters:[...unlockedChapters],
+    completedChapters:OPHIR_CHAPTERS_01_08.filter(c=>ledger.quests[c.id]?.status==='completed').map(c=>c.chapter),
+    loyalMembers:[...loyalMembers],
+    choices:{...choices},
+    factionDelta:{...factionDelta},
+    uscmRequisitions:ledger.uscmRequisitions,
+    civilCredits:ledger.civilCredits,
+    endingBranch:computeEnding(),
+    currentQuest:structuredClone(ledger.quests[cur.id])
+   };
+  },
+  completeChapterStage(chapterNum,stageId,{choice=null}={}){
+   const ch=chByNum(chapterNum);
+   if(!ch)throw Error('Unknown chapter');
+   if(!unlockedChapters.includes(chapterNum))return {ok:false,reason:'chapter_locked'};
+   if(stageId==='tactical_choice'){
+    if(!OPHIR_TACTICAL_CHOICES.includes(choice))return {ok:false,reason:'choice_required'};
+    choices.or12=choice;
+    if(choice==='rescue_survivors'){factionDelta.colonists+=25;factionDelta.uscm+=10;factionDelta.weyland_yutani-=15;}
+    else{factionDelta.weyland_yutani+=25;factionDelta.colonists-=20;}
+   }
+   if(stageId==='final_solstice_dilemma'){
+    if(!['civilian_evac_then_purge','orbital_purge'].includes(choice))return {ok:false,reason:'choice_required'};
+    choices.solsticeEnd=choice;
+    if(choice==='civilian_evac_then_purge'){factionDelta.colonists+=30;factionDelta.uscm+=15;}
+    else{factionDelta.uscm+=5;factionDelta.colonists-=35;}
+   }
+   if(stageId==='counter_emp_jamming')factionDelta.upp-=10;
+   ledger=advanceQuestStage(ledger,ch.id,stageId);
+   let settled=false;
+   if(ledger.quests[ch.id].status==='ready_to_settle'){
+    ledger=settleQuest(ledger,ch.id);settled=true;
+    const next=chapterNum+1;
+    if(next<=8&&!unlockedChapters.includes(next))unlockedChapters.push(next);
+    if(next<=8)activeChapter=next;
+   }
+   return {ok:true,chapter:chapterNum,stageId,settled,activeChapter,endingBranch:computeEnding()};
+  },
+  completeLoyaltyArc(arcId,{aldenChoice=null}={}){
+   const arc=CREW_LOYALTY_ARCS.find(a=>a.id===arcId);
+   if(!arc)throw Error('Unknown loyalty arc');
+   if(ledger.quests[arcId].status==='completed')return {ok:false,reason:'already_completed'};
+   if(arcId==='loyalty-alden3'){
+    if(!['protect_crew','obey_wy'].includes(aldenChoice))return {ok:false,reason:'alden_directive_choice_required'};
+    choices.aldenDirective=aldenChoice;
+    if(aldenChoice==='protect_crew'){factionDelta.uscm+=15;factionDelta.weyland_yutani-=20;}
+    else{factionDelta.weyland_yutani+=20;factionDelta.uscm-=10;}
+   }
+   for(const st of arc.stages)ledger=advanceQuestStage(ledger,arcId,st);
+   ledger=settleQuest(ledger,arcId);
+   if(!loyalMembers.includes(arc.memberId))loyalMembers.push(arc.memberId);
+   return {ok:true,arcId,memberId:arc.memberId,loyalCount:loyalMembers.length,endingBranch:computeEnding()};
+  },
+  checkpoint(){
+   return {version:2,ledger:structuredClone(ledger),activeChapter,unlockedChapters:[...unlockedChapters],choices:{...choices},factionDelta:{...factionDelta},loyalMembers:[...loyalMembers]};
+  }
+ };
+}
+

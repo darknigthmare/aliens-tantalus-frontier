@@ -1,23 +1,25 @@
 import * as T from 'three';
 import {createDeckView,createSixSectorDeckView,createVesta6HubView} from '../../src/spee/rendering/deck-view.mjs';
 import {createColonyBuilderView} from '../../src/spee/rendering/colony-builder-view.mjs';
-import {createVehicleOpsView,createHomageSiteView,createZeroGView,createCampaignOphirView} from '../../src/spee/rendering/special-views.mjs';
+import {createVehicleOpsView,createHomageSiteView,createZeroGView,createCampaignOphirView,createFrontierWarView} from '../../src/spee/rendering/special-views.mjs';
 import {createDiegeticAudioSynth} from '../../src/spee/rendering/audio-synth.mjs';
 import {createColonySession,createSilentColonySixSectorSession} from '../../src/spee/rendering/colony-session.mjs';
 import {VESTA6_DECKS,createVesta6HubSession} from '../../src/spee/core/hub-vesta6.mjs';
-import {createFranchiseHomageAtlas} from '../../src/spee/core/galaxy.mjs';
+import {createExtendedFranchiseHomageAtlas} from '../../src/spee/core/galaxy.mjs';
 import {generateDistressMission} from '../../src/spee/core/quests.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../../src/spee/core/citybuilder-catalog.mjs';
 import {createVehicleOpsSession} from '../../src/spee/core/vehicle-ops.mjs';
 import {
  createHadleysHopeHomageSession,createSevastopolMedHomageSession,SEVASTOPOL_REWIRABLE,
- createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession
+ createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession,
+ createRenaissanceStationHomageSession,createLetheHomageSession
 } from '../../src/spee/core/homage-sites.mjs';
 import {createZeroGCompartment} from '../../src/spee/core/zero-g-acid.mjs';
 import {CANONICAL_ASSET_SPECS_V180,buildCanonicalGlbAsset,validateGlbBinary} from '../../src/spee/core/glb-builder.mjs';
-import {createOphirCampaignSession} from '../../src/spee/core/campaign-ophir.mjs';
+import {createOphirExtendedCampaignSession} from '../../src/spee/core/campaign-ophir.mjs';
 import {createBioEcologySim} from '../../src/spee/core/bio-lifecycle.mjs';
 import {createDualGameBridge} from '../../src/spee/core/bridge-2d-3d.mjs';
+import {createFrontierWarSession} from '../../src/spee/core/frontier-war.mjs';
 
 const params=new URLSearchParams(location.search);
 const missionParam=params.get('mission'),modeParam=params.get('mode');
@@ -44,11 +46,13 @@ const HOMAGE_ROUTES=Object.freeze({
  'homage-fiorina':{key:'uscm.spee.homage-fiorina.checkpoint.v1',create:createFiorina161HomageSession,title:'Hommage physique 1:1 — Fiorina « Fury » 161 (Secteur Neroid)'},
  'homage-lv223':{key:'uscm.spee.homage-lv223.checkpoint.v1',create:createLv223HomageSession,title:'Hommage physique 1:1 — LV-223 Pyramide Ingénieurs (Zeta² Reticuli)'},
  'homage-planet4':{key:'uscm.spee.homage-planet4.checkpoint.v1',create:createPlanet4HomageSession,title:'Hommage physique 1:1 — Planet 4 Nécropole (Secteur Origae)'},
- 'homage-auriga':{key:'uscm.spee.homage-auriga.checkpoint.v1',create:createUsmAurigaHomageSession,title:'Hommage physique 1:1 — USM Auriga (Orbite Sol / Verrou 2381)'}
+ 'homage-auriga':{key:'uscm.spee.homage-auriga.checkpoint.v1',create:createUsmAurigaHomageSession,title:'Hommage physique 1:1 — USM Auriga (Orbite Sol / Verrou 2381)'},
+ 'homage-renaissance':{key:'uscm.spee.homage-renaissance.checkpoint.v1',create:createRenaissanceStationHomageSession,title:'Hommage physique 1:1 — Renaissance Station / Jackson\'s Star (LV-410)'},
+ 'homage-lethe':{key:'uscm.spee.homage-lethe.checkpoint.v1',create:createLetheHomageSession,title:'Hommage physique 1:1 — Lethe / LV-895 (Protocole Cerberus)'}
 });
 
 try{
- // MODE 1: 4-Deck Modular Hub VESTA-6 + Physical Homage Star Map (6 sites) + 15-Asset GLB Verifier + Dual-Game 2D/3D Bridge
+ // MODE 1: 4-Deck Modular Hub VESTA-6 + 7-System Homage Atlas + 15 Textured GLB 2.0 Verifier + Read-Only 2D/3D Bridge
  if(missionParam==='hub-vesta6'){
   const saveKey='uscm.spee.hub-vesta6.checkpoint.v1';
   let hub=null,message='';
@@ -58,7 +62,7 @@ try{
   }
   hub??=createVesta6HubSession();
   let distressSeed=2179,distress=generateDistressMission(distressSeed);
-  const atlas=[...createFranchiseHomageAtlas(2179).values()];
+  const atlas=[...createExtendedFranchiseHomageAtlas(2179).values()];
   activeView=createVesta6HubView(T,canvas,hub);
   hud.hidden=false;trackerEl.hidden=false;
   hud.querySelector('h2').textContent='USCM Hub VESTA-6 — 4 Ponts & Table Stellaire';
@@ -78,26 +82,30 @@ try{
   const syncLaunch=()=>{launchBtn.href='./deck.html?mission=silent-colony-6&distress='+distress.seed;};
   syncLaunch();listen(nextSig,'click',syncLaunch);
   for(const [label,href] of [
-   ['Fil rouge Marche d\'Ophir (Ch.1-3)','./deck.html?mission=campaign-ophir'],
+   ['Fil rouge Marche d\'Ophir (Ch.1-8)','./deck.html?mission=campaign-ophir'],
+   ['Guerre Multi-colonies','./deck.html?mission=frontier-war'],
    ['Opérations UD-4L / M577 / P-5000','./deck.html?mission=vehicle-ops'],
-   ['Hommage LV-426 (Zeta² Reticuli)','./deck.html?mission=homage-hadley'],
-   ['Hommage Sevastopol (KG-348)','./deck.html?mission=homage-sevastopol'],
-   ['Hommage Fiorina 161 (Neroid)','./deck.html?mission=homage-fiorina'],
-   ['Hommage LV-223 (Zeta² Reticuli)','./deck.html?mission=homage-lv223'],
-   ['Hommage Planet 4 (Origae)','./deck.html?mission=homage-planet4'],
-   ['Hommage USM Auriga (2381)','./deck.html?mission=homage-auriga']
+   ['Hommage LV-426','./deck.html?mission=homage-hadley'],
+   ['Hommage Sevastopol','./deck.html?mission=homage-sevastopol'],
+   ['Hommage Fiorina 161','./deck.html?mission=homage-fiorina'],
+   ['Hommage LV-223','./deck.html?mission=homage-lv223'],
+   ['Hommage Planet 4','./deck.html?mission=homage-planet4'],
+   ['Hommage USM Auriga','./deck.html?mission=homage-auriga'],
+   ['Hommage Renaissance (LV-410)','./deck.html?mission=homage-renaissance'],
+   ['Hommage Lethe (LV-895)','./deck.html?mission=homage-lethe']
   ]){
    const a=document.createElement('a');a.textContent=label;a.href=href;panel.append(a);
   }
   const glbBtn=document.createElement('button');glbBtn.textContent='Générer & vérifier 15 actifs GLB 2.0';panel.append(glbBtn);
   listen(glbBtn,'click',()=>{
-   const summaries=Object.keys(CANONICAL_ASSET_SPECS_V180).map(id=>{const g=buildCanonicalGlbAsset(id);const v=validateGlbBinary(g.bytes);return id+':'+v.byteLength+'o/'+v.triangles+'tri';});
-   message='GLB 2.0 OK ('+summaries.length+') : '+summaries[0]+' (+'+activeView.glbAssetCount+' rendus 3D)';
+   const checks=Object.keys(CANONICAL_ASSET_SPECS_V180).map(id=>validateGlbBinary(buildCanonicalGlbAsset(id).bytes));
+   const uvCount=checks.filter(c=>c.hasUv).length;
+   message='GLB 2.0 OK ('+checks.length+', UV='+uvCount+'/15) : '+checks[0].assetId+':'+checks[0].byteLength+'o/'+checks[0].triangles+'tri (+'+activeView.glbAssetCount+' rendus 3D)';
   });
   const bridgeBtn=document.createElement('button');bridgeBtn.textContent='Tester Pont 2D/3D (Read-Only)';panel.append(bridgeBtn);
   listen(bridgeBtn,'click',()=>{
    const bridge=createDualGameBridge(localStorage);
-   const tx=bridge.commitCodexExchange({codexIds:['vesta6-hub','ophir-or11'],badges:['spee-v180']});
+   const tx=bridge.commitCodexExchange({codexIds:['vesta6-hub','ophir-or11'],badges:['spee-v182']});
    message='Pont 2D/3D OK : committed='+tx.committed+' · 2D lus='+tx.inspection2d.detectedCount+' (readOnly)';
   });
   const saveBtn=document.createElement('button');saveBtn.textContent='Sauvegarder Hub';panel.append(saveBtn);
@@ -128,32 +136,52 @@ try{
   }
   frame=requestAnimationFrame(hubLoop);
  }
- // MODE 1B: Continuous Marche d'Ophir Main Campaign Chapters 01-03 (OR-11 -> OR-14) + XX121 Bio-Ecology Inspector
+ // MODE 1B: Extended Marche d'Ophir Main Campaign Chapters 01-08 (OR-11 -> OR-36) + 4 Crew Loyalty Arcs + Bio-Ecology
  else if(missionParam==='campaign-ophir'){
-  const saveKey='uscm.spee.campaign-ophir.checkpoint.v1';
+  const saveKey='uscm.spee.campaign-ophir.checkpoint.v2';
   let camp=null,message='';
   if(params.get('resume')==='1'){
-   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint campagne absent');camp=createOphirCampaignSession(JSON.parse(raw));}
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint campagne absent');camp=createOphirExtendedCampaignSession(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
   }
-  camp??=createOphirCampaignSession();
+  camp??=createOphirExtendedCampaignSession();
   const bio=createBioEcologySim('ophir-or12-hive',['S5-sublevel','S4-vents']);
   activeView=createCampaignOphirView(T,canvas,camp);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='Fil rouge — Marche d\'Ophir Ch. 01–03 (OR-11 -> OR-14)';
+  hud.querySelector('h2').textContent='Fil rouge — Marche d\'Ophir Ch. 01–08 & Loyauté équipage';
   const panel=document.createElement('section');aside.append(panel);
   const actions=[
-   ['Ch.1 : Briefing Maj. Koury',()=>{const r=camp.completeStage(1,'briefing_koury');message=r.ok?'Briefing Koury validé (OR-11)':'Refus : '+r.reason;}],
-   ['Ch.1 : Armurerie + Saut FTL OR-12',()=>{camp.completeStage(1,'armory_prep');const r=camp.completeStage(1,'ftl_hypersleep_jump');message=r.ok?'Ch.1 clos · Saut FTL vers OR-12 (Ch.2 débloqué)':'Refus : '+r.reason;}],
-   ['Ch.2 : Journal S2 + Recon S5',()=>{camp.completeStage(2,'read_s2_log');const r=camp.completeStage(2,'s5_recon_contact');message=r.ok?'Enquête OR-12 validée — choix tactique requis':'Refus : '+r.reason;}],
-   ['Ch.2 : Sauver survivants & Extraire',()=>{camp.completeStage(2,'tactical_choice',{choice:'rescue_survivors'});const r=camp.completeStage(2,'extract_or12');message=r.ok?'Ch.2 clos · Survivants sauvés (Ch.3 OR-14 débloqué)':'Refus : '+r.reason;}],
-   ['Ch.3 : Aborder Alcor 0-G + Énigme sas',()=>{camp.completeStage(3,'board_alcor_zerog');const r=camp.completeStage(3,'airlock_power_puzzle');message=r.ok?'Sas USCSS Alcor réalimenté en 0-G':'Refus : '+r.reason;}],
-   ['Ch.3 : Boîte noire & Retour VESTA-6',()=>{camp.completeStage(3,'recover_alcor_blackbox');const r=camp.completeStage(3,'return_vesta6');message=r.ok?'Arc Ch.01–03 terminé ! Réquisitions='+r.uscmRequisitions:'Refus : '+r.reason;}],
+   ['Boucler Ch. 01–03 (OR-11 -> OR-14)',()=>{
+    for(const st of ['briefing_koury','armory_prep','ftl_hypersleep_jump'])camp.completeChapterStage(1,st);
+    camp.completeChapterStage(2,'read_s2_log');camp.completeChapterStage(2,'s5_recon_contact');
+    camp.completeChapterStage(2,'tactical_choice',{choice:'rescue_survivors'});camp.completeChapterStage(2,'extract_or12');
+    for(const st of ['board_alcor_zerog','airlock_power_puzzle','recover_alcor_blackbox','return_vesta6'])camp.completeChapterStage(3,st);
+    message='Ch. 01–03 clos · Ch. 04 Cendres (OR-17) débloqué';
+   }],
+   ['Boucler Ch. 04–07 (OR-17 -> OR-31)',()=>{
+    for(const [n,sts] of [[4,['audit_seegson_sabotage','extract_miners']],[5,['counter_emp_jamming','restore_ftl_beacon']],[6,['seal_bio_wing','purge_or_sample']],[7,['board_blockade_frigate','seize_special_order']]]){
+     for(const st of sts)camp.completeChapterStage(n,st);
+    }
+    message='Ch. 04–07 clos · Ch. 08 Ruche Solstice (OR-36) débloqué';
+   }],
+   ['Loyauté Lindholm + Zielinski + Marceau',()=>{
+    camp.completeLoyaltyArc('loyalty-lindholm');camp.completeLoyaltyArc('loyalty-zielinski');camp.completeLoyaltyArc('loyalty-marceau');
+    message='3 arcs de loyauté validés';
+   }],
+   ['Loyauté ALDEN-3 (Protéger équipage)',()=>{
+    const r=camp.completeLoyaltyArc('loyalty-alden3',{aldenChoice:'protect_crew'});
+    message=r.ok?'ALDEN-3 DirectiveStack résolu : protect_crew':'Déjà clos';
+   }],
+   ['Ch. 08 : Évacuation civile & Purge Solstice',()=>{
+    camp.completeChapterStage(8,'breach_processor_core');
+    const r=camp.completeChapterStage(8,'final_solstice_dilemma',{choice:'civilian_evac_then_purge'});
+    message=r.ok?'Campagne Ch. 01–08 close ! Fin : '+r.endingBranch:'Refus : '+r.reason;
+   }],
    ['Simuler cycle biologique XX121',()=>{const r=bio.stepLifecycle({hostKind:'human'});message='Cycle XX121 t='+r.tick+' · œufs='+r.summary.egg+' adultes='+r.summary.adult+' (lignées isolées)';}]
   ];
   for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;panel.append(b);listen(b,'click',fn);}
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Campagne';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(camp.checkpoint()));message='Checkpoint Campagne Ophir enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(camp.checkpoint()));message='Checkpoint Campagne v2 enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Campagne';rLink.href='./deck.html?mission=campaign-ophir&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
@@ -161,20 +189,61 @@ try{
   function cLoop(){
    activeView.render();
    const s=camp.state,bs=bio.state;
-   status.textContent='CAMPAGNE OPHIR · Ch. '+s.activeChapter+' ('+s.activeWorldId+')'+(s.campaignArcComplete?' · ARC CLOS':'');
+   status.textContent='CAMPAGNE OPHIR · Ch. '+s.activeChapter+'/8 ('+s.activeWorldId+') · Fin : '+s.endingBranch;
    const key=JSON.stringify([s,bs.tick,message]);
    if(key!==lastHud){
     lastHud=key;
-    document.querySelector('#mission-phase').textContent=s.currentQuest.title+' · Réquisitions USCM : '+s.uscmRequisitions+' · '+message;
-    trackerEl.textContent='Chapitres débloqués : ['+s.unlockedChapters.join(',')+'] · Terminés : ['+s.completedChapters.join(',')+']\nChoix OR-12 : '+(s.tacticalChoice||'aucun')+' · Factions : '+JSON.stringify(s.factionDelta)+'\nBoîte noire Alcor : '+(s.blackboxRecovered?'RÉCUPÉRÉE':'en attente')+' · Sauts FTL : '+s.hypersleepCount+'\nÉcologie ruche XX121 (t='+bs.tick+') : œufs='+bs.summary.egg+' adultes='+bs.summary.adult+' · Pathogène isolé='+bs.lineagesIsolated;
+    document.querySelector('#mission-phase').textContent=s.currentQuest.title+' · Réquisitions : '+s.uscmRequisitions+' · '+message;
+    trackerEl.textContent='Chapitres terminés ('+s.completedChapters.length+'/8) : ['+s.completedChapters.join(',')+']\nLoyauté équipage ('+s.loyalMembers.length+'/4) : ['+s.loyalMembers.join(',')+'] · Fin : '+s.endingBranch+'\nChoix : '+JSON.stringify(s.choices)+' · Factions : '+JSON.stringify(s.factionDelta)+'\nÉcologie XX121 (t='+bs.tick+') : œufs='+bs.summary.egg+' adultes='+bs.summary.adult+' · Pathogène isolé='+bs.lineagesIsolated;
     document.querySelector('#mission-equipment').textContent='Scène 3D liée : '+s.activeSceneRoute+' (homageSite=false)';
-    document.querySelector('#mission-contact').textContent='Étapes actives : '+s.currentQuest.stages.map(st=>st.id+(st.done?'✓':'')).join(' · ');
+    document.querySelector('#mission-contact').textContent='Crédits civils : '+s.civilCredits+' · Chapitres débloqués : '+s.unlockedChapters.length+'/8';
    }
    frame=requestAnimationFrame(cLoop);
   }
   frame=requestAnimationFrame(cLoop);
  }
- // MODE 2: Continuous USCM Vehicle Operations (UD-4L Dropship -> M577 APC -> P-5000 Power Loader, real 1:1 GLB 2.0)
+ // MODE 1C: Interstellar Dynamic War, Fleets & Multi-Colony Simulator (OR-11..OR-36)
+ else if(missionParam==='frontier-war'){
+  const saveKey='uscm.spee.frontier-war.checkpoint.v1';
+  let war=null,message='';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint guerre absent');war=createFrontierWarSession(JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  war??=createFrontierWarSession();
+  activeView=createFrontierWarView(T,canvas,war);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent='Guerre Interstellaire & Multi-Colonies (OR-11..OR-36)';
+  const panel=document.createElement('section');aside.append(panel);
+  for(const [lbl,fn] of [
+   ['Déclencher incursion Ruche (OR-17)',()=>{war.triggerCrisis('OR-17','hive_incursion',3);message='Alerte Ruche sur OR-17 (Cendres) !';}],
+   ['Envoyer convoi O2 (OR-11 -> OR-17)',()=>{const r=war.launchSupplyConvoy('OR-11','OR-17',{oxygenUnits:40});message=r.ok?'Convoi '+r.convoy.id+' parti':'Refus : '+r.reason;}],
+   ['Déployer USS VESTA-6 sur OR-17',()=>{const r=war.dispatchFleet('uss-vesta-6','OR-17');message=r.ok?'USS VESTA-6 sur OR-17 · Crise résolue='+r.crisisCleared:'Refus : '+r.reason;}],
+   ['Avancer théâtre (+2 cycles)',()=>{const s=war.stepTheater(2);message='Théâtre t='+s.tick+' · Crises actives='+s.activeCrisisCount;}]
+  ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder Théâtre';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(war.checkpoint()));message='Checkpoint Guerre enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre Théâtre';rLink.href='./deck.html?mission=frontier-war&resume=1';panel.append(rLink);
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let lastHud='';
+  function wLoop(){
+   activeView.render();
+   const s=war.state;
+   status.textContent='GUERRE FRONTIÈRE · t='+s.tick+' · Crises : '+s.activeCrisisCount+' · Résolues : '+s.resolvedCrises;
+   const key=JSON.stringify([s,message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent='Réquisitions USCM : '+s.uscmRequisitions+' · Convois : '+s.convoys.length+' · '+message;
+    trackerEl.textContent=s.colonies.map(c=>`${c.worldId} (${c.structureCount} bât.) : Séc ${c.security} | Mor ${c.morale} | O2 ${c.oxygenReserve}${c.crisis?' [CRISE:'+c.crisis.kind+']':''}`).join('\n');
+    document.querySelector('#mission-equipment').textContent='Flottes : '+s.fleets.map(f=>f.id+'@'+f.worldId+'('+f.fuel+'%)').join(' | ');
+    document.querySelector('#mission-contact').textContent='Convois livrés : '+s.convoys.filter(cv=>cv.delivered).length+'/'+s.convoys.length;
+   }
+   frame=requestAnimationFrame(wLoop);
+  }
+  frame=requestAnimationFrame(wLoop);
+ }
+ // MODE 2: Continuous USCM Vehicle Operations (UD-4L Dropship -> M577 APC -> P-5000 Power Loader, real 1:1 textured GLB 2.0)
  else if(missionParam==='vehicle-ops'){
   const saveKey='uscm.spee.vehicle-ops.checkpoint.v1';
   let vops=null,message='';
@@ -228,7 +297,7 @@ try{
   }
   frame=requestAnimationFrame(vLoop);
  }
- // MODE 3: All 6 Physical Franchise Homage Sites at their real galactic places (mainCampaignAllowed: false)
+ // MODE 3: All 8 Physical Franchise Homage Sites at their real galactic places (mainCampaignAllowed: false)
  else if(Object.hasOwn(HOMAGE_ROUTES,missionParam)){
   const cfg=HOMAGE_ROUTES[missionParam];
   let hom=null,message='';
@@ -274,6 +343,18 @@ try{
     ['Nager cuisine noyée',()=>{const r=hom.swimFloodedKitchen(8);message=r.ok?'Cuisine traversée · O2='+r.oxygenPct+'%':'O2 épuisé !';}],
     ['Rejoindre baie du Betty',()=>{const r=hom.reachBettyDock();message=r.ok?'Baie Betty atteinte !':'Bloqué : '+r.reason;}]
    ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  }else if(missionParam==='homage-renaissance'){
+   for(const [lbl,fn] of [
+    ['Siphonner cryo-carburant (Remus)',()=>{const r=hom.siphonCryoFuel();message='Cryo-carburant récupéré · Impact anneaux T-'+r.ringImpactSec+'s';}],
+    ['Basculer 0-G couloir Romulus',()=>{const r=hom.toggleRomulusZeroG();message='Romulus : '+(r.zeroGActive?'0-G acide flottant':'1-G');}],
+    ['Désarrimer Corbelan (Évasion)',()=>{const r=hom.launchCorbelanEscape();message=r.ok?r.note:'Bloqué : '+r.reason;}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  }else if(missionParam==='homage-lethe'){
+   for(const [lbl,fn] of [
+    ['Scanner ruche Dead Hills',()=>{hom.scanHiveInfestation();message='Télémétrie ruche Lethe acquise';}],
+    ['Désactiver Protocole Cerberus',()=>{message=hom.disableCerberusProtocol().note;}],
+    ['Ouvrir couloir d\'extraction Dropship',()=>{const r=hom.clearDropshipExit();message=r.ok?'Couloir orbital dégagé !':'Bloqué : '+r.reason;}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
   }
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Hommage';panel.append(bSave);
   listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(hom.checkpoint()));message='Checkpoint hommage enregistré';});
@@ -284,7 +365,7 @@ try{
   function hLoop(){
    activeView.render();
    const s=hom.state,m=hom.meta;
-   const loc=s.zone??s.room??s.sector??s.chamber??s.deck;
+   const loc=s.zone??s.room??s.sector??s.chamber??s.deck??s.module;
    status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+loc;
    const key=JSON.stringify([s,message]);
    if(key!==lastHud){
@@ -305,9 +386,15 @@ try{
     }else if(missionParam==='homage-planet4'){
      trackerEl.textContent='Zone : '+s.zone+' · Casque scellé : '+(s.helmetSealed?'OUI':'NON')+' · Exposition spores : '+s.sporeExposure+'%\nTempête ionique : '+(s.ionicStormActive?'ACTIVE':'calme')+' · Verrou navette : '+(s.landerLockAvailable?'OK':'bloqué');
      document.querySelector('#mission-contact').textContent='Relais ionique : '+(s.commRelayPatched?'réparé':'hors ligne');
-    }else{
+    }else if(missionParam==='homage-auriga'){
      trackerEl.textContent='Pont : '+s.deck+' · Cuves 1–8 brèche : '+(s.cellsBreached?'OUI':'non')+' · O2 nage : '+s.oxygenPct+'%\nCuisine noyée franchie : '+(s.floodedCorridorCleared?'OUI':'non')+' · Archive 2381 uniquement';
      document.querySelector('#mission-contact').textContent='Baie du Betty : '+(s.bettyDocked?'ATTEINTE':'en attente');
+    }else if(missionParam==='homage-renaissance'){
+     trackerEl.textContent='Module : '+s.module+' · Cryo-carburant : '+(s.cryoFuelRecovered?'OK':'manquant')+' · 0-G : '+(s.zeroGActive?'OUI':'non')+'\nImpact anneaux LV-410 : T-'+s.ringImpactSec+'s';
+     document.querySelector('#mission-contact').textContent='Corbelan : '+(s.corbelanUndocked?'DÉSARRIMÉ (évasion)':'amarré');
+    }else{
+     trackerEl.textContent='Secteur : '+s.sector+' · Protocole Cerberus : '+(s.cerberusActive?'ACTIF (verrou orbital)':'DÉSACTIVÉ')+'\nTélémétrie ruche : '+(s.hiveTelemetryScanned?'scannée':'en attente');
+     document.querySelector('#mission-contact').textContent='Extraction Dropship : '+(s.dropshipCleared?'OUVERTE':'bloquée');
     }
     document.querySelector('#mission-equipment').textContent='Ère verrouillée : '+m.eraLock+' · Lieu physique réel (hors fil rouge) · GLB : '+activeView.glbAssetCount;
    }
@@ -425,7 +512,7 @@ try{
   }
   frame=requestAnimationFrame(builderLoop);
  }
- // MODE 6: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ 3D squad orders + real GLB props)
+ // MODE 6: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ 3D squad orders + textured GLB props)
  else{
   const isSixSector=missionParam==='silent-colony-6';
   const distressParam=params.get('distress');

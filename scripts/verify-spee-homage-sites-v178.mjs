@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createExtendedFranchiseHomageAtlas} from '../src/spee/core/galaxy.mjs';
 import {
  HADLEY_ZONES,SEVASTOPOL_REWIRABLE,
  createHadleysHopeHomageSession,createSevastopolMedHomageSession,
- createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession
+ createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession,
+ createRenaissanceStationHomageSession,createLetheHomageSession
 } from '../src/spee/core/homage-sites.mjs';
 
 test('Hadley\'s Hope homage site preserves real Zeta² Reticuli location, mainCampaignAllowed=false, barricades and ceiling crawlway',()=>{
@@ -140,4 +142,31 @@ test('Fiorina 161, LV-223, Planet 4, and USM Auriga enforce physical galactic lo
  assert.equal(au.reachBettyDock().bettyDocked,true);
  assert.deepEqual(createUsmAurigaHomageSession(JSON.parse(JSON.stringify(au.checkpoint()))).state,au.state);
 });
+
+test('Renaissance Station (LV-410) and Lethe (LV-895) complete all 8 physical homage sites and 7-system extended atlas',()=>{
+ const extAtlas=createExtendedFranchiseHomageAtlas(2179);
+ assert.equal(extAtlas.size,7);
+ assert.ok([...extAtlas.values()].every(s=>s.physicalLocation===true&&s.homageSite===true&&s.mainCampaignAllowed===false));
+
+ const ren=createRenaissanceStationHomageSession();
+ assert.equal(ren.meta.physicalLocation,true);
+ assert.equal(ren.meta.mainCampaignAllowed,false);
+ assert.equal(ren.meta.eraLock,'2142_ROMULUS');
+ assert.equal(ren.launchCorbelanEscape().reason,'cryo_fuel_required');
+ assert.equal(ren.siphonCryoFuel().cryoFuelRecovered,true);
+ assert.equal(ren.toggleRomulusZeroG(true).zeroGActive,true);
+ assert.equal(ren.launchCorbelanEscape().corbelanUndocked,true);
+ assert.deepEqual(createRenaissanceStationHomageSession(JSON.parse(JSON.stringify(ren.checkpoint()))).state,ren.state);
+
+ const lethe=createLetheHomageSession();
+ assert.equal(lethe.meta.physicalLocation,true);
+ assert.equal(lethe.meta.mainCampaignAllowed,false);
+ assert.equal(lethe.meta.eraLock,'2198_DARK_DESCENT');
+ assert.equal(lethe.clearDropshipExit().reason,'cerberus_orbital_lock');
+ assert.equal(lethe.scanHiveInfestation().hiveTelemetryScanned,true);
+ assert.equal(lethe.disableCerberusProtocol().cerberusActive,false);
+ assert.equal(lethe.clearDropshipExit().dropshipCleared,true);
+ assert.deepEqual(createLetheHomageSession(JSON.parse(JSON.stringify(lethe.checkpoint()))).state,lethe.state);
+});
+
 

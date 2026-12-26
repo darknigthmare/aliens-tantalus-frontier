@@ -149,7 +149,25 @@ export const CANONICAL_ASSET_SPECS_V180=Object.freeze({
  }
 });
 
-function appendBoxGeometry(positions,normals,indices,{min,max}){
+const TEXTURE_PROFILES_V182=Object.freeze({
+ 'hh-bulkhead-5m':'uscm_hull',
+ 'uscm-airlock-door':'hazard_yellow',
+ 'vesta6-crt-console':'crt_green',
+ 'm314-motion-tracker':'crt_green',
+ 'uscm-cargo-crate':'uscm_hull',
+ 'm41a-pulse-rifle':'uscm_hull',
+ 'ua571c-sentry-gun':'uscm_hull',
+ 'm240-incinerator':'uscm_hull',
+ 'uscm-cryotube':'med_white',
+ 'medpod-720i':'med_white',
+ 'ovomorph-egg':'bio_organic',
+ 'ud4l-cheyenne-hull':'uscm_hull',
+ 'm577-apc-hull':'uscm_hull',
+ 'p5000-power-loader':'hazard_yellow',
+ 'seegson-rewire-panel':'seegson_amber'
+});
+
+function appendBoxGeometry(positions,normals,uvs,indices,{min,max}){
  const [x0,y0,z0]=min,[x1,y1,z1]=max;
  const faces=[
   {n:[0,0,1],v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]},
@@ -159,9 +177,10 @@ function appendBoxGeometry(positions,normals,indices,{min,max}){
   {n:[0,1,0],v:[[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]]},
   {n:[0,-1,0],v:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]}
  ];
+ const faceUv=[[0,0],[1,0],[1,1],[0,1]];
  for(const f of faces){
   const base=positions.length/3;
-  for(const p of f.v){positions.push(...p);normals.push(...f.n);}
+  for(let k=0;k<4;k++){positions.push(...f.v[k]);normals.push(...f.n);uvs.push(...faceUv[k]);}
   indices.push(base,base+1,base+2,base,base+2,base+3);
  }
 }
@@ -169,42 +188,48 @@ function appendBoxGeometry(positions,normals,indices,{min,max}){
 export function buildCanonicalGlbAsset(assetId){
  const spec=CANONICAL_ASSET_SPECS_V180[assetId];
  if(!spec)throw Error('Unknown canonical asset id: '+assetId);
- const posArr=[],normArr=[],idxArr=[];
- for(const b of spec.boxes)appendBoxGeometry(posArr,normArr,idxArr,b);
+ const textureProfile=TEXTURE_PROFILES_V182[assetId]??'uscm_hull';
+ const posArr=[],normArr=[],uvArr=[],idxArr=[];
+ for(const b of spec.boxes)appendBoxGeometry(posArr,normArr,uvArr,idxArr,b);
  const triCount=idxArr.length/3;
  if(triCount>V06_MAX_TRIS_PROP)throw Error('Asset exceeds V06 prop triangle budget');
  const posF32=new Float32Array(posArr);
  const normF32=new Float32Array(normArr);
  const idxU16=new Uint16Array(idxArr);
+ const uvF32=new Float32Array(uvArr);
  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
  for(let i=0;i<posF32.length;i+=3){
   for(let a=0;a<3;a++){min[a]=Math.min(min[a],posF32[i+a]);max[a]=Math.max(max[a],posF32[i+a]);}
  }
- const posBytes=posF32.byteLength,normBytes=normF32.byteLength,idxBytes=idxU16.byteLength;
- const rawBinLen=posBytes+normBytes+idxBytes;
+ const posBytes=posF32.byteLength,normBytes=normF32.byteLength,idxBytes=idxU16.byteLength,uvBytes=uvF32.byteLength;
+ const uvOffset=(posBytes+normBytes+idxBytes+3)&~3;
+ const rawBinLen=uvOffset+uvBytes;
  const paddedBinLen=(rawBinLen+3)&~3;
  const binBuf=new Uint8Array(paddedBinLen);
  binBuf.set(new Uint8Array(posF32.buffer),0);
  binBuf.set(new Uint8Array(normF32.buffer),posBytes);
  binBuf.set(new Uint8Array(idxU16.buffer),posBytes+normBytes);
+ binBuf.set(new Uint8Array(uvF32.buffer),uvOffset);
 
  const gltf={
-  asset:{version:'2.0',generator:'USCM-SPEE-V178-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM}},
+  asset:{version:'2.0',generator:'USCM-SPEE-V182-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM,textureProfile}},
   scene:0,
   scenes:[{name:spec.name,nodes:[0]}],
   nodes:[{name:spec.id,mesh:0}],
   materials:[{name:spec.id+'-mat',pbrMetallicRoughness:{baseColorFactor:spec.baseColor,metallicFactor:spec.metallic,roughnessFactor:spec.roughness}}],
-  meshes:[{name:spec.id+'-mesh',primitives:[{attributes:{POSITION:0,NORMAL:1},indices:2,material:0}]}],
+  meshes:[{name:spec.id+'-mesh',primitives:[{attributes:{POSITION:0,NORMAL:1,TEXCOORD_0:3},indices:2,material:0}]}],
   buffers:[{byteLength:paddedBinLen}],
   bufferViews:[
    {buffer:0,byteOffset:0,byteLength:posBytes,target:34962},
    {buffer:0,byteOffset:posBytes,byteLength:normBytes,target:34962},
-   {buffer:0,byteOffset:posBytes+normBytes,byteLength:idxBytes,target:34963}
+   {buffer:0,byteOffset:posBytes+normBytes,byteLength:idxBytes,target:34963},
+   {buffer:0,byteOffset:uvOffset,byteLength:uvBytes,target:34962}
   ],
   accessors:[
    {bufferView:0,componentType:5126,count:posF32.length/3,type:'VEC3',min,max},
    {bufferView:1,componentType:5126,count:normF32.length/3,type:'VEC3'},
-   {bufferView:2,componentType:5123,count:idxU16.length,type:'SCALAR'}
+   {bufferView:2,componentType:5123,count:idxU16.length,type:'SCALAR'},
+   {bufferView:3,componentType:5126,count:uvF32.length/2,type:'VEC2'}
   ]
  };
  const jsonRaw=new TextEncoder().encode(JSON.stringify(gltf));
@@ -226,7 +251,7 @@ export function buildCanonicalGlbAsset(assetId){
  dv.setUint32(binHeaderOffset,paddedBinLen,true);
  dv.setUint32(binHeaderOffset+4,0x004E4942,true); // "BIN\0"
  out.set(binBuf,binHeaderOffset+8);
- return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},gltf};
+ return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},textureProfile,gltf};
 }
 
 export function validateGlbBinary(bytes){
@@ -240,5 +265,12 @@ export function validateGlbBinary(bytes){
  const binOff=20+jsonLen;
  const binLen=dv.getUint32(binOff,true),binType=dv.getUint32(binOff+4,true);
  if(binType!==0x004E4942||binLen%4!==0||binOff+8+binLen!==length)throw Error('Invalid GLB BIN chunk');
- return {ok:true,version,byteLength:length,assetId:json.asset?.extras?.assetId??null,triangles:(json.accessors?.[2]?.count??0)/3,bounds:{min:json.accessors?.[0]?.min,max:json.accessors?.[0]?.max}};
+ return {
+  ok:true,version,byteLength:length,
+  assetId:json.asset?.extras?.assetId??null,
+  textureProfile:json.asset?.extras?.textureProfile??null,
+  hasUv:json.meshes?.[0]?.primitives?.[0]?.attributes?.TEXCOORD_0!==undefined,
+  triangles:(json.accessors?.[2]?.count??0)/3,
+  bounds:{min:json.accessors?.[0]?.min,max:json.accessors?.[0]?.max}
+ };
 }

@@ -283,3 +283,82 @@ export function createUsmAurigaHomageSession(checkpoint=null){
  };
 }
 
+// 7. Jackson's Star & Renaissance Station (LV-410, 2142_ROMULUS, V165): Remus/Romulus twin modules, cryo-fuel, 0-G acid & planetary ring impact countdown
+export function createRenaissanceStationHomageSession(checkpoint=null){
+ let module='remus-dock';
+ let cryoFuelRecovered=false;
+ let zeroGActive=false;
+ let ringImpactSec=180;
+ let corbelanUndocked=false;
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='renaissance-station')throw Error('Invalid Renaissance homage checkpoint');
+  module=checkpoint.module;cryoFuelRecovered=Boolean(checkpoint.cryoFuelRecovered);
+  zeroGActive=Boolean(checkpoint.zeroGActive);ringImpactSec=checkpoint.ringImpactSec??180;
+  corbelanUndocked=Boolean(checkpoint.corbelanUndocked);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'renaissance-station',starSystem:'Système LV-410 (Jackson\'s Star)',parentBody:'LV-410 / Renaissance Station (Remus & Romulus)',
+   galaxyCell:[65,2,-6],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2142_ROMULUS'
+  }),
+  get state(){return {module,cryoFuelRecovered,zeroGActive,ringImpactSec,corbelanUndocked};},
+  siphonCryoFuel(){
+   module='remus-cryo-bay';
+   cryoFuelRecovered=true;
+   ringImpactSec=Math.max(10,ringImpactSec-35);
+   return {ok:true,cryoFuelRecovered,ringImpactSec};
+  },
+  toggleRomulusZeroG(on=null){
+   module='romulus-acid-corridor';
+   zeroGActive=on===null?!zeroGActive:Boolean(on);
+   ringImpactSec=Math.max(10,ringImpactSec-20);
+   return {ok:true,zeroGActive,ringImpactSec};
+  },
+  launchCorbelanEscape(){
+   if(!cryoFuelRecovered)return {ok:false,reason:'cryo_fuel_required'};
+   module='corbelan-escape-vector';
+   corbelanUndocked=true;
+   return {ok:true,corbelanUndocked,note:'Désarrimage réussi avant collision avec les anneaux de LV-410 (V165).'};
+  },
+  checkpoint(){return {version:1,siteId:'renaissance-station',module,cryoFuelRecovered,zeroGActive,ringImpactSec,corbelanUndocked};}
+ };
+}
+
+// 8. Lethe / Secteur LV-895 (2198_DARK_DESCENT, V148): Cerberus orbital defense grid, USS Otago perimeter & hive infestation scan
+export function createLetheHomageSession(checkpoint=null){
+ let sector='otago-crash-perimeter';
+ let cerberusActive=true;
+ let hiveTelemetryScanned=false;
+ let dropshipCleared=false;
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='lethe-lv895')throw Error('Invalid Lethe homage checkpoint');
+  sector=checkpoint.sector;cerberusActive=Boolean(checkpoint.cerberusActive);
+  hiveTelemetryScanned=Boolean(checkpoint.hiveTelemetryScanned);dropshipCleared=Boolean(checkpoint.dropshipCleared);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'lethe-lv895',starSystem:'Secteur Lethe / LV-895',parentBody:'Lethe (Périmètre USS Otago & Protocole Cerberus)',
+   galaxyCell:[88,-3,19],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2198_DARK_DESCENT'
+  }),
+  get state(){return {sector,cerberusActive,hiveTelemetryScanned,dropshipCleared};},
+  scanHiveInfestation(){
+   sector='dead-hills-mines';
+   hiveTelemetryScanned=true;
+   return {ok:true,hiveTelemetryScanned};
+  },
+  disableCerberusProtocol(){
+   sector='pioneer-station-orbit';
+   cerberusActive=false;
+   return {ok:true,cerberusActive,note:'Protocole Cerberus désactivé — espace aérien de Lethe rouvert (V148).'};
+  },
+  clearDropshipExit(){
+   if(cerberusActive)return {ok:false,reason:'cerberus_orbital_lock'};
+   sector='orbital-extraction-lane';
+   dropshipCleared=true;
+   return {ok:true,dropshipCleared};
+  },
+  checkpoint(){return {version:1,siteId:'lethe-lv895',sector,cerberusActive,hiveTelemetryScanned,dropshipCleared};}
+ };
+}
+
+

@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {OPHIR_CHAPTERS_01_03,createOphirCampaignSession} from '../src/spee/core/campaign-ophir.mjs';
+import {
+ OPHIR_CHAPTERS_01_03,createOphirCampaignSession,
+ OPHIR_CHAPTERS_01_08,CREW_LOYALTY_ARCS,createOphirExtendedCampaignSession
+} from '../src/spee/core/campaign-ophir.mjs';
 
 test('Marche d\'Ophir Ch.01-03 runs exclusively on original Frontier worlds OR-11..OR-14 and unlocks sequentially',()=>{
  assert.equal(OPHIR_CHAPTERS_01_03.length,3);
@@ -61,3 +64,38 @@ test('secure_wy_data tactical choice shifts faction standings toward Weyland-Yut
  assert.equal(c.state.factionDelta.weyland_yutani,25);
  assert.equal(c.state.factionDelta.colonists,-20);
 });
+
+test('Extended Marche d\'Ophir Ch.01-08 and 4 crew loyalty arcs compute dynamic ending branches and persist checkpoint v2',()=>{
+ assert.equal(OPHIR_CHAPTERS_01_08.length,8);
+ assert.equal(CREW_LOYALTY_ARCS.length,4);
+ assert.ok(OPHIR_CHAPTERS_01_08.every(ch=>ch.homageSite===false));
+
+ const ext=createOphirExtendedCampaignSession();
+ assert.equal(ext.state.endingBranch,'in_progress');
+ assert.equal(ext.completeLoyaltyArc('loyalty-alden3').reason,'alden_directive_choice_required');
+ assert.equal(ext.completeLoyaltyArc('loyalty-lindholm').ok,true);
+ assert.equal(ext.completeLoyaltyArc('loyalty-zielinski').ok,true);
+ assert.equal(ext.completeLoyaltyArc('loyalty-marceau').ok,true);
+ assert.equal(ext.completeLoyaltyArc('loyalty-alden3',{aldenChoice:'protect_crew'}).ok,true);
+ assert.equal(ext.state.loyalMembers.length,4);
+
+ // Progress all 8 chapters cleanly
+ const seq=[
+  [1,'briefing_koury'],[1,'armory_prep'],[1,'ftl_hypersleep_jump'],
+  [2,'read_s2_log'],[2,'s5_recon_contact'],[2,'tactical_choice',{choice:'rescue_survivors'}],[2,'extract_or12'],
+  [3,'board_alcor_zerog'],[3,'airlock_power_puzzle'],[3,'recover_alcor_blackbox'],[3,'return_vesta6'],
+  [4,'audit_seegson_sabotage'],[4,'extract_miners'],
+  [5,'counter_emp_jamming'],[5,'restore_ftl_beacon'],
+  [6,'seal_bio_wing'],[6,'purge_or_sample'],
+  [7,'board_blockade_frigate'],[7,'seize_special_order'],
+  [8,'breach_processor_core'],[8,'final_solstice_dilemma',{choice:'civilian_evac_then_purge'}]
+ ];
+ for(const [ch,st,opts] of seq)assert.equal(ext.completeChapterStage(ch,st,opts).ok,true);
+ assert.equal(ext.state.completedChapters.length,8);
+ assert.equal(ext.state.endingBranch,'frontier_free');
+
+ const snap=JSON.parse(JSON.stringify(ext.checkpoint()));
+ assert.deepEqual(createOphirExtendedCampaignSession(snap).state,ext.state);
+ assert.throws(()=>createOphirExtendedCampaignSession({...snap,version:1}));
+});
+

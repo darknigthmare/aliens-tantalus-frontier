@@ -50,7 +50,9 @@ const HOMAGE_THEMES=Object.freeze({
  'fiorina-161':{bg:0x20100a,hemi:0xd48a54,lamp:0xff8833,wall:0x5a463c,glbs:[['uscm-airlock-door',0,0,-4.5],['uscm-cargo-crate',-3,0,2]]},
  'lv-223':{bg:0x15181d,hemi:0x8c96a4,lamp:0x9ec0d8,wall:0x3f454d,glbs:[['uscm-cryotube',0,0,0],['ovomorph-egg',2.2,0,-1.2]]},
  'planet-4':{bg:0x141a16,hemi:0x7ea088,lamp:0xb8d4ba,wall:0x434d44,glbs:[['hh-bulkhead-5m',0,0,-5],['ovomorph-egg',-1.8,0,1.4]]},
- 'usm-auriga':{bg:0x0c1922,hemi:0x6ca4be,lamp:0x99e0ff,wall:0x3e5662,glbs:[['medpod-720i',0,0,0],['ovomorph-egg',-2.2,0,-1.4],['uscm-airlock-door',0,0,4.5]]}
+ 'usm-auriga':{bg:0x0c1922,hemi:0x6ca4be,lamp:0x99e0ff,wall:0x3e5662,glbs:[['medpod-720i',0,0,0],['ovomorph-egg',-2.2,0,-1.4],['uscm-airlock-door',0,0,4.5]]},
+ 'renaissance-station':{bg:0x0d121a,hemi:0x86a2c0,lamp:0xdde6ff,wall:0x4b5664,glbs:[['uscm-cryotube',-2.2,0,-1.2],['uscm-airlock-door',0,0,4.2],['vesta6-crt-console',2.2,0,0]]},
+ 'lethe-lv895':{bg:0x16110e,hemi:0xb48a68,lamp:0xffaa66,wall:0x52443a,glbs:[['ua571c-sentry-gun',-2.2,0,1.2],['m577-apc-hull',2.5,0,-4.5],['ovomorph-egg',0,0,2.4]]}
 });
 
 export function createHomageSiteView(T,canvas,session){
@@ -80,6 +82,8 @@ export function createHomageSiteView(T,canvas,session){
    else if(siteId==='lv-223'){lamp.intensity=s.silicaStormActive?14:34;threatLight.intensity=s.pathogenContainmentAlert?24:0;}
    else if(siteId==='planet-4'){lamp.intensity=s.ionicStormActive?16:36;threatLight.intensity=s.sporeExposure>0?26:0;}
    else if(siteId==='usm-auriga'){lamp.color.setHex(s.deck==='flooded-kitchen'?0x33aadd:0x99e0ff);threatLight.intensity=s.cellsBreached?22:0;}
+   else if(siteId==='renaissance-station'){lamp.color.setHex(s.zeroGActive?0xff5533:0xdde6ff);threatLight.intensity=s.ringImpactSec<140?24:8;}
+   else if(siteId==='lethe-lv895'){threatLight.intensity=s.cerberusActive?26:4;lamp.intensity=s.hiveTelemetryScanned?22:34;}
    camera.position.set(Math.sin(angle)*9,3.4,Math.cos(angle)*9);
    camera.lookAt(0,1.2,0);
    renderer.render(scene,camera);
@@ -131,22 +135,21 @@ export function createZeroGView(T,canvas,session){
 }
 
 export function createCampaignOphirView(T,canvas,session){
- const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.1,200);
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.1,220);
  scene.background=new T.Color(0x060c12);
  const ambient=new T.HemisphereLight(0x88c0dd,0x14181e,1.4);scene.add(ambient);
  const sun=new T.DirectionalLight(0xeef6ff,1.6);sun.position.set(16,24,18);scene.add(sun);
- const worlds=[
-  {ch:1,pos:[-8,0,0],color:0x4b92c2,radius:2.1},
-  {ch:2,pos:[0,0,0],color:0x7c8e68,radius:2.4},
-  {ch:3,pos:[8,0,0],color:0xb55d3e,radius:1.8}
- ].map(w=>{
-  const mat=new T.MeshStandardMaterial({color:w.color,emissive:w.color,emissiveIntensity:.25,roughness:.7});
-  const mesh=new T.Mesh(new T.SphereGeometry(w.radius,20,16),mat);
-  mesh.position.set(...w.pos);scene.add(mesh);
-  return {...w,mesh,mat};
+ const palette=[0x4b92c2,0x7c8e68,0xb55d3e,0x8a7d52,0x4e7aa8,0x7a4f78,0xa65042,0x42a67a];
+ const count=session.chapters?.length??3;
+ const worlds=Array.from({length:count},(_,idx)=>{
+  const x=(idx-(count-1)/2)*4.8;
+  const mat=new T.MeshStandardMaterial({color:palette[idx%palette.length],emissive:palette[idx%palette.length],emissiveIntensity:.2,roughness:.7});
+  const mesh=new T.Mesh(new T.SphereGeometry(1.4,18,14),mat);
+  mesh.position.set(x,0,(idx%2)*2.2-1.1);scene.add(mesh);
+  return {ch:idx+1,x,z:mesh.position.z,mesh,mat};
  });
  const shipGlb=instantiateCanonicalGlb(T,'ud4l-cheyenne-hull',{emissive:0x337755,emissiveIntensity:.35});
- shipGlb.group.scale.set(0.14,0.14,0.14);scene.add(shipGlb.group);
+ shipGlb.group.scale.set(0.11,0.11,0.11);scene.add(shipGlb.group);
  let t=0;
  return {
   get glbAssetCount(){return 1;},
@@ -154,19 +157,60 @@ export function createCampaignOphirView(T,canvas,session){
   render(){
    t+=0.015;
    const s=session.state;
-   const targetX=s.activeChapter===1?-8:s.activeChapter===2?0:8;
+   const activeWorld=worlds.find(w=>w.ch===s.activeChapter)??worlds[0];
    for(const w of worlds){
     const done=s.completedChapters.includes(w.ch);
     const active=s.activeChapter===w.ch;
-    w.mat.emissiveIntensity=active?.65:done?.38:.12;
+    w.mat.emissiveIntensity=active?.7:done?.38:.12;
     w.mesh.rotation.y=t*0.4;
    }
-   shipGlb.group.position.set(targetX+Math.cos(t)*3.6,1.4,Math.sin(t)*3.6);
+   shipGlb.group.position.set(activeWorld.x+Math.cos(t)*2.6,1.3,activeWorld.z+Math.sin(t)*2.6);
    shipGlb.group.rotation.y=-t;
-   camera.position.set(targetX*0.35,8.5,18);
-   camera.lookAt(targetX*0.35,0,0);
+   camera.position.set(activeWorld.x*0.45,10,21);
+   camera.lookAt(activeWorld.x*0.45,0,0);
    renderer.render(scene,camera);
   },
   dispose(){for(const w of worlds){w.mesh.geometry.dispose();w.mat.dispose();}disposeGlbInstance(shipGlb);renderer.dispose();}
  };
 }
+
+export function createFrontierWarView(T,canvas,session){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.1,200);
+ scene.background=new T.Color(0x050a10);
+ const ambient=new T.HemisphereLight(0x88b4cc,0x101418,1.3);scene.add(ambient);
+ const sun=new T.DirectionalLight(0xeef6ff,1.5);sun.position.set(14,26,18);scene.add(sun);
+ const colonyMeshes=session.state.colonies.map((c,i)=>{
+  const x=(i-2)*5.6,z=(i%2)*2.6-1.3;
+  const mat=new T.MeshStandardMaterial({color:0x4b8a78,emissive:0x1b4438,emissiveIntensity:.35,roughness:.65});
+  const mesh=new T.Mesh(new T.SphereGeometry(1.5,18,14),mat);
+  mesh.position.set(x,0,z);scene.add(mesh);
+  return {worldId:c.worldId,x,z,mesh,mat};
+ });
+ const fleetGlb=instantiateCanonicalGlb(T,'ud4l-cheyenne-hull',{emissive:0x44aa88,emissiveIntensity:.45});
+ fleetGlb.group.scale.set(0.12,0.12,0.12);scene.add(fleetGlb.group);
+ let t=0;
+ return {
+  get glbAssetCount(){return 1;},
+  resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
+  render(){
+   t+=0.018;
+   const s=session.state;
+   for(const cm of colonyMeshes){
+    const c=s.colonies.find(x=>x.worldId===cm.worldId);
+    const hasCrisis=Boolean(c?.crisis);
+    cm.mat.color.setHex(hasCrisis?0xcc4433:0x4b8a78);
+    cm.mat.emissive.setHex(hasCrisis?0x992211:0x1b4438);
+    cm.mat.emissiveIntensity=hasCrisis?.75:.32;
+    cm.mesh.rotation.y=t*0.35;
+   }
+   const lead=s.fleets[0];
+   const host=colonyMeshes.find(cm=>cm.worldId===lead?.worldId)??colonyMeshes[0];
+   fleetGlb.group.position.set(host.x+Math.cos(t)*2.5,1.4,host.z+Math.sin(t)*2.5);
+   fleetGlb.group.rotation.y=-t;
+   camera.position.set(0,11,20);camera.lookAt(0,0,0);
+   renderer.render(scene,camera);
+  },
+  dispose(){for(const cm of colonyMeshes){cm.mesh.geometry.dispose();cm.mat.dispose();}disposeGlbInstance(fleetGlb);renderer.dispose();}
+ };
+}
+
