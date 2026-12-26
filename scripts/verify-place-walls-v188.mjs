@@ -34,7 +34,7 @@ test('every prop picture exists, with its crop inside', () => {
 
 test('every set piece is a picture or carries a painted surface; the few plain ones are named', () => {
   const plain = [...new Set(Object.values(ANNEX_SETS_V188).flat().map(([piece]) => piece))].filter(id => !ANNEX_PIECE_ART_V188[id] && !ANNEX_PIECE_SKINS_V188[id]).sort();
-  assert.deepEqual(plain, ['acidhole', 'cable', 'camera', 'cocoon', 'heater', 'stake', 'trophy']);
+  assert.deepEqual(plain, ['acidhole', 'cable', 'camera', 'heater', 'stake', 'trophy']);
   for (const [id, { src }] of Object.entries(ANNEX_PIECE_SKINS_V188)) assert.ok(existsSync(file(src)), `${id}: ${src}`);
 });
 

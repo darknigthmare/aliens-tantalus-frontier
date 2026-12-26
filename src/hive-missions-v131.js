@@ -1,3 +1,4 @@
+import { drawHivePeopleV188 } from './hive-people-v188.js';
 import { createJeriSurfaceStateV135, buildJeriSurfaceSceneV135, findJeriSurfaceV135,
   validateJeriSurfaceStateV135, attachJeriSurfaceV135, releaseJeriSurfaceV135, stepJeriSurfaceV135, jeriSurfaceContactsV135 } from './jeri-surface-motion-v135.js';
 import { LEVEL_SEEDS } from './content-core-v50.js';
@@ -18,7 +19,7 @@ export const HIVE_CAMPAIGNS_V131 = Object.freeze([
     objective: 'Résoudre trois pylônes, affronter le Chasseur de Mères et choisir une conclusion.', summary: 'Trois consciences, Chœur, douleur et topologie mutable.' }
 ].map(campaign => Object.freeze({ ...campaign, worldId: 'world-05-lethe', year: 2204, routes: 3,
   canon: 'project-continuity', canonExact: false, source: 'Tantalus Original Adaptations', templateId: 'ship-interior-vertical',
-  description: `${campaign.summary} Missions originales du Tantalus ; les personnages n’ont pas encore de planches dédiées.` })));
+  description: `${campaign.summary} Mission originale du Tantalus.` })));
 
 export const HIVE_ART_DEBT_V131 = Object.freeze({
   'jeri-false-son': Object.freeze(['JERI segmenté et animations mur/plafond dédiées', 'SAINT trois phases', 'inspection royale dédiée']),
@@ -112,7 +113,7 @@ export function buildHiveMissionV131(options = {}) {
     { id: 'hive-recruit-warrior', sourceId: 'enemy-005-warrior', x: 820, floorY: 760, label: 'GUERRIER' },
     { id: 'hive-recruit-runner', sourceId: 'enemy-006-runner', x: 1250, floorY: 460, label: 'COUREUR' }
   ] : operationId === 'eloise-uncrowned-queen' ? [
-    { id: 'hive-firstborn', sourceId: 'enemy-004-drone-big-chap', x: 1980, floorY: 460, label: 'PREMIER-NÉ · ADAPTATION', storyRole: 'firstborn' }
+    { id: 'hive-firstborn', sourceId: 'enemy-004-drone-big-chap', x: 1980, floorY: 460, label: 'PREMIER-NÉ', storyRole: 'firstborn' }
   ] : [];
   const stations = stationsFor(operationId);
   const anchors = { spawn: { nodeId: 'spawn', x: 120, y: 760, zoneId: 'hive-interior' },
@@ -504,7 +505,7 @@ export function withHiveMissionsV131(BaseEngine) {
           const why = ending.reason || reason || (!near(this.player, this.hiveManifestV131.stations.find(station => station.id === 'nexus')) ? 'Rejoindre le nexus.' : '');
           return { ...ending, canApply: !why, reason: why }; }), pylons: [...state.pylons], arteries: [...state.arteries],
         artDebt: [...this.hiveManifestV131.artDebt], representation: this.hiveIdentityV131.representation,
-        notice: 'Adaptation originale Tantalus. Avatar sélectionné conservé ; planches dédiées et plusieurs castes historiques manquantes.' };
+        notice: 'Adaptation originale du Tantalus. Le marine sélectionné garde son apparence.' };
     }
     performHiveActionV131(actionId, value) {
       if (!this.hiveCanActV131()) return { applied: false, reason: 'interface-unavailable' };
@@ -1034,10 +1035,11 @@ export function withHiveMissionsV131(BaseEngine) {
     drawWorld(ctx) {
       super.drawWorld(ctx); if (!this.isHiveMissionV131()) return;
       for (const actor of this.hiveActorsV131.filter(candidate => candidate.alive)) {
-        super.drawEnemy(ctx, actor);
+        this.drawEnemy(ctx, actor); // the allied castes have the same stature and looks as the others
         ctx.save(); ctx.fillStyle = actor.hiveRecruitedV131 ? '#93d9bd' : '#e5c187'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
         ctx.fillText(`${actor.hiveLabelV131 || actor.name} · ${Math.round(actor.loyaltyV131)}%`, center(actor), actor.y - 14); ctx.restore();
       }
+      drawHivePeopleV188(ctx, this.hiveV131, this.hiveManifestV131.stations, { x: center(this.player), time: this.animationTime || 0, reduced: Boolean(this.reducedMotion) });
       ctx.save(); ctx.font = '12px monospace'; ctx.textAlign = 'center';
       for (const station of this.hiveManifestV131.stations) {
         if (station.charge && this.hiveV131.spentCapsules.includes(station.id)) continue;
@@ -1054,7 +1056,7 @@ export function withHiveMissionsV131(BaseEngine) {
     drawHud(ctx) {
       super.drawHud(ctx); if (!this.isHiveMissionV131()) return;
       const state = this.hiveV131;
-      ctx.save(); ctx.fillStyle = 'rgba(4,13,16,.88)'; ctx.fillRect(880, 230, 375, state.operationId === 'jeri-false-son' ? 117 : 95);
+      ctx.save(); ctx.fillStyle = 'rgba(4,13,16,.88)'; ctx.fillRect(880, 230, 375, state.operationId === 'jeri-false-son' ? 98 : 77);
       ctx.fillStyle = '#a3d8c2'; ctx.font = '12px monospace'; ctx.textAlign = 'left';
       ctx.fillText(`CHARGE ${Math.floor(state.charge)} · ${state.operationId === 'jeri-false-son' ? `DISSONANCE ${Math.floor(state.dissonance)}`
         : state.operationId === 'atax-false-queen' ? `INSTINCT ${Math.floor(state.royalInstinct)}` : `CHŒUR ${Math.floor(state.choir)} / DOULEUR ${Math.floor(state.pain)}`}`, 893, 251);
@@ -1062,7 +1064,7 @@ export function withHiveMissionsV131(BaseEngine) {
         : `RECRUES ${state.recruitedIds.length} · ${state.possession ? 'CONTRÔLE ACTIF' : 'CORPS D’ORIGINE'}`, 893, 273);
       ctx.fillText(state.operationId === 'jeri-false-son' ? 'V ACCROCHER / LÂCHER · SAUT DÉTACHER' : 'C INTERFACE · N RECRUE · B CONTRÔLE', 893, 296);
       if (state.operationId === 'jeri-false-son') ctx.fillText('W/S MUR · A/D PLAFOND · C PROFILS', 893, 317);
-      ctx.fillText('ART DÉDIÉ INCOMPLET · ADAPTATION TANTALUS', 893, state.operationId === 'jeri-false-son' ? 338 : 315); ctx.restore();
+      ctx.restore();
     }
   };
 }

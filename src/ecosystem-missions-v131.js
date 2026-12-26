@@ -34,8 +34,8 @@ const campaign = (id, operationId, name, summary, objective) => Object.freeze({ 
   year: 2204, canon: 'project-continuity',
   source: 'Tantalus Special Operations', routes: 2, templateId: 'planet-exterior',
   description: operationId === 'queen-mother-song'
-    ? 'Adaptation jouable originale : Reine-Mère rouge, gardes et trois Chœurs locaux illustrés et animés. Le casting royal complet et les actes étendus restent à produire.'
-    : 'Adaptation jouable originale : acteurs biologiques vectoriels provisoires. Les planches dédiées et le scénario complet restent à produire.',
+    ? 'Adaptation jouable originale : Reine-Mère rouge, gardes et trois Chœurs.'
+    : 'Adaptation jouable originale : faune, nids et ruche à explorer.',
   artworkStatus: ecosystemArtworkStatusV188(operationId), canonExact: false, implementationStatus: 'partial' });
 export const ECOSYSTEM_CAMPAIGNS_V131 = Object.freeze([
   campaign('special-queen-mother-v131', 'queen-mother-song', 'LE CHANT DE LA REINE-MÈRE',

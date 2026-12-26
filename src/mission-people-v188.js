@@ -16,6 +16,7 @@ const F = Object.freeze;
 const face = (skin, hair, hairStyle = 'short', more = {}) => F({ headgear: 'none', skin, hair, hairStyle, ...more });
 /**
  * step: the step beside which the person stands; dx: pixels from its post; pose: stand, crouch or lie;
+ * holds: a tool turned weapon, held down along the leg (pipe, wrench, axe) — bible §38.6, shapes [PROPOSÉ];
  * until: the last phase in which the person is still there (default: the phase of the step), shown from the first one.
  */
 const one = (step, dx, outfit, look, more = {}) => F({ step, dx, outfit: `outfit-${outfit}`, look, pose: 'stand', ...more });
@@ -28,13 +29,14 @@ export const MISSION_PEOPLE_V188 = F({
   'builders-1-5-viret': F([one('viret', 62, WY, VIRET), one('viret', 96, TECH, face('#7d5b47', '#1d1713', 'bun')), one('viret', -40, TECH, face('#dcb497', '#7a4a2a'))]),
   'builders-a-viret2': F([one('viret', 52, WY, VIRET, { pose: 'lie', until: 'back' })]),
   // — « Fièvre noire » —
+  'fever-1-1-pluie': F([one('door', 56, COLONY, face('#b98a68', '#2a2019', 'short', { beard: '#3a2c22' }), { holds: 'pipe' }), one('door', 98, REFINERY, face('#dcb497', '#6a4527', 'long'), { holds: 'axe' })]),
   'fever-a-foreuse': F([one('driller', 44, REFINERY, face('#b9a68f', '#6f6a62', 'shaved', { beard: '#77716a' }), { pose: 'crouch', until: 'back' })]),
   'fever-a-maternite': F([one('mother-found', 50, COLONY, MOTHER, { pose: 'crouch' }), one('mother', 26, COLONY, MOTHER)]),
   // — « Le banc d'essai » —
   'bench-3-4-asch': F([one('asch', 48, OFFICE, face('#dcbb9f', '#b9b4aa', 'slick'))]),
   'bench-3-5-halloran': F([one('halloran', 6, OFFICE, face('#e0bea4', '#6f665c', 'swept'))]),
   // — « Synthétiques » —
-  'synth-1-4-sel-blanc': F([one('colons', 50, COLONY, face('#c79a7a', '#c9c5bb', 'short', { beard: '#cfcbc2' })), one('colons', 136, REFINERY, face('#6e4a38', '#15100d', 'bun')), one('colons', 168, COLONY, face('#dcb497', '#8a5230'))]),
+  'synth-1-4-sel-blanc': F([one('colons', 50, COLONY, face('#c79a7a', '#c9c5bb', 'short', { beard: '#cfcbc2' }), { holds: 'axe' }), one('colons', 136, REFINERY, face('#6e4a38', '#15100d', 'bun'), { holds: 'wrench' }), one('colons', 168, COLONY, face('#dcb497', '#8a5230'), { holds: 'pipe' })]),
   'synth-2-1-arrimage': F([one('desk', 44, JOE, PLASTIC, { until: 'back' })]),
   'synth-a-joe': F([one('three-found', 46, JOE, PLASTIC)]),
   'synth-a-bishop': F([one('bishop', 30, 'bishop-utility-v165', face('#e4e8ec', '#1b2230', 'slick'))]),
@@ -59,7 +61,7 @@ const PORT = 'port-rain-v188';
 export const TOWNSPEOPLE_V188 = F({
   miners: F([one(null, 0, REFINERY, face('#b98a68', '#2a2019', 'short', { beard: '#3a2c22' })), one(null, 0, REFINERY, face('#7a5544', '#17110e', 'bun')), one(null, 0, 'crucible-salvager-v188', face('#d6ab8c', '#7a4c2c', 'swept'))]),
   foreman: F([one(null, 0, REFINERY, face('#a87c5e', '#8d8981', 'shaved', { beard: '#96928a' }))]),
-  colonists: F([one(null, 0, PORT, face('#dcb497', '#6a4527', 'long')), one(null, 0, COLONY, face('#7d5846', '#19120e', 'short')), one(null, 0, PORT, face('#c39a7c', '#a5a19a', 'swept', { beard: '#aca8a0' })), one(null, 0, COLONY, face('#e0bea4', '#8f5a30', 'bun')), one(null, 0, PORT, face('#96694f', '#241a14', 'curly')), one(null, 0, COLONY, face('#cfa585', '#4b3a2c', 'slick'))])
+  colonists: F([one(null, 0, PORT, face('#dcb497', '#6a4527', 'long')), one(null, 0, COLONY, face('#7d5846', '#19120e', 'short')), one(null, 0, PORT, face('#c39a7c', '#a5a19a', 'swept', { beard: '#aca8a0' })), one(null, 0, COLONY, face('#e0bea4', '#8f5a30', 'bun')), one(null, 0, PORT, face('#96694f', '#241a14', 'curly')), one(null, 0, COLONY, face('#cfa585', '#4b3a2c', 'slick'), { holds: 'wrench' })])
 });
 /** Stands or crouches one of them; false while the picture is not there (the caller keeps its former figure). */
 export function drawTownspersonV188(ctx, group, index, { pose = 'stand', ...at } = {}) {
@@ -105,6 +107,16 @@ export function drawWalkingPersonV188(ctx, person, { x, feetY, facing = 1, walke
   const step = reduced ? null : Math.floor(((walked / WALK.stride) % 1 + 1) % 1 * WALK.frames), picture = missionPersonPictureV188(person, facing, step) || missionPersonPictureV188(person, facing); if (!picture) return false;
   ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(x, feetY - 1, 20, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.drawImage(picture, x - ROOM.w / 2, feetY - ROOM.foot, ROOM.w, ROOM.h); ctx.restore(); return true;
 }
+const TOOL_HAND = F({ x: -4.2, y: -32.5 });
+/** The tool in the near hand (picture units, facing right): shaft behind the closed fingers, head low and forward. */
+function drawHeldToolV188(ctx, holds, facing) {
+  const long = holds === 'wrench' ? 19 : 27, bar = (w, tone) => { ctx.strokeStyle = tone; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(0, long); ctx.stroke(); };
+  ctx.save(); ctx.scale(facing < 0 ? -1 : 1, 1); ctx.translate(TOOL_HAND.x, TOOL_HAND.y); ctx.rotate(-.42); ctx.lineCap = 'round';
+  bar(3.6, '#14171a'); bar(2.3, holds === 'axe' ? '#6d4b2c' : '#6f787c'); ctx.globalAlpha = .6; ctx.translate(-.6, 0); bar(.7, holds === 'axe' ? '#a87b4d' : '#b9c2c4'); ctx.translate(.6, 0); ctx.globalAlpha = 1;
+  ctx.fillStyle = holds === 'axe' ? '#8d2f28' : '#6f787c'; ctx.strokeStyle = '#14171a'; ctx.lineWidth = .8; ctx.beginPath();
+  if (holds === 'axe') { ctx.moveTo(-3, long - 7); ctx.lineTo(9, long - 10); ctx.quadraticCurveTo(12, long - 4, 9, long + 2); ctx.lineTo(-3, long - 1); } else if (holds === 'wrench') { ctx.moveTo(-3, long - 3); ctx.lineTo(3, long - 3); ctx.lineTo(5, long + 5); ctx.lineTo(1.6, long + 6); ctx.lineTo(1.2, long + 1); ctx.lineTo(-1.2, long + 1); ctx.lineTo(-1.6, long + 6); ctx.lineTo(-5, long + 5); } else { ctx.rect(-2.6, long - 3, 5.2, 5); }
+  ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
 /** One person on the ground at x: soft shadow, slow breath above the belt. Returns false while the picture is not there. */
 export function drawMissionPersonV188(ctx, person, { x, feetY, facing = 1, time = 0, reduced = false, scale = 1 } = {}) {
   const picture = missionPersonPictureV188(person, facing); if (!picture) return false;
@@ -116,6 +128,10 @@ export function drawMissionPersonV188(ctx, person, { x, feetY, facing = 1, time 
     if (lying) { ctx.translate(facing * 44, -13); ctx.rotate(-facing * Math.PI / 2); ctx.drawImage(picture, -ROOM.w / 2, -ROOM.foot, ROOM.w, ROOM.h); return true; }
     ctx.drawImage(picture, 0, waist * k, ROOM.w * k, (ROOM.h - waist) * k, -ROOM.w / 2, waist - ROOM.foot, ROOM.w, ROOM.h - waist);
     ctx.drawImage(picture, 0, 0, ROOM.w * k, waist * k, -ROOM.w / 2, -ROOM.foot + breath, ROOM.w, waist + .6 - breath);
+    if (person.holds && person.pose === 'stand') {
+      drawHeldToolV188(ctx, person.holds, facing); const hx = facing * TOOL_HAND.x, hy = TOOL_HAND.y; // then the fingers again, over the shaft
+      ctx.beginPath(); ctx.ellipse(hx, hy - .4, 2.9, 2.7, 0, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(picture, -ROOM.w / 2, -ROOM.foot, ROOM.w, ROOM.h);
+    }
     return true;
   } finally { ctx.restore(); }
 }

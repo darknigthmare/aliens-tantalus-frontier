@@ -64,3 +64,20 @@ test('each lineage is worn by the creatures of its missions only', async () => {
   assert.equal(of('orig-recif-2', 'enemy-007-praetorian'), 'reef'); assert.equal(of('legacy-lv895-1', 'enemy-042-combat-synthetic'), 'hyperdyne'); assert.equal(of('legacy-lv895-1', 'enemy-043-weyland-yutani-commando'), null); assert.equal(of('legacy-fury-1', 'enemy-1-tantalus-tunnel-vermin'), 'vermin'); assert.equal(of('fever-2-2-isolement', 'Neomorph — Altered'), 'patient'); assert.equal(of('fever-1-2-x', 'Neomorph'), null); assert.equal(of('bench-3-1-fonderies', 'K-Series Yellow Xenomorph'), 'khepri'); assert.equal(of('campaign-001', 'Drone / Big Chap'), null); assert.equal(of(undefined, undefined), null);
   for (const id of ['reef', 'burrower', 'aerial', 'mother']) assert.ok(LINEAGE_LOOKS_V188[id]); assert.equal(drawLineageV188({}, { w: 1, h: 1 }, 'reef', () => {}), false);
 });
+
+test('the hive chapters show the captive, HUSH-6 and Éloïse where their stations are, and no production note', async () => {
+  const { hivePeopleNowV188 } = await import('../src/hive-people-v188.js');
+  const stations = [{ id: 'rescue', x: 2230, floorY: 460 }, { id: 'hush', x: 1180, floorY: 760 }, { id: 'nexus', x: 3150, floorY: 760 }];
+  const ids = state => hivePeopleNowV188(state, stations).map(who => who.id);
+  assert.deepEqual(ids({ operationId: 'jeri-false-son', rescued: false }), ['captive']);
+  assert.deepEqual(ids({ operationId: 'jeri-false-son', rescued: true }), []);
+  assert.deepEqual(ids({ operationId: 'eloise-uncrowned-queen' }), ['hush', 'eloise']);
+  assert.deepEqual(ids({ operationId: 'atax-false-queen' }), []); assert.deepEqual(hivePeopleNowV188(null), []);
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['hive-missions-v131', 'mecha-missions-v131']) assert.doesNotMatch(readFileSync(new URL(`../src/${file}.js`, import.meta.url), 'utf8'), /ART DÉDIÉ INCOMPLET|ART ORIGINAL DE PROTOTYPE|planches dédiées/);
+});
+
+test('worn metal falls back to the plain drawing when there is no canvas', async () => {
+  const { drawMetalSkinV188 } = await import('../src/metal-skin-v188.js'); let drawn = 0; const ctx = {};
+  assert.equal(drawMetalSkinV188(ctx, { x: 0, y: 0, w: 10, h: 10 }, target => { drawn += 1; assert.equal(target, ctx); }), false); assert.equal(drawn, 1);
+});

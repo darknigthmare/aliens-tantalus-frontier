@@ -6,6 +6,7 @@ import { validateMissionTopologyV58 } from './topology-coherence-v58.js';
 import { firstProjectileObstacleV83, sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 import { resolveCombatAimV83 } from './combat-aim-v83.js';
 import { cancelTacticalReloadV77 } from './tactical-reload-v77.js';
+import { drawMetalSkinV188 } from './metal-skin-v188.js';
 import { autoTranslateV185 } from './i18n-auto-v185.js';
 import { MECHA_LOADOUTS_V131, MECHA_SUBSYSTEMS_V131, createMechaSystemsV131, mechaReadyV131, mechaMobilityV131,
   spendMechaActionV131, resolveMechaHitRegionV131, damageMechaSystemsV131, beginMechaCoolingV131,
@@ -896,13 +897,14 @@ export function withMechaMissionsV131(Base) {
 
     drawVehicle(ctx) {
       if (!this.isMechaMissionV131()) return super.drawVehicle(ctx);
-      drawMechaPrototypeV131(ctx, this.vehicle, this.mechaMissionV131.systems, this.animationTime);
+      const v = this.vehicle, pad = Math.max(v?.w || 0, v?.h || 0) * .6, paint = target => drawMechaPrototypeV131(target, v, this.mechaMissionV131.systems, this.animationTime);
+      if (canPaintV188(ctx) && pad > 0) drawMetalSkinV188(ctx, { x: v.x - pad, y: v.y - pad, w: v.w + pad * 2, h: v.h + pad * 1.3 }, paint); else paint(ctx);
     }
     drawEnemy(ctx, enemy) {
       if (!this.isMechaMissionV131() || !enemy.mechaBossV131) return super.drawEnemy(ctx, enemy);
       const { x, y, w, h } = enemy;
       ctx.save(); ctx.globalAlpha = enemy.alive ? 1 : Math.max(0, enemy.deathClock / 3);
-      if (canPaintV188(ctx)) drawSiegeBossV188(ctx, enemy, { titan: enemy.id === 'mecha-titan-v131', finish: this.mechaMissionV131.finishReady, windup: enemy.bossV131.windup > 0 }, (Number(this.animationTime) || 0));
+      if (canPaintV188(ctx)) { const paint = target => drawSiegeBossV188(target, enemy, { titan: enemy.id === 'mecha-titan-v131', finish: this.mechaMissionV131.finishReady, windup: enemy.bossV131.windup > 0 }, (Number(this.animationTime) || 0)), pad = Math.max(w, h) * .6; drawMetalSkinV188(ctx, { x: x - pad, y: y - pad, w: w + pad * 2, h: h + pad * 1.3 }, paint); }
       else {
       ctx.fillStyle = '#24373a'; ctx.fillRect(x + w * 0.22, y + h * 0.28, w * 0.55, h * 0.48);
       ctx.fillStyle = '#506366'; ctx.fillRect(x + w * 0.1, y + h * 0.07, w * 0.7, h * 0.23);
@@ -949,20 +951,21 @@ export function withMechaMissionsV131(Base) {
       super.drawHud(ctx);
       if (!this.isMechaMissionV131()) return;
       const state = this.mechaMissionV131, systems = state.systems;
-      ctx.save(); ctx.fillStyle = '#0a151bf2'; ctx.fillRect(18, 112, 1238, 103);
+      ctx.save(); ctx.fillStyle = '#0a151bf2'; ctx.fillRect(18, 152, 788, 48); // under the objective panel, which it used to cover
       ctx.font = '700 13px monospace'; ctx.fillStyle = '#d5e3cc';
-      ctx.fillText(`${this.campaign.name} · ${phaseTitles[state.phase]} · ${MECHA_LOADOUTS_V131[state.loadoutId].name.toUpperCase()}`, 32, 132);
-      ctx.font = '12px monospace'; ctx.fillText(this.objectiveProgressText(), 32, 153);
+      // Name, phase and order are already in the objective panel: only the machine's state goes here.
+      ctx.fillText(MECHA_LOADOUTS_V131[state.loadoutId].name.toUpperCase(), 32, 172); ctx.font = '12px monospace';
       ctx.fillStyle = systems.overheated ? '#f4a875' : '#a9cec4';
       // V188: the overheat marker lives inside the heat value, so the catalog
       // template always has a non-empty slot (an empty slot left the line French).
       const heat = `${Math.floor(systems.heat)}${systems.overheated ? ` ${autoTranslateV185('SURCHAUFFE')}` : ''}`;
-      ctx.fillText(`COQUE ${Math.ceil(systems.hull)}/${systems.maxHull} · ÉNERGIE ${Math.floor(systems.energy)} · CHALEUR ${heat} · CORROSION ${Math.floor(systems.corrosion)} · GEL ${systems.coolant} · RÉPARATIONS ${systems.repairKits}`, 32, 174);
-      ctx.fillStyle = '#c3c9ac'; ctx.fillText(`COCKPIT ${Math.ceil(systems.systems.cockpit)} · RÉACTEUR ${Math.ceil(systems.systems.reactor)} · HYDRAULIQUE ${Math.ceil(systems.systems.hydraulics)} · BRAS G/D ${Math.ceil(systems.systems.leftArm)}/${Math.ceil(systems.systems.rightArm)} · ART ORIGINAL DE PROTOTYPE`, 32, 195);
+      ctx.fillText(`COQUE ${Math.ceil(systems.hull)}/${systems.maxHull} · ÉNERGIE ${Math.floor(systems.energy)} · CHALEUR ${heat} · CORROSION ${Math.floor(systems.corrosion)} · GEL ${systems.coolant} · RÉPARATIONS ${systems.repairKits}`, 104, 172);
+      ctx.fillStyle = '#c3c9ac'; const part = systems.systems, english = globalThis.document?.documentElement?.lang === 'en';
+      ctx.fillText(`COCKPIT ${Math.ceil(part.cockpit)} · ${english ? 'REACTOR' : 'RÉACTEUR'} ${Math.ceil(part.reactor)} · ${english ? 'HYDRAULICS' : 'HYDRAULIQUE'} ${Math.ceil(part.hydraulics)} · ${english ? 'ARMS L/R' : 'BRAS G/D'} ${Math.ceil(part.leftArm)}/${Math.ceil(part.rightArm)}`, 104, 191);
       const boss = this.enemies.find(enemy => enemy.mechaBossV131 && enemy.alive);
       if (boss) {
-        ctx.fillStyle = '#0e181be8'; ctx.fillRect(280, 230, 720, 31); ctx.fillStyle = '#aebca2';
-        ctx.fillRect(288, 250, 704 * boss.health / boss.maxHealth, 4); ctx.fillText(`${boss.name} · PHASE ${boss.bossV131.phase + 1}/${this.mechaPlanV131.mechaMissionV131.boss.phases}${boss.bossV131.windup > 0 ? ` · ${boss.bossV131.attack.toUpperCase()}` : ''}`, 291, 244);
+        ctx.fillStyle = '#0e181be8'; ctx.fillRect(280, 210, 720, 31); ctx.fillStyle = '#aebca2';
+        ctx.fillRect(288, 230, 704 * boss.health / boss.maxHealth, 4); ctx.fillText(`${boss.name} · PHASE ${boss.bossV131.phase + 1}/${this.mechaPlanV131.mechaMissionV131.boss.phases}${boss.bossV131.windup > 0 ? ` · ${boss.bossV131.attack.toUpperCase()}` : ''}`, 291, 224);
       }
       ctx.restore();
     }

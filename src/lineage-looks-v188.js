@@ -19,12 +19,18 @@ export const LINEAGE_LOOKS_V188 = F({
   crucible: F({ tint: '#8f6a48', tintAlpha: .4, back: null, belly: null, spots: null, ridge: null }),
   hyperdyne: F({ tint: '#6f8a90', tintAlpha: .5, back: 'rgba(230,250,250,.1)', belly: null, spots: null, ridge: null }),
   foreman: F({ tint: '#a8782a', tintAlpha: .5, back: null, belly: 'rgba(10,10,10,.5)', spots: null, ridge: null, plates: F(['#e0ad3c', '#8d6a22', '#2a2214', 'rgba(8,8,8,.8)']) }),
+  // The special chapters of the hive (Jeri, Éloïse, the false queen): SAINT, the Mother Hunter, the REGINA armour, the Firstborn.
+  saint: F({ tint: '#d8cfb4', tintAlpha: .62, back: 'rgba(255,246,214,.3)', belly: 'rgba(120,88,30,.3)', spots: null, ridge: null }),
+  hunter: F({ tint: '#5c2420', tintAlpha: .6, back: 'rgba(255,120,90,.16)', belly: 'rgba(10,4,4,.55)', spots: null, ridge: F({ rise: 15, step: 9, width: 3.2, web: .06, color: '#c9b48c' }) }),
+  regina: F({ tint: '#5d6266', tintAlpha: .62, back: 'rgba(232,240,246,.26)', belly: 'rgba(8,10,12,.5)', spots: null, ridge: null, plates: F(['#b4bcc0', '#6b7479', '#262c30', 'rgba(220,60,40,.75)']) }),
+  firstborn: F({ tint: '#c3beb0', tintAlpha: .6, back: 'rgba(255,252,238,.34)', belly: 'rgba(90,70,70,.35)', spots: 'rgba(120,150,150,.28)', ridge: null }),
   vermin: F({ tint: '#a59a86', tintAlpha: .5, back: 'rgba(230,220,196,.2)', belly: 'rgba(44,24,18,.4)', spots: null, ridge: null })
 });
 const ALIEN = /xenomorph|runner|drone|lurker|crusher|burster|spitter|praetorian|queen|warrior|reef/i;
 // Missions where one group of creatures or people wears its own look: [mission, who, look].
 const GROUPS = F([[/^orig-recif/, ALIEN, 'reef'], [/^(bench-(3|a-cages|l-)|orig-khepri)/, /k-series|warrior|foundry/i, 'khepri'], [/^(fever-(2|a-park|a-maternite)|orig-clemence)/, /neomorph|protomorph|mimic/i, 'patient'],
-  [/^(legacy-sulaco|orig-tyndare|site-khepri|builders-l-abordage)/, /raider/i, 'crucible'], [/^(synth-3|synth-a-hyperdyne|legacy-lv895|site-lv895|orig-keos)/, /combat-synthetic/i, 'hyperdyne'], [/fury|fiorina/, /vermin/i, 'vermin']]);
+  [/^(legacy-sulaco|orig-tyndare|site-khepri|builders-l-abordage)/, /raider/i, 'crucible'], [/^(synth-3|synth-a-hyperdyne|legacy-lv895|site-lv895|orig-keos)/, /combat-synthetic/i, 'hyperdyne'], [/fury|fiorina/, /vermin/i, 'vermin'],
+  [/^special-jeri/, /hive-boss/, 'saint'], [/^special-eloise/, /hive-boss/, 'hunter'], [/^special-eloise/, /hive-firstborn/, 'firstborn'], [/^special-atax/, /hive-boss/, 'regina']]);
 /** Which look a creature of this mission wears, or null. `lineages`: what the « Saison des Reines » mission meets. */
 export function lineageLookV188(campaignId, lineages, name) {
   const id = String(campaignId || ''), who = String(name || '');

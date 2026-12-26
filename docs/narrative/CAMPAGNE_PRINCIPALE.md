@@ -3344,6 +3344,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 **Socle de l'arc :** forêt pâle sans vent, base Hyperdyne/W-Y **[À CRÉER]** ; Jeri et SAINT **[DETTE]** (`dedicated-jeri-and-saint-animation`, `complete-segmented-synthetic-art`) ; Éloïse **[DETTE]** (`dedicated-eloise-animation`, portrait statique disponible) ; HUSH-6 et Chasseur de Mères **[DETTE]** (`hush-six-and-mother-hunter-art`) ; drones gardés par des synthétiques **[PRÉSENT]**.
 
+**État au 2026-12-26 :** Éloïse est à l'image au nexus (portrait du jeu détouré) ; HUSH-6, le captif en cocon, SAINT, le Chasseur de Mères, l'armure REGINA et le Premier-Né ont leur apparence (§56.34). Pas d'animation propre à Éloïse ni à Jeri : l'une respire et se tourne, l'autre garde le corps du marine choisi.
+
 | Mission | Props | Personnages / ennemis | Animations | VFX | Actions |
 | --- | --- | --- | --- | --- | --- |
 | 3.1 Les arbres qui écoutent | Arbres pâles **[À CRÉER]** | Synthétiques et drones côte à côte **[PRÉSENT]** | Garde immobile partagée **[À CRÉER]** | Brume **[À CRÉER]** | — |
@@ -3495,7 +3497,7 @@ Ces missions réutilisent au maximum les décors de zone **[PRÉSENT]** (`ship-*
 | Gardes de la Reine-Mère | Présentation locale adaptée de l'atlas praetorian [PRÉSENT] ; aucune nouvelle attribution de caste |
 | Chœurs locaux de la Reine-Mère | Présentation originale des trois cibles [PRÉSENT] ; aucune attribution de caste |
 | Casting royal complet et Ruche-monde | [DETTE] |
-| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [DETTE] |
+| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [PARTIEL] apparences en jeu ; animation propre de Jeri et d'Éloïse absente (§56.34) |
 | Synthétique de maintenance industrielle (boss de Kéos) | [EXISTANT] V188 : « Le contremaître », mission 2.5, grande taille, carénage de chantier jaune et noir [PROPOSÉ] |
 | Faune de Pangaea, castes Sauria, Porte-Ruche Colosse | [DETTE] |
 | Ingénieur | [EXISTANT] V188 : le Bâtisseur éveillé, dessiné et animé (`src/annex-art-v188.js`) |
@@ -3582,7 +3584,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Gardes de la Reine-Mère | Présentation locale adaptée [PRÉSENT] | Atlas praetorian existant, seize cellules, six gardes initiaux et douze renforts possibles ; §56.19 |
 | Chœurs locaux de la Reine-Mère | Présentation originale [PRÉSENT] | Une même arche costale pour les trois cibles, quatre états et appuis fixes ; §56.20 |
 | Casting royal complet et Ruche-monde | [DETTE] | Les trois objets locaux illustrés ne définissent pas les trois castes reliées ni le casting étendu de TR-0 |
-| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [DETTE] | — |
+| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [PARTIEL] (§56.34) | — |
 | Faune de Pangaea, castes Sauria, Porte-Ruche Colosse | [DETTE] | `wild-boar-host` (principe d'hôte animal) |
 | Ingénieur (le Dormeur) | [EXISTANT] V188 (`src/annex-art-v188.js`) | — |
 | Patients transformés du *Clémence* | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `neomorph-locomotion-sheet`, `pathogen-mimic` |
@@ -3617,7 +3619,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Navette civile qui explose | Campagne 4 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
 | Canots de Nacre-7 | Campagne 1 | [EXISTANT] V188 : hydroptère du jeu, dans le film du quai noyé |
 | Rame de métro | New Albion | [EXISTANT] V188 (`src/annex-art-v188.js`, pièce `train`) |
-| Moissonneuse | Capua VII | [À CRÉER] (base : `daihotai-tractor`) |
+| Moissonneuse | Capua VII | [EXISTANT] V188 (2026-12-26) : tracteur colonial du jeu et tête de coupe dessinée, dans *Les marais* (`src/annex-art-v188.js`) ; forme [PROPOSÉ] |
 | Chargeurs Atlas, Vulcain, Cerbère, Méduse ; TALOS | Campagne 5 | [DETTE] |
 | Caravane minière | Campagne 2 | [PRÉSENT] (`crucible-caravan-crawler`) |
 
@@ -3634,7 +3636,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Perche de capture | Interlude, campagnes 1 et 3 | [EXISTANT] V188 (`src/field-equipment-v188.js`) |
 | Capteurs sismiques | Campagne 1 | [EXISTANT] V188 (`src/field-equipment-v188.js`) |
 | Outils de fonderie (archive 005) | MIRE | [À CRÉER] (creuset, crochet, torche) |
-| Armes improvisées des civils | Colonie, MIRE | [À CRÉER] (outils, fusées de détresse) |
+| Armes improvisées des civils | Colonie, MIRE | [EXISTANT] V188 (2026-12-26) : hache, clé et tuyau tenus par les colons de *La pluie noire*, de *Sel-Blanc* et de Port-Méridien (`src/mission-people-v188.js`) ; ils ne combattent pas avec |
 | Fusées éclairantes | C5, missions de nuit | [EXISTANT] V188 (`src/flares-v188.js`) |
 | Armes Hyperdyne | Campagne 2, LV-895 | [À CRÉER] (base : catalogue d'armes existant) |
 
@@ -5936,3 +5938,12 @@ Vérification : `scripts/verify-body-posture-v188.mjs`.
 - **Lignées.** Récifale, fouisseuse, aérienne, Reine-Mère, broods de Khepri, patients du *Clémence*, récupérateurs du Crucible, synthétiques Hyperdyne, contremaître de Kéos et vermine de Fiorina ont un aspect propre. Comportement, points de vie et zones touchées ne changent pas.
 - **Documenté :** une créature prend des traits de son hôte (*Alien 3*, 1992). **[PROPOSÉ] :** toutes les lignées, leurs formes et leurs teintes, les visages et les coques.
 - **Reste à faire :** images propres aux lieux inventés, plaques natives d'armes, voix enregistrées, relecture anglaise par une personne de langue maternelle, essais sur téléphone.
+
+### 56.34 Chapitres spéciaux : personnages, machines, écrans (2026-12-26)
+
+- **Éloïse** : visible au nexus, tirée de l'image déjà présente dans le jeu ; elle se tourne vers le joueur. **HUSH-6** : assis près de sa mémoire locale, debout une fois sauvé ; tenue de la garde-robe **[PROPOSÉ]**. **Captif de Jeri** : dans un cocon, absent une fois libéré.
+- **SAINT**, **Chasseur de Mères**, **REGINA**, **Premier-Né** : apparences propres posées sur les corps existants (`src/lineage-looks-v188.js`) ; silhouettes et coups inchangés **[PROPOSÉ]**.
+- **Chargeurs TALOS, Titan, Morrigan** : métal et peau usés, lumière du haut (`src/metal-skin-v188.js`). Formes dessinées par le jeu, non reprises d'une œuvre.
+- **Écrans** : les mentions de production ont été retirées des affichages et des descriptions ; le panneau des chargeurs ne cache plus l'objectif.
+- **Reste** : corps propre et animation de Jeri ; animation d'Éloïse ; phases de SAINT visibles autrement que par ses attaques.
+

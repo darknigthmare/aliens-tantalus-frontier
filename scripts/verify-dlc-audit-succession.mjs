@@ -3940,7 +3940,7 @@ test('post-passe-12 tail link PAINTED_RETURNS_SUCCESSORS_20270101 admits exactly
 // BEGIN POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270102
 test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270102 admits exactly its reviewed bytes', () => {
   assert.equal(CONTROL_ARCH_BASELINE_20270102, '2352addd03ded62b57c0ea20e9171e31745bceb7');
-  assert.deepEqual(Object.keys(CONTROL_ARCH_SUCCESSORS_20270102), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-work-outfits-v188.mjs", "src/annex-art-v188.js", "src/app.js", "src/cinema-plates-v188.js", "src/game-production-runtime.js", "src/hub-port-visit-v188.js", "src/mission-people-v188.js", "src/player-work-outfits-v188.js", "src/story-cinematics-v188.js", "sw.js"]);
+  assert.deepEqual(Object.keys(CONTROL_ARCH_SUCCESSORS_20270102), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-place-walls-v188.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-work-outfits-v188.mjs", "src/annex-art-v188.js", "src/app.js", "src/cinema-plates-v188.js", "src/ecosystem-missions-v131.js", "src/game-production-runtime.js", "src/hive-missions-v131.js", "src/hub-port-visit-v188.js", "src/mecha-missions-v131.js", "src/mission-people-v188.js", "src/player-work-outfits-v188.js", "src/story-cinematics-v188.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(CONTROL_ARCH_SUCCESSORS_20270102)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
