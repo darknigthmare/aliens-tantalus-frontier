@@ -5584,7 +5584,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc',
-    currentSha256: 'c978fe4ffb2726351595eee8823a96982c5d742eb730140ef6091b9d37bda5f7'
+    currentSha256: 'e3f71dc1d933a6716405422bc63efa2de64d24c53f88317adf0e01a91d3a49d1'
   }),
   'scripts/verify-place-walls-v188.mjs': Object.freeze({
     previousSha256: '39f92cede86c0ab88565dd79bbb139a11cc80d02f99840fb6c290a5ad69ccf5d',
@@ -5593,6 +5593,10 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f',
     currentSha256: '298357ae2d9485be1873a13e3bbc42f768a946be52036abb480f71a437bc4876'
+  }),
+  'scripts/verify-story-cinematics-v188.mjs': Object.freeze({
+    previousSha256: '4bf006c815fbfa6f621e9997723a3c9b262f77352b2645d5afebacd20cbb2407',
+    currentSha256: 'bbe04be39c10b9be46bea9d509a22bd9a8abe90743542958e7c2feea425ef7f1'
   }),
   'scripts/verify-work-outfits-v188.mjs': Object.freeze({
     previousSha256: '1069ab7f0f522e2af87b08ae6ae91c9753c7f144a495398fdef3804555299269',
@@ -5604,7 +5608,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: 'f300e13629a91365f8cb305438a90ab1ed947e4c33c808774bf4b911f2f0473e',
-    currentSha256: '71546d4c4007072f88621f60aacff76d0693b8fdcdf6890839307b6407f71d6d'
+    currentSha256: '375e5e74434137e6686e7fd655972e2072a10374e2f11cefac9e704e42d2f129'
   }),
   'src/cinema-plates-v188.js': Object.freeze({
     previousSha256: '0c41f6afe6428646198c14b696122630346858887afe8263e39be659392b6df2',
@@ -5616,7 +5620,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '992b96bc8b028353e2c78f893a8a17ee8d42dfc722d883ad75cff5f791206c8b',
-    currentSha256: '17fffe60591b96fb9c0303335d8b8c993c837dbd6fdf809ca7346f60ba2320aa'
+    currentSha256: '2795f237fdc903309bc58bc32c3205fdaec1986abc59e2568bd00c5056e31af0'
   }),
   'src/hive-missions-v131.js': Object.freeze({
     previousSha256: 'e562c02f54c87bb003c3c502188287ee19cece348818a9b81582e121a0ddb1da',
@@ -5644,7 +5648,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52',
-    currentSha256: '71390759f88b596b684d0c1f98c7f5b7e0e854a1bd8ae8e7c49e2e5a0b8a13da'
+    currentSha256: 'af4aac25ee899d24cceefe30b1679280b0be623dd0b4d03ee3fde92e1011cb6a'
   })
 });
 export function reviewedControlArch20270102(path, endpoint) {

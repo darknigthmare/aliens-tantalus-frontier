@@ -107,7 +107,7 @@ export function withLineageLooksV188(Base) {
   return class LineageLooksV188 extends Base {
     static lineageLooksV188 = true;
     lineageOfV188(enemy) {
-      const id = this.campaign?.id; if (this.lineageCampaignV188 !== id) { this.lineageCampaignV188 = id; this.lineageCacheV188 = new Map(); this.lineageKeysV188 = queensLineagesOfV188(id); }
+      const id = this.campaign?.id; if (!this.lineageCacheV188 || this.lineageCampaignV188 !== id) { this.lineageCampaignV188 = id; this.lineageCacheV188 = new Map(); this.lineageKeysV188 = queensLineagesOfV188(id); }
       if (enemy.annexV188?.tint === 'foreman') return 'foreman'; const name = `${enemy.id || ''} ${enemy.name || ''}`.replace(/:\S*/, ''); if (!this.lineageCacheV188.has(name)) this.lineageCacheV188.set(name, lineageLookV188(id, this.lineageKeysV188, name)); return this.lineageCacheV188.get(name);
     }
     drawEnemy(ctx, enemy) {

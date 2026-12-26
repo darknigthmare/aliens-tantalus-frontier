@@ -381,6 +381,7 @@ test('opening art preload is scoped, includes the actual speaker portraits, and 
     for (const entry of CINEMATICS_V188[id].shots) {
       const portrait = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : getColonyPortraitV188(entry.line?.speaker);
       if (portrait) expected.add(portrait.source);
+      if (/HALLORAN/.test(entry.line?.speaker || '')) expected.add('/assets/story/confrontation-v192/halloran-crt.png'); // her face on the screen
     }
     assert.deepEqual(new Set(requests), expected, id);
     assert.ok(!requests.some(path => /biological|asph-cin-helmet|ceiling-drone/.test(path)), 'no later evidence or threat is requested');
