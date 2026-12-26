@@ -40,7 +40,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const cloakMat=keep(new T.MeshStandardMaterial({color:0xbfd8d8,transparent:true,opacity:.1,roughness:.05,metalness:.6}));
  function actor(key,make){let a=actors.get(key);if(!a){a=make();actors.set(key,a);root.add(a.root);a.seen=true;}a.seen=true;return a;}
  const place=(h,o,k)=>{h.root.position.set(o.x,(o.y??0),o.z);if(h.first===undefined){h.root.rotation.y=o.yaw??0;h.first=1;}else turn(h.root,o.yaw??0,k);
-  if(h.detail){const d=Math.hypot(o.x-camera.position.x,o.z-camera.position.z)*camera.fov/74;h.detail(d>(h.far?6:7));}};
+  if(h.detail){const d=Math.hypot(o.x-camera.position.x,o.z-camera.position.z)*camera.fov/74;h.detail(quality<.5||d>(h.far?5:6));}};
  const lootBox=k=>{const g=new T.Group(),B=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(keep(new T.BoxGeometry(w,h,d)),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);},ol=mat('crate',0x4d5340,{rough:.7,metal:.3}),dk=mat('gund',0x1d2022,{rough:.5,metal:.6}),lamp=mat('lt'+k,0x05100c,{emissive:k==='ammo'?0xffb340:k==='med'?0xff5a4a:0x7fe0ff,glow:2.2});
   if(k==='intel'){B(.3,.02,.22,dk,0,.03,0);B(.25,.012,.17,lamp,0,.045,0);}else{B(.46,.24,.3,k==='med'?mat('white',0xb9bdb8,{rough:.6}):ol,0,.12,0);B(.48,.03,.32,dk,0,.25,0);B(.12,.05,.012,lamp,0,.17,.156);}return g;};
  const beacon=new T.Mesh(keep(new T.CylinderGeometry(.62,.62,.03,28,1,true)),beaconMat);root.add(beacon);
