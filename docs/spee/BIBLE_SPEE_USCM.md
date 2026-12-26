@@ -368,6 +368,8 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V185 — Reçu de validation complet : Ophir Ch. 01–12 & 21 Expéditions, 30 GLB Normal/Dégâts, Écologie 3D, Archives 3D, AVP 3D, Économie V105–V109 & QA 43 parcours](SPEE_USCM_V185_RECU_GATE_V184_43_PARCOURS.md)
 - [V186 — 7/7 Loyautés & 5 Factions, 12 Incidents Dynamiques, Survie Médicale V122, LOD/Anim GLB & WebAudio 3D, Population RTS/FPS, Journal CRT/Gamepad & Harnais 1:1](SPEE_USCM_V186_LOYAUTES7_FACTIONS_INCIDENTS_MEDICAL_LOD_AUDIO3D_POP_CRT.md)
 - [V187 — Reçu de validation global : 7 Loyautés, 5 Factions, 12 Incidents, Médical V122, LOD/Anim GLB, WebAudio 3D, Population RTS/FPS, CRT/Gamepad, test:all & QA 43 parcours](SPEE_USCM_V187_RECU_GATE_V186_TEST_ALL_QA.md)
+- [V188 — Studio Revue 1:1 (4 Angles), Traqueur 3D Conduits/Bruit/Feu, Intérieurs Baie D/UD-4L/M577, Arsenal 1:1 LED, 21 Expéditions 3D & Passerelle H01/main](SPEE_USCM_V188_STUDIO_1TO1_TRAQUEUR3D_INTERIEURS_ARSENAL_EXP21_MAIN.md)
+- [V189 — Reçu de validation V188 : Studio 1:1 (4 angles + PNG), Traqueur 3D conduits, Intérieurs Baie D/UD-4L/M577, Arsenal 1:1 LED, 21 Expéditions 3D & Passerelle main](SPEE_USCM_V189_RECU_GATE_V188_STUDIO_EXP21_MAIN.md)
 
 
 

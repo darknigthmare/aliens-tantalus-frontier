@@ -48,17 +48,19 @@ Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branc
 | Ch.09–12, 21 Exp., GLB30, Éco & Arch | [V184](SPEE_USCM_V184_OPHIR_CH12_EXP21_GLB30_ECOLOGIE_ARCHIVES_ECON.md) (`FIN184-01..12`) | `12/12` chapitres + `4` épilogues + `21` expéditions, `30` GLB PBR normal/dégâts, M314/conduits 3D, écologie/combat 3D, `3` Archives 3D, AVP 3D, économie V105–V109 & import 2D RO |
 | Reçu gate V184/43 parcours | [V185](SPEE_USCM_V185_RECU_GATE_V184_43_PARCOURS.md) | QA Chromium `43/43` parcours (`0` erreur), `199/199` SPEE, audit H01, build public & `check` |
 | 7 Loy., 5 Fact., 12 Inc., Méd., LOD, Pop, CRT | [V186](SPEE_USCM_V186_LOYAUTES7_FACTIONS_INCIDENTS_MEDICAL_LOD_AUDIO3D_POP_CRT.md) (`PRO186-01..12`) | `7/7` loyautés + `5/5` factions + `12` incidents hors-journal, médical 6 zones/MedPod/quarantaine `V122`, LOD0–2 & anim glTF, WebAudio 3D `PannerNode`, population RTS/FPS, CRT/Gamepad & planche 1:1 |
-| Reçu gate V186 / `test:all` / 43 parcours | [V187](SPEE_USCM_V187_RECU_GATE_V186_TEST_ALL_QA.md) | `npm run test:all` complet, QA Chromium `43/43`, planche 1:1 (`30` GLB), build public, `check` & push `docs/spee-uscm-foundation` |
+| Reçu gate V186 / `test:all` / 43 parcours | [V187](SPEE_USCM_V187_RECU_GATE_V186_TEST_ALL_QA.md) | `496/496` suites 2D ciblées, `207/207` SPEE, QA Chromium `43/43`, planche 1:1 (`30` GLB), build public, `check` & push |
+| Studio 1:1, Traqueur 3D, Intérieurs, Arsenal, Exp. 21 & `main` | [V188](SPEE_USCM_V188_STUDIO_1TO1_TRAQUEUR3D_INTERIEURS_ARSENAL_EXP21_MAIN.md) (`PRO188-01..12`) | Studio 4 angles + planches contact (`120` vues), Traqueur 3D conduits/bruit/feu, intérieurs Baie D -> *UD-4L* -> *M577*, arsenal 1:1 LED (`95/99`), `21` expéditions 3D + `6` aléas, pipeline H01 & diagnostic `main` |
+| Reçu gate V188 / Studio PNG / 46 parcours | [V189](SPEE_USCM_V189_RECU_GATE_V188_STUDIO_EXP21_MAIN.md) | QA Chromium `46/46` parcours + captures PNG 4 angles, `213/213` SPEE, diagnostic `main`, build public, `check` & push |
 
 ## 2. Comptage consolidé (sans altérer les snapshots gelés)
 - **Snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md)** : `461` (V99) + `163` (V115) + `96` (V135) = **`720` IDs** (inchangés).
-- **Nouveaux addenda documentaires (`34` annexes × `12`)** : **`408` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 128` tâches indépendantes).
-- **Total documentaire avant déduplication** : `720 + 408 = 1 128` identifiants (hors subdivisions `CB133` et `ART144`).
+- **Nouveaux addenda documentaires (`35` annexes × `12`)** : **`420` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 140` tâches indépendantes).
+- **Total documentaire avant déduplication** : `720 + 420 = 1 140` identifiants (hors subdivisions `CB133` et `ART144`).
 
 ## 3. État technique vérifié le 2026-12-26
-- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`207/207` PASS**, `0` fail (`59` modules ESM sous `src/spee/` + `59` suites `verify-spee-*.mjs`) ; suites 2D ciblées (`test:operations`, `test:systems`, `test:audit`, `test:alien-base`) **`496/496` PASS** ; `npm run test:all` (`744` fichiers) interrompu au délai `10 min` au test `2 752` (`2 739` PASS, `0` échec gameplay 2D, `13` divergences sur anciens scripts de gel SHA-256 hors runtime).
-- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`43/43` parcours)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
-- **Build public 2D (`npm run build` + `npm run check:built`) & `npm run check`** : **PASS** (`4 111` fichiers build, `14 308` fichiers source, `privateDocuments: 0`, zéro fuite SPEE dans `dist/`).
-- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM, certification visuelle humaine `VERIFIED_1TO1` = `0` (planche métrique `30/30` GLB `maxMetricErrorM: 0` prête pour revue), `npm run test:all` dépasse `10 min` en exécution sérielle `concurrency=2` et les anciens scripts de gel SHA-256 attendent une synchronisation lors d'une future intégration `main`, maillages artistiques haute densité & textures finales restant à produire au-delà des `30` GLB + PBR `64×64`.
+- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`213/213` PASS**, `0` fail (`64` suites couvrant `60` modules ESM `src/spee/`).
+- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`46/46` parcours + captures PNG 4 angles)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
+- **Build public 2D (`npm run build` + `npm run check:built`) & `npm run check`** : **PASS**, zéro fuite SPEE dans `dist/` (`SPEE_SOURCE_FILES_V150` source-only).
+- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM (pipeline offline prêt), certification visuelle humaine `VERIFIED_1TO1` = `0` (planches contact `30` GLB × `4` angles + captures WebGL PNG prêtes pour revue), réconciliation volontaire des `9` scripts historiques de gel SHA-256 à effectuer lors d'une PR vers `main`, maillages artistiques haute densité & textures finales restant à produire au-delà des `30` GLB + PBR `64×64`.
 
 
