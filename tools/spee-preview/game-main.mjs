@@ -18,6 +18,9 @@ import {createGameView} from '../../src/spee/rendering/game-view.mjs';
 import {createImageChain} from '../../src/spee/rendering/post.mjs';
 import {installSoftShadows,shared} from '../../src/spee/rendering/surface-maps.mjs';
 import * as FIG from '../../src/spee/rendering/figures.mjs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {loadModels} from './models.mjs';
 import {createGameAudio} from '../../src/spee/rendering/game-audio.mjs';
 
 const $=id=>document.getElementById(id),canvas=$('view'),ui=$('ui'),hud=$('hud'),query=new URLSearchParams(location.search);
@@ -45,6 +48,8 @@ function resize(){const w=innerWidth,b=innerHeight;ratio=Math.min(devicePixelRat
 addEventListener('resize',resize);
 function applyOptions(){document.documentElement.lang=opt.lang;document.documentElement.style.setProperty('--sc',opt.text);audio.setVolume(opt.volume);audio.setMix({fx:opt.fx,amb:opt.amb,music:opt.music});document.documentElement.style.setProperty('--aim',['#f2f4ea','#7dff9a','#ffe35a','#ff6af0'][opt.aim]??'#f2f4ea');renderer.shadowMap.enabled=opt.quality>0;shared.detail=opt.quality;resize();store.setItem(OPT_KEY,JSON.stringify(opt));}
 
+// Sculpted figures and machines arrive after the menu; every change of place waits for them.
+const models=loadModels(T,GLTFLoader,MeshoptDecoder,FIG).catch(()=>null).then(()=>{G.ready=true;});
 const G={mode:'title',career:null,slot:null,view:null,walker:null,op:null,approach:null,panel:null,deck:'B',time:0,say:null,talk:null,mark:null,hitAt:-9,pingAt:0,stepAt:0,auto:null,fadeBusy:false};
 const S=()=>G.career.state;
 const persist=()=>{if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{/* storage full: the session goes on */}};
@@ -54,7 +59,7 @@ const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas
 function clearView(){G.view?.dispose();G.view=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
-async function cut(fn){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').classList.add('on');await wait(380);try{await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
+async function cut(fn){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').classList.add('on');await wait(380);try{await models;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
 
 // --- Panels -----------------------------------------------------------------------------------------------------------
 function show(kind,...kids){if(kind!=='dock')closeStudio();ui.replaceChildren(...kids);ui.className='on '+kind;hud.classList.toggle('on',false);$('touch').classList.remove('on');G.panel=kind;release();queueMicrotask(()=>ui.querySelector('button.main:not(:disabled),button:not(:disabled)')?.focus());}
@@ -64,11 +69,13 @@ let backTo=null;
 
 function title(){
  clearView();G.mode='title';G.career=null;audio.ambience(null);
- const site=createHubSite('C');G.walker=createWalker(site,{absent:['zielinski']});G.view=createGameView(T,scene,camera,site,{renderer,quality:QUALITY[opt.quality],walker:G.walker});
- for(const [c,k,x,y,z] of [[0xffd9a8,60,8.6,3.9,-3.2],[0x8fc4ff,46,3.4,4.3,3.9],[0xff9a50,14,-4.5,1.2,2.6]]){const l=new T.PointLight(c,k,16,1.7);l.position.set(site.ship.x+x,y,site.ship.z+z);G.view.root.add(l);}
+ if(G.ready)backdrop();else models.then(()=>{if(G.mode==='title'&&!G.view)backdrop();});
  const slots=listCareers(store),used=slots.filter(s=>!s.empty);
  show('title',h('div',{},h('h1',{cls:'logo'},'USCM',h('small',{},'The Perpetual Conquest')),h('nav',{cls:'menu'},
   used.length?btn(L('resume'),slotScreen,{cls:'main'}):null,btn(L('start'),used.length?slotScreen:()=>createScreen('1'),{cls:used.length?'':'main'}),btn(L('options'),()=>optionsScreen(title)),btn(L('credits'),creditsScreen))));
+}
+function backdrop(){const site=createHubSite('C');G.walker=createWalker(site,{absent:['zielinski']});G.view=createGameView(T,scene,camera,site,{renderer,quality:QUALITY[opt.quality],walker:G.walker});
+ for(const [c,k,x,y,z] of [[0xffd9a8,60,8.6,3.9,-3.2],[0x8fc4ff,46,3.4,4.3,3.9],[0xff9a50,14,-4.5,1.2,2.6]]){const l=new T.PointLight(c,k,16,1.7);l.position.set(site.ship.x+x,y,site.ship.z+z);G.view.root.add(l);}
 }
 function slotScreen(){
  const list=listCareers(store).map(s=>h('div',{cls:'row',style:'flex-wrap:nowrap'},btn([h('span',{},`${L('slot')} ${s.slot} — ${s.empty?s.damaged?L('damaged'):L('empty'):s.name}`),h('small',{},s.empty?'':`${L('day')} ${s.day} · ${opt.lang==='en'?s.rankEn:s.rankFr} · ${s.completed}/12 ${L('chapterOf')}`)],()=>s.empty?createScreen(s.slot):openCareer(s.slot),{cls:'item'+(s.empty?'':' main'),disabled:s.damaged}),s.empty&&!s.damaged?null:(()=>{let sure=false;const b=btn(L('erase'),()=>{if(!sure){sure=true;b.textContent=L('eraseSure');return;}store.removeItem(CAREER_KEY+s.slot);slotScreen();},{cls:'bad'});return b;})()));
@@ -413,4 +420,5 @@ function frame(now){
 }
 addEventListener('pagehide',()=>{if(G.mode==='field'&&G.op?.status==='active'&&S().op)persist();});
 applyOptions();G.relabelTouch();title();requestAnimationFrame(frame);
+if(query.has('qa'))await models;
 if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,reactorScreen,encounterScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,mapScreen,cityScreen,armoryScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,launchScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

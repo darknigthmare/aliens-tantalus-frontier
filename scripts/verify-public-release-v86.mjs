@@ -2528,7 +2528,51 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/rendering/approach-view.mjs",
   "src/spee/rendering/flora.mjs",
   "tools/spee-preview/game-main.mjs",
-  "tools/spee-preview/game.html"
+  "tools/spee-preview/game.html",
+  "docs/spee/SPEE_USCM_V195_MODELES_REFERENCES.md",
+  "scripts/verify-spee-models-v195.mjs",
+  "src/spee/rendering/human-models.mjs",
+  "src/spee/rendering/machine-models.mjs",
+  "tools/spee-preview/models.mjs",
+  "tools/spee-assets/README.md",
+  "tools/spee-assets/build_apc.py",
+  "tools/spee-assets/build_dropship.py",
+  "tools/spee-assets/build_humans.py",
+  "tools/spee-assets/build_loader_sentry.py",
+  "tools/spee-assets/build_weapons.py",
+  "tools/spee-assets/human_armor.py",
+  "tools/spee-assets/human_base.py",
+  "tools/spee-assets/human_cloth.py",
+  "tools/spee-assets/human_dress.py",
+  "tools/spee-assets/human_face_maps.py",
+  "tools/spee-assets/human_head.py",
+  "tools/spee-assets/human_kit.py",
+  "tools/spee-assets/human_rig.py",
+  "tools/spee-assets/lib.py",
+  "tools/spee-assets/pack.mjs",
+  "tools/spee-assets/weapon_parts.py",
+  "tools/spee-assets/weapons_heavy.py",
+  "tools/spee-assets/models/face-female-a.webp",
+  "tools/spee-assets/models/face-female-b.webp",
+  "tools/spee-assets/models/face-female-n.webp",
+  "tools/spee-assets/models/face-male-a.webp",
+  "tools/spee-assets/models/face-male-b.webp",
+  "tools/spee-assets/models/face-male-n.webp",
+  "tools/spee-assets/models/human-female.glb",
+  "tools/spee-assets/models/human-male.glb",
+  "tools/spee-assets/models/m240_incinerator.glb",
+  "tools/spee-assets/models/m314_motion_tracker.glb",
+  "tools/spee-assets/models/m37a2_shotgun.glb",
+  "tools/spee-assets/models/m41a_pulse_rifle.glb",
+  "tools/spee-assets/models/m4a3_service_pistol.glb",
+  "tools/spee-assets/models/m56_harness.glb",
+  "tools/spee-assets/models/m56_smartgun.glb",
+  "tools/spee-assets/models/m577.glb",
+  "tools/spee-assets/models/m83_sadar.glb",
+  "tools/spee-assets/models/p5000.glb",
+  "tools/spee-assets/models/ua571c.glb",
+  "tools/spee-assets/models/ud4l.glb",
+  "tools/spee-assets/models/vp70_pistol.glb"
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
@@ -2537,12 +2581,14 @@ const SPEE_SOURCE_DIRS_V150 = new Set([
   "src/spee/core",
   "src/spee/game",
   "src/spee/rendering",
-  "tools/spee-preview"
+  "tools/spee-preview",
+  "tools/spee-assets",
+  "tools/spee-assets/models"
 ]);
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (SPEE_SOURCE_FILES_V150.has(path)) return !built && !directory;
   if (SPEE_SOURCE_DIRS_V150.has(path)) return !built && directory;
-  if (typeof path === 'string' && /^(?:docs\/spee\/|src\/spee\/|tools\/spee-preview\/|scripts\/verify-spee-)/.test(path)) return false;
+  if (typeof path === 'string' && /^(?:docs\/spee\/|src\/spee\/|tools\/spee-(?:preview|assets)\/|scripts\/verify-spee-)/.test(path)) return false;
 
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
