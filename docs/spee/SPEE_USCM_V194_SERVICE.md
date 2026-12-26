@@ -21,6 +21,10 @@ Suite de [V192–V193](SPEE_USCM_V192_JEU_UNIFIE.md). Règles dans `src/spee/gam
 | Ordres | 6 : avec moi, tenir, avancer, regroupement, faites-le, repli |
 | Confort | troisième personne, éclairs réduits, sang désactivable, volumes séparés, couleur du viseur, touches modifiables, mode photo, musique générée |
 
+## Image et confort revus
+
+Bâtiments de colonie : silhouettes propres à chaque famille (habitats voûtés, usines, serres, réservoirs, tours, hangars), un seul objet par matière. Rues, lampadaires et M577 garé. Portes de ruche prises dans la résine. Cailloux du sol sans anneaux. Au tactile, les jauges montent sous l'objectif et ne passent plus sous les boutons.
+
 Les missions du chapitre et leurs fins ne dépendent d'aucun de ces systèmes. Une ancienne sauvegarde les reçoit à leur valeur de départ.
 
 ## Sources et adaptations

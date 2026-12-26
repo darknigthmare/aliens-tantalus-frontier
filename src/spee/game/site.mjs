@@ -163,9 +163,10 @@ export function createColonySite(colony,progress={}){
   const pr=progress[s.instanceId]??1,h=buildingHeight(s.profile),x0=s.gx*GRID_UNIT_M+.7,z0=s.gz*GRID_UNIT_M+.7,x1=(s.gx+s.profile.cellsW)*GRID_UNIT_M-.7,z1=(s.gz+s.profile.cellsD)*GRID_UNIT_M-.7;
   buildings.push({id:s.instanceId,profileId:s.profileId,category:s.profile.category,kit:s.kit,name:s.profile.name,x:(x0+x1)/2,z:(z0+z1)/2,w:x1-x0,d:z1-z0,h,progress:pr});
   boxes.push({id:s.instanceId,min:[x0,0,z0],max:[x1,Math.max(.6,h*pr),z1],mat:'building'});
-  lamps.push({x:(x0+x1)/2,y:Math.min(4,h)+.4,z:z0-.5,outdoor:true});
+  lamps.push({x:(x0+x1)/2+Math.min(3.2,(x1-x0)*.36),y:Math.min(4,h)+.4,z:z0-.9,outdoor:true});
  }
  for(const [a,b,c,d] of [[minX-1,minZ,minX,maxZ],[maxX,minZ,maxX+1,maxZ],[minX,minZ-1,maxX,minZ],[minX,maxZ,maxX,maxZ+1]])boxes.push({id:'b'+boxes.length,min:[a,-5,b],max:[c,30,d],mat:'bound'});
+ boxes.push({id:'m577',min:[5,0,minZ+9.6],max:[9,2.6,minZ+16.4],mat:'building'});
  // The way in always starts on clear ground, south of the first row.
  return {id:colony.id,env:'surface',colony:true,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props:[],lamps,vents:[],buildings,bounds:{minX,maxX,minZ,maxZ},spawn:{x:0,z:minZ+8},exit:{x:0,z:minZ+5},ground:()=>0,navStep:2,points:[],spots:[],stations:[{id:'leave-colony',x:0,z:minZ+5}],crew:[]};
 }

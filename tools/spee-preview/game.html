@@ -53,6 +53,9 @@ svg text{font-family:var(--body)}svg .w{cursor:pointer}
 #touch{position:fixed;inset:0;display:none;pointer-events:none}#touch.on{display:block}#touch button{position:absolute;pointer-events:auto;min-width:52px;min-height:52px;padding:0 8px;text-align:center;background:#0e1311a8;touch-action:none;font-size:.82em}
 #stick{position:absolute;width:116px;height:116px;border:2px solid #e4e1d355;border-radius:50%;display:none}#stick i{position:absolute;width:46px;height:46px;left:33px;top:33px;border-radius:50%;background:#e4e1d355}
 @media(max-width:760px){#vit{left:auto;right:18px;bottom:96px;width:130px}#obj{max-width:62vw;font-size:.88em}#trk{width:112px;height:84px;bottom:auto;top:110px}#sqd{width:104px;font-size:.78em}.sheet>header{padding:9px 12px}.sheet>.body{padding:10px 12px}#say{bottom:30%}}
+/* Touch: gauges move up under the objective, so thumbs and numbers never share a corner. */
+@media(pointer:coarse){#touch button{border-color:#e4e1d344;font-size:.74em}#trk{bottom:auto;top:64px;width:104px;height:78px}#vit{left:calc(max(16px,env(safe-area-inset-left)) + 118px);right:auto;bottom:auto;top:70px;width:112px;gap:3px;font-size:.72em}#sqd{right:calc(18px + env(safe-area-inset-right));top:10px;width:auto;font-size:.68em;display:flex;gap:10px;align-items:start}#sqd>div{width:64px}#obj{max-width:32vw;font-size:.84em}#gun{right:calc(142px + env(safe-area-inset-right));bottom:auto;top:52px;font-size:.78em}#say{bottom:92px;width:46vw;font-size:.92em}#pr{top:62%}}
+@media(pointer:coarse) and (max-width:760px){#obj{max-width:42vw}#gun{right:18px;top:118px}#say{bottom:42%;width:80vw}}
 @media(prefers-reduced-motion:reduce){#fade{transition:none}}
 </style>
 <canvas id="view" tabindex="0"></canvas>
