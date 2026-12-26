@@ -23,7 +23,7 @@ const ROOM_PROPS={
 };
 const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[1.8,.8,1],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
  tank:[1.1,2.4,1.1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
- light:[.5,3,.5],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
+ light:[.5,3,.5],tree:[.7,8,.7],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
 export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
 
 export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],seed='site'}){
@@ -97,6 +97,7 @@ export function surfaceGround(seed){
  const r=rng('ground'+seed),w=Array.from({length:5},()=>[r()*.05+.02,r()*.05+.02,r()*6.28,r()*.7+.35]);
  return(x,z)=>{let h=0;for(const [a,b,p,k] of w)h+=Math.sin(x*a+z*b+p)*k;const d=Math.hypot(x,z+52),flat=Math.min(1,Math.max(0,(d-12)/16));return h*flat;};
 }
+const FLORA={'planet-4':'conifer','OR-41':'steppe'};
 function missionSurface(m,seed){
  const r=rng(m.id+':'+seed),n=m.objectives.length,boxes=[],props=[],lamps=[],R=74,ground=surfaceGround(m.id+seed),points=[];
  const a0=r()*.8-.4,dir=r()<.5?1:-1;
@@ -105,10 +106,11 @@ function missionSurface(m,seed){
  const nearPath=(x,z,k)=>path.some((p,i)=>{if(!i)return false;const q=path[i-1],vx=p.x-q.x,vz=p.z-q.z,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-q.x)*vx+(z-q.z)*vz)/L));return Math.hypot(x-q.x-vx*t,z-q.z-vz*t)<k;});
  const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
  for(let i=0,tries=0;i<44&&tries<500;tries++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.hypot(x,z+52)<16||nearPath(x,z,6))continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
+ const flora=FLORA[m.worldId]??null;if(flora==='conifer'){const t=rng(m.id+':trees:'+seed);for(let i=0,k=0;i<95&&k<900;k++){const x=(t()*2-1)*(R-3),z=(t()*2-1)*(R-3);if(Math.hypot(x,z+52)<15||nearPath(x,z,7.5)||boxes.some(b=>x>b.min[0]-1&&x<b.max[0]+1&&z>b.min[2]-1&&z<b.max[2]+1))continue;solid('tree',x,z,.75+t()*.6,t()*6.28);i++;}}
  points.forEach((p,i)=>{const s=i%2?1:-1;solid('shelter',p.x+s*7.5,p.z+3.2,1);solid('crate',p.x-s*3.4,p.z+2.4);solid('barrel',p.x-s*3.6,p.z-2);lamps.push({x:p.x+s*2.6,y:ground(p.x,p.z)+3,z:p.z+2.8,outdoor:true});});
  solid('crate',-7,-55);solid('light',7,-46);lamps.push({x:7,y:3,z:-46,outdoor:true});
  for(const [x0,z0,x1,z1] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[x0,-20,z0],max:[x1,30,z1],mat:'bound'});
- return {id:m.id,env:'surface',indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
+ return {id:m.id,env:'surface',flora,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
   ground,navStep:2,points,spots:points.map((p,i)=>({x:p.x+(i%2?9:-9),z:p.z+10,depth:i+1}))};
 }
 export function createMissionSite(mission,seed=2179){

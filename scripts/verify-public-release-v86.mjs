@@ -2523,6 +2523,7 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/rendering/site-view.mjs",
   "src/spee/rendering/surface-maps.mjs",
   "src/spee/rendering/approach-view.mjs",
+  "src/spee/rendering/flora.mjs",
   "tools/spee-preview/game-main.mjs",
   "tools/spee-preview/game.html"
 ]);
