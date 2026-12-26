@@ -8,7 +8,7 @@ const CAT_HEIGHTS=Object.freeze({
  industry:6.0,science_medical:4.2,defense:3.2,social:4.2,space_transport:3.0,logistics:3.8
 });
 
-export function createColonyBuilderView(T,canvas,getColony){
+export function createColonyBuilderView(T,canvas,getColony,getPopulation=null){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});
  const scene=new T.Scene();
  scene.background=new T.Color(0x0c131a);
@@ -21,6 +21,7 @@ export function createColonyBuilderView(T,canvas,getColony){
  grid.position.y=0.02;scene.add(grid);
 
  const buildingMeshes=[];
+ const citizenMeshes=[];
  let lastSignature='';
  let cameraMode='rts';
  let rtsAngle=0.72,rtsRadius=42;
@@ -50,8 +51,28 @@ export function createColonyBuilderView(T,canvas,getColony){
   sun.color.setHex(net.circuits.general?0xeef6ff:0xff6644);
  }
 
+ function syncCitizens(){
+  const pop=getPopulation?.();
+  if(!pop||!Array.isArray(pop.citizens))return;
+  while(citizenMeshes.length<pop.citizens.length){
+   const m=new T.Mesh(new T.CapsuleGeometry(.26,.95,4,8),new T.MeshStandardMaterial({color:0x8fa888,emissive:0x1b3322,emissiveIntensity:.35}));
+   scene.add(m);citizenMeshes.push(m);
+  }
+  for(let i=0;i<citizenMeshes.length;i++){
+   const c=pop.citizens[i],m=citizenMeshes[i];
+   m.visible=Boolean(c);
+   if(!c)continue;
+   m.scale.set(1,c.isChild?0.68:1,1);
+   m.position.set(c.x,c.isChild?0.58:0.85,c.z);
+   const color=c.synthetic?0xd8d8cc:c.isChild?0x66ccee:pop.strikeActive?0xee7733:0x8fa888;
+   m.material.color.setHex(color);
+   m.material.emissive.setHex(pop.strikeActive&&!c.synthetic?0x993311:c.synthetic?0x446677:0x1b3322);
+  }
+ }
+
  return {
   get cameraMode(){return cameraMode;},
+  get visibleCitizenCount(){return citizenMeshes.filter(m=>m.visible).length;},
   setCameraMode(m){if(!['rts','fps'].includes(m))throw Error('Invalid builder camera mode');cameraMode=m;return cameraMode;},
   step({forward=0,side=0,turn=0},dt){
    if(cameraMode==='rts'){
@@ -67,6 +88,7 @@ export function createColonyBuilderView(T,canvas,getColony){
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(){
    rebuildBuildings();
+   syncCitizens();
    if(cameraMode==='rts'){
     camera.position.set(Math.sin(rtsAngle)*rtsRadius+10,rtsRadius*0.72,Math.cos(rtsAngle)*rtsRadius+10);
     camera.lookAt(10,0,10);
@@ -78,8 +100,10 @@ export function createColonyBuilderView(T,canvas,getColony){
   },
   dispose(){
    for(const m of buildingMeshes){m.geometry.dispose();m.material.dispose();}
+   for(const m of citizenMeshes){m.geometry.dispose();m.material.dispose();}
    ground.geometry.dispose();ground.material.dispose();
    renderer.dispose();
   }
  };
 }
+

@@ -352,13 +352,31 @@ export function buildOphirEpilogue(branch,factionDelta,loyalMembers){
  };
 }
 
+export const CREW_LOYALTY_ARCS_ALL_7=Object.freeze([
+ ...CREW_LOYALTY_ARCS,
+ {id:'loyalty-deshmukh',memberId:'deshmukh',title:'Loyauté — Lt. Priya Deshmukh (« Chaîne rompue »)',worldId:'OR-22',mechanics:['escort_protect','investigate_track'],stages:['review_ua_order','escort_civilian_shuttle'],rewardCurrency:'uscm_req',rewardAmount:200},
+ {id:'loyalty-mensah',memberId:'mensah',title:'Loyauté — Tech. Kwame Mensah (« Sous la coque »)',worldId:'OR-14',mechanics:['diegetic_puzzle','fetch_delivery'],stages:['eva_relay_patch','stabilize_hull_bus'],rewardCurrency:'civil_credits',rewardAmount:260},
+ {id:'loyalty-morales',memberId:'morales',title:'Loyauté — Admin. Esteban Morales (« Charte d\'Ophir »)',worldId:'OR-41',mechanics:['investigate_track','fetch_delivery'],stages:['audit_colony_debt','file_icc_charter'],rewardCurrency:'civil_credits',rewardAmount:320}
+].map(a=>Object.freeze({...a,mechanics:Object.freeze([...a.mechanics]),stages:Object.freeze([...a.stages])})));
+
+export const FACTION_ARCS_5=Object.freeze([
+ {id:'faction-uscm-ua',faction:'uscm',title:'Arc Faction — USCM / UA Allied Command (Logistique frontalière)',worldId:'OR-11',mechanics:['fetch_delivery','clear_secure'],stages:['inspect_supply_manifest','clear_pirate_beacon','ratify_garrison_pact'],rewardCurrency:'uscm_req',rewardAmount:260},
+ {id:'faction-weyland-yutani',faction:'weyland_yutani',title:'Arc Faction — Weyland-Yutani (Clauses & concessions)',worldId:'OR-17',mechanics:['investigate_track','stealth_infiltrate'],stages:['decrypt_wy_clause','inspect_specimen_vault','negotiate_concession'],rewardCurrency:'civil_credits',rewardAmount:400},
+ {id:'faction-seegson',faction:'seegson',title:'Arc Faction — Seegson (Colonies économiques & Working Joes)',worldId:'OR-22',mechanics:['diegetic_puzzle','fetch_delivery'],stages:['audit_apollo_node','deliver_seegson_parts','certify_joe_safety'],rewardCurrency:'civil_credits',rewardAmount:320},
+ {id:'faction-upp-3we',faction:'upp',title:'Arc Faction — UPP & Three World Empire (Détente frontalière)',worldId:'OR-31',mechanics:['escort_protect','investigate_track'],stages:['establish_hotline','escort_border_envoys','sign_detente_accord'],rewardCurrency:'uscm_req',rewardAmount:240},
+ {id:'faction-colonists-cmb',faction:'colonists',title:'Arc Faction — Colons indépendants & Colonial Marshal Bureau',worldId:'OR-41',mechanics:['escort_protect','clear_secure'],stages:['protect_water_convoy','resolve_marshal_warrant','ratify_family_rights'],rewardCurrency:'civil_credits',rewardAmount:360}
+].map(f=>Object.freeze({...f,mechanics:Object.freeze([...f.mechanics]),stages:Object.freeze([...f.stages])})));
+
 function buildCompleteLedger(){
  let l=createQuestLedger({uscmRequisitions:100,civilCredits:500});
  for(const ch of OPHIR_CHAPTERS_01_12){
   l=registerQuest(l,{id:ch.id,title:ch.title,role:'main',mechanics:[...ch.mechanics],worldId:ch.worldId,homageSite:false,stages:ch.stages.map(id=>({id})),rewardCurrency:ch.rewardCurrency,rewardAmount:ch.rewardAmount});
  }
- for(const arc of CREW_LOYALTY_ARCS){
+ for(const arc of CREW_LOYALTY_ARCS_ALL_7){
   l=registerQuest(l,{id:arc.id,title:arc.title,role:'major_side',mechanics:[...arc.mechanics],worldId:arc.worldId,homageSite:false,stages:arc.stages.map(id=>({id})),rewardCurrency:arc.rewardCurrency,rewardAmount:arc.rewardAmount});
+ }
+ for(const farc of FACTION_ARCS_5){
+  l=registerQuest(l,{id:farc.id,title:farc.title,role:'major_side',mechanics:[...farc.mechanics],worldId:farc.worldId,homageSite:false,stages:farc.stages.map(id=>({id})),rewardCurrency:farc.rewardCurrency,rewardAmount:farc.rewardAmount});
  }
  return l;
 }
@@ -368,16 +386,24 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
  let activeChapter=1;
  let unlockedChapters=[1];
  let choices={or12:null,aldenDirective:null,solsticeEnd:null,workerCharter:null,ophirCharter:null};
- let factionDelta={uscm:0,colonists:0,weyland_yutani:0,upp:0};
+ let factionDelta={uscm:0,colonists:0,weyland_yutani:0,upp:0,seegson:0};
  let loyalMembers=[];
+ let completedFactionArcs=[];
  if(checkpoint!==null){
   if(checkpoint?.version!==3||!checkpoint.ledger||!Number.isSafeInteger(checkpoint.activeChapter)||checkpoint.activeChapter<1||checkpoint.activeChapter>12)throw Error('Invalid complete Ophir checkpoint');
   ledger=structuredClone(checkpoint.ledger);
+  // Ensure legacy v3 checkpoints still have newly added loyalty/faction quests available
+  for(const arc of [...CREW_LOYALTY_ARCS_ALL_7,...FACTION_ARCS_5]){
+   if(!ledger.quests[arc.id]){
+    ledger=registerQuest(ledger,{id:arc.id,title:arc.title,role:'major_side',mechanics:[...arc.mechanics],worldId:arc.worldId,homageSite:false,stages:arc.stages.map(id=>({id})),rewardCurrency:arc.rewardCurrency,rewardAmount:arc.rewardAmount});
+   }
+  }
   activeChapter=checkpoint.activeChapter;
   unlockedChapters=[...(checkpoint.unlockedChapters??[1])];
   choices={...choices,...checkpoint.choices};
   factionDelta={...factionDelta,...checkpoint.factionDelta};
   loyalMembers=[...(checkpoint.loyalMembers??[])];
+  completedFactionArcs=[...(checkpoint.completedFactionArcs??[])];
  }
  const chByNum=n=>OPHIR_CHAPTERS_01_12.find(c=>c.chapter===n);
  const computeEnding=()=>{
@@ -389,7 +415,8 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
  };
  return {
   chapters:OPHIR_CHAPTERS_01_12,
-  loyaltyArcs:CREW_LOYALTY_ARCS,
+  loyaltyArcs:CREW_LOYALTY_ARCS_ALL_7,
+  factionArcs:FACTION_ARCS_5,
   get state(){
    const cur=chByNum(activeChapter);
    const endingBranch=computeEnding();
@@ -398,6 +425,9 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
     unlockedChapters:[...unlockedChapters],
     completedChapters:OPHIR_CHAPTERS_01_12.filter(c=>ledger.quests[c.id]?.status==='completed').map(c=>c.chapter),
     loyalMembers:[...loyalMembers],
+    totalLoyaltyArcs:CREW_LOYALTY_ARCS_ALL_7.length,
+    completedFactionArcs:[...completedFactionArcs],
+    totalFactionArcs:FACTION_ARCS_5.length,
     choices:{...choices},
     factionDelta:{...factionDelta},
     uscmRequisitions:ledger.uscmRequisitions,
@@ -450,7 +480,7 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
    return {ok:true,chapter:chapterNum,stageId,settled,activeChapter,endingBranch,epilogue:buildOphirEpilogue(endingBranch,factionDelta,loyalMembers)};
   },
   completeLoyaltyArc(arcId,{aldenChoice=null}={}){
-   const arc=CREW_LOYALTY_ARCS.find(a=>a.id===arcId);
+   const arc=CREW_LOYALTY_ARCS_ALL_7.find(a=>a.id===arcId);
    if(!arc)throw Error('Unknown loyalty arc');
    if(ledger.quests[arcId].status==='completed')return {ok:false,reason:'already_completed'};
    if(arcId==='loyalty-alden3'){
@@ -459,15 +489,31 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
     if(aldenChoice==='protect_crew'){factionDelta.uscm+=15;factionDelta.weyland_yutani-=20;}
     else{factionDelta.weyland_yutani+=20;factionDelta.uscm-=10;}
    }
+   if(arcId==='loyalty-deshmukh')factionDelta.uscm+=12;
+   if(arcId==='loyalty-mensah')factionDelta.colonists+=10;
+   if(arcId==='loyalty-morales'){factionDelta.colonists+=18;factionDelta.weyland_yutani-=10;}
    for(const st of arc.stages)ledger=advanceQuestStage(ledger,arcId,st);
    ledger=settleQuest(ledger,arcId);
    if(!loyalMembers.includes(arc.memberId))loyalMembers.push(arc.memberId);
    return {ok:true,arcId,memberId:arc.memberId,loyalCount:loyalMembers.length,endingBranch:computeEnding()};
   },
+  completeFactionArc(arcId,{stance='cooperate'}={}){
+   const farc=FACTION_ARCS_5.find(a=>a.id===arcId);
+   if(!farc)throw Error('Unknown faction arc');
+   if(!['cooperate','audit'].includes(stance))throw Error('Invalid faction stance');
+   if(ledger.quests[arcId].status==='completed')return {ok:false,reason:'already_completed'};
+   for(const st of farc.stages)ledger=advanceQuestStage(ledger,arcId,st);
+   ledger=settleQuest(ledger,arcId);
+   if(!completedFactionArcs.includes(arcId))completedFactionArcs.push(arcId);
+   const delta=stance==='cooperate'?18:8;
+   factionDelta[farc.faction]=(factionDelta[farc.faction]??0)+delta;
+   return {ok:true,arcId,faction:farc.faction,stance,completedCount:completedFactionArcs.length,factionDelta:{...factionDelta}};
+  },
   checkpoint(){
-   return {version:3,ledger:structuredClone(ledger),activeChapter,unlockedChapters:[...unlockedChapters],choices:{...choices},factionDelta:{...factionDelta},loyalMembers:[...loyalMembers]};
+   return {version:3,ledger:structuredClone(ledger),activeChapter,unlockedChapters:[...unlockedChapters],choices:{...choices},factionDelta:{...factionDelta},loyalMembers:[...loyalMembers],completedFactionArcs:[...completedFactionArcs]};
   }
  };
 }
+
 
 

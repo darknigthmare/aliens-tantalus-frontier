@@ -89,7 +89,7 @@ export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensit
 }
 
 export function instantiateCanonicalGlb(T,assetId,opts={}){
- const built=buildCanonicalGlbAsset(assetId,{weathering:opts.weathering??'none'});
+ const built=buildCanonicalGlbAsset(assetId,{weathering:opts.weathering??'none',lod:opts.lod??0,animation:opts.animation??null});
  return parseGlbToThreeGroup(T,built.bytes,opts);
 }
 
@@ -99,4 +99,56 @@ export function disposeGlbInstance(inst){
  for(const m of inst.materials??[])m.dispose?.();
  for(const t of inst.textures??[])t.dispose?.();
 }
+
+export function createLodGlbGroup(T,assetId,opts={}){
+ const distances=opts.distances??[0,18,45];
+ const group=new T.Group();
+ group.name=assetId+'-lod';
+ const tiers=[0,1,2].map(lod=>{
+  const inst=instantiateCanonicalGlb(T,assetId,{...opts,lod});
+  inst.group.visible=lod===0;
+  group.add(inst.group);
+  return {lod,minDistanceM:distances[lod]??lod*20,inst};
+ });
+ let activeLod=0;
+ return {
+  group,tiers,
+  get activeLod(){return activeLod;},
+  updateLod(distanceM){
+   if(!Number.isFinite(distanceM)||distanceM<0)throw Error('Invalid LOD distance');
+   activeLod=distanceM>=distances[2]?2:distanceM>=distances[1]?1:0;
+   for(const t of tiers)t.inst.group.visible=t.lod===activeLod;
+   return activeLod;
+  },
+  dispose(){for(const t of tiers)disposeGlbInstance(t.inst);}
+ };
+}
+
+export function stepGlbProceduralAnimation(inst,timeSec,cycle=null){
+ const name=cycle??inst?.meta?.animationName;
+ if(!inst?.group||!name||!Number.isFinite(timeSec))return {applied:false};
+ const s=Math.sin(timeSec*2.4);
+ if(name==='turret_sweep'){
+  inst.group.rotation.y=s*0.65;
+  return {applied:true,cycle:name,rotationY:inst.group.rotation.y};
+ }
+ if(name==='airlock_hydraulic'){
+  const slide=(s*0.5+0.5)*0.85;
+  inst.group.position.x=slide;
+  return {applied:true,cycle:name,offsetX:slide};
+ }
+ if(name==='xeno_climb'){
+  const climb=(s*0.5+0.5)*1.4;
+  inst.group.position.y=climb;
+  inst.group.rotation.x=-0.35;
+  return {applied:true,cycle:name,heightY:climb};
+ }
+ if(name==='marine_walk'){
+  const bob=Math.abs(Math.sin(timeSec*6))*0.08;
+  inst.group.position.y=bob;
+  return {applied:true,cycle:name,bobY:bob};
+ }
+ return {applied:false};
+}
+
 

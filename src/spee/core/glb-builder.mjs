@@ -9,19 +9,19 @@ export const CANONICAL_ASSET_SPECS_V178=Object.freeze({
   id:'hh-bulkhead-5m',name:'Cloison modulaire Hadley\'s Hope 5 m',fidelity:'1TO1_DERIVED',
   sizeM:[5.0,3.2,0.3],baseColor:[0.38,0.44,0.48,1.0],metallic:0.45,roughness:0.78,
   boxes:[
-   {min:[-2.5,0,-0.15],max:[2.5,3.2,0.15]},
-   {min:[-2.5,0,-0.22],max:[-2.15,3.2,0.22]},
-   {min:[2.15,0,-0.22],max:[2.5,3.2,0.22]},
-   {min:[-2.15,2.85,-0.2],max:[2.15,3.2,0.2]}
+   {min:[-2.5,0,-0.11],max:[2.5,3.2,0.11]},
+   {min:[-2.5,0,-0.15],max:[-2.15,3.2,0.15]},
+   {min:[2.15,0,-0.15],max:[2.5,3.2,0.15]},
+   {min:[-2.15,2.85,-0.14],max:[2.15,3.2,0.14]}
   ]
  },
  'uscm-airlock-door':{
   id:'uscm-airlock-door',name:'Porte sas hydraulique USCM',fidelity:'1TO1_DERIVED',
   sizeM:[2.0,3.0,0.25],baseColor:[0.58,0.42,0.22,1.0],metallic:0.55,roughness:0.65,
   boxes:[
-   {min:[-1.0,0,-0.125],max:[-0.02,3.0,0.125]},
-   {min:[0.02,0,-0.125],max:[1.0,3.0,0.125]},
-   {min:[-0.95,1.2,-0.16],max:[0.95,1.45,0.16]}
+   {min:[-1.0,0,-0.09],max:[-0.02,3.0,0.09]},
+   {min:[0.02,0,-0.09],max:[1.0,3.0,0.09]},
+   {min:[-0.95,1.2,-0.125],max:[0.95,1.45,0.125]}
   ]
  },
  'vesta6-crt-console':{
@@ -45,9 +45,9 @@ export const CANONICAL_ASSET_SPECS_V178=Object.freeze({
   id:'uscm-cargo-crate',name:'Caisse de fret USCM standard (P-5000)',fidelity:'NEAR_1TO1',
   sizeM:[1.2,0.9,1.0],baseColor:[0.44,0.47,0.36,1.0],metallic:0.3,roughness:0.82,
   boxes:[
-   {min:[-0.6,0,-0.5],max:[0.6,0.9,0.5]},
-   {min:[-0.62,0,-0.52],max:[0.62,0.12,0.52]},
-   {min:[-0.62,0.78,-0.52],max:[0.62,0.9,0.52]}
+   {min:[-0.58,0,-0.48],max:[0.58,0.9,0.48]},
+   {min:[-0.6,0,-0.5],max:[0.6,0.12,0.5]},
+   {min:[-0.6,0.78,-0.5],max:[0.6,0.9,0.5]}
   ]
  }
 });
@@ -224,7 +224,7 @@ export const CANONICAL_ASSET_SPECS_V184=Object.freeze({
    {min:[-0.85,0,-0.6],max:[0.85,1.8,0.6]},
    {min:[-1.05,1.8,-0.85],max:[1.05,3.4,0.95]},
    {min:[-1.3,3.2,-1.5],max:[1.3,4.5,1.4]},
-   {min:[-0.25,0.6,-2.7],max:[0.25,1.5,-0.6]}
+   {min:[-0.25,0.6,-2.8],max:[0.25,1.5,-0.6]}
   ]
  },
  'm56-smartgun':{
@@ -248,9 +248,9 @@ export const CANONICAL_ASSET_SPECS_V184=Object.freeze({
   id:'sevastopol-airlock',name:'Sas pressurisé Sevastopol (Seegson)',fidelity:'1TO1_DERIVED',
   sizeM:[2.4,3.1,0.45],baseColor:[0.66,0.52,0.36,1.0],metallic:0.5,roughness:0.66,
   boxes:[
-   {min:[-1.2,0,-0.225],max:[-0.04,3.1,0.225]},
-   {min:[0.04,0,-0.225],max:[1.2,3.1,0.225]},
-   {min:[-1.1,2.6,-0.26],max:[1.1,3.1,0.26]}
+   {min:[-1.2,0,-0.18],max:[-0.04,3.1,0.18]},
+   {min:[0.04,0,-0.18],max:[1.2,3.1,0.18]},
+   {min:[-1.1,2.6,-0.225],max:[1.1,3.1,0.225]}
   ]
  },
  'atmospheric-processor':{
@@ -343,12 +343,36 @@ function appendBoxGeometry(positions,normals,uvs,indices,{min,max}){
  }
 }
 
-export function buildCanonicalGlbAsset(assetId,{weathering='none'}={}){
+export const LOD_LEVELS=Object.freeze([0,1,2]);
+export const GLTF_ANIMATION_CYCLES=Object.freeze(['marine_walk','xeno_climb','airlock_hydraulic','turret_sweep']);
+
+function selectLodBoxes(boxes,lod){
+ if(lod===0)return boxes;
+ if(lod===1)return boxes.slice(0,Math.max(1,Math.ceil(boxes.length/2)));
+ // LOD2: single silhouette bounding box (12 tris minimum)
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(const b of boxes){
+  for(let a=0;a<3;a++){min[a]=Math.min(min[a],b.min[a]);max[a]=Math.max(max[a],b.max[a]);}
+ }
+ return [{min,max}];
+}
+
+function animationKeyframesFor(cycle){
+ if(cycle==='airlock_hydraulic')return {path:'translation',type:'VEC3',values:new Float32Array([0,0,0, 0.9,0,0, 0,0,0])};
+ if(cycle==='turret_sweep')return {path:'rotation',type:'VEC4',values:new Float32Array([0,-0.3827,0,0.9239, 0,0.3827,0,0.9239, 0,-0.3827,0,0.9239])};
+ if(cycle==='xeno_climb')return {path:'translation',type:'VEC3',values:new Float32Array([0,0,0, 0,1.4,0.6, 0,2.6,0])};
+ return {path:'translation',type:'VEC3',values:new Float32Array([0,0,0, 0,0.12,0.45, 0,0,0.9])};
+}
+
+export function buildCanonicalGlbAsset(assetId,{weathering='none',lod=0,animation=null}={}){
  const spec=CANONICAL_ASSET_SPECS_V184[assetId];
  if(!spec)throw Error('Unknown canonical asset id: '+assetId);
+ if(!LOD_LEVELS.includes(lod))throw Error('Invalid LOD level: '+lod);
+ if(animation!==null&&!GLTF_ANIMATION_CYCLES.includes(animation))throw Error('Invalid glTF animation cycle: '+animation);
  const textureProfile=TEXTURE_PROFILES_V182[assetId]??'uscm_hull';
+ const boxes=selectLodBoxes(spec.boxes,lod);
  const posArr=[],normArr=[],uvArr=[],idxArr=[];
- for(const b of spec.boxes)appendBoxGeometry(posArr,normArr,uvArr,idxArr,b);
+ for(const b of boxes)appendBoxGeometry(posArr,normArr,uvArr,idxArr,b);
  const triCount=idxArr.length/3;
  if(triCount>V06_MAX_TRIS_PROP)throw Error('Asset exceeds V06 prop triangle budget');
  const posF32=new Float32Array(posArr);
@@ -361,35 +385,68 @@ export function buildCanonicalGlbAsset(assetId,{weathering='none'}={}){
  }
  const posBytes=posF32.byteLength,normBytes=normF32.byteLength,idxBytes=idxU16.byteLength,uvBytes=uvF32.byteLength;
  const uvOffset=(posBytes+normBytes+idxBytes+3)&~3;
- const rawBinLen=uvOffset+uvBytes;
+ let rawBinLen=uvOffset+uvBytes;
+
+ // Optional glTF 2.0 keyframe buffers (bufferView 4=times, bufferView 5=values) preserving accessor[2]=INDICES
+ let animTimeOffset=0,animValOffset=0,animTimes=null,animSpec=null;
+ if(animation){
+  animTimes=new Float32Array([0,0.5,1.0]);
+  animSpec=animationKeyframesFor(animation);
+  animTimeOffset=(rawBinLen+3)&~3;
+  animValOffset=(animTimeOffset+animTimes.byteLength+3)&~3;
+  rawBinLen=animValOffset+animSpec.values.byteLength;
+ }
  const paddedBinLen=(rawBinLen+3)&~3;
  const binBuf=new Uint8Array(paddedBinLen);
  binBuf.set(new Uint8Array(posF32.buffer),0);
  binBuf.set(new Uint8Array(normF32.buffer),posBytes);
  binBuf.set(new Uint8Array(idxU16.buffer),posBytes+normBytes);
  binBuf.set(new Uint8Array(uvF32.buffer),uvOffset);
+ if(animation){
+  binBuf.set(new Uint8Array(animTimes.buffer),animTimeOffset);
+  binBuf.set(new Uint8Array(animSpec.values.buffer),animValOffset);
+ }
 
+ const bufferViews=[
+  {buffer:0,byteOffset:0,byteLength:posBytes,target:34962},
+  {buffer:0,byteOffset:posBytes,byteLength:normBytes,target:34962},
+  {buffer:0,byteOffset:posBytes+normBytes,byteLength:idxBytes,target:34963},
+  {buffer:0,byteOffset:uvOffset,byteLength:uvBytes,target:34962}
+ ];
+ const accessors=[
+  {bufferView:0,componentType:5126,count:posF32.length/3,type:'VEC3',min,max},
+  {bufferView:1,componentType:5126,count:normF32.length/3,type:'VEC3'},
+  {bufferView:2,componentType:5123,count:idxU16.length,type:'SCALAR'},
+  {bufferView:3,componentType:5126,count:uvF32.length/2,type:'VEC2'}
+ ];
+ const nodes=animation?[{name:spec.id+'-root',children:[1]},{name:spec.id+'-joint',mesh:0}]:[{name:spec.id,mesh:0}];
  const gltf={
-  asset:{version:'2.0',generator:'USCM-SPEE-V184-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM,textureProfile,weathering}},
+  asset:{version:'2.0',generator:'USCM-SPEE-V186-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM,textureProfile,weathering,lod,animationName:animation}},
   scene:0,
   scenes:[{name:spec.name,nodes:[0]}],
-  nodes:[{name:spec.id,mesh:0}],
+  nodes,
   materials:[{name:spec.id+'-mat',pbrMetallicRoughness:{baseColorFactor:spec.baseColor,metallicFactor:spec.metallic,roughnessFactor:spec.roughness}}],
   meshes:[{name:spec.id+'-mesh',primitives:[{attributes:{POSITION:0,NORMAL:1,TEXCOORD_0:3},indices:2,material:0}]}],
   buffers:[{byteLength:paddedBinLen}],
-  bufferViews:[
-   {buffer:0,byteOffset:0,byteLength:posBytes,target:34962},
-   {buffer:0,byteOffset:posBytes,byteLength:normBytes,target:34962},
-   {buffer:0,byteOffset:posBytes+normBytes,byteLength:idxBytes,target:34963},
-   {buffer:0,byteOffset:uvOffset,byteLength:uvBytes,target:34962}
-  ],
-  accessors:[
-   {bufferView:0,componentType:5126,count:posF32.length/3,type:'VEC3',min,max},
-   {bufferView:1,componentType:5126,count:normF32.length/3,type:'VEC3'},
-   {bufferView:2,componentType:5123,count:idxU16.length,type:'SCALAR'},
-   {bufferView:3,componentType:5126,count:uvF32.length/2,type:'VEC2'}
-  ]
+  bufferViews,
+  accessors
  };
+ if(animation){
+  bufferViews.push(
+   {buffer:0,byteOffset:animTimeOffset,byteLength:animTimes.byteLength},
+   {buffer:0,byteOffset:animValOffset,byteLength:animSpec.values.byteLength}
+  );
+  accessors.push(
+   {bufferView:4,componentType:5126,count:3,type:'SCALAR',min:[0],max:[1]},
+   {bufferView:5,componentType:5126,count:3,type:animSpec.type}
+  );
+  gltf.animations=[{
+   name:animation,
+   channels:[{sampler:0,target:{node:1,path:animSpec.path}}],
+   samplers:[{input:4,interpolation:'LINEAR',output:5}]
+  }];
+ }
+
  const jsonRaw=new TextEncoder().encode(JSON.stringify(gltf));
  const paddedJsonLen=(jsonRaw.length+3)&~3;
  const jsonBuf=new Uint8Array(paddedJsonLen);
@@ -409,7 +466,7 @@ export function buildCanonicalGlbAsset(assetId,{weathering='none'}={}){
  dv.setUint32(binHeaderOffset,paddedBinLen,true);
  dv.setUint32(binHeaderOffset+4,0x004E4942,true); // "BIN\0"
  out.set(binBuf,binHeaderOffset+8);
- return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},textureProfile,weathering,gltf};
+ return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},textureProfile,weathering,lod,animation,gltf};
 }
 
 export function validateGlbBinary(bytes){
@@ -428,9 +485,14 @@ export function validateGlbBinary(bytes){
   assetId:json.asset?.extras?.assetId??null,
   textureProfile:json.asset?.extras?.textureProfile??null,
   weathering:json.asset?.extras?.weathering??'none',
+  lod:json.asset?.extras?.lod??0,
+  hasAnimation:Array.isArray(json.animations)&&json.animations.length>0,
+  animationName:json.animations?.[0]?.name??null,
+  nodeCount:json.nodes?.length??0,
   hasUv:json.meshes?.[0]?.primitives?.[0]?.attributes?.TEXCOORD_0!==undefined,
   triangles:(json.accessors?.[2]?.count??0)/3,
   bounds:{min:json.accessors?.[0]?.min,max:json.accessors?.[0]?.max}
  };
 }
+
 

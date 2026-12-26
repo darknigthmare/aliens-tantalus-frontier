@@ -27,24 +27,38 @@ import {createFrontierWarSession} from '../../src/spee/core/frontier-war.mjs';
 import {createTacticalEcologySession} from '../../src/spee/core/tactical-ecology.mjs';
 import {createNostromoArchiveSession,createSulacoArchiveSession,createOtagoArchiveSession} from '../../src/spee/core/historical-archives.mjs';
 import {createAvpOptInSession} from '../../src/spee/core/avp-optin.mjs';
+import {createDynamicIncidentEngine} from '../../src/spee/core/dynamic-incidents.mjs';
+import {createMedicalSurvivalSession} from '../../src/spee/core/medical-survival.mjs';
+import {createColonyPopulationSession} from '../../src/spee/core/colony-population.mjs';
+import {createDiegeticUiController,mapGamepadSnapshot} from '../../src/spee/core/diegetic-ui.mjs';
 
 const params=new URLSearchParams(location.search);
 const missionParam=params.get('mission'),modeParam=params.get('mode');
 const canvas=document.querySelector('#view'),status=document.querySelector('#status'),aside=document.querySelector('aside');
-const hud=document.querySelector('#mission-hud'),trackerEl=document.querySelector('#motion-tracker');
+const hud=document.querySelector('#mission-hud'),trackerEl=document.querySelector('#motion-tracker'),subtitlesEl=document.querySelector('#diegetic-subtitles');
 const keys=new Set(),listeners=[];
 let frame=0,activeView=null;
 const synth=createDiegeticAudioSynth();
+const uiCtrl=createDiegeticUiController();
 function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);listeners.push([target,type,fn,opts]);}
 function cleanup(){cancelAnimationFrame(frame);for(const [t,k,f,o] of listeners)t.removeEventListener(k,f,o);activeView?.dispose?.();synth.dispose();}
+function emitSubtitle(kind,opts){const r=uiCtrl.pushAudioSubtitle(kind,opts);if(subtitlesEl&&r.displayed)subtitlesEl.textContent=r.text;}
+function pollGamepad(){
+ const pads=typeof navigator!=='undefined'&&typeof navigator.getGamepads==='function'?navigator.getGamepads():[];
+ return mapGamepadSnapshot(pads?.[0]??null);
+}
+const contrastBtn=document.querySelector('#btn-contrast');
+if(contrastBtn)listen(contrastBtn,'click',()=>{const on=uiCtrl.setHighContrast(!uiCtrl.state.highContrast);document.body.classList.toggle('high-contrast',on);contrastBtn.textContent='Contraste élevé : '+(on?'ON':'OFF');});
+const inputSel=document.querySelector('#select-input-profile');
+if(inputSel)listen(inputSel,'change',e=>{uiCtrl.setInputProfile(e.target.value);emitSubtitle('m314_ping',{distanceM:9.5,sector:e.target.value.toUpperCase()});});
 listen(canvas,'webglcontextlost',e=>{e.preventDefault();cleanup();status.textContent='Contexte GPU perdu : rechargez la page.';});
 listen(window,'pagehide',cleanup,{once:true});
 
 function addAudioToggle(container){
  const b=document.createElement('button');
- const refresh=()=>{b.textContent='Son diégétique : '+(synth.enabled?'ON':'OFF');};
+ const refresh=()=>{b.textContent='Son diégétique 3D : '+(synth.enabled?'ON':'OFF');};
  refresh();container.append(b);
- listen(b,'click',()=>{synth.setEnabled(!synth.enabled);refresh();if(synth.enabled)synth.playDoorHydraulics(true);});
+ listen(b,'click',()=>{synth.setEnabled(!synth.enabled);refresh();if(synth.enabled){synth.playDoorHydraulics(true);synth.playSpatialVentCreak([0,3,2],[0,1.6,0]);emitSubtitle('vent_scrape',{sector:'Pont'});}});
 }
 
 const HOMAGE_ROUTES=Object.freeze({
@@ -65,20 +79,23 @@ const ARCHIVE_ROUTES=Object.freeze({
 });
 
 try{
- // MODE 1: 4-Deck Modular Hub VESTA-6 + 7-System Homage Atlas + 30 Textured/Normal GLB 2.0 Verifier + Read-Only 2D/3D Bridge
+ // MODE 1: 4-Deck Modular Hub VESTA-6 + 7-System Homage Atlas + 30 Textured/LOD/Anim GLB 2.0 + V122 Medical + Read-Only 2D/3D Bridge
  if(missionParam==='hub-vesta6'){
   const saveKey='uscm.spee.hub-vesta6.checkpoint.v1';
-  let hub=null,message='';
+  const medSaveKey='uscm.spee.medical-v122.checkpoint.v1';
+  let hub=null,med=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint Hub absent');hub=createVesta6HubSession(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
+   try{const mraw=localStorage.getItem(medSaveKey);if(mraw)med=createMedicalSurvivalSession(JSON.parse(mraw));}catch{}
   }
   hub??=createVesta6HubSession();
+  med??=createMedicalSurvivalSession();
   let distressSeed=2179,distress=generateDistressMission(distressSeed);
   const atlas=[...createExtendedFranchiseHomageAtlas(2179).values()];
   activeView=createVesta6HubView(T,canvas,hub);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='USCM Hub VESTA-6 — 4 Ponts & Table Stellaire';
+  hud.querySelector('h2').textContent='USCM Hub VESTA-6 — 4 Ponts, Médical V122 & Table Stellaire';
   const panel=document.createElement('section');aside.append(panel);
   addAudioToggle(panel);
   for(const d of VESTA6_DECKS){
@@ -88,7 +105,13 @@ try{
   const prepBtn=document.createElement('button');prepBtn.textContent='Préparer kit Armurerie (Pont C)';panel.append(prepBtn);
   listen(prepBtn,'click',()=>{if(hub.state.deck!=='C')hub.travelToDeck('C');const r=hub.interactStation('armory-m41a');message=r.ok?'Kit armurerie prêt pour drop UD-4L':'Échec : '+r.reason;});
   const evaBtn=document.createElement('button');evaBtn.textContent='Tester Interlock Sas EVA (Pont D)';panel.append(evaBtn);
-  listen(evaBtn,'click',()=>{hub.requestPortal('eva-inner',true);hub.tick(1);const blk=hub.requestPortal('eva-outer',true);synth.setEvaFilter(blk.accepted);message='Interlock EVA vérifié : outer='+(blk.reason||'ok');});
+  listen(evaBtn,'click',()=>{hub.requestPortal('eva-inner',true);hub.tick(1);const blk=hub.requestPortal('eva-outer',true);synth.setEvaVacuumMuffle(true);emitSubtitle('eva_vacuum');message='Interlock EVA vérifié : outer='+(blk.reason||'ok');});
+  const medAcidBtn=document.createElement('button');medAcidBtn.textContent='Simuler brûlure acide (Jambe G)';panel.append(medAcidBtn);
+  listen(medAcidBtn,'click',()=>{const r=med.applyZoneTrauma('left_leg','acid_burn',35);message='Trauma 6 zones : left_leg='+r.integrity+'% · Quarantaine='+r.quarantineStatus;});
+  const medDeconBtn=document.createElement('button');medDeconBtn.textContent='Décontamination Sas Quarantaine';panel.append(medDeconBtn);
+  listen(medDeconBtn,'click',()=>{med.runQuarantineAirlockDecontamination();const r=med.runQuarantineAirlockDecontamination();message='Quarantaine V122 : '+r.quarantineStatus+' (accès pont='+r.cleanDeckAccessAllowed+')';});
+  const medPodBtn=document.createElement('button');medPodBtn.textContent='Triage MedPod 720i (Pont B)';panel.append(medPodBtn);
+  listen(medPodBtn,'click',()=>{if(hub.state.deck!=='B')hub.travelToDeck('B');const r=med.runMedPodTriage();emitSubtitle('medpod_triage');message='MedPod 720i OK (#'+r.medpodUses+') · moveFactor='+r.state.penalties.moveFactor;});
   const nextSig=document.createElement('button');nextSig.textContent='Scanner signal détresse';panel.append(nextSig);
   listen(nextSig,'click',()=>{distressSeed+=17;distress=generateDistressMission(distressSeed);message='Nouveau signal : '+distress.id+' ('+distress.worldId+')';});
   const launchBtn=document.createElement('a');launchBtn.textContent='Accepter & Descente orbitale UD-4L';panel.append(launchBtn);
@@ -116,18 +139,20 @@ try{
   }
   const glbBtn=document.createElement('button');glbBtn.textContent='Générer & vérifier 30 actifs GLB 2.0';panel.append(glbBtn);
   listen(glbBtn,'click',()=>{
-   const checks=Object.keys(CANONICAL_ASSET_SPECS_V184).map(id=>validateGlbBinary(buildCanonicalGlbAsset(id,{weathering:'acid_etch'}).bytes));
+   const checks=Object.keys(CANONICAL_ASSET_SPECS_V184).map(id=>validateGlbBinary(buildCanonicalGlbAsset(id,{weathering:'acid_etch',lod:0,animation:id==='ua571c-sentry-gun'?'turret_sweep':null}).bytes));
+   const lod2=validateGlbBinary(buildCanonicalGlbAsset('ud4l-cheyenne-hull',{lod:2}).bytes);
    const uvCount=checks.filter(c=>c.hasUv).length;
-   message='GLB 2.0 OK ('+checks.length+', UV='+uvCount+'/30, NORMAL+WEATHERING) : '+checks[0].assetId+':'+checks[0].byteLength+'o/'+checks[0].triangles+'tri (+'+activeView.glbAssetCount+' rendus 3D)';
+   const animOk=checks.some(c=>c.hasAnimation);
+   message='GLB 2.0 OK ('+checks.length+', UV='+uvCount+'/30, LOD0-2+ANIM='+animOk+', LOD2='+lod2.triangles+'tri) : +'+activeView.glbAssetCount+' rendus 3D';
   });
   const bridgeBtn=document.createElement('button');bridgeBtn.textContent='Tester Pont 2D/3D (Read-Only)';panel.append(bridgeBtn);
   listen(bridgeBtn,'click',()=>{
    const bridge=createDualGameBridge(localStorage);
-   const tx=bridge.commitCodexExchange({codexIds:['vesta6-hub','ophir-or41'],badges:['spee-v184']});
+   const tx=bridge.commitCodexExchange({codexIds:['vesta6-hub','ophir-or41'],badges:['spee-v186']});
    message='Pont 2D/3D OK : committed='+tx.committed+' · 2D lus='+tx.inspection2d.detectedCount+' (readOnly)';
   });
   const saveBtn=document.createElement('button');saveBtn.textContent='Sauvegarder Hub';panel.append(saveBtn);
-  listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hub.checkpoint()));message='Checkpoint Hub enregistré';});
+  listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hub.checkpoint()));localStorage.setItem(medSaveKey,JSON.stringify(med.checkpoint()));message='Checkpoint Hub + Médical V122 enregistré';});
   const resLink=document.createElement('a');resLink.textContent='Reprendre Hub';resLink.href='./deck.html?mission=hub-vesta6&resume=1';panel.append(resLink);
   const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright']);
   listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement)return;e.preventDefault();keys.add(k);});
@@ -137,16 +162,17 @@ try{
   let last=performance.now(),lastHud='';
   function hubLoop(now){
    const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
-   activeView.turn((Number(keys.has('arrowleft'))-Number(keys.has('arrowright')))*dt*2);
-   activeView.move(Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),Number(keys.has('d'))-Number(keys.has('a')||keys.has('q')),dt);
+   const gp=pollGamepad();
+   activeView.turn((Number(keys.has('arrowleft'))-Number(keys.has('arrowright'))+gp.turn)*dt*2);
+   activeView.move(Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown'))+gp.forward,Number(keys.has('d'))-Number(keys.has('a')||keys.has('q'))+gp.side,dt);
    activeView.render();
-   const s=hub.state;
-   status.textContent='HUB VESTA-6 · Pont '+s.deck+' · Éclairage '+s.lighting[s.deck]+(s.readyForDrop?' · PRÊT DROP':'');
-   const key=JSON.stringify([s.deck,s.stationsVisited,s.readyForDrop,distress.id,message]);
+   const s=hub.state,ms=med.state;
+   status.textContent='HUB VESTA-6 · Pont '+s.deck+' · Éclairage '+s.lighting[s.deck]+(s.readyForDrop?' · PRÊT DROP':'')+' · Med='+ms.quarantineStatus;
+   const key=JSON.stringify([s.deck,s.stationsVisited,s.readyForDrop,distress.id,ms.quarantineStatus,ms.medpodUses,ms.zones.left_leg.integrity,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent='Pont '+s.deck+' · Stations : '+s.stations.join(', ')+' · '+message;
-    trackerEl.textContent='SIGNAL DÉTRESSE ['+distress.phase+'] : '+distress.worldId+' ('+distress.hazard+')\nMenace : '+distress.threatLabel+' · Objectif : '+distress.objective.label+'\nLieux hommage physiques ('+atlas.length+' systèmes réels, hors fil rouge) :\n'+atlas.map(a=>'• '+a.starSystem+' ['+a.cell.join(',')+'] ('+a.eraRange.join('–')+')').join('\n');
+    trackerEl.textContent='MÉDICAL V122 : Quarantaine='+ms.quarantineStatus+' · Cryo='+ms.hypersleepSicknessSec+'s · O2='+ms.evaOxygenPct+'% · BPM='+ms.heartRateBpm+' · JambeG='+ms.zones.left_leg.integrity+'%\nSIGNAL DÉTRESSE ['+distress.phase+'] : '+distress.worldId+' ('+distress.hazard+')\nLieux hommage physiques ('+atlas.length+' systèmes réels, hors fil rouge) :\n'+atlas.map(a=>'• '+a.starSystem+' ['+a.cell.join(',')+'] ('+a.eraRange.join('–')+')').join('\n');
     document.querySelector('#mission-equipment').textContent='Marche d\'Ophir (fil rouge) : OR-11..OR-41 · Kit Drop : '+(s.readyForDrop?'PRÊT':'En attente Pont C');
     document.querySelector('#mission-contact').textContent='Ascenseur : Pont '+s.elevatorDeck+' · Stations visitées : '+s.stationsVisited.length+' · Actifs GLB 3D : '+activeView.glbAssetCount;
    }
@@ -154,22 +180,25 @@ try{
   }
   frame=requestAnimationFrame(hubLoop);
  }
- // MODE 1B: Complete Marche d'Ophir Main Campaign Ch. 01-12 (OR-11 -> OR-41) + 4 Crew Loyalty + 4 Epilogues + 21 USCM Expeditions
+ // MODE 1B: Complete Marche d'Ophir Ch. 01-12 + 7/7 Crew Loyalty + 5/5 Faction Arcs + 12 Dynamic Incidents + 21 USCM Expeditions
  else if(missionParam==='campaign-ophir'){
   const saveKey='uscm.spee.campaign-ophir.checkpoint.v3';
   const expSaveKey='uscm.spee.expeditions.checkpoint.v1';
-  let camp=null,expBoard=null,message='';
+  const incSaveKey='uscm.spee.incidents.checkpoint.v1';
+  let camp=null,expBoard=null,incidents=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint campagne absent');camp=createOphirCompleteCampaignSession(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
    try{const eraw=localStorage.getItem(expSaveKey);if(eraw)expBoard=createExpeditionBoardSession(JSON.parse(eraw));}catch{}
+   try{const iraw=localStorage.getItem(incSaveKey);if(iraw)incidents=createDynamicIncidentEngine(JSON.parse(iraw));}catch{}
   }
   camp??=createOphirCompleteCampaignSession();
   expBoard??=createExpeditionBoardSession();
+  incidents??=createDynamicIncidentEngine();
   const bio=createBioEcologySim('ophir-or12-hive',['S5-sublevel','S4-vents']);
   activeView=createCampaignOphirView(T,canvas,camp);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='Fil rouge — Marche d\'Ophir Ch. 01–12, Épilogues & 21 Expéditions USCM';
+  hud.querySelector('h2').textContent='Fil rouge — Marche d\'Ophir Ch. 01–12, 7 Loyautés, 5 Factions, 12 Incidents & 21 Exp.';
   const panel=document.createElement('section');aside.append(panel);
   const actions=[
    ['Boucler Ch. 01–08 (OR-11 -> OR-36)',()=>{
@@ -186,10 +215,19 @@ try{
     for(const [n,st,opts] of seq)camp.completeChapterStage(n,st,opts);
     message='Ch. 01–08 clos · Ch. 09 Solstice (OR-41) débloqué';
    }],
-   ['Loyauté 4/4 (dont ALDEN-3 protect_crew)',()=>{
-    camp.completeLoyaltyArc('loyalty-lindholm');camp.completeLoyaltyArc('loyalty-zielinski');camp.completeLoyaltyArc('loyalty-marceau');
+   ['Loyauté 7/7 (dont Deshmukh/Mensah/Morales)',()=>{
+    for(const id of ['loyalty-lindholm','loyalty-zielinski','loyalty-marceau','loyalty-deshmukh','loyalty-mensah','loyalty-morales'])camp.completeLoyaltyArc(id);
     camp.completeLoyaltyArc('loyalty-alden3',{aldenChoice:'protect_crew'});
-    message='4/4 arcs de loyauté équipage validés';
+    message='7/7 arcs de loyauté équipage validés !';
+   }],
+   ['Boucler 5/5 Arcs Factions',()=>{
+    for(const farc of camp.factionArcs)camp.completeFactionArc(farc.id,{stance:'cooperate'});
+    message='5/5 arcs factions résolus (UA/WY/Seegson/UPP/Colons)';
+   }],
+   ['Résoudre Incident Dynamique hors-journal',()=>{
+    const sp=incidents.spawnNextIncident({seed:2179+incidents.state.seenCount});
+    if(sp.ok){const res=incidents.resolveActiveIncident('intervene');message='Incident résolu : '+res.record.kind+' -> '+res.record.persistentDeltaRef;}
+    else message='Incidents : '+sp.reason;
    }],
    ['Boucler Ch. 09–12 & Épilogue (OR-41)',()=>{
     const seq=[
@@ -210,20 +248,20 @@ try{
   ];
   for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;panel.append(b);listen(b,'click',fn);}
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Campagne';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(camp.checkpoint()));localStorage.setItem(expSaveKey,JSON.stringify(expBoard.checkpoint()));message='Checkpoint Campagne v3 + Expéditions enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(camp.checkpoint()));localStorage.setItem(expSaveKey,JSON.stringify(expBoard.checkpoint()));localStorage.setItem(incSaveKey,JSON.stringify(incidents.checkpoint()));message='Checkpoint Campagne v3 + Expéditions + Incidents enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Campagne';rLink.href='./deck.html?mission=campaign-ophir&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
   let lastHud='';
   function cLoop(){
    activeView.render();
-   const s=camp.state,es=expBoard.state,bs=bio.state;
+   const s=camp.state,es=expBoard.state,is=incidents.state,bs=bio.state;
    status.textContent='CAMPAGNE OPHIR · Ch. '+s.activeChapter+'/12 ('+s.activeWorldId+') · Fin : '+s.endingBranch;
-   const key=JSON.stringify([s,es,bs.tick,message]);
+   const key=JSON.stringify([s,es,is.resolvedCount,bs.tick,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent=s.currentQuest.title+' · Réquisitions : '+s.uscmRequisitions+' · '+message;
-    trackerEl.textContent='Chapitres terminés ('+s.completedChapters.length+'/12) : ['+s.completedChapters.join(',')+']\nLoyauté équipage ('+s.loyalMembers.length+'/4) · Fin : '+s.endingBranch+(s.epilogue?' ('+s.epilogue.title+')':'')+'\nExpéditions USCM ('+es.completedCount+'/'+es.totalCatalog+') : ['+es.completedIds.join(',')+'] · Carrière perpétuelle : '+(s.perpetualCareerUnlocked?'OUVERTE':'verrouillée')+'\nÉcologie XX121 (t='+bs.tick+') : œufs='+bs.summary.egg+' adultes='+bs.summary.adult;
+    trackerEl.textContent='Chapitres terminés ('+s.completedChapters.length+'/12) · Loyauté équipage ('+s.loyalMembers.length+'/'+s.totalLoyaltyArcs+') · Factions ('+s.completedFactionArcs.length+'/'+s.totalFactionArcs+')\nIncidents hors-journal résolus : '+is.resolvedCount+'/'+is.totalArchetypes+' · Fin : '+s.endingBranch+(s.epilogue?' ('+s.epilogue.title+')':'')+'\nExpéditions USCM ('+es.completedCount+'/'+es.totalCatalog+') · Carrière perpétuelle : '+(s.perpetualCareerUnlocked?'OUVERTE':'verrouillée')+'\nÉcologie XX121 (t='+bs.tick+') : œufs='+bs.summary.egg+' adultes='+bs.summary.adult;
     document.querySelector('#mission-equipment').textContent='Scène 3D liée : '+s.activeSceneRoute+' (homageSite=false)';
     document.querySelector('#mission-contact').textContent='Crédits civils : '+s.civilCredits+' · Chapitres débloqués : '+s.unlockedChapters.length+'/12';
    }
@@ -626,22 +664,25 @@ try{
   }
   frame=requestAnimationFrame(zgLoop);
  }
- // MODE 5: Interactive 3D RTS <-> FPS City Builder (5m x 5m, 65 V167 structures, 3 Alien kits)
+ // MODE 5: Interactive 3D RTS <-> FPS City Builder (5m x 5m, 65 V167 structures, 3 Alien kits, persistent population V104)
  else if(modeParam==='colony-builder'){
   const saveKey='uscm.spee.colony-builder.checkpoint.v1';
-  let colony=null,message='';
+  const popSaveKey='uscm.spee.colony-population.checkpoint.v1';
+  let colony=null,pop=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Plan colonie absent');colony=JSON.parse(raw);}
    catch(e){message='Reprise impossible : '+e.message;}
+   try{const praw=localStorage.getItem(popSaveKey);if(praw)pop=createColonyPopulationSession(JSON.parse(praw));}catch{}
   }
   if(!colony){
    colony=createColonyGrid('ophir-solstice-1',{tier:4,civilCredits:12000});
    colony=placeColonyStructure(colony,{instanceId:'gen-init',profileId:'CB-SUP-01',kit:'wy',gx:0,gz:0});
    colony=placeColonyStructure(colony,{instanceId:'hab-init',profileId:'CB-HAB-01',kit:'frontier',gx:4,gz:0});
   }
-  activeView=createColonyBuilderView(T,canvas,()=>colony);
+  pop??=createColonyPopulationSession();
+  activeView=createColonyBuilderView(T,canvas,()=>colony,()=>pop.state);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='City Builder 5 m × 5 m — 65 structures (V167/V174)';
+  hud.querySelector('h2').textContent='City Builder 5 m × 5 m & Population Persistante RTS/FPS (V104/V167/V174)';
   const panel=document.createElement('section');aside.append(panel);
   const structSel=document.createElement('select');structSel.setAttribute('aria-label','Bâtiment');
   for(const st of CITYBUILDER_STRUCTURES_V167){const o=document.createElement('option');o.value=st.id;o.textContent=st.id+' · '+st.name+' (P'+st.tier+', '+st.widthM+'×'+st.depthM+'m)';structSel.append(o);}
@@ -660,10 +701,16 @@ try{
     catch(e){if(!e.message.includes('occupied')){message='Placement refusé : '+e.message;break;}}
    }
   });
+  const rotBtn=document.createElement('button');rotBtn.textContent='Avancer routines population (+4h)';panel.append(rotBtn);
+  listen(rotBtn,'click',()=>{const ps=pop.stepRoutines(colony,4);message='Population '+ps.hour+'h00 · enfants protégés='+ps.protectedChildrenCount+' · synth='+ps.syntheticCount;});
+  const wyBtn=document.createElement('button');wyBtn.textContent='Appliquer concession WY (griefs)';panel.append(wyBtn);
+  listen(wyBtn,'click',()=>{pop.syncJurisdiction('wy_concession');const r=pop.syncJurisdiction('wy_concession');message='Juridiction WY · griefs='+r.grievanceLevel+' · grève='+r.strikeActive;});
+  const medBtn=document.createElement('button');medBtn.textContent='Médiation parts équitables';panel.append(medBtn);
+  listen(medBtn,'click',()=>{const r=pop.mediateLaborGrievance('fair_shares');message='Médiation appliquée · griefs='+r.grievanceLevel+' · grève='+r.strikeActive;});
   const camBtn=document.createElement('button');camBtn.textContent='Descendre en FPS';panel.append(camBtn);
   listen(camBtn,'click',()=>{const m=activeView.setCameraMode(activeView.cameraMode==='rts'?'fps':'rts');camBtn.textContent=m==='rts'?'Descendre en FPS':'Retour Vue RTS';message='Caméra : '+m.toUpperCase();});
   const saveBtn=document.createElement('button');saveBtn.textContent='Sauvegarder Colonie';panel.append(saveBtn);
-  listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(colony));message='Colonie enregistrée';});
+  listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(colony));localStorage.setItem(popSaveKey,JSON.stringify(pop.checkpoint()));message='Colonie + Population enregistrées';});
   const resLink=document.createElement('a');resLink.textContent='Reprendre Colonie';resLink.href='./deck.html?mode=colony-builder&resume=1';panel.append(resLink);
   const controls=new Set(['w','a','s','d','z','q','arrowup','arrowdown','arrowleft','arrowright']);
   listen(window,'keydown',e=>{const k=e.key.toLowerCase();if(!controls.has(k)||e.target instanceof HTMLButtonElement||e.target instanceof HTMLAnchorElement||e.target instanceof HTMLSelectElement)return;e.preventDefault();keys.add(k);});
@@ -673,17 +720,18 @@ try{
   let last=performance.now(),lastHud='';
   function builderLoop(now){
    const dt=Math.max(1/120,Math.min(.05,(now-last)/1000));last=now;
-   activeView.step({forward:Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown')),side:Number(keys.has('d'))-Number(keys.has('a')||keys.has('q')),turn:Number(keys.has('arrowleft'))-Number(keys.has('arrowright'))},dt);
+   const gp=pollGamepad();
+   activeView.step({forward:Number(keys.has('w')||keys.has('z')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown'))+gp.forward,side:Number(keys.has('d'))-Number(keys.has('a')||keys.has('q'))+gp.side,turn:Number(keys.has('arrowleft'))-Number(keys.has('arrowright'))+gp.turn},dt);
    activeView.render();
-   const b=colonyResourceBudget(colony);
-   status.textContent='CITY BUILDER · '+activeView.cameraMode.toUpperCase()+' · '+colony.structures.length+' bât. · Crédits : '+colony.civilCredits;
-   const key=JSON.stringify([colony.structures.length,colony.civilCredits,activeView.cameraMode,b,message]);
+   const b=colonyResourceBudget(colony),ps=pop.state;
+   status.textContent='CITY BUILDER · '+activeView.cameraMode.toUpperCase()+' · '+colony.structures.length+' bât. · Pop '+ps.citizenCount+' ('+ps.hour+'h)';
+   const key=JSON.stringify([colony.structures.length,colony.civilCredits,activeView.cameraMode,b,ps.hour,ps.jurisdiction,ps.grievanceLevel,ps.strikeActive,message]);
    if(key!==lastHud){
     lastHud=key;
-    document.querySelector('#mission-phase').textContent='Palier P'+colony.tier+' · Grille 5 m · '+CITYBUILDER_STRUCTURES_V167.length+' modèles · '+message;
-    trackerEl.textContent='FLUX : E '+b.energy+' | O2 '+b.oxygen+' | H2O '+b.water+' | TH '+b.thermal+' | NET '+b.network+'\nLogements : '+b.housing+' · Maintenance : '+b.maintenanceIndex+' · Viable : '+(b.viable?'OUI':'DÉFICIT');
+    document.querySelector('#mission-phase').textContent='Palier P'+colony.tier+' · Grille 5 m · Juridiction '+ps.jurisdiction+' · '+message;
+    trackerEl.textContent='FLUX : E '+b.energy+' | O2 '+b.oxygen+' | H2O '+b.water+' | TH '+b.thermal+' | NET '+b.network+'\nPOPULATION RTS/FPS ('+ps.citizenCount+' résidents, '+ps.protectedChildrenCount+' enfant non-combattant, '+ps.syntheticCount+' synth) : griefs='+ps.grievanceLevel+' grève='+ps.strikeActive+'\nRoutines ('+ps.hour+'h) : '+ps.citizens.map(c=>c.name+'['+c.routine+']').join(', ');
     document.querySelector('#mission-equipment').textContent='Structures posées : '+colony.structures.map(s=>s.profileId+'('+s.kit+')').join(', ');
-    document.querySelector('#mission-contact').textContent='Caméra active : '+activeView.cameraMode.toUpperCase()+' (ZQSD/Flèches)';
+    document.querySelector('#mission-contact').textContent='Caméra active : '+activeView.cameraMode.toUpperCase()+' · Citoyens 3D : '+activeView.visibleCitizenCount;
    }
    frame=requestAnimationFrame(builderLoop);
   }

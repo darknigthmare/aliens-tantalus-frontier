@@ -6,18 +6,28 @@
  <title>Lanceur Double-Jeu — Tantalus Frontier 2D / USCM SPEE 3D</title>
 <style>
 body{margin:0;background:#081016;color:#d6e4dc;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:20px}
+body.high-contrast{background:#000;color:#fff}
+body.high-contrast .card{background:#000;border:2px solid #ffe600}
+body.high-contrast button,body.high-contrast a{background:#111;color:#ffe600;border:2px solid #ffe600}
 main{max-width:980px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
 .card{background:#111d26;border:1px solid #2e5548;padding:14px;margin-bottom:14px}
 h1,h2{margin:0 0 8px;color:#8cffbe}
 pre{background:#07120d;border:1px solid #265941;padding:10px;white-space:pre-wrap;color:#7dffb3}
 textarea{width:100%;min-height:72px;background:#07120d;color:#cfece0;border:1px solid #2e5548;font:13px ui-monospace,monospace;padding:8px;box-sizing:border-box}
-button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#27404e;color:#eef7f2;text-decoration:none;border:1px solid #487364;cursor:pointer}
+button,a,select{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#27404e;color:#eef7f2;text-decoration:none;border:1px solid #487364;cursor:pointer}
 </style>
 <main>
- <h1>WEYLAND-YUTANI / USCM — Lanceur Double-Jeu Isolé (Prototype V184)</h1>
+ <h1>WEYLAND-YUTANI / USCM — Lanceur Double-Jeu Isolé (Prototype V186)</h1>
  <p id="launcher-status" role="status">Initialisation du pont transactionnel...</p>
  <section class="grid" id="game-cards"></section>
+ <section class="card">
+  <h2>Journal CRT Unifié (6 onglets) & Accessibilité / Manette</h2>
+  <div id="crt-tabs" role="tablist" aria-label="Onglets du journal CRT"></div>
+  <button id="btn-launcher-contrast">Contraste élevé : OFF</button>
+  <select id="select-launcher-input" aria-label="Profil commandes"><option value="azerty">AZERTY</option><option value="qwerty">QWERTY</option><option value="gamepad">Manette (Gamepad API)</option></select>
+  <pre id="crt-journal-view" aria-live="polite"></pre>
+ </section>
  <section class="card">
   <h2>Pont 2D/3D (Lecture seule schema 52) & Mode AVP Opt-In</h2>
   <button id="btn-inspect-2d">Inspecter sauvegardes 2D (Read-Only)</button>
@@ -33,14 +43,14 @@ button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#
  </section>
  <section class="card">
   <h2>Accès direct modules USCM 3D (SPEE)</h2>
-  <a href="./deck.html?mission=hub-vesta6">Hub VESTA-6 (30 GLB)</a>
-  <a href="./deck.html?mission=campaign-ophir">Marche d'Ophir (Ch. 01–12 & 21 Exp.)</a>
+  <a href="./deck.html?mission=hub-vesta6">Hub VESTA-6 (30 GLB LOD/Anim & Médical V122)</a>
+  <a href="./deck.html?mission=campaign-ophir">Marche d'Ophir (Ch. 01–12, 7 Loyautés, 5 Factions, 12 Incidents & 21 Exp.)</a>
   <a href="./deck.html?mission=frontier-war">Guerre & Économie V105–V109</a>
-  <a href="./deck.html?mission=tactical-ecology">Écologie & Combat 3D (XX121/Joe/Météo)</a>
-  <a href="./deck.html?mission=silent-colony-6&distress=2179">Silent Colony 6s (M314/IA)</a>
+  <a href="./deck.html?mission=tactical-ecology">Écologie & Combat 3D (XX121/Joe/Météo/V122)</a>
+  <a href="./deck.html?mission=silent-colony-6&distress=2179">Silent Colony 6s (M314/IA/Audio 3D)</a>
   <a href="./deck.html?mission=vehicle-ops">Véhicules UD-4L / M577 / P-5000</a>
   <a href="./deck.html?mission=zero-g-alcor">0-G Acide (OR-14)</a>
-  <a href="./deck.html?mode=colony-builder">City Builder 5 m</a>
+  <a href="./deck.html?mode=colony-builder">City Builder 5 m & Population RTS/FPS</a>
   <a href="./deck.html?mission=homage-hadley">Hommage LV-426</a>
   <a href="./deck.html?mission=homage-sevastopol">Hommage Sevastopol</a>
   <a href="./deck.html?mission=homage-fiorina">Hommage Fiorina 161</a>
@@ -57,4 +67,5 @@ button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#
 </main>
 <script type="module" src="./launcher-main.mjs"></script>
 </html>
+
 
