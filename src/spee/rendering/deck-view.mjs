@@ -34,7 +34,9 @@ export function createSixSectorDeckView(T,canvas,session){
  const ambient=new T.HemisphereLight(0x88b4c8,0x1d1f21,1.2);scene.add(ambient);
  const sectorCenters=[['S1',0,-14],['S2',-5.5,-5],['S3',5.5,-5],['S4',-5.5,5],['S5',5.5,5],['S6',0,14]];
  const sectorLights=sectorCenters.map(([id,x,z])=>{const l=new T.PointLight(0xffffff,30,18);l.position.set(x,2.65,z);scene.add(l);return {id,light:l};});
- const torchLight=new T.PointLight(0xfff0cc,0,16);scene.add(torchLight);
+ const torchLight=T.SpotLight?new T.SpotLight(0xfff0cc,0,22,Math.PI/5,0.45):new T.PointLight(0xfff0cc,0,16);
+ scene.add(torchLight);
+ if(torchLight.target)scene.add(torchLight.target);
  const wallMat=new T.MeshStandardMaterial({color:0x586870,roughness:.85});
  const ductMat=new T.MeshStandardMaterial({color:0x3f4e52,roughness:.7});
  const staticMeshes=[];
@@ -44,6 +46,16 @@ export function createSixSectorDeckView(T,canvas,session){
   m.position.set(...b.max.map((v,i)=>(v+b.min[i])/2));
   scene.add(m);staticMeshes.push(m);
  }
+ // Ceiling vent hatch markers showing Adaptive Stalker Isolation-style vent reroute path (V175/V184)
+ const ventHatchMat=new T.MeshStandardMaterial({color:0x2a3338,emissive:0xaa4411,emissiveIntensity:0});
+ const ventHatches=[[-5,2.95,4.5],[-5,2.95,-9.5],[5.5,2.95,5]].map(([vx,vy,vz])=>{
+  const m=new T.Mesh(new T.BoxGeometry(1.1,0.14,1.1),ventHatchMat);m.position.set(vx,vy,vz);scene.add(m);return m;
+ });
+ // 3D M314 Motion Tracker diegetic blip ring (pulses ONLY for moving contacts + false positives — V170)
+ const trackerBlipMat=new T.MeshStandardMaterial({color:0x44ff99,emissive:0x22dd77,emissiveIntensity:.85});
+ const trackerBlips=[0,1,2,3].map(()=>{
+  const m=new T.Mesh(new T.SphereGeometry(.14,8,8),trackerBlipMat);m.visible=false;scene.add(m);return m;
+ });
  const doorSpecs=[
   ['airlock-north-outer','airlock-north',-5,-10,2,3,.3],
   ['admin-habitat','admin-habitat',0,-5,.3,3,2],
@@ -59,7 +71,7 @@ export function createSixSectorDeckView(T,canvas,session){
   mesh.position.set(x,h/2,z);scene.add(mesh);
   return {portalId,doorId,mesh,material,baseY:h/2};
  });
- // Real GLB 2.0 consoles, sentry guns & ovomorph prop decoded from glb-builder.mjs
+ // Real GLB 2.0 consoles, sentry guns, Working Joe, welder prop & ovomorph decoded from glb-builder.mjs
  const glbInstances=[];
  const terminalMeshes=session.terminals.map(t=>{
   const color=t.action==='extract'?0x44cc88:t.action==='survey'?0x55bbff:0xd8aa44;
@@ -68,15 +80,17 @@ export function createSixSectorDeckView(T,canvas,session){
   scene.add(glb.group);glbInstances.push(glb);
   return {id:t.id,glb};
  });
- const ovomorphGlb=instantiateCanonicalGlb(T,'ovomorph-egg',{emissive:0x224418,emissiveIntensity:.25});
+ const ovomorphGlb=instantiateCanonicalGlb(T,'ovomorph-egg',{emissive:0x224418,emissiveIntensity:.25,weathering:'acid_etch'});
  ovomorphGlb.group.position.set(7.6,0,7.8);scene.add(ovomorphGlb.group);glbInstances.push(ovomorphGlb);
+ const joeGlb=instantiateCanonicalGlb(T,'working-joe-frame',{emissive:0x8a4b18,emissiveIntensity:.35});
+ scene.add(joeGlb.group);glbInstances.push(joeGlb);
  const stalkerMesh=new T.Mesh(new T.CapsuleGeometry(.34,1.35,4,8),new T.MeshStandardMaterial({color:0x1b2226,emissive:0x662211,emissiveIntensity:.4}));
  scene.add(stalkerMesh);
  const enemyMeshes={
-  'working-joe-s4':new T.Mesh(new T.CapsuleGeometry(.3,1.15,4,8),new T.MeshStandardMaterial({color:0xd8b888,emissive:0x8a4b18,emissiveIntensity:.35})),
-  'wy-merc-s3':new T.Mesh(new T.CapsuleGeometry(.3,1.15,4,8),new T.MeshStandardMaterial({color:0x2b3640,emissive:0xb88628,emissiveIntensity:.35}))
+  'working-joe-s4':{mesh:joeGlb.group,mat:joeGlb.materials[0],yOffset:0,isGlb:true},
+  'wy-merc-s3':{mesh:new T.Mesh(new T.CapsuleGeometry(.3,1.15,4,8),new T.MeshStandardMaterial({color:0x2b3640,emissive:0xb88628,emissiveIntensity:.35})),yOffset:.95,isGlb:false}
  };
- for(const m of Object.values(enemyMeshes))scene.add(m);
+ scene.add(enemyMeshes['wy-merc-s3'].mesh);
  const turretSlots=[0,1].map(()=>{
   const glb=instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.45});
   glb.group.visible=false;scene.add(glb.group);glbInstances.push(glb);
@@ -115,7 +129,19 @@ export function createSixSectorDeckView(T,canvas,session){
    const s=session.state,p=session.camera();
    camera.position.set(...p.position);camera.lookAt(...p.target);
    torchLight.position.set(...p.position);
-   torchLight.intensity=s.gear.torchOn&&s.gear.torchBattery>0?(s.gear.torchBattery<15||s.environment.empInterference>=0.5?14:32):0;
+   if(torchLight.target){torchLight.target.position.set(...p.target);torchLight.target.updateMatrixWorld?.();}
+   torchLight.intensity=s.gear.torchOn&&s.gear.torchBattery>0?(s.gear.torchBattery<15||s.environment.empInterference>=0.5?18:45):0;
+   const ventActive=s.stalker.mode.includes('vent')||Boolean(s.stalkerRoute?.usedVent);
+   ventHatchMat.emissiveIntensity=ventActive?0.75:0.05;
+   const movingContacts=s.tracker?.jammed?[]:(s.tracker?.contacts??[]);
+   for(let i=0;i<trackerBlips.length;i++){
+    const c=movingContacts[i],b=trackerBlips[i];
+    b.visible=Boolean(c);
+    if(c){
+     const dist=Math.min(5,c.distanceM*0.25);
+     b.position.set(s.marine.x+Math.sin(c.bearingRad)*dist,1.3,s.marine.z+Math.cos(c.bearingRad)*dist);
+    }
+   }
    const portalById=new Map(s.network.portals.map(pt=>[pt.id,pt]));
    for(const d of doorMeshes){
     const pt=portalById.get(d.portalId);
@@ -126,11 +152,12 @@ export function createSixSectorDeckView(T,canvas,session){
     d.material.emissive.setHex(welded?0xaa4400:pt?.open?0x114422:0x331111);
    }
    for(const e of s.enemies){
-    const mesh=enemyMeshes[e.id];
-    if(!mesh)continue;
-    mesh.visible=e.hp>0;
-    mesh.position.set(e.position[0],.95,e.position[2]);
-    mesh.material.emissive.setHex(e.mode==='emp_stunned'?0x33aaff:e.archetype==='working_joe'?0x8a4b18:0xb88628);
+    const entry=enemyMeshes[e.id];
+    if(!entry)continue;
+    entry.mesh.visible=e.hp>0;
+    entry.mesh.position.set(e.position[0],entry.yOffset,e.position[2]);
+    const mat=entry.isGlb?entry.mat:entry.mesh.material;
+    mat.emissive.setHex(e.mode==='emp_stunned'?0x33aaff:e.archetype==='working_joe'?0x8a4b18:0xb88628);
    }
    for(let i=0;i<turretSlots.length;i++){
     const t=s.turrets[i],slot=turretSlots[i];
@@ -154,9 +181,12 @@ export function createSixSectorDeckView(T,canvas,session){
   },
   dispose(){
    for(const m of staticMeshes)m.geometry.dispose();
+   for(const m of ventHatches)m.geometry.dispose();
+   for(const m of trackerBlips)m.geometry.dispose();
+   ventHatchMat.dispose();trackerBlipMat.dispose();
    for(const d of doorMeshes){d.mesh.geometry.dispose();d.material.dispose();}
    for(const g of glbInstances)disposeGlbInstance(g);
-   for(const m of Object.values(enemyMeshes)){m.geometry.dispose();m.material.dispose();}
+   enemyMeshes['wy-merc-s3'].mesh.geometry.dispose();enemyMeshes['wy-merc-s3'].mesh.material.dispose();
    for(const m of Object.values(squadMeshes)){m.geometry.dispose();m.material.dispose();}
    stalkerMesh.geometry.dispose();stalkerMesh.material.dispose();
    avatar.geometry.dispose();avatar.material.dispose();

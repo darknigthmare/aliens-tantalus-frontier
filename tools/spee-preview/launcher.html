@@ -3,18 +3,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Lanceur Double-Jeu — Tantalus Frontier 2D / USCM SPEE 3D</title>
+ <title>Lanceur Double-Jeu — Tantalus Frontier 2D / USCM SPEE 3D</title>
 <style>
 body{margin:0;background:#081016;color:#d6e4dc;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:20px}
-main{max-width:960px;margin:0 auto}
+main{max-width:980px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
-.card{background:#111d26;border:1px solid #2e5548;padding:14px}
+.card{background:#111d26;border:1px solid #2e5548;padding:14px;margin-bottom:14px}
 h1,h2{margin:0 0 8px;color:#8cffbe}
 pre{background:#07120d;border:1px solid #265941;padding:10px;white-space:pre-wrap;color:#7dffb3}
+textarea{width:100%;min-height:72px;background:#07120d;color:#cfece0;border:1px solid #2e5548;font:13px ui-monospace,monospace;padding:8px;box-sizing:border-box}
 button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#27404e;color:#eef7f2;text-decoration:none;border:1px solid #487364;cursor:pointer}
 </style>
 <main>
- <h1>WEYLAND-YUTANI / USCM — Lanceur Double-Jeu Isolé (Prototype V182)</h1>
+ <h1>WEYLAND-YUTANI / USCM — Lanceur Double-Jeu Isolé (Prototype V184)</h1>
  <p id="launcher-status" role="status">Initialisation du pont transactionnel...</p>
  <section class="grid" id="game-cards"></section>
  <section class="card">
@@ -23,14 +24,20 @@ button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#
   <button id="btn-sync-codex">Synchroniser Codex uscm.spee.*</button>
   <button id="btn-avp-reject">Tester blocage AVP sur campagne Alien pure</button>
   <button id="btn-avp-optin">Activer AVP Opt-In (Escarmouche isolée)</button>
+  <p>Import lecture seule d'une sauvegarde 2D <em>Tantalus Frontier</em> (<code>schemaVersion: 52</code>, aucune écriture sur le profil 2D) :</p>
+  <input id="input-2d-save-file" type="file" accept=".json,application/json">
+  <textarea id="input-2d-save-json" aria-label="JSON sauvegarde 2D Tantalus Frontier" placeholder='{"schemaVersion":52,"sector":"Tantalus Reach","completedMissions":["TR-01","TR-07"],"medals":["SURVIVOR_LV"]}'></textarea>
+  <button id="btn-load-sample-2d">Charger exemple schema 52</button>
+  <button id="btn-import-2d">Importer sauvegarde 2D (Read-Only -> Codex)</button>
   <pre id="bridge-log"></pre>
  </section>
  <section class="card">
   <h2>Accès direct modules USCM 3D (SPEE)</h2>
-  <a href="./deck.html?mission=hub-vesta6">Hub VESTA-6</a>
-  <a href="./deck.html?mission=campaign-ophir">Marche d'Ophir (Ch. 01–08)</a>
-  <a href="./deck.html?mission=frontier-war">Guerre Multi-colonies</a>
-  <a href="./deck.html?mission=silent-colony-6&distress=2179">Silent Colony 6s</a>
+  <a href="./deck.html?mission=hub-vesta6">Hub VESTA-6 (30 GLB)</a>
+  <a href="./deck.html?mission=campaign-ophir">Marche d'Ophir (Ch. 01–12 & 21 Exp.)</a>
+  <a href="./deck.html?mission=frontier-war">Guerre & Économie V105–V109</a>
+  <a href="./deck.html?mission=tactical-ecology">Écologie & Combat 3D (XX121/Joe/Météo)</a>
+  <a href="./deck.html?mission=silent-colony-6&distress=2179">Silent Colony 6s (M314/IA)</a>
   <a href="./deck.html?mission=vehicle-ops">Véhicules UD-4L / M577 / P-5000</a>
   <a href="./deck.html?mission=zero-g-alcor">0-G Acide (OR-14)</a>
   <a href="./deck.html?mode=colony-builder">City Builder 5 m</a>
@@ -42,7 +49,12 @@ button,a{display:inline-block;margin:4px 4px 4px 0;padding:7px 10px;background:#
   <a href="./deck.html?mission=homage-auriga">Hommage Auriga (2381)</a>
   <a href="./deck.html?mission=homage-renaissance">Hommage Renaissance (LV-410)</a>
   <a href="./deck.html?mission=homage-lethe">Hommage Lethe (LV-895)</a>
+  <a href="./deck.html?mission=archive-nostromo">Archive 2122 : USCSS Nostromo</a>
+  <a href="./deck.html?mission=archive-sulaco">Archive 2179 : USS Sulaco</a>
+  <a href="./deck.html?mission=archive-otago">Archive 2198 : USS Otago</a>
+  <a href="./deck.html?mission=avp-skirmish">Escarmouche 3D AVP (Opt-In OFF défaut)</a>
  </section>
 </main>
 <script type="module" src="./launcher-main.mjs"></script>
 </html>
+

@@ -276,3 +276,198 @@ export function createOphirExtendedCampaignSession(checkpoint=null){
  };
 }
 
+// Complete 12-Chapter Marche d'Ophir Main Campaign (OR-11 -> OR-41) + 4 Persistent Epilogues (V151/V168/V184).
+// Strictly on original Frontier worlds (homageSite: false); unlocks open perpetual career on Ch.12 completion.
+export const OPHIR_CHAPTERS_01_12=Object.freeze([
+ ...OPHIR_CHAPTERS_01_08,
+ {
+  id:'ch09-solstice-outpost',chapter:9,worldId:'OR-41',homageSite:false,
+  title:'Ch. 09 — Le premier avant-poste Solstice (OR-41)',
+  sceneRoute:'./deck.html?mode=colony-builder',
+  mechanics:['fetch_delivery','diegetic_puzzle','escort_protect'],
+  stages:['survey_solstice_pad','establish_p1_life_support','secure_settler_drop'],
+  rewardCurrency:'civil_credits',rewardAmount:600
+ },
+ {
+  id:'ch10-living-colony',chapter:10,worldId:'OR-41',homageSite:false,
+  title:'Ch. 10 — Une colonie prend vie & Griefs ouvriers (OR-41)',
+  sceneRoute:'./deck.html?mode=colony-builder',
+  mechanics:['investigate_track','fetch_delivery'],
+  stages:['audit_worker_charter','arbitrate_wy_quotas'],
+  rewardCurrency:'civil_credits',rewardAmount:750
+ },
+ {
+  id:'ch11-fragile-network',chapter:11,worldId:'OR-41',homageSite:false,
+  title:'Ch. 11 — Réseau fragile (OR-41 <-> OR-22 <-> OR-11)',
+  sceneRoute:'./deck.html?mission=frontier-war',
+  mechanics:['fetch_delivery','escort_protect','clear_secure'],
+  stages:['escort_o2_convoy','reignite_ophir_relay'],
+  rewardCurrency:'uscm_req',rewardAmount:650
+ },
+ {
+  id:'ch12-long-frontier',chapter:12,worldId:'OR-41',homageSite:false,
+  title:'Ch. 12 — La longue frontière : Climax Vespera / Solstice (OR-41)',
+  sceneRoute:'./deck.html?mission=tactical-ecology',
+  mechanics:['clear_secure','escort_protect','investigate_track','diegetic_puzzle'],
+  stages:['coordinate_fleet_defense','resolve_ophir_charter'],
+  rewardCurrency:'uscm_req',rewardAmount:1000
+ }
+].map(c=>Object.freeze({...c,mechanics:Object.freeze([...c.mechanics]),stages:Object.freeze([...c.stages])})));
+
+export const OPHIR_EPILOGUES=Object.freeze({
+ frontier_free:Object.freeze({
+  branch:'frontier_free',
+  title:'Charte libre de la Marche d\'Ophir',
+  axes:{crewCivils:'Civils évacués et autonomes',institution:'Charte coloniale indépendante ratifiée devant l\'ICC',containment:'Confinement transparent vérifié par le Dr Marceau'},
+  perpetualBonus:'trade_autonomy'
+ }),
+ uscm_shield:Object.freeze({
+  branch:'uscm_shield',
+  title:'Bouclier USCM de la Frontière',
+  axes:{crewCivils:'Garnison USCM maintenue sur OR-41',institution:'Juridiction UA Allied Command stabilisée',containment:'Quarantaine militaire stricte sur OR-12 et OR-36'},
+  perpetualBonus:'fleet_requisition'
+ }),
+ corporate_shadow:Object.freeze({
+  branch:'corporate_shadow',
+  title:'Ombre corporative Weyland-Yutani',
+  axes:{crewCivils:'Colons soumis aux parts et quotas WY',institution:'Concession WY étendue avec clauses spéciales',containment:'Échantillons classifiés sous Directive 937'},
+  perpetualBonus:'corporate_stipend'
+ }),
+ pyrrhic_quarantine:Object.freeze({
+  branch:'pyrrhic_quarantine',
+  title:'Quarantaine pyrrhique d\'Ophir',
+  axes:{crewCivils:'Lourdes pertes civiles lors de la purge orbitale',institution:'Secteur placé en zone d\'exclusion UA/ICC',containment:'Foyer stérilisé mais stigmates persistants'},
+  perpetualBonus:'hazard_salvage'
+ })
+});
+
+export function buildOphirEpilogue(branch,factionDelta,loyalMembers){
+ const template=OPHIR_EPILOGUES[branch]??null;
+ if(!template)return null;
+ return {
+  ...template,
+  loyalCount:loyalMembers.length,
+  factionSummary:{...factionDelta},
+  perpetualCareerUnlocked:true
+ };
+}
+
+function buildCompleteLedger(){
+ let l=createQuestLedger({uscmRequisitions:100,civilCredits:500});
+ for(const ch of OPHIR_CHAPTERS_01_12){
+  l=registerQuest(l,{id:ch.id,title:ch.title,role:'main',mechanics:[...ch.mechanics],worldId:ch.worldId,homageSite:false,stages:ch.stages.map(id=>({id})),rewardCurrency:ch.rewardCurrency,rewardAmount:ch.rewardAmount});
+ }
+ for(const arc of CREW_LOYALTY_ARCS){
+  l=registerQuest(l,{id:arc.id,title:arc.title,role:'major_side',mechanics:[...arc.mechanics],worldId:arc.worldId,homageSite:false,stages:arc.stages.map(id=>({id})),rewardCurrency:arc.rewardCurrency,rewardAmount:arc.rewardAmount});
+ }
+ return l;
+}
+
+export function createOphirCompleteCampaignSession(checkpoint=null){
+ let ledger=buildCompleteLedger();
+ let activeChapter=1;
+ let unlockedChapters=[1];
+ let choices={or12:null,aldenDirective:null,solsticeEnd:null,workerCharter:null,ophirCharter:null};
+ let factionDelta={uscm:0,colonists:0,weyland_yutani:0,upp:0};
+ let loyalMembers=[];
+ if(checkpoint!==null){
+  if(checkpoint?.version!==3||!checkpoint.ledger||!Number.isSafeInteger(checkpoint.activeChapter)||checkpoint.activeChapter<1||checkpoint.activeChapter>12)throw Error('Invalid complete Ophir checkpoint');
+  ledger=structuredClone(checkpoint.ledger);
+  activeChapter=checkpoint.activeChapter;
+  unlockedChapters=[...(checkpoint.unlockedChapters??[1])];
+  choices={...choices,...checkpoint.choices};
+  factionDelta={...factionDelta,...checkpoint.factionDelta};
+  loyalMembers=[...(checkpoint.loyalMembers??[])];
+ }
+ const chByNum=n=>OPHIR_CHAPTERS_01_12.find(c=>c.chapter===n);
+ const computeEnding=()=>{
+  if(!OPHIR_CHAPTERS_01_12.every(c=>ledger.quests[c.id]?.status==='completed'))return 'in_progress';
+  if(choices.solsticeEnd==='orbital_purge'&&loyalMembers.length<2)return 'pyrrhic_quarantine';
+  if((choices.or12==='secure_wy_data'&&choices.aldenDirective==='obey_wy')||choices.ophirCharter==='wy_concession')return 'corporate_shadow';
+  if(loyalMembers.length>=3&&choices.or12==='rescue_survivors'&&choices.aldenDirective==='protect_crew'&&choices.ophirCharter!=='uscm_protectorate')return 'frontier_free';
+  return 'uscm_shield';
+ };
+ return {
+  chapters:OPHIR_CHAPTERS_01_12,
+  loyaltyArcs:CREW_LOYALTY_ARCS,
+  get state(){
+   const cur=chByNum(activeChapter);
+   const endingBranch=computeEnding();
+   return {
+    activeChapter,activeChapterId:cur.id,activeWorldId:cur.worldId,activeSceneRoute:cur.sceneRoute,
+    unlockedChapters:[...unlockedChapters],
+    completedChapters:OPHIR_CHAPTERS_01_12.filter(c=>ledger.quests[c.id]?.status==='completed').map(c=>c.chapter),
+    loyalMembers:[...loyalMembers],
+    choices:{...choices},
+    factionDelta:{...factionDelta},
+    uscmRequisitions:ledger.uscmRequisitions,
+    civilCredits:ledger.civilCredits,
+    endingBranch,
+    epilogue:buildOphirEpilogue(endingBranch,factionDelta,loyalMembers),
+    perpetualCareerUnlocked:endingBranch!=='in_progress',
+    currentQuest:structuredClone(ledger.quests[cur.id])
+   };
+  },
+  completeChapterStage(chapterNum,stageId,{choice=null}={}){
+   const ch=chByNum(chapterNum);
+   if(!ch)throw Error('Unknown chapter');
+   if(!unlockedChapters.includes(chapterNum))return {ok:false,reason:'chapter_locked'};
+   if(stageId==='tactical_choice'){
+    if(!OPHIR_TACTICAL_CHOICES.includes(choice))return {ok:false,reason:'choice_required'};
+    choices.or12=choice;
+    if(choice==='rescue_survivors'){factionDelta.colonists+=25;factionDelta.uscm+=10;factionDelta.weyland_yutani-=15;}
+    else{factionDelta.weyland_yutani+=25;factionDelta.colonists-=20;}
+   }
+   if(stageId==='final_solstice_dilemma'){
+    if(!['civilian_evac_then_purge','orbital_purge'].includes(choice))return {ok:false,reason:'choice_required'};
+    choices.solsticeEnd=choice;
+    if(choice==='civilian_evac_then_purge'){factionDelta.colonists+=30;factionDelta.uscm+=15;}
+    else{factionDelta.uscm+=5;factionDelta.colonists-=35;}
+   }
+   if(stageId==='arbitrate_wy_quotas'){
+    if(!['colonist_rights','wy_quotas'].includes(choice))return {ok:false,reason:'choice_required'};
+    choices.workerCharter=choice;
+    if(choice==='colonist_rights'){factionDelta.colonists+=20;factionDelta.weyland_yutani-=15;}
+    else{factionDelta.weyland_yutani+=20;factionDelta.colonists-=15;}
+   }
+   if(stageId==='resolve_ophir_charter'){
+    if(!['independent_charter','uscm_protectorate','wy_concession'].includes(choice))return {ok:false,reason:'choice_required'};
+    choices.ophirCharter=choice;
+    if(choice==='independent_charter'){factionDelta.colonists+=25;}
+    else if(choice==='uscm_protectorate'){factionDelta.uscm+=25;}
+    else{factionDelta.weyland_yutani+=30;factionDelta.colonists-=20;}
+   }
+   if(stageId==='counter_emp_jamming')factionDelta.upp-=10;
+   ledger=advanceQuestStage(ledger,ch.id,stageId);
+   let settled=false;
+   if(ledger.quests[ch.id].status==='ready_to_settle'){
+    ledger=settleQuest(ledger,ch.id);settled=true;
+    const next=chapterNum+1;
+    if(next<=12&&!unlockedChapters.includes(next))unlockedChapters.push(next);
+    if(next<=12)activeChapter=next;
+   }
+   const endingBranch=computeEnding();
+   return {ok:true,chapter:chapterNum,stageId,settled,activeChapter,endingBranch,epilogue:buildOphirEpilogue(endingBranch,factionDelta,loyalMembers)};
+  },
+  completeLoyaltyArc(arcId,{aldenChoice=null}={}){
+   const arc=CREW_LOYALTY_ARCS.find(a=>a.id===arcId);
+   if(!arc)throw Error('Unknown loyalty arc');
+   if(ledger.quests[arcId].status==='completed')return {ok:false,reason:'already_completed'};
+   if(arcId==='loyalty-alden3'){
+    if(!['protect_crew','obey_wy'].includes(aldenChoice))return {ok:false,reason:'alden_directive_choice_required'};
+    choices.aldenDirective=aldenChoice;
+    if(aldenChoice==='protect_crew'){factionDelta.uscm+=15;factionDelta.weyland_yutani-=20;}
+    else{factionDelta.weyland_yutani+=20;factionDelta.uscm-=10;}
+   }
+   for(const st of arc.stages)ledger=advanceQuestStage(ledger,arcId,st);
+   ledger=settleQuest(ledger,arcId);
+   if(!loyalMembers.includes(arc.memberId))loyalMembers.push(arc.memberId);
+   return {ok:true,arcId,memberId:arc.memberId,loyalCount:loyalMembers.length,endingBranch:computeEnding()};
+  },
+  checkpoint(){
+   return {version:3,ledger:structuredClone(ledger),activeChapter,unlockedChapters:[...unlockedChapters],choices:{...choices},factionDelta:{...factionDelta},loyalMembers:[...loyalMembers]};
+  }
+ };
+}
+
+

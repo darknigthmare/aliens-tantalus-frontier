@@ -18,8 +18,9 @@ function readAccessorArray(gltf,binBytes,accessorIdx){
  throw Error('Unsupported GLB componentType '+acc.componentType);
 }
 
-export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensity=0,proceduralTextures=true}={}){
+export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensity=0,proceduralTextures=true,weathering=null}={}){
  const info=validateGlbBinary(bytes);
+ const activeWeathering=weathering??info.weathering??'none';
  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  const jsonLen=dv.getUint32(12,true);
  const gltf=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+jsonLen)).trim());
@@ -30,11 +31,12 @@ export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensit
  const group=new T.Group();
  group.name=info.assetId||'glb-asset';
  const textures=[];
- let mapTex=null,roughTex=null;
+ let mapTex=null,roughTex=null,normalTex=null;
  if(proceduralTextures&&info.textureProfile){
-  const created=createCassetteThreeTextures(T,info.textureProfile,64);
+  const created=createCassetteThreeTextures(T,info.textureProfile,64,{weathering:activeWeathering});
   if(created.albedoTex){mapTex=created.albedoTex;textures.push(created.albedoTex);}
   if(created.roughnessTex){roughTex=created.roughnessTex;textures.push(created.roughnessTex);}
+  if(created.normalTex){normalTex=created.normalTex;textures.push(created.normalTex);}
  }
 
  const materials=(gltf.materials??[]).map(m=>{
@@ -50,6 +52,7 @@ export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensit
   };
   if(mapTex)opts.map=mapTex;
   if(roughTex)opts.roughnessMap=roughTex;
+  if(normalTex)opts.normalMap=normalTex;
   return new T.MeshStandardMaterial(opts);
  });
  const fallbackMat=new T.MeshStandardMaterial({color:0x778890,metalness:0.4,roughness:0.7,emissive,emissiveIntensity});
@@ -82,11 +85,11 @@ export function parseGlbToThreeGroup(T,bytes,{emissive=0x000000,emissiveIntensit
    meshes.push(mesh);
   }
  }
- return {group,meshes,materials:materials.length?materials:[fallbackMat],geometries,textures,meta:info};
+ return {group,meshes,materials:materials.length?materials:[fallbackMat],geometries,textures,meta:{...info,weathering:activeWeathering}};
 }
 
 export function instantiateCanonicalGlb(T,assetId,opts={}){
- const built=buildCanonicalGlbAsset(assetId);
+ const built=buildCanonicalGlbAsset(assetId,{weathering:opts.weathering??'none'});
  return parseGlbToThreeGroup(T,built.bytes,opts);
 }
 
@@ -96,3 +99,4 @@ export function disposeGlbInstance(inst){
  for(const m of inst.materials??[])m.dispose?.();
  for(const t of inst.textures??[])t.dispose?.();
 }
+

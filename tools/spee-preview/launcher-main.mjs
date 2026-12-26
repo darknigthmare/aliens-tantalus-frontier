@@ -49,4 +49,38 @@ document.querySelector('#btn-avp-optin').addEventListener('click',()=>{
  renderLog();
 });
 
+const jsonBox=document.querySelector('#input-2d-save-json');
+const fileInput=document.querySelector('#input-2d-save-file');
+const SAMPLE_2D_SAVE=JSON.stringify({
+ schemaVersion:52,
+ sector:'Tantalus Reach — Secteur TR-07',
+ completedMissions:['TR-01-OUTPOST','TR-04-MEDLAB','TR-07-REACTOR'],
+ medals:['NO_MARINE_LEFT_BEHIND','ACID_SURVIVOR']
+});
+
+fileInput?.addEventListener('change',async()=>{
+ const f=fileInput.files?.[0];
+ if(!f)return;
+ try{jsonBox.value=await f.text();lastMsg=`Fichier 2D chargé en mémoire (${f.name}, lecture seule)`;}
+ catch(e){lastMsg='Lecture fichier refusée : '+e.message;}
+ renderLog();
+});
+
+document.querySelector('#btn-load-sample-2d')?.addEventListener('click',()=>{
+ jsonBox.value=SAMPLE_2D_SAVE;
+ lastMsg='Exemple sauvegarde 2D Tantalus Frontier (schema 52) prêt pour import lecture seule';
+ renderLog();
+});
+
+document.querySelector('#btn-import-2d')?.addEventListener('click',()=>{
+ try{
+  const res=bridge.importTantalus2dProfileToCodex(jsonBox.value||SAMPLE_2D_SAVE);
+  lastMsg=`Import 2D schema ${res.profile.schemaVersion} (readOnly=${res.profile.readOnly}, mutated2d=${res.profile.mutated2dSource}) -> +${res.profile.codexUnlocks.length} codex, +${res.profile.honorBadges.length} distinctions (committed=${res.committed})`;
+ }catch(e){
+  lastMsg='Import 2D rejeté : '+e.message;
+ }
+ renderLog();
+});
+
 renderLog();
+

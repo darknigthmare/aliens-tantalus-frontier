@@ -149,6 +149,148 @@ export const CANONICAL_ASSET_SPECS_V180=Object.freeze({
  }
 });
 
+export const CANONICAL_ASSET_SPECS_V184=Object.freeze({
+ ...CANONICAL_ASSET_SPECS_V180,
+ 'uss-sulaco-conestoga':{
+  id:'uss-sulaco-conestoga',name:'USS Sulaco (classe Conestoga)',fidelity:'1TO1_DERIVED',
+  sizeM:[50.0,65.0,385.0],baseColor:[0.28,0.34,0.38,1.0],metallic:0.62,roughness:0.58,
+  boxes:[
+   {min:[-18,0,-192.5],max:[18,44,192.5]},
+   {min:[-25,14,-110],max:[25,38,90]},
+   {min:[-11,44,-145],max:[11,65,-20]},
+   {min:[-8,22,120],max:[8,56,192.5]}
+  ]
+ },
+ 'uscss-nostromo-tug':{
+  id:'uscss-nostromo-tug',name:'USCSS Nostromo (remorqueur Lockmart CM-88B)',fidelity:'1TO1_DERIVED',
+  sizeM:[215.0,97.0,334.0],baseColor:[0.34,0.36,0.34,1.0],metallic:0.58,roughness:0.68,
+  boxes:[
+   {min:[-62,0,-167],max:[62,56,167]},
+   {min:[-107.5,12,-88],max:[107.5,48,74]},
+   {min:[-24,56,-110],max:[24,97,22]}
+  ]
+ },
+ 'narcissus-shuttle':{
+  id:'narcissus-shuttle',name:'Navette d\'évacuation Narcissus (CM-88B)',fidelity:'1TO1_DERIVED',
+  sizeM:[16.2,6.4,15.6],baseColor:[0.72,0.75,0.76,1.0],metallic:0.44,roughness:0.48,
+  boxes:[
+   {min:[-4.5,0,-7.8],max:[4.5,4.8,7.8]},
+   {min:[-8.1,1.2,-5.4],max:[8.1,3.6,3.8]},
+   {min:[-2.6,4.8,-4.2],max:[2.6,6.4,2.8]}
+  ]
+ },
+ 'usm-auriga-hull':{
+  id:'usm-auriga-hull',name:'USM Auriga (vaisseau laboratoire 2381)',fidelity:'1TO1_DERIVED',
+  sizeM:[68.0,82.0,290.0],baseColor:[0.24,0.34,0.4,1.0],metallic:0.64,roughness:0.5,
+  boxes:[
+   {min:[-22,0,-145],max:[22,52,145]},
+   {min:[-34,26,-90],max:[34,58,70]},
+   {min:[-16,52,-120],max:[16,82,110]}
+  ]
+ },
+ 'uss-otago-hull':{
+  id:'uss-otago-hull',name:'USS Otago (classe Conestoga — Secteur Lethe)',fidelity:'1TO1_DERIVED',
+  sizeM:[48.0,62.0,360.0],baseColor:[0.32,0.35,0.33,1.0],metallic:0.6,roughness:0.62,
+  boxes:[
+   {min:[-17,0,-180],max:[17,42,180]},
+   {min:[-24,14,-100],max:[24,36,80]},
+   {min:[-10,42,-130],max:[10,62,-10]}
+  ]
+ },
+ 'working-joe-frame':{
+  id:'working-joe-frame',name:'Androïde industriel Seegson Working Joe',fidelity:'1TO1_DERIVED',
+  sizeM:[0.62,1.86,0.38],baseColor:[0.76,0.62,0.46,1.0],metallic:0.25,roughness:0.52,
+  boxes:[
+   {min:[-0.22,0,-0.14],max:[-0.04,0.88,0.14]},
+   {min:[0.04,0,-0.14],max:[0.22,0.88,0.14]},
+   {min:[-0.31,0.88,-0.19],max:[0.31,1.56,0.19]},
+   {min:[-0.12,1.56,-0.13],max:[0.12,1.86,0.13]}
+  ]
+ },
+ 'facehugger-xx121':{
+  id:'facehugger-xx121',name:'Parasitoïde Facehugger XX121',fidelity:'1TO1_DERIVED',
+  sizeM:[0.64,0.18,1.05],baseColor:[0.58,0.52,0.38,1.0],metallic:0.1,roughness:0.68,
+  boxes:[
+   {min:[-0.18,0.03,-0.18],max:[0.18,0.18,0.22]},
+   {min:[-0.32,0,-0.12],max:[-0.16,0.12,0.2]},
+   {min:[0.16,0,-0.12],max:[0.32,0.12,0.2]},
+   {min:[-0.05,0.02,-0.83],max:[0.05,0.09,-0.18]}
+  ]
+ },
+ 'queen-xx121':{
+  id:'queen-xx121',name:'Matriarche Queen XX121 (4,5 m)',fidelity:'1TO1_DERIVED',
+  sizeM:[2.6,4.5,4.2],baseColor:[0.14,0.17,0.16,1.0],metallic:0.24,roughness:0.42,
+  boxes:[
+   {min:[-0.85,0,-0.6],max:[0.85,1.8,0.6]},
+   {min:[-1.05,1.8,-0.85],max:[1.05,3.4,0.95]},
+   {min:[-1.3,3.2,-1.5],max:[1.3,4.5,1.4]},
+   {min:[-0.25,0.6,-2.7],max:[0.25,1.5,-0.6]}
+  ]
+ },
+ 'm56-smartgun':{
+  id:'m56-smartgun',name:'Mitrailleuse lourde M56 Smartgun',fidelity:'1TO1_DERIVED',
+  sizeM:[1.22,0.34,0.24],baseColor:[0.26,0.3,0.25,1.0],metallic:0.65,roughness:0.52,
+  boxes:[
+   {min:[-0.61,0.1,-0.08],max:[0.61,0.3,0.08]},
+   {min:[-0.32,0,-0.12],max:[0.12,0.14,0.12]},
+   {min:[0.18,0.22,-0.06],max:[0.61,0.34,0.06]}
+  ]
+ },
+ 'm37a2-shotgun':{
+  id:'m37a2-shotgun',name:'Fusil de combat M37A2 (12-gauge)',fidelity:'1TO1_DERIVED',
+  sizeM:[0.74,0.18,0.06],baseColor:[0.25,0.27,0.26,1.0],metallic:0.62,roughness:0.54,
+  boxes:[
+   {min:[-0.37,0.06,-0.03],max:[0.37,0.18,0.03]},
+   {min:[-0.14,0,-0.025],max:[0.16,0.08,0.025]}
+  ]
+ },
+ 'sevastopol-airlock':{
+  id:'sevastopol-airlock',name:'Sas pressurisé Sevastopol (Seegson)',fidelity:'1TO1_DERIVED',
+  sizeM:[2.4,3.1,0.45],baseColor:[0.66,0.52,0.36,1.0],metallic:0.5,roughness:0.66,
+  boxes:[
+   {min:[-1.2,0,-0.225],max:[-0.04,3.1,0.225]},
+   {min:[0.04,0,-0.225],max:[1.2,3.1,0.225]},
+   {min:[-1.1,2.6,-0.26],max:[1.1,3.1,0.26]}
+  ]
+ },
+ 'atmospheric-processor':{
+  id:'atmospheric-processor',name:'Processeur atmosphérique WY (tour de refroidissement)',fidelity:'1TO1_DERIVED',
+  sizeM:[18.0,28.0,18.0],baseColor:[0.42,0.45,0.44,1.0],metallic:0.55,roughness:0.74,
+  boxes:[
+   {min:[-9.0,0,-9.0],max:[9.0,8.5,9.0]},
+   {min:[-6.2,8.5,-6.2],max:[6.2,22.0,6.2]},
+   {min:[-4.4,22.0,-4.4],max:[4.4,28.0,4.4]}
+  ]
+ },
+ 'muthur-interface-core':{
+  id:'muthur-interface-core',name:'Chambre centrale MU/TH/UR 6000',fidelity:'1TO1_DERIVED',
+  sizeM:[3.2,2.6,3.2],baseColor:[0.72,0.74,0.72,1.0],metallic:0.32,roughness:0.46,
+  boxes:[
+   {min:[-1.6,0,-1.6],max:[1.6,0.95,1.6]},
+   {min:[-1.4,0.95,-1.4],max:[-0.5,2.6,1.4]},
+   {min:[0.5,0.95,-1.4],max:[1.4,2.6,1.4]},
+   {min:[-0.6,0.95,-1.4],max:[0.6,2.1,-0.6]}
+  ]
+ },
+ 'engineer-juggernaut-urn':{
+  id:'engineer-juggernaut-urn',name:'Urne Pathogène A0-3959X.91-15 (LV-223)',fidelity:'1TO1_DERIVED',
+  sizeM:[0.38,0.86,0.38],baseColor:[0.22,0.24,0.26,1.0],metallic:0.48,roughness:0.52,
+  boxes:[
+   {min:[-0.19,0,-0.19],max:[0.19,0.58,0.19]},
+   {min:[-0.15,0.58,-0.15],max:[0.15,0.86,0.15]}
+  ]
+ },
+ 'arc-welder-torch':{
+  id:'arc-welder-torch',name:'Chalumeau soudeur de sas USCM / Maintenance',fidelity:'NEAR_1TO1',
+  sizeM:[0.44,0.22,0.14],baseColor:[0.82,0.62,0.18,1.0],metallic:0.56,roughness:0.58,
+  boxes:[
+   {min:[-0.22,0.06,-0.07],max:[0.16,0.2,0.07]},
+   {min:[0.16,0.11,-0.03],max:[0.22,0.22,0.03]},
+   {min:[-0.16,0,-0.05],max:[0.04,0.08,0.05]}
+  ]
+ }
+});
+
 const TEXTURE_PROFILES_V182=Object.freeze({
  'hh-bulkhead-5m':'uscm_hull',
  'uscm-airlock-door':'hazard_yellow',
@@ -164,7 +306,23 @@ const TEXTURE_PROFILES_V182=Object.freeze({
  'ud4l-cheyenne-hull':'uscm_hull',
  'm577-apc-hull':'uscm_hull',
  'p5000-power-loader':'hazard_yellow',
- 'seegson-rewire-panel':'seegson_amber'
+ 'seegson-rewire-panel':'seegson_amber',
+ // V184 additions (15 new canonical assets -> 30 total)
+ 'uss-sulaco-conestoga':'uscm_hull',
+ 'uscss-nostromo-tug':'uscm_hull',
+ 'narcissus-shuttle':'med_white',
+ 'usm-auriga-hull':'uscm_hull',
+ 'uss-otago-hull':'uscm_hull',
+ 'working-joe-frame':'seegson_amber',
+ 'facehugger-xx121':'bio_organic',
+ 'queen-xx121':'bio_organic',
+ 'm56-smartgun':'uscm_hull',
+ 'm37a2-shotgun':'uscm_hull',
+ 'sevastopol-airlock':'seegson_amber',
+ 'atmospheric-processor':'hazard_yellow',
+ 'muthur-interface-core':'crt_green',
+ 'engineer-juggernaut-urn':'bio_organic',
+ 'arc-welder-torch':'hazard_yellow'
 });
 
 function appendBoxGeometry(positions,normals,uvs,indices,{min,max}){
@@ -185,8 +343,8 @@ function appendBoxGeometry(positions,normals,uvs,indices,{min,max}){
  }
 }
 
-export function buildCanonicalGlbAsset(assetId){
- const spec=CANONICAL_ASSET_SPECS_V180[assetId];
+export function buildCanonicalGlbAsset(assetId,{weathering='none'}={}){
+ const spec=CANONICAL_ASSET_SPECS_V184[assetId];
  if(!spec)throw Error('Unknown canonical asset id: '+assetId);
  const textureProfile=TEXTURE_PROFILES_V182[assetId]??'uscm_hull';
  const posArr=[],normArr=[],uvArr=[],idxArr=[];
@@ -212,7 +370,7 @@ export function buildCanonicalGlbAsset(assetId){
  binBuf.set(new Uint8Array(uvF32.buffer),uvOffset);
 
  const gltf={
-  asset:{version:'2.0',generator:'USCM-SPEE-V182-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM,textureProfile}},
+  asset:{version:'2.0',generator:'USCM-SPEE-V184-GLB-Builder',extras:{assetId:spec.id,fidelity:spec.fidelity,sizeM:spec.sizeM,textureProfile,weathering}},
   scene:0,
   scenes:[{name:spec.name,nodes:[0]}],
   nodes:[{name:spec.id,mesh:0}],
@@ -251,7 +409,7 @@ export function buildCanonicalGlbAsset(assetId){
  dv.setUint32(binHeaderOffset,paddedBinLen,true);
  dv.setUint32(binHeaderOffset+4,0x004E4942,true); // "BIN\0"
  out.set(binBuf,binHeaderOffset+8);
- return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},textureProfile,gltf};
+ return {bytes:out,triangles:triCount,vertices:posF32.length/3,bounds:{min,max},textureProfile,weathering,gltf};
 }
 
 export function validateGlbBinary(bytes){
@@ -269,8 +427,10 @@ export function validateGlbBinary(bytes){
   ok:true,version,byteLength:length,
   assetId:json.asset?.extras?.assetId??null,
   textureProfile:json.asset?.extras?.textureProfile??null,
+  weathering:json.asset?.extras?.weathering??'none',
   hasUv:json.meshes?.[0]?.primitives?.[0]?.attributes?.TEXCOORD_0!==undefined,
   triangles:(json.accessors?.[2]?.count??0)/3,
   bounds:{min:json.accessors?.[0]?.min,max:json.accessors?.[0]?.max}
  };
 }
+

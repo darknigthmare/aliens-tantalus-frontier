@@ -48,6 +48,30 @@ export function inspectTantalus2dSnapshotReadOnly(storage,candidateKeys=['atf_se
  return Object.freeze({readOnly:true,detectedCount:detected.length,entries:detected});
 }
 
+export function parseTantalus2dSaveReadOnly(rawInput){
+ const rawText=typeof rawInput==='string'?rawInput:JSON.stringify(rawInput);
+ if(typeof rawText!=='string'||rawText.length===0||rawText.length>512*1024)throw Error('Invalid 2D save payload size');
+ const parsed=JSON.parse(rawText);
+ if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('Invalid 2D save object');
+ const schemaVersion=Number.isInteger(parsed.schemaVersion)?parsed.schemaVersion:Number.isInteger(parsed.version)?parsed.version:null;
+ if(schemaVersion!==52)throw Error('Unsupported 2D save schemaVersion (expected 52): '+String(schemaVersion));
+ const completedMissions=Array.isArray(parsed.completedMissions)?parsed.completedMissions.filter(x=>typeof x==='string'&&x.length<=64):[];
+ const unlockedMedals=Array.isArray(parsed.medals)?parsed.medals.filter(x=>typeof x==='string'&&x.length<=64):[];
+ const sectorName=typeof parsed.sector==='string'?parsed.sector.slice(0,64):'Tantalus Reach';
+ const codexUnlocks=['tantalus-2d-schema52',...completedMissions.slice(0,24).map(m=>'atf2d-'+m.toLowerCase().replace(/[^a-z0-9_-]/g,'-'))];
+ const honorBadges=['veteran-tantalus-2d',...unlockedMedals.slice(0,16).map(m=>'medal-'+m.toLowerCase().replace(/[^a-z0-9_-]/g,'-'))];
+ return Object.freeze({
+  readOnly:true,
+  mutated2dSource:false,
+  schemaVersion,
+  sectorName,
+  completedMissionCount:completedMissions.length,
+  medalCount:unlockedMedals.length,
+  codexUnlocks:Object.freeze([...new Set(codexUnlocks)].sort()),
+  honorBadges:Object.freeze([...new Set(honorBadges)].sort())
+ });
+}
+
 export function createDualGameBridge(storage){
  if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function')throw Error('Invalid storage interface');
  const readState=()=>{
@@ -61,6 +85,9 @@ export function createDualGameBridge(storage){
   entries:DUAL_GAME_ENTRIES,
   inspect2dReadOnly(keys){
    return inspectTantalus2dSnapshotReadOnly(storage,keys);
+  },
+  parse2dSaveReadOnly(rawInput){
+   return parseTantalus2dSaveReadOnly(rawInput);
   },
   get state(){return readState();},
   commitCodexExchange({codexIds=[],badges=[],inspectKeys}={}){
@@ -91,6 +118,11 @@ export function createDualGameBridge(storage){
     return {committed:false,rolledBack:true,reason:err.message};
    }
   },
+  importTantalus2dProfileToCodex(rawInput,{inspectKeys}={}){
+   const profile=parseTantalus2dSaveReadOnly(rawInput);
+   const tx=this.commitCodexExchange({codexIds:[...profile.codexUnlocks],badges:[...profile.honorBadges],inspectKeys});
+   return {...tx,profile};
+  },
   writeSpeeKey(key,value){
    assertSpeeKeyNamespace(key);
    storage.setItem(key,typeof value==='string'?value:JSON.stringify(value));
@@ -98,3 +130,4 @@ export function createDualGameBridge(storage){
   }
  };
 }
+
