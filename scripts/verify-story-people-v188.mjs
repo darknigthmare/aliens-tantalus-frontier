@@ -131,3 +131,16 @@ test('hypersleep: nothing under 30 days, then one steady remark per member; a sy
   }
   assert.match(line(save(40), 'bishop-9', { synthetic: true }), /40 jours/);
 });
+
+test('Jeri has a body of its own: arms on the weapon, kneeling, crawling on walls and under walkways', async () => {
+  const { jeriPoseV188: pose, isJeriV188, drawJeriV188 } = await import('../src/jeri-look-v188.js');
+  const on = (more, surface = null, time = 0) => pose({ alive: true, grounded: true, facing: 1, vx: 0, vy: 0, ...more }, surface, time), held = (face, distance = 0) => ({ mode: 'attached', face, distance });
+  assert.ok(on({}).frame < 8); assert.equal(on({ crouching: true }).frame, 26); assert.equal(on({ grounded: false, vy: -90 }).frame, 12); assert.equal(on({ downed: true }).frame, 28);
+  for (let t = 0; t < 1; t += .05) { const { frame } = on({ vx: 120 }, null, t); assert.ok(frame >= 8 && frame <= 15); }
+  assert.equal(on({ vx: -120 }, null, .1).frame + on({ vx: 120 }, null, .1).frame, 23); // walking backwards plays the steps backwards
+  assert.equal(on({}, held('underside')).turn, Math.PI); assert.equal(on({}, held('left')).turn, -Math.PI / 2); assert.equal(on({}, held('right')).turn, Math.PI / 2);
+  assert.equal(on({}, held('left')).facing, 1); assert.equal(on({ vy: 60 }, held('left')).facing, -1); // head first, down the wall
+  assert.equal(new Set([0, 16, 48].map(distance => on({}, held('left', distance)).frame)).size, 3);
+  assert.equal(isJeriV188({ hiveV131: { operationId: 'jeri-false-son' }, isHiveMissionV131: () => true }), true); assert.equal(isJeriV188({ hiveV131: { operationId: 'atax-false-queen' }, isHiveMissionV131: () => true }), false); assert.equal(isJeriV188({}), false);
+  assert.equal(drawJeriV188({}, {}, {}, () => {}), false);
+});

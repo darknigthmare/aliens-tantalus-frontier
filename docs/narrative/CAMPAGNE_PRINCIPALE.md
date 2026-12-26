@@ -3344,7 +3344,7 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 **Socle de l'arc :** forêt pâle sans vent, base Hyperdyne/W-Y **[À CRÉER]** ; Jeri et SAINT **[DETTE]** (`dedicated-jeri-and-saint-animation`, `complete-segmented-synthetic-art`) ; Éloïse **[DETTE]** (`dedicated-eloise-animation`, portrait statique disponible) ; HUSH-6 et Chasseur de Mères **[DETTE]** (`hush-six-and-mother-hunter-art`) ; drones gardés par des synthétiques **[PRÉSENT]**.
 
-**État au 2026-12-26 :** Éloïse est à l'image au nexus (portrait du jeu détouré) ; HUSH-6, le captif en cocon, SAINT, le Chasseur de Mères, l'armure REGINA et le Premier-Né ont leur apparence (§56.34). Pas d'animation propre à Éloïse ni à Jeri : l'une respire et se tourne, l'autre garde le corps du marine choisi.
+**État au 2026-12-26 :** Éloïse est à l'image au nexus (portrait du jeu détouré) ; HUSH-6, le captif en cocon, SAINT, le Chasseur de Mères, l'armure REGINA et le Premier-Né ont leur apparence (§56.34). Jeri a son corps et ses mouvements (§56.34). Pas d'animation propre à Éloïse : elle respire et se tourne.
 
 | Mission | Props | Personnages / ennemis | Animations | VFX | Actions |
 | --- | --- | --- | --- | --- | --- |
@@ -3497,7 +3497,7 @@ Ces missions réutilisent au maximum les décors de zone **[PRÉSENT]** (`ship-*
 | Gardes de la Reine-Mère | Présentation locale adaptée de l'atlas praetorian [PRÉSENT] ; aucune nouvelle attribution de caste |
 | Chœurs locaux de la Reine-Mère | Présentation originale des trois cibles [PRÉSENT] ; aucune attribution de caste |
 | Casting royal complet et Ruche-monde | [DETTE] |
-| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [PARTIEL] apparences en jeu ; animation propre de Jeri et d'Éloïse absente (§56.34) |
+| Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [PARTIEL] apparences en jeu ; animation propre d'Éloïse absente (§56.34) |
 | Synthétique de maintenance industrielle (boss de Kéos) | [EXISTANT] V188 : « Le contremaître », mission 2.5, grande taille, carénage de chantier jaune et noir [PROPOSÉ] |
 | Faune de Pangaea, castes Sauria, Porte-Ruche Colosse | [DETTE] |
 | Ingénieur | [EXISTANT] V188 : le Bâtisseur éveillé, dessiné et animé (`src/annex-art-v188.js`) |
@@ -5945,7 +5945,8 @@ Vérification : `scripts/verify-body-posture-v188.mjs`.
 - **SAINT**, **Chasseur de Mères**, **REGINA**, **Premier-Né** : apparences propres posées sur les corps existants (`src/lineage-looks-v188.js`) ; silhouettes et coups inchangés **[PROPOSÉ]**.
 - **Chargeurs TALOS, Titan, Morrigan** : métal et peau usés, lumière du haut (`src/metal-skin-v188.js`). Formes dessinées par le jeu, non reprises d'une œuvre.
 - **Écrans** : les mentions de production ont été retirées des affichages et des descriptions ; le panneau des chargeurs ne cache plus l'objectif.
-- **Reste** : corps propre et animation de Jeri ; animation d'Éloïse ; phases de SAINT visibles autrement que par ses attaques.
+- **Jeri** : corps à lui en mission (`src/jeri-look-v188.js`) : silhouette de drone en acier, marche, accroupi, saut, rampe aux murs et sous les passerelles, cigare, mains sur l'arme. Source : *Aliens: Stronghold* (Dark Horse, 1994), d'après des résumés publics, planches non consultées. Taille, teinte et allure rampante **[PROPOSÉ]** ; collisions et règles inchangées.
+- **Reste** : animation d'Éloïse ; phases de SAINT visibles autrement que par ses attaques.
 
 ### 56.35 Station, traversée, Bioforge, écrans (2026-12-26)
 

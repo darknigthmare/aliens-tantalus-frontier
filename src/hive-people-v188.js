@@ -14,6 +14,7 @@ export const HIVE_CHAPTER_PAIRS_V188 = F([
   ['Charge finie, loyauté, ordres et contrôle à distance sûr. Mission originale du Tantalus.', 'Finite charge, loyalty, orders and safe remote control. Original Tantalus mission.'],
   ['Trois consciences, Chœur, douleur et topologie mutable. Mission originale du Tantalus.', 'Three consciousnesses, Choir, pain and a shifting layout. Original Tantalus mission.'],
   ['Adaptation originale du Tantalus. Le marine sélectionné garde son apparence.', 'Original Tantalus adaptation. The selected marine keeps their own appearance.'],
+  ['Adaptation originale du Tantalus. Vous jouez Jeri, synthétique bâti comme un drone.', 'Original Tantalus adaptation. You play Jeri, a synthetic built like a drone.'],
   ['Adaptation jouable originale : Reine-Mère rouge, gardes et trois Chœurs.', 'Original playable adaptation: red Queen Mother, guards and three Choirs.'],
   ['Adaptation jouable originale : faune, nids et ruche à explorer.', 'Original playable adaptation: wildlife, nests and a hive to explore.']
 ]);

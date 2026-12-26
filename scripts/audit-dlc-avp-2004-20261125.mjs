@@ -5713,11 +5713,11 @@ export const CONTROL_ARCH_BASELINE_20270103 = '4e679526f83e22872cf09018356a6edc0
 export const CONTROL_ARCH_SUCCESSORS_20270103 = Object.freeze({
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '41c20a9af9e1bf4aab32c4686117a9ece37cfd7b53f9d38097c30b6fbd623db6',
-    currentSha256: 'bfe1b1083a5194e2902dcbbae0e4976bb12b85546bb5150194699e29f40aaf00'
+    currentSha256: '0469f2bbdeea39f32b18cb3a0998488f9ed2a73b70241d2e211321a9cdeb3620'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8',
-    currentSha256: '42e731d0c214bb3200ad4ee5f8a795fc5bffb44eefe735999e642769647234fa'
+    currentSha256: '0833036e90b9e12f8509095dfa9bc593d815644322230947f91aaf6617726bb3'
   }),
   'scripts/verify-bioforge-lab-v188.mjs': Object.freeze({
     previousSha256: '955fd2249135be38ace0829b428455a3984722c938f71854a686d5d14dd2ad23',
@@ -5743,9 +5743,13 @@ export const CONTROL_ARCH_SUCCESSORS_20270103 = Object.freeze({
     previousSha256: '5b79dd3ec9b1397113cbea25e71a3f63bfee481ea170ec67c0decfbb7a23bcbb',
     currentSha256: '2a0c6297521257d8778ea1f9237484dbbfcd5a76b923fa4805db0a2a65f7767f'
   }),
+  'src/hive-missions-v131.js': Object.freeze({
+    previousSha256: '7eb0345c0958d5daee7cf10c6832d7f3ced14bf49e27e0480a6fc1d3405b5051',
+    currentSha256: '762e93be9d654532e6e41235089ffb3fcb75f4770ac7653eae7b421db5d94d50'
+  }),
   'sw.js': Object.freeze({
     previousSha256: 'd94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4',
-    currentSha256: '0886e28bde87ff948e1d054060c8857a2c635b996ead235eb6e2be7db1529f84'
+    currentSha256: 'ddba5eb4cd5284770d34ecbd20ee2e69afe72631486df134596c89a14a681ab6'
   })
 });
 export function reviewedControlArch20270103(path, endpoint) {

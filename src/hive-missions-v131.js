@@ -505,7 +505,7 @@ export function withHiveMissionsV131(BaseEngine) {
           const why = ending.reason || reason || (!near(this.player, this.hiveManifestV131.stations.find(station => station.id === 'nexus')) ? 'Rejoindre le nexus.' : '');
           return { ...ending, canApply: !why, reason: why }; }), pylons: [...state.pylons], arteries: [...state.arteries],
         artDebt: [...this.hiveManifestV131.artDebt], representation: this.hiveIdentityV131.representation,
-        notice: 'Adaptation originale du Tantalus. Le marine sélectionné garde son apparence.' };
+        notice: state.operationId === 'jeri-false-son' ? 'Adaptation originale du Tantalus. Vous jouez Jeri, synthétique bâti comme un drone.' : 'Adaptation originale du Tantalus. Le marine sélectionné garde son apparence.' };
     }
     performHiveActionV131(actionId, value) {
       if (!this.hiveCanActV131()) return { applied: false, reason: 'interface-unavailable' };

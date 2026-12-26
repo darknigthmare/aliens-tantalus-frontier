@@ -4,6 +4,7 @@
 // Documented: a caste takes traits of its host and of its surroundings (Alien 3, 1992). The lineages and their traits are
 // [PROPOSÉ] by the project.
 import { createDrawMeasureContextV188 } from './creature-scale-v188.js';
+import { drawJeriV188, isJeriV188 } from './jeri-look-v188.js';
 import { queensLineagesOfV188 } from './side-campaign-queens-v188.js';
 
 const F = Object.freeze, TAU = Math.PI * 2;
@@ -109,6 +110,10 @@ export function withLineageLooksV188(Base) {
     lineageOfV188(enemy) {
       const id = this.campaign?.id; if (!this.lineageCacheV188 || this.lineageCampaignV188 !== id) { this.lineageCampaignV188 = id; this.lineageCacheV188 = new Map(); this.lineageKeysV188 = queensLineagesOfV188(id); }
       if (enemy.annexV188?.tint === 'foreman') return 'foreman'; const name = `${enemy.id || ''} ${enemy.name || ''}`.replace(/:\S*/, ''); if (!this.lineageCacheV188.has(name)) this.lineageCacheV188.set(name, lineageLookV188(id, this.lineageKeysV188, name)); return this.lineageCacheV188.get(name);
+    }
+    drawActor(ctx, actor) { // Jeri has a body of its own (bible §56.34)
+      if (actor === this.player && isJeriV188(this) && drawJeriV188(ctx, this, actor, target => super.drawActor(target, actor))) return undefined;
+      return super.drawActor(ctx, actor);
     }
     drawEnemy(ctx, enemy) {
       const look = enemy?.alive && !enemy.dormant && !(enemy.depthZ > 0) ? this.lineageOfV188(enemy) : null;

@@ -3973,7 +3973,7 @@ test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270102 admits exactly it
 // BEGIN POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270103
 test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270103 admits exactly its reviewed bytes', () => {
   assert.equal(CONTROL_ARCH_BASELINE_20270103, '4e679526f83e22872cf09018356a6edc0268b8a9');
-  assert.deepEqual(Object.keys(CONTROL_ARCH_SUCCESSORS_20270103), ["docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-bioforge-lab-v188.mjs", "specs/013-bioforge/spec.md", "specs/013-bioforge/tasks.md", "specs/015-voyage-interstellaire/tasks.md", "src/app.js", "src/bioforge-lab-runtime-v188.js", "sw.js"]);
+  assert.deepEqual(Object.keys(CONTROL_ARCH_SUCCESSORS_20270103), ["docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-bioforge-lab-v188.mjs", "specs/013-bioforge/spec.md", "specs/013-bioforge/tasks.md", "specs/015-voyage-interstellaire/tasks.md", "src/app.js", "src/bioforge-lab-runtime-v188.js", "src/hive-missions-v131.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(CONTROL_ARCH_SUCCESSORS_20270103)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
