@@ -156,6 +156,15 @@ export function createFrontierWarSession(checkpoint=null){
    }
    return {ok:true,fleetId,targetWorld,crisisCleared,resolvedCrises};
   },
+  // A crisis played on foot by the marine instead of being handed to a fleet.
+  resolveCrisisOnFoot(worldId){
+   const col=findColony(worldId);
+   if(!col)throw Error('Unknown colony: '+worldId);
+   if(!col.crisis)return {ok:false,reason:'no_crisis'};
+   const {kind}=col.crisis;
+   col.crisis=null;col.security=Math.min(100,col.security+20);col.morale=Math.min(100,col.morale+10);resolvedCrises+=1;
+   return {ok:true,worldId,kind,resolvedCrises};
+  },
   stepTheater(ticks=1){
    if(!Number.isSafeInteger(ticks)||ticks<1||ticks>10)throw Error('Invalid theater step');
    for(let step=0;step<ticks;step++){

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>USCM : The Perpetual Conquest</title>
+<style>
+:root{--ink:#e4e1d3;--dim:#9aa198;--line:#59645c;--bg:#0e1311;--amber:#e2a53c;--red:#d9553d;--ok:#8fc59a;--sc:1;--disp:"Eurostile","Bahnschrift","DIN Alternate","Oswald","Arial Narrow",system-ui,sans-serif;--body:"Bahnschrift","Segoe UI","Roboto","Helvetica Neue",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#050706;color:var(--ink);font:calc(15px*var(--sc))/1.5 var(--body);-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+button,select,input{font:inherit;color:inherit}
+button{background:#1b2420;border:1px solid var(--line);padding:.5em 1em;min-height:40px;cursor:pointer;text-align:left}
+button:hover:not(:disabled),button:focus-visible{background:#2c3932;border-color:var(--amber);outline:none}
+button:disabled{opacity:.42;cursor:default}
+button.main{background:var(--amber);border-color:var(--amber);color:#17130a;font-weight:700}button.main:hover:not(:disabled),button.main:focus-visible{background:#f2bd5d;box-shadow:0 0 0 2px #0e1311,0 0 0 4px var(--amber)}
+button.bad{border-color:var(--red);color:#f0b3a5}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.6em}h3{font-size:1.05em;color:var(--amber);margin:1.1em 0 .4em}p{margin:.4em 0;max-width:64ch}
+#ui{position:fixed;inset:0;display:none;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;touch-action:auto}
+#ui.on{display:grid}#ui.title{align-content:end;justify-items:start;background:linear-gradient(90deg,#050706ee 0,#05070699 34%,transparent 62%)}
+#ui.panel{place-items:center;background:#050706b8}
+.logo{font-family:var(--disp);font-weight:700;font-size:clamp(46px,9vw,118px);line-height:.86;letter-spacing:.01em}.logo small{display:block;font-size:.29em;font-weight:400;margin-top:.5em;color:var(--dim);line-height:1.1}
+.menu{display:grid;gap:8px;margin-top:28px;width:min(400px,86vw)}
+.sheet{background:var(--bg);border:1px solid var(--line);width:min(var(--w,820px),100%);max-height:100%;display:flex;flex-direction:column;min-height:0}
+.sheet>header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+.sheet>.body{padding:14px 18px 18px;overflow:auto;min-height:0}
+.sheet>footer{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.sp{justify-content:space-between}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.list{display:grid;gap:5px}.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%}.item small{color:var(--dim)}.item.sel{border-color:var(--amber);background:#2b2a1c}.item.done{color:var(--dim)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.tabs button{padding:.3em .8em;min-height:36px}.tabs button.sel{border-color:var(--amber);color:var(--amber)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin:0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#28302b;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok)}.bar.low i{background:var(--red)}
+.field{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.3fr);gap:10px;align-items:center;margin:7px 0}.field input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}.field input[type=text],.field select{width:100%;background:#0a0e0c;border:1px solid var(--line);padding:.5em;min-height:40px}
+.sw{width:40px;height:40px;padding:0;border:2px solid transparent}.sw.sel{border-color:var(--amber)}
+svg text{font-family:var(--body)}svg .w{cursor:pointer}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000,0 0 8px #000a}#hud.on{display:block}
+#hud>div,#hud>canvas{position:absolute}
+#obj{left:max(18px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));max-width:min(420px,52vw)}#obj b{display:block;font:700 1.12em/1.25 var(--disp)}#obj small{color:var(--dim)}
+#trk{left:max(16px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:150px;height:112px}
+#vit{left:calc(max(16px,env(safe-area-inset-left)) + 166px);bottom:max(18px,env(safe-area-inset-bottom));width:170px;display:grid;gap:5px;font-size:.86em}
+#gun{right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));text-align:right}#gun b{font:700 2.7em/1 var(--disp)}#gun span{color:var(--dim)}
+#sqd{right:max(18px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:150px;display:grid;gap:6px;font-size:.88em;text-align:right}
+#say{left:50%;bottom:19%;transform:translateX(-50%);width:min(680px,88vw);text-align:center;font-size:1.08em}#say b{color:var(--amber)}#say span{background:#050706c4;padding:.2em .6em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#pr{left:50%;top:60%;transform:translateX(-50%);text-align:center;white-space:nowrap}#pr kbd{border:1px solid var(--ink);padding:0 .5em;margin-right:.5em;font:700 1em var(--disp)}#pr .bar{width:180px;margin:7px auto 0}#pr .bar i{background:var(--amber)}
+#aim{left:50%;top:50%;width:22px;height:22px;margin:-11px}#aim:before,#aim:after{content:"";position:absolute;background:var(--ink);opacity:.8}#aim:before{left:10px;top:0;width:2px;height:22px;clip-path:polygon(0 0,100% 0,100% 32%,0 32%,0 68%,100% 68%,100% 100%,0 100%)}#aim:after{top:10px;left:0;height:2px;width:22px;clip-path:polygon(0 0,32% 0,32% 100%,0 100%,0 0,68% 0,100% 0,100% 100%,68% 100%,68% 0)}#aim.hit:before,#aim.hit:after{background:var(--red);opacity:1}
+#mk{transform:translate(-50%,-100%);text-align:center;font-size:.82em;color:var(--amber)}#mk:after{content:"";display:block;width:9px;height:9px;margin:2px auto 0;transform:rotate(45deg);border:2px solid var(--amber)}
+#hit{inset:0;background:radial-gradient(ellipse at center,transparent 52%,#7d1408cc);opacity:0}
+#fade{position:fixed;inset:0;background:#000;pointer-events:none;opacity:0;transition:opacity .35s}#fade.on{opacity:1}
+#card{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:8vw;background:#040605;font-size:1.25em}#card.on{display:grid}#card p{margin:auto;max-width:34ch;line-height:1.45}#card button{position:absolute;right:22px;bottom:22px;font-size:.8em}
+#touch{position:fixed;inset:0;display:none;pointer-events:none}#touch.on{display:block}#touch button{position:absolute;pointer-events:auto;min-width:52px;min-height:52px;padding:0 8px;text-align:center;background:#0e1311a8;touch-action:none;font-size:.82em}
+#stick{position:absolute;width:116px;height:116px;border:2px solid #e4e1d355;border-radius:50%;display:none}#stick i{position:absolute;width:46px;height:46px;left:33px;top:33px;border-radius:50%;background:#e4e1d355}
+@media(max-width:760px){#vit{left:auto;right:18px;bottom:96px;width:130px}#obj{max-width:62vw;font-size:.88em}#trk{width:112px;height:84px;bottom:auto;top:110px}#sqd{width:104px;font-size:.78em}.sheet>header{padding:9px 12px}.sheet>.body{padding:10px 12px}#say{bottom:30%}}
+@media(prefers-reduced-motion:reduce){#fade{transition:none}}
+</style>
+<canvas id="view" tabindex="0"></canvas>
+<div id="hud"><div id="hit"></div><div id="obj"></div><div id="sqd"></div><canvas id="trk" width="300" height="224"></canvas><div id="vit"></div><div id="gun"></div><div id="aim"></div><div id="mk"></div><div id="pr"></div><div id="say" aria-live="polite"></div></div>
+<div id="touch"><div id="stick"><i></i></div></div>
+<div id="ui"></div><div id="card"></div><div id="fade"></div>
+<script type="module" src="./game-main.mjs"></script>
+</html>

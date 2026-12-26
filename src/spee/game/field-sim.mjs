@@ -1,0 +1,316 @@
+// V192 — Field simulation shared by every mission: movement, fire, creatures, soldiers, synthetics, squad, civilians,
+// objectives, vehicles, exposure and extraction. No renderer, no clock, no storage: step(dt,input) only.
+import {moveBody} from '../core/collision.mjs';
+import {createAdaptiveXenomorph,stepAdaptiveXenomorph,createEnemyUnit,stepEnemyUnit} from '../core/xeno-ai.mjs';
+import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1} from '../core/arsenal-1to1.mjs';
+import {createMedicalSurvivalSession,ANATOMICAL_ZONES_6} from '../core/medical-survival.mjs';
+import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';
+
+export const ENEMIES=Object.freeze({
+ drone:{hp:75,speed:4.7,damage:15,reach:1.7,family:'xeno',caste:'drone',acid:1,height:2},
+ warrior:{hp:120,speed:4.5,damage:20,reach:1.8,family:'xeno',caste:'warrior',acid:1.2,height:2.2},
+ runner:{hp:60,speed:6.2,damage:13,reach:1.6,family:'xeno',caste:'runner',acid:.8,height:1.2},
+ praetorian:{hp:460,speed:3.9,damage:30,reach:2.4,family:'xeno',caste:'praetorian',acid:1.8,height:3},
+ queen:{hp:1300,speed:3.5,damage:40,reach:3.2,family:'xeno',caste:'queen',acid:2.6,height:4.4},
+ neomorph:{hp:80,speed:5.8,damage:15,reach:1.6,family:'xeno',caste:'runner',acid:0,height:1.7},
+ facehugger:{hp:12,speed:5.2,damage:0,reach:1.1,family:'xeno',caste:'runner',acid:.4,height:.3,latch:true},
+ joe:{hp:160,speed:1.7,damage:16,reach:1.5,family:'unit',archetype:'working_joe',height:1.85},
+ merc:{hp:100,speed:2.7,damage:7,reach:22,family:'unit',archetype:'wy_mercenary',ranged:true,height:1.8},
+ pirate:{hp:80,speed:2.6,damage:6,reach:19,family:'unit',archetype:'seegson_security',ranged:true,height:1.8},
+ yautja:{hp:420,speed:4.4,damage:26,reach:2,family:'unit',archetype:'wy_mercenary',cloak:true,height:2.2}
+});
+// seconds between shots, range, spread (rad), pellets
+export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:[.06,80,.01,1],m37a2_shotgun:[.85,18,.05,1],m240_incinerator:[.1,8.5,.12,1],m4a3_service_pistol:[.24,45,.01,1]});
+export const SQUAD_NAMES=Object.freeze({lindholm:'Lindholm',zielinski:'Zielinski',marceau:'Marceau',deshmukh:'Deshmukh',mensah:'Mensah',alden3:'ALDEN-3'});
+export const SQUAD_ORDERS=Object.freeze(['follow','hold','advance']);
+const USE_SECONDS={use:2.2,take:.7,scan:2.6,weld:3.6,choice:.8};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+
+export function createFieldOperation({mission,seed=2179,arsenal=null,medical=null,squad=[],resume=null,turret=false,difficulty=1}){
+ if(!mission?.objectives?.length)throw Error('Invalid mission');
+ if(resume&&(resume.version!==1||resume.missionId!==mission.id||!Number.isSafeInteger(resume.objective)||resume.objective<0||resume.objective>mission.objectives.length))throw Error('Invalid field resume');
+ if(resume)seed=resume.seed;
+ const site=createMissionSite(mission,seed),nav=createNav(site),r=rng('sim'+mission.id+seed+(resume?.objective??0));
+ const gun=createUscmArsenalLoadout(resume?.arsenal??arsenal),med=createMedicalSurvivalSession(resume?.medical??medical);
+ const armed=!mission.unarmed,allowed=mission.weapons??Object.keys(USCM_ARSENAL_1TO1);
+ if(mission.weapons)gun.equipWeapon(mission.weapons[0]);
+ const events=[],emit=(type,data={})=>{events.push({type,...data});if(events.length>200)events.shift();};
+ const at=resume&&resume.objective>0?site.points[resume.objective-1]:site.spawn;
+ const player={x:at.x,z:at.z,y:0,vy:0,vx:0,vz:0,yaw:0,pitch:0,health:resume?.health??100,armor:resume?.armor??100,crouch:false,grounded:true,moving:0,medkits:resume?.medkits??3,down:0,revives:0,
+  torch:true,suit:100,oxygen:100,cooldown:0,reloading:0,latched:null,recoil:0,vehicle:false,loader:false,use:0,turrets:turret?1:0,kills:resume?.kills??0,shots:0,hits:0};
+ let time=resume?.time??0,objective=resume?.objective??0,stage='active',status='active',nextId=1,order='follow',orderPoint=null,holdLeft=0,waveAt=0,noise=null,ambient=0;
+ const choices={...(resume?.choices??{})},enemies=[],pools=[],flares=[],turrets=[],civilians=[],eggs=[];
+ let civiliansSaved=resume?.civiliansSaved??0,civiliansLost=resume?.civiliansLost??0,fail=null,supply=1,joined=false;
+ const mates=squad.filter(id=>SQUAD_NAMES[id]&&!mission.solo&&!mission.unarmed).slice(0,3).map((id,i)=>({id,x:site.spawn.x+(i-1)*1.3,z:site.spawn.z-1.2,y:0,yaw:0,hp:resume?.squad?.[id]??130,max:130,cool:0,down:0,moving:0,firing:0,synthetic:id==='alden3'}));
+ if(resume)mates.forEach((m,i)=>{const c=nav.center(nav.snap(at.x+(i-1)*1.2,at.z-1.4));m.x=c.x;m.z=c.z;});
+ const vehicle=mission.vehicle?{x:9,z:-50,yaw:0,speed:0,hp:300,cool:0}:null;
+ if(vehicle&&resume&&objective>0){vehicle.x=at.x+4;vehicle.z=at.z-5;}
+ const near=(x,z,k=3.2)=>site.boxes.filter(b=>x>b.min[0]-k&&x<b.max[0]+k&&z>b.min[2]-k&&z<b.max[2]+k);
+ const doorBoxes=(x,z)=>site.doors.filter(d=>d.welded&&Math.abs(d.x-x)<4&&Math.abs(d.z-z)<4).map(d=>{const [a,c]=d.axis==='x'?[.15,d.width/2]:[d.width/2,.15];return{min:[d.x-a,0,d.z-c],max:[d.x+a,2.5,d.z+c]};});
+ function slide(o,dx,dz,radius=.36,height=1.7){const y=o.y??0,s=moveBody([o.x,y+.05,o.z],[dx,0,dz],[...near(o.x,o.z),...doorBoxes(o.x,o.z)],{radius,height:Math.max(height,radius*2)});o.x=s.position[0];o.z=s.position[2];return s.blocked;}
+ const floor=(x,z)=>site.ground(x,z);
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+ const eye=o=>(o.y??0)+(o.crouch?1:1.5);
+ const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});
+ const makeNoise=(x,z,range,shot=false)=>{if(!noise||range>=noise.range)noise={x,z,range,shot,until:time+.35};};
+
+ function spawnEnemy(kind,x,z,extra={}){
+  const p=ENEMIES[kind];if(!p)throw Error('Unknown enemy '+kind);
+  const c=nav.center(nav.snap(x,z)),stalker=Boolean(extra.stalker),hp=Math.round(p.hp*(p.family==='xeno'?1+.06*(mission.level-1):1)*(difficulty>1?1.2:difficulty<1?.8:1));
+  const e={id:'e'+nextId++,kind,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:r()*6.28,hp,max:hp,awake:false,cool:.6+r(),think:r()*.3,moving:0,attack:0,hidden:false,vent:0,stalker,
+   ai:p.family==='xeno'?createAdaptiveXenomorph('x'+nextId,{caste:p.caste,tier:stalker?'stalker':'swarm'}):createEnemyUnit('u'+nextId,p.archetype),tag:extra.tag??null,goal:null,cloak:p.cloak?1:0,fled:0,visible:false};
+  if(stalker){e.hidden=true;e.vent=10+r()*8;}
+  enemies.push(e);return e;
+ }
+ // First population: rooms far from the way in, seen again only by whoever survived.
+ const killedBefore=resume?.cleared??0;
+ {const list=[];for(const [k,n] of Object.entries(mission.threat))for(let i=0;i<n;i++)list.push(k);
+  list.slice(killedBefore).forEach((k,i)=>{const s=site.spots[(i*2+1)%site.spots.length]??site.points.at(-1);
+   if(k==='stalker'||k==='stalkerRunner')spawnEnemy(k==='stalker'?'drone':'runner',s.x,s.z,{stalker:true});
+   else spawnEnemy(k,s.x+(r()-.5)*4,s.z+(r()-.5)*4,{tag:'ambient'});});}
+ const current=()=>mission.objectives[objective]??null;
+ const pointOf=i=>i<mission.objectives.length?site.points[i]:site.exit;
+
+ function spawnGroup(kind,count,center,tag){
+  const n=Math.max(1,Math.round(count*(difficulty>1?1.35:difficulty<1?.75:1)));
+  const away=site.spots.filter(s=>Math.hypot(s.x-player.x,s.z-player.z)>9&&!sees(player,{x:s.x,z:s.z,y:0})).sort((a,b)=>Math.hypot(a.x-center.x,a.z-center.z)-Math.hypot(b.x-center.x,b.z-center.z));
+  for(let i=0;i<n;i++){const s=away[Math.min(away.length-1,i%2)]??center;const e=spawnEnemy(kind,s.x+(r()-.5)*5,s.z+(r()-.5)*5,{tag});e.awake=true;if(e.ai.memory!==undefined)e.ai={...e.ai,memory:[center.x,0,center.z],age:0};}
+  emit('contact',{kind});
+ }
+ function beginObjective(){
+  const o=current();joined=false;player.use=0;
+  if(!o){stage='extract';emit('extract');
+   if(mission.threat.drone||mission.threat.warrior)spawnGroup('drone',2,site.points.at(-1),'late');
+   return;}
+  stage='active';const p=site.points[objective];
+  if(o.type==='clear'){const boss=mission.boss&&!mission.objectives.slice(objective+1).some(q=>q.type==='clear'||q.type==='hold');
+   spawnGroup(o.enemy,o.count,p,'obj'+objective);if(boss)spawnGroup(mission.boss,1,p,'obj'+objective);}
+  if(o.type==='hold'){holdLeft=o.seconds;waveAt=o.seconds;}
+  if(o.type==='escort'){const n=choices.tactical_choice==='secure_wy_data'?1:mission.civilians??3;civilians.length=0;for(let i=0;i<n;i++){const c=nav.center(nav.snap(p.x+(i%3-1)*1.1,p.z+1.2+Math.floor(i/3)));civilians.push({id:'c'+i,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:Math.PI,hp:70,follow:false,moving:0,look:i,safe:false});}}
+  emit('objective',{index:objective});
+ }
+ function finishObjective(value=null){
+  const o=current();if(!o)return;
+  if(o.type==='choice')choices[o.stage]=value;
+  emit('done',{stage:o.stage,kind:o.type});if(o.id==='su_loader')player.loader=true;
+  // Fiorina 161: molten lead, then cold water. The only thing on the planet that kills it.
+  if(o.id==='fi_sprinkler')for(const e of enemies)if(e.stalker&&e.hp>0){e.hp=0;e.hidden=false;e.diedAt=time;const q=nav.center(nav.snap(site.points[objective].x+2,site.points[objective].z));e.x=q.x;e.z=q.z;emit('kill',{kind:e.kind,x:e.x,z:e.z,by:'lead'});}
+  objective++;beginObjective();emit('checkpoint');
+ }
+ function hurtPlayer(amount,kind='laceration',from=null){
+  if(status!=='active'||player.down>0)return;
+  if(player.vehicle){vehicle.hp-=amount*.5;if(vehicle.hp<=0){vehicle.hp=0;player.vehicle=false;emit('vehicleLost');}return;}
+  let a=amount*(difficulty>1?1.25:difficulty<1?.7:1);if(player.loader)a*=.35;
+  const absorbed=Math.min(player.armor,a*.4);player.armor-=absorbed;a-=absorbed;player.health-=a;
+  if(a>=5)med.applyZoneTrauma(ANATOMICAL_ZONES_6[Math.floor(r()*6)],kind,Math.min(30,a*.45));
+  emit('hurt',{amount:a,from:from?{x:from.x,z:from.z}:null});
+  if(player.health<=0){player.health=0;player.latched=null;
+   if(mates.some(m=>m.hp>0&&!m.down)&&player.revives<2){player.down=6;player.revives++;emit('down');}
+   else{status='failed';fail='killed';emit('failed',{reason:'killed'});}}
+ }
+ function hurtMate(m,amount){if(m.down||m.hp<=0)return;m.hp-=amount;if(m.hp<=0){m.hp=0;m.down=1;emit('mateDown',{id:m.id});}}
+ function hitEnemy(e,damage,by='player',kind='ballistic'){
+  if(e.hp<=0||e.hidden)return;const p=ENEMIES[e.kind];e.awake=true;e.hurtAt=time;
+  if(e.stalker){e.fled+=damage;if(kind==='fire')e.fled+=damage*2;if(e.fled>90){e.fled=0;e.hidden=true;e.vent=22+r()*16;emit('fled',{x:e.x,z:e.z});}return;}
+  if(p.family==='unit'){e.ai=stepEnemyUnit(e.ai,.05,{visibleTarget:true,incomingDamage:damage,damageKind:kind==='fire'?'thermal':'ballistic',outnumbered:mates.length>1});e.hp-=damage*(kind==='fire'?1:1-e.ai.ballisticArmor);
+   if(e.ai.mode==='retreat_surrender'&&p.ranged&&!p.cloak&&e.hp>0&&!e.surrendered&&r()<.35){e.surrendered=true;emit('surrender',{id:e.id});}}
+  else e.hp-=damage*(kind==='fire'?1.3:1);
+  if(p.cloak)e.cloak=0;
+  if(e.hp<=0){e.hp=0;e.diedAt=time;if(by==='player')player.kills++;emit('kill',{kind:e.kind,x:e.x,z:e.z,by});
+   if(p.acid){pools.push({x:e.x,z:e.z,r:.9*p.acid,until:time+9});if(dist(e,player)<1.5*p.acid+.6&&!player.vehicle)hurtPlayer(9*p.acid,'acid_burn',e);}
+  }
+ }
+ function fire(){
+  const id=gun.state.activeWeapon,[delay,range,spread]=FIRE[id];player.cooldown=delay;
+  const shot=gun.fireActiveWeapon(1);if(!shot.ok){emit('empty');player.cooldown=.3;reload();return;}
+  player.shots++;const aim=(player.crouch?.6:1)*(player.moving>.5?1.7:1)/Math.max(.4,med.state.penalties.aimFactor),s=spread*aim+player.recoil*.012;
+  const yaw=player.yaw+(r()-.5)*2*s,pitch=player.pitch+(r()-.5)*2*s,cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp],o=[player.x,player.y+(player.crouch?1.05:1.6),player.z];
+  makeNoise(player.x,player.z,id==='m240_incinerator'?22:45,true);player.recoil=Math.min(1.6,player.recoil+(id==='m37a2_shotgun'?1:.16));
+  const wall=rayDistance(site,o,dir,range);let end=wall,hit=null;
+  if(id==='m240_incinerator'){for(const e of enemies){if(e.hp<=0||e.hidden)continue;const d=dist(e,player);if(d<Math.min(range,wall+1)&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<.32&&sees(player,e)){hitEnemy(e,shot.damage*.42,'player','fire');hit=e;}}}
+  else{let best=wall;for(const e of enemies){if(e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rad=.28+h*.13+(id==='m56_smartgun'?.35:0);
+    const rx=e.x-o[0],rz=e.z-o[2],ry=(e.y+h*.55)-o[1],t=rx*dir[0]+ry*dir[1]+rz*dir[2];if(t<0||t>best)continue;
+    const dx=rx-dir[0]*t,dy=Math.max(0,Math.abs(ry-dir[1]*t)-h*.45),dz=rz-dir[2]*t;if(dx*dx+dy*dy+dz*dz<rad*rad){best=t;hit=e;}}
+   if(hit){end=best;const falloff=id==='m37a2_shotgun'?clamp(1.5-best/14,.35,1.4):1;hitEnemy(hit,shot.damage*falloff,'player');}}
+  if(hit)player.hits++;
+  emit('shot',{weapon:id,end:[o[0]+dir[0]*end,o[1]+dir[1]*end,o[2]+dir[2]*end],hit:Boolean(hit),wall:!hit&&end<range});
+ }
+ function reload(){if(player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=USCM_ARSENAL_1TO1[w].magCapacity||!(s.reserve[w]>0))return;player.reloading=w==='m37a2_shotgun'?2.6:2.1;emit('reload');}
+ function blast(x,z,radius,damage){makeNoise(x,z,60,true);for(const e of enemies)if(e.hp>0&&!e.hidden){const d=Math.hypot(e.x-x,e.z-z);if(d<radius)hitEnemy(e,damage*(1-d/radius*.7),'player','blast');}
+  if(Math.hypot(player.x-x,player.z-z)<radius*.7)hurtPlayer(damage*.25,'blunt',{x,z});emit('blast',{x,z,radius});}
+
+ const fields=new Map();
+ function fieldTo(key,x,z){const f=fields.get(key);if(f&&time-f.t<.45&&Math.hypot(f.x-x,f.z-z)<3)return f.f;const n={t:time,x,z,f:nav.field(x,z)};fields.set(key,n);if(fields.size>24)fields.delete(fields.keys().next().value);return n.f;}
+ function walk(o,key,x,z,speed,dt,radius=.36){
+  const d=Math.hypot(x-o.x,z-o.z);if(d<.25){o.moving=0;return true;}
+  let v;if(d<3.5&&clearLine(site,o,{x,z},{y0:.6,y1:.6}))v={x:(x-o.x)/d,z:(z-o.z)/d};else v=nav.toward(fieldTo(key,x,z),o.x,o.z);
+  if(!v||(!v.x&&!v.z)){o.moving=0;return v!==null&&v.left===0;}
+  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);
+  o.pace=Math.hypot(o.x-bx,o.z-bz)/dt;o.moving=o.pace/Math.max(.1,speed);o.yaw+=wrap(Math.atan2(v.x,v.z)-o.yaw)*Math.min(1,dt*9);o.y=site.zeroG?o.y:floor(o.x,o.z);return false;
+ }
+ const targets=()=>[...(player.down>0?[]:[player]),...mates.filter(m=>m.hp>0&&!m.down),...civilians.filter(c=>c.hp>0&&c.follow&&!c.safe)];
+ function strike(e,t,p){
+  e.attack=.45;e.cool=p.latch?2:p.ranged?.9+r()*.7:1.05;
+  if(p.latch){if(t===player&&!player.latched&&!player.vehicle&&!player.loader&&player.down<=0){player.latched={left:5,need:7,id:e.id};e.hidden=true;emit('latched');}else if(t!==player){hurtAny(t,30);}return;}
+  if(p.ranged){const d=dist(e,t);emit('enemyShot',{from:[e.x,e.y+1.4,e.z],to:[t.x,(t.y??0)+1.1,t.z]});const chance=clamp(.72-d*.018-(t.crouch?.18:0)-(t.moving>.6?.12:0),.12,.8);if(r()<chance)hurtAny(t,p.damage*(1+r()*.4),e);return;}
+  hurtAny(t,p.damage*(.85+r()*.3),e);
+ }
+ function hurtAny(t,a,from=null){if(t===player)hurtPlayer(a,'laceration',from);else if(t.look!==undefined){t.hp-=a;if(t.hp<=0){t.hp=0;civiliansLost++;emit('civilianLost');}}else hurtMate(t,a);}
+ function stepEnemy(e,dt){
+  const p=ENEMIES[e.kind];e.cool-=dt;e.attack=Math.max(0,e.attack-dt);e.think-=dt;
+  if(e.surrendered){e.moving=0;return;}
+  if(e.hidden){if(player.latched?.id===e.id)return;e.vent-=dt;if(e.vent<=0){
+    // Comes out of a vent near its prey, never in plain sight.
+    const list=site.vents.length?site.vents:site.spots,c=list.map(v=>({v,d:Math.hypot(v.x-player.x,v.z-player.z)})).filter(o=>o.d>7&&!sees(player,{x:o.v.x,z:o.v.z,y:0})).sort((a,b)=>a.d-b.d)[Math.floor(r()*3)]?.v;
+    if(c){const q=nav.center(nav.snap(c.x,c.z));e.x=q.x;e.z=q.z;e.hidden=false;e.fled=0;e.stay=16+r()*12;emit('vent',{x:e.x,z:e.z});}else e.vent=3;}return;}
+  if(e.stalker&&!mission.boss){e.stay=(e.stay??18)-dt;if(e.stay<=0&&e.ai.mode!=='ambush_strike'){e.hidden=true;e.vent=18+r()*16;emit('ventIn',{x:e.x,z:e.z});return;}}
+  let t=null,td=1e9;for(const q of targets()){const d=dist(e,q)*(q===player?1:1.15);if(d<td){td=d;t=q;}}
+  if(e.think<=0){e.think=.22+r()*.08;
+   const range=(player.crouch?.55:1)*(player.torch||site.env==='surface'?1:.7)*(e.stalker?17:24);
+   e.visible=Boolean(t)&&td<range&&sees(e,t)&&(e.awake||td<7||Math.abs(wrap(Math.atan2(t.x-e.x,t.z-e.z)-e.yaw))<1.5);
+   const heard=noise&&time<noise.until&&Math.hypot(noise.x-e.x,noise.z-e.z)<noise.range?[noise.x,0,noise.z]:null;
+   if(e.visible||heard)e.awake=true;
+   const flare=flares.find(f=>f.until>time&&Math.hypot(f.x-e.x,f.z-e.z)<14);
+   if(p.family==='xeno')e.ai=stepAdaptiveXenomorph(e.ai,.25,{visibleTarget:e.visible?[t.x,0,t.z]:null,audibleTarget:heard??(flare&&!e.visible?[flare.x,0,flare.z]:null),nearTarget:td<4,flamethrowerActive:gun.state.activeWeapon==='m240_incinerator'&&player.firing&&td<9,flareThrown:Boolean(flare),
+     turretDetected:turrets.some(q=>q.rounds>0&&Math.hypot(q.x-e.x,q.z-e.z)<14),underHeavyFire:time-(e.hurtAt??-9)<.6,alliesNearby:enemies.filter(o=>o!==e&&o.hp>0&&!o.hidden&&Math.hypot(o.x-e.x,o.z-e.z)<12).length,ventAvailable:site.vents.length>0});
+   else{e.ai={...stepEnemyUnit(e.ai,.25,{visibleTarget:e.visible,coverAvailable:true}),hp:Math.max(1,e.hp)};if(e.visible||heard)e.memory={x:(heard?.[0]??t.x),z:(heard?.[2]??t.z),until:time+14};}
+  }
+  if(p.cloak)e.cloak=clamp(e.cloak+(td<5?-dt*1.5:dt*.4),0,1);
+  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}
+  if(e.attack>.2&&!p.ranged){e.moving=0;return;}
+  const xeno=p.family==='xeno',mode=e.ai.mode,sp=p.speed*(e.awake?1:.28);
+  if(e.fear>time){const s=site.spots.reduce((a,b)=>Math.hypot(b.x-player.x,b.z-player.z)>Math.hypot(a.x-player.x,a.z-player.z)?b:a);walk(e,'far'+Math.round(s.x)+','+Math.round(s.z),s.x,s.z,sp,dt);return;}
+  if(xeno&&/flee|retreat/.test(mode)&&td<12&&!e.stalker){e.fear=time+1.6;return;}
+  if(xeno&&e.stalker&&/flee/.test(mode)){e.hidden=true;e.vent=20+r()*14;emit('fled',{x:e.x,z:e.z});return;}
+  if(e.visible&&t){
+   if(p.ranged){const want=xeno?1:mode==='take_cover'?14:10;if(td>want+3)walk(e,t===player?'player':t.id,t.x,t.z,sp,dt);else if(td<5){const a=Math.atan2(e.x-t.x,e.z-t.z);slide(e,Math.sin(a)*sp*.7*dt,Math.cos(a)*sp*.7*dt);e.moving=.7;e.pace=sp*.7;e.yaw=a+Math.PI;}else{e.moving=0;e.yaw+=wrap(Math.atan2(t.x-e.x,t.z-e.z)-e.yaw)*Math.min(1,dt*8);}}
+   else if(td>p.reach*.75){const side=mode==='flank'&&td>5?Math.sin(time*1.3+e.think*40+Number(e.id.slice(1))*2)*2.4:0,a=Math.atan2(t.x-e.x,t.z-e.z)+Math.PI/2;walk(e,(t===player?'player':t.id)+(side?e.id:''),t.x+Math.sin(a)*side,t.z+Math.cos(a)*side,sp*(p.latch&&td<4?1.4:1),dt,e.kind==='queen'?.7:.36);}
+   else{e.moving=0;e.yaw+=wrap(Math.atan2(t.x-e.x,t.z-e.z)-e.yaw)*Math.min(1,dt*10);}
+   return;
+  }
+  const mem=xeno?(e.ai.memory?{x:e.ai.memory[0],z:e.ai.memory[2]}:null):(e.memory?.until>time?e.memory:null);
+  if(mem&&!walk(e,'m'+Math.round(mem.x)+','+Math.round(mem.z),mem.x,mem.z,sp*.8,dt))return;
+  if(e.tag&&e.tag.startsWith('obj')&&e.awake){walk(e,'player',player.x,player.z,sp*.75,dt);return;}
+  if(!e.goal||e.goalAt<time){const s=site.spots[Math.floor(r()*site.spots.length)];e.goal=s?{x:s.x+(r()-.5)*3,z:s.z+(r()-.5)*3}:null;e.goalAt=time+9+r()*9;}
+  if(e.goal&&walk(e,'g'+Math.round(e.goal.x)+','+Math.round(e.goal.z),e.goal.x,e.goal.z,p.speed*.28,dt))e.goalAt=Math.min(e.goalAt,time+3);
+ }
+ function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}
+  if(!best)return null;o.yaw=Math.atan2(best.x-o.x,best.z-o.z);emit('allyShot',{from:[o.x,(o.y??0)+1.35,o.z],to:[best.x,best.y+ENEMIES[best.kind].height*.55,best.z]});if(r()<chance)hitEnemy(best,damage,by);return best;}
+ function stepMate(m,i,dt){
+  m.cool-=dt;m.firing=Math.max(0,m.firing-dt);
+  if(m.down){m.moving=0;if(dist(m,player)<1.8&&player.usingFree){m.revive=(m.revive??0)+dt;if(m.revive>2.5){m.down=0;m.hp=55;m.revive=0;emit('mateUp',{id:m.id});}}else m.revive=0;return;}
+  if(m.cool<=0){const hit=shootFrom(m,26,m.id==='zielinski'?15:13,m.synthetic?.72:.56,m.id);if(hit){m.cool=.16;m.burst=(m.burst??0)+1;m.firing=.12;if(m.burst>4){m.burst=0;m.cool=.75;}makeNoise(m.x,m.z,30,true);}else m.cool=.3;}
+  let g;if(player.vehicle){m.x=vehicle.x;m.z=vehicle.z;m.moving=0;m.aboard=true;return;}m.aboard=false;
+  if(order==='follow'){const a=player.yaw+Math.PI+(i-1)*.75,k=2.4+(i%2)*.8;g={x:player.x+Math.sin(a)*k,z:player.z+Math.cos(a)*k,key:'player',slack:1.2};if(dist(m,player)<3.4&&player.moving<.2)g=null;}
+  else if(orderPoint)g={x:orderPoint.x+(i-1)*1.4,z:orderPoint.z,key:'order',slack:.8};
+  if(g&&Math.hypot(g.x-m.x,g.z-m.z)>g.slack){const d=dist(m,player);walk(m,g.key,g.x,g.z,order==='follow'&&d>7?5.4:3.4,dt);}else m.moving=0;
+  if(site.zeroG)m.y+=((player.y)-m.y)*Math.min(1,dt);
+ }
+ function stepCivilian(c,i,dt){
+  if(c.hp<=0||c.safe){c.moving=0;return;}
+  if(!c.follow)return;
+  if(dist(c,site.exit)<4.5){c.safe=true;civiliansSaved++;emit('civilianSafe');return;}
+  const toExit=dist(player,site.exit)<12,g=toExit?site.exit:{x:player.x-Math.sin(player.yaw)*(2.2+i*.8),z:player.z-Math.cos(player.yaw)*(2.2+i*.8)};
+  if(Math.hypot(g.x-c.x,g.z-c.z)>1.1)walk(c,toExit?'exit':'player',g.x,g.z,player.vehicle?9:3.9,dt);else c.moving=0;
+ }
+ function movePlayer(dt,input){
+  player.yaw=Number.isFinite(input.yaw)?input.yaw:player.yaw;player.pitch=clamp(Number.isFinite(input.pitch)?input.pitch:player.pitch,-1.45,1.45);player.crouch=Boolean(input.crouch)&&!player.loader;
+  const f=clamp(input.forward||0,-1,1),s=clamp(input.side||0,-1,1),n=Math.max(1,Math.hypot(f,s)),bx=player.x,bz=player.z;
+  if(player.vehicle){vehicle.speed+=(f*11-vehicle.speed)*Math.min(1,dt*(f?1.1:2));vehicle.yaw+=s*dt*.95*clamp(vehicle.speed/4,-1,1);const o={x:vehicle.x,z:vehicle.z,y:0},hit=slide(o,Math.sin(vehicle.yaw)*vehicle.speed*dt,Math.cos(vehicle.yaw)*vehicle.speed*dt,1.7,2.4);
+   if(hit[0]||hit[2])vehicle.speed*=.4;vehicle.x=o.x;vehicle.z=o.z;player.x=vehicle.x;player.z=vehicle.z;player.y=floor(player.x,player.z);player.moving=Math.abs(vehicle.speed)/6;if(Math.abs(vehicle.speed)>1)makeNoise(player.x,player.z,26);
+   for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.abs(vehicle.speed)>5&&dist(e,vehicle)<2.4)hitEnemy(e,60*dt*8,'player','blast');return;}
+  const st=gun.state,factor=med.state.penalties.moveFactor*st.moveSpeedFactor;
+  let sp=(player.crouch?1.7:input.sprint&&f>0?5.9:3.5)*clamp(factor,.5,1);if(player.loader)sp=2.6;if(site.underwater)sp*=.62;
+  const wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n;
+  // Local frame of marine.mjs: x east, z north, yaw 0 looking north, side positive to the east.
+  if(site.zeroG){const up=(input.jump?1:0)-(input.crouch?1:0);player.crouch=false;player.vx+=(wx*3.6-player.vx)*Math.min(1,dt*1.1);player.vz+=(wz*3.6-player.vz)*Math.min(1,dt*1.1);player.vy+=(up*2-player.vy)*Math.min(1,dt*1.4);player.y=clamp(player.y+player.vy*dt,0,site.height-1.9);const b=slide(player,player.vx*dt,player.vz*dt,.4,1.7);if(b[0])player.vx*=-.2;if(b[2])player.vz*=-.2;}
+  else{const k=Math.min(1,dt*(player.grounded?11:2.5));player.vx+=(wx*sp-player.vx)*k;player.vz+=(wz*sp-player.vz)*k;if(player.latched){player.vx*=.6;player.vz*=.6;}
+   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?.6:.36,player.crouch?1.1:1.75);const g=floor(player.x,player.z);
+   if(input.jump&&player.grounded&&!player.loader&&!player.crouch){player.vy=4.3;player.grounded=false;}
+   player.vy-=(site.underwater?3:9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
+  const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;
+  if(v>.4)makeNoise(player.x,player.z,player.crouch?1.8:v>4.4?15:6.5);
+ }
+ function interact(dt,input){
+  const o=current(),p=pointOf(objective);player.usingFree=false;player.prompt=null;player.useNeed=0;
+  const want=Boolean(input.use),d=dist(player,p);
+  if(player.latched){player.prompt='latched';if(input.usePressed)player.latched.need--;player.latched.left-=dt;if(mates.some(m=>!m.down&&dist(m,player)<3.5))player.latched.left+=dt*.5,player.latched.need-=dt*1.2;
+   if(player.latched.need<=0){const e=enemies.find(q=>q.id===player.latched.id);if(e){e.hidden=false;e.cool=2.4;hitEnemy(e,20);}player.latched=null;emit('freed');}
+   else if(player.latched.left<=0){player.latched=null;status='failed';fail='latched';emit('failed',{reason:'latched'});}return;}
+  if(o&&['use','take','scan','weld','choice'].includes(o.type)&&d<2.3&&!player.vehicle){
+   player.prompt=o.type;player.useNeed=USE_SECONDS[o.type];
+   if(want){player.use+=dt;if(o.type==='weld')makeNoise(player.x,player.z,14);if(player.use>=USE_SECONDS[o.type]){player.use=0;if(o.type==='choice'){if(!player.choosing){player.choosing=true;emit('choice',{stage:o.stage,options:o.options});}}else finishObjective();}}else player.use=Math.max(0,player.use-dt*2);return;}
+  if(o?.type==='escort'&&!joined&&d<4.5){player.prompt='join';if(want){joined=true;civilians.forEach(c=>c.follow=true);emit('joined');}return;}
+  const m=mates.find(q=>q.down&&dist(q,player)<1.8);if(m){player.prompt='revive';if(want)player.usingFree=true;return;}
+  if(vehicle&&vehicle.hp>0&&(player.vehicle||dist(player,vehicle)<4)){player.prompt=player.vehicle?'leave':'board';if(input.usePressed){if(player.vehicle){player.vehicle=false;const c=nav.center(nav.snap(vehicle.x+Math.cos(vehicle.yaw)*2.8,vehicle.z-Math.sin(vehicle.yaw)*2.8));player.x=c.x;player.z=c.z;mates.forEach((q,i)=>{const k=nav.center(nav.snap(c.x+(i-1),c.z-1.4));q.x=k.x;q.z=k.z;});vehicle.speed=0;}else{player.vehicle=true;player.x=vehicle.x;player.z=vehicle.z;}emit('vehicle',{on:player.vehicle});}return;}
+  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});player.medkits=3;player.armor=100;emit('supply');}return;}}
+  const door=site.doors.find(q=>Math.hypot(q.x-player.x,q.z-player.z)<1.9);
+  if(door&&!mission.archiveNoWeld){player.prompt=door.welded?'cut':'weldDoor';player.useNeed=2.6;if(want){player.use+=dt;makeNoise(player.x,player.z,12);gun.drainTacticalBattery('welder',dt*4);if(player.use>=2.6){player.use=0;door.welded=!door.welded;door.open=0;nav.setDoor(door,door.welded);fields.clear();emit('door',{id:door.id,welded:door.welded});}}else player.use=0;return;}
+  player.use=0;
+ }
+ function stepObjective(dt){
+  const o=current();
+  if(!o){if(dist(player,site.exit)<(player.vehicle?6:3.4)){status='complete';emit('complete');}return;}
+  if(o.type==='clear'){if(!enemies.some(e=>e.tag==='obj'+objective&&e.hp>0&&!e.surrendered&&!e.stalker))finishObjective();return;}
+  if(o.type==='hold'){const p=site.points[objective];if(dist(player,p)<9.5){player.holding=true;holdLeft-=dt;if(holdLeft<=waveAt&&holdLeft>4){waveAt-=o.seconds/2.4;spawnGroup(o.enemy,o.wave,p,'wave');if(mission.boss&&holdLeft<o.seconds*.4&&!enemies.some(e=>e.kind===mission.boss))spawnGroup(mission.boss,1,p,'wave');}if(holdLeft<=0)finishObjective();}else player.holding=false;return;}
+  if(o.type==='escort'&&joined&&civilians.every(c=>c.safe||c.hp<=0))finishObjective();
+ }
+ function exposure(dt){
+  const sheltered=player.vehicle||(site.indoor&&!site.zeroG&&!site.underwater)||site.points.some(p=>Math.hypot(p.x-player.x,p.z-player.z)<8)||dist(player,site.exit)<9;
+  const k=mission.hazardIntensity??0;
+  if(site.zeroG||site.underwater){const refill=dist(player,site.exit)<6||site.points.some(p=>Math.hypot(p.x-player.x,p.z-player.z)<4);player.oxygen=clamp(player.oxygen+dt*(refill?9:-.42*(input_sprint?1.4:1)),0,100);if(player.oxygen<=0)hurtPlayer(dt*7,'blunt');}
+  else if(!site.indoor&&k>.2&&mission.hazard!=='clear'){player.suit=clamp(player.suit+dt*(sheltered?8:-k*1.1),0,100);if(player.suit<=0)hurtPlayer(dt*4,'blunt');}
+ }
+ let input_sprint=false;
+ beginObjective();
+ return {
+  mission,site,nav,player,enemies,mates,civilians,pools,flares,turrets,vehicle,arsenal:gun,medical:med,armed,allowed,
+  get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},
+  get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current();if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
+  get holdLeft(){return holdLeft;},get joined(){return joined;},
+  drain(){return events.splice(0);},
+  choose(value){const o=current();if(o?.type!=='choice'||!o.options.some(q=>q[0]===value))return false;player.choosing=false;finishObjective(value);return true;},
+  command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
+  equip(id){if(!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;emit('equip',{id});return true;},
+  step(dt,input={}){
+   if(!Number.isFinite(dt)||dt<=0||dt>.05)throw Error('Invalid field step');
+   if(status!=='active'||player.choosing)return;
+   time+=dt;input_sprint=Boolean(input.sprint);
+   player.cooldown=Math.max(0,player.cooldown-dt);player.recoil=Math.max(0,player.recoil-dt*4);
+   if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){gun.reloadActiveWeapon();emit('reloaded');}}
+   if(player.down>0){player.down-=dt;if(player.down<=0){player.health=40;player.down=0;emit('revived');}}
+   else{
+    movePlayer(dt,input);interact(dt,input);
+    player.firing=false;
+    if(input.fire&&!player.latched){
+     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}
+     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&dist(e,player)<3.6&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1)hitEnemy(e,130,'player','blast');}}
+     else if(armed&&player.reloading<=0){player.firing=true;if(player.cooldown<=0)fire();}
+    }
+    if(input.reload)reload();
+    if(input.grenade&&armed&&!player.vehicle&&player.cooldown<=0){const g=gun.fireUnderbarrelGrenade();if(g.ok){player.cooldown=.7;const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)],L=rayDistance(site,[player.x,player.y+1.5,player.z],dir,28)-.4;blast(player.x+dir[0]*L,player.z+dir[2]*L,5.5,g.blastDamage);}}
+    if(input.flare){const g=gun.throwFlare();if(g.ok){const L=Math.min(9,rayDistance(site,[player.x,player.y+1.5,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],9)-.4);flares.push({x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,until:time+60});emit('flare');}}
+    if(input.heal&&player.medkits>0&&player.health<100){player.medkits--;player.health=Math.min(100,player.health+45);for(const z of ANATOMICAL_ZONES_6)if(med.state.zones[z].bleeding){med.runFieldDressing(z);}emit('heal');}
+    if(input.turret&&player.turrets>0&&armed){player.turrets--;const L=Math.min(2,rayDistance(site,[player.x,player.y+1,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],3)-.5);turrets.push({id:'t'+time,x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,y:player.y,yaw:player.yaw,rounds:500,cool:0,firing:0});emit('turret');}
+    if(input.torch)player.torch=!player.torch;
+   }
+   for(const d of site.doors){const want=!d.welded&&(Math.hypot(d.x-player.x,d.z-player.z)<3||mates.some(m=>Math.hypot(d.x-m.x,d.z-m.z)<2.2)||enemies.some(e=>e.hp>0&&!e.hidden&&Math.hypot(d.x-e.x,d.z-e.z)<1.8)||civilians.some(c=>c.follow&&Math.hypot(d.x-c.x,d.z-c.z)<2.2));const was=d.open;d.open=clamp(d.open+(want?dt*3.2:-dt*2),0,1);if(want&&was===0)emit('slide',{x:d.x,z:d.z});}
+   for(const e of enemies)if(e.hp>0)stepEnemy(e,dt);
+   mates.forEach((m,i)=>stepMate(m,i,dt));civilians.forEach((c,i)=>stepCivilian(c,i,dt));
+   for(const t of turrets){t.cool-=dt;t.firing=Math.max(0,t.firing-dt);if(t.rounds>0&&t.cool<=0){const e=shootFrom(t,22,16,.7,'turret');t.cool=e?.09:.3;if(e){t.rounds--;t.firing=.1;}}}
+   for(let i=pools.length;i--;){const p=pools[i];if(p.until<time)pools.splice(i,1);else if(!player.vehicle&&Math.hypot(p.x-player.x,p.z-player.z)<p.r&&player.y-floor(player.x,player.z)<.3){p.tick=(p.tick??0)-dt;if(p.tick<=0){p.tick=.6;hurtPlayer(4,'acid_burn');}}}
+   for(let i=enemies.length;i--;)if(enemies[i].hp<=0&&time-enemies[i].diedAt>40)enemies.splice(i,1);
+   if(player.moving>1.1&&!site.zeroG)ambient+=dt;
+   const threat=enemies.some(e=>e.visible)?.9:enemies.some(e=>e.awake&&!e.hidden)?.45:.1;
+   med.stepVitals(dt,{threatStress:threat,bleedRate:.12});
+   exposure(dt);if(status==='active')stepObjective(dt);
+  },
+  // What an M314 reports: movement, not life.
+  tracker(range=30){return [...enemies.filter(e=>e.hp>0&&(e.moving>.08||e.hidden&&e.vent<6)),...mates.filter(m=>m.moving>.3),...civilians.filter(c=>c.moving>.3)].map(e=>({x:e.x-player.x,z:e.z-player.z,d:dist(e,player),friend:!e.ai})).filter(b=>b.d<range);},
+  result(){return {missionId:mission.id,ok:status==='complete',reason:fail,seconds:Math.round(time),kills:player.kills,shots:player.shots,hits:player.hits,civiliansSaved,civiliansLost,choices:{...choices},
+   squadHurt:mates.filter(m=>m.down).map(m=>m.id),health:Math.round(player.health),arsenal:gun.checkpoint(),medical:med.checkpoint()};},
+  checkpoint(){return {version:1,missionId:mission.id,seed,objective,time,health:player.health,armor:player.armor,medkits:player.medkits,kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,
+   squad:Object.fromEntries(mates.map(m=>[m.id,m.hp||40])),arsenal:gun.checkpoint(),medical:med.checkpoint()};}
+ };
+}

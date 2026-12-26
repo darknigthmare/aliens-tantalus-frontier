@@ -1,0 +1,211 @@
+// V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
+// axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
+import {box} from '../core/collision.mjs';
+import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
+
+export const CELL=10;
+export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);
+ return()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296;};}
+const pick=(r,a)=>a[Math.floor(r()*a.length)%a.length];
+
+const ROOM_KINDS={
+ colony:['admin','habitat','mess','services','lab','storage','generator'],station:['ward','control','storage','quarters','services','lab'],
+ ship:['bridge','cryo','storage','engine','mess','services'],hive:['nest','nest','generator','services'],
+ ruin:['gallery','gallery','urns','orrery'],forge:['furnace','furnace','storage','quarters','services']
+};
+// Corner props never stand in front of a door: doors open at the middle of each wall.
+const ROOM_PROPS={
+ admin:['desk','locker','crt','crate'],habitat:['bunk','bunk','locker','table'],mess:['table','table','locker','counter'],services:['pipes','breaker','crate','locker'],
+ lab:['tank','medbed','crt','tank'],storage:['crate','crate','barrel','crate'],generator:['generator','pipes','breaker','barrel'],ward:['medbed','medbed','locker','crt'],
+ control:['desk','crt','crt','locker'],quarters:['bunk','bunk','locker','crate'],bridge:['desk','crt','crt','desk'],cryo:['cryo','cryo','cryo','crt'],
+ engine:['generator','pipes','pipes','breaker'],nest:['egg','egg','resin','resin'],gallery:['column','column','column','column'],urns:['urn','urn','urn','urn'],orrery:['column','urn','column','urn'],
+ furnace:['crucible','pipes','barrel','pipes'],pad:['crate','barrel','crate','light']
+};
+const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[1.8,.8,1],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
+ tank:[1.1,2.4,1.1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
+ light:[.5,3,.5],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
+export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
+
+export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],seed='site'}){
+ const r=rng(seed),byCell=new Map(rooms.map(m=>[m.gx+','+m.gz,m]));
+ const boxes=[],doors=[],props=[],lamps=[],vents=[],half=CELL/2,T=.2;
+ for(const m of rooms){m.x=m.gx*CELL;m.z=m.gz*CELL;m.open=openRooms.includes(m.id);}
+ const linked=new Map(links.map(l=>[[l.a,l.b].sort().join('|'),l]));
+ const wall=(x0,z0,x1,z1,y0,y1,mat='wall')=>boxes.push({...box('w'+boxes.length,[x0,y0,z0],[x1,y1,z1]),mat});
+ for(const m of rooms){
+  for(const [dx,dz] of [[1,0],[0,1],[-1,0],[0,-1]]){
+   const n=byCell.get((m.gx+dx)+','+(m.gz+dz));
+   if(n&&(dx<0||dz<0))continue;
+   const link=n&&linked.get([m.id,n.id].sort().join('|')),mat=m.open&&(!n||n.open)?'fence':'wall';
+   const gap=link?(link.wide?7:2.4):0,H=mat==='fence'?2.4:height;
+   if(dx){const x=m.x+dx*half;
+    if(!link)wall(x-T,m.z-half-T,x+T,m.z+half+T,0,H,mat);
+    else{wall(x-T,m.z-half-T,x+T,m.z-gap/2,0,H,mat);wall(x-T,m.z+gap/2,x+T,m.z+half+T,0,H,mat);if(!link.wide)wall(x-T,m.z-gap/2,x+T,m.z+gap/2,2.5,H,'lintel');}
+    if(link&&!link.wide)doors.push({id:'d'+doors.length,x,z:m.z,axis:'x',width:gap,a:m.id,b:n.id,open:0,welded:false});
+   }else{const z=m.z+dz*half;
+    if(!link)wall(m.x-half-T,z-T,m.x+half+T,z+T,0,H,mat);
+    else{wall(m.x-half-T,z-T,m.x-gap/2,z+T,0,H,mat);wall(m.x+gap/2,z-T,m.x+half+T,z+T,0,H,mat);if(!link.wide)wall(m.x-gap/2,z-T,m.x+gap/2,z+T,2.5,H,'lintel');}
+    if(link&&!link.wide)doors.push({id:'d'+doors.length,x:m.x,z,axis:'z',width:gap,a:m.id,b:n.id,open:0,welded:false});
+   }
+  }
+  const kit=m.props??ROOM_PROPS[m.kind]??['crate'];
+  [[-1,-1],[1,1],[1,-1],[-1,1]].forEach(([sx,sz],i)=>{const k=kit[i];if(!k)return;const [w,h,d]=propSize(k);
+   const px=m.x+sx*(half-T-w/2-.25),pz=m.z+sz*(half-T-d/2-.25);
+   props.push({kind:k,x:px,y:0,z:pz,yaw:sz>0?Math.PI:0,room:m.id});
+   boxes.push({id:'p'+boxes.length,min:[px-w/2,0,pz-d/2],max:[px+w/2,h,pz+d/2],mat:'prop'});});
+  lamps.push({x:m.x,y:height-.25,z:m.z,room:m.id,flicker:r()<.22,outdoor:m.open});
+  if(!m.open&&m.vent!==false)vents.push({x:m.x+(r()<.5?-2.6:2.6),z:m.z+(r()<.5?-2.6:2.6),room:m.id});
+ }
+ const xs=rooms.map(m=>m.x),zs=rooms.map(m=>m.z),s=rooms.find(m=>m.id===start);
+ return {id,env,indoor:true,height,rooms,links,boxes,doors,props,lamps,vents,
+  bounds:{minX:Math.min(...xs)-half,maxX:Math.max(...xs)+half,minZ:Math.min(...zs)-half,maxZ:Math.max(...zs)+half},
+  spawn:{x:s.x,z:s.z-1.5},exit:{x:s.x,z:s.z-2.2},ground:()=>0,navStep:1};
+}
+
+function roomDepths(rooms,links,start){
+ const d=new Map([[start,0]]),q=[start];
+ while(q.length){const a=q.shift();for(const l of links){const b=l.a===a?l.b:l.b===a?l.a:null;if(b!==null&&!d.has(b)){d.set(b,d.get(a)+1);q.push(b);}}}
+ return d;
+}
+function missionInterior(m,seed){
+ const r=rng(m.id+':'+seed),kinds=ROOM_KINDS[m.env]??ROOM_KINDS.colony;
+ const total=Math.min(22,Math.max(12,m.objectives.length*3+4)),rooms=[{id:'pad',gx:0,gz:0,kind:'pad',vent:false}],links=[];
+ const used=new Map([['0,0',rooms[0]]]);
+ const add=(from,gx,gz)=>{const n={id:'r'+rooms.length,gx,gz,kind:kinds[(rooms.length-1)%kinds.length]};rooms.push(n);used.set(gx+','+gz,n);links.push({a:from.id,b:n.id});return n;};
+ add(rooms[0],0,1);
+ for(let guard=0;rooms.length<total&&guard<900;guard++){
+  // Growing mostly from recent rooms keeps a route to follow; the remaining draws open side branches.
+  const from=r()<.62?rooms[rooms.length-1]:rooms[1+Math.floor(r()*(rooms.length-1))];
+  if(from.id==='pad')continue;
+  const [dx,dz]=pick(r,[[1,0],[-1,0],[0,1],[0,1]]),x=from.gx+dx,z=from.gz+dz;
+  if(z<1||Math.abs(x)>4||used.has(x+','+z))continue;add(from,x,z);
+ }
+ // Loops: no dead end should decide a chase.
+ for(const a of rooms)for(const [dx,dz] of [[1,0],[0,1]]){const b=used.get((a.gx+dx)+','+(a.gz+dz));
+  if(!b||a.id==='pad'||b.id==='pad'||links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))continue;
+  if(r()<.55)links.push({a:a.id,b:b.id,wide:r()<.25});}
+ const outside=['colony','hive','ruin','forge'].includes(m.env);
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});
+ const depth=roomDepths(rooms,links,'pad'),order=rooms.slice(1).sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
+ site.points=m.objectives.map((o,i)=>{const rm=order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
+  return {x:rm.x+(i%2?1.4:-1.4),z:rm.z+(i%3-1)*1.2,room:rm.id};});
+ site.spots=order.slice(1).map(rm=>({x:rm.x,z:rm.z,room:rm.id,depth:depth.get(rm.id)}));
+ return site;
+}
+
+export function surfaceGround(seed){
+ const r=rng('ground'+seed),w=Array.from({length:5},()=>[r()*.05+.02,r()*.05+.02,r()*6.28,r()*.7+.35]);
+ return(x,z)=>{let h=0;for(const [a,b,p,k] of w)h+=Math.sin(x*a+z*b+p)*k;const d=Math.hypot(x,z+52),flat=Math.min(1,Math.max(0,(d-12)/16));return h*flat;};
+}
+function missionSurface(m,seed){
+ const r=rng(m.id+':'+seed),n=m.objectives.length,boxes=[],props=[],lamps=[],R=74,ground=surfaceGround(m.id+seed),points=[];
+ const a0=r()*.8-.4,dir=r()<.5?1:-1;
+ m.objectives.forEach((o,i)=>{const t=n===1?.5:i/(n-1),a=a0+dir*(t*2.6-1.3),d=26+18*Math.sin(t*Math.PI)+r()*8;points.push({x:Math.sin(a)*d,z:Math.cos(a)*d-6});});
+ const spawn={x:0,z:-52},path=[spawn,...points,spawn];
+ const nearPath=(x,z,k)=>path.some((p,i)=>{if(!i)return false;const q=path[i-1],vx=p.x-q.x,vz=p.z-q.z,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-q.x)*vx+(z-q.z)*vz)/L));return Math.hypot(x-q.x-vx*t,z-q.z-vz*t)<k;});
+ const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
+ for(let i=0,tries=0;i<44&&tries<500;tries++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.hypot(x,z+52)<16||nearPath(x,z,6))continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
+ points.forEach((p,i)=>{const s=i%2?1:-1;solid('shelter',p.x+s*7.5,p.z+3.2,1);solid('crate',p.x-s*3.4,p.z+2.4);solid('barrel',p.x-s*3.6,p.z-2);lamps.push({x:p.x+s*2.6,y:ground(p.x,p.z)+3,z:p.z+2.8,outdoor:true});});
+ solid('crate',-7,-55);solid('light',7,-46);lamps.push({x:7,y:3,z:-46,outdoor:true});
+ for(const [x0,z0,x1,z1] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[x0,-20,z0],max:[x1,30,z1],mat:'bound'});
+ return {id:m.id,env:'surface',indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
+  ground,navStep:2,points,spots:points.map((p,i)=>({x:p.x+(i%2?9:-9),z:p.z+10,depth:i+1}))};
+}
+export function createMissionSite(mission,seed=2179){
+ if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
+ const site=mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
+ return site;
+}
+
+// VESTA-6: four decks, every room a real function of the ship.
+const DECKS={
+ A:{rooms:[['lift',0,0,'corridor',[]],['bridge',0,1,'bridge',['desk','crt','desk','crt']],['ops',1,0,'control',['holo','crt','locker','crt']],['core',-1,0,'control',['breaker','crt','locker','pipes']],['colony',1,1,'control',['desk','crt','crt','locker']]],
+  links:[['lift','bridge'],['lift','ops'],['lift','core'],['ops','colony'],['bridge','colony']],
+  stations:[['bridge-map','bridge',0,2.6],['vesta6-core','core',-2.4,0],['rts-console','colony',0,2.6],['archive-terminal','core',0,2.6],['ops-board','ops',2.4,0]],
+  crew:[['koury','bridge',-2,.6],['deshmukh','ops',.4,1.6]]},
+ B:{rooms:[['lift',0,0,'corridor',[]],['cryo',0,1,'cryo',['cryo','cryo','cryo','cryo']],['infirmary',1,0,'ward',['medbed','crt','locker','medbed']],['mess',-1,0,'mess',['table','table','counter','table']],['quarters',-1,1,'quarters',['bunk','bunk','locker','bunk']]],
+  links:[['lift','cryo'],['lift','infirmary'],['lift','mess'],['mess','quarters'],['cryo','quarters']],
+  stations:[['cryo-bay','cryo',0,2.6],['medpod-marceau','infirmary',2.4,0],['mess-hall','mess',-2.4,0],['quarters-locker','quarters',0,2.4]],
+  crew:[['marceau','infirmary',1.2,1.8],['alden3','cryo',-2.2,.4],['morales','mess',.6,-1.8]]},
+ C:{rooms:[['lift',0,0,'corridor',[]],['armory',-1,0,'storage',['locker','locker','crate','locker']],['briefing',1,0,'control',['table','crt','locker','table']],['hangar',0,1,'hangar',['crate','barrel','crate','loader']],['hangar2',1,1,'hangar',['crate',null,'crate','barrel']],['hangar3',0,2,'hangar',[null,'crate','barrel',null]],['hangar4',1,2,'hangar',['barrel','crate',null,'crate']]],
+  links:[['lift','armory'],['lift','briefing'],['lift','hangar'],['briefing','hangar2'],['hangar','hangar2',1],['hangar','hangar3',1],['hangar2','hangar4',1],['hangar3','hangar4',1]],
+  stations:[['armory-m41a','armory',-2.4,0],['ud4l-hangar','hangar',1.6,3],['power-loader-bay','hangar',-2.8,1.6],['briefing-room','briefing',2.4,0]],
+  crew:[['lindholm','armory',.8,1.8],['zielinski','hangar',2.6,1.2]]},
+ D:{rooms:[['lift',0,0,'corridor',[]],['reactor',0,1,'engine',['generator','generator','pipes','breaker']],['workshop',1,0,'services',['breaker','crate','locker','table']],['eva',-1,0,'services',['locker','locker','pipes','crate']],['quarantine',-1,1,'lab',['tank','medbed','tank','crt']]],
+  links:[['lift','reactor'],['lift','workshop'],['lift','eva'],['eva','quarantine'],['reactor','quarantine']],
+  stations:[['fusion-reactor','reactor',0,2.6],['mensah-workshop','workshop',2.4,0],['eva-airlock','eva',-2.4,0],['quarantine-hold','quarantine',0,2.6]],
+  crew:[['mensah','workshop',.4,1.8]]}
+};
+export const HUB_STATIONS=Object.freeze(Object.fromEntries(Object.entries(DECKS).map(([k,d])=>[k,d.stations.map(s=>s[0])])));
+export function createHubSite(deck){
+ const d=DECKS[deck];if(!d)throw Error('Unknown VESTA-6 deck');
+ const rooms=d.rooms.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props,vent:false})),links=d.links.map(([a,b,wide])=>({a,b,wide:Boolean(wide)}));
+ const site=indoorSite({id:'vesta6-'+deck,env:'vesta6',rooms,links,start:'lift',height:deck==='C'?5.2:3.4,seed:'vesta6'+deck});
+ const at=(room,dx,dz)=>{const m=rooms.find(q=>q.id===room);return{x:m.x+dx,z:m.z+dz,room};};
+ site.deck=deck;for(const l of site.lamps)l.flicker=false;
+ site.stations=[...d.stations.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)})),{id:'lift',...at('lift',0,-3)}];
+ site.crew=d.crew.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)}));
+ site.spawn={...at('lift',0,-1.4)};site.points=[];site.spots=[];return site;
+}
+
+// The very colony built on the console: same instances, same positions, walkable at eye level.
+export function createColonySite(colony,progress={}){
+ const structures=colony.structures.map(s=>({...s,profile:getStructureProfile(s.profileId)}));
+ const xs=structures.flatMap(s=>[s.gx,s.gx+s.profile.cellsW]),zs=structures.flatMap(s=>[s.gz,s.gz+s.profile.cellsD]);
+ const minX=Math.min(-4,...xs)*GRID_UNIT_M-20,maxX=Math.max(6,...xs)*GRID_UNIT_M+20,minZ=Math.min(-4,...zs)*GRID_UNIT_M-24,maxZ=Math.max(6,...zs)*GRID_UNIT_M+20;
+ const boxes=[],buildings=[],lamps=[];
+ for(const s of structures){
+  const pr=progress[s.instanceId]??1,h=buildingHeight(s.profile),x0=s.gx*GRID_UNIT_M+.7,z0=s.gz*GRID_UNIT_M+.7,x1=(s.gx+s.profile.cellsW)*GRID_UNIT_M-.7,z1=(s.gz+s.profile.cellsD)*GRID_UNIT_M-.7;
+  buildings.push({id:s.instanceId,profileId:s.profileId,category:s.profile.category,kit:s.kit,name:s.profile.name,x:(x0+x1)/2,z:(z0+z1)/2,w:x1-x0,d:z1-z0,h,progress:pr});
+  boxes.push({id:s.instanceId,min:[x0,0,z0],max:[x1,Math.max(.6,h*pr),z1],mat:'building'});
+  lamps.push({x:(x0+x1)/2,y:Math.min(4,h)+.4,z:z0-.5,outdoor:true});
+ }
+ for(const [a,b,c,d] of [[minX-1,minZ,minX,maxZ],[maxX,minZ,maxX+1,maxZ],[minX,minZ-1,maxX,minZ],[minX,maxZ,maxX,maxZ+1]])boxes.push({id:'b'+boxes.length,min:[a,-5,b],max:[c,30,d],mat:'bound'});
+ // The way in always starts on clear ground, south of the first row.
+ return {id:colony.id,env:'surface',colony:true,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props:[],lamps,vents:[],buildings,bounds:{minX,maxX,minZ,maxZ},spawn:{x:0,z:minZ+8},exit:{x:0,z:minZ+5},ground:()=>0,navStep:2,points:[],spots:[],stations:[{id:'leave-colony',x:0,z:minZ+5}],crew:[]};
+}
+export function buildingHeight(p){return p.id==='CB-SUP-06'?34:p.id==='CB-DEF-01'?3:p.id==='CB-DEF-04'?11:p.id==='CB-SPA-01'?.4:p.category==='habitat'?4+p.tier*1.4:3.4+p.tier*.9;}
+
+// Navigation raster shared by creatures, squad and tests.
+export function createNav(site,radius=.42){
+ const step=site.navStep,{minX,maxX,minZ,maxZ}=site.bounds,w=Math.round((maxX-minX)/step),h=Math.round((maxZ-minZ)/step),open=new Uint8Array(w*h).fill(1);
+ const mark=(b,v)=>{const x0=Math.max(0,Math.floor((b.min[0]-radius-minX)/step-.5+1e-6)+0),x1=Math.min(w-1,Math.ceil((b.max[0]+radius-minX)/step-.5)),z0=Math.max(0,Math.floor((b.min[2]-radius-minZ)/step-.5)),z1=Math.min(h-1,Math.ceil((b.max[2]+radius-minZ)/step-.5));
+  for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const cx=minX+(i+.5)*step,cz=minZ+(j+.5)*step;if(cx>b.min[0]-radius&&cx<b.max[0]+radius&&cz>b.min[2]-radius&&cz<b.max[2]+radius)open[j*w+i]=v;}};
+ for(const b of site.boxes)if(b.min[1]<1.6&&b.mat!=='lintel')mark(b,0);
+ const cell=(x,z)=>{const i=Math.floor((x-minX)/step),j=Math.floor((z-minZ)/step);return i<0||j<0||i>=w||j>=h?-1:j*w+i;};
+ const blocked=new Set();
+ const free=c=>c>=0&&open[c]===1&&!blocked.has(c);
+ // Nearest open cell to a point, so actors pressed against a wall still get a route.
+ const snap=(x,z)=>{const c=cell(x,z);if(free(c))return c;let best=-1,bd=1e9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const k=cell(x+i*step,z+j*step);if(free(k)){const d=i*i+j*j;if(d<bd){bd=d;best=k;}}}return best;};
+ const nav={w,h,step,minX,minZ,open,cell,free,snap,
+  center:c=>({x:minX+(c%w+.5)*step,z:minZ+(Math.floor(c/w)+.5)*step}),
+  setDoor(d,shut){const [ax,az]=d.axis==='x'?[.35,d.width/2]:[d.width/2,.35];for(let z=d.z-az;z<=d.z+az+.01;z+=step/2)for(let x=d.x-ax;x<=d.x+ax+.01;x+=step/2){const c=cell(x,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}
+   // The threshold line itself must close, whichever side of the raster the wall falls on.
+   for(const s of [-.5,.5]){const x=d.axis==='x'?d.x+s:d.x,z=d.axis==='x'?d.z:d.z+s;for(let t=-d.width/2;t<=d.width/2;t+=step/2){const c=d.axis==='x'?cell(x,z+t):cell(x+t,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}}},
+  // Distance field from a goal: every actor chasing the same goal shares it.
+  field(x,z){const dist=new Int32Array(w*h).fill(-1),g=snap(x,z);if(g<0)return dist;const q=new Int32Array(w*h);let a=0,b=0;q[b++]=g;dist[g]=0;
+   while(a<b){const c=q[a++],i=c%w,j=(c-i)/w,d=dist[c]+1;if(i>0&&dist[c-1]<0&&free(c-1)){dist[c-1]=d;q[b++]=c-1;}if(i<w-1&&dist[c+1]<0&&free(c+1)){dist[c+1]=d;q[b++]=c+1;}if(j>0&&dist[c-w]<0&&free(c-w)){dist[c-w]=d;q[b++]=c-w;}if(j<h-1&&dist[c+w]<0&&free(c+w)){dist[c+w]=d;q[b++]=c+w;}}
+   return dist;},
+  // Direction to walk from (x,z) down a field; null when there is no route.
+  toward(field,x,z){const c=snap(x,z);if(c<0||field[c]<0)return null;if(field[c]===0)return {x:0,z:0,left:0};let best=c;const i=c%w,j=(c-i)/w;
+   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=w||nj>=h)continue;const k=nj*w+ni;if(field[k]<0||!free(k))continue;if(di&&dj&&(!free(c+di)||!free(c+dj*w)))continue;if(field[k]<field[best])best=k;}
+   const t=nav.center(best),dx=t.x-x,dz=t.z-z,L=Math.hypot(dx,dz)||1;return {x:dx/L,z:dz/L,left:field[c]*step};}
+ };
+ return nav;
+}
+// Straight segment against solid boxes and shut doors.
+export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){
+ const dx=b.x-a.x,dz=b.z-a.z,dy=y1-y0;
+ const hit=(min,max)=>{let t0=0,t1=1;for(const [o,d,lo,hi] of [[a.x,dx,min[0],max[0]],[y0,dy,min[1],max[1]],[a.z,dz,min[2],max[2]]]){if(Math.abs(d)<1e-9){if(o<lo||o>hi)return false;}else{let p=(lo-o)/d,q=(hi-o)/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return false;}}return true;};
+ for(const k of site.boxes)if(hit(k.min,k.max))return false;
+ for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
+ return true;
+}
+// First solid along a ray, for shots and the view model.
+export function rayDistance(site,o,dir,max){
+ let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
+ for(const k of site.boxes)test(k.min,k.max);
+ for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
+ return best;
+}

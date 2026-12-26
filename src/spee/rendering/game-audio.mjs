@@ -1,0 +1,45 @@
+// V192 — Sound of the 3D game, synthesised at run time. No sample, no recording.
+export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globalThis.webkitAudioContext;return C?new C():null;}){
+ let c=null,out=null,muffle=null,noise=null,volume=.7,bed=null,pos={x:0,z:0,yaw:0},last={};
+ const ready=()=>c&&c.state!=='closed';
+ function unlock(){if(!c){c=make();if(!c)return false;out=c.createGain();muffle=c.createBiquadFilter();muffle.type='lowpass';muffle.frequency.value=16000;const k=c.createDynamicsCompressor();out.connect(muffle);muffle.connect(k);k.connect(c.destination);out.gain.value=volume;const n=c.sampleRate*2;noise=c.createBuffer(1,n,c.sampleRate);const d=noise.getChannelData(0);let s=9177;for(let i=0;i<n;i++){s=(Math.imul(s,1103515245)+12345)>>>0;d[i]=s/2147483648-1;}}if(c.state==='suspended')c.resume();return true;}
+ function route(at){if(!at)return out;const dx=at.x-pos.x,dz=at.z-pos.z,d=Math.hypot(dx,dz),g=c.createGain();g.gain.value=1/(1+d*.16);let e=g;if(c.createStereoPanner){const p=c.createStereoPanner(),a=Math.atan2(dx,dz)-pos.yaw;p.pan.value=Math.max(-1,Math.min(1,-Math.sin(a)*.85));g.connect(p);e=p;}e.connect(out);return g;}
+ const tone=(f0,f1,dur,g,{type='sine',at=null,delay=0}={})=>{if(!ready())return;const n=c.currentTime+delay,o=c.createOscillator(),k=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),n+dur);k.gain.setValueAtTime(.0001,n);k.gain.linearRampToValueAtTime(g,n+.006);k.gain.exponentialRampToValueAtTime(.0001,n+dur);o.connect(k);k.connect(route(at));o.start(n);o.stop(n+dur+.02);};
+ const hiss=(freq,dur,g,{type='bandpass',q=1,to=freq,at=null,delay=0}={})=>{if(!ready())return;const n=c.currentTime+delay,s=c.createBufferSource(),f=c.createBiquadFilter(),k=c.createGain();s.buffer=noise;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(freq,n);f.frequency.exponentialRampToValueAtTime(Math.max(30,to),n+dur);k.gain.setValueAtTime(g,n);k.gain.exponentialRampToValueAtTime(.0001,n+dur);s.connect(f);f.connect(k);k.connect(route(at));s.start(n,(n*7.3)%1.5);s.stop(n+dur+.02);};
+ const once=(id,gap,fn)=>{if(!ready())return;const n=c.currentTime;if(n-(last[id]??-9)<gap)return;last[id]=n;fn();};
+ return {
+  unlock,get running(){return ready();},setVolume(v){volume=v;if(out)out.gain.value=v;},listener(x,z,yaw){pos={x,z,yaw};},setMuffle(on){if(muffle)muffle.frequency.value=on?620:16000;},
+  // Continuous bed: ventilation, wind or rain, reactor hum.
+  ambience(kind){bed?.forEach(n=>{try{n.stop();}catch{/* already stopped */}});bed=null;if(!ready()||!kind)return;const b=[],loop=(f,q,g,type='bandpass')=>{const s=c.createBufferSource(),k=c.createGain(),l=c.createBiquadFilter();s.buffer=noise;s.loop=true;l.type=type;l.frequency.value=f;l.Q.value=q;k.gain.value=g;s.connect(l);l.connect(k);k.connect(out);s.start();b.push(s);},hum=(f,g)=>{const o=c.createOscillator(),k=c.createGain();o.frequency.value=f;k.gain.value=g;o.connect(k);k.connect(out);o.start();b.push(o);};
+   if(kind==='ship'){hum(48,.05);hum(96.7,.018);loop(320,.6,.022);}else if(kind==='rain'){loop(2600,.4,.07);loop(260,.7,.05);}else if(kind==='wind'){loop(240,.8,.09);loop(700,1.6,.025);}else if(kind==='space'){hum(41,.045);}else{hum(39,.05);loop(180,.7,.035);}bed=b;},
+  play(e,arg){switch(e){
+   case'm41a_pulse_rifle':hiss(1500,.09,.34,{to:420});tone(310,92,.07,.24,{type:'square'});tone(1180,520,.045,.1,{type:'sawtooth'});break;
+   case'm56_smartgun':hiss(1100,.08,.36,{to:300});tone(220,70,.07,.28,{type:'square'});break;
+   case'm37a2_shotgun':hiss(900,.32,.6,{type:'lowpass',to:160});tone(120,44,.22,.5);hiss(2400,.05,.16,{delay:.42});hiss(1800,.05,.16,{delay:.56});break;
+   case'm240_incinerator':once('fire',.09,()=>hiss(520,.32,.26,{type:'lowpass',to:260}));break;
+   case'm4a3_service_pistol':hiss(1700,.13,.36,{to:500});tone(240,80,.08,.26,{type:'square'});break;
+   case'ally':once('ally',.05,()=>{hiss(1300,.08,.2,{to:420,at:arg});tone(290,90,.06,.12,{type:'square',at:arg});});break;
+   case'enemyShot':hiss(1000,.1,.3,{to:300,at:arg});break;
+   case'empty':tone(1900,1500,.025,.1,{type:'square'});break;
+   case'reload':hiss(2200,.05,.2);tone(700,300,.05,.12,{type:'square',delay:.1});hiss(1600,.06,.24,{delay:.9});tone(420,900,.05,.12,{type:'square',delay:1});break;
+   case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50});tone(90,26,.8,.7);break;
+   case'ping':tone(1080+arg*900,1040+arg*860,.07,.16,{type:'triangle'});break;
+   case'tick':tone(410,400,.03,.045,{type:'triangle'});break;
+   case'step':hiss(420+(arg?180:0),.07,.09,{type:'lowpass',to:150});if(arg)tone(520,330,.05,.018,{type:'triangle'});break;
+   case'door':hiss(900,.34,.13,{to:380,at:arg});tone(130,86,.3,.06,{type:'sawtooth',at:arg});break;
+   case'lift':tone(70,96,1.2,.12,{type:'sawtooth'});break;
+   case'screech':once('scr',.5,()=>{tone(1500,2600,.28,.12,{type:'sawtooth',at:arg});tone(2100,780,.5,.12,{type:'sawtooth',at:arg,delay:.1});hiss(3100,.5,.14,{to:1400,at:arg});});break;
+   case'hissing':once('his',2.2,()=>hiss(4200,.7,.1,{to:2400,at:arg}));break;
+   case'vent':hiss(620,.5,.24,{q:4,to:260,at:arg});tone(170,96,.4,.1,{type:'triangle',at:arg});break;
+   case'hurt':tone(150,60,.18,.3);hiss(700,.12,.18);break;
+   case'weld':once('weld',.12,()=>hiss(3200,.16,.13,{type:'highpass'}));break;
+   case'flare':hiss(2600,.8,.15,{to:1500});break;
+   case'ok':tone(660,660,.06,.09,{type:'triangle'});tone(990,990,.1,.09,{type:'triangle',delay:.07});break;
+   case'ui':tone(540,520,.03,.06,{type:'triangle'});break;
+   case'alarm':for(let i=0;i<3;i++){tone(520,520,.22,.09,{type:'square',delay:i*.5});tone(390,390,.22,.09,{type:'square',delay:i*.5+.24});}break;
+   case'heart':once('heart',.85,()=>{tone(62,40,.12,.3);tone(56,36,.12,.22,{delay:.2});});break;
+   case'thud':tone(74,28,.5,.6);hiss(300,.5,.4,{type:'lowpass',to:70});break;
+   case'engine':once('eng',.24,()=>hiss(260,.34,.2*(arg??1),{type:'lowpass',to:220}));break;
+   default:}}
+ };
+}

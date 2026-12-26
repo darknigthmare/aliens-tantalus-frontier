@@ -2503,13 +2503,34 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "tools/spee-preview/launcher.html",
   "tools/spee-preview/main.mjs",
   "tools/spee-preview/package.json",
-  "tools/spee-preview/vite.config.mjs"
+  "tools/spee-preview/vite.config.mjs",
+  "docs/spee/SPEE_USCM_V192_JEU_UNIFIE.md",
+  "scripts/verify-spee-game-v192.mjs",
+  "src/spee/game/approach.mjs",
+  "src/spee/game/autopilot.mjs",
+  "src/spee/game/career.mjs",
+  "src/spee/game/catalog.mjs",
+  "src/spee/game/crew.mjs",
+  "src/spee/game/field-sim.mjs",
+  "src/spee/game/site.mjs",
+  "src/spee/game/text.mjs",
+  "src/spee/game/walker.mjs",
+  "src/spee/game/wardrobe.mjs",
+  "src/spee/rendering/figures.mjs",
+  "src/spee/rendering/game-audio.mjs",
+  "src/spee/rendering/game-view.mjs",
+  "src/spee/rendering/post.mjs",
+  "src/spee/rendering/site-view.mjs",
+  "src/spee/rendering/surface-maps.mjs",
+  "tools/spee-preview/game-main.mjs",
+  "tools/spee-preview/game.html"
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
   "docs/spee",
   "src/spee",
   "src/spee/core",
+  "src/spee/game",
   "src/spee/rendering",
   "tools/spee-preview"
 ]);

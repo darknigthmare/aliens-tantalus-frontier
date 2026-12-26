@@ -89,7 +89,12 @@ export function createMedicalSurvivalSession(checkpoint=null){
    quarantineStatus='cleared';
    return {ok:true,quarantineStatus,cleanDeckAccessAllowed:true,deconCycles,note:'Décontamination validée — accès Pont B/A autorisé.'};
   },
-  stepVitals(dt=1,{inVacuum=false,threatStress=0,resting=false}={}){
+  runFieldDressing(zone){
+   if(!ANATOMICAL_ZONES_6.includes(zone))throw Error('Invalid trauma zone');
+   const wasBleeding=zones[zone].bleeding;zones[zone].bleeding=false;
+   return {ok:true,zone,wasBleeding};
+  },
+  stepVitals(dt=1,{inVacuum=false,threatStress=0,resting=false,bleedRate=1.5}={}){
    if(!Number.isFinite(dt)||dt<=0||dt>10||!Number.isFinite(threatStress)||threatStress<0||threatStress>1)throw Error('Invalid vitals step');
    hypersleepSicknessSec=Math.max(0,hypersleepSicknessSec-dt*(resting?3:1));
    if(inVacuum){
@@ -100,7 +105,7 @@ export function createMedicalSurvivalSession(checkpoint=null){
     co2ScrubberPct=Math.min(100,co2ScrubberPct+dt*3);
    }
    for(const id of ANATOMICAL_ZONES_6){
-    if(zones[id].bleeding)zones[id].integrity=Math.max(0,zones[id].integrity-dt*1.5);
+    if(zones[id].bleeding)zones[id].integrity=Math.max(0,zones[id].integrity-dt*bleedRate);
    }
    const targetBpm=resting?68:74+threatStress*95;
    heartRateBpm=heartRateBpm+(targetBpm-heartRateBpm)*Math.min(1,dt*0.35);
