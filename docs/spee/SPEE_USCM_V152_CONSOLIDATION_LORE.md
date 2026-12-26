@@ -1,10 +1,10 @@
-# V152 — Consolidation lore, matrice de complétude V01–V183 et lacunes restantes — USCM : THE PERPETUAL CONQUEST
+# V152 — Consolidation lore, matrice de complétude V01–V185 et lacunes restantes — USCM : THE PERPETUAL CONQUEST
 
 Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branche `docs/spee-uscm-foundation` à partir du commit `2726991368825d771778f75db465d7a4c99fdfbf`. Ne modifie ni ne remplace les registres gelés [V99](SPEE_USCM_V99_REGISTRE.json) (461 entrées), [V115](SPEE_USCM_V115_ADDENDA.json) (163 entrées) et [V135](SPEE_USCM_V135_ADDENDA.json) (96 entrées, soit **720 IDs gelés**). Aucun merge ni déploiement.
 
 **Règle territoriale propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426 / Hadley's Hope*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *USM Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère ou en Archive d'époque), jamais les planètes principales du fil rouge qui se déploie sur la *Marche d'Ophir* (`OR-11` à `OR-41`, [V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
 
-## 1. Points comblés dans cette vague complète (`V122` + `V146–V183`)
+## 1. Points comblés dans cette vague complète (`V122` + `V146–V185`)
 | Lot | Annexe | Couverture |
 |---|---|---|
 | Survie & médical | [V122](SPEE_USCM_V122_MEDECINE_SURVIE_CRYOGENIE.md) (`MED122-01..12`) | Cryogénie, infirmeries/MedPods, 6 zones, EVA, quarantaine, stress |
@@ -45,14 +45,17 @@ Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branc
 | Reçu gate V180/26 parcours | [V181](SPEE_USCM_V181_RECU_GATE_V180_24_PARCOURS.md) | QA Chromium `26/26` parcours (`0` erreur), `188/188` SPEE, audit `H01`, build public & `check` |
 | PBR UV, Ch.04–08, Guerre & AVP | [V182](SPEE_USCM_V182_TEXTURES_PBR_OPHIR_CH08_GUERRE_AVP_LANCEUR.md) (`WAR182-01..12`) | `6` profils PBR UV, Ch. 01–08 + `4` loyautés, `8` hommages 3D (*Renaissance*/*Lethe*), guerre multi-colonies, AVP opt-in, `launcher.html` |
 | Reçu gate V182/33 parcours | [V183](SPEE_USCM_V183_RECU_GATE_V182_33_PARCOURS.md) | QA Chromium `33/33` parcours (`0` erreur), `194/194` SPEE, build public & `check` |
+| Ch.09–12, 21 Exp., GLB30, Éco & Arch | [V184](SPEE_USCM_V184_OPHIR_CH12_EXP21_GLB30_ECOLOGIE_ARCHIVES_ECON.md) (`FIN184-01..12`) | `12/12` chapitres + `4` épilogues + `21` expéditions, `30` GLB PBR normal/dégâts, M314/conduits 3D, écologie/combat 3D, `3` Archives 3D, AVP 3D, économie V105–V109 & import 2D RO |
+| Reçu gate V184/43 parcours | [V185](SPEE_USCM_V185_RECU_GATE_V184_43_PARCOURS.md) | QA Chromium `43/43` parcours (`0` erreur), `199/199` SPEE, audit H01, build public & `check` |
 
 ## 2. Comptage consolidé (sans altérer les snapshots gelés)
 - **Snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md)** : `461` (V99) + `163` (V115) + `96` (V135) = **`720` IDs** (inchangés).
-- **Nouveaux addenda documentaires (`32` annexes × `12`)** : **`384` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 104` tâches indépendantes).
-- **Total documentaire avant déduplication** : `720 + 384 = 1 104` identifiants (hors subdivisions `CB133` et `ART144`).
+- **Nouveaux addenda documentaires (`33` annexes × `12`)** : **`396` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 116` tâches indépendantes).
+- **Total documentaire avant déduplication** : `720 + 396 = 1 116` identifiants (hors subdivisions `CB133` et `ART144`).
 
 ## 3. État technique vérifié le 2026-12-26
-- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`194/194` PASS**, `0` fail (`52` modules ESM sous `src/spee/` + `51` suites de test : `15` actifs GLB 2.0 texturés PBR UV, fil rouge *Marche d'Ophir* Ch. 01–08 + `4` quêtes de loyauté, `8` sites hommage physiques 3D sur `7` systèmes réels, simulateur guerre multi-colonies `5` mondes, mode AVP opt-in isolé, lanceur double-jeu `launcher.html`, cycle `XX121`/Pathogène, pont 2D/3D read-only, véhicules 1:1, 0-G acide, escouade 3D, Hub `VESTA-6`, City Builder 65 structures RTS/FPS).
-- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`33/33` parcours)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
+- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`199/199` PASS**, `0` fail (`55` modules ESM sous `src/spee/` + `54` suites de test : `30` actifs GLB 2.0 texturés PBR UV + normal maps + dégâts acide/suie/givre, fil rouge *Marche d'Ophir* **complet `12/12` chapitres** + `4` loyautés + `4` épilogues + `21` expéditions USCM, `8` sites hommage physiques 3D sur `7` systèmes réels, `3` Archives Historiques 3D `CanonLockRule`, écologie/combat 3D multi-factions, escarmouche 3D AVP opt-in isolée, économie multi-colonies `V105`–`V109`, lanceur double-jeu avec import 2D `schema 52` lecture seule).
+- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`43/43` parcours)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
 - **Build public 2D (`npm run build` + `npm run check:built`) & `npm run check`** : vérifiés sans fuite SPEE dans `dist/` (`SPEE_SOURCE_FILES_V150` source-only).
-- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM, certification visuelle `VERIFIED_1TO1` = `0`, textures artistiques haute résolution restant à produire au-delà des `6` profils PBR procéduraux `64×64`.
+- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM, certification visuelle `VERIFIED_1TO1` = `0`, maillages haute densité & textures artistiques finales restant à produire au-delà des `30` GLB + PBR procéduraux `64×64`.
+
