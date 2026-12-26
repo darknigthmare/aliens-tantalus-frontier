@@ -35,7 +35,7 @@ Scripts et mode d'emploi : `tools/spee-assets/README.md`.
 ## Limites
 
 - Aucune mesure de fluidité sur une vraie carte graphique ni sur téléphone.
-- Bâtiments de Hadley's Hope, créatures et accessoires : pas encore refaits de cette façon.
+- Créatures : voir `SPEE_USCM_V197_XENOMORPHES.md`.
 
 ## Vérification
 

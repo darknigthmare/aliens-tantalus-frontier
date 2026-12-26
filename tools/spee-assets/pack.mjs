@@ -13,5 +13,5 @@ for(const f of process.argv.slice(2)){const d=await io.read(f);if(d.getRoot().li
  // Vehicles and weapons are painted by the shader from their shape: no texture coordinates needed.
  if(!f.includes('human-'))for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())p.setAttribute('TEXCOORD_0',null);
  await d.transform(dedup({propertyTypes:['Accessor']}),prune({keepExtras:true,keepLeaves:true,keepAttributes:true}),weld(),reorder({encoder:MeshoptEncoder,target:'size'}),quantize({pattern:/^(NORMAL|TEXCOORD_0|COLOR_0|WEIGHTS_0|JOINTS_0)$/,patternTargets:/^$/,quantizeNormal:10,quantizeTexcoord:12,quantizeColor:8,quantizeWeight:8}));
- if(f.includes('human-'))addFar(d,MeshoptSimplifier);
+ if(/human-|xeno-/.test(f))addFar(d,MeshoptSimplifier);
  d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.FILTER});await io.write(f,d);}

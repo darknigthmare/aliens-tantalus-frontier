@@ -21,7 +21,7 @@ const ROOM_PROPS={
  engine:['generator','pipes','pipes','breaker'],nest:['egg','egg','resin','resin'],gallery:['column','column','column','column'],urns:['urn','urn','urn','urn'],orrery:['column','urn','column','urn'],
  furnace:['crucible','pipes','barrel','pipes'],pad:['crate','barrel','crate','light']
 };
-const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[1.8,.8,1],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
+const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[2.4,.8,1.75],rack:[2,2.2,.55],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
  tank:[1.1,2.4,1.1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
  light:[.5,3,.5],tree:[.7,8,.7],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
 export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
@@ -37,7 +37,7 @@ export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],see
    const n=byCell.get((m.gx+dx)+','+(m.gz+dz));
    if(n&&(dx<0||dz<0))continue;
    const link=n&&linked.get([m.id,n.id].sort().join('|')),mat=m.open&&(!n||n.open)?'fence':'wall';
-   const gap=link?(link.wide?7:2.4):0,H=mat==='fence'?2.4:height;
+   const gap=link?(link.gap??(link.wide?7:2.4)):0,H=mat==='fence'?2.4:height;
    if(dx){const x=m.x+dx*half;
     if(!link)wall(x-T,m.z-half-T,x+T,m.z+half+T,0,H,mat);
     else{wall(x-T,m.z-half-T,x+T,m.z-gap/2,0,H,mat);wall(x-T,m.z+gap/2,x+T,m.z+half+T,0,H,mat);if(!link.wide)wall(x-T,m.z-gap/2,x+T,m.z+gap/2,2.5,H,'lintel');}
@@ -131,9 +131,37 @@ function missionBase(m,seed){
  return {id:m.id,env:'surface',base:m.base,flora:null,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],buildings,bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn:{x:0,z:-52},exit:{x:0,z:-54},ground,navStep:2,
   points:m.objectives.map(q=>zone[q.stage]),flags:m.objectives.flatMap((q,i)=>q.type==='seize'?[{...zone[q.stage],index:i}]:[]),spots:[[-28,14],[27,24],[-16,30],[11,31],[0,48],[-46,18],[46,30],[25,2]].map(([x,z],i)=>({x,z,depth:i+1}))};
 }
+// Hadley's Hope, LV-426: the street between the garage and the barracks, the operations centre, then the passages behind it.
+// `decor` is what the street shows, `corridor` rooms are the eight-sided passages: solid either side of a 2.3 m floor.
+function missionHadley(m,seed){
+ const C='corridor',R=[['pad',0,0,'pad',[]],['st1',0,1,'street',[]],['st2',0,2,'street',[]],['lock',0,3,C],['hub',0,4,'services',['locker','breaker','pipes','locker']],['ops',0,5,'control',['crt','crt','crt','locker']],
+  ['ce',1,4,C],['mess',2,4,'mess',['table','table','counter','locker']],['cm',2,5,C],['medlab',2,6,'lab',['tank','tank','medbed','crt']],['quarters',2,7,'quarters',['bunk','bunk','locker','bunk']],['cq',1,7,C],
+  ['cw',-1,4,C],['habitat',-2,4,'habitat',['bunk','bunk','locker','table']],['ch',-2,5,C],['stores',-2,6,'storage',['crate','barrel','crate','rack']],['power',-2,7,'generator',['generator','breaker','pipes','barrel']],['cp',-1,7,C],
+  ['cn',0,6,C],['junction',0,7,'services',['pipes','crate','breaker','barrel']],['cx',0,8,C],['processor',0,9,'generator',['generator','pipes','pipes','generator']],['nest',0,10,'nest',['resin','egg','egg','resin']]];
+ const rooms=R.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props:props??[],vent:kind===C||kind==='street'||kind==='pad'?false:undefined})),street=['pad','st1','st2'];
+ const links=['pad st1','st1 st2','st2 lock','lock hub','hub ops','hub ce','ce mess','mess cm','cm medlab','medlab quarters','quarters cq','cq junction','hub cw','cw habitat','habitat ch','ch stores','stores power','power cp','cp junction','ops cn','cn junction','junction cx','cx processor','processor nest'].map(t=>{const [a,b]=t.split(' ');return street.includes(b)?{a,b,wide:true,gap:CELL}:{a,b};});
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:street,seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
+ for(const b of site.boxes){if(b.mat==='fence'){b.mat='bound';b.max[1]=12;}
+  // The front of the operations centre stands on this line and is drawn by its own model.
+  else if(Math.abs(b.min[2]-24.8)<.01&&Math.abs(b.max[2]-25.2)<.01&&Math.abs(b.min[0]+b.max[0])<=10.3&&Math.abs(b.min[0])<5.3&&Math.abs(b.max[0])<5.3||Math.abs(b.min[2]-24.8)<.01&&Math.abs(b.max[2]-35.2)<.01&&b.mat==='wall')b.mat='bound';}
+ const solid=(kind,x,z,yaw=0,room=null)=>{const [w,h,d]=propSize(kind);site.props.push({kind,x,y:0,z,yaw,room});site.boxes.push({id:'p'+site.boxes.length,min:[x-w/2,0,z-d/2],max:[x+w/2,h,z+d/2],mat:'prop'});};
+ site.passages=[];
+ for(const q of rooms.filter(q=>q.kind===C)){const along=links.some(l=>{const n=l.a===q.id?at(l.b):l.b===q.id?at(l.a):null;return n&&n.gx===q.gx;})?'z':'x';site.passages.push({x:q.x,z:q.z,axis:along});
+  for(const s of [-1,1]){const a=s<0?-4.8:1.15,b=s<0?-1.15:4.8;site.boxes.push({id:'c'+site.boxes.length,min:along==='z'?[q.x+a,0,q.z-4.8]:[q.x-4.8,0,q.z+a],max:along==='z'?[q.x+b,3.4,q.z+4.8]:[q.x+4.8,3.4,q.z+b],mat:'prop'});}
+  site.lamps.find(l=>l.room===q.id).y=2.75;}
+ const ops=at('ops'),holo=[2.4,1,1.7];site.props.push({kind:'holo',x:ops.x,y:0,z:ops.z+.6,yaw:0,room:'ops'});site.boxes.push({id:'opstable',min:[ops.x-holo[0]/2,0,ops.z+.6-holo[2]/2],max:[ops.x+holo[0]/2,holo[1],ops.z+.6+holo[2]/2],mat:'prop'});
+ site.decor=[['hh_operations',0,30.9,Math.PI,1],['hh_garage',-11.7,14.8,Math.PI/2],['hh_module',10.2,15.9,-Math.PI/2],['hh_windbreak',-9.6,1.9,Math.PI/2],['hh_windbreak',9.6,4.5,-Math.PI/2],['hh_windbreak',9.6,-5.5,-Math.PI/2],['hh_tower',15.5,-13,Math.PI],['daihotai_tractor',2.7,9.2,2.95]].map(([id,x,z,yaw,front])=>({id,x,z,yaw,front:Boolean(front)}));
+ site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
+ site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
+ for(const [id,x,y,z] of [['pad',-4.6,5.6,2],['st1',4.6,5.2,15.6],['st2',-4.4,5.2,17.2]])Object.assign(site.lamps.find(l=>l.room===id),{x,y,z,flicker:id==='st1'});
+ const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['mess',0,0],hh_medlab:['medlab',0,.4],hh_processor:['nest',0,1.6]};
+ site.points=m.objectives.map(o=>{const [id,dx,dz]=goal[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id};});
+ site.spots=rooms.filter(q=>!street.includes(q.id)&&q.kind!==C&&q.id!=='ops').sort((a,b)=>depth.get(a.id)-depth.get(b.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
+ return site;
+}
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
@@ -148,7 +176,7 @@ const DECKS={
   links:[['lift','cryo'],['lift','infirmary'],['lift','mess'],['mess','quarters'],['cryo','quarters']],
   stations:[['cryo-bay','cryo',0,2.6],['medpod-marceau','infirmary',2.4,0],['mess-hall','mess',-2.4,0],['quarters-locker','quarters',0,2.4]],
   crew:[['marceau','infirmary',1.2,1.8],['alden3','cryo',-2.2,.4],['morales','mess',.6,-1.8]]},
- C:{rooms:[['lift',0,0,'corridor',[]],['armory',-1,0,'storage',['locker','locker','crate','locker']],['briefing',1,0,'control',['table','crt','locker','table']],['hangar',0,1,'hangar',['crate','barrel','crate','loader']],['hangar2',1,1,'hangar',['crate',null,'crate','barrel']],['hangar3',0,2,'hangar',[null,'crate','barrel',null]],['hangar4',1,2,'hangar',['barrel','crate',null,'crate']]],
+ C:{rooms:[['lift',0,0,'corridor',[]],['armory',-1,0,'storage',['rack','rack','crate','locker']],['briefing',1,0,'control',['table','crt','locker','table']],['hangar',0,1,'hangar',['crate','barrel','crate','loader']],['hangar2',1,1,'hangar',['crate',null,'crate','barrel']],['hangar3',0,2,'hangar',[null,'crate','barrel',null]],['hangar4',1,2,'hangar',['barrel','crate',null,'crate']]],
   links:[['lift','armory'],['lift','briefing'],['lift','hangar'],['briefing','hangar2'],['hangar','hangar2',1],['hangar','hangar3',1],['hangar2','hangar4',1],['hangar3','hangar4',1]],
   stations:[['armory-m41a','armory',-2.4,0],['ud4l-hangar','hangar',1.6,3],['power-loader-bay','hangar',-2.8,1.6],['briefing-room','briefing',2.4,0]],
   crew:[['lindholm','armory',.8,1.8],['zielinski','hangar',2.6,1.2]]},

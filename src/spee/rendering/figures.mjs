@@ -2,9 +2,10 @@
 // so feet stay planted and both hands stay on the weapon. Forward is +Z, the figure's right side is -X.
 import {loadHumans,humansReady,buildModelHuman} from './human-models.mjs';
 import {loadMachines,machineReady,buildMachine} from './machine-models.mjs';
-export {loadHumans,loadMachines,humansReady as figuresReady};
+export {loadHumans,loadMachines,loadXenos,humansReady as figuresReady};
 import {enhance} from './surface-maps.mjs';
 import {rng} from '../game/site.mjs';
+import {loadXenos,xenoReady,buildXenoModel,buildBroodModel} from './xeno-models.mjs';
 import {CAMO,finishById} from '../game/wardrobe.mjs';
 let T=null;const geo=new Map(),mats=new Map();
 export function initFigures(three){T=three;}
@@ -291,7 +292,9 @@ let _q1,_q2,_e;const _quat=()=>_q1??(_q1=new T.Quaternion());function _quat2(x,y
 // --- Xenomorph XX121 family ---------------------------------------------------------------------------------------------
 const CASTES={drone:{h:1,dome:1,tubes:4,color:0x14181b,crest:0},warrior:{h:1.05,dome:.94,tubes:4,color:0x17191b,ridge:true,crest:0},runner:{h:.86,dome:.86,tubes:0,color:0x3a241a,quad:true,crest:0},praetorian:{h:1.42,dome:.9,tubes:4,color:0x121517,crest:.8},queen:{h:2.05,dome:.85,tubes:6,color:0x0d1215,crest:1.5,inner:true},neomorph:{h:.94,dome:.72,tubes:0,color:0xcfc4b6,pale:true,crest:0}};
 export function buildXeno(kind='drone',seed=0){
- const c=CASTES[kind]??CASTES.drone,root=new T.Group(),body=group(root),shell=mat(c.pale?'neo':'xeno',c.color,{rough:c.pale?.42:.3,metal:c.pale?0:.42}),dark=mat(c.pale?'neo':'xd',c.pale?0xb5a797:0x090b0d,{rough:.36,metal:c.pale?0:.4}),bone=mat(c.pale?'neo':'xb',c.pale?0xe6ddd0:0x3b4042,{rough:.4,metal:.2});
+ const c=CASTES[kind]??CASTES.drone,root=new T.Group(),body=group(root);
+ if(xenoReady(kind)){const h=buildXenoModel(kind,body);root.scale.setScalar(c.h);return {root,body,...h,kind:'xeno',caste:kind,quad:Boolean(c.quad),phase:seed,seed,t:0,blend:0,fall:0,run:0,scale:c.h};}
+ const shell=mat(c.pale?'neo':'xeno',c.color,{rough:c.pale?.42:.3,metal:c.pale?0:.42}),dark=mat(c.pale?'neo':'xd',c.pale?0xb5a797:0x090b0d,{rough:.36,metal:c.pale?0:.4}),bone=mat(c.pale?'neo':'xb',c.pale?0xe6ddd0:0x3b4042,{rough:.4,metal:.2});
  const hip=group(body),chest=group(body),head=group(body);
  add(hip,loft('xhip',[[-.13,.05,.05,0],[-.09,.1,.09,0],[0,.12,.115,-.01],[.08,.095,.09,0],[.14,.07,.07,.01]],20),dark);for(const s of [-1,1])add(hip,capG(.028,.12),bone,s*.09,.02,.02,.4,0,s*.5);
  // Rib cage: a narrow core with separate curved ribs, spine and dorsal tubes.
@@ -324,9 +327,9 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
  const hx=Math.cos(ph)*.02*m;h.hip.position.set(hx,py,-.06);h.hip.rotation.set(lean*.6,sn*.12*m,Math.cos(ph)*.05*m);
  const cz=-.06+Math.sin(lean)*cl,cy=py+Math.cos(lean)*cl;h.chest.position.set(hx*.6,cy,cz);h.chest.rotation.set(lean,-sn*.14*m,0);
  const nx=Math.sin(h.t*.6+h.seed)*.24*(1-m)*(1-attack),hz=cz+Math.sin(lean)*.27+.13,hy=cy+Math.cos(lean)*.27+.07;h.head.position.set(hx*.4,hy,hz);h.head.rotation.set(.06+r*.05-attack*.18+Math.sin(h.t*.9+h.seed)*.04,nx,Math.sin(h.t*.5)*.06*(1-m));
- h.belly.forEach((b,i)=>{const k=(i+.6)/4.4;b.position.set(hx*(1-k*.3),py+.03+(cy-py-.12)*k,-.06+(cz+.06-Math.sin(lean)*.12)*k-Math.sin(k*Math.PI)*.025);b.scale.set(1.15,.95,.95);});
+ h.belly.forEach((b,i)=>{const k=(i+.6)/4.4;b.position.set(hx*(1-k*.3),py+.03+(cy-py-.12)*k,-.06+(cz+.06-Math.sin(lean)*.12)*k-Math.sin(k*Math.PI)*.025);if(!h.sculpted)b.scale.set(1.15,.95,.95);});
  h.neck.forEach((b,i)=>{const k=(i+.5)/3,ax=cz+Math.sin(lean)*.25,ay=cy+Math.cos(lean)*.25;b.position.set(hx*.5,ay+(hy-ay)*k,ax+(hz-ax-.03)*k);});
- h.jaw.rotation.x=.1+attack*.6+Math.max(0,Math.sin(h.t*.8+h.seed)-.8)*.9+alert*.14;h.tongue.position.z=.09+attack*.11;
+ h.jaw.rotation.x=.1+attack*.6+Math.max(0,Math.sin(h.t*.8+h.seed)-.8)*.9+alert*.14;h.tongue.position.z=h.sculpted?Math.max(0,attack-.25)*.24:.09+attack*.11;
  h.legs.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?Math.PI:0),c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),fz=.03+c*st+(1-m)*s*.1,fy=lift*(.1+.1*r)*m;
   const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+.2+lift*.05,fz-.14);reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*.6*m,s*.18,0);});
  h.arms.forEach((A,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI)+.5,c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),rt=v(5,s*.165,.225,0).applyQuaternion(h.chest.quaternion).add(h.chest.position);
@@ -335,20 +338,23 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
   reach(A,rt,u,v(9,s*.8,.35,-.5));});
  h.inner.forEach((A,i)=>{const s=i?1:-1,rt=v(5,s*.08,.02,.08).applyQuaternion(h.chest.quaternion).add(h.chest.position);reach(A,rt,v(6,s*.1,rt.y-.2+Math.sin(h.t*1.4+i)*.03,rt.z+.24),v(9,s,-.4,-.3));});
  // Tail: a chain that lags behind the hips and balances the head.
- let ox=hx,oy=py+.02,oz=-.16;const lift=.12+attack*.5+(1-r)*.06;h.tail.forEach((g,i)=>{const k=i/12,a=Math.sin(h.t*(1.6+speed*.5)-i*.42+h.seed)*(.05+.13*k),el=(lift-(k*(.32-r*.18)))+Math.sin(h.t*1.1-i*.3)*.03+attack*k*.5,l=.135,nx2=ox+Math.sin(a)*l,ny=Math.max(.05,oy+Math.sin(el)*l*.7),nz=oz-Math.cos(a)*l;g.position.set((ox+nx2)/2,(oy+ny)/2,(oz+nz)/2);g.lookAt?.call;g.rotation.set(Math.atan2(oy-ny,-(nz-oz))*1,Math.atan2(ox-nx2,oz-nz),0,'YXZ');ox=nx2;oy=ny;oz=nz;});
+ let ox=hx,oy=py+.02,oz=-.16;const lift=.12+attack*.5+(1-r)*.06;h.tail.forEach((g,i)=>{const k=i/12,a=Math.sin(h.t*(1.6+speed*.5)-i*.42+h.seed)*(.05+.13*k),el=(lift-(k*(.32-r*.18)))+Math.sin(h.t*1.1-i*.3)*.03+attack*k*.5,l=.135,nx2=ox+Math.sin(a)*l,ny=Math.max(.05,oy+Math.sin(el)*l*.7),nz=oz-Math.cos(a)*l;g.position.set((ox+nx2)/2,(oy+ny)/2,(oz+nz)/2);g.lookAt?.call;g.rotation.set(-Math.atan2(oy-ny,oz-nz),Math.atan2(ox-nx2,oz-nz),0,'YXZ');ox=nx2;oy=ny;oz=nz;});
  if(hurt)h.chest.rotation.x-=.2;
  h.body.rotation.z=h.fall*1.45;h.body.position.y=h.fall*.12;
 }
 export function buildFacehugger(seed=0){
- const root=new T.Group(),body=group(root),sk=mat('fh',0xb99a72,{rough:.5}),dk=mat('fh2',0x8b6d4c,{rough:.55});add(body,plateG(.13,.055,.17,.5),sk,0,.075,0);add(body,plateG(.05,.03,.16,.4),dk,0,.1,-.01);for(const s of [-1,1])add(body,ballG(.032,10,8),sk,s*.055,.07,-.09);
+ const root=new T.Group(),body=group(root);if(xenoReady('facehugger')){const of=buildBroodModel('facehugger',body);return {root,body,legs:of('leg'),tail:of('tail'),step:.075,kind:'hugger',seed,t:0,phase:seed,fall:0};}
+ const sk=mat('fh',0xb99a72,{rough:.5}),dk=mat('fh2',0x8b6d4c,{rough:.55});add(body,plateG(.13,.055,.17,.5),sk,0,.075,0);add(body,plateG(.05,.03,.16,.4),dk,0,.1,-.01);for(const s of [-1,1])add(body,ballG(.032,10,8),sk,s*.055,.07,-.09);
  const legs=[];for(let i=0;i<8;i++){const s=i%2?1:-1,k=Math.floor(i/2),a=group(body,s*.055,.08,.065-k*.045);add(a,capG(.01,.1,6),sk,s*.055,.02,0,0,0,-s*1.1);add(a,capG(.008,.11,6),dk,s*.13,-.015,0,0,0,s*.55);legs.push(a);}
  const tail=[];for(let i=0;i<9;i++)tail.push(add(body,capG(.013*(1-i/14),.045,6),sk));return {root,body,legs,tail,kind:'hugger',seed,t:0,phase:seed,fall:0};
 }
-export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false}={}){h.t+=dt;h.phase+=dt*speed*5;h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*6);h.legs.forEach((l,i)=>{l.rotation.set(0,Math.sin(h.phase+i*1.9)*.4*(speed>.1?1:0),(dead?(i%2?1:-1)*.9:Math.sin(h.t*2+i)*.05));});let x=0,z=-.1;h.tail.forEach((s,i)=>{const a=Math.sin(h.t*3-i*.6)*.35;x+=Math.sin(a)*.05;z-=.05;s.position.set(x,.06+Math.sin(h.t*2-i*.4)*.012,z);s.rotation.set(Math.PI/2,0,-a);});h.body.position.y=attack*.7;h.body.rotation.z=h.fall*Math.PI;h.body.rotation.x=-attack*.7;if(dead)h.body.position.y=.12;}
+export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false}={}){h.t+=dt;h.phase+=dt*speed*5;h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*6);h.legs.forEach((l,i)=>{l.rotation.set(0,Math.sin(h.phase+i*1.9)*.4*(speed>.1?1:0),(dead?(i%2?1:-1)*.9:Math.sin(h.t*2+i)*.05));});let x=0,z=-.1;h.tail.forEach((s,i)=>{const a=Math.sin(h.t*3-i*.6)*.35;x+=Math.sin(a)*(h.step??.05);z-=h.step??.05;s.position.set(x,.06+Math.sin(h.t*2-i*.4)*.012,z);s.rotation.set(Math.PI/2,0,-a);});h.body.position.y=attack*.7;h.body.rotation.z=h.fall*Math.PI;h.body.rotation.x=-attack*.7;if(dead)h.body.position.y=.12;}
 
 // The egg: a leathery flask on its roots; four lips peel back and something pale moves inside.
 export function buildEgg(seed=0){
- const root=new T.Group(),m=mat('egg',0x6f6650,{rough:.42}),lip=mat('egl',0x8f7458,{rough:.34}),k=.92+(seed*37%10)/50;root.scale.setScalar(k);root.rotation.y=seed*1.7;
+ const root=new T.Group(),k=.92+(seed*37%10)/50;root.scale.setScalar(k);root.rotation.y=seed*1.7;
+ if(xenoReady('ovomorph')){const petals=buildBroodModel('ovomorph',root)('petal'),skin=group(root);petals.forEach((p,i)=>p.rotation.set(0,i*Math.PI/2+.4,0,'YXZ'));return {root,petals,skin,seed,t:seed,open:0,kind:'egg'};}
+ const m=mat('egg',0x6f6650,{rough:.42}),lip=mat('egl',0x8f7458,{rough:.34});
  add(root,loft('eggb',[[0,.2,.19],[.08,.3,.29],[.26,.36,.35],[.46,.35,.34],[.62,.27,.26],[.7,.19,.18],[.69,.15,.15],[.6,.13,.13]],26,2),m);add(root,ballG(.15,14,10),mat('hole',0x120806,{rough:.3}),0,.6,0).scale.y=.35;
  const petals=[];for(let i=0;i<4;i++){const g=group(root,0,.66,0);g.rotation.y=i*Math.PI/2+.4;const q=group(g,0,0,.165);add(q,G('eggp',()=>{const o=new T.SphereGeometry(.17,12,8,0,Math.PI,0,Math.PI/2);o.scale(.86,.95,.34);o.translate(0,.015,-.02);return o;}),lip,0,0,-.055,-.55);petals.push(q);}
  for(let i=0;i<7;i++){const a=i*.9+seed;add(root,limbGeo('eggr',.34,[[0,.075],[.45,.045],[1,.01]]),m,Math.sin(a)*.2,.075,Math.cos(a)*.2,-Math.cos(a)*1.45,0,Math.sin(a)*1.45);}
@@ -356,7 +362,8 @@ export function buildEgg(seed=0){
 }
 export function animateEgg(h,dt,state){h.t+=dt;const to=state==='closed'?0:state==='opening'?.62:state==='open'?1:.75;h.open+=(to-h.open)*Math.min(1,dt*(state==='opening'?2.2:5));h.petals.forEach((p,i)=>{p.rotation.x=h.open*(1.75+i%2*.2)+Math.sin(h.t*2.2+i)*.015;});h.skin.visible=state==='opening'||state==='closed';h.skin.position.y=.5+h.open*.12+Math.sin(h.t*7)*.012*h.open;if(state==='dead'){h.root.scale.y+=(.42-h.root.scale.y)*Math.min(1,dt*4);}}
 export function buildChestburster(seed=0){
- const root=new T.Group(),sk=mat('fh',0xc2a184,{rough:.36}),dk=mat('fh2',0x7d5b46,{rough:.4}),seg=[];for(let i=0;i<11;i++){const r=.052*(1-(i/12)**1.6)+.006;seg.push(add(root,ballG(+r.toFixed(3),10,8),i%2?dk:sk));}
+ const root=new T.Group();if(xenoReady('chestburster')){const of=buildBroodModel('chestburster',root);return {root,seg:of('seg'),head:of('head')[0],seed,t:seed,kind:'newborn'};}
+ const sk=mat('fh',0xc2a184,{rough:.36}),dk=mat('fh2',0x7d5b46,{rough:.4}),seg=[];for(let i=0;i<11;i++){const r=.052*(1-(i/12)**1.6)+.006;seg.push(add(root,ballG(+r.toFixed(3),10,8),i%2?dk:sk));}
  const head=group(root);add(head,plateG(.075,.07,.17,.6),sk,0,.012,.03);add(head,plateG(.05,.02,.06,.4),mat('teeth',0xb9c0c2,{rough:.2,metal:.7}),0,-.024,.085);for(const s of [-1,1])add(root,capG(.009,.05,6),sk,s*.05,.15,.05,.7,0,s*.8);return {root,seg,head,seed,t:seed,kind:'newborn'};
 }
 export function animateChestburster(h,dt,{speed=0,dead=false}={}){h.t+=dt*(1+speed*1.6);h.seg.forEach((o,i)=>{const k=i/10,a=Math.sin(h.t*3-i*.75)*.05*k*(dead?0:1),up=Math.max(0,1-k*2.2);o.position.set(a,.045+(dead?0:up*up*.2),.12-k*.52+up*.02);});h.head.position.set(h.seg[0].position.x,dead?.05:.275,.15);h.head.rotation.set(dead?.2:Math.sin(h.t*2)*.12,Math.sin(h.t*1.3)*.3,dead?1.3:0);}
