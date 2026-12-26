@@ -25,6 +25,12 @@ Suite de [V192–V193](SPEE_USCM_V192_JEU_UNIFIE.md). Règles dans `src/spee/gam
 
 Bâtiments de colonie : silhouettes propres à chaque famille (habitats voûtés, usines, serres, réservoirs, tours, hangars), un seul objet par matière. Rues, lampadaires et M577 garé. Portes de ruche prises dans la résine. Cailloux du sol sans anneaux. Au tactile, les jauges montent sous l'objectif et ne passent plus sous les boutons.
 
+Visages resculptés (nez, bouche, sourcils, oreilles), épaules reliées au cou, bretelles et fermetures posées sur le corps, peinture moins mouchetée.
+
+## Solstice au quotidien
+
+Le poste de la colonie donne l'heure locale, la liste des six habitants nommés de `colony-population.mjs` et le conseil des quarts : partager, doubler les rations ou imposer le quota. À 60 de colère, grève : la colonie ne rapporte plus rien. Le ciel suit l'heure (aube, jour, crépuscule, nuit) ; la nuit, presque tout le monde est rentré. Répliques, coûts et effets : **[PROPOSÉ]**.
+
 Les missions du chapitre et leurs fins ne dépendent d'aucun de ces systèmes. Une ancienne sauvegarde les reçoit à leur valeur de départ.
 
 ## Sources et adaptations

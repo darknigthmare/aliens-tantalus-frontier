@@ -166,9 +166,10 @@ export function createColonySite(colony,progress={}){
   lamps.push({x:(x0+x1)/2+Math.min(3.2,(x1-x0)*.36),y:Math.min(4,h)+.4,z:z0-.9,outdoor:true});
  }
  for(const [a,b,c,d] of [[minX-1,minZ,minX,maxZ],[maxX,minZ,maxX+1,maxZ],[minX,minZ-1,maxX,minZ],[minX,maxZ,maxX,maxZ+1]])boxes.push({id:'b'+boxes.length,min:[a,-5,b],max:[c,30,d],mat:'bound'});
+ boxes.push({id:'post',min:[-4.6,0,minZ+14.4],max:[-2.6,2.4,minZ+15.2],mat:'building'});
  boxes.push({id:'m577',min:[5,0,minZ+9.6],max:[9,2.6,minZ+16.4],mat:'building'});
  // The way in always starts on clear ground, south of the first row.
- return {id:colony.id,env:'surface',colony:true,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props:[],lamps,vents:[],buildings,bounds:{minX,maxX,minZ,maxZ},spawn:{x:0,z:minZ+8},exit:{x:0,z:minZ+5},ground:()=>0,navStep:2,points:[],spots:[],stations:[{id:'leave-colony',x:0,z:minZ+5}],crew:[]};
+ return {id:colony.id,env:'surface',colony:true,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props:[],lamps,vents:[],buildings,bounds:{minX,maxX,minZ,maxZ},spawn:{x:0,z:minZ+8},exit:{x:0,z:minZ+5},ground:()=>0,navStep:2,points:[],spots:[],stations:[{id:'leave-colony',x:0,z:minZ+5},{id:'colony-post',x:-3.6,z:minZ+14}],crew:[]};
 }
 export function buildingHeight(p){return p.id==='CB-SUP-06'?34:p.id==='CB-DEF-01'?3:p.id==='CB-DEF-04'?11:p.id==='CB-SPA-01'?.4:p.category==='habitat'?4+p.tier*1.4:3.4+p.tier*.9;}
 

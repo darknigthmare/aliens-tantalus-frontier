@@ -15,6 +15,7 @@ export const PALETTES=Object.freeze({
  surface:{wall:'#6f7a80',floor:'#5b5a50',ceil:'#383e42',trim:'#b88a2c',lamp:0xe8f1ff,fog:0x3a4148,ambient:.55,style:'colony'}
 });
 const SKIES={night:{top:0x05080e,low:0x2a323c,sun:0xa9bfdc,power:.9,stars:1,ground:0x55544f},rain:{top:0x10161b,low:0x36424a,sun:0x9db2c0,power:.75,stars:0,ground:0x3f4543,rain:1},space:{top:0x010204,low:0x04070b,sun:0xffffff,power:1.6,stars:1,ground:0x4b4b4b},
+ solday:{top:0x3f5f80,low:0xc7b190,sun:0xfff1da,power:2.1,stars:0,ground:0x84775a},solnight:{top:0x03050b,low:0x182231,sun:0x86a2cc,power:.42,stars:1,ground:0x4a463c},soldawn:{top:0x34425e,low:0xd29a86,sun:0xffcfae,power:1.35,stars:.3,ground:0x74684f},
  ash:{top:0x3a2a20,low:0x8c6242,sun:0xffc48a,power:1.5,stars:0,ground:0x6b5140,dust:1},snow:{top:0x56697a,low:0xb3c2cb,sun:0xe9f2fa,power:1.6,stars:0,ground:0xbfc9ce,snow:1},mist:{top:0x54707a,low:0x9fb4b5,sun:0xe6efe4,power:1.3,stars:0,ground:0x5f7159,rain:.4},
  gas:{top:0x6b4b30,low:0xd3a566,sun:0xffdca4,power:1.6,stars:0,ground:0x75675a},dusk:{top:0x2b3144,low:0xc48a5c,sun:0xffc08a,power:1.7,stars:.25,ground:0x7d7253},dust:{top:0x4f4536,low:0xa58b67,sun:0xf6dcb0,power:1.3,stars:0,ground:0x76695a,dust:1},storm:{top:0x1c2430,low:0x5b6a70,sun:0xc4d4da,power:1,stars:0,ground:0x74704a,rain:.8}};
 // Under the sea there is no sky: light falls from the surface, silt drifts, the far end is water.
@@ -234,6 +235,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   const rows=new Map();for(const l of site.lamps){const k=Math.round(l.z);const r=rows.get(k)??{a:l.x,b:l.x,z:l.z};r.a=Math.min(r.a,l.x);r.b=Math.max(r.b,l.x);rows.set(k,r);B(.12,l.y,.12,pole,l.x,l.y/2,l.z);B(.3,.3,.3,yl,l.x,.15,l.z);}
   const first=Math.min(...[...rows.values()].map(r=>r.z)),last=Math.max(...[...rows.values()].map(r=>r.z));for(const r of rows.values())B(Math.max(3,Math.max(r.b,0)-Math.min(r.a,0)+4),.05,2.2,track,(Math.max(r.b,0)+Math.min(r.a,0))/2,.0,r.z-1.2);B(3.6,.055,Math.max(2,first-site.spawn.z+2),track,0,0,(first+site.spawn.z)/2-1);
   for(let z=site.spawn.z;z<first-3;z+=6)for(const s of [-1,1]){B(.1,.9,.1,yl,s*2.6,.45,z);B(.12,.1,.12,mat('win',0x140f05,{emissive:0xffd58a,glow:1.3}),s*2.6,.95,z);}
+  const px=-3.6,pz=site.spawn.z+6.8;B(2,2.1,.7,mat('postb',0x4d5a55,{rough:.6,metal:.35}),px,1.05,pz);B(2.2,.14,1.5,yl,px,2.35,pz-.3);B(1.3,.75,.05,mat('scrn',0x031209,{emissive:0x5dffa0,glow:.9}),px,1.55,pz-.37);B(1.5,.1,.5,pole,px,1.05,pz-.55);B(.06,2.6,.06,pole,px+.95,3.2,pz);
   root.add(fuse(T,g));const a=buildApc();a.position.set(7,0,site.spawn.z+5);a.rotation.y=.5;root.add(a);}
  const amb=new T.HemisphereLight(outdoor&&!site.indoor?S.sun:0xc4d2dc,outdoor&&!site.indoor?S.ground:0x4c463c,pal.ambient*(site.indoor?1.35:1.25));root.add(amb);
  const pool=Array.from({length:quality>.8?7:quality>.5?5:3},()=>{const l=new T.PointLight(pal.lamp,0,17,1.7);root.add(l);return l;});

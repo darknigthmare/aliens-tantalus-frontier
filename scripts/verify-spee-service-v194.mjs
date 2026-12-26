@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {MISSIONS,WORLDS,TRAINING} from '../src/spee/game/catalog.mjs';
-import {createMissionSite,createNav} from '../src/spee/game/site.mjs';
+import {createMissionSite,createNav,createColonySite} from '../src/spee/game/site.mjs';
 import {createFieldOperation,SQUAD_ORDERS,ENEMIES} from '../src/spee/game/field-sim.mjs';
 import {createAutopilot} from '../src/spee/game/autopilot.mjs';
 import {createCareer} from '../src/spee/game/career.mjs';
@@ -77,4 +77,12 @@ test('V194 words: both languages everywhere, codex opened by what was met',()=>{
  const none={seen:{},done:[],chapters:0,hives:0},all={seen:Object.fromEntries([...Object.keys(ENEMIES),'egg'].map(k=>[k,3])),done:['homage-hadley','archive-nostromo','homage-lv223'],chapters:12,hives:3};assert.ok(V.codexOpen(none).length<6);assert.equal(V.codexOpen(all).length,V.CODEX.length);
  for(const k of ['p_cocoon','p_loot_ammo','p_loot_med','p_loot_intel','p_leaveNow'])assert.ok(TEXT_KEYS.includes(k));
  const src=readFileSync(new URL('../src/spee/game/service.mjs',import.meta.url),'utf8');assert.ok(!/localStorage|document\.|window\./.test(src));
+});
+test('V194 colony: hours pass, the council calms or angers, a strike stops the income',()=>{
+ const c=createCareer({name:'T',seed:8});settle(c,9);c.foundColony();const h0=c.colonyLife().hour,day=c.state.day;c.waitColony(6);assert.equal(c.colonyLife().hour,(h0+6)%24);for(let i=0;i<3;i++)c.waitColony(6);assert.equal(c.colonyLife().hour,h0);assert.ok(c.state.day>day);
+ const kid=c.colonyLife().citizens.find(q=>q.isChild);assert.ok(kid.nonCombatant);assert.notEqual(kid.routine,'work_shift');
+ for(let i=0;i<4&&!c.colonyLife().strike;i++){assert.equal(c.council('enforce_quota').ok,true);assert.equal(c.council('fair_shares').ok,false);c.advance(3);}assert.equal(c.colonyLife().strike,true);
+ assert.equal(c.council('fair_shares').ok,true);assert.equal(createCareer({},c.save()).colonyLife().grievance,c.colonyLife().grievance);
+ for(const q of c.colonyLife().citizens)assert.ok(TEXT_KEYS.includes('j_'+q.role));
+ const site=createColonySite(c.cityView().grid,c.cityView().progress),n=createNav(site),f=n.field(site.spawn.x,site.spawn.z);for(const s of site.stations)assert.ok(f[n.snap(s.x,s.z)]>=0,s.id);
 });

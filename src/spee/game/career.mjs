@@ -88,7 +88,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
   city.morale=Math.max(0,Math.min(100,city.morale+(good?1:-4)+(v.care?.3:0)-(v.crisis?3:0)+(v.settlers>v.budget.housing?-1:0)));
   if(good&&v.budget.housing>city.settlers&&city.morale>35)city.settlers=Math.min(v.budget.housing,city.settlers+1+Math.floor(r()*3));
   else if(!good)city.settlers=Math.max(0,city.settlers-(v.budget.viable?1:2));
-  if(v.income>0)spent.credits-=v.income;else pay(Math.min(wallet().credits,-v.income),'credits');
+  if(v.income>0){if(!population.state.strikeActive)spent.credits-=v.income;}else pay(Math.min(wallet().credits,-v.income),'credits');
   if(city.crisis){if(day-city.crisis.from>=5){const t=v.grid.structures.filter(b=>b.enabled);if(t.length){const b=t[Math.floor(r()*t.length)];city.damaged.push(b.instanceId);note(`${getStructureProfile(b.profileId).name} : hors service`,`${getStructureProfile(b.profileId).name}: out of service`);}city.crisis=null;}}
   else if(completed()>=10&&city.settlers>12&&r()<.09/(1+v.defense*.6)){city.crisis={kind:CRISIS_TYPES[Math.floor(r()*CRISIS_TYPES.length)],severity:1+Math.floor(r()*3),from:day};note('Alerte à Solstice','Alert on Solstice');}
   const p=population.state;if(p.jurisdiction!=='independent_free'&&campaign.state.choices.ophirCharter==='independent_charter')population.syncJurisdiction('independent_free');
@@ -169,6 +169,13 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
    if(what==='freight'){const to=others.sort((a,b)=>a.industry.alloy-b.industry.alloy)[0];return war.dispatchFreightRoute(worldId,to.worldId,{cargo:'alloy',units:Math.min(20,col.industry.alloy)});}
    if(what==='fleet'){const r=war.dispatchFleet('ud4l-wing-alpha',worldId);if(r.ok&&r.crisisCleared)note('L\'escadrille a dégagé la colonie','The wing cleared the colony');return r;}
    return {ok:false};
+  },
+  // --- Life on Solstice: the hour, the named families and the council.
+  colonyLife(){const p=population.state;return {hour:p.hour,grievance:p.grievanceLevel,strike:p.strikeActive,citizens:p.citizens,canMeet:Boolean(city)&&(flags.council??-9)+3<=day};},
+  waitColony(hours){if(!city)return {ok:false};const before=population.state.hour;population.stepRoutines(cityView().grid,hours);if(before+hours>=24)advance(1);return {ok:true,hour:population.state.hour};},
+  council(action){
+   if(!city||(flags.council??-9)+3>day)return {ok:false,reason:'busy'};if(action==='fair_shares'&&!pay(60,'credits'))return {ok:false,reason:'funds'};
+   if(action==='enforce_quota')spent.credits-=150;const r=population.mediateLaborGrievance(action);flags.council=day;city.morale=Math.max(0,Math.min(100,city.morale+(action==='enforce_quota'?-8:action==='fair_shares'?5:2)));conduct=Math.max(0,Math.min(100,conduct+(action==='enforce_quota'?-3:1)));return {ok:true,...r};
   },
   market(){return market(location,day,standing,profile.seed);},
   trade(good,units){const m=market(location,day,standing,profile.seed),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
