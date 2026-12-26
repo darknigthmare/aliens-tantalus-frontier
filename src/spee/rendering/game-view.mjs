@@ -1,4 +1,5 @@
 // V192 — Draws the living part of a play space: people, creatures, vehicles, shots, pools, flares and the weapon in hand.
+import {composeLook,crewLook} from '../game/marine-kit.mjs';
 import {initFigures,buildHuman,animateHuman,buildXeno,animateXeno,buildFacehugger,animateFacehugger,buildApc,buildSentry,buildWeapon,buildForearm,buildHeldArms,figuresReady,buildLoader,buildEgg,animateEgg,buildChestburster,animateChestburster,buildCocoon,animateCocoon,mat} from './figures.mjs';
 import {createSiteView} from './site-view.mjs';
 import {buildInterior,SEATS} from './vehicle-interior.mjs';
@@ -11,7 +12,7 @@ const turn=(o,yaw,k)=>{o.rotation.y+=Math.atan2(Math.sin(yaw-o.rotation.y),Math.
 
 export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality=1,profile={},wardrobe=null,op=null,walker=null,renderer=null}={}){
  initFigures(T);const view=createSiteView(T,scene,site,{sky,hazard,quality,renderer}),root=new T.Group();scene.add(root);
- const wear=readWardrobe(wardrobe),myLook=outfitById(wear.outfit).look,squadLook=outfitById(wear.squad).look;
+ const wear=readWardrobe(wardrobe),myLook=composeLook(outfitById(wear.outfit).look,wear.parts,{name:wardrobe?.name,rank:wardrobe?.rank}),squadBase=outfitById(wear.squad).look,squadLook=id=>crewLook(squadBase,wardrobe?.crew?.[id]);
  const actors=new Map(),fx=[],own=[];const keep=o=>{own.push(o);return o;};
  const torch=new T.SpotLight(0xf3f6ff,0,38,.46,.55,1.25),torchTarget=new T.Object3D();torch.castShadow=quality>.5&&site.indoor;if(torch.castShadow){torch.shadow.mapSize.set(quality>.8?1024:512,quality>.8?1024:512);torch.shadow.bias=-.002;torch.shadow.normalBias=.04;torch.shadow.camera.near=.5;}root.add(torch,torchTarget);torch.target=torchTarget;
  const flash=new T.PointLight(0xffc98a,0,14,1.8),flareLights=[0,1].map(()=>{const l=new T.PointLight(0xff4a35,0,16,1.5);root.add(l);return l;});root.add(flash);
@@ -48,7 +49,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const beacon=new T.Mesh(keep(new T.CylinderGeometry(.62,.62,.03,28,1,true)),beaconMat);root.add(beacon);
  const apc=op?.vehicle?buildApc():null;if(apc){root.add(apc);apc.userData.outside=true;}let cabin=null;
  const flags=(op?.site.flags??[]).map(q=>buildFlag(q));
- const crewFigure=(id,o,seed,face=null)=>{const c=CREW[id]??{outfit:'marine',skin:face?.skin??1,hair:face?.hair??1,seed:Number(id.slice(3))+4};return buildHuman({outfit:o??c.outfit,sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,helmet:c.helmet,weapon:o?undefined:c.outfit==='marine'?null:undefined,look:(o??c.outfit)==='marine'?squadLook:null,finish:wear.finish});};
+ const crewFigure=(id,o,seed,face=null)=>{const c=CREW[id]??{outfit:'marine',skin:face?.skin??1,hair:face?.hair??1,seed:Number(id.slice(3))+4};return buildHuman({outfit:o??c.outfit,sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,helmet:c.helmet,weapon:o?undefined:c.outfit==='marine'?null:undefined,look:(o??c.outfit)==='marine'?squadLook(id):null,finish:wear.finish});};
  // A zone's mast: the holder's colours come down, ours go up.
  function buildFlag(q){const g=new T.Group(),y=site.ground(q.x,q.z),steel=mat('steel',0x6c7375,{rough:.4,metal:.7});g.position.set(q.x+2.2,y,q.z+1.2);const add=(geo,m,yy)=>{const o=new T.Mesh(keep(geo),m);o.position.y=yy;o.castShadow=true;g.add(o);return o;};add(new T.CylinderGeometry(.05,.08,7.4,14),steel,3.7);add(new T.CylinderGeometry(.4,.55,.3,20),mat('conc',0x7a786f,{rough:.95}),.1);add(new T.SphereGeometry(.09,16,10),steel,7.42);
   const cloth=ours=>{const c=document.createElement('canvas');c.width=384;c.height=230;const x=c.getContext('2d');x.fillStyle=ours?'#38402c':'#5e2f1c';x.fillRect(0,0,384,230);x.textAlign='center';if(ours){x.strokeStyle=x.fillStyle='#c9c29a';x.lineWidth=7;x.strokeRect(14,14,356,202);x.font='bold 84px sans-serif';x.fillText('USCM',192,146);}else{x.fillStyle='#1c1512';for(let i=0;i<4;i++){x.beginPath();x.moveTo(i*110-60,230);x.lineTo(i*110+60,0);x.lineTo(i*110+100,0);x.lineTo(i*110-20,230);x.fill();}}const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;return t;},tex=[cloth(false),cloth(true)],geo=keep(new T.PlaneGeometry(1.9,1.15,18,6)),m=keep(new T.MeshStandardMaterial({map:tex[0],side:T.DoubleSide,roughness:.95})),f=new T.Mesh(geo,m);geo.translate(.98,0,0);f.castShadow=true;g.add(f);

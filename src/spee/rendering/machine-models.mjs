@@ -16,6 +16,14 @@ for(const k of ['hh_operations','hh_module','hh_garage','hh_tower','hh_windbreak
 for(const k of ['colony_door','colony_corridor','ops_table','ops_console','medlab_table','bunk','locker','mess_table','weapon_rack','barrel'])LOOK[k]=PALE;
 LOOK.ops_table={...PALE,glass:[0x0a1f1e,.12,.1,null,0x7fe8dc,.75],screen:[0x0a1f1e,.12,.1,null,0x7fe8dc,.75]};
 for(const k of ['medlab_tank','cryotube','daihotai_tractor'])LOOK[k]={...PALE,...CLEAR};
+// V199 — furniture and vehicles of the colonies.
+Object.assign(BASE,{leaf:[0x3f6a34,.8,0,null]});
+for(const k of ['wall_terminal','intercom','extinguisher','ceiling_light','office_chair','desk_cluttered','admin_desk','bar_stool','school_desk','drawings_board','workbench','generator','boiler','storage_rack','fuel_tank','fuel_pump','server_rack','shower_stall','catwalk','works_stair','tube_exchanger','vehicle_gate','reaction_column','med_scanner','barricade','vent_duct'])LOOK[k]??=PALE;
+for(const k of ['med_cabinet','med_bed','vending_machine','washbasin','bar_counter','coffee_machine','microscope','toy_set','welding_set'])LOOK[k]={...PALE,...CLEAR};
+LOOK.hh_trike={hull:[0x2f9c94,.55,0,null],hull2:[0xc58ab4,.5,0,null],orange:[0xe0641c,.5,0,null],white:[0xd8c79c,.55,0,null],yellow:[0xd79a28,.5,0,null]};LOOK.hh_sign={...PALE,white:[0xb4b09c,.7,.05,'panel'],dark:[0x23262a,.7,0,null]};
+LOOK.ud4l_cockpit=LOOK.ud4l_hold={hull:[0x575d5e,.72,.15,null],hull2:[0x3a4042,.75,.15,null],...CLEAR};LOOK.uss_sulaco={hull:[0x5b6266,.7,.3,'panel'],hull2:[0x474d51,.72,.3,'panel']};
+LOOK.hydroponic_bay={...PALE,...CLEAR,hull2:[0x3f6a34,.8,0,null]};
+for(const k of ['tern_rover','burro_hauler','dray_forklift','mole_drill','heron_excavator','skerry_rover','cairn_carrier','anvil_howitzer','squall_launcher','petrel_gunship','stork_lifter','shrike_interceptor'])LOOK[k]=CLEAR;
 function material(id,slot,over){const s=over?.[slot]??LOOK[id]?.[slot]??BASE[slot]??BASE.dark,k=s.join();let m=mats.get(k);if(!m){m=new T.MeshStandardMaterial({color:s[0],roughness:s[1],metalness:s[2],vertexColors:true,emissive:s[4]??0,emissiveIntensity:s[5]??0,transparent:s[6]!==undefined,opacity:s[6]??1,depthWrite:s[6]===undefined});if(s[3])enhance(m,s[3]);mats.set(k,m);}return m;}
 export function buildMachine(id,over=null,shadow=true){const root=new T.Group();root.name=id;for(const p of lib[id].parts){const g=new T.Group();g.name=p.name;g.position.copy(p.pos);for(const q of p.meshes){const m=new T.Mesh(q.geo,material(id,q.slot,over));m.castShadow=shadow;m.receiveShadow=true;g.add(m);}root.add(g);}return root;}
 

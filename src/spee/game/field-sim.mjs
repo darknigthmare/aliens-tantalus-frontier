@@ -13,6 +13,9 @@ export const ENEMIES=Object.freeze({
  praetorian:{hp:460,speed:3.9,damage:30,reach:2.4,family:'xeno',caste:'praetorian',acid:1.8,height:3},
  queen:{hp:1300,speed:3.5,damage:40,reach:3.2,family:'xeno',caste:'queen',acid:2.6,height:4.4},
  neomorph:{hp:80,speed:5.8,damage:15,reach:1.6,family:'xeno',caste:'runner',acid:0,height:1.7},
+ bigchap:{hp:160,speed:4.9,damage:34,reach:1.9,family:'xeno',caste:'drone',acid:1.4,height:2.2},
+ crusher:{hp:420,speed:5.4,damage:32,reach:2.1,family:'xeno',caste:'runner',acid:1.6,height:1.9},
+ predalien:{hp:300,speed:4.4,damage:30,reach:2,family:'xeno',caste:'warrior',acid:1.4,height:2.5},
  facehugger:{hp:12,speed:5.2,damage:0,reach:1.1,family:'xeno',caste:'runner',acid:.4,height:.3,latch:true},
  joe:{hp:160,speed:1.7,damage:16,reach:1.5,family:'unit',archetype:'working_joe',height:1.85},
  merc:{hp:100,speed:2.7,damage:7,reach:22,family:'unit',archetype:'wy_mercenary',ranged:true,height:1.8},
@@ -87,7 +90,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  const killedBefore=resume?.cleared??0;
  {const list=[];for(const [k,n] of Object.entries(mission.threat))for(let i=0;i<n;i++)list.push(k);
   list.slice(killedBefore).forEach((k,i)=>{const s=site.spots[(i*2+1)%site.spots.length]??site.points.at(-1);
-   if(k==='stalker'||k==='stalkerRunner')spawnEnemy(k==='stalker'?'drone':'runner',s.x,s.z,{stalker:true});
+   if(k==='stalker'||k==='stalkerRunner')spawnEnemy(k==='stalkerRunner'?'runner':mission.homageSite||mission.archiveIsolated?'bigchap':'drone',s.x,s.z,{stalker:true});
    else spawnEnemy(k,s.x+(r()-.5)*4,s.z+(r()-.5)*4,{tag:'ambient'});});}
  const current=()=>mission.objectives[objective]??null;
  const pointOf=i=>i<mission.objectives.length?site.points[i]:site.exit;

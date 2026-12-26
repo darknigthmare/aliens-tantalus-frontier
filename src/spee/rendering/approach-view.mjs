@@ -1,6 +1,7 @@
 // V193 — What the pilot sees: the cockpit of the dropship, the station to dock with, and the world turning below.
 import {enhance} from './surface-maps.mjs';
 import {initFigures,mat} from './figures.mjs';
+import {machineReady,buildMachine} from './machine-models.mjs';
 import {rng} from '../game/site.mjs';
 
 const NOISE='float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}';
@@ -20,6 +21,8 @@ export function buildStars(T,count=2600,radius=700){const p=new Float32Array(cou
 // Station: the collar straight ahead, ring sections, tanks, masts, lit ports. The collar opens at z = 7.4.
 export function buildDock(T,{color=0x7c93a3,seed=2}={}){
  initFigures(T);const g=new T.Group(),r=rng('dock'+seed),std=(c,ro,me,k)=>enhance(new T.MeshStandardMaterial({color:c,roughness:ro,metalness:me}),k),hull=std(0x6b7270,.62,.45,'station'),dark=std(0x2a3032,.55,.55,'station'),pale=std(0x8f928a,.66,.3,'station'),win=mat('dockwin',0x1a1206,{emissive:0xffd9a0,glow:2.2});
+ // VESTA-6, a Conestoga like the Sulaco, holds station off the collar.
+ if(machineReady('uss_sulaco')){const v=buildMachine('uss_sulaco',null,false);v.position.set(-118,34,118);v.rotation.set(0,1.95,0);const b=new T.Box3().setFromObject(v),L=b.getSize(new T.Vector3()).length();v.scale.setScalar(190/L);g.add(v);}
  const M=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o;},B=(w,h,d,m,x,y,z)=>M(new T.BoxGeometry(w,h,d),m,x,y,z),C=(a,b,h,m,x,y,z,rx=0,rz=0,n=48)=>M(new T.CylinderGeometry(a,b,h,n),m,x,y,z,rx,0,rz);
  C(17,19,44,hull,0,0,34,Math.PI/2);C(14,17,5,dark,0,0,10.6,Math.PI/2);for(let i=0;i<4;i++)M(new T.TorusGeometry(17.7+i*.5,.55,12,72),pale,0,0,15+i*11);for(let i=0;i<16;i++){const a=i*.3927,q=M(new T.BoxGeometry(1.1,1.3,38),dark,Math.cos(a)*18.4,Math.sin(a)*18.4,33);q.rotation.z=a;}
  for(const s of [-1,1]){B(52,9,14,hull,s*42,2,40);B(48,2.2,16,dark,s*42,7.4,40);C(8.5,8.5,30,pale,s*62,-10,42,0,Math.PI/2);for(const q of [-15,15])M(new T.SphereGeometry(8.5,40,24),pale,s*62+q,-10,42);for(let i=0;i<3;i++){B(3,34,3,dark,s*(28+i*14),22,46);B(13,.8,22,std(0x1a2a44,.25,.6,'station'),s*(28+i*14),36-i*3,46);}}
@@ -45,6 +48,8 @@ export function buildLowland(T,{color=0x5b5a50,x=0,z=0,seed=3}={}){
 }
 // Cockpit frame, dash and lit instruments. Attached to the eye.
 export function buildCockpit(T){
+ if(machineReady('ud4l_cockpit')){// V199: the sculpted cockpit, seen from the front seat; only the live instruments are added over its screens.
+  const g=new T.Group(),c=buildMachine('ud4l_cockpit',null,false);c.rotation.y=Math.PI;c.position.set(0,-3.16,5.3);g.add(c);const l=new T.PointLight(0x9fe8c0,.5,2.4,1.6);l.position.set(0,-.1,-.35);const d=new T.PointLight(0xdfe8f0,1.2,4,1.5);d.position.set(0,.9,.4);g.add(l,d);g.traverse(o=>{o.castShadow=false;});return g;}
  initFigures(T);const g=new T.Group(),fr=mat('ckf',0x23282a,{rough:.6,metal:.5}),soft=mat('rub',0x121312,{rough:.85}),add=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o;},bar=(a,b,r=.018)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=add(new T.CylinderGeometry(r,r,A.distanceTo(B),12),fr,0,0,0);o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());return o;};
  for(const s of [-1,1]){bar([s*.42,-.36,-.78],[s*.26,.44,-.66]);bar([s*.26,.44,-.66],[s*.1,.52,-.3]);bar([s*.42,-.36,-.78],[s*.86,-.2,-.42]);bar([s*.86,-.2,-.42],[s*.62,.42,-.34],.024);}bar([-.26,.44,-.66],[.26,.44,-.66],.022);bar([-.42,-.36,-.78],[.42,-.36,-.78],.022);
  const dash=add(new T.CapsuleGeometry(.07,1.15,8,24),soft,0,-.4,-.68,0,0,Math.PI/2);dash.scale.set(1,1,1.6);add(new T.BoxGeometry(1.2,.3,.03),fr,0,-.52,-.58,-.55);

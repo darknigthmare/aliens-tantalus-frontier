@@ -14,5 +14,8 @@ test('V195 figures: both bodies carry every garment, the shared skeleton and a l
 test('V195 machines and weapons: every file opens, is named in the loader, and the whole set stays light',()=>{
  const files=readdirSync(dir),glb=files.filter(f=>f.endsWith('.glb')&&!f.startsWith('human-')).map(f=>f.slice(0,-4)),fig=readFileSync(new URL('../src/spee/rendering/figures.mjs',import.meta.url),'utf8');
  for(const id of ['m577','ud4l','p5000','ua571c','m41a_pulse_rifle','m56_smartgun','m56_harness','m240_incinerator','m314_motion_tracker','m37a2_shotgun','vp70_pistol','m4a3_service_pistol','m83_sadar']){assert.ok(glb.includes(id),id);assert.ok(fig.includes(id),id);assert.ok(gltf(id+'.glb').meshes.length>0,id);}
- assert.ok(files.reduce((n,f)=>n+read(f).length,0)<24e6);
+ // V199: what the title waits for stays light; furniture, colony machines and ships come after it.
+ const src=readFileSync(new URL('../tools/spee-preview/models.mjs',import.meta.url),'utf8'),later=new RegExp(src.match(/const later=\/(.+)\/;/)[1]),first=files.filter(f=>f.endsWith('.glb')&&!later.test('/'+f));
+ assert.ok(first.reduce((n,f)=>n+read(f).length,0)<28e6);assert.ok(files.reduce((n,f)=>n+read(f).length,0)<64e6);
+ for(const f of files.filter(f=>f.endsWith('.glb')))assert.ok(read(f).length<4.5e6,f);
 });

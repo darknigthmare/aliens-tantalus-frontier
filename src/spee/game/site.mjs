@@ -24,6 +24,11 @@ const ROOM_PROPS={
 const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[2.4,.8,1.75],rack:[2,2.2,.55],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
  tank:[1.1,2.4,1.1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
  light:[.5,3,.5],tree:[.7,8,.7],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
+// V199 — Working furniture. `FEATURES` stands at the middle of a wall that has no door, so a room says what it is for.
+Object.assign(PROP_SIZE,{serverrack:[.75,2.3,.9],workbench:[2,1.8,.95],boiler:[1.5,2.6,1.1],shelf:[2.5,2.6,.9],basin:[.9,1.95,.5],shower:[.95,2.2,.95],vending:[1,1.9,.8],admindesk:[2.1,1.1,.9],scanner:[2,1.9,2.4],hydro:[2.55,2.1,.75],drawings:[1.9,1.1,.08],medcab:[.8,.8,.3],welder:[1,1.3,1.3],terminal:[.5,1.05,.4],
+ rover:[3,3.4,5.4],truck:[3,3.3,8.3],forklift:[1.6,2.3,3.7],drill:[2.9,3,8.5],digger:[2.8,4.1,6.5],sciencerover:[2.9,3,4.6],carrier:[3.2,3,7.5],battletank:[3.8,2.8,7],launcher:[3.3,3.5,7],howitzer:[3,3.6,8.5],fueltank:[2,3.2,4.6],pump:[.85,1.95,.6],dish:[2.7,3.4,2.3]});
+const FEATURES={admin:['admindesk','serverrack','terminal','shelf'],habitat:['basin','drawings','shower','desk'],mess:['vending','counter','terminal','basin'],services:['workbench','boiler','shelf','welder'],lab:['medcab','serverrack','hydro','terminal'],storage:['shelf','shelf','terminal','shelf'],generator:['boiler','terminal','workbench','boiler'],ward:['medcab','basin','serverrack','medcab'],control:['serverrack','terminal','serverrack','desk'],quarters:['basin','desk','shower','drawings'],bridge:['serverrack','terminal','serverrack','terminal'],cryo:['terminal','medcab','basin','terminal'],engine:['boiler','terminal','workbench','serverrack']};
+const HANGING={medcab:1.15,drawings:1.05,terminal:.75};
 export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
 
 export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],seed='site'}){
@@ -56,6 +61,9 @@ export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],see
   lamps.push({x:m.x,y:height-.25,z:m.z,room:m.id,flicker:r()<.22,outdoor:m.open});
   if(!m.open&&m.vent!==false)vents.push({x:m.x+(r()<.5?-2.6:2.6),z:m.z+(r()<.5?-2.6:2.6),room:m.id});
  }
+ if(['colony','station','ship'].includes(env))for(const m of rooms){const list=FEATURES[m.kind];if(!list||m.open||m.bare)continue;let n=(m.gx*3+m.gz*5)&3;
+  for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]]){const b=byCell.get((m.gx+dx)+','+(m.gz+dz));if(b&&linked.has([m.id,b.id].sort().join('|')))continue;const k=list[n++%list.length],[w,h,d]=propSize(k),o=half-T-d/2-.04,x=m.x+dx*o,z=m.z+dz*o,y=HANGING[k]??0,a=dx?d:w,c=dx?w:d;if(h>height-.3)continue;
+   props.push({kind:k,x,y:0,z,yaw:dx?-dx*Math.PI/2:dz>0?Math.PI:0,room:m.id});if(!y||k==='terminal')boxes.push({id:'f'+boxes.length,min:[x-a/2,0,z-c/2],max:[x+a/2,y+h,z+c/2],mat:'prop'});}}
  const xs=rooms.map(m=>m.x),zs=rooms.map(m=>m.z),s=rooms.find(m=>m.id===start);
  return {id,env,indoor:true,height,rooms,links,boxes,doors,props,lamps,vents,
   bounds:{minX:Math.min(...xs)-half,maxX:Math.max(...xs)+half,minZ:Math.min(...zs)-half,maxZ:Math.max(...zs)+half},
@@ -108,6 +116,8 @@ function missionSurface(m,seed){
  for(let i=0,tries=0;i<44&&tries<500;tries++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.hypot(x,z+52)<16||nearPath(x,z,6))continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
  const flora=FLORA[m.worldId]??null;if(flora==='conifer'){const t=rng(m.id+':trees:'+seed);for(let i=0,k=0;i<95&&k<900;k++){const x=(t()*2-1)*(R-3),z=(t()*2-1)*(R-3);if(Math.hypot(x,z+52)<15||nearPath(x,z,7.5)||boxes.some(b=>x>b.min[0]-1&&x<b.max[0]+1&&z>b.min[2]-1&&z<b.max[2]+1))continue;solid('tree',x,z,.75+t()*.6,t()*6.28);i++;}}
  points.forEach((p,i)=>{const s=i%2?1:-1;solid('shelter',p.x+s*7.5,p.z+3.2,1);solid('crate',p.x-s*3.4,p.z+2.4);solid('barrel',p.x-s*3.6,p.z-2);lamps.push({x:p.x+s*2.6,y:ground(p.x,p.z)+3,z:p.z+2.8,outdoor:true});});
+ // Working machines beside the shelters: what a site does shows from the road.
+ if(!m.homageSite)points.forEach((p,i)=>{const k=['rover','digger','sciencerover','truck','drill'][(i+m.id.length)%5],s=i%2?-1:1,[w,,d]=propSize(k),x=p.x+s*10,z=p.z-5;if(Math.abs(x)>R-6||nearPath(x,z,4.6)||Math.hypot(x,z+52)<14||boxes.some(b=>x+w>b.min[0]&&x-w<b.max[0]&&z+d*.7>b.min[2]&&z-d*.7<b.max[2]))return;solid(k,x,z);});
  solid('crate',-7,-55);solid('light',7,-46);lamps.push({x:7,y:3,z:-46,outdoor:true});
  for(const [x0,z0,x1,z1] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[x0,-20,z0],max:[x1,30,z1],mat:'bound'});
  return {id:m.id,env:'surface',flora,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
@@ -124,6 +134,7 @@ function missionBase(m,seed){
  const A={x:-18,z:2},B={x:18,z:12},K={x:0,z:27};
  house('CB-DEF-04',-25,-4,5,5);house('CB-DEF-04',26,36,5,5);house('CB-ADM-01',0,36,15,8);house('CB-LOG-01',26,14,8,14);house('CB-HAB-01',-24,22,10,9);house('CB-HAB-01',-24,35,10,9);house('CB-SUP-01',14,-3,8,7);house('CB-LOG-02',17,33,8,7);
  for(const [k,x,z] of [['crate',-14,6],['crate',-15.4,-1.6],['barrel',-21.4,5],['crate',13,9],['crate',14.4,16],['barrel',21,8],['crate',-4.6,22],['crate',4.6,22],['barrel',5,30],['crate',-6,4],['crate',5,6],['crate',-2,12],['barrel',7,-6],['crate',-9,-6]])solid(k,x,z);
+ solid('carrier',-9,-19);solid('launcher',27,2);solid('fueltank',-29,10);solid('forklift',19.5,20);solid('dish',-14,38);solid('battletank',11,-18);
  for(let i=0,t=0;i<30&&t<400;t++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.abs(x-C.x)<W+5&&Math.abs(z-C.z)<D+5||Math.hypot(x,z+52)<16||Math.abs(x)<7&&z<0)continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
  for(const [x,z] of [[-14,-7],[14,2],[-12,16],[10,24],[-6,31],[6,-8]])lamps.push({x,y:4,z,outdoor:true});solid('crate',-7,-55);lamps.push({x:7,y:3,z:-46,outdoor:true});solid('light',7,-46);
  for(const [a,b,c,d] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[a,-20,b],max:[c,30,d],mat:'bound'});
@@ -150,7 +161,7 @@ function missionHadley(m,seed){
   for(const s of [-1,1]){const a=s<0?-4.8:1.15,b=s<0?-1.15:4.8;site.boxes.push({id:'c'+site.boxes.length,min:along==='z'?[q.x+a,0,q.z-4.8]:[q.x-4.8,0,q.z+a],max:along==='z'?[q.x+b,3.4,q.z+4.8]:[q.x+4.8,3.4,q.z+b],mat:'prop'});}
   site.lamps.find(l=>l.room===q.id).y=2.75;}
  const ops=at('ops'),holo=[2.4,1,1.7];site.props.push({kind:'holo',x:ops.x,y:0,z:ops.z+.6,yaw:0,room:'ops'});site.boxes.push({id:'opstable',min:[ops.x-holo[0]/2,0,ops.z+.6-holo[2]/2],max:[ops.x+holo[0]/2,holo[1],ops.z+.6+holo[2]/2],mat:'prop'});
- site.decor=[['hh_operations',0,30.9,Math.PI,1],['hh_garage',-11.7,14.8,Math.PI/2],['hh_module',10.2,15.9,-Math.PI/2],['hh_windbreak',-9.6,1.9,Math.PI/2],['hh_windbreak',9.6,4.5,-Math.PI/2],['hh_windbreak',9.6,-5.5,-Math.PI/2],['hh_tower',15.5,-13,Math.PI],['daihotai_tractor',2.7,9.2,2.95]].map(([id,x,z,yaw,front])=>({id,x,z,yaw,front:Boolean(front)}));
+ site.decor=[['hh_operations',0,30.9,Math.PI,1],['hh_garage',-11.7,14.8,Math.PI/2],['hh_module',10.2,15.9,-Math.PI/2],['hh_windbreak',-9.6,1.9,Math.PI/2],['hh_windbreak',9.6,4.5,-Math.PI/2],['hh_windbreak',9.6,-5.5,-Math.PI/2],['hh_tower',15.5,-13,Math.PI],['daihotai_tractor',2.7,9.2,2.95],['hh_sign',4.1,-4.4,2.75],['hh_trike',.45,33.9,.5],['hh_trike',-18.2,41.3,2.2]].map(([id,x,z,yaw,front])=>({id,x,z,yaw,front:Boolean(front)}));
  site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
  site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
  for(const [id,x,y,z] of [['pad',-4.6,5.6,2],['st1',4.6,5.2,15.6],['st2',-4.4,5.2,17.2]])Object.assign(site.lamps.find(l=>l.room===id),{x,y,z,flicker:id==='st1'});

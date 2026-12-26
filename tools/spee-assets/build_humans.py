@@ -2,12 +2,13 @@
    python tools/spee-assets/build_humans.py <male|female> CACHE.blend [--preview DIR]
 Writes models/human-<sex>.glb (skinned parts, face and hand shapes) and the two face textures."""
 from human_head import *
+from human_field import field
 import json, bmesh
 from mathutils.kdtree import KDTree
 ALL = BONES + ['bellL', 'bellR']
 def main(sex, cache):
     d = restore(sex, cache); b = d.b; H, k = d.H, d.k; J = b.rest(); parts = {}
-    P = armour(d); P |= belt(d); P |= helmet(d); src = b.v; kd = KDTree(len(src)); [kd.insert(Vector(p), i) for i, p in enumerate(src)]; kd.balance()
+    P = armour(d); P |= belt(d); P |= helmet(d); P |= field(d, P); src = b.v; kd = KDTree(len(src)); [kd.insert(Vector(p), i) for i, p in enumerate(src)]; kd.balance()
     def soft(a):
         W = np.zeros((len(a), len(ALL)))
         for i, p in enumerate(a):
@@ -60,7 +61,7 @@ def main(sex, cache):
     occlusion(head, .05, 24, strength=.75); add('head', head, pad(b.W[used]), {n: q[used] for n, q in {'blink': blink, 'talk': talk, **shapes}.items()})
     base = b.curl(RELAX); g, tr = b.curl(GRIP), b.curl(TRIG); mir = lambda dv: dv + dv[b.mir] * [-1, 1, 1] * (b.v[:, :1] < 0) * 1.0
     side = b.v[:, 0:1] > 0; both = lambda a: np.where(side, a - b.v, (a - b.v)[b.mir] * [-1, 1, 1]); rl = both(base); kg = both(g) - rl; kt = both(tr) - both(g); hv = b.v + rl
-    fi = [i for i, f in enumerate(b.faces) if all(arm[j] and t[j] > .10 for j in f)]; arms, used = skin_part('arms', fi, hv); occlusion(arms, .03, 16, strength=.6); add('arms', arms, pad(b.W[used]), {'grip': kg[used], 'trig': kt[used]})
+    fi = [i for i, f in enumerate(b.faces) if all(arm[j] and t[j] > .03 for j in f)]; arms, used = skin_part('arms', fi, hv); occlusion(arms, .03, 16, strength=.6); add('arms', arms, pad(b.W[used]), {'grip': kg[used], 'trig': kt[used]})
     tipd = np.minimum.reduce([b.geo(TIPS[q], .1) for q in TIPS]); tipd = np.where(b.v[:, 0] > 0, tipd, tipd[b.mir]); fi = [i for i, f in enumerate(b.faces) if all(arm[j] and t[j] > 1.86 and tipd[j] > .034 * k for j in f)]; gl, used = skin_part('gloves', fi, hv, 'glove'); a = co(gl.data); a += normals(gl) * .0022; set_co(gl.data, a); occlusion(gl, .03, 16, strength=.6); add('gloves', gl, pad(b.W[used]), {'grip': kg[used], 'trig': kt[used]})
     # --- Eyes and lashes ride on the head bone.
     ey = []
@@ -119,9 +120,19 @@ def main(sex, cache):
     rolls = lambda o: [ring(l, roll, 'roll') for l in cuffs(o)]; tees = lambda o: [ring(neck(o), tee, 'tee')]; clean = [x for x in rolls(tk)]; cn = tees(tk)
     cloth('shirt', [tk]); cloth('shirtUnder', [under]); cloth('rolls', clean); cloth('teeCollar', cn)
     lg = tuck(d, d.parts['long'], Skin(trs), .006, lambda a: smooth(.592 * H, .58 * H, a[:, 1]) * ~d.is_arm(a)); lu = tuck(d, lg, d.shell, .009, lambda a: (~d.is_arm(a) | (d.arm_t(a) < .12)) * smooth(.588 * H, .60 * H, a[:, 1]) * (a[:, 1] < .80 * H)); cuffp = [(-.004, -.004), (.003, -.006), (.005, 0), (.005, .03), (.001, .034), (-.004, .03)]
-    ls = Skin(lg); co_ = [ring(neck(lg), stand, 'cloth')]; cu = [ring(l, cuffp, 'cloth') for l in cuffs(lg)]; cloth('long', [lg] + cu); cloth('longUnder', [lu] + [cp(x) for x in ()]); cloth('collar', co_); cloth('trousers', [trs]); bx = d.S[0] - .085 * k; br = []
+    ls = Skin(lg); co_ = [ring(neck(lg), stand, 'cloth')]; cu = [ring(l, cuffp, 'cloth') for l in cuffs(lg)]; cloth('long', [lg] + cu); cloth('longUnder', [lu] + [cp(x) for x in ()]); cloth('collar', co_)
+    # Bloused trousers: gathered under the greaves and into the boots, the way the film's marines wear them.
+    Kn, An = b.J['shinL'][0], b.ankle; by = co(d.parts['boots'].data)[:, 1].max(); grt = Kn[1] - .012 * k
+    def gather(level, inner, soft_):
+        bt = cp(trs); a = co(bt.data)
+        for i in np.where(a[:, 1] < level + soft_ + .02 * k)[0]:
+            s_ = 1 if a[i][0] > 0 else -1; K_, A_ = Kn * [s_, 1, 1], An * [s_, 1, 1]; w = np.clip((Kn[1] - a[i][1]) / (Kn[1] - An[1]), -.3, 1.2); c_ = K_ + (A_ - K_) * w; r_ = a[i] - c_; l = np.linalg.norm(r_[[0, 2]]); bk_ = np.clip(-r_[2] / (l + 1e-6), 0, 1); u = np.clip((a[i][1] - level) / soft_, 0, 1)
+            lim = (inner + .018 * bk_ + .0022 * math.sin(math.atan2(r_[2], r_[0]) * 9 + w * 14)) * k + (.030 * min(1, u * 3) + .040 * u) * k * (u > 0); lim *= 1 - .35 * smooth(by + .01, by - .03, a[i][1]); m_ = min(1, lim / (l + 1e-6)); a[i][0] = c_[0] + r_[0] * m_; a[i][2] = c_[2] + r_[2] * m_
+            if a[i][1] < by - .05 * k: a[i][1] = by - .05 * k - (by - .05 * k - a[i][1]) * .2
+        set_co(bt.data, relax(bt, a, 2, .4)); return bt
+    cloth('bloused', [gather(grt, .043, .13 * k)]); cloth('booted', [gather(by - .004, .046, .16 * k)]); cloth('trousers', [trs]); bx = d.S[0] - .085 * k; br = []
     for s in (-1, 1): br += [strap(ls, [(s * bx * .78, .585 * H, -.5), (s * bx * .9, .70 * H, -.5), (s * bx, .80 * H, -.35), (s * bx, 1.9, d.S[2]), (s * bx, .80 * H, .35), (s * bx * .95, .70 * H, .5), (s * bx * .85, .585 * H, .5)], [(0, 0, 1), (0, 0, 1), (0, -.3, 1), (0, -1, 0), (0, -.3, -1), (0, 0, -1), (0, 0, -1)], .034 * k, 'web', .002 * k, .003, 9)] + [on(ls, (s * bx * .95, .72 * H, .5), (0, 0, -1), q, .006 * k) for q in buckle(.040 * k, .024 * k)]
-    cloth('braces', br); tn = d.parts['tank']; cloth('tank', [tuck(d, tn, Skin(trs), .006, lambda a: smooth(.592 * H, .58 * H, a[:, 1]) * ~d.is_arm(a))])
+    cloth('braces', br); tn = d.parts['tank']; cut_field(tn, lambda p: np.where(p[:, 1] > .70 * H, np.abs(p[:, 0]) - (d.S[0] + .030 * k), -1)); tn = join([tn] + rim(tn, .0022 * k, 'cloth', every=1), 'tank', False); cloth('tank', [tuck(d, tn, Skin(trs), .006, lambda a: smooth(.592 * H, .58 * H, a[:, 1]) * ~d.is_arm(a))])
     jk = d.parts['jacket']; a = co(jk.data); ts = Skin(trs)
     for i in np.where(~d.is_arm(a) & (a[:, 1] < .60 * H))[0]:
         c0 = np.array([0, a[i][1], .004]); dr = a[i] - c0; l = np.linalg.norm(dr); q = ts.t.ray_cast(Vector(c0 + dr / l * .6), Vector(-dr / l), .6)

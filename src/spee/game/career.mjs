@@ -7,6 +7,7 @@ import {createDynamicIncidentEngine} from '../core/dynamic-incidents.mjs';
 import {createColonyPopulationSession} from '../core/colony-population.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
 import {createUscmArsenalLoadout,weaponSpec} from '../core/arsenal-1to1.mjs';
+import {KIT_SLOTS,kitOption,usable,archetypeById} from './marine-kit.mjs';
 import {readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
 import {createVesta6HubSession} from '../core/hub-vesta6.mjs';
 import {createAvpOptInSession} from '../core/avp-optin.mjs';
@@ -155,6 +156,10 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   get wardrobe(){return {...wardrobe};},
   unlockContext(){return {rank:rankIndex(),chapters:completed(),kills:stats.kills,saved:stats.civiliansSaved,done:[...done],loyal:campaign.state.loyalMembers.length,avp:avp.state.enabled&&done.includes(AVP_MISSION.id)};},
   wear(slot,id){const item=slot==='finish'?finishById(id):outfitById(id);if(!['outfit','squad','finish'].includes(slot)||item.id!==id)return {ok:false,reason:'unknown'};if(!isUnlocked(item,career.unlockContext()))return {ok:false,reason:'locked'};wardrobe={...wardrobe,[slot]:id};return {ok:true};},
+  // Interchangeable pieces, over any outfit. Taking a role puts on its whole kit; pieces still locked are left on the shelf.
+  wearPart(slot,id){const q=kitOption(slot,id),parts={...wardrobe.parts};if(id===null)delete parts[slot];else{if(!q)return {ok:false,reason:'unknown'};if(!isUnlocked(q,career.unlockContext()))return {ok:false,reason:'locked'};if(!usable(slot,id,parts))return {ok:false,reason:'clash'};parts[slot]=id;}for(const s of KIT_SLOTS)if(parts[s.id]&&!usable(s.id,parts[s.id],parts))delete parts[s.id];const {parts:_,...rest}=wardrobe;wardrobe=Object.keys(parts).length?{...rest,parts}:rest;return {ok:true};},
+  wearRole(id){const a=archetypeById(id);if(id!==null&&!a)return {ok:false,reason:'unknown'};const {parts:_,...rest}=wardrobe,ctx=career.unlockContext();wardrobe=a?{...rest,parts:Object.fromEntries(Object.entries(a.parts).filter(([s,q])=>isUnlocked(kitOption(s,q),ctx)))}:rest;return {ok:true};},
+  get dress(){return {...career.wardrobe,name:String(profile.name??'').trim().split(/\s+/).pop()??'',rank:rankIndex(),crew:Object.fromEntries(career.crewIds().map(id=>{const q=career.mate(id);return [id,{cls:q.cls,name:q.name.split(' ').pop()}];}))};},
   buyTurret(){if(turretKit)return {ok:false,reason:'owned'};if(!pay(TURRET_COST))return {ok:false,reason:'funds'};turretKit=true;return {ok:true};},
   resupply(){const a=career.arsenal,r=a.resupplyFromArmory({requisitionsAvailable:Math.max(0,wallet().req)});if(r.ok){spent.req+=r.cost;const cp=a.checkpoint();for(const w of cp.carriedWeapons){const m=weaponSpec(w).magCapacity;cp.loaded[w]=m;cp.reserve[w]=Math.max(cp.reserve[w]??0,m*(RESERVE_MAGS[w]??3));}career.arsenal=createUscmArsenalLoadout(cp);armor=100;}return r;},
   heal(){const r=career.medical.runMedPodTriage();career.medical.runQuarantineAirlockDecontamination();if(career.medical.state.quarantineStatus==='quarantined')career.medical.runQuarantineAirlockDecontamination();advance(.25);return r;},
