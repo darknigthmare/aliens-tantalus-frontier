@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MISSIONS,WORLDS,validateGameCatalog,AVP_MISSION,TRAINING} from '../src/spee/game/catalog.mjs';
+import {MISSIONS,WORLDS,missionById,validateGameCatalog,AVP_MISSION,TRAINING} from '../src/spee/game/catalog.mjs';
 import {createMissionSite,createHubSite,createColonySite,createNav,HUB_STATIONS} from '../src/spee/game/site.mjs';
-import {createFieldOperation} from '../src/spee/game/field-sim.mjs';
+import {createFieldOperation,FIRE} from '../src/spee/game/field-sim.mjs';
 import {createAutopilot} from '../src/spee/game/autopilot.mjs';
 import {createApproach} from '../src/spee/game/approach.mjs';
 import {createWalker} from '../src/spee/game/walker.mjs';
-import {createCareer,saveCareer,loadCareer,listCareers,CAREER_KEY} from '../src/spee/game/career.mjs';
+import {createCareer,saveCareer,loadCareer,listCareers,CAREER_KEY,ARMORY_OFFERS,RANKS} from '../src/spee/game/career.mjs';
 import {CREW,crewLine} from '../src/spee/game/crew.mjs';
-import {TEXT_PAIRS,TEXT_KEYS,t,STRUCTURE_EN,ENDINGS} from '../src/spee/game/text.mjs';
+import {TEXT_PAIRS,TEXT_KEYS,t,STRUCTURE_EN,ENDINGS,WEAPON_NAMES} from '../src/spee/game/text.mjs';
+import {OUTFIT_CATALOG,FINISH_CATALOG,CAMO,DEFAULT_WARDROBE,isUnlocked,readWardrobe,unlockText} from '../src/spee/game/wardrobe.mjs';
+import {USCM_ARSENAL_1TO1,USCM_ALTERNATE_ARMS} from '../src/spee/core/arsenal-1to1.mjs';
 import {OPHIR_EPILOGUES} from '../src/spee/core/campaign-ophir.mjs';
 import {CITYBUILDER_STRUCTURES_V167} from '../src/spee/core/citybuilder-catalog.mjs';
 
@@ -60,4 +62,22 @@ test('V192 words: French and English for every string, no workshop vocabulary',(
  for(const p of CITYBUILDER_STRUCTURES_V167)assert.ok(STRUCTURE_EN[p.id]);for(const id of Object.keys(CREW))for(let n=0;n<=12;n++)assert.ok(crewLine(id,{completed:n},'fr')&&crewLine(id,{completed:n},'en'));
  const src=readFileSync(new URL('../tools/spee-preview/game-main.mjs',import.meta.url),'utf8');for(const m of src.matchAll(/\bL\('([\w-]+)'\)/g))assert.notEqual(t(m[1],'fr')===m[1]&&!TEXT_KEYS.includes(m[1]),true,m[1]);
  for(const w of Object.values(WORLDS))assert.ok(w.fr&&w.en);
+});
+
+test('V193 alternate arms: every one is sold, fires, reloads and survives a save; the five-weapon registry is untouched',()=>{
+ assert.equal(Object.keys(USCM_ARSENAL_1TO1).length,5);
+ for(const [id,s] of Object.entries(USCM_ALTERNATE_ARMS)){
+  assert.ok(ARMORY_OFFERS[id]&&FIRE[id]&&WEAPON_NAMES[id]&&s.source,id);assert.ok(!(id in createCareer({name:'T'}).arsenal.checkpoint().loaded));
+  const c=createCareer({name:'T'},{...createCareer({name:'T'}).save(),xp:12000});const s0=c.save();s0.spent.req=-5000;const d=createCareer({},s0);assert.equal(d.buyWeapon(id).ok,true,id);assert.equal(d.buyWeapon(id).reason,'owned');
+  const e=createCareer({},JSON.parse(JSON.stringify(d.save())));assert.equal(e.arsenal.state.loaded[id],s.magCapacity);assert.equal(e.stow(id).ok,true);assert.ok(!e.arsenal.state.carriedWeapons.includes(id));assert.deepEqual(createCareer({},e.save()).rack,[id]);assert.equal(e.take(id).ok,true);
+  const m=TRAINING[0],op=createFieldOperation({mission:{...m,weapons:undefined,unarmed:false},arsenal:e.arsenal.checkpoint()});op.equip(id);assert.equal(op.arsenal.state.activeWeapon,id);
+  for(let i=0;i<30*6&&op.arsenal.state.loaded[id]===s.magCapacity;i++)op.step(1/30,{fire:true});assert.ok(op.arsenal.state.loaded[id]<s.magCapacity,id);const left=op.arsenal.state.reserve[id];op.step(1/30,{});op.step(1/30,{reload:true});for(let i=0;i<30*5;i++)op.step(1/30,{});assert.ok(op.arsenal.state.loaded[id]===s.magCapacity&&op.arsenal.state.reserve[id]<left,id);
+ }
+});
+test('V193 wardrobe: earned, worn, saved, and read safely from older or damaged careers',()=>{
+ const ids=OUTFIT_CATALOG.map(o=>o.id);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.length>=20&&FINISH_CATALOG.length>=10);
+ const none={rank:0,chapters:0,kills:0,saved:0,done:[],loyal:0,avp:false},all={rank:9,chapters:12,kills:999,saved:999,done:['training-eva','homage-hadley','homage-fiorina'],loyal:9,avp:true};
+ assert.equal(isUnlocked(OUTFIT_CATALOG[0],none),true);for(const o of [...OUTFIT_CATALOG,...FINISH_CATALOG]){assert.ok(o.fr&&o.en);assert.equal(isUnlocked(o,all),true,o.id);if(Object.keys(o.unlock).length){assert.equal(isUnlocked(o,none),false,o.id);for(const lang of ['fr','en'])assert.ok(unlockText(o,{ranks:RANKS,missionName:id=>{assert.ok(missionById(id)||TRAINING.some(m=>m.id===id),id);return id;},lang}));}if(o.look.camo)assert.ok(CAMO[o.look.camo]);}
+ const c=createCareer({name:'T'});assert.equal(c.wear('outfit','ophir').reason,'locked');assert.equal(c.wear('outfit','nope').ok,false);assert.equal(c.wear('outfit','m3_urban').ok,true);assert.equal(c.wear('finish','black').ok,true);assert.equal(createCareer({},c.save()).wardrobe.outfit,'m3_urban');
+ const old=c.save();delete old.wardrobe;delete old.rack;assert.deepEqual(createCareer({},old).wardrobe,DEFAULT_WARDROBE);assert.deepEqual(readWardrobe({outfit:'x',squad:3,finish:null}),DEFAULT_WARDROBE);
 });

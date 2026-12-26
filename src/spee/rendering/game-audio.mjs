@@ -22,6 +22,14 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'enemyShot':hiss(1000,.1,.3,{to:300,at:arg});break;
    case'empty':tone(1900,1500,.025,.1,{type:'square'});break;
    case'reload':hiss(2200,.05,.2);tone(700,300,.05,.12,{type:'square',delay:.1});hiss(1600,.06,.24,{delay:.9});tone(420,900,.05,.12,{type:'square',delay:1});break;
+   case'm41ae2_heavy_rifle':hiss(1250,.1,.38,{to:340});tone(260,78,.08,.28,{type:'square'});tone(980,430,.045,.1,{type:'sawtooth'});break;
+   case'm4ra_battle_rifle':hiss(1900,.16,.46,{to:420});tone(200,60,.1,.34,{type:'square'});break;
+   case'm42a_scope_rifle':hiss(2300,.42,.62,{type:'lowpass',to:190});tone(150,38,.2,.5);hiss(1500,.06,.14,{delay:.5});break;
+   case'm39_submachine_gun':hiss(2100,.06,.28,{to:700});tone(360,130,.05,.18,{type:'square'});break;
+   case'nsg23_assault_rifle':hiss(1700,.08,.34,{to:460});tone(290,96,.06,.24,{type:'square'});break;
+   case'vp70_pistol':hiss(1900,.1,.32,{to:620});tone(270,95,.07,.22,{type:'square'});break;
+   case'dv303_bolt_gun':hiss(700,.14,.5,{type:'lowpass',to:120});tone(1400,180,.05,.2,{type:'square'});hiss(3200,.2,.14,{delay:.06});break;
+   case'm83_sadar':case'rocket':hiss(600,.9,.7,{type:'lowpass',to:140});tone(110,40,.3,.45);hiss(2600,.5,.2,{delay:.05,to:700});break;
    case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50});tone(90,26,.8,.7);break;
    case'ping':tone(1080+arg*900,1040+arg*860,.07,.16,{type:'triangle'});break;
    case'tick':tone(410,400,.03,.045,{type:'triangle'});break;

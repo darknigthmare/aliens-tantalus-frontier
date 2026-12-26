@@ -2,7 +2,7 @@
 // objectives, vehicles, exposure and extraction. No renderer, no clock, no storage: step(dt,input) only.
 import {moveBody} from '../core/collision.mjs';
 import {createAdaptiveXenomorph,stepAdaptiveXenomorph,createEnemyUnit,stepEnemyUnit} from '../core/xeno-ai.mjs';
-import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1} from '../core/arsenal-1to1.mjs';
+import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1,USCM_ALTERNATE_ARMS,weaponSpec} from '../core/arsenal-1to1.mjs';
 import {createMedicalSurvivalSession,ANATOMICAL_ZONES_6} from '../core/medical-survival.mjs';
 import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';
 
@@ -20,7 +20,10 @@ export const ENEMIES=Object.freeze({
  yautja:{hp:420,speed:4.4,damage:26,reach:2,family:'unit',archetype:'wy_mercenary',cloak:true,height:2.2}
 });
 // seconds between shots, range, spread (rad), pellets
-export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:[.06,80,.01,1],m37a2_shotgun:[.85,18,.05,1],m240_incinerator:[.1,8.5,.12,1],m4a3_service_pistol:[.24,45,.01,1]});
+export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:[.06,80,.01,1],m37a2_shotgun:[.85,18,.05,1],m240_incinerator:[.1,8.5,.12,1],m4a3_service_pistol:[.24,45,.01,1],
+ m41ae2_heavy_rifle:[.085,75,.02,1],m4ra_battle_rifle:[.2,95,.005,1],m42a_scope_rifle:[1.15,160,.0015,1],m39_submachine_gun:[.065,38,.026,1],nsg23_assault_rifle:[.12,85,.009,1],vp70_pistol:[.16,42,.013,1],dv303_bolt_gun:[1.4,30,.004,1],m83_sadar:[1.6,120,.004,1]});
+// Seconds with the hands busy; kick per shot; how far the report carries.
+const HANDLING={m37a2_shotgun:[2.6,1,45],m240_incinerator:[2.1,.16,22],m41ae2_heavy_rifle:[3.6,.13,50],m4ra_battle_rifle:[2.3,.38,48],m42a_scope_rifle:[2.8,1.1,55],m39_submachine_gun:[1.7,.12,36],nsg23_assault_rifle:[2,.2,45],vp70_pistol:[1.5,.2,36],dv303_bolt_gun:[2.2,1.2,18],m83_sadar:[4.2,1.5,70]},handling=id=>HANDLING[id]??[2.1,.16,45];
 export const SQUAD_NAMES=Object.freeze({lindholm:'Lindholm',zielinski:'Zielinski',marceau:'Marceau',deshmukh:'Deshmukh',mensah:'Mensah',alden3:'ALDEN-3'});
 export const SQUAD_ORDERS=Object.freeze(['follow','hold','advance']);
 const USE_SECONDS={use:2.2,take:.7,scan:2.6,weld:3.6,choice:.8};
@@ -33,7 +36,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(resume)seed=resume.seed;
  const site=createMissionSite(mission,seed),nav=createNav(site),r=rng('sim'+mission.id+seed+(resume?.objective??0));
  const gun=createUscmArsenalLoadout(resume?.arsenal??arsenal),med=createMedicalSurvivalSession(resume?.medical??medical);
- const armed=!mission.unarmed,allowed=mission.weapons??Object.keys(USCM_ARSENAL_1TO1);
+ const armed=!mission.unarmed,allowed=mission.weapons??[...Object.keys(USCM_ARSENAL_1TO1),...Object.keys(USCM_ALTERNATE_ARMS)];
  if(mission.weapons)gun.equipWeapon(mission.weapons[0]);
  const events=[],emit=(type,data={})=>{events.push({type,...data});if(events.length>200)events.shift();};
  const at=resume&&resume.objective>0?site.points[resume.objective-1]:site.spawn;
@@ -126,17 +129,20 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const shot=gun.fireActiveWeapon(1);if(!shot.ok){emit('empty');player.cooldown=.3;reload();return;}
   player.shots++;const aim=(player.crouch?.6:1)*(player.moving>.5?1.7:1)/Math.max(.4,med.state.penalties.aimFactor),s=spread*aim+player.recoil*.012;
   const yaw=player.yaw+(r()-.5)*2*s,pitch=player.pitch+(r()-.5)*2*s,cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp],o=[player.x,player.y+(player.crouch?1.05:1.6),player.z];
-  makeNoise(player.x,player.z,id==='m240_incinerator'?22:45,true);player.recoil=Math.min(1.6,player.recoil+(id==='m37a2_shotgun'?1:.16));
+  const [,kick,loud]=handling(id);makeNoise(player.x,player.z,loud,true);player.recoil=Math.min(1.6,player.recoil+kick);
   const wall=rayDistance(site,o,dir,range);let end=wall,hit=null;
   if(id==='m240_incinerator'){for(const e of enemies){if(e.hp<=0||e.hidden)continue;const d=dist(e,player);if(d<Math.min(range,wall+1)&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<.32&&sees(player,e)){hitEnemy(e,shot.damage*.42,'player','fire');hit=e;}}}
   else{let best=wall;for(const e of enemies){if(e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rad=.28+h*.13+(id==='m56_smartgun'?.35:0);
     const rx=e.x-o[0],rz=e.z-o[2],ry=(e.y+h*.55)-o[1],t=rx*dir[0]+ry*dir[1]+rz*dir[2];if(t<0||t>best)continue;
     const dx=rx-dir[0]*t,dy=Math.max(0,Math.abs(ry-dir[1]*t)-h*.45),dz=rz-dir[2]*t;if(dx*dx+dy*dy+dz*dz<rad*rad){best=t;hit=e;}}
-   if(hit){end=best;const falloff=id==='m37a2_shotgun'?clamp(1.5-best/14,.35,1.4):1;hitEnemy(hit,shot.damage*falloff,'player');}}
+   // The scope rifle passes through: whatever stands behind on the same line is hit too. The rocket bursts where it stops.
+   if(id==='m83_sadar'){end=best;emit('rocket',{weapon:id,end:[o[0]+dir[0]*best,o[1]+dir[1]*best,o[2]+dir[2]*best]});blast(o[0]+dir[0]*Math.max(.5,best-.3),o[2]+dir[2]*Math.max(.5,best-.3),6.5,shot.damage);}
+   else if(hit){end=best;if(id==='m42a_scope_rifle'||id==='dv303_bolt_gun')for(const e of enemies){if(e===hit||e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rx=e.x-o[0],ry=(e.y+h*.55)-o[1],rz=e.z-o[2],t=rx*dir[0]+ry*dir[1]+rz*dir[2];if(t>best&&t<Math.min(wall,best+14)&&Math.hypot(rx-dir[0]*t,rz-dir[2]*t)<.28+h*.13){hitEnemy(e,shot.damage*.6,'player');end=t;}}
+    const falloff=id==='m37a2_shotgun'?clamp(1.5-best/14,.35,1.4):1;hitEnemy(hit,shot.damage*falloff,'player');}}
   if(hit)player.hits++;
   emit('shot',{weapon:id,end:[o[0]+dir[0]*end,o[1]+dir[1]*end,o[2]+dir[2]*end],hit:Boolean(hit),wall:!hit&&end<range});
  }
- function reload(){if(player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=USCM_ARSENAL_1TO1[w].magCapacity||!(s.reserve[w]>0))return;player.reloading=w==='m37a2_shotgun'?2.6:2.1;emit('reload');}
+ function reload(){if(player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=weaponSpec(w).magCapacity||!(s.reserve[w]>0))return;player.reloading=handling(w)[0];emit('reload');}
  function blast(x,z,radius,damage){makeNoise(x,z,60,true);for(const e of enemies)if(e.hp>0&&!e.hidden){const d=Math.hypot(e.x-x,e.z-z);if(d<radius)hitEnemy(e,damage*(1-d/radius*.7),'player','blast');}
   if(Math.hypot(player.x-x,player.z-z)<radius*.7)hurtPlayer(damage*.25,'blunt',{x,z});emit('blast',{x,z,radius});}
 

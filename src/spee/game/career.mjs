@@ -6,7 +6,8 @@ import {createFrontierWarSession,CRISIS_TYPES} from '../core/frontier-war.mjs';
 import {createDynamicIncidentEngine} from '../core/dynamic-incidents.mjs';
 import {createColonyPopulationSession} from '../core/colony-population.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
-import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1} from '../core/arsenal-1to1.mjs';
+import {createUscmArsenalLoadout,weaponSpec} from '../core/arsenal-1to1.mjs';
+import {readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
 import {createVesta6HubSession} from '../core/hub-vesta6.mjs';
 import {createAvpOptInSession} from '../core/avp-optin.mjs';
 import {createAtlas,planRoute,beginTransit,advanceTransit} from '../core/atlas.mjs';
@@ -19,7 +20,10 @@ export const CAREER_KEY='uscm.spee.career.v1.';
 export const SAVE_SLOTS=Object.freeze(['1','2','3']);
 export const RANKS=Object.freeze([[0,'Soldat','Private'],[250,'Soldat de première classe','Private First Class'],[600,'Caporal suppléant','Lance Corporal'],[1100,'Caporal','Corporal'],[1900,'Sergent','Sergeant'],[3000,'Sergent-chef','Staff Sergeant'],[4600,'Sergent artilleur','Gunnery Sergeant'],[6600,'Sous-lieutenant','Second Lieutenant'],[9000,'Lieutenant','First Lieutenant'],[12000,'Capitaine','Captain']].map(Object.freeze));
 // Arms beyond the standard issue: requisition cost and minimum rank index.
-export const ARMORY_OFFERS=Object.freeze({m37a2_shotgun:[180,1],m56_smartgun:[650,4]});
+export const ARMORY_OFFERS=Object.freeze({m37a2_shotgun:[180,1],m56_smartgun:[650,4],
+ vp70_pistol:[60,0],m39_submachine_gun:[150,1],nsg23_assault_rifle:[260,2],m4ra_battle_rifle:[320,3],dv303_bolt_gun:[340,2],m42a_scope_rifle:[520,4],m41ae2_heavy_rifle:[600,5],m83_sadar:[800,6]});
+// Magazines handed over with the weapon, and kept in reserve at each resupply.
+export const RESERVE_MAGS=Object.freeze({m56_smartgun:2,m41ae2_heavy_rifle:2,dv303_bolt_gun:12,m83_sadar:3,m37a2_shotgun:4});
 export const TURRET_COST=90,FUEL_COST=2;
 export const BUILD_STATES=Object.freeze([[0,'Planifié','Planned'],[.05,'Fondations','Foundations'],[.3,'Structure','Frame'],[.6,'Réseaux','Utilities'],[.8,'Finitions','Fitting out'],[.95,'Inspection','Inspection'],[1,'Opérationnel','Operational']].map(Object.freeze));
 export const buildState=p=>BUILD_STATES.filter(s=>p>=s[0]).at(-1);
@@ -38,6 +42,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
   arsenal=createUscmArsenalLoadout(s?.arsenal??null),hub=createVesta6HubSession(s?.hub??null),avp=createAvpOptInSession(s?.avp??null);
  let day=s?.day??1,location=s?.location??'OR-11',fuel=s?.fuel??100,xp=s?.xp??0,armor=s?.armor??100,turretKit=s?.turretKit??false,op=s?.op??null,active=s?.active??null;
  const spent={req:0,credits:0,...s?.spent},stats={kills:0,shots:0,hits:0,missions:0,failed:0,civiliansSaved:0,civiliansLost:0,...s?.stats},injured={...s?.injured},tasks=[...(s?.tasks??[])],done=[...(s?.done??[])],flags={...s?.flags},log=[...(s?.log??[])];
+ let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
  let squad=(s?.squad??['lindholm','zielinski']).filter(id=>SQUAD_NAMES[id]);
  let city=s?.city??null;
  if(!s)medical.triggerCryoWake({durationYears:.8});
@@ -123,9 +128,16 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
   // Stranded without fuel or money: command tows the ship home, at the price of time.
   tow(){if(location==='OR-11')return {ok:false};advance(20);location='OR-11';fuel=Math.max(fuel,40);note('Remorquage jusqu\'à Kaldor-B','Towed back to Kaldor-B');return {ok:true};},
   setSquad(ids){const list=[...new Set(ids)].filter(id=>SQUAD_NAMES[id]&&!injured[id]).slice(0,3);squad=list;return [...squad];},
-  buyWeapon(id){const o=ARMORY_OFFERS[id];if(!o||arsenal.state.carriedWeapons.includes(id))return {ok:false,reason:'owned'};if(rankIndex()<o[1])return {ok:false,reason:'rank'};if(!pay(o[0]))return {ok:false,reason:'funds'};arsenal.equipWeapon(id);const cp=arsenal.checkpoint(),mag=USCM_ARSENAL_1TO1[id].magCapacity;cp.reserve[id]=mag*(id==='m56_smartgun'?2:4);career.arsenal=createUscmArsenalLoadout(cp);return {ok:true};},
+  buyWeapon(id){const o=ARMORY_OFFERS[id];if(!o||career.arsenal.state.carriedWeapons.includes(id)||unloaded.includes(id))return {ok:false,reason:'owned'};if(rankIndex()<o[1])return {ok:false,reason:'rank'};if(!pay(o[0]))return {ok:false,reason:'funds'};career.arsenal.equipWeapon(id);const cp=career.arsenal.checkpoint(),mag=weaponSpec(id).magCapacity;cp.reserve[id]=mag*(RESERVE_MAGS[id]??4);career.arsenal=createUscmArsenalLoadout(cp);return {ok:true};},
+  // The rack keeps what the marine owns and leaves aboard: weight matters in the field.
+  get rack(){return [...unloaded];},
+  stow(id){const a=career.arsenal,cp=a.checkpoint();if(!cp.carriedWeapons.includes(id)||cp.carriedWeapons.length<2)return {ok:false};cp.carriedWeapons=cp.carriedWeapons.filter(w=>w!==id);if(cp.activeWeapon===id)cp.activeWeapon=cp.carriedWeapons[0];career.arsenal=createUscmArsenalLoadout(cp);if(!unloaded.includes(id))unloaded.push(id);return {ok:true};},
+  take(id){if(!unloaded.includes(id))return {ok:false};unloaded=unloaded.filter(w=>w!==id);const a=career.arsenal,was=a.state.activeWeapon;a.equipWeapon(id);a.equipWeapon(was);return {ok:true};},
+  get wardrobe(){return {...wardrobe};},
+  unlockContext(){return {rank:rankIndex(),chapters:completed(),kills:stats.kills,saved:stats.civiliansSaved,done:[...done],loyal:campaign.state.loyalMembers.length,avp:avp.state.enabled&&done.includes(AVP_MISSION.id)};},
+  wear(slot,id){const item=slot==='finish'?finishById(id):outfitById(id);if(!['outfit','squad','finish'].includes(slot)||item.id!==id)return {ok:false,reason:'unknown'};if(!isUnlocked(item,career.unlockContext()))return {ok:false,reason:'locked'};wardrobe={...wardrobe,[slot]:id};return {ok:true};},
   buyTurret(){if(turretKit)return {ok:false,reason:'owned'};if(!pay(TURRET_COST))return {ok:false,reason:'funds'};turretKit=true;return {ok:true};},
-  resupply(){const a=career.arsenal,r=a.resupplyFromArmory({requisitionsAvailable:Math.max(0,wallet().req)});if(r.ok){spent.req+=r.cost;const cp=a.checkpoint();for(const w of cp.carriedWeapons){const m=USCM_ARSENAL_1TO1[w].magCapacity;cp.loaded[w]=m;cp.reserve[w]=Math.max(cp.reserve[w],m*(w==='m56_smartgun'?2:3));}career.arsenal=createUscmArsenalLoadout(cp);armor=100;}return r;},
+  resupply(){const a=career.arsenal,r=a.resupplyFromArmory({requisitionsAvailable:Math.max(0,wallet().req)});if(r.ok){spent.req+=r.cost;const cp=a.checkpoint();for(const w of cp.carriedWeapons){const m=weaponSpec(w).magCapacity;cp.loaded[w]=m;cp.reserve[w]=Math.max(cp.reserve[w]??0,m*(RESERVE_MAGS[w]??3));}career.arsenal=createUscmArsenalLoadout(cp);armor=100;}return r;},
   heal(){const r=career.medical.runMedPodTriage();career.medical.runQuarantineAirlockDecontamination();if(career.medical.state.quarantineStatus==='quarantined')career.medical.runQuarantineAirlockDecontamination();advance(.25);return r;},
   rest(days=1){advance(days);for(let i=0;i<20;i++)career.medical.stepVitals(5,{resting:true,bleedRate:0});return day;},
   // --- Field operations
@@ -170,7 +182,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
   },
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
-  save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],city:structuredClone(city),
+  save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],city:structuredClone(city),
    campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;

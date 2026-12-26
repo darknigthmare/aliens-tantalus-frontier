@@ -19,6 +19,8 @@ h2{font-size:1.6em}h3{font-size:1.05em;color:var(--amber);margin:1.1em 0 .4em}p{
 #ui{position:fixed;inset:0;display:none;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;touch-action:auto}
 #ui.on{display:grid}#ui.title{align-content:end;justify-items:start;background:linear-gradient(90deg,#050706ee 0,#05070699 34%,transparent 62%)}
 #ui.panel{place-items:center;background:#050706b8}
+#ui.dock{justify-items:start;align-items:stretch}#ui.dock .sheet{width:min(430px,48vw)}
+@media(max-width:760px){#ui.dock{align-items:end}#ui.dock .sheet{width:100%;max-height:52vh}}
 .logo{font-family:var(--disp);font-weight:700;font-size:clamp(46px,9vw,118px);line-height:.86;letter-spacing:.01em}.logo small{display:block;font-size:.29em;font-weight:400;margin-top:.5em;color:var(--dim);line-height:1.1}
 .menu{display:grid;gap:8px;margin-top:28px;width:min(400px,86vw)}
 .sheet{background:var(--bg);border:1px solid var(--line);width:min(var(--w,820px),100%);max-height:100%;display:flex;flex-direction:column;min-height:0}

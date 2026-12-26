@@ -29,10 +29,26 @@ export const USCM_ARSENAL_1TO1=Object.freeze({
  })
 });
 
+// Alternate arms, kept outside the five-weapon registry above. Names come from the sources quoted; magazine sizes, weights and damage
+// that no source gives are game values. A checkpoint only mentions an alternate arm once it has been drawn.
+const alternate=(id,name,caliber,magCapacity,weightKg,damagePerRound,source)=>Object.freeze({id,name,caliber,magCapacity,physicalCapacity:magCapacity,hasLedCounter:false,weightKg,underbarrelMax:0,damagePerRound,glbAssetId:null,fidelity:'ADAPTED',source});
+export const USCM_ALTERNATE_ARMS=Object.freeze({
+ m41ae2_heavy_rifle:alternate('m41ae2_heavy_rifle','M41AE2 Heavy Pulse Rifle','10x24mm_caseless',300,8.6,19,'Colonial Marines Technical Manual (1995)'),
+ m4ra_battle_rifle:alternate('m4ra_battle_rifle','M4RA Battle Rifle','10x24mm_caseless',15,4.4,46,'Aliens: Colonial Marines (2013)'),
+ m42a_scope_rifle:alternate('m42a_scope_rifle','M42A Scope Rifle','10x28mm_caseless',15,6.2,120,'Colonial Marines Technical Manual (1995)'),
+ m39_submachine_gun:alternate('m39_submachine_gun','M39 Submachine Gun','10x20mm_caseless',48,2.7,13,'Aliens: Colonial Marines (2013)'),
+ nsg23_assault_rifle:alternate('nsg23_assault_rifle','NSG 23 Assault Rifle','10x24mm_caseless',30,3.9,27,'Aliens: Colonial Marines (2013)'),
+ vp70_pistol:alternate('vp70_pistol','VP70 Pistol','9mm',18,.9,12,'Aliens (1986), Heckler & Koch VP70'),
+ dv303_bolt_gun:alternate('dv303_bolt_gun','DV-303 Bolt Gun','construction_bolt',1,5.4,170,'Alien: Isolation (2014)'),
+ m83_sadar:alternate('m83_sadar','M83 SADAR','84mm_rocket',1,7.8,260,'Colonial Marines Technical Manual (1995)')
+});
+const ARSENAL=Object.freeze({...USCM_ARSENAL_1TO1,...USCM_ALTERNATE_ARMS});
+export const weaponSpec=id=>ARSENAL[id]??null;
+
 export const MAX_USCM_CARRY_KG=34.0;
 
 export function formatDiegeticLedCounter(weaponId,rounds){
- const spec=USCM_ARSENAL_1TO1[weaponId];
+ const spec=ARSENAL[weaponId];
  if(!spec)throw Error('Unknown weapon id: '+weaponId);
  if(!spec.hasLedCounter)return '--';
  const clamped=Math.max(0,Math.min(99,Math.floor(Number(rounds)||0)));
@@ -53,9 +69,9 @@ export function createUscmArsenalLoadout(checkpoint=null){
  let armoryResupplyCount=0;
 
  if(checkpoint!==null){
-  if(checkpoint?.version!==1||!USCM_ARSENAL_1TO1[checkpoint.activeWeapon]||!Array.isArray(checkpoint.carriedWeapons))throw Error('Invalid arsenal-1to1 checkpoint');
+  if(checkpoint?.version!==1||!ARSENAL[checkpoint.activeWeapon]||!Array.isArray(checkpoint.carriedWeapons))throw Error('Invalid arsenal-1to1 checkpoint');
   activeWeapon=checkpoint.activeWeapon;
-  carriedWeapons=checkpoint.carriedWeapons.filter(id=>Boolean(USCM_ARSENAL_1TO1[id]));
+  carriedWeapons=checkpoint.carriedWeapons.filter(id=>Boolean(ARSENAL[id]));
   loaded={...loaded,...(checkpoint.loaded??{})};
   reserve={...reserve,...(checkpoint.reserve??{})};
   grenades30mm=Math.max(0,Math.floor(checkpoint.grenades30mm??4));
@@ -69,7 +85,7 @@ export function createUscmArsenalLoadout(checkpoint=null){
 
  const computeWeightKg=()=>{
   let kg=4.2; // M3 armor + helmet + M314 tracker + maintenance welder base
-  for(const w of carriedWeapons)kg+=USCM_ARSENAL_1TO1[w].weightKg;
+  for(const w of carriedWeapons)kg+=ARSENAL[w].weightKg;
   kg+=Math.ceil((reserve.m41a_pulse_rifle??0)/95)*0.65;
   kg+=Math.ceil((reserve.m56_smartgun??0)/500)*3.8;
   kg+=Math.ceil((reserve.m240_incinerator??0)/100)*1.9;
@@ -109,18 +125,18 @@ export function createUscmArsenalLoadout(checkpoint=null){
    };
   },
   equipWeapon(weaponId){
-   const spec=USCM_ARSENAL_1TO1[weaponId];
+   const spec=ARSENAL[weaponId];
    if(!spec)throw Error('Unknown weapon id: '+weaponId);
    if(!carriedWeapons.includes(weaponId)){
     carriedWeapons.push(weaponId);
-    if(loaded[weaponId]===0)loaded[weaponId]=spec.magCapacity;
+    if(!loaded[weaponId])loaded[weaponId]=spec.magCapacity;
    }
    activeWeapon=weaponId;
    return {ok:true,activeWeapon,led:formatDiegeticLedCounter(weaponId,loaded[weaponId]),...encumbranceInfo()};
   },
   fireActiveWeapon(rounds=1){
    if(!Number.isSafeInteger(rounds)||rounds<=0)throw Error('Invalid fire rounds');
-   const spec=USCM_ARSENAL_1TO1[activeWeapon];
+   const spec=ARSENAL[activeWeapon];
    if(loaded[activeWeapon]<rounds)return {ok:false,reason:'empty_mag',led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
    loaded[activeWeapon]-=rounds;
    return {
@@ -140,9 +156,9 @@ export function createUscmArsenalLoadout(checkpoint=null){
    return {ok:true,grenades30mm,blastDamage:110,noiseLevel:1.0};
   },
   reloadActiveWeapon(){
-   const spec=USCM_ARSENAL_1TO1[activeWeapon];
+   const spec=ARSENAL[activeWeapon];
    const need=spec.magCapacity-loaded[activeWeapon];
-   if(need<=0||reserve[activeWeapon]<=0)return {ok:false,reloaded:0,led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
+   if(need<=0||!(reserve[activeWeapon]>0))return {ok:false,reloaded:0,led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
    const moved=Math.min(need,reserve[activeWeapon]);
    loaded[activeWeapon]+=moved;
    reserve[activeWeapon]-=moved;

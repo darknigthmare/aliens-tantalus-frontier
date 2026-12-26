@@ -144,6 +144,8 @@ export function createHubSite(deck){
  const site=indoorSite({id:'vesta6-'+deck,env:'vesta6',rooms,links,start:'lift',height:deck==='C'?5.2:3.4,seed:'vesta6'+deck});
  const at=(room,dx,dz)=>{const m=rooms.find(q=>q.id===room);return{x:m.x+dx,z:m.z+dz,room};};
  site.deck=deck;for(const l of site.lamps)l.flicker=false;
+ // The dropship rests across the two rear bays; its hull is solid, its wings are walked under.
+ if(deck==='C'){const h=site.rooms.find(q=>q.id==='hangar4');site.ship={x:h.x-5,z:h.z};site.boxes.push({id:'ship',min:[site.ship.x-7,0,h.z-1.1],max:[site.ship.x+5.1,3.4,h.z+1.1],mat:'prop'});}
  site.stations=[...d.stations.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)})),{id:'lift',...at('lift',0,-3)}];
  site.crew=d.crew.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)}));
  site.spawn={...at('lift',0,-1.4)};site.points=[];site.spots=[];return site;
