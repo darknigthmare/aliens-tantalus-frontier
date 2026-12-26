@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HADLEY_ZONES,SEVASTOPOL_REWIRABLE,createHadleysHopeHomageSession,createSevastopolMedHomageSession} from '../src/spee/core/homage-sites.mjs';
+import {
+ HADLEY_ZONES,SEVASTOPOL_REWIRABLE,
+ createHadleysHopeHomageSession,createSevastopolMedHomageSession,
+ createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession
+} from '../src/spee/core/homage-sites.mjs';
 
 test('Hadley\'s Hope homage site preserves real Zeta² Reticuli location, mainCampaignAllowed=false, barricades and ceiling crawlway',()=>{
  assert.equal(HADLEY_ZONES.length,5);
@@ -85,3 +89,55 @@ test('Sevastopol San Cristobal homage enforces KG-348 location, firearmsRestrict
  assert.throws(()=>s.toggleRewire('weapons'));
  assert.throws(()=>s.moveRoom('unknown-room'));
 });
+
+test('Fiorina 161, LV-223, Planet 4, and USM Auriga enforce physical galactic locations, era locks, mainCampaignAllowed=false and site mechanics',()=>{
+ // Fiorina 161 (Alien³): zero firearms, molten lead + thermal shock trap
+ const f=createFiorina161HomageSession();
+ assert.equal(f.meta.physicalLocation,true);
+ assert.equal(f.meta.homageSite,true);
+ assert.equal(f.meta.mainCampaignAllowed,false);
+ assert.equal(f.meta.firearmsRestricted,true);
+ assert.deepEqual(f.meta.galaxyCell,[52,-4,8]);
+ assert.equal(f.pourMoltenLead().ok,false);
+ assert.equal(f.baitRunnerToMold().ok,true);
+ assert.equal(f.sealLeadBulkhead().ok,true);
+ assert.equal(f.pourMoltenLead().ok,true);
+ assert.equal(f.triggerThermalSprinklers().runnerNeutralized,true);
+ assert.deepEqual(createFiorina161HomageSession(JSON.parse(JSON.stringify(f.checkpoint()))).state,f.state);
+
+ // LV-223 (Prometheus): Zeta² Reticuli, silica storm blackout, A0-3959X.91-15 distinct from XX121
+ const lv=createLv223HomageSession();
+ assert.equal(lv.meta.physicalLocation,true);
+ assert.equal(lv.meta.mainCampaignAllowed,false);
+ assert.equal(lv.meta.pathogenLineage,'A0-3959X.91-15');
+ assert.equal(lv.state.radioBlackout,true);
+ assert.equal(lv.toggleSilicaStorm(false).radioBlackout,false);
+ assert.equal(lv.enterAmpouleChamber().pathogenContainmentAlert,true);
+ assert.equal(lv.scanStarMapOrrery().chamber,'engineer-orrery');
+ assert.deepEqual(createLv223HomageSession(JSON.parse(JSON.stringify(lv.checkpoint()))).state,lv.state);
+
+ // Planet 4 (Covenant): helmet seal protects against Neomorph spores, ionic relay unlocks lander
+ const p4=createPlanet4HomageSession();
+ assert.equal(p4.meta.physicalLocation,true);
+ assert.equal(p4.meta.mainCampaignAllowed,false);
+ assert.equal(p4.meta.pathogenLineage,'A0-3959X.91-15');
+ assert.equal(p4.state.landerLockAvailable,false);
+ assert.equal(p4.enterSporeField().sporeExposure,0);
+ assert.equal(p4.toggleHelmetSeal(false),false);
+ assert.equal(p4.enterSporeField().sporeExposure,45);
+ assert.equal(p4.patchIonicRelay().landerLockAvailable,true);
+ assert.deepEqual(createPlanet4HomageSession(JSON.parse(JSON.stringify(p4.checkpoint()))).state,p4.state);
+
+ // USM Auriga (Resurrection 2381): archive-locked outside 2381, flooded kitchen oxygen & Betty dock
+ const au=createUsmAurigaHomageSession();
+ assert.equal(au.meta.physicalLocation,true);
+ assert.equal(au.meta.mainCampaignAllowed,false);
+ assert.equal(au.meta.archiveOnlyOutsideEra,true);
+ assert.equal(au.meta.eraLock,'2381_RESURRECTION');
+ assert.equal(au.reachBettyDock().ok,false);
+ assert.equal(au.inspectCloningBreach().cellsBreached,true);
+ assert.equal(au.swimFloodedKitchen(8).floodedCorridorCleared,true);
+ assert.equal(au.reachBettyDock().bettyDocked,true);
+ assert.deepEqual(createUsmAurigaHomageSession(JSON.parse(JSON.stringify(au.checkpoint()))).state,au.state);
+});
+

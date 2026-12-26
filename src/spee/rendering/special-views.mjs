@@ -1,75 +1,90 @@
-// Dedicated 3D WebGL views for USCM Vehicles (UD-4L/M577/P-5000), Physical Homage Sites (Hadley's Hope & Sevastopol), and 0-G Floating Acid (V178).
+// Dedicated 3D WebGL views powered by real decoded GLB 2.0 meshes for Vehicles (UD-4L/M577/P-5000),
+// all 6 Physical Homage Sites (V159/V165/V166), 0-G Floating Acid (OR-14), and Marche d'Ophir Ch.01-03 Campaign (V180).
+import {instantiateCanonicalGlb,disposeGlbInstance} from './glb-loader.mjs';
 
 export function createVehicleOpsView(T,canvas,session){
- const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,300);
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,400);
  scene.background=new T.Color(0x0b1219);
  const ambient=new T.HemisphereLight(0x8bb6d4,0x242628,1.5);scene.add(ambient);
- const sun=new T.DirectionalLight(0xeef6ff,1.6);sun.position.set(18,32,14);scene.add(sun);
- const ground=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:0x1f2830,roughness:.92}));
+ const sun=new T.DirectionalLight(0xeef6ff,1.6);sun.position.set(22,38,18);scene.add(sun);
+ const ground=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({color:0x1f2830,roughness:.92}));
  ground.rotation.x=-Math.PI/2;scene.add(ground);
- const pad=new T.Mesh(new T.RingGeometry(6,7.2,32),new T.MeshStandardMaterial({color:0xd8aa44,emissive:0x664411,side:T.DoubleSide}));
- pad.rotation.x=-Math.PI/2;pad.position.y=.03;scene.add(pad);
- const dropship=new T.Mesh(new T.BoxGeometry(6.5,2.6,12),new T.MeshStandardMaterial({color:0x4b5c52,roughness:.7}));
- scene.add(dropship);
- const apc=new T.Mesh(new T.BoxGeometry(2.8,1.8,5.6),new T.MeshStandardMaterial({color:0x435147,emissive:0x142218,emissiveIntensity:.3}));
- scene.add(apc);
- const loader=new T.Mesh(new T.BoxGeometry(1.4,2.6,1.3),new T.MeshStandardMaterial({color:0xe2b222,emissive:0x553d05,emissiveIntensity:.35}));
- scene.add(loader);
- const crate=new T.Mesh(new T.BoxGeometry(1.2,.9,1.0),new T.MeshStandardMaterial({color:0x68725a}));
- scene.add(crate);
+ const pad=new T.Mesh(new T.RingGeometry(12,13.5,32),new T.MeshStandardMaterial({color:0xd8aa44,emissive:0x664411,side:T.DoubleSide}));
+ pad.rotation.x=-Math.PI/2;pad.position.y=.04;scene.add(pad);
+ // Real 1:1 metric binary GLB 2.0 vehicles & crate decoded from glb-builder.mjs
+ const dropshipGlb=instantiateCanonicalGlb(T,'ud4l-cheyenne-hull');
+ const apcGlb=instantiateCanonicalGlb(T,'m577-apc-hull',{emissive:0x102216,emissiveIntensity:.25});
+ const loaderGlb=instantiateCanonicalGlb(T,'p5000-power-loader',{emissive:0x443004,emissiveIntensity:.3});
+ const crateGlb=instantiateCanonicalGlb(T,'uscm-cargo-crate');
+ const glbs=[dropshipGlb,apcGlb,loaderGlb,crateGlb];
+ for(const g of glbs)scene.add(g.group);
  return {
+  get glbAssetCount(){return glbs.length;},
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(){
    const s=session.state;
    scene.background=new T.Color(s.acidRainActive?0x132018:0x0b1219);
-   const dropVisualY=Math.min(28,s.altitudeM/45)+1.3;
-   dropship.position.set(0,dropVisualY,0);
-   apc.position.set(s.apc.position[0],.9,s.apc.position[1]+(s.stage==='ud4l_drop'?0:7));
-   apc.rotation.y=-s.apc.heading;
-   loader.position.set(s.loader.position[0]+5,1.3,s.loader.position[1]+5);
-   loader.rotation.y=-s.loader.heading;
-   crate.position.set(s.crateDelivered?10:s.cratePicked?loader.position.x:7,s.cratePicked?1.5:.45,s.crateDelivered?10:s.cratePicked?loader.position.z+1.1:6);
-   if(s.stage==='ud4l_drop'){camera.position.set(16,dropVisualY+6,22);camera.lookAt(0,dropVisualY,0);}
-   else if(s.stage==='m577_drive'){camera.position.set(apc.position.x+10,8,apc.position.z+12);camera.lookAt(apc.position.x,1,apc.position.z);}
-   else{camera.position.set(loader.position.x+7,5.5,loader.position.z+8);camera.lookAt(loader.position.x,1.3,loader.position.z);}
+   const dropVisualY=Math.min(34,s.altitudeM/15);
+   dropshipGlb.group.position.set(0,dropVisualY,0);
+   apcGlb.group.position.set(s.apc.position[0],0,s.apc.position[1]+(s.stage==='ud4l_drop'?0:16));
+   apcGlb.group.rotation.y=-s.apc.heading;
+   loaderGlb.group.position.set(s.loader.position[0]+10,0,s.loader.position[1]+10);
+   loaderGlb.group.rotation.y=-s.loader.heading;
+   crateGlb.group.position.set(s.crateDelivered?16:s.cratePicked?loaderGlb.group.position.x:13,s.cratePicked?1.45:0,s.crateDelivered?16:s.cratePicked?loaderGlb.group.position.z+1.4:11);
+   if(s.stage==='ud4l_drop'){camera.position.set(26,dropVisualY+12,32);camera.lookAt(0,dropVisualY+2,0);}
+   else if(s.stage==='m577_drive'){camera.position.set(apcGlb.group.position.x+14,9,apcGlb.group.position.z+15);camera.lookAt(apcGlb.group.position.x,1.5,apcGlb.group.position.z);}
+   else{camera.position.set(loaderGlb.group.position.x+8,5.5,loaderGlb.group.position.z+9);camera.lookAt(loaderGlb.group.position.x,1.5,loaderGlb.group.position.z);}
    renderer.render(scene,camera);
   },
-  dispose(){for(const m of [ground,pad,dropship,apc,loader,crate]){m.geometry.dispose();m.material.dispose();}renderer.dispose();}
+  dispose(){
+   for(const m of [ground,pad]){m.geometry.dispose();m.material.dispose();}
+   for(const g of glbs)disposeGlbInstance(g);
+   renderer.dispose();
+  }
  };
 }
 
+const HOMAGE_THEMES=Object.freeze({
+ 'hadleys-hope':{bg:0x0c151c,hemi:0x7eaac4,lamp:0xddeeff,wall:0x50626c,glbs:[['hh-bulkhead-5m',0,0,-4],['vesta6-crt-console',0,0,0],['m314-motion-tracker',1.4,0.85,0]]},
+ 'sevastopol-med':{bg:0x1b1713,hemi:0xd8c3a5,lamp:0xffe2b8,wall:0x9c8870,glbs:[['seegson-rewire-panel',0,1.0,-2.5],['medpod-720i',2.6,0,1.2],['vesta6-crt-console',-2.4,0,0]]},
+ 'fiorina-161':{bg:0x20100a,hemi:0xd48a54,lamp:0xff8833,wall:0x5a463c,glbs:[['uscm-airlock-door',0,0,-4.5],['uscm-cargo-crate',-3,0,2]]},
+ 'lv-223':{bg:0x15181d,hemi:0x8c96a4,lamp:0x9ec0d8,wall:0x3f454d,glbs:[['uscm-cryotube',0,0,0],['ovomorph-egg',2.2,0,-1.2]]},
+ 'planet-4':{bg:0x141a16,hemi:0x7ea088,lamp:0xb8d4ba,wall:0x434d44,glbs:[['hh-bulkhead-5m',0,0,-5],['ovomorph-egg',-1.8,0,1.4]]},
+ 'usm-auriga':{bg:0x0c1922,hemi:0x6ca4be,lamp:0x99e0ff,wall:0x3e5662,glbs:[['medpod-720i',0,0,0],['ovomorph-egg',-2.2,0,-1.4],['uscm-airlock-door',0,0,4.5]]}
+});
+
 export function createHomageSiteView(T,canvas,session){
  const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.1,100);
- const isHadley=session.meta.siteId==='hadleys-hope';
- scene.background=new T.Color(isHadley?0x0c151c:0x1b1713);
- const ambient=new T.HemisphereLight(isHadley?0x7eaac4:0xd8c3a5,0x201d1a,1.3);scene.add(ambient);
- const lamp=new T.PointLight(isHadley?0xddeeff:0xffe2b8,36,24);lamp.position.set(0,2.8,0);scene.add(lamp);
- const wallMat=new T.MeshStandardMaterial({color:isHadley?0x50626c:0x9c8870,roughness:.85});
+ const siteId=session.meta.siteId;
+ const theme=HOMAGE_THEMES[siteId]??HOMAGE_THEMES['hadleys-hope'];
+ scene.background=new T.Color(theme.bg);
+ const ambient=new T.HemisphereLight(theme.hemi,0x201d1a,1.3);scene.add(ambient);
+ const lamp=new T.PointLight(theme.lamp,36,26);lamp.position.set(0,3.2,0);scene.add(lamp);
+ const wallMat=new T.MeshStandardMaterial({color:theme.wall,roughness:.85});
  const floor=new T.Mesh(new T.BoxGeometry(20,.4,20),wallMat);floor.position.set(0,-.2,0);scene.add(floor);
- const centerProp=new T.Mesh(
-  new T.BoxGeometry(isHadley?3.4:2.2,isHadley?1.0:1.6,isHadley?2.4:1.2),
-  new T.MeshStandardMaterial({color:isHadley?0x225577:0xcc6622,emissive:isHadley?0x116699:0x552208,emissiveIntensity:.6})
- );
- centerProp.position.set(0,isHadley?.5:.8,0);scene.add(centerProp);
- const threatLight=new T.PointLight(0xff3322,0,16);threatLight.position.set(0,3.0,0);scene.add(threatLight);
+ const glbs=theme.glbs.map(([assetId,x,y,z])=>{
+  const inst=instantiateCanonicalGlb(T,assetId,{emissive:theme.lamp,emissiveIntensity:.14});
+  inst.group.position.set(x,y,z);scene.add(inst.group);return inst;
+ });
+ const threatLight=new T.PointLight(0xff3322,0,18);threatLight.position.set(0,3.0,0);scene.add(threatLight);
  let angle=0.5;
  return {
+  get glbAssetCount(){return glbs.length;},
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(){
    angle+=0.004;
    const s=session.state;
-   if(isHadley){
-    threatLight.intensity=s.overheadContactsActive?28:0;
-    lamp.intensity=s.processorAlert?14:36;
-   }else{
-    lamp.intensity=s.rewire.lights?34:4;
-    threatLight.intensity=s.workingJoe.mode==='emp_stunned'?0:10;
-   }
-   camera.position.set(Math.sin(angle)*9,3.2,Math.cos(angle)*9);
-   camera.lookAt(0,1,0);
+   if(siteId==='hadleys-hope'){threatLight.intensity=s.overheadContactsActive?28:0;lamp.intensity=s.processorAlert?14:36;}
+   else if(siteId==='sevastopol-med'){lamp.intensity=s.rewire.lights?34:4;threatLight.intensity=s.workingJoe.mode==='emp_stunned'?0:10;}
+   else if(siteId==='fiorina-161'){threatLight.color.setHex(s.moltenLeadPoured?0xff6611:0xff2211);threatLight.intensity=s.runnerNeutralized?4:s.moltenLeadPoured?42:16;}
+   else if(siteId==='lv-223'){lamp.intensity=s.silicaStormActive?14:34;threatLight.intensity=s.pathogenContainmentAlert?24:0;}
+   else if(siteId==='planet-4'){lamp.intensity=s.ionicStormActive?16:36;threatLight.intensity=s.sporeExposure>0?26:0;}
+   else if(siteId==='usm-auriga'){lamp.color.setHex(s.deck==='flooded-kitchen'?0x33aadd:0x99e0ff);threatLight.intensity=s.cellsBreached?22:0;}
+   camera.position.set(Math.sin(angle)*9,3.4,Math.cos(angle)*9);
+   camera.lookAt(0,1.2,0);
    renderer.render(scene,camera);
   },
-  dispose(){floor.geometry.dispose();centerProp.geometry.dispose();centerProp.material.dispose();wallMat.dispose();renderer.dispose();}
+  dispose(){floor.geometry.dispose();wallMat.dispose();for(const g of glbs)disposeGlbInstance(g);renderer.dispose();}
  };
 }
 
@@ -86,6 +101,8 @@ export function createZeroGView(T,canvas,session){
   new T.Mesh(new T.BoxGeometry(.3,3.2,17),hullMat)
  ];
  [[0,-.15,0],[0,3.15,0],[-3.6,1.5,0],[3.6,1.5,0]].forEach((p,i)=>{shells[i].position.set(...p);scene.add(shells[i]);});
+ const airlockGlb=instantiateCanonicalGlb(T,'uscm-airlock-door',{emissive:0x226644,emissiveIntensity:.35});
+ airlockGlb.group.position.set(0,0,7.8);scene.add(airlockGlb.group);
  const acidMat=new T.MeshStandardMaterial({color:0xb8ff33,emissive:0x77cc11,emissiveIntensity:.85,roughness:.2});
  const dropMeshes=[];
  const syncDrops=(drops)=>{
@@ -99,6 +116,7 @@ export function createZeroGView(T,canvas,session){
   }
  };
  return {
+  get glbAssetCount(){return 1;},
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(){
    const s=session.state;
@@ -108,6 +126,47 @@ export function createZeroGView(T,canvas,session){
    camera.lookAt(s.marinePos[0],s.marinePos[1]+.6,s.marinePos[2]+4);
    renderer.render(scene,camera);
   },
-  dispose(){for(const m of shells)m.geometry.dispose();for(const m of dropMeshes)m.geometry.dispose();hullMat.dispose();acidMat.dispose();renderer.dispose();}
+  dispose(){for(const m of shells)m.geometry.dispose();for(const m of dropMeshes)m.geometry.dispose();disposeGlbInstance(airlockGlb);hullMat.dispose();acidMat.dispose();renderer.dispose();}
+ };
+}
+
+export function createCampaignOphirView(T,canvas,session){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.1,200);
+ scene.background=new T.Color(0x060c12);
+ const ambient=new T.HemisphereLight(0x88c0dd,0x14181e,1.4);scene.add(ambient);
+ const sun=new T.DirectionalLight(0xeef6ff,1.6);sun.position.set(16,24,18);scene.add(sun);
+ const worlds=[
+  {ch:1,pos:[-8,0,0],color:0x4b92c2,radius:2.1},
+  {ch:2,pos:[0,0,0],color:0x7c8e68,radius:2.4},
+  {ch:3,pos:[8,0,0],color:0xb55d3e,radius:1.8}
+ ].map(w=>{
+  const mat=new T.MeshStandardMaterial({color:w.color,emissive:w.color,emissiveIntensity:.25,roughness:.7});
+  const mesh=new T.Mesh(new T.SphereGeometry(w.radius,20,16),mat);
+  mesh.position.set(...w.pos);scene.add(mesh);
+  return {...w,mesh,mat};
+ });
+ const shipGlb=instantiateCanonicalGlb(T,'ud4l-cheyenne-hull',{emissive:0x337755,emissiveIntensity:.35});
+ shipGlb.group.scale.set(0.14,0.14,0.14);scene.add(shipGlb.group);
+ let t=0;
+ return {
+  get glbAssetCount(){return 1;},
+  resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
+  render(){
+   t+=0.015;
+   const s=session.state;
+   const targetX=s.activeChapter===1?-8:s.activeChapter===2?0:8;
+   for(const w of worlds){
+    const done=s.completedChapters.includes(w.ch);
+    const active=s.activeChapter===w.ch;
+    w.mat.emissiveIntensity=active?.65:done?.38:.12;
+    w.mesh.rotation.y=t*0.4;
+   }
+   shipGlb.group.position.set(targetX+Math.cos(t)*3.6,1.4,Math.sin(t)*3.6);
+   shipGlb.group.rotation.y=-t;
+   camera.position.set(targetX*0.35,8.5,18);
+   camera.lookAt(targetX*0.35,0,0);
+   renderer.render(scene,camera);
+  },
+  dispose(){for(const w of worlds){w.mesh.geometry.dispose();w.mat.dispose();}disposeGlbInstance(shipGlb);renderer.dispose();}
  };
 }

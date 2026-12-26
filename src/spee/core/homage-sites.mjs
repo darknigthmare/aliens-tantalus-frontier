@@ -116,3 +116,170 @@ export function createSevastopolMedHomageSession(checkpoint=null){
   checkpoint(){return {version:1,siteId:'sevastopol-med',room,powerUnits,rewire:{...rewire},workingJoe:structuredClone(workingJoe),stalker:structuredClone(stalker),logRecovered};}
  };
 }
+
+// 3. Fiorina "Fury" 161 — Lead Works Trap (Alien³ / Secteur Neroid, zero firearms!)
+export function createFiorina161HomageSession(checkpoint=null){
+ let sector='foundry-walkway';
+ let bulkheadClosed=false;
+ let runnerInMold=false;
+ let moltenLeadPoured=false;
+ let sprinklersTriggered=false;
+ let runnerNeutralized=false;
+ let runner=createAdaptiveXenomorph('fiorina-runner-1',{caste:'runner',tier:'stalker'});
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='fiorina-161')throw Error('Invalid Fiorina homage checkpoint');
+  sector=checkpoint.sector;bulkheadClosed=Boolean(checkpoint.bulkheadClosed);
+  runnerInMold=Boolean(checkpoint.runnerInMold);moltenLeadPoured=Boolean(checkpoint.moltenLeadPoured);
+  sprinklersTriggered=Boolean(checkpoint.sprinklersTriggered);runnerNeutralized=Boolean(checkpoint.runnerNeutralized);
+  if(checkpoint.runner)runner=structuredClone(checkpoint.runner);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'fiorina-161',starSystem:'Fiorina 16 (Secteur Neroid)',parentBody:'Fiorina « Fury » 161 (Établissement pénitentiaire)',
+   galaxyCell:[52,-4,8],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,firearmsRestricted:true,eraLock:'2179_ALIEN3'
+  }),
+  get state(){return {sector,bulkheadClosed,runnerInMold,moltenLeadPoured,sprinklersTriggered,runnerNeutralized,runner:structuredClone(runner)};},
+  baitRunnerToMold(){
+   if(runnerNeutralized)return {ok:false,reason:'already_neutralized'};
+   sector='lead-mold-chamber';
+   runnerInMold=true;
+   runner=stepAdaptiveXenomorph(runner,0.5,{audibleTarget:[0,0,0],ventAvailable:false});
+   return {ok:true,runnerInMold};
+  },
+  sealLeadBulkhead(){
+   if(!runnerInMold)return {ok:false,reason:'runner_not_in_mold'};
+   bulkheadClosed=true;
+   return {ok:true,bulkheadClosed};
+  },
+  pourMoltenLead(){
+   if(!bulkheadClosed||!runnerInMold)return {ok:false,reason:'mold_not_sealed'};
+   moltenLeadPoured=true;
+   return {ok:true,moltenLeadPoured};
+  },
+  triggerThermalSprinklers(){
+   if(!moltenLeadPoured)return {ok:false,reason:'lead_not_poured'};
+   sprinklersTriggered=true;
+   runnerNeutralized=true;
+   return {ok:true,runnerNeutralized,note:'Choc thermique plomb/eau : spécimen Runner fracturé (ref. V166).'};
+  },
+  checkpoint(){return {version:1,siteId:'fiorina-161',sector,bulkheadClosed,runnerInMold,moltenLeadPoured,sprinklersTriggered,runnerNeutralized,runner:structuredClone(runner)};}
+ };
+}
+
+// 4. LV-223 — Pyramide Ingénieurs & Tempête de silice (Prometheus / Zeta² Reticuli, Pathogène A0-3959X.91-15 distinct de XX121)
+export function createLv223HomageSession(checkpoint=null){
+ let chamber='pyramid-entrance';
+ let silicaStormActive=true;
+ let radioBlackout=true;
+ let ampouleChamberDisturbed=false;
+ let pathogenContainmentAlert=false;
+ let helmetSealed=true;
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='lv-223')throw Error('Invalid LV-223 homage checkpoint');
+  chamber=checkpoint.chamber;silicaStormActive=Boolean(checkpoint.silicaStormActive);
+  radioBlackout=Boolean(checkpoint.radioBlackout);ampouleChamberDisturbed=Boolean(checkpoint.ampouleChamberDisturbed);
+  pathogenContainmentAlert=Boolean(checkpoint.pathogenContainmentAlert);helmetSealed=Boolean(checkpoint.helmetSealed);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'lv-223',starSystem:'Zeta² Reticuli',parentBody:'Calpamos / LV-223 (Structure Ingénieur)',
+   galaxyCell:[39,0,-1],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2093_PROMETHEUS',
+   pathogenLineage:'A0-3959X.91-15'
+  }),
+  get state(){return {chamber,silicaStormActive,radioBlackout,ampouleChamberDisturbed,pathogenContainmentAlert,helmetSealed};},
+  toggleSilicaStorm(on=null){
+   silicaStormActive=on===null?!silicaStormActive:Boolean(on);
+   radioBlackout=silicaStormActive;
+   return {silicaStormActive,radioBlackout};
+  },
+  enterAmpouleChamber(){
+   chamber='ampoule-vault';
+   ampouleChamberDisturbed=true;
+   pathogenContainmentAlert=true;
+   return {ok:true,chamber,pathogenContainmentAlert,lineage:'A0-3959X.91-15'};
+  },
+  scanStarMapOrrery(){
+   chamber='engineer-orrery';
+   return {ok:true,chamber,note:'Planétarium Ingénieur scanné — mystère cosmique préservé (V155/V166).'};
+  },
+  checkpoint(){return {version:1,siteId:'lv-223',chamber,silicaStormActive,radioBlackout,ampouleChamberDisturbed,pathogenContainmentAlert,helmetSealed};}
+ };
+}
+
+// 5. Planet 4 — Nécropole & Spores Néomorphes (Alien: Covenant / Secteur Origae)
+export function createPlanet4HomageSession(checkpoint=null){
+ let zone='lander-clearing';
+ let helmetSealed=true;
+ let ionicStormActive=true;
+ let sporeExposure=0;
+ let commRelayPatched=false;
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='planet-4')throw Error('Invalid Planet 4 homage checkpoint');
+  zone=checkpoint.zone;helmetSealed=Boolean(checkpoint.helmetSealed);
+  ionicStormActive=Boolean(checkpoint.ionicStormActive);sporeExposure=checkpoint.sporeExposure??0;
+  commRelayPatched=Boolean(checkpoint.commRelayPatched);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'planet-4',starSystem:'Secteur Origae / Covenant',parentBody:'Planet 4 (Nécropole & Sanctuaire)',
+   galaxyCell:[112,-9,14],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,eraLock:'2104_COVENANT',
+   pathogenLineage:'A0-3959X.91-15'
+  }),
+  get state(){return {zone,helmetSealed,ionicStormActive,sporeExposure,commRelayPatched,landerLockAvailable:!ionicStormActive||commRelayPatched};},
+  toggleHelmetSeal(on=null){helmetSealed=on===null?!helmetSealed:Boolean(on);return helmetSealed;},
+  enterSporeField(){
+   zone='spore-wheat-field';
+   if(!helmetSealed)sporeExposure=Math.min(100,sporeExposure+45);
+   return {zone,infectedRisk:sporeExposure>0,sporeExposure,helmetSealed};
+  },
+  patchIonicRelay(){
+   zone='citadel-courtyard';
+   commRelayPatched=true;
+   return {ok:true,landerLockAvailable:true};
+  },
+  checkpoint(){return {version:1,siteId:'planet-4',zone,helmetSealed,ionicStormActive,sporeExposure,commRelayPatched};}
+ };
+}
+
+// 6. USM Auriga — Cuves de clonage 1-8 & Cuisine noyée (Alien: Resurrection / Orbite Sol 2381, Archive verrouillée)
+export function createUsmAurigaHomageSession(checkpoint=null){
+ let deck='cloning-lab-8';
+ let cellsBreached=false;
+ let oxygenPct=100;
+ let floodedCorridorCleared=false;
+ let bettyDocked=false;
+ if(checkpoint!==null){
+  if(checkpoint?.version!==1||checkpoint.siteId!=='usm-auriga')throw Error('Invalid USM Auriga homage checkpoint');
+  deck=checkpoint.deck;cellsBreached=Boolean(checkpoint.cellsBreached);
+  oxygenPct=checkpoint.oxygenPct??100;floodedCorridorCleared=Boolean(checkpoint.floodedCorridorCleared);
+  bettyDocked=Boolean(checkpoint.bettyDocked);
+ }
+ return {
+  meta:Object.freeze({
+   siteId:'usm-auriga',starSystem:'Orbite Sol / Secteur USM (2381)',parentBody:'USM Auriga (Station de recherche militaire)',
+   galaxyCell:[0,0,120],physicalLocation:true,homageSite:true,mainCampaignAllowed:false,
+   eraLock:'2381_RESURRECTION',archiveOnlyOutsideEra:true
+  }),
+  get state(){return {deck,cellsBreached,oxygenPct,floodedCorridorCleared,bettyDocked};},
+  inspectCloningBreach(){
+   deck='cloning-lab-8';
+   cellsBreached=true;
+   return {cellsBreached,note:'Brèche acide dans les cellules 1–8 détectée (verrou 2381, V166).'};
+  },
+  swimFloodedKitchen(durationSec=8){
+   if(!Number.isFinite(durationSec)||durationSec<=0||durationSec>30)throw Error('Invalid swim duration');
+   deck='flooded-kitchen';
+   oxygenPct=Math.max(0,Math.round((oxygenPct-durationSec*6)*10)/10);
+   if(oxygenPct>0)floodedCorridorCleared=true;
+   return {ok:oxygenPct>0,oxygenPct,floodedCorridorCleared};
+  },
+  reachBettyDock(){
+   if(!floodedCorridorCleared)return {ok:false,reason:'flooded_kitchen_not_cleared'};
+   deck='betty-docking-bay';
+   bettyDocked=true;
+   return {ok:true,bettyDocked};
+  },
+  checkpoint(){return {version:1,siteId:'usm-auriga',deck,cellsBreached,oxygenPct,floodedCorridorCleared,bettyDocked};}
+ };
+}
+

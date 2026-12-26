@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {createDeckView,createSixSectorDeckView,createVesta6HubView} from '../../src/spee/rendering/deck-view.mjs';
 import {createColonyBuilderView} from '../../src/spee/rendering/colony-builder-view.mjs';
-import {createVehicleOpsView,createHomageSiteView,createZeroGView} from '../../src/spee/rendering/special-views.mjs';
+import {createVehicleOpsView,createHomageSiteView,createZeroGView,createCampaignOphirView} from '../../src/spee/rendering/special-views.mjs';
 import {createDiegeticAudioSynth} from '../../src/spee/rendering/audio-synth.mjs';
 import {createColonySession,createSilentColonySixSectorSession} from '../../src/spee/rendering/colony-session.mjs';
 import {VESTA6_DECKS,createVesta6HubSession} from '../../src/spee/core/hub-vesta6.mjs';
@@ -9,9 +9,15 @@ import {createFranchiseHomageAtlas} from '../../src/spee/core/galaxy.mjs';
 import {generateDistressMission} from '../../src/spee/core/quests.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../../src/spee/core/citybuilder-catalog.mjs';
 import {createVehicleOpsSession} from '../../src/spee/core/vehicle-ops.mjs';
-import {createHadleysHopeHomageSession,createSevastopolMedHomageSession,SEVASTOPOL_REWIRABLE} from '../../src/spee/core/homage-sites.mjs';
+import {
+ createHadleysHopeHomageSession,createSevastopolMedHomageSession,SEVASTOPOL_REWIRABLE,
+ createFiorina161HomageSession,createLv223HomageSession,createPlanet4HomageSession,createUsmAurigaHomageSession
+} from '../../src/spee/core/homage-sites.mjs';
 import {createZeroGCompartment} from '../../src/spee/core/zero-g-acid.mjs';
-import {CANONICAL_ASSET_SPECS_V178,buildCanonicalGlbAsset,validateGlbBinary} from '../../src/spee/core/glb-builder.mjs';
+import {CANONICAL_ASSET_SPECS_V180,buildCanonicalGlbAsset,validateGlbBinary} from '../../src/spee/core/glb-builder.mjs';
+import {createOphirCampaignSession} from '../../src/spee/core/campaign-ophir.mjs';
+import {createBioEcologySim} from '../../src/spee/core/bio-lifecycle.mjs';
+import {createDualGameBridge} from '../../src/spee/core/bridge-2d-3d.mjs';
 
 const params=new URLSearchParams(location.search);
 const missionParam=params.get('mission'),modeParam=params.get('mode');
@@ -32,8 +38,17 @@ function addAudioToggle(container){
  listen(b,'click',()=>{synth.setEnabled(!synth.enabled);refresh();if(synth.enabled)synth.playDoorHydraulics(true);});
 }
 
+const HOMAGE_ROUTES=Object.freeze({
+ 'homage-hadley':{key:'uscm.spee.homage-hadley.checkpoint.v1',create:createHadleysHopeHomageSession,title:'Hommage physique 1:1 — Hadley\'s Hope (LV-426 / Zeta² Reticuli)'},
+ 'homage-sevastopol':{key:'uscm.spee.homage-sevastopol.checkpoint.v1',create:createSevastopolMedHomageSession,title:'Hommage physique 1:1 — Sevastopol San Cristobal (KG-348)'},
+ 'homage-fiorina':{key:'uscm.spee.homage-fiorina.checkpoint.v1',create:createFiorina161HomageSession,title:'Hommage physique 1:1 — Fiorina « Fury » 161 (Secteur Neroid)'},
+ 'homage-lv223':{key:'uscm.spee.homage-lv223.checkpoint.v1',create:createLv223HomageSession,title:'Hommage physique 1:1 — LV-223 Pyramide Ingénieurs (Zeta² Reticuli)'},
+ 'homage-planet4':{key:'uscm.spee.homage-planet4.checkpoint.v1',create:createPlanet4HomageSession,title:'Hommage physique 1:1 — Planet 4 Nécropole (Secteur Origae)'},
+ 'homage-auriga':{key:'uscm.spee.homage-auriga.checkpoint.v1',create:createUsmAurigaHomageSession,title:'Hommage physique 1:1 — USM Auriga (Orbite Sol / Verrou 2381)'}
+});
+
 try{
- // MODE 1: 4-Deck Modular Hub VESTA-6 + Physical Homage Star Map + Distress Launcher + GLB Inspector
+ // MODE 1: 4-Deck Modular Hub VESTA-6 + Physical Homage Star Map (6 sites) + 15-Asset GLB Verifier + Dual-Game 2D/3D Bridge
  if(missionParam==='hub-vesta6'){
   const saveKey='uscm.spee.hub-vesta6.checkpoint.v1';
   let hub=null,message='';
@@ -62,13 +77,28 @@ try{
   const launchBtn=document.createElement('a');launchBtn.textContent='Accepter & Descente orbitale UD-4L';panel.append(launchBtn);
   const syncLaunch=()=>{launchBtn.href='./deck.html?mission=silent-colony-6&distress='+distress.seed;};
   syncLaunch();listen(nextSig,'click',syncLaunch);
-  for(const [label,href] of [['Visiter Hommage LV-426 (Zeta² Reticuli)','./deck.html?mission=homage-hadley'],['Visiter Hommage Sevastopol (KG-348)','./deck.html?mission=homage-sevastopol'],['Opérations UD-4L / M577 / P-5000','./deck.html?mission=vehicle-ops']]){
+  for(const [label,href] of [
+   ['Fil rouge Marche d\'Ophir (Ch.1-3)','./deck.html?mission=campaign-ophir'],
+   ['Opérations UD-4L / M577 / P-5000','./deck.html?mission=vehicle-ops'],
+   ['Hommage LV-426 (Zeta² Reticuli)','./deck.html?mission=homage-hadley'],
+   ['Hommage Sevastopol (KG-348)','./deck.html?mission=homage-sevastopol'],
+   ['Hommage Fiorina 161 (Neroid)','./deck.html?mission=homage-fiorina'],
+   ['Hommage LV-223 (Zeta² Reticuli)','./deck.html?mission=homage-lv223'],
+   ['Hommage Planet 4 (Origae)','./deck.html?mission=homage-planet4'],
+   ['Hommage USM Auriga (2381)','./deck.html?mission=homage-auriga']
+  ]){
    const a=document.createElement('a');a.textContent=label;a.href=href;panel.append(a);
   }
-  const glbBtn=document.createElement('button');glbBtn.textContent='Générer & vérifier 5 actifs GLB 2.0';panel.append(glbBtn);
+  const glbBtn=document.createElement('button');glbBtn.textContent='Générer & vérifier 15 actifs GLB 2.0';panel.append(glbBtn);
   listen(glbBtn,'click',()=>{
-   const summaries=Object.keys(CANONICAL_ASSET_SPECS_V178).map(id=>{const g=buildCanonicalGlbAsset(id);const v=validateGlbBinary(g.bytes);return id+':'+v.byteLength+'o/'+v.triangles+'tri';});
-   message='GLB 2.0 OK ('+summaries.length+') : '+summaries[0];
+   const summaries=Object.keys(CANONICAL_ASSET_SPECS_V180).map(id=>{const g=buildCanonicalGlbAsset(id);const v=validateGlbBinary(g.bytes);return id+':'+v.byteLength+'o/'+v.triangles+'tri';});
+   message='GLB 2.0 OK ('+summaries.length+') : '+summaries[0]+' (+'+activeView.glbAssetCount+' rendus 3D)';
+  });
+  const bridgeBtn=document.createElement('button');bridgeBtn.textContent='Tester Pont 2D/3D (Read-Only)';panel.append(bridgeBtn);
+  listen(bridgeBtn,'click',()=>{
+   const bridge=createDualGameBridge(localStorage);
+   const tx=bridge.commitCodexExchange({codexIds:['vesta6-hub','ophir-or11'],badges:['spee-v180']});
+   message='Pont 2D/3D OK : committed='+tx.committed+' · 2D lus='+tx.inspection2d.detectedCount+' (readOnly)';
   });
   const saveBtn=document.createElement('button');saveBtn.textContent='Sauvegarder Hub';panel.append(saveBtn);
   listen(saveBtn,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hub.checkpoint()));message='Checkpoint Hub enregistré';});
@@ -92,13 +122,59 @@ try{
     document.querySelector('#mission-phase').textContent='Pont '+s.deck+' · Stations : '+s.stations.join(', ')+' · '+message;
     trackerEl.textContent='SIGNAL DÉTRESSE ['+distress.phase+'] : '+distress.worldId+' ('+distress.hazard+')\nMenace : '+distress.threatLabel+' · Objectif : '+distress.objective.label+'\nLieux hommage physiques ('+atlas.length+' systèmes réels, hors fil rouge) :\n'+atlas.map(a=>'• '+a.starSystem+' ['+a.cell.join(',')+'] ('+a.eraRange.join('–')+')').join('\n');
     document.querySelector('#mission-equipment').textContent='Marche d\'Ophir (fil rouge) : OR-11..OR-41 · Kit Drop : '+(s.readyForDrop?'PRÊT':'En attente Pont C');
-    document.querySelector('#mission-contact').textContent='Ascenseur : Pont '+s.elevatorDeck+' · Stations visitées : '+s.stationsVisited.length;
+    document.querySelector('#mission-contact').textContent='Ascenseur : Pont '+s.elevatorDeck+' · Stations visitées : '+s.stationsVisited.length+' · Actifs GLB 3D : '+activeView.glbAssetCount;
    }
    frame=requestAnimationFrame(hubLoop);
   }
   frame=requestAnimationFrame(hubLoop);
  }
- // MODE 2: Continuous USCM Vehicle Operations (UD-4L Dropship -> M577 APC -> P-5000 Power Loader)
+ // MODE 1B: Continuous Marche d'Ophir Main Campaign Chapters 01-03 (OR-11 -> OR-14) + XX121 Bio-Ecology Inspector
+ else if(missionParam==='campaign-ophir'){
+  const saveKey='uscm.spee.campaign-ophir.checkpoint.v1';
+  let camp=null,message='';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint campagne absent');camp=createOphirCampaignSession(JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  camp??=createOphirCampaignSession();
+  const bio=createBioEcologySim('ophir-or12-hive',['S5-sublevel','S4-vents']);
+  activeView=createCampaignOphirView(T,canvas,camp);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent='Fil rouge — Marche d\'Ophir Ch. 01–03 (OR-11 -> OR-14)';
+  const panel=document.createElement('section');aside.append(panel);
+  const actions=[
+   ['Ch.1 : Briefing Maj. Koury',()=>{const r=camp.completeStage(1,'briefing_koury');message=r.ok?'Briefing Koury validé (OR-11)':'Refus : '+r.reason;}],
+   ['Ch.1 : Armurerie + Saut FTL OR-12',()=>{camp.completeStage(1,'armory_prep');const r=camp.completeStage(1,'ftl_hypersleep_jump');message=r.ok?'Ch.1 clos · Saut FTL vers OR-12 (Ch.2 débloqué)':'Refus : '+r.reason;}],
+   ['Ch.2 : Journal S2 + Recon S5',()=>{camp.completeStage(2,'read_s2_log');const r=camp.completeStage(2,'s5_recon_contact');message=r.ok?'Enquête OR-12 validée — choix tactique requis':'Refus : '+r.reason;}],
+   ['Ch.2 : Sauver survivants & Extraire',()=>{camp.completeStage(2,'tactical_choice',{choice:'rescue_survivors'});const r=camp.completeStage(2,'extract_or12');message=r.ok?'Ch.2 clos · Survivants sauvés (Ch.3 OR-14 débloqué)':'Refus : '+r.reason;}],
+   ['Ch.3 : Aborder Alcor 0-G + Énigme sas',()=>{camp.completeStage(3,'board_alcor_zerog');const r=camp.completeStage(3,'airlock_power_puzzle');message=r.ok?'Sas USCSS Alcor réalimenté en 0-G':'Refus : '+r.reason;}],
+   ['Ch.3 : Boîte noire & Retour VESTA-6',()=>{camp.completeStage(3,'recover_alcor_blackbox');const r=camp.completeStage(3,'return_vesta6');message=r.ok?'Arc Ch.01–03 terminé ! Réquisitions='+r.uscmRequisitions:'Refus : '+r.reason;}],
+   ['Simuler cycle biologique XX121',()=>{const r=bio.stepLifecycle({hostKind:'human'});message='Cycle XX121 t='+r.tick+' · œufs='+r.summary.egg+' adultes='+r.summary.adult+' (lignées isolées)';}]
+  ];
+  for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;panel.append(b);listen(b,'click',fn);}
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder Campagne';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(camp.checkpoint()));message='Checkpoint Campagne Ophir enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre Campagne';rLink.href='./deck.html?mission=campaign-ophir&resume=1';panel.append(rLink);
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let lastHud='';
+  function cLoop(){
+   activeView.render();
+   const s=camp.state,bs=bio.state;
+   status.textContent='CAMPAGNE OPHIR · Ch. '+s.activeChapter+' ('+s.activeWorldId+')'+(s.campaignArcComplete?' · ARC CLOS':'');
+   const key=JSON.stringify([s,bs.tick,message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent=s.currentQuest.title+' · Réquisitions USCM : '+s.uscmRequisitions+' · '+message;
+    trackerEl.textContent='Chapitres débloqués : ['+s.unlockedChapters.join(',')+'] · Terminés : ['+s.completedChapters.join(',')+']\nChoix OR-12 : '+(s.tacticalChoice||'aucun')+' · Factions : '+JSON.stringify(s.factionDelta)+'\nBoîte noire Alcor : '+(s.blackboxRecovered?'RÉCUPÉRÉE':'en attente')+' · Sauts FTL : '+s.hypersleepCount+'\nÉcologie ruche XX121 (t='+bs.tick+') : œufs='+bs.summary.egg+' adultes='+bs.summary.adult+' · Pathogène isolé='+bs.lineagesIsolated;
+    document.querySelector('#mission-equipment').textContent='Scène 3D liée : '+s.activeSceneRoute+' (homageSite=false)';
+    document.querySelector('#mission-contact').textContent='Étapes actives : '+s.currentQuest.stages.map(st=>st.id+(st.done?'✓':'')).join(' · ');
+   }
+   frame=requestAnimationFrame(cLoop);
+  }
+  frame=requestAnimationFrame(cLoop);
+ }
+ // MODE 2: Continuous USCM Vehicle Operations (UD-4L Dropship -> M577 APC -> P-5000 Power Loader, real 1:1 GLB 2.0)
  else if(missionParam==='vehicle-ops'){
   const saveKey='uscm.spee.vehicle-ops.checkpoint.v1';
   let vops=null,message='';
@@ -109,7 +185,7 @@ try{
   vops??=createVehicleOpsSession();
   activeView=createVehicleOpsView(T,canvas,vops);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='Opérations Véhicules 1:1 — UD-4L · M577 · P-5000';
+  hud.querySelector('h2').textContent='Opérations Véhicules 1:1 — UD-4L · M577 · P-5000 (GLB 2.0)';
   const panel=document.createElement('section');aside.append(panel);
   const bLand=document.createElement('button');bLand.textContent='Poser UD-4L (Touchdown)';panel.append(bLand);
   listen(bLand,'click',()=>{message=vops.completeDropNow()?'UD-4L posé — Rampe ouverte, M577 prêt':'Déjà posé';});
@@ -145,48 +221,62 @@ try{
     lastHud=key;
     document.querySelector('#mission-phase').textContent='Phase '+s.stage+' · Rampe : '+(s.rampOpen?'OUVERTE':'fermée')+' · '+message;
     trackerEl.textContent='UD-4L Petrel-1 : alt '+s.altitudeM+' m · Carburant '+Math.round(s.dropship.fuel)+'\nM577 APC : pos ('+Math.round(s.apc.position[0])+','+Math.round(s.apc.position[1])+') · Pluie acide : '+(s.acidRainActive?'OUI (protégé)':'non')+'\nP-5000 Loader : caisse='+(s.crateDelivered?'livrée':s.cratePicked?'portée':'au sol');
-    document.querySelector('#mission-equipment').textContent='Combinaison EVA : '+Math.round(s.marineSuitIntegrity)+'%';
+    document.querySelector('#mission-equipment').textContent='Combinaison EVA : '+Math.round(s.marineSuitIntegrity)+'% · Actifs GLB 2.0 : '+activeView.glbAssetCount;
     document.querySelector('#mission-contact').textContent='Chaîne physique Pont C -> UD-4L -> M577 -> P-5000 (V160)';
    }
    frame=requestAnimationFrame(vLoop);
   }
   frame=requestAnimationFrame(vLoop);
  }
- // MODE 3: Physical Homage Sites (Hadley's Hope LV-426 & Sevastopol San Cristobal KG-348)
- else if(missionParam==='homage-hadley'||missionParam==='homage-sevastopol'){
-  const isHadley=missionParam==='homage-hadley';
-  const saveKey=isHadley?'uscm.spee.homage-hadley.checkpoint.v1':'uscm.spee.homage-sevastopol.checkpoint.v1';
+ // MODE 3: All 6 Physical Franchise Homage Sites at their real galactic places (mainCampaignAllowed: false)
+ else if(Object.hasOwn(HOMAGE_ROUTES,missionParam)){
+  const cfg=HOMAGE_ROUTES[missionParam];
   let hom=null,message='';
   if(params.get('resume')==='1'){
-   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint hommage absent');hom=isHadley?createHadleysHopeHomageSession(JSON.parse(raw)):createSevastopolMedHomageSession(JSON.parse(raw));}
+   try{const raw=localStorage.getItem(cfg.key);if(!raw)throw Error('Checkpoint hommage absent');hom=cfg.create(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
   }
-  hom??=(isHadley?createHadleysHopeHomageSession():createSevastopolMedHomageSession());
+  hom??=cfg.create();
   activeView=createHomageSiteView(T,canvas,hom);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent=isHadley?'Hommage physique 1:1 — Hadley\'s Hope (LV-426 / Zeta² Reticuli)':'Hommage physique 1:1 — Sevastopol San Cristobal (KG-348)';
+  hud.querySelector('h2').textContent=cfg.title;
   const panel=document.createElement('section');aside.append(panel);
-  if(isHadley){
-   for(const z of hom.zones){
-    const b=document.createElement('button');b.textContent=z.id+' · '+z.name;panel.append(b);
-    listen(b,'click',()=>{const r=hom.moveToZone(z.id);message=r.moved?'Zone '+r.zone:'Bloqué : '+r.reason;});
-   }
-   const wBtn=document.createElement('button');wBtn.textContent='Souder barricade Medlab';panel.append(wBtn);
-   listen(wBtn,'click',()=>{const r=hom.weldBarricade('medlabDoor');message='Barricade soudée · Mouvement dans faux-plafond HH103-05 ! ('+r.stalkerMode+')';});
-   const pBtn=document.createElement('button');pBtn.textContent='Scanner Processeur atmosphérique';panel.append(pBtn);
-   listen(pBtn,'click',()=>{const r=hom.scanProcessorUplink();message=r.note;});
-  }else{
-   for(const sys of SEVASTOPOL_REWIRABLE){
-    const b=document.createElement('button');b.textContent='Rewire : '+sys;panel.append(b);
-    listen(b,'click',()=>{const r=hom.toggleRewire(sys);message=r.ok?'Rewire '+sys+' -> '+(r.enabled?'ON':'OFF'):'Budget énergie saturé ('+r.usedPower+'/'+r.powerUnits+')';});
-   }
-   const eBtn=document.createElement('button');eBtn.textContent='Mine EMP (Working Joe)';panel.append(eBtn);
-   listen(eBtn,'click',()=>{const r=hom.triggerEmpMine();message='Working Joe -> '+r.workingJoeMode;});
-   const mBtn=document.createElement('button');mBtn.textContent='Accéder bloc opératoire';panel.append(mBtn);
-   listen(mBtn,'click',()=>{const r=hom.moveRoom('san-cristobal-operating');message=r.moved?'Bloc opératoire atteint (dossier récupéré)':'Accès refusé : '+r.reason;});
+  if(missionParam==='homage-hadley'){
+   for(const z of hom.zones){const b=document.createElement('button');b.textContent=z.id+' · '+z.name;panel.append(b);listen(b,'click',()=>{const r=hom.moveToZone(z.id);message=r.moved?'Zone '+r.zone:'Bloqué : '+r.reason;});}
+   const wBtn=document.createElement('button');wBtn.textContent='Souder barricade Medlab';panel.append(wBtn);listen(wBtn,'click',()=>{const r=hom.weldBarricade('medlabDoor');message='Barricade soudée · Faux-plafond HH103-05 ! ('+r.stalkerMode+')';});
+   const pBtn=document.createElement('button');pBtn.textContent='Scanner Processeur atmosphérique';panel.append(pBtn);listen(pBtn,'click',()=>{message=hom.scanProcessorUplink().note;});
+  }else if(missionParam==='homage-sevastopol'){
+   for(const sys of SEVASTOPOL_REWIRABLE){const b=document.createElement('button');b.textContent='Rewire : '+sys;panel.append(b);listen(b,'click',()=>{const r=hom.toggleRewire(sys);message=r.ok?'Rewire '+sys+' -> '+(r.enabled?'ON':'OFF'):'Budget énergie saturé ('+r.usedPower+'/'+r.powerUnits+')';});}
+   const eBtn=document.createElement('button');eBtn.textContent='Mine EMP (Working Joe)';panel.append(eBtn);listen(eBtn,'click',()=>{message='Working Joe -> '+hom.triggerEmpMine().workingJoeMode;});
+   const mBtn=document.createElement('button');mBtn.textContent='Accéder bloc opératoire';panel.append(mBtn);listen(mBtn,'click',()=>{const r=hom.moveRoom('san-cristobal-operating');message=r.moved?'Bloc opératoire atteint (dossier récupéré)':'Accès refusé : '+r.reason;});
+  }else if(missionParam==='homage-fiorina'){
+   for(const [lbl,fn] of [
+    ['Attirer Runner vers moule plomb',()=>{const r=hom.baitRunnerToMold();message=r.ok?'Runner piégé dans le moule':'Échec : '+r.reason;}],
+    ['Fermer sas de fonderie',()=>{const r=hom.sealLeadBulkhead();message=r.ok?'Sas scellé':'Échec : '+r.reason;}],
+    ['Couler plomb en fusion',()=>{const r=hom.pourMoltenLead();message=r.ok?'Plomb coulé sur le Runner':'Échec : '+r.reason;}],
+    ['Activer gicleurs (choc thermique)',()=>{const r=hom.triggerThermalSprinklers();message=r.ok?r.note:'Échec : '+r.reason;}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  }else if(missionParam==='homage-lv223'){
+   for(const [lbl,fn] of [
+    ['Basculer tempête de silice',()=>{const r=hom.toggleSilicaStorm();message='Tempête silice : '+(r.silicaStormActive?'ACTIVE (blackout)':'accalmie');}],
+    ['Entrer salle des ampoules',()=>{const r=hom.enterAmpouleChamber();message='Alerte confinement '+r.lineage+' (hors XX121)';}],
+    ['Scanner planétarium Ingénieur',()=>{message=hom.scanStarMapOrrery().note;}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  }else if(missionParam==='homage-planet4'){
+   for(const [lbl,fn] of [
+    ['Basculer étanchéité casque',()=>{const on=hom.toggleHelmetSeal();message='Casque EVA : '+(on?'SCELLÉ':'OUVERT (risque spores!)');}],
+    ['Traverser champ de spores',()=>{const r=hom.enterSporeField();message=r.infectedRisk?'EXPOSITION SPORES : '+r.sporeExposure+'%':'Casque scellé : 0% exposition';}],
+    ['Réparer relais tempête ionique',()=>{const r=hom.patchIonicRelay();message='Relais réparé · Verrou navette='+(r.landerLockAvailable?'OK':'non');}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  }else if(missionParam==='homage-auriga'){
+   for(const [lbl,fn] of [
+    ['Inspecter cuves 1–8',()=>{message=hom.inspectCloningBreach().note;}],
+    ['Nager cuisine noyée',()=>{const r=hom.swimFloodedKitchen(8);message=r.ok?'Cuisine traversée · O2='+r.oxygenPct+'%':'O2 épuisé !';}],
+    ['Rejoindre baie du Betty',()=>{const r=hom.reachBettyDock();message=r.ok?'Baie Betty atteinte !':'Bloqué : '+r.reason;}]
+   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
   }
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Hommage';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(hom.checkpoint()));message='Checkpoint hommage enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(hom.checkpoint()));message='Checkpoint hommage enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Hommage';rLink.href='./deck.html?mission='+missionParam+'&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
@@ -194,16 +284,32 @@ try{
   function hLoop(){
    activeView.render();
    const s=hom.state,m=hom.meta;
-   status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+(isHadley?s.zone:s.room);
+   const loc=s.zone??s.room??s.sector??s.chamber??s.deck;
+   status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+loc;
    const key=JSON.stringify([s,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent=m.parentBody+' ['+m.galaxyCell.join(',')+'] · mainCampaignAllowed=false · '+message;
-    trackerEl.textContent=isHadley
-     ?'Zone : '+s.zone+' · Faux-plafond actif : '+(s.overheadContactsActive?'OUI (contacts au-dessus!)':'calme')+'\nBarricades : '+JSON.stringify(s.barricades)+' · IA : '+s.stalker.mode
-     :'Salle : '+s.room+' · Rewire '+s.usedPower+'/'+s.powerUnits+' : '+JSON.stringify(s.rewire)+'\nWorking Joe : '+s.workingJoe.mode+' · Traqueur : '+s.stalker.mode+' · Armes USCM interdites';
-    document.querySelector('#mission-equipment').textContent='Ère verrouillée : '+m.eraLock+' · Lieu physique réel (hors fil rouge)';
-    document.querySelector('#mission-contact').textContent=isHadley?'Processeur : '+(s.processorAlert?'ALERTE':'nominal'):'Dossier San Cristobal : '+(s.logRecovered?'récupéré':'en attente');
+    if(missionParam==='homage-hadley'){
+     trackerEl.textContent='Zone : '+s.zone+' · Faux-plafond actif : '+(s.overheadContactsActive?'OUI (contacts au-dessus!)':'calme')+'\nBarricades : '+JSON.stringify(s.barricades)+' · IA : '+s.stalker.mode;
+     document.querySelector('#mission-contact').textContent='Processeur : '+(s.processorAlert?'ALERTE':'nominal');
+    }else if(missionParam==='homage-sevastopol'){
+     trackerEl.textContent='Salle : '+s.room+' · Rewire '+s.usedPower+'/'+s.powerUnits+' : '+JSON.stringify(s.rewire)+'\nWorking Joe : '+s.workingJoe.mode+' · Traqueur : '+s.stalker.mode+' · Armes USCM interdites';
+     document.querySelector('#mission-contact').textContent='Dossier San Cristobal : '+(s.logRecovered?'récupéré':'en attente');
+    }else if(missionParam==='homage-fiorina'){
+     trackerEl.textContent='Fonderie : '+s.sector+' · Sas='+s.bulkheadClosed+' · Plomb='+s.moltenLeadPoured+' · Gicleurs='+s.sprinklersTriggered+'\nArmes à feu : STRICTEMENT INTERDITES · Runner neutralisé : '+(s.runnerNeutralized?'OUI':'non');
+     document.querySelector('#mission-contact').textContent='Statut Runner : '+(s.runnerNeutralized?'neutralisé (choc thermique)':'actif');
+    }else if(missionParam==='homage-lv223'){
+     trackerEl.textContent='Salle : '+s.chamber+' · Tempête silice : '+(s.silicaStormActive?'ACTIVE (blackout)':'calme')+'\nAmpoules perturbées : '+(s.ampouleChamberDisturbed?'OUI':'non')+' · Lignée : '+m.pathogenLineage;
+     document.querySelector('#mission-contact').textContent='Alerte confinement : '+(s.pathogenContainmentAlert?'ACTIVE':'nominale');
+    }else if(missionParam==='homage-planet4'){
+     trackerEl.textContent='Zone : '+s.zone+' · Casque scellé : '+(s.helmetSealed?'OUI':'NON')+' · Exposition spores : '+s.sporeExposure+'%\nTempête ionique : '+(s.ionicStormActive?'ACTIVE':'calme')+' · Verrou navette : '+(s.landerLockAvailable?'OK':'bloqué');
+     document.querySelector('#mission-contact').textContent='Relais ionique : '+(s.commRelayPatched?'réparé':'hors ligne');
+    }else{
+     trackerEl.textContent='Pont : '+s.deck+' · Cuves 1–8 brèche : '+(s.cellsBreached?'OUI':'non')+' · O2 nage : '+s.oxygenPct+'%\nCuisine noyée franchie : '+(s.floodedCorridorCleared?'OUI':'non')+' · Archive 2381 uniquement';
+     document.querySelector('#mission-contact').textContent='Baie du Betty : '+(s.bettyDocked?'ATTEINTE':'en attente');
+    }
+    document.querySelector('#mission-equipment').textContent='Ère verrouillée : '+m.eraLock+' · Lieu physique réel (hors fil rouge) · GLB : '+activeView.glbAssetCount;
    }
    frame=requestAnimationFrame(hLoop);
   }
@@ -319,7 +425,7 @@ try{
   }
   frame=requestAnimationFrame(builderLoop);
  }
- // MODE 6: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ 3D squad orders + distress seed)
+ // MODE 6: Training Deck, Silent Colony (classic), or Silent Colony 6-sector (+ 3D squad orders + real GLB props)
  else{
   const isSixSector=missionParam==='silent-colony-6';
   const distressParam=params.get('distress');
@@ -387,7 +493,7 @@ try{
     document.querySelector('#mission-phase').textContent='Secteur '+s.sector+' · Phase : '+w.phase+dText+' · '+message;
     trackerEl.textContent=trText+'\nENV : '+s.environment.kind+' · IA Traqueur : '+s.stalker.mode+' ('+s.stalkerRoute.path.join('->')+') · Tension : '+Math.round(s.tension*100)+'%\nUnités : '+eSummary+'\nEscouade 3D : '+sqSummary+(s.squad.tacticalOrder?' [Ordre: '+s.squad.tacticalOrder.type+']':'')+callout;
     document.querySelector('#mission-objectives').replaceChildren(...w.mission.objectives.map(o=>{const li=document.createElement('li');li.textContent=({survey:'Reconnaissance S5',contact:'Contact S5'}[o.id]||o.id)+' : '+o.status;return li;}));
-    document.querySelector('#mission-equipment').textContent='Munitions : '+s.gear.ammoLoaded+'/'+s.gear.ammoReserve+' · M240 : '+Math.round(s.gear.flamethrowerFuel)+'% · Torche : '+(s.gear.torchOn?'ON ':'OFF ')+Math.round(s.gear.torchBattery)+'% · Soudeuse : '+Math.round(s.gear.welderFuel)+'% · Tourelles : '+s.turrets.length+'/2';
+    document.querySelector('#mission-equipment').textContent='Munitions : '+s.gear.ammoLoaded+'/'+s.gear.ammoReserve+' · M240 : '+Math.round(s.gear.flamethrowerFuel)+'% · Torche : '+(s.gear.torchOn?'ON ':'OFF ')+Math.round(s.gear.torchBattery)+'% · Soudeuse : '+Math.round(s.gear.welderFuel)+'% · Tourelles : '+s.turrets.length+'/2 · GLB : '+view.glbAssetCount;
     document.querySelector('#mission-contact').textContent='Conduit S1<->S4 (Allongé) · Portes soudées : '+Object.keys(s.gear.doorSeals).length+' · Journal S2 : '+(s.adminLogRead?'lu':'non lu');
     return;
    }
@@ -426,7 +532,7 @@ try{
   }
   const has=(...k)=>k.some(x=>keys.has(x)||touchKeys.has(x));let last=performance.now(),acc=0;
   function loop(now){
-   acc+=Math.min(.1,(now-last)/1000);last=now;
+   acc+=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
    while(acc>=1/60){view.session.turn((Number(has('arrowleft'))-Number(has('arrowright')))*.025);view.session.look((Number(has('look-up'))-Number(has('look-down')))*.025);view.session.step({forward:Number(has('w','z','arrowup'))-Number(has('s','arrowdown')),side:Number(has('d'))-Number(has('a','q')),jump:has(' '),sprint:has('shift')},1/60);acc-=1/60;}
    view.render();
    const s=view.session.state;

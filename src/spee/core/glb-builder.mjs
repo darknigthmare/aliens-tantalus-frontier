@@ -52,6 +52,103 @@ export const CANONICAL_ASSET_SPECS_V178=Object.freeze({
  }
 });
 
+export const CANONICAL_ASSET_SPECS_V180=Object.freeze({
+ ...CANONICAL_ASSET_SPECS_V178,
+ 'm41a-pulse-rifle':{
+  id:'m41a-pulse-rifle',name:'Fusil à impulsion M41A (10×24 mm)',fidelity:'1TO1_DERIVED',
+  sizeM:[0.695,0.24,0.08],baseColor:[0.28,0.32,0.24,1.0],metallic:0.55,roughness:0.58,
+  boxes:[
+   {min:[-0.3475,0.09,-0.04],max:[0.3475,0.24,0.04]},
+   {min:[-0.08,0,-0.032],max:[0.14,0.11,0.032]},
+   {min:[0.14,0.13,-0.025],max:[0.3475,0.19,0.025]}
+  ]
+ },
+ 'ua571c-sentry-gun':{
+  id:'ua571c-sentry-gun',name:'Tourelle automatique UA 571-C',fidelity:'1TO1_DERIVED',
+  sizeM:[0.85,1.35,0.9],baseColor:[0.32,0.38,0.29,1.0],metallic:0.6,roughness:0.55,
+  boxes:[
+   {min:[-0.425,0,-0.45],max:[0.425,0.14,0.45]},
+   {min:[-0.12,0.14,-0.12],max:[0.12,0.95,0.12]},
+   {min:[-0.22,0.95,-0.32],max:[0.22,1.35,0.35]},
+   {min:[-0.06,1.08,0.35],max:[0.06,1.22,0.45]}
+  ]
+ },
+ 'm240-incinerator':{
+  id:'m240-incinerator',name:'Lance-flammes M240 Incinerator Unit',fidelity:'1TO1_DERIVED',
+  sizeM:[0.76,0.28,0.14],baseColor:[0.34,0.33,0.3,1.0],metallic:0.58,roughness:0.62,
+  boxes:[
+   {min:[-0.38,0.12,-0.05],max:[0.38,0.26,0.05]},
+   {min:[-0.18,0,-0.07],max:[0.18,0.14,0.07]},
+   {min:[0.28,0.16,-0.04],max:[0.38,0.28,0.04]}
+  ]
+ },
+ 'uscm-cryotube':{
+  id:'uscm-cryotube',name:'Caisson d\'hypersommeil USCM / Sulaco',fidelity:'1TO1_DERIVED',
+  sizeM:[2.3,1.15,0.95],baseColor:[0.62,0.68,0.72,1.0],metallic:0.42,roughness:0.45,
+  boxes:[
+   {min:[-1.15,0,-0.475],max:[1.15,0.55,0.475]},
+   {min:[-1.08,0.55,-0.42],max:[1.08,1.15,0.42]},
+   {min:[-1.15,0.55,-0.475],max:[-0.85,1.08,0.475]}
+  ]
+ },
+ 'medpod-720i':{
+  id:'medpod-720i',name:'Caisson chirurgical MedPod 720i / Infirmerie',fidelity:'1TO1_DERIVED',
+  sizeM:[2.45,1.45,1.25],baseColor:[0.76,0.8,0.82,1.0],metallic:0.35,roughness:0.32,
+  boxes:[
+   {min:[-1.225,0,-0.625],max:[1.225,0.65,0.625]},
+   {min:[-1.1,0.65,-0.55],max:[1.1,1.35,0.55]},
+   {min:[-0.5,1.25,-0.58],max:[0.5,1.45,0.58]}
+  ]
+ },
+ 'ovomorph-egg':{
+  id:'ovomorph-egg',name:'Œuf Ovomorphe XX121',fidelity:'1TO1_DERIVED',
+  sizeM:[0.55,0.92,0.55],baseColor:[0.24,0.28,0.2,1.0],metallic:0.12,roughness:0.74,
+  boxes:[
+   {min:[-0.275,0,-0.275],max:[0.275,0.34,0.275]},
+   {min:[-0.24,0.34,-0.24],max:[0.24,0.72,0.24]},
+   {min:[-0.17,0.72,-0.17],max:[0.17,0.92,0.17]}
+  ]
+ },
+ 'ud4l-cheyenne-hull':{
+  id:'ud4l-cheyenne-hull',name:'Navette d\'assaut UD-4L Cheyenne',fidelity:'1TO1_DERIVED',
+  sizeM:[12.59,6.05,25.18],baseColor:[0.29,0.35,0.31,1.0],metallic:0.52,roughness:0.68,
+  boxes:[
+   {min:[-2.6,0,-12.59],max:[2.6,4.2,12.59]},
+   {min:[-6.295,1.8,-4.5],max:[6.295,3.2,2.5]},
+   {min:[-1.8,4.2,-8.0],max:[1.8,6.05,3.5]}
+  ]
+ },
+ 'm577-apc-hull':{
+  id:'m577-apc-hull',name:'Véhicule blindé M577 APC',fidelity:'1TO1_DERIVED',
+  sizeM:[3.8,2.86,8.58],baseColor:[0.27,0.33,0.28,1.0],metallic:0.58,roughness:0.64,
+  boxes:[
+   {min:[-1.9,0.4,-4.29],max:[1.9,2.35,4.29]},
+   {min:[-1.9,0,-3.4],max:[1.9,1.1,-1.8]},
+   {min:[-1.9,0,1.8],max:[1.9,1.1,3.4]},
+   {min:[-0.9,2.35,-1.2],max:[0.9,2.86,1.4]}
+  ]
+ },
+ 'p5000-power-loader':{
+  id:'p5000-power-loader',name:'Exosquelette Caterpillar P-5000 Power Loader',fidelity:'1TO1_DERIVED',
+  sizeM:[1.6,2.85,1.55],baseColor:[0.86,0.68,0.14,1.0],metallic:0.48,roughness:0.54,
+  boxes:[
+   {min:[-0.65,0,-0.45],max:[-0.2,1.25,0.45]},
+   {min:[0.2,0,-0.45],max:[0.65,1.25,0.45]},
+   {min:[-0.62,1.25,-0.775],max:[0.62,2.85,0.45]},
+   {min:[-0.8,1.35,-0.25],max:[-0.58,2.15,0.775]},
+   {min:[0.58,1.35,-0.25],max:[0.8,2.15,0.775]}
+  ]
+ },
+ 'seegson-rewire-panel':{
+  id:'seegson-rewire-panel',name:'Boîte de dérivation Seegson Rewire',fidelity:'1TO1_DERIVED',
+  sizeM:[0.68,0.84,0.22],baseColor:[0.74,0.42,0.16,1.0],metallic:0.44,roughness:0.66,
+  boxes:[
+   {min:[-0.34,0,-0.11],max:[0.34,0.84,0.11]},
+   {min:[-0.26,0.16,0.06],max:[0.26,0.72,0.11]}
+  ]
+ }
+});
+
 function appendBoxGeometry(positions,normals,indices,{min,max}){
  const [x0,y0,z0]=min,[x1,y1,z1]=max;
  const faces=[
@@ -70,7 +167,7 @@ function appendBoxGeometry(positions,normals,indices,{min,max}){
 }
 
 export function buildCanonicalGlbAsset(assetId){
- const spec=CANONICAL_ASSET_SPECS_V178[assetId];
+ const spec=CANONICAL_ASSET_SPECS_V180[assetId];
  if(!spec)throw Error('Unknown canonical asset id: '+assetId);
  const posArr=[],normArr=[],idxArr=[];
  for(const b of spec.boxes)appendBoxGeometry(posArr,normArr,idxArr,b);
