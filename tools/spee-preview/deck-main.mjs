@@ -4,7 +4,7 @@ import {createColonyBuilderView} from '../../src/spee/rendering/colony-builder-v
 import {
  createVehicleOpsView,createHomageSiteView,createZeroGView,createCampaignOphirView,
  createFrontierWarView,createTacticalEcologyView,createHistoricalArchiveView,createAvpSkirmishView,
- createGlbReviewStudioView,createExpeditionRunnerView
+ createGlbReviewStudioView,createExpeditionRunnerView,createDistressLoopView
 } from '../../src/spee/rendering/special-views.mjs';
 import {createDiegeticAudioSynth} from '../../src/spee/rendering/audio-synth.mjs';
 import {createColonySession,createSilentColonySixSectorSession} from '../../src/spee/rendering/colony-session.mjs';
@@ -33,6 +33,10 @@ import {createMedicalSurvivalSession} from '../../src/spee/core/medical-survival
 import {createColonyPopulationSession} from '../../src/spee/core/colony-population.mjs';
 import {createDiegeticUiController,mapGamepadSnapshot} from '../../src/spee/core/diegetic-ui.mjs';
 import {createUscmArsenalLoadout} from '../../src/spee/core/arsenal-1to1.mjs';
+import {createSquad3dRuntime} from '../../src/spee/core/squad-3d-runtime.mjs';
+import {createContinuousDistressLoop} from '../../src/spee/core/distress-loop.mjs';
+import {SEEGSON_REWIRE_CIRCUITS,DEFAULT_INVESTIGATION_CLUES,createDiegeticTerminalSession} from '../../src/spee/core/diegetic-terminal.mjs';
+import {createHuman1To1ReviewLedger} from '../../src/spee/core/review-ledger.mjs';
 
 const params=new URLSearchParams(location.search);
 const missionParam=params.get('mission'),modeParam=params.get('mode');
@@ -321,23 +325,27 @@ try{
   }
   frame=requestAnimationFrame(wLoop);
  }
- // MODE 1D: 3D Tactical Ecology & Multi-Faction Combat (Adaptive Stalker Vents/Noise/Fire, Arsenal 1:1 LED, Working Joe, Mercs, Acid/EMP)
+ // MODE 1D: 3D Tactical Ecology & Multi-Faction Combat + Real-Time 3D USCM Fireteam (4 Marines + ALDEN-3) (V176/V188/V190)
  else if(missionParam==='tactical-ecology'){
   const saveKey='uscm.spee.tactical-ecology.checkpoint.v1';
-  let eco=null,message='';
+  const squadSaveKey='uscm.spee.squad-3d.checkpoint.v1';
+  let eco=null,squad=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint écologie absent');eco=createTacticalEcologySession(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
+   try{const rawSq=localStorage.getItem(squadSaveKey);if(rawSq)squad=createSquad3dRuntime(JSON.parse(rawSq));}
+   catch(_e){}
   }
   eco??=createTacticalEcologySession();
-  activeView=createTacticalEcologyView(T,canvas,eco);
+  squad??=createSquad3dRuntime();
+  activeView=createTacticalEcologyView(T,canvas,eco,()=>squad.state);
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='Écologie & Combat 3D — Traqueur Conduits, Arsenal 1:1 LED, Pathogène & Météo';
+  hud.querySelector('h2').textContent='Écologie & Combat 3D — Escouade 5 Marines, Traqueur Conduits, Arsenal 1:1 LED';
   const panel=document.createElement('section');aside.append(panel);
   addAudioToggle(panel);
   for(const [lbl,fn] of [
    ['Pluie acide',()=>{eco.setWeather('acid_rain',0.85);message='Pluie acide ACTIVE (corrosion combinaison hors abri)';}],
-   ['Tempête EMP',()=>{eco.setWeather('emp_storm',0.85);emitSubtitle('m314_jammed',{jammed:true});message='Tempête EMP : M314 brouillé + Working Joe étourdi';}],
+   ['Tempête EMP',()=>{eco.setWeather('emp_storm',0.85);squad.stepPressure(1.0,{threatLevel:0.65,empJammed:true});emitSubtitle('m314_jammed',{jammed:true});message='Tempête EMP : M314 brouillé + Working Joe étourdi';}],
    ['Émettre bip M314 (attire Traqueur)',()=>{const r=eco.emitPlayerNoise('m314_ping',[0,0,-5]);synth.playSpatialMotionPing(r.stalkerPos,[0,1.6,-5]);emitSubtitle('m314_ping',{distanceM:Math.hypot(r.stalkerPos[0],r.stalkerPos[2]+5),sector:r.stalkerSurface});message='Bip M314 entendu='+r.heard+' · Traqueur='+r.stalkerMode+' ('+r.stalkerSurface+')';}],
    ['Poser tourelle UA 571-C',()=>{const r=eco.deploySentryTurret();synth.playSpatialVentCreak(eco.state.stalkerPos,[0,1.6,-5]);emitSubtitle('vent_scrape',{sector:'Conduit plafond'});message='Tourelle posée · Traqueur : '+r.stalkerMode+' · Surface='+r.stalkerSurface+' · Conduit='+r.ventRerouted;}],
    ['Souder porte principale',()=>{const r=eco.weldMainDoor();synth.playWelderArc();emitSubtitle('welder_arc');message='Porte soudée ('+Math.round(r.integrity)+'%) · Surface='+r.stalkerSurface+' · Conduit='+r.ventRerouted;}],
@@ -345,27 +353,32 @@ try{
    ['Tir M41A sur Working Joe',()=>{const r=eco.firePulseRifleAt('joe-unit-7',4);message='Working Joe HP='+r.hp+' · fluide='+r.fluidColor+' · M41A LED='+r.m41aLed;}],
    ['Lancer fusée éclairante (0 pile)',()=>{const r=eco.throwTacticalFlare();message=r.ok?'Fusée magnésium active ('+r.burnDurationSec+'s, 0% pile · restantes='+r.flaresRemaining+')':'Aucune fusée';}],
    ['Ravitailler Arsenal 1:1',()=>{const r=eco.resupplyArsenal(200);message=r.ok?'Ravitaillement Arsenal OK · M41A LED='+r.m41aLed:'Refus : '+r.reason;}],
+   ['Ordre Escouade : Couvrir arrière',()=>{const r=squad.commandOrder('cover_rear');message='Escouade 3D : ordre='+r.activeOrder+' · formation='+r.formation+(r.callout?' · '+r.callout.text:'');}],
+   ['Ordre Escouade : Souder sas',()=>{const r=squad.commandOrder('weld_airlock');message='Escouade 3D : ordre='+r.activeOrder+' · formation='+r.formation;}],
+   ['Ordre Escouade : Tenir LZ',()=>{const r=squad.commandOrder('hold_lz');message='Escouade 3D : ordre='+r.activeOrder+' · formation='+r.formation;}],
+   ['Stress Escouade (+1 cycle)',()=>{const st=squad.stepPressure(3.0,{threatLevel:0.95,darkness:true});message='Pression escouade : paniqués='+st.panickedCount+' · ALDEN-3 stress='+st.aldenStress;}],
+   ['Ralliement Sgt. Lindholm',()=>{const r=squad.stabilizeSquadByLeader();message='Ralliement Lindholm : paniqués='+r.panickedCount+' · '+r.callout.text;}],
    ['Test Facehugger sur Working Joe',()=>{const r=eco.attemptFacehuggerParasitism('joe-unit-7');message='Parasitisme Joe : '+r.result+' (non-hôte synthétique)';}],
    ['Poche spores A0-3959X.91-15',()=>{const r=eco.triggerPathogenSporePocket();message='Pathogène '+r.lineage+' : spores='+r.sporeLevel+'% (isolé XX121)';}],
    ['Avancer combat (+1 cycle)',()=>{eco.stepCombat(0.5);message='Combat t='+eco.state.tick;}]
   ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Écologie';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(eco.checkpoint()));message='Checkpoint Écologie enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(eco.checkpoint()));localStorage.setItem(squadSaveKey,JSON.stringify(squad.checkpoint()));message='Checkpoint Écologie + Escouade 3D enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Écologie';rLink.href='./deck.html?mission=tactical-ecology&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
   let lastHud='';
   function eLoop(){
    activeView.render();
-   const s=eco.state;
-   status.textContent='ÉCOLOGIE 3D · Météo '+s.environment.kind+' · Traqueur '+s.stalker.mode+' ['+s.stalkerSurface+'] · LED '+s.arsenal.m41aLed;
-   const key=JSON.stringify([s,message]);
+   const s=eco.state,sq=squad.state;
+   status.textContent='ÉCOLOGIE 3D · Escouade '+sq.members.length+' ('+sq.activeOrder+') · Traqueur '+s.stalker.mode+' ['+s.stalkerSurface+'] · LED '+s.arsenal.m41aLed;
+   const key=JSON.stringify([s,sq,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent='Lignées isolées (XX121 != A0-3959X.91-15) · Surface Traqueur='+s.stalkerSurface+' · Conduit='+s.ventRerouted+' · '+message;
-    trackerEl.textContent='M314 (pile '+s.arsenal.m314BatteryPct+'%) : '+(s.tracker.jammed?'BROUILLÉ EMP':s.tracker.contacts.length+' contact(s) en mouvement')+' · EVA='+Math.round(s.gear.suitIntegrity)+'%\nTraqueur 3D pos=('+s.stalkerPos.map(v=>v.toFixed(1)).join(',')+') · Apprentissage main_hall : tourelles='+s.sectorLearning.main_hall.turretSightings+' feu='+s.sectorLearning.main_hall.fireExposure+' soudures='+s.sectorLearning.main_hall.weldBlocks+'\nXX121 (t='+s.bio.tick+') : œufs='+s.bio.summary.egg+' adultes='+s.bio.summary.adult+' · Pathogène spores='+s.pathogenVector.sporeLevel+'%\nHostiles : '+s.hostiles.map(h=>h.id+'['+h.mode+',HP:'+Math.round(h.hp)+','+h.fluidColor+']').join(' | ');
+    trackerEl.textContent='M314 (pile '+s.arsenal.m314BatteryPct+'%) : '+(s.tracker.jammed?'BROUILLÉ EMP':s.tracker.contacts.length+' contact(s) en mouvement')+' · EVA='+Math.round(s.gear.suitIntegrity)+'%\nEscouade 3D ('+sq.members.length+' · '+sq.formation+' · ordre='+sq.activeOrder+' · ALDEN-3 stress='+sq.aldenStress+') : '+sq.members.map(m=>m.id+'['+m.stressState+':'+Math.round(m.stress)+']').join(', ')+'\nTraqueur 3D pos=('+s.stalkerPos.map(v=>v.toFixed(1)).join(',')+') · Apprentissage main_hall : tourelles='+s.sectorLearning.main_hall.turretSightings+' feu='+s.sectorLearning.main_hall.fireExposure+' soudures='+s.sectorLearning.main_hall.weldBlocks+'\nXX121 (t='+s.bio.tick+') : œufs='+s.bio.summary.egg+' adultes='+s.bio.summary.adult+' · Pathogène spores='+s.pathogenVector.sporeLevel+'%\nHostiles : '+s.hostiles.map(h=>h.id+'['+h.mode+',HP:'+Math.round(h.hp)+','+h.fluidColor+']').join(' | ');
     document.querySelector('#mission-equipment').textContent='[M41A LED:'+s.arsenal.m41aLed+'] · M240 : '+Math.round(s.gear.flamethrowerFuel)+'% · Soudeuse : '+Math.round(s.gear.welderFuel)+'% · Fusées : '+s.arsenal.flares+' · Poids '+s.arsenal.weightKg+'/'+s.arsenal.maxCarryKg+' kg';
-    document.querySelector('#mission-contact').textContent='Parasitismes enregistrés : '+s.parasitismLog.map(p=>p.result).join(', ');
+    document.querySelector('#mission-contact').textContent='Escouade 3D : '+sq.members.length+' actifs (paniqués='+sq.panickedCount+') · Parasitismes : '+s.parasitismLog.map(p=>p.result).join(', ');
    }
    frame=requestAnimationFrame(eLoop);
   }
@@ -374,12 +387,18 @@ try{
  // MODE 1E: Era-Locked 3D Historical Archives (Nostromo 2122, Sulaco 2179, Otago 2198 — CanonLockRule)
  else if(Object.hasOwn(ARCHIVE_ROUTES,missionParam)){
   const cfg=ARCHIVE_ROUTES[missionParam];
-  let arch=null,message='';
+  const termKey=cfg.key+'.term';
+  let arch=null,term=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(cfg.key);if(!raw)throw Error('Checkpoint archive absent');arch=cfg.create(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
+   if(missionParam==='archive-nostromo'){
+    try{const rawT=localStorage.getItem(termKey);if(rawT)term=createDiegeticTerminalSession({siteId:'nostromo-2122',powerBudget:2},JSON.parse(rawT));}
+    catch(_e){}
+   }
   }
   arch??=cfg.create();
+  if(missionParam==='archive-nostromo')term??=createDiegeticTerminalSession({siteId:'nostromo-2122',powerBudget:2});
   activeView=createHistoricalArchiveView(T,canvas,arch);
   hud.hidden=false;trackerEl.hidden=false;
   hud.querySelector('h2').textContent=arch.meta.title;
@@ -388,7 +407,10 @@ try{
   listen(lockBtn,'click',()=>{const r=arch.equipItem(cfg.forbiddenItem);message='CanonLock '+r.eraLock+' : allowed='+r.allowed+' ('+r.reason+')';});
   if(missionParam==='archive-nostromo'){
    for(const [lbl,fn] of [
-    ['Interroger MU/TH/UR (Ordre 937)',()=>{message=arch.queryMuthur937().note;}],
+    ['Interroger MU/TH/UR (Ordre 937)',()=>{const tr=term.runMuthurCommand('QUERY SPECIAL ORDER 937');message=arch.queryMuthur937().note+' · CRT: '+tr.output;}],
+    ['Inspecter 3 indices physiques',()=>{for(const cl of DEFAULT_INVESTIGATION_CLUES)term.inspectPhysicalClue(cl.id);message='Indices physiques scannés : '+term.state.cluesFound.length+'/'+term.state.totalClues+' (déduction prête)';}],
+    ['MU/TH/UR : DUMP BIO TELEMETRY',()=>{message='CRT MU/TH/UR : '+term.runMuthurCommand('DUMP BIO TELEMETRY').output;}],
+    ['MU/TH/UR : OVERRIDE QUARANTINE',()=>{const tr=term.runMuthurCommand('OVERRIDE QUARANTINE');message='CRT MU/TH/UR (unlocked='+tr.quarantineOverrideUnlocked+') : '+tr.output;}],
     ['Armer autodestruction Nostromo',()=>{const r=arch.armSelfDestruct();message=r.ok?'Autodestruction armée T-'+r.countdownSec+'s (Traqueur='+r.stalkerMode+')':'Refus : '+r.reason;}],
     ['Désarrimer navette Narcissus',()=>{const r=arch.launchNarcissus();message=r.ok?r.note:'Refus : '+r.reason;}]
    ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
@@ -406,20 +428,20 @@ try{
    ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
   }
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Archive';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(arch.checkpoint()));message='Checkpoint Archive enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(arch.checkpoint()));if(term)localStorage.setItem(termKey,JSON.stringify(term.checkpoint()));message='Checkpoint Archive enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Archive';rLink.href='./deck.html?mission='+missionParam+'&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
   let lastHud='';
   function aLoop(){
    activeView.render();
-   const s=arch.state,m=arch.meta;
-   status.textContent='ARCHIVE ISOLÉE · '+m.eraLock+' · Terminé='+(s.completed?'OUI':'en cours');
-   const key=JSON.stringify([s,message]);
+   const s=arch.state,m=arch.meta,ts=term?.state??null;
+   status.textContent='ARCHIVE ISOLÉE · '+m.eraLock+' · Terminé='+(s.completed?'OUI':'en cours')+(ts?' · CRT Indices '+ts.cluesFound.length+'/'+ts.totalClues:'');
+   const key=JSON.stringify([s,ts,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent='Verrou : '+m.canonLockRule+' · mainCampaignAllowed=false · avpAllowed=false · '+message;
-    trackerEl.textContent='État archive ('+m.year+') : '+JSON.stringify(s);
+    trackerEl.textContent='État archive ('+m.year+') : '+JSON.stringify(s)+(ts?'\nCRT MU/TH/UR 6000 : '+ts.lastOutput+' · Indices='+ts.cluesFound.length+'/'+ts.totalClues+' · Override='+ts.quarantineOverrideUnlocked:'');
     document.querySelector('#mission-equipment').textContent='Équipement autorisé : '+m.allowedLoadout.join(', ')+' · GLB : '+activeView.glbAssetCount;
     document.querySelector('#mission-contact').textContent='Archive isolée (aucune écriture sur Marche d\'Ophir ni Tantalus 2D)';
    }
@@ -534,12 +556,13 @@ try{
   }
   frame=requestAnimationFrame(expLoop);
  }
- // MODE 1H: 4-Angle Metric 1:1 Visual Review Studio for all 30 Canonical GLB 2.0 Assets (V85/V188)
+ // MODE 1H: 4-Angle Metric 1:1 Visual Review Studio for all 30 Canonical GLB 2.0 Assets (V85/V188/V190)
  else if(modeParam==='review-studio'){
   const studio=createGlbReviewStudioView(T,canvas);
+  const reviewLedger=createHuman1To1ReviewLedger();
   activeView=studio;
   hud.hidden=false;trackerEl.hidden=false;
-  hud.querySelector('h2').textContent='Studio Revue 1:1 — 30 Actifs GLB 2.0 × 4 Angles (PENDING_HUMAN_REVIEW)';
+  hud.querySelector('h2').textContent='Studio Revue 1:1 — 30 Actifs GLB 2.0 × 4 Angles · PBR 256×256 & Rigs (PENDING_HUMAN_REVIEW)';
   const panel=document.createElement('section');aside.append(panel);
   const assetSel=document.createElement('select');assetSel.id='select-studio-asset';assetSel.setAttribute('aria-label','Actif GLB canonique');
   for(const [id,spec] of Object.entries(CANONICAL_ASSET_SPECS_V184)){
@@ -560,34 +583,81 @@ try{
   listen(assetSel,'change',syncSubject);
   listen(angleSel,'change',syncSubject);
   listen(lodSel,'change',syncSubject);
-  // Deterministic Playwright hook for automated 4-angle contact-sheet capture
+  const resize=()=>{studio.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));studio.render(0);};
+  // Deterministic Playwright hook for automated 4-angle contact-sheet capture (clean=true hides HUD aside)
   window.__SPEE_REVIEW_STUDIO__={
    assetIds:Object.keys(CANONICAL_ASSET_SPECS_V184),
-   setView(assetId,angle='iso34',lod=0){
+   verified1To1Count:reviewLedger.state.verified1To1Count,
+   setView(assetId,angle='iso34',lod=0,clean=false){
+    aside.hidden=Boolean(clean);
+    resize();
     assetSel.value=assetId;angleSel.value=angle;lodSel.value=String(lod);
     lastInfo=studio.setSubject(assetId,{angle,lod});
     studio.render(0.016);
     return lastInfo;
    }
   };
-  const resize=()=>{studio.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));studio.render(0);};
   listen(window,'resize',resize);resize();
   let lastHud='';
   function studioLoop(){
    studio.render(0.016);
-   const s=studio.subject;
-   status.textContent='STUDIO 1:1 · '+s.assetId+' · Angle '+s.angle.toUpperCase()+' · LOD'+s.lod+' · VERIFIED_1TO1=0';
-   const key=JSON.stringify([s,lastInfo.triangles]);
+   const s=studio.subject,ls=reviewLedger.state;
+   status.textContent='STUDIO 1:1 · '+s.assetId+' · Angle '+s.angle.toUpperCase()+' · LOD'+s.lod+' · VERIFIED_1TO1='+ls.verified1To1Count+'/'+ls.totalAssets;
+   const key=JSON.stringify([s,lastInfo.triangles,lastInfo.rigged,lastInfo.joints]);
    if(key!==lastHud){
     lastHud=key;
-    document.querySelector('#mission-phase').textContent='Actif : '+s.assetId+' · Enveloppe 1:1 : '+s.sizeM.join(' × ')+' m · Triangles : '+lastInfo.triangles;
-    trackerEl.textContent='STATUT CERTIFICATION : PENDING_HUMAN_REVIEW (verified1To1Count = 0)\nGrille métrique active · Angles : front / side / top / iso34 · Catalogue : 30/30 GLB 2.0';
+    document.querySelector('#mission-phase').textContent='Actif : '+s.assetId+' · Enveloppe 1:1 : '+s.sizeM.join(' × ')+' m · Triangles : '+lastInfo.triangles+' · Rigged='+lastInfo.rigged+' ('+lastInfo.joints+' joints) · PBR 256×256';
+    trackerEl.textContent='STATUT CERTIFICATION : PENDING_HUMAN_REVIEW (verified1To1Count = '+ls.verified1To1Count+'/'+ls.totalAssets+')\nGrille métrique active · Angles : front / side / top / iso34 · Catalogue : 30/30 GLB 2.0';
     document.querySelector('#mission-equipment').textContent='Revue humaine visuelle obligatoire contre références primaires Alien/Aliens/Isolation/Romulus';
-    document.querySelector('#mission-contact').textContent='Hook capture headless : window.__SPEE_REVIEW_STUDIO__ prêt';
+    document.querySelector('#mission-contact').textContent='Hook capture headless : window.__SPEE_REVIEW_STUDIO__ prêt (mode clean 2×2 actif)';
    }
    frame=requestAnimationFrame(studioLoop);
   }
   frame=requestAnimationFrame(studioLoop);
+ }
+ // MODE 1I: Seamless Continuous 4-Phase Dynamic Distress Mission Loop (Signal -> UD-4L Drop -> Exploration -> Extraction -> Debrief) (V172/V190)
+ else if(missionParam==='distress-loop'){
+  const saveKey='uscm.spee.distress-loop.checkpoint.v1';
+  const seed=Number.parseInt(params.get('seed')??'2179',10)||2179;
+  let loop=null,message='Signal de détresse colonie détecté en orbite VESTA-6';
+  if(params.get('resume')==='1'){
+   try{const raw=localStorage.getItem(saveKey);if(!raw)throw Error('Checkpoint boucle détresse absent');loop=createContinuousDistressLoop(seed,JSON.parse(raw));}
+   catch(e){message='Reprise impossible : '+e.message;}
+  }
+  loop??=createContinuousDistressLoop(seed);
+  activeView=createDistressLoopView(T,canvas,loop);
+  hud.hidden=false;trackerEl.hidden=false;
+  hud.querySelector('h2').textContent='Boucle Détresse Continue 4 Phases — Signal -> UD-4L -> Complexe -> Extraction';
+  const panel=document.createElement('section');aside.append(panel);
+  addAudioToggle(panel);
+  for(const [lbl,fn] of [
+   ['Accepter & Largage UD-4L',()=>{const r=loop.acceptDistressAndLaunchDrop();synth.playDoorHydraulics(true);message=r.ok?'Phase 2 : Largage UD-4L vers '+r.worldId+' (M41A LED='+r.m41aLed+')':'Refus : '+r.reason;}],
+   ['Touchdown surface (Phase 2 -> 3)',()=>{const r=loop.completeOrbitalTouchdown();message=r.ok?'Phase 3 : Complexe atteint (aléa='+r.hazard+', alt='+r.altitudeM+'m)':'Refus : '+r.reason;}],
+   ['Explorer secteur S4 (Combat + Acide)',()=>{const r=loop.exploreSector('S4-vents',{engageFirefight:true,acidSplash:true});synth.playSpatialVentCreak([0,3.2,-1],[0,1.6,-5]);message=r.ok?'S4 nettoyé · LED='+r.m41aLed+' · Traqueur='+r.stalkerSurface+' · Quarantaine='+r.quarantineStatus:'Refus : '+r.reason;}],
+   ['Déclencher Extraction sous pression',()=>{const r=loop.triggerExtractionUnderPressure(2);synth.playFlamethrowerWhoosh();message=r.ok?'Phase 4 : Extraction T-'+r.extractionCountdownSec+'s · survivants='+r.extractedSurvivors+' · Traqueur='+r.stalkerMode:'Refus : '+r.reason;}],
+   ['Décollage & Debrief VESTA-6',()=>{const r=loop.completeExtractionToVesta6();message=r.ok?'Debrief terminé : LED reporté='+r.carryOverM41aLed+' · Bras G='+r.carryOverLeftArmHp+'% · Réq +'+r.uscmRequisitionReward:'Refus : '+r.reason;}]
+  ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
+  const bSave=document.createElement('button');bSave.textContent='Sauvegarder Boucle Détresse';panel.append(bSave);
+  listen(bSave,'click',()=>{localStorage.setItem(saveKey,JSON.stringify(loop.checkpoint()));message='Checkpoint Boucle Détresse enregistré';});
+  const rLink=document.createElement('a');rLink.textContent='Reprendre Boucle Détresse';rLink.href='./deck.html?mission=distress-loop&seed='+seed+'&resume=1';panel.append(rLink);
+  const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
+  listen(window,'resize',resize);resize();
+  let lastHud='';
+  function dLoop(){
+   activeView.render();
+   const s=loop.state;
+   status.textContent='BOUCLE DÉTRESSE · Phase '+s.phase+' · '+s.mission.worldId+' · M41A LED '+s.arsenal.m41aLed;
+   const key=JSON.stringify([s.phase,s.sectorsCleared,s.extractionCountdownSec,s.extractedSurvivors,s.arsenal.m41aLed,s.medical.zones.left_arm.integrity,s.stalkerSurface,message]);
+   if(key!==lastHud){
+    lastHud=key;
+    document.querySelector('#mission-phase').textContent='Phase : '+s.phase+' · Monde : '+s.mission.worldId+' (aléa '+s.mission.hazard+') · '+message;
+    trackerEl.textContent='Secteurs nettoyés : '+(s.sectorsCleared.join(', ')||'aucun')+' · Extraction T-'+s.extractionCountdownSec+'s · Survivants : '+s.extractedSurvivors+'\nReport continu -> [M41A LED:'+s.arsenal.m41aLed+'] · Bras G : '+s.medical.zones.left_arm.integrity+'% · Quarantaine : '+s.medical.quarantineStatus+'\nTraqueur adaptatif : '+s.stalkerMode+' ['+s.stalkerSurface+'] · Véhicule : '+s.vehicleStage+' (alt '+s.altitudeM+'m)';
+    document.querySelector('#mission-equipment').textContent='Arsenal reporté sans coupure (V188/V190) · GLB 3D actifs : '+activeView.glbAssetCount;
+    document.querySelector('#mission-contact').textContent='Débrief VESTA-6 : '+(s.rewardsClaimed?'TERMINÉ':'en attente extraction');
+   }
+   frame=requestAnimationFrame(dLoop);
+  }
+  frame=requestAnimationFrame(dLoop);
  }
  // MODE 2: Continuous USCM Vehicle Operations + Multi-Room Interiors (VESTA-6 Bay D -> EVA Airlock -> UD-4L Hold -> M577 -> P-5000)
  else if(missionParam==='vehicle-ops'){
@@ -656,12 +726,18 @@ try{
  // MODE 3: All 8 Physical Franchise Homage Sites at their real galactic places (mainCampaignAllowed: false)
  else if(Object.hasOwn(HOMAGE_ROUTES,missionParam)){
   const cfg=HOMAGE_ROUTES[missionParam];
-  let hom=null,message='';
+  const termKey=cfg.key+'.term';
+  let hom=null,term=null,message='';
   if(params.get('resume')==='1'){
    try{const raw=localStorage.getItem(cfg.key);if(!raw)throw Error('Checkpoint hommage absent');hom=cfg.create(JSON.parse(raw));}
    catch(e){message='Reprise impossible : '+e.message;}
+   if(missionParam==='homage-sevastopol'){
+    try{const rawT=localStorage.getItem(termKey);if(rawT)term=createDiegeticTerminalSession({siteId:'sevastopol-med',powerBudget:2},JSON.parse(rawT));}
+    catch(_e){}
+   }
   }
   hom??=cfg.create();
+  if(missionParam==='homage-sevastopol')term??=createDiegeticTerminalSession({siteId:'sevastopol-med',powerBudget:2});
   activeView=createHomageSiteView(T,canvas,hom);
   hud.hidden=false;trackerEl.hidden=false;
   hud.querySelector('h2').textContent=cfg.title;
@@ -674,6 +750,9 @@ try{
    for(const sys of SEVASTOPOL_REWIRABLE){const b=document.createElement('button');b.textContent='Rewire : '+sys;panel.append(b);listen(b,'click',()=>{const r=hom.toggleRewire(sys);message=r.ok?'Rewire '+sys+' -> '+(r.enabled?'ON':'OFF'):'Budget énergie saturé ('+r.usedPower+'/'+r.powerUnits+')';});}
    const eBtn=document.createElement('button');eBtn.textContent='Mine EMP (Working Joe)';panel.append(eBtn);listen(eBtn,'click',()=>{message='Working Joe -> '+hom.triggerEmpMine().workingJoeMode;});
    const mBtn=document.createElement('button');mBtn.textContent='Accéder bloc opératoire';panel.append(mBtn);listen(mBtn,'click',()=>{const r=hom.moveRoom('san-cristobal-operating');message=r.moved?'Bloc opératoire atteint (dossier récupéré)':'Accès refusé : '+r.reason;});
+   for(const cId of SEEGSON_REWIRE_CIRCUITS){const b=document.createElement('button');b.textContent='Seegson V190 : '+cId;panel.append(b);listen(b,'click',()=>{const r=term.toggleRewireCircuit(cId);message=r.ok?'Seegson Rewire '+cId+' -> '+(r.enabled?'ON':'OFF')+' ('+r.powerUsed+'/'+r.powerBudget+')':'Budget Seegson saturé ('+r.powerUsed+'/'+r.powerBudget+')';});}
+   const clBtn=document.createElement('button');clBtn.textContent='Inspecter 3 indices physiques';panel.append(clBtn);listen(clBtn,'click',()=>{for(const cl of DEFAULT_INVESTIGATION_CLUES)term.inspectPhysicalClue(cl.id);message='Indices physiques San Cristobal : '+term.state.cluesFound.length+'/'+term.state.totalClues;});
+   const ovBtn=document.createElement('button');ovBtn.textContent='MU/TH/UR : OVERRIDE QUARANTINE';panel.append(ovBtn);listen(ovBtn,'click',()=>{const tr=term.runMuthurCommand('OVERRIDE QUARANTINE');message='CRT MU/TH/UR (unlocked='+tr.quarantineOverrideUnlocked+') : '+tr.output;});
   }else if(missionParam==='homage-fiorina'){
    for(const [lbl,fn] of [
     ['Attirer Runner vers moule plomb',()=>{const r=hom.baitRunnerToMold();message=r.ok?'Runner piégé dans le moule':'Échec : '+r.reason;}],
@@ -713,17 +792,17 @@ try{
    ]){const b=document.createElement('button');b.textContent=lbl;panel.append(b);listen(b,'click',fn);}
   }
   const bSave=document.createElement('button');bSave.textContent='Sauvegarder Hommage';panel.append(bSave);
-  listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(hom.checkpoint()));message='Checkpoint hommage enregistré';});
+  listen(bSave,'click',()=>{localStorage.setItem(cfg.key,JSON.stringify(hom.checkpoint()));if(term)localStorage.setItem(termKey,JSON.stringify(term.checkpoint()));message='Checkpoint hommage enregistré';});
   const rLink=document.createElement('a');rLink.textContent='Reprendre Hommage';rLink.href='./deck.html?mission='+missionParam+'&resume=1';panel.append(rLink);
   const resize=()=>activeView.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   listen(window,'resize',resize);resize();
   let lastHud='';
   function hLoop(){
    activeView.render();
-   const s=hom.state,m=hom.meta;
+   const s=hom.state,m=hom.meta,ts=term?.state??null;
    const loc=s.zone??s.room??s.sector??s.chamber??s.deck??s.module;
-   status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+loc;
-   const key=JSON.stringify([s,message]);
+   status.textContent='HOMMAGE PHYSIQUE · '+m.starSystem+' · '+loc+(ts?' · RewireV190 '+ts.powerUsed+'/'+ts.powerBudget:'');
+   const key=JSON.stringify([s,ts,message]);
    if(key!==lastHud){
     lastHud=key;
     document.querySelector('#mission-phase').textContent=m.parentBody+' ['+m.galaxyCell.join(',')+'] · mainCampaignAllowed=false · '+message;
@@ -731,8 +810,8 @@ try{
      trackerEl.textContent='Zone : '+s.zone+' · Faux-plafond actif : '+(s.overheadContactsActive?'OUI (contacts au-dessus!)':'calme')+'\nBarricades : '+JSON.stringify(s.barricades)+' · IA : '+s.stalker.mode;
      document.querySelector('#mission-contact').textContent='Processeur : '+(s.processorAlert?'ALERTE':'nominal');
     }else if(missionParam==='homage-sevastopol'){
-     trackerEl.textContent='Salle : '+s.room+' · Rewire '+s.usedPower+'/'+s.powerUnits+' : '+JSON.stringify(s.rewire)+'\nWorking Joe : '+s.workingJoe.mode+' · Traqueur : '+s.stalker.mode+' · Armes USCM interdites';
-     document.querySelector('#mission-contact').textContent='Dossier San Cristobal : '+(s.logRecovered?'récupéré':'en attente');
+     trackerEl.textContent='Salle : '+s.room+' · Rewire '+s.usedPower+'/'+s.powerUnits+' : '+JSON.stringify(s.rewire)+'\nWorking Joe : '+s.workingJoe.mode+' · Traqueur : '+s.stalker.mode+' · Armes USCM interdites'+(ts?'\nSeegson V190 ('+ts.powerUsed+'/'+ts.powerBudget+') vis='+ts.roomVisibility+' air='+ts.airHazardsFiltered+' · Indices='+ts.cluesFound.length+'/'+ts.totalClues+' · Override='+ts.quarantineOverrideUnlocked:'');
+     document.querySelector('#mission-contact').textContent='Dossier San Cristobal : '+(s.logRecovered?'récupéré':'en attente')+(ts?' · CRT Override='+(ts.quarantineOverrideUnlocked?'OUVERT':'verrouillé'):'');
     }else if(missionParam==='homage-fiorina'){
      trackerEl.textContent='Fonderie : '+s.sector+' · Sas='+s.bulkheadClosed+' · Plomb='+s.moltenLeadPoured+' · Gicleurs='+s.sprinklersTriggered+'\nArmes à feu : STRICTEMENT INTERDITES · Runner neutralisé : '+(s.runnerNeutralized?'OUI':'non');
      document.querySelector('#mission-contact').textContent='Statut Runner : '+(s.runnerNeutralized?'neutralisé (choc thermique)':'actif');

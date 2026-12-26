@@ -25,54 +25,60 @@ export function generateCassetteTexturePixels(profile,size=64,{weathering='none'
  const height=new Float32Array(size*size);
  const seed=CASSETTE_TEXTURE_PROFILES.indexOf(profile)+11;
 
- for(let y=0;y<size;y++){
-  for(let x=0;x<size;x++){
-   const idx=y*size+x;
-   const i=idx*4;
-   const n=hash2d(x,y,seed);
-   const border=x<3||y<3||x>=size-3||y>=size-3;
-   let r=110,g=120,b=124,rough=185,hVal=0.5;
+  const stepScale=Math.max(1,Math.round(size/64));
+  for(let y=0;y<size;y++){
+   for(let x=0;x<size;x++){
+    const idx=y*size+x;
+    const i=idx*4;
+    const n=hash2d(x,y,seed);
+    const bPx=3*stepScale;
+    const border=x<bPx||y<bPx||x>=size-bPx||y>=size-bPx;
+    let r=110,g=120,b=124,rough=185,hVal=0.5;
 
-   if(profile==='crt_green'){
-    const inScreen=x>=6&&x<size-6&&y>=10&&y<size-8;
-    const scanline=y%2===0;
-    const grid=(x%8===0||y%8===0);
-    if(inScreen){
-     r=scanline?16:8;g=scanline?(grid?210:155):(grid?130:86);b=scanline?88:44;rough=70;hVal=0.35;
-    }else{
-     r=border?44:58;g=border?50:66;b=border?54:70;rough=180;hVal=border?0.72:0.58;
+    if(profile==='crt_green'){
+     const inScreen=x>=6*stepScale&&x<size-6*stepScale&&y>=10*stepScale&&y<size-8*stepScale;
+     const scanline=y%(2*stepScale)<stepScale;
+     const grid=(x%(8*stepScale)<stepScale||y%(8*stepScale)<stepScale);
+     if(inScreen){
+      r=scanline?16:8;g=scanline?(grid?210:155):(grid?130:86);b=scanline?88:44;rough=70;hVal=0.35;
+     }else{
+      r=border?44:58;g=border?50:66;b=border?54:70;rough=180;hVal=border?0.72:0.58;
+     }
+    }else if(profile==='hazard_yellow'){
+     const stripe=Math.floor((x+y)/(8*stepScale))%2===0;
+     const grime=Math.floor((n-0.5)*24);
+     if(border){r=50;g=52;b=54;rough=205;hVal=0.7;}
+     else if(stripe){r=Math.min(255,222+grime);g=Math.min(255,172+grime);b=Math.max(0,26+grime);rough=155;hVal=0.54;}
+     else{r=Math.max(0,32+grime);g=Math.max(0,34+grime);b=Math.max(0,36+grime);rough=190;hVal=0.48;}
+    }else if(profile==='uscm_hull'){
+     const cell=32*stepScale;
+     const mx=x%cell,my=y%cell;
+     const seam=(mx<stepScale||my<stepScale);
+     const rv=4*stepScale;
+     const rivet=((Math.abs(mx-rv)<stepScale||Math.abs(mx-(cell-rv))<stepScale)&&(Math.abs(my-rv)<stepScale||Math.abs(my-(cell-rv))<stepScale));
+     const brush=Math.floor((hash2d(x>>2,y,seed)-0.5)*18);
+     r=(seam?54:rivet?142:96)+brush;g=(seam?64:rivet?152:112)+brush;b=(seam?60:rivet?146:104)+brush;
+     rough=seam?225:rivet?115:175;
+     hVal=seam?0.18:rivet?0.9:0.5+(brush/180);
+    }else if(profile==='seegson_amber'){
+     const indicator=(y>=8*stepScale&&y<=14*stepScale&&x>=8*stepScale&&x<size-8*stepScale);
+     const vent=(y>=size-16*stepScale&&y<size-6*stepScale&&y%(3*stepScale)<stepScale&&x>=8*stepScale&&x<size-8*stepScale);
+     const grain=Math.floor((n-0.5)*16);
+     if(indicator){r=238;g=148;b=42;rough=90;hVal=0.62;}
+     else if(vent){r=34;g=30;b=28;rough=230;hVal=0.14;}
+     else{r=148+grain;g=128+grain;b=106+grain;rough=180;hVal=0.52;}
+    }else if(profile==='bio_organic'){
+     const rib=Math.sin((x/size)*Math.PI*8)*0.5+0.5;
+     const micro=Math.sin((y/size)*Math.PI*16)*0.15;
+     const pulse=Math.floor((rib+micro)*28+(n-0.5)*14);
+     r=Math.max(0,44+pulse);g=Math.max(0,56+pulse);b=Math.max(0,40+pulse);rough=110;
+     hVal=0.25+rib*0.65+micro*0.2;
+    }else if(profile==='med_white'){
+     const strip=(y>=12*stepScale&&y<=16*stepScale&&x>=6*stepScale&&x<size-6*stepScale);
+     const seam=(x%(16*stepScale)<stepScale||y%(16*stepScale)<stepScale);
+     if(strip){r=58;g=202;b=216;rough=65;hVal=0.58;}
+     else{r=seam?148:208;g=seam?158:216;b=seam?164:220;rough=seam?170:95;hVal=seam?0.24:0.54;}
     }
-   }else if(profile==='hazard_yellow'){
-    const stripe=((x+y)>>3)%2===0;
-    const grime=Math.floor((n-0.5)*24);
-    if(border){r=50;g=52;b=54;rough=205;hVal=0.7;}
-    else if(stripe){r=Math.min(255,222+grime);g=Math.min(255,172+grime);b=Math.max(0,26+grime);rough=155;hVal=0.54;}
-    else{r=Math.max(0,32+grime);g=Math.max(0,34+grime);b=Math.max(0,36+grime);rough=190;hVal=0.48;}
-   }else if(profile==='uscm_hull'){
-    const seam=(x%32===0||y%32===0);
-    const rivet=(x%32===4||x%32===28)&&(y%32===4||y%32===28);
-    const brush=Math.floor((hash2d(x>>2,y,seed)-0.5)*18);
-    r=(seam?54:rivet?138:96)+brush;g=(seam?64:rivet?148:112)+brush;b=(seam?60:rivet?142:104)+brush;
-    rough=seam?225:rivet?120:175;
-    hVal=seam?0.18:rivet?0.88:0.5+(brush/180);
-   }else if(profile==='seegson_amber'){
-    const indicator=(y>=8&&y<=14&&x>=8&&x<size-8);
-    const vent=(y>=size-16&&y<size-6&&y%3===0&&x>=8&&x<size-8);
-    const grain=Math.floor((n-0.5)*16);
-    if(indicator){r=238;g=148;b=42;rough=90;hVal=0.62;}
-    else if(vent){r=34;g=30;b=28;rough=230;hVal=0.14;}
-    else{r=148+grain;g=128+grain;b=106+grain;rough=180;hVal=0.52;}
-   }else if(profile==='bio_organic'){
-    const rib=Math.sin((x/size)*Math.PI*8)*0.5+0.5;
-    const pulse=Math.floor(rib*28+(n-0.5)*14);
-    r=Math.max(0,44+pulse);g=Math.max(0,56+pulse);b=Math.max(0,40+pulse);rough=110;
-    hVal=0.25+rib*0.65;
-   }else if(profile==='med_white'){
-    const strip=(y>=12&&y<=16&&x>=6&&x<size-6);
-    const seam=(x%16===0||y%16===0);
-    if(strip){r=58;g=202;b=216;rough=65;hVal=0.58;}
-    else{r=seam?148:208;g=seam?158:216;b=seam?164:220;rough=seam?170:95;hVal=seam?0.24:0.54;}
-   }
 
    // Dynamic environmental/combat damage weathering overlays (V184)
    if(weathering==='acid_etch'){

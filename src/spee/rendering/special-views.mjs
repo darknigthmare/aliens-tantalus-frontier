@@ -229,8 +229,8 @@ export function createFrontierWarView(T,canvas,session){
  };
 }
 
-// 3D Tactical Ecology & Multi-Faction Combat View (XX121 vs A0-3959X.91-15, Working Joe, Mercs, Acid/EMP, M314) (V184)
-export function createTacticalEcologyView(T,canvas,session){
+// 3D Tactical Ecology & Multi-Faction Combat View (3D Stalker Vents, 5-Member USCM Fireteam, Rigged GLBs, Working Joe, Mercs, Acid/EMP) (V184/V190)
+export function createTacticalEcologyView(T,canvas,session,getSquadState=null){
  const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,120);
  scene.background=new T.Color(0x091116);
  const ambient=new T.HemisphereLight(0x88b4cc,0x1d2022,1.25);scene.add(ambient);
@@ -238,11 +238,11 @@ export function createTacticalEcologyView(T,canvas,session){
  const floorMat=new T.MeshStandardMaterial({color:0x36424a,roughness:.88});
  const floor=new T.Mesh(new T.BoxGeometry(22,.4,22),floorMat);floor.position.set(0,-.2,0);scene.add(floor);
  const glbs=[
-  {key:'queen',inst:instantiateCanonicalGlb(T,'queen-xx121',{emissive:0x223818,emissiveIntensity:.35,weathering:'acid_etch'}),pos:[0,0,5.2]},
+  {key:'queen',inst:instantiateCanonicalGlb(T,'queen-xx121',{emissive:0x223818,emissiveIntensity:.35,weathering:'acid_etch',rigged:true}),pos:[0,0,5.2]},
   {key:'facehugger',inst:instantiateCanonicalGlb(T,'facehugger-xx121',{emissive:0x443318,emissiveIntensity:.35}),pos:[1.6,0,2.4]},
   {key:'urn',inst:instantiateCanonicalGlb(T,'engineer-juggernaut-urn',{emissive:0x2a1838,emissiveIntensity:.4,weathering:'cryo_frost'}),pos:[-3.4,0,4.8]},
-  {key:'joe',inst:instantiateCanonicalGlb(T,'working-joe-frame',{emissive:0x8a4b18,emissiveIntensity:.35}),pos:[-4.5,0,2.5]},
-  {key:'sentry',inst:instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.45,weathering:'soot_scorch'}),pos:[0,0,-2.6]},
+  {key:'joe',inst:instantiateCanonicalGlb(T,'working-joe-frame',{emissive:0x8a4b18,emissiveIntensity:.35,rigged:true}),pos:[-4.5,0,2.5]},
+  {key:'sentry',inst:instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.45,weathering:'soot_scorch',rigged:true}),pos:[0,0,-2.6]},
   {key:'rifle',inst:instantiateCanonicalGlb(T,'m41a-pulse-rifle',{emissive:0x224433,emissiveIntensity:.35}),pos:[1.2,1.1,-4.2]}
  ];
  for(const g of glbs){g.inst.group.position.set(...g.pos);scene.add(g.inst.group);}
@@ -255,21 +255,39 @@ export function createTacticalEcologyView(T,canvas,session){
  const stalkerMat=new T.MeshStandardMaterial({color:0x171d1b,emissive:0x336644,emissiveIntensity:.55,roughness:.35});
  const stalkerMesh=new T.Mesh(new T.CapsuleGeometry(.28,1.35,4,8),stalkerMat);
  stalkerMesh.position.set(0,1.0,5.2);scene.add(stalkerMesh);
- let a=0.4;
+ // 5-Member USCM Fireteam (4 Marines + ALDEN-3 Synthetic) rendered live at formation coordinates
+ const squadMeshes=[];
+ const squadGeo=new T.CapsuleGeometry(.26,1.15,4,8);
+ for(let i=0;i<5;i++){
+  const mat=new T.MeshStandardMaterial({color:i===4?0x42b8d4:0x3f7a56,emissive:i===4?0x115566:0x142a1c,emissiveIntensity:.45,roughness:.55});
+  const m=new T.Mesh(squadGeo,mat);
+  m.visible=false;scene.add(m);squadMeshes.push({mesh:m,mat});
+ }
+ let a=0.4,elapsed=0;
  return {
   get glbAssetCount(){return glbs.length;},
+  get visibleSquadCount(){return squadMeshes.filter(x=>x.mesh.visible).length;},
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(){
-   a+=0.005;
+   a+=0.005;elapsed+=0.016;
    const s=session.state;
    scene.background=new T.Color(s.environment.kind==='acid_rain'?0x112012:s.environment.kind==='emp_storm'?0x0a1426:0x091116);
    keyLight.color.setHex(s.environment.kind==='acid_rain'?0x99ee55:s.environment.kind==='emp_storm'?0x66bbff:0xeef7ff);
    keyLight.intensity=s.environment.kind==='emp_storm'?16:34;
    const joe=s.hostiles.find(h=>h.id==='joe-unit-7');
    const joeEntry=glbs.find(g=>g.key==='joe');
-   if(joe&&joeEntry){joeEntry.inst.group.visible=joe.hp>0;joeEntry.inst.materials[0].emissive.setHex(joe.mode==='emp_stunned'?0x33aaff:0x8a4b18);}
+   if(joe&&joeEntry){
+    joeEntry.inst.group.visible=joe.hp>0;
+    joeEntry.inst.materials[0].emissive.setHex(joe.mode==='emp_stunned'?0x33aaff:0x8a4b18);
+    if(joe.mode!=='emp_stunned')stepGlbProceduralAnimation(joeEntry.inst,elapsed,'marine_walk');
+   }
    const sentryEntry=glbs.find(g=>g.key==='sentry');
-   if(sentryEntry)sentryEntry.inst.group.visible=s.turretsActive>0;
+   if(sentryEntry){
+    sentryEntry.inst.group.visible=s.turretsActive>0;
+    if(s.turretsActive>0)stepGlbProceduralAnimation(sentryEntry.inst,elapsed,'turret_sweep');
+   }
+   const queenEntry=glbs.find(g=>g.key==='queen');
+   if(queenEntry)stepGlbProceduralAnimation(queenEntry.inst,elapsed,'xeno_climb');
    const merc=s.hostiles.find(h=>h.id==='wy-merc-1');
    mercMesh.visible=Boolean(merc&&merc.hp>0);
    // Physically move 3D Stalker between floor and ceiling vent shaft (y=3.2m) and tint on thermal recoil
@@ -277,7 +295,19 @@ export function createTacticalEcologyView(T,canvas,session){
    stalkerMesh.position.set(sx,sy+(s.stalkerSurface==='vent'?0.1:0.95),sz);
    stalkerMesh.rotation.x=s.stalkerSurface==='vent'?Math.PI/2:0;
    stalkerMat.emissive.setHex(s.stalker.mode==='retreat'?0xff6622:s.stalkerSurface==='vent'?0x55ff99:0x336644);
-   camera.position.set(Math.sin(a)*11,4.8,Math.cos(a)*11);camera.lookAt(0,1.6,0.8);
+   // Sync 3D USCM Fireteam members live
+   const sq=getSquadState?.();
+   if(sq&&Array.isArray(sq.members)){
+    sq.members.forEach((mem,idx)=>{
+     const entry=squadMeshes[idx];
+     if(!entry)return;
+     entry.mesh.visible=mem.status==='active'&&mem.health>0;
+     entry.mesh.position.set(mem.position[0],0.9,mem.position[2]);
+     entry.mat.color.setHex(mem.colorHex);
+     entry.mat.emissive.setHex(mem.synthetic?0x1188aa:mem.stressState==='panicked'?0xcc4422:mem.stressState==='shaken'?0xaa7722:0x1b442a);
+    });
+   }
+   camera.position.set(Math.sin(a)*11.5,5.0,Math.cos(a)*11.5);camera.lookAt(0,1.6,0.2);
    renderer.render(scene,camera);
   },
   dispose(){
@@ -285,6 +315,7 @@ export function createTacticalEcologyView(T,canvas,session){
    mercMesh.geometry.dispose();mercMesh.material.dispose();
    ventDuct.geometry.dispose();ventMat.dispose();
    stalkerMesh.geometry.dispose();stalkerMat.dispose();
+   squadGeo.dispose();for(const sm of squadMeshes)sm.mat.dispose();
    for(const g of glbs)disposeGlbInstance(g.inst);
    renderer.dispose();
   }
@@ -307,7 +338,7 @@ export function createHistoricalArchiveView(T,canvas,session){
  const floorMat=new T.MeshStandardMaterial({color:0x3f4a52,roughness:.84});
  const floor=new T.Mesh(new T.BoxGeometry(20,.4,20),floorMat);floor.position.set(0,-.2,0);scene.add(floor);
  const glbs=cfg.glbs.map(([assetId,x,y,z,scale,weathering])=>{
-  const inst=instantiateCanonicalGlb(T,assetId,{emissive:cfg.lamp,emissiveIntensity:.18,weathering});
+  const inst=instantiateCanonicalGlb(T,assetId,{emissive:cfg.lamp,emissiveIntensity:.18,weathering,rigged:true});
   inst.group.position.set(x,y,z);inst.group.scale.set(scale,scale,scale);scene.add(inst.group);return inst;
  });
  let a=0.35;
@@ -333,9 +364,9 @@ export function createAvpSkirmishView(T,canvas,session,getThermalVision){
  const lamp=new T.PointLight(0xddeeff,32,24);lamp.position.set(0,4,0);scene.add(lamp);
  const floorMat=new T.MeshStandardMaterial({color:0x384048,roughness:.85});
  const floor=new T.Mesh(new T.BoxGeometry(20,.4,20),floorMat);floor.position.set(0,-.2,0);scene.add(floor);
- const xenoGlb=instantiateCanonicalGlb(T,'queen-xx121',{emissive:0x224418,emissiveIntensity:.3,weathering:'acid_etch'});
+ const xenoGlb=instantiateCanonicalGlb(T,'queen-xx121',{emissive:0x224418,emissiveIntensity:.3,weathering:'acid_etch',rigged:true});
  xenoGlb.group.scale.set(0.55,0.55,0.55);xenoGlb.group.position.set(3.4,0,2.2);scene.add(xenoGlb.group);
- const turretGlb=instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.35});
+ const turretGlb=instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.35,rigged:true});
  turretGlb.group.position.set(-3.4,0,-2.4);scene.add(turretGlb.group);
  const yautjaMat=new T.MeshStandardMaterial({color:0x778866,emissive:0x224455,emissiveIntensity:.5,transparent:true,opacity:0.25});
  const yautjaMesh=new T.Mesh(new T.CapsuleGeometry(.38,1.55,4,8),yautjaMat);
@@ -359,7 +390,7 @@ export function createAvpSkirmishView(T,canvas,session,getThermalVision){
  };
 }
 
-// 4-Angle Metric 1:1 Visual Review Studio for all 30 Canonical GLB 2.0 Assets (V85/V188)
+// 4-Angle Metric 1:1 Visual Review Studio for all 30 Canonical GLB 2.0 Assets with 256x256 PBR & Multi-Joint Rigs (V85/V188/V190)
 const STUDIO_ANGLES=Object.freeze({
  front:{az:0,el:8},
  side:{az:90,el:8},
@@ -370,9 +401,9 @@ const STUDIO_ANGLES=Object.freeze({
 export function createGlbReviewStudioView(T,canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.02,1600);
  scene.background=new T.Color(0x091117);
- const ambient=new T.HemisphereLight(0xaad6e8,0x1f2830,1.6);scene.add(ambient);
- const key=new T.DirectionalLight(0xffffff,1.8);key.position.set(25,40,30);scene.add(key);
- const rim=new T.DirectionalLight(0x66ccaa,0.8);rim.position.set(-25,18,-25);scene.add(rim);
+ const ambient=new T.HemisphereLight(0xaad6e8,0x1f2830,1.65);scene.add(ambient);
+ const key=new T.DirectionalLight(0xffffff,1.85);key.position.set(25,40,30);scene.add(key);
+ const rim=new T.DirectionalLight(0x66ccaa,0.85);rim.position.set(-25,18,-25);scene.add(rim);
  let grid=new T.GridHelper(20,20,0x49c98a,0x1f4033);scene.add(grid);
  let currentInst=null,currentAssetId='m41a-pulse-rifle',currentAngle='iso34',currentLod=0,currentWeathering='none',currentAnim=null,elapsed=0;
 
@@ -389,20 +420,19 @@ export function createGlbReviewStudioView(T,canvas){
   camera.lookAt(0,ty,0);
  }
 
- function setSubject(assetId,{angle=currentAngle,lod=currentLod,weathering=currentWeathering,animation=currentAnim}={}){
+ function setSubject(assetId,{angle=currentAngle,lod=currentLod,weathering=currentWeathering,animation=currentAnim,textureSize=256}={}){
   if(!CANONICAL_ASSET_SPECS_V184[assetId])throw Error('Unknown studio asset: '+assetId);
   if(currentInst){scene.remove(currentInst.group);disposeGlbInstance(currentInst);currentInst=null;}
   currentAssetId=assetId;currentAngle=STUDIO_ANGLES[angle]?angle:'iso34';currentLod=lod;currentWeathering=weathering;currentAnim=animation;
-  currentInst=instantiateCanonicalGlb(T,assetId,{lod,weathering,animation});
+  currentInst=instantiateCanonicalGlb(T,assetId,{lod,weathering,animation,rigged:true,textureSize});
   scene.add(currentInst.group);
-  // Rescale 1m metric grid cleanly to match asset span
   scene.remove(grid);grid.geometry?.dispose?.();grid.material?.dispose?.();
   const maxSpan=Math.max(...CANONICAL_ASSET_SPECS_V184[assetId].sizeM,2);
   const gridSpan=Math.min(500,Math.max(4,Math.ceil(maxSpan*1.5)));
   const divs=Math.min(40,Math.max(8,Math.round(gridSpan/(maxSpan>40?20:maxSpan>8?2:0.5))));
   grid=new T.GridHelper(gridSpan,divs,0x49c98a,0x1f4033);scene.add(grid);
   applyCamera();
-  return {assetId:currentAssetId,angle:currentAngle,lod:currentLod,sizeM:CANONICAL_ASSET_SPECS_V184[assetId].sizeM,triangles:currentInst.meta.triangles};
+  return {assetId:currentAssetId,angle:currentAngle,lod:currentLod,sizeM:CANONICAL_ASSET_SPECS_V184[assetId].sizeM,triangles:currentInst.meta.triangles,rigged:currentInst.meta.rigged,joints:currentInst.meta.jointNames.length};
  }
 
  setSubject(currentAssetId,{angle:'iso34',lod:0});
@@ -413,7 +443,7 @@ export function createGlbReviewStudioView(T,canvas){
   resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
   render(dt=0.016){
    elapsed+=dt;
-   if(currentInst&&currentAnim)stepGlbProceduralAnimation(currentInst,elapsed,currentAnim);
+   if(currentInst&&(currentAnim||currentInst.meta.animationName))stepGlbProceduralAnimation(currentInst,elapsed,currentAnim);
    renderer.render(scene,camera);
   },
   dispose(){
@@ -466,6 +496,42 @@ export function createExpeditionRunnerView(T,canvas,board){
    if(run&&run.id!==loadedExpId)syncExpeditionProps(run.id);
    lamp.intensity=run&&!run.hazardMitigated&&run.hazard==='emp_storm'?14:36;
    camera.position.set(Math.sin(angle)*10.5,4.2,Math.cos(angle)*10.5);camera.lookAt(0,1.2,0);
+   renderer.render(scene,camera);
+  },
+  dispose(){floor.geometry.dispose();floorMat.dispose();for(const g of glbs)disposeGlbInstance(g);renderer.dispose();}
+ };
+}
+
+// Seamless Continuous 4-Phase Distress Mission 3D Stage (Signal -> Orbital Drop -> Complex -> Extraction) (V172/V190)
+export function createDistressLoopView(T,canvas,loop){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,220);
+ scene.background=new T.Color(0x071018);
+ const ambient=new T.HemisphereLight(0x88c0dd,0x181c20,1.35);scene.add(ambient);
+ const lamp=new T.PointLight(0xeef7ff,38,32);lamp.position.set(0,6,0);scene.add(lamp);
+ const floorMat=new T.MeshStandardMaterial({color:0x2b3640,roughness:.86});
+ const floor=new T.Mesh(new T.BoxGeometry(36,.4,36),floorMat);floor.position.set(0,-.2,0);scene.add(floor);
+ const dropship=instantiateCanonicalGlb(T,'ud4l-cheyenne-hull',{emissive:0x1b3a2c,emissiveIntensity:.25});
+ dropship.group.scale.set(0.35,0.35,0.35);scene.add(dropship.group);
+ const turret=instantiateCanonicalGlb(T,'ua571c-sentry-gun',{emissive:0x22aa44,emissiveIntensity:.4,rigged:true});
+ turret.group.position.set(-2.5,0,1.5);scene.add(turret.group);
+ const queen=instantiateCanonicalGlb(T,'queen-xx121',{emissive:0x224418,emissiveIntensity:.35,weathering:'acid_etch',rigged:true});
+ queen.group.scale.set(0.6,0.6,0.6);queen.group.position.set(3.2,0,4.5);scene.add(queen.group);
+ const glbs=[dropship,turret,queen];
+ let a=0.35,elapsed=0;
+ return {
+  get glbAssetCount(){return glbs.length;},
+  resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},
+  render(){
+   a+=0.005;elapsed+=0.016;
+   const s=loop.state;
+   const dropY=s.phase==='signal_received'?8:s.phase==='orbital_drop'?Math.max(1.5,s.altitudeM/45):s.phase==='debrief_complete'?6:0;
+   dropship.group.position.set(0,dropY,-6);
+   turret.group.visible=s.phase==='complex_exploration'||s.phase==='pressure_extraction';
+   queen.group.visible=s.phase==='complex_exploration'||s.phase==='pressure_extraction';
+   stepGlbProceduralAnimation(turret,elapsed,'turret_sweep');
+   stepGlbProceduralAnimation(queen,elapsed,'xeno_climb');
+   lamp.color.setHex(s.phase==='pressure_extraction'?0xff4422:s.phase==='signal_received'?0x66ffaa:0xeef7ff);
+   camera.position.set(Math.sin(a)*13,5.2,Math.cos(a)*13);camera.lookAt(0,1.8,-1);
    renderer.render(scene,camera);
   },
   dispose(){floor.geometry.dispose();floorMat.dispose();for(const g of glbs)disposeGlbInstance(g);renderer.dispose();}
