@@ -113,9 +113,27 @@ function missionSurface(m,seed){
  return {id:m.id,env:'surface',flora,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
   ground,navStep:2,points,spots:points.map((p,i)=>({x:p.x+(i%2?9:-9),z:p.z+10,depth:i+1}))};
 }
+// A fortified post: outer wall with a gate to the south and a breach to the west, three zones to hold inside.
+function missionBase(m,seed){
+ const r=rng(m.base+':base'),R=74,g0=surfaceGround(m.base),C={x:0,z:16},W=33,D=27,boxes=[],props=[],lamps=[],buildings=[];
+ const ground=(x,z)=>{const d=Math.hypot(Math.max(0,Math.abs(x-C.x)-W-2),Math.max(0,Math.abs(z-C.z)-D-2));return g0(x,z)*Math.min(1,d/16);};
+ const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
+ const house=(profileId,x,z,w,d)=>{const p=getStructureProfile(profileId),h=buildingHeight(p),id='b'+buildings.length;buildings.push({id,profileId,category:p.category,kit:'frontier',name:p.name,x,z,w,d,h,progress:1});boxes.push({id,min:[x-w/2,0,z-d/2],max:[x+w/2,h,z+d/2],mat:'building'});};
+ const wall=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/8)),along=Math.abs(x1-x0)>Math.abs(z1-z0);for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,k=L/n,id='w'+buildings.length;buildings.push({id,profileId:'CB-DEF-01',category:'defense',kit:'frontier',name:'',x,z,w:k,d:1.4,h:3,yaw:along?0:Math.PI/2,progress:1});boxes.push({id,min:along?[x-k/2,-2,z-.7]:[x-.7,-2,z-k/2],max:along?[x+k/2,3,z+.7]:[x+.7,3,z+k/2],mat:'building'});}};
+ const [x0,x1,z0,z1]=[C.x-W,C.x+W,C.z-D,C.z+D];wall(x0,z0,-5,z0);wall(5,z0,x1,z0);wall(x1,z0,x1,z1);wall(x1,z1,x0,z1);wall(x0,z1,x0,C.z+6);wall(x0,C.z-2,x0,z0);
+ const A={x:-18,z:2},B={x:18,z:12},K={x:0,z:27};
+ house('CB-DEF-04',-25,-4,5,5);house('CB-DEF-04',26,36,5,5);house('CB-ADM-01',0,36,15,8);house('CB-LOG-01',26,14,8,14);house('CB-HAB-01',-24,22,10,9);house('CB-HAB-01',-24,35,10,9);house('CB-SUP-01',14,-3,8,7);house('CB-LOG-02',17,33,8,7);
+ for(const [k,x,z] of [['crate',-14,6],['crate',-15.4,-1.6],['barrel',-21.4,5],['crate',13,9],['crate',14.4,16],['barrel',21,8],['crate',-4.6,22],['crate',4.6,22],['barrel',5,30],['crate',-6,4],['crate',5,6],['crate',-2,12],['barrel',7,-6],['crate',-9,-6]])solid(k,x,z);
+ for(let i=0,t=0;i<30&&t<400;t++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.abs(x-C.x)<W+5&&Math.abs(z-C.z)<D+5||Math.hypot(x,z+52)<16||Math.abs(x)<7&&z<0)continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
+ for(const [x,z] of [[-14,-7],[14,2],[-12,16],[10,24],[-6,31],[6,-8]])lamps.push({x,y:4,z,outdoor:true});solid('crate',-7,-55);lamps.push({x:7,y:3,z:-46,outdoor:true});solid('light',7,-46);
+ for(const [a,b,c,d] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[a,-20,b],max:[c,30,d],mat:'bound'});
+ const zone={op_mast:A,op_depot:B,op_command:K,op_counter:K,op_wall:{x:0,z:-5},op_retake:B,op_last:K};
+ return {id:m.id,env:'surface',base:m.base,flora:null,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],buildings,bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn:{x:0,z:-52},exit:{x:0,z:-54},ground,navStep:2,
+  points:m.objectives.map(q=>zone[q.stage]),flags:m.objectives.flatMap((q,i)=>q.type==='seize'?[{...zone[q.stage],index:i}]:[]),spots:[[-28,14],[27,24],[-16,30],[11,31],[0,48],[-46,18],[46,30],[25,2]].map(([x,z],i)=>({x,z,depth:i+1}))};
+}
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }

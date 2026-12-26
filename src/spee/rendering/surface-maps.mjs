@@ -2,7 +2,7 @@
 // height drawing, plus a shared shader layer (procedural relief, wear, wet sheen, subsurface light, Fresnel, caustics, planar reflection).
 import {rng} from '../game/site.mjs';
 
-export const shared={time:{value:0},caustic:{value:0},wet:{value:0},planar:{value:null},planarOn:{value:0},planarMatrix:{value:null},detail:1};
+export const shared={dry:{value:0},time:{value:0},caustic:{value:0},wet:{value:0},planar:{value:null},planarOn:{value:0},planarMatrix:{value:null},detail:1};
 
 // --- Baked map sets ---------------------------------------------------------------------------------------------------
 const sets=new Map();

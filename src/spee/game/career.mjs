@@ -14,6 +14,7 @@ import {createAtlas,planRoute,beginTransit,advanceTransit} from '../core/atlas.m
 import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
 import {SQUAD_NAMES} from './field-sim.mjs';
+import {createOutposts,outpostMission,OUTPOSTS,GARRISON_COST} from './outposts.mjs';
 import {rng} from './site.mjs';
 
 import {SPECIALTIES,perksOf,makeRecruit,RECRUIT_PLACES,REPLACEMENT_DAYS,freshCondition,mateStats,DECORATIONS,readShip,repairCost,travelPenalty,wearShip,readStanding,standingAfter,GOODS,HOLD_UNITS,market,contractBoard,contractMission,encounterById,rollEncounter,encounterMission,codexOpen,CODEX} from './service.mjs';
@@ -34,16 +35,17 @@ const dist=([a,b])=>Math.round(Math.hypot(WORLDS[a].x-WORLDS[b].x,WORLDS[a].y-WO
 export const OPHIR_ATLAS=createAtlas(Object.keys(WORLDS).map(id=>({id,provenance:'original'})),ROUTES.map(([a,b],i)=>({id:'r'+i,a,b,lightYears:dist([a,b])})));
 const SPEED_LY_PER_DAY=.7,FUEL_PER_LY=4;
 
-export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman'}={},saved=null){
+export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman'}={},saved=null){
  if(saved!==null&&(saved?.version!==1||!saved.profile||!Number.isFinite(saved.day)||!WORLDS[saved.location]))throw Error('Invalid career save');
  const s=saved?structuredClone(saved):null;
- const profile=s?.profile??{name:String(name).slice(0,24)||'Petrel',callsign:String(callsign).slice(0,16),tone,hair,difficulty,seed,specialty};
+ const profile=s?.profile??{name:String(name).slice(0,24)||'Petrel',callsign:String(callsign).slice(0,16),body:body==='f'?'f':'m',tone,hair,difficulty,seed,specialty};
  if(!SPECIALTIES[profile.specialty])profile.specialty='rifleman';
  const campaign=createOphirCompleteCampaignSession(s?.campaign??null),board=createExpeditionBoardSession(s?.board??null),war=createFrontierWarSession(s?.war??null),
   incidents=createDynamicIncidentEngine(s?.incidents??null),population=createColonyPopulationSession(s?.population??null),medical=createMedicalSurvivalSession(s?.medical??null),
   arsenal=createUscmArsenalLoadout(s?.arsenal??null),hub=createVesta6HubSession(s?.hub??null),avp=createAvpOptInSession(s?.avp??null);
  let day=s?.day??1,location=s?.location??'OR-11',fuel=s?.fuel??100,xp=s?.xp??0,armor=s?.armor??100,turretKit=s?.turretKit??false,op=s?.op??null,active=s?.active??null;
  const spent={req:0,credits:0,...s?.spent},stats={kills:0,shots:0,hits:0,missions:0,failed:0,civiliansSaved:0,civiliansLost:0,closeCall:0,clean:0,hives:0,surveys:0,contracts:0,intel:0,...s?.stats},injured={...s?.injured},tasks=[...(s?.tasks??[])],done=[...(s?.done??[])],flags={...s?.flags},log=[...(s?.log??[])];
+ const posts=createOutposts(s?.outposts??null);
  let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
  let serial=s?.serial??RECRUIT_PLACES,nextRecruit=s?.nextRecruit??null,ship=readShip(s?.ship),standing=readStanding(s?.standing),job=s?.job??null,meeting=s?.meeting??null,conduct=Number.isFinite(s?.conduct)?s.conduct:80;
  const roster=Array.isArray(s?.roster)?structuredClone(s.roster):Array.from({length:RECRUIT_PLACES},(_,i)=>makeRecruit(profile.seed,i)),fallen=structuredClone(s?.fallen??[]),condition=structuredClone(s?.condition??{}),medals=structuredClone(s?.medals??[]),cargo=Object.fromEntries(Object.keys(GOODS).map(k=>[k,Math.max(0,Math.floor(s?.cargo?.[k]??0))])),seen={...s?.seen},read=[...(s?.read??[])];
@@ -65,6 +67,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
   for(const m of TRAINING)list.push({mission:m,done:done.includes(m.id),available:true});
   if(avp.state.enabled)list.push({mission:AVP_MISSION,done:done.includes(AVP_MISSION.id),available:true});
   if(n>=1)for(const m of contracts())list.push({mission:m,done:false,available:true});
+  for(const m of posts.missions())list.push({mission:m,done:false,available:n>=m.after});
   if(meeting?.accepted)list.push({mission:encounterMission(meeting.id,location,meeting.seed),done:false,available:true});
   return list;
  }
@@ -72,7 +75,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
  const s2={paid:[...(s?.paid??[])]};
  const context=()=>({...stats,day,conduct,chapters:completed(),homage:done.filter(d=>d.startsWith('homage-')).length,seen,done});
  const give=(amount,currency)=>{if(currency==='civil_credits')spent.credits-=amount;else spent.req-=amount;};
- const find=id=>missionList().find(e=>e.mission.id===id)?.mission??missionById(id);
+ const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):missionById(id));
  // --- Colony on Solstice -------------------------------------------------------------------------------------------
  function cityTier(){const n=completed(),p=city?.settlers??0;return n>=12?5:p>=80?4:n>=11||p>=40?3:n>=10||p>=16?2:1;}
  function cityView(){
@@ -106,6 +109,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
     const st=war.state;if(st.activeCrisisCount<2&&r()<.12){const c=st.colonies[Math.floor(r()*st.colonies.length)];if(!c.crisis){const kind=CRISIS_TYPES[Math.floor(r()*4)];war.triggerCrisis(c.worldId,kind,1+Math.floor(r()*3));const w=WORLDS[c.worldId];note(`Appel à l'aide : ${w.fr}`,`Call for help: ${w.en}`);}}}
    if(completed()>=1){incidents.stepTicks(1);if(!incidents.state.active&&r()<.3)incidents.spawnNextIncident({seed:profile.seed+d});}
    cityDay();
+   {const t=posts.day(profile.seed,d,active);spent.req-=t.income;for(const e of t.events){const p=e.post;note(...{attacked:[`${p.fr} est attaqué. Sept jours pour intervenir.`,`${p.en} is under attack. Seven days to step in.`],repelled:[`${p.fr} a tenu sans nous`,`${p.en} held without us`],lost:[`${p.fr} est tombé`,`${p.en} has fallen`]}[e.kind]);}}
    armor=Math.min(100,armor+20);
    for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-5);c.fatigue=Math.max(0,c.fatigue-16);}
    if(roster.length<RECRUIT_PLACES&&nextRecruit!==null&&d>=nextRecruit){const q=makeRecruit(profile.seed,serial++);roster.push(q);nextRecruit=roster.length<RECRUIT_PLACES?d+REPLACEMENT_DAYS:null;note(`${q.name} rejoint le bord`,`${q.name} reports aboard`);}
@@ -218,6 +222,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',tone=1,hair=1,di
     conduct=Math.max(0,Math.min(100,conduct+(result.ok?1.5:-1)-result.civiliansLost*2));standing=standingAfter(standing,m,result);
     if(result.infectedSaved){if(injured.marceau||ship.life<40){stats.civiliansLost+=result.infectedSaved;stats.civiliansSaved-=result.infectedSaved;seen.chestburster=(seen.chestburster??0)+1;note('Un rescapé est mort à l\'infirmerie. Le pont B a été condamné six heures.','A survivor died in the infirmary. Deck B was sealed for six hours.');ship=wearShip(ship,{hit:6,system:'life'},'birth'+day);}else{xp+=25*result.infectedSaved;note('Marceau a retiré un embryon à temps','Marceau removed an embryo in time');}}
 if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
+   if(m.kind==='outpost'){const out=posts.settle(m.id,result.ok,Math.floor(day)),p=OUTPOSTS.find(q=>q.id===m.base);if(out==='taken')note(`${p.fr} est à nous. Une garnison s'installe.`,`${p.en} is ours. A garrison moves in.`);if(out==='lost')note(`${p.fr} est tombé`,`${p.en} has fallen`);}
    if(!result.ok){if(m.kind==='encounter'){meeting=null;ship=wearShip(ship,{hit:18},'lost'+day);}if(m.kind==='contract')job=null;xp+=15;if(!isolated)advance(2);note(`Échec : ${m.fr}`,`Failed: ${m.en}`);return {ok:false,mission:m,xp:15,...report};}
    const share=result.partial??1,pay2=Math.round((m.reward??0)*share*(conduct<30?.5:1));
    let gain=40+result.kills*3+result.civiliansSaved*12,ending=null;
@@ -228,14 +233,17 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    else if(m.kind==='crisis'){const w=m.id.split(':')[1];if(w==='OR-41'&&city?.crisis){city.crisis=null;city.morale=Math.min(100,city.morale+8);}else war.resolveCrisisOnFoot(w);spent.req-=m.reward;gain+=50;}
    else if(m.kind==='incident'){if(incidents.state.active)incidents.resolveActiveIncident('intervene');spent.req-=m.reward;gain+=30;}
    else if(m.kind==='contract'){give(pay2,m.currency);stats.contracts++;s2.paid.push(m.id);if(s2.paid.length>40)s2.paid.shift();if(m.spec.type==='patrol'&&share===1)stats.surveys++;job=null;gain+=Math.round(35*share);if(result.choices.ct_open==='burn')give(-pay2,m.currency);}
+   else if(m.kind==='outpost'){give(pay2,m.currency);gain+=70;}
    else if(m.kind==='encounter'){give(pay2,m.currency);if(m.fuel)fuel=Math.min(100,fuel+m.fuel);meeting=null;gain+=40;}
-   if(!['main','loyalty','faction','expedition','contract','encounter'].includes(m.kind)&&first)done.push(m.id);
+   if(!['main','loyalty','faction','expedition','contract','encounter','outpost'].includes(m.kind)&&first)done.push(m.id);
    for(const [k,v] of Object.entries(result.choices))flags[k]=v;
    if(isolated)gain=first?30:0;const before=rankIndex();xp+=gain;const promoted=rankIndex()>before;
    for(const d of DECORATIONS)if(!medals.some(q=>q.id===d.id)&&d.test(context())){medals.push({id:d.id,day:Math.floor(day)});report.medals.push(d);note(`Décoration : ${d.fr}`,`Decoration: ${d.en}`);}
    if(!isolated)advance(1);note(`Terminé : ${m.fr}`,`Completed: ${m.en}`);if(promoted)note(`Promotion : ${RANKS[rankIndex()][1]}`,`Promotion: ${RANKS[rankIndex()][2]}`);
-   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter'].includes(m.kind)?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
+   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter','outpost'].includes(m.kind)?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
   },
+  outposts:()=>posts.view(),
+  reinforceOutpost(id){if(wallet().req<GARRISON_COST)return {ok:false,reason:'funds'};const r=posts.reinforce(id);if(r.ok)pay(GARRISON_COST);return r;},
   answerIncident(action){const i=incidents.state.active;if(!i)return {ok:false};if(action==='intervene')return {ok:true,mission:incidentMission(i,location)};const r=incidents.resolveActiveIncident(action);if(action==='report')xp+=10;return r;},
   // --- Colony
   foundColony(){if(city)return cityView();let g=createColonyGrid('solstice',{tier:3,civilCredits:5000});
@@ -250,7 +258,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],paid:[...s2.paid],city:structuredClone(city),
-   campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   outposts:posts.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
 }

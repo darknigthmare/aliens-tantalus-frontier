@@ -11,7 +11,7 @@ export function createAutopilot(op,{immortal=false}={}){
   const o=op.objective,t=op.target,d=Math.hypot(t.x-p.x,t.z-p.z);
   const foe=op.enemies.filter(e=>e.hp>0&&!e.hidden&&!e.surrendered&&e.visible).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
   const fight=foe&&op.armed&&Math.hypot(foe.x-p.x,foe.z-p.z)<26;
-  const work=o&&['use','take','scan','weld','choice'].includes(o.type)&&d<2&&!p.vehicle,wait=o?.type==='hold'&&d<4;
+  const work=o&&['use','take','scan','weld','choice'].includes(o.type)&&d<2&&!p.vehicle,wait=['hold','seize'].includes(o?.type)&&d<4;
   if(!work&&!wait&&d>1.2){
    const k=Math.round(t.x)+','+Math.round(t.z);if(k!==key||op.time-at>2){field=nav.field(t.x,t.z);key=k;at=op.time;}
    const v=nav.toward(field,p.x,p.z);

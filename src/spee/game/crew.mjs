@@ -1,13 +1,13 @@
 // V192 — The people aboard. Original characters of V163; lines follow the state of the campaign.
 export const CREW=Object.freeze({
- koury:{name:'Nadia Koury',fr:'Major, commandement du VESTA-6',en:'Major, commanding VESTA-6',outfit:'officer',skin:1,hair:0,seed:2},
- lindholm:{name:'Henrik Lindholm',fr:'Sergent, chef d\'escouade',en:'Sergeant, squad leader',outfit:'marine',skin:0,hair:4,seed:3,helmet:false,loyalty:'loyalty-lindholm'},
- deshmukh:{name:'Priya Deshmukh',fr:'Lieutenant, opérations',en:'Lieutenant, operations',outfit:'officer',skin:2,hair:0,seed:1,loyalty:'loyalty-deshmukh'},
- zielinski:{name:'Tomasz Zielinski',fr:'Caporal-chef, pilote de l\'UD-4L',en:'Corporal, UD-4L pilot',outfit:'pilot',skin:0,hair:2,seed:3,loyalty:'loyalty-zielinski'},
- marceau:{name:'Hélène Marceau',fr:'Médecin de bord',en:'Ship\'s doctor',outfit:'doctor',skin:1,hair:1,seed:2,loyalty:'loyalty-marceau'},
- mensah:{name:'Kwame Mensah',fr:'Technicien-chef',en:'Chief technician',outfit:'tech',skin:4,hair:0,seed:3,loyalty:'loyalty-mensah'},
- alden3:{name:'ALDEN-3',fr:'Synthétique de soutien',en:'Support synthetic',outfit:'synth',skin:0,hair:3,seed:0,loyalty:'loyalty-alden3'},
- morales:{name:'Esteban Morales',fr:'Administrateur de Silent Colony',en:'Administrator of Silent Colony',outfit:'civil',skin:2,hair:4,seed:0,loyalty:'loyalty-morales',from:2}
+ koury:{name:'Nadia Koury',sex:'female',fr:'Major, commandement du VESTA-6',en:'Major, commanding VESTA-6',outfit:'officer',skin:1,hair:0,seed:2},
+ lindholm:{name:'Henrik Lindholm',sex:'male',fr:'Sergent, chef d\'escouade',en:'Sergeant, squad leader',outfit:'marine',skin:0,hair:4,seed:3,helmet:false,loyalty:'loyalty-lindholm'},
+ deshmukh:{name:'Priya Deshmukh',sex:'female',fr:'Lieutenant, opérations',en:'Lieutenant, operations',outfit:'officer',skin:2,hair:0,seed:1,loyalty:'loyalty-deshmukh'},
+ zielinski:{name:'Tomasz Zielinski',sex:'male',fr:'Caporal-chef, pilote de l\'UD-4L',en:'Corporal, UD-4L pilot',outfit:'pilot',skin:0,hair:2,seed:11,loyalty:'loyalty-zielinski'},
+ marceau:{name:'Hélène Marceau',sex:'female',fr:'Médecin de bord',en:'Ship\'s doctor',outfit:'doctor',skin:1,hair:1,seed:2,loyalty:'loyalty-marceau'},
+ mensah:{name:'Kwame Mensah',sex:'male',fr:'Technicien-chef',en:'Chief technician',outfit:'tech',skin:4,hair:0,seed:8,loyalty:'loyalty-mensah'},
+ alden3:{name:'ALDEN-3',sex:'male',fr:'Synthétique de soutien',en:'Support synthetic',outfit:'synth',skin:0,hair:3,seed:0,loyalty:'loyalty-alden3'},
+ morales:{name:'Esteban Morales',sex:'male',fr:'Administrateur de Silent Colony',en:'Administrator of Silent Colony',outfit:'civil',skin:2,hair:4,seed:13,loyalty:'loyalty-morales',from:2}
 });
 // Lines are picked by the number of completed chapters: [from, French, English].
 const L={

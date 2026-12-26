@@ -44,7 +44,7 @@ def hairline(b, v):
     p, k = head_fields(b, v); ax = abs(p[:, 0]); y, z = p[:, 1], p[:, 2]; hz = b.headC[2] - b.eye[2]; fem = b.sex == 'female'
     front = 58 - .10 * np.maximum(0, ax - 18) + 5 * np.exp(-((ax - 34) / 12) ** 2); side = np.where(z > -52, 30 + (z + 52) * .9, 30 - (-52 - z) * 1.5); fr_ = smooth(-58, -26, z); line = fr_ * np.maximum(front - np.maximum(0, ax - 46) * 1.1, 14) + (1 - fr_) * (np.maximum(-36, np.interp(z, [-150, -120, -95, -84, -70, -56, -44, -36], [-46, -44, -34, 4, 16, -22, -18, 14])))
     scalp = y - line; ear = np.sqrt(((y + 8) / 40) ** 2 + ((z + 80) / 27) ** 2); scalp = np.where((ax > 58) & (ear < 1), -8, scalp)
-    beard = np.minimum.reduce([-(y + 44) + .28 * np.maximum(0, ax - 26), y + 122 + np.maximum(0, -z) * .5, z + 62]) ; lipz = np.sqrt((ax / 27) ** 2 + ((y - MOUTH) / 11) ** 2); beard = np.where(lipz < 1, -4, beard); return scalp, beard
+    beard = np.minimum.reduce([np.minimum(-(y + 49 + .22 * ax) + 60 * smooth(27, 40, ax), -(y + 71) + .92 * (ax - 26) + 60 * smooth(34, 24, ax)) * .55, y + 122 + np.maximum(0, -z) * .5, z + 62]) ; lipz = np.sqrt((ax / 28) ** 2 + ((y - MOUTH) / 10.5) ** 2); beard = np.where(lipz < 1, -4, beard); return scalp, beard
 def paint(b, tri, high, size=1024):
     """Rasterise the left half of the head in UV space. Returns mask (lips, hair, shade, blush) and tangent normals."""
     from mathutils.bvhtree import BVHTree

@@ -3,7 +3,7 @@
 import {OPHIR_CHAPTERS_01_12,CREW_LOYALTY_ARCS_ALL_7,FACTION_ARCS_5} from '../core/campaign-ophir.mjs';
 import {USCM_EXPEDITIONS_21,EXPEDITION_3D_PROFILES_21} from '../core/expeditions.mjs';
 
-export const OBJECTIVE_TYPES=Object.freeze(['use','take','scan','clear','escort','hold','weld','choice']);
+export const OBJECTIVE_TYPES=Object.freeze(['use','take','scan','clear','escort','hold','weld','choice','seize']);
 export const ENVIRONMENTS=Object.freeze(['colony','station','ship','surface','hive','ruin','forge']);
 
 // Marche d'Ophir. Positions are map coordinates in light-years; names marked in V192 as proposals stay out of the screens' way.
