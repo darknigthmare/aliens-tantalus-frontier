@@ -1,0 +1,2 @@
+# V37 — Escouade USCM
+Roster 4 par défaut, 1–12 configurable, sept kits Fireteam Elite, grades non vérifiés séparés des rôles, vitals V36, ordres logiques, formations, disponibilité, évacuation administrative. Pas de pathfinding, IA, exécution des ordres, transport physique, cohésion persistante, qualifications, sauvegarde ou rendu. Tests écrits non exécutés. Aucun merge/deploy.

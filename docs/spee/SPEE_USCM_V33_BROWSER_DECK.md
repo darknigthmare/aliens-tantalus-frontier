@@ -1,0 +1,2 @@
+# V33 — Pont navigateur
+Page deck.html, contrôles ZQSD/WASD, flèches, souris pointer lock, E porte à proximité, V caméra, boucle fixe 60 Hz, nettoyage, lien retour orbite. Configuration Vite multi-pages et accès src parent. Transition par navigation HTML, pas continuité de sauvegarde. Pas de menu principal, mobile complet, pitch souris, assets canon ou validation GPU. Dépendances non installées et tests non exécutés. Aucun merge/deploy.

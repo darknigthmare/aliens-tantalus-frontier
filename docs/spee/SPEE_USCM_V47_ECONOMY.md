@@ -1,0 +1,2 @@
+# V47 — Économie
+Stocks et crédits entiers, production par recettes, échanges atomiques logiques, reducer production compatible V46. Ressources et prix originaux non canon. Cibles: mines, raffineries, colonies, armureries, fret, réquisitions, contrats, pénuries, prix dynamiques. Pas de transport réel, marché autonome, contrats, registre V22, sauvegarde ou UI. Tests écrits non exécutés. Aucun merge/deploy.

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createClock,schedule,advanceWorld,simulationBand} from '../src/spee/core/world-clock.mjs';
+test('events ordered and input immutable',()=>{let s=createClock({log:[]});s=schedule(schedule(s,{id:'b',type:'log',tick:1}),{id:'a',type:'log',tick:1});const r=advanceWorld(s,1,{log:(w,e)=>({...w,log:[...w.log,e.id]})});assert.deepEqual(r.state.world.log,['a','b']);assert.deepEqual(s.world.log,[]);});
+test('bounded catchup',()=>{const r=advanceWorld(createClock(),1000,{}, {maxTicks:10});assert.equal(r.advanced,10);assert.equal(r.remaining,990);});
+test('event budget preserves whole tick',()=>{let s=createClock();s=schedule(schedule(s,{id:'a',type:'x',tick:1}),{id:'b',type:'x',tick:1});assert.equal(advanceWorld(s,1,{x:w=>w},{maxEvents:1}).advanced,0);});
+test('duplicate event rejected after execution',()=>{const s=schedule(createClock(),{id:'a',type:'x',tick:1});const r=advanceWorld(s,1,{x:w=>w});assert.throws(()=>schedule(r.state,{id:'a',type:'x',tick:2}));});
+test('simulation bands',()=>{assert.equal(simulationBand(10),'detailed');assert.equal(simulationBand(500),'simplified');assert.equal(simulationBand(2000),'aggregate');});

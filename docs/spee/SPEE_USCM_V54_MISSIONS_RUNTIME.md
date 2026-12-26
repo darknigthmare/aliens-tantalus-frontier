@@ -1,0 +1,2 @@
+# V54 — Missions
+Objectifs obligatoires/facultatifs, transitions, extraction requise, réussite/échec, récompense et règlement logique unique sur état courant. CI V53 run 51649387587 success. Pas de raccord V50/V53, preuve d'objectif, dépendances, survivants, conséquences coloniales, ledger durable ou protection contre rejeu d'un ancien état. Valeurs originales. Cinq tests écrits, CI à vérifier. Aucun merge/deploy.

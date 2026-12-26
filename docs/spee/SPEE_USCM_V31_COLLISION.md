@@ -1,0 +1,2 @@
+# V31 — Collisions et pont d'entraînement
+Prototype AABB balayé axe par axe, corps rectangulaire englobant (pas capsule exacte), murs, sol, plafond, porte ouverte/fermée, pont USCM original non canon. Pas de résolution de pénétration initiale, pentes, escaliers, objets mobiles, intégration marine/renderer ou navigation. Tests écrits, non exécutés. Aucun merge/deploy.

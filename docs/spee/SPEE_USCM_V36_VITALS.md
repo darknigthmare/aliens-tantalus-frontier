@@ -1,0 +1,2 @@
+# V36 — Santé et survie
+Etat individuel santé/endurance/stress/fatigue/température, six régions de blessures, mobilité, soins bornés, combinaison et réserve oxygène, exposition. Valeurs originales provisoires de gameplay, non médicales. Pas de consommation d'inventaire, sauvegarde, intégration atmosphère V35 ou marine V30, incapacitation complète, animation, HUD, effets thermiques sur santé ni IA. Tests écrits non exécutés. Aucun merge/deploy.

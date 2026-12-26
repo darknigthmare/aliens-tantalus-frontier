@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createLedger,transact,encodeLedger,decodeLedger} from '../src/spee/core/entities.mjs';
+import {loadLedger,saveLedger} from '../src/spee/core/ledger-storage.mjs';
+const add=(id,kind,parent=null,quantity=1)=>({type:'add',entity:{id,kind,parent,quantity}});
+const seed=()=>transact(createLedger(),{id:'init',expectedRevision:0,ops:[add('cruiser','ship'),add('dropship','ship','cruiser'),add('apc','vehicle','dropship'),add('marine','marine','apc'),add('cargo','item','apc',5)]});
+test('nested entities and roundtrip',()=>{const s=seed();assert.deepEqual(decodeLedger(encodeLedger(s)),s);assert.equal(s.entities.length,5);});
+test('cycle rejected without mutation',()=>{const s=seed();assert.throws(()=>transact(s,{id:'cycle',expectedRevision:1,ops:[{type:'move',id:'cruiser',parent:'apc'}]}));assert.equal(s.entities[0].parent,null);});
+test('atomic consumption and rollback',()=>{const s=seed();assert.throws(()=>transact(s,{id:'bad',expectedRevision:1,ops:[{type:'consume',id:'cargo',quantity:2},{type:'consume',id:'cargo',quantity:9}]}));assert.equal(s.entities[4].quantity,5);const t=transact(s,{id:'ok',expectedRevision:1,ops:[{type:'consume',id:'cargo',quantity:2}]});assert.equal(t.entities[4].quantity,3);});
+test('duplicate and stale commands rejected',()=>{const s=seed();for(const [id,expectedRevision] of [['init',1],['new',0]])assert.throws(()=>transact(s,{id,expectedRevision,ops:[add('x','site')]}));});
+test('storage revision and recovery',()=>{const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};const s=seed();saveLedger(storage,s,0);assert.deepEqual(loadLedger(storage),s);assert.throws(()=>saveLedger(storage,s,0));});

@@ -1,0 +1,2 @@
+# V49 — Véhicules
+Places, occupants, embarquement à arrêt, cargaison abstraite, déplacement planaire et inertie simplifiée. Paramètres originaux provisoires. APC M577, UD-4, P-5000, drones et véhicules civils à documenter par variante. Pas de transport imbriqué effectif, unicité globale V22, déchargement fret, frein dédié, collision, relief, suspension, vol, animations, profils canon ou sauvegarde. Tests écrits non exécutés. Aucun merge/deploy.

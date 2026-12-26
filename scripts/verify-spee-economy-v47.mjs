@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createEconomy,produce,trade,economyReducer} from '../src/spee/core/economy.mjs';import {createClock,schedule,advanceWorld} from '../src/spee/core/world-clock.mjs';
+test('production consumes inputs',()=>{const s=createEconomy({ore:10});assert.deepEqual(produce(s,{inputs:{ore:2},outputs:{metal:1}},3).stocks,{ore:4,metal:3});assert.equal(s.stocks.ore,10);});
+test('shortage rejects production',()=>assert.throws(()=>produce(createEconomy(),{inputs:{ore:1}})));
+test('trade conserves stock and credits',()=>{const r=trade(createEconomy({food:10},5),createEconomy({},20),'food',3,2);assert.equal(r.seller.stocks.food+r.buyer.stocks.food,10);assert.equal(r.seller.credits+r.buyer.credits,25);});
+test('insufficient funds rejected',()=>assert.throws(()=>trade(createEconomy({food:10}),createEconomy(),'food',1,2)));
+test('scheduled production via V46',()=>{const s=schedule(createClock({economies:{a:createEconomy({ore:2})}}),{id:'p',type:'production',tick:1,payload:{site:'a',recipe:{inputs:{ore:2},outputs:{metal:1}},batches:1}});assert.equal(advanceWorld(s,1,{production:economyReducer}).state.world.economies.a.stocks.metal,1);});

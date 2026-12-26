@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createOperation,advanceOperation,deployOperation,extractOperation} from '../src/spee/core/operation.mjs';
+test('integrated transit production hive deployment extraction',()=>{const s=createOperation();assert.throws(()=>deployOperation(s));const r=advanceOperation(s,2).state;assert.equal(r.world.ship.systemId,'colony');assert.equal(r.world.economies.base.stocks.metal,1);assert.equal(r.world.hive.sites[0].host,1);assert.equal(extractOperation(deployOperation(r)).world.phase,'extracted');assert.equal(s.world.phase,'transit');});
+test('chunked clock equivalent',()=>{const s=createOperation();assert.deepEqual(advanceOperation(advanceOperation(s,1).state,1).state,advanceOperation(s,2).state);});

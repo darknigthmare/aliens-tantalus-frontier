@@ -1,0 +1,19 @@
+# SPEE USCM V20 — Evolutions récentes du moteur
+Audit partiel 24/12/2026. Recherche PR SPEE : #484/#483/#475 ouvertes, #471/#469/#467/#466 fermées (fusion à vérifier par ascendance). Diff empilés non additionnables : #484 420 chemins, #483 388, #471 91, #469 36, #467 71, #466 40, #475 143. Ne pas traiter ces nombres comme fichiers uniques. Neuf extraits de code lus, SHA blobs.
+| PR / fichier app/game/spee | Blob | Preuve et adaptation |
+|---|---|---|
+| 484 airLayers.ts | 023bf8ce8747aab07cc47d5e108d92607762c06e | couches, transition ciel/espace, chaleur entrée; remplacer heuristique rayon/lune par profils pression/composition propres aux astres, vide explicite |
+| 484 SkyShells.ts | eb39c7d02d079a8174dfdbab4b476d23984ceada | shader Three couches géométriques, brume, halo, aurores; pas raymarch ni preuve Lumen |
+| 484 starfield.ts | cdb109149453e231c13acc6c2b4743ad411df9ec | cellules hiérarchiques, étoile représentante conservée, ID système; séparer étoiles mesurées, fiction Alien et procédural, aucune étoile générée qualifiée réelle astronomiquement |
+| 483 sculpt.ts | 397be26c9c428f7d3ab6cb5009e1e3cd10a57820 | volumes implicites, tags matériaux, os, symétrie; adapter morphologies Alien, ne certifie pas fidélité |
+| 471 Slim.ts | d9fac125f9fb7ba31f0aaa5d1e5d958afe946976 | simplification index par cellules, seuil .75 pixel, gain .15, cadence 6 frames, budget 90000 sommets; tester cout CPU/GPU, silhouettes, UV, rig, collisions indépendantes |
+| 471 exoWrath.ts | d6e05e1eee59560e9761cec718456c7ad434e98e | calendrier déterministe monde/lieu/horloge, catastrophes par biome; intégrer conséquences colonies, équipages, faune, véhicules et secours |
+| 469 exoEventSession.ts | 4e5cdb8267d0253b9f6471c49062418bb4a616b6 | stockage local injecté, migrations et météores; migrer vers registre transactionnel Alien, pas localStorage partagé |
+| 467 exoClimate.ts | 55652f2a65766385a24473f895dfb1e356c76d9e | climat par monde, intensité, abris; remplacer masque/résille par équipement humain, distinguer pression/gaz/radiation/vent |
+| 466 starDamage.ts | 97cec6ab3792c2488dc96499199d5051ffcd9d6a | état par pièce, effets sur vol et capteurs; graphe par coque, pas sept pièces universelles, secours et panne totale selon difficulté |
+## Autres pistes
+#475 menu lazy et retour focus, #473 compartiments, #474 escouades, #476 réserves continues, #478 posture, #479 blessures, #480 escalade, #481 physique cheveux/câbles, #482 entraînement, #483 matériaux multicouches et LOD corps annoncés. Descriptions PR seulement pour ces capacités hors extraits. Vérifier code, licences, SHA et dépendances avant portage. La persistance universelle reste non démontrée : V12 source signalait limites #484 et réactions compagnons/migrations #471.
+## Contrats de portage
+E20-01 BodyAtmosphereProfile par astre, couches et vide; E20-02 StarIdentity source mesurée/canon/procédurale, seed version, LOD stable; E20-03 MeshQualityPolicy avec budgets V06, silhouette et animation; E20-04 MaterialProfile PBR, relief, éclairage indirect approximé selon backend, pas promesse Lumen UE5; E20-05 HazardEvent id/seed/tick/region, conséquences atomiques, simulation hors écran; E20-06 ExposureState par acteur et protection; E20-07 ComponentGraph par véhicule; E20-08 WorldEventLedger namespace Alien, idempotence, migrations, conflits et rollback; E20-09 entrée lazy, retour focus, 2D intact; E20-10 QA GPU réel WebGL/WebGPU, fallback CPU, p95/p99, mémoire et perte contexte. Oceanology-like, HLOD, occlusion, streaming mapping restent objectifs V06, pas capacités prouvées par ces extraits.
+## Ordre
+Auditer head actuel et ancêtres, extraire fonctions pures et tests, adapter providers et renderer, puis brancher monde Alien. Aucun merge/deploy, aucun code transféré ni test exécuté. Prochaine étape : lot d'intégration minimal et tests de simulation isolée, après contrôle des dépendances et du build Tantalus.

@@ -1,0 +1,2 @@
+# V26 — Streaming
+Cache asynchrone original, provider injecté, priorité, déduplication, concurrence bornée, annulation AbortSignal, LRU et budgets de ressources déclarées. Helpers parent et distance prédictive. Pas de pinning des parents, sélection automatique des tuiles, worker, GPU upload, culling ou HLOD. Le provider doit respecter AbortSignal; mémoire transitoire et GPU non comptées. Tests écrits, validation locale à effectuer. Aucun merge/deploy.
