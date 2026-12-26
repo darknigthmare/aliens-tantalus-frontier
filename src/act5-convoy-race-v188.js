@@ -438,7 +438,7 @@ export const ACT5_RACE_SLOTS_V188 = freeze([
   slot('act5-queen-chase-side', 520, 245, 'The depot Queen running after the convoy, side view, facing right; drawn 245 px tall (4.8 m at 1 m ≈ 51 px).',
     'Documented reference: the Queen of Aliens (1986) — crested head shield, inner jaw, two pairs of arms, long tail, digitigrade legs; adapted: running gait on a road, no egg sac; transparent background. To produce; Canvas placeholder meanwhile.', false),
   // Existing Act V art (act5-slots-v188.js), reused at its original path.
-  slot('m577-side-corrected', 2124, 706, 'M577 side profile already produced for the Act V cinematics (not used in the race: the mission vehicle is drawn to scale by m577-scale-v188.js, slot m577-mission-side-scale).', 'Existing file.', true),
+  slot('m577-side-corrected', 2124, 706, 'M577 side profile already produced for the Act V cinematics (also the mission vehicle, to scale, through m577-picture-v188.js).', 'Existing file.', true),
   slot('colonist-trailer', 2134, 662, 'Late colonists’ trailer, side view (existing Act V art).', 'Existing file.', true),
   slot('freight-trailer', 2126, 658, 'Company freight trailer, side view (existing Act V art).', 'Existing file.', true)
 ]);

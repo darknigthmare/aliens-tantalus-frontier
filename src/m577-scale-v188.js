@@ -11,17 +11,18 @@
 //     hull, rear roof turret with two barrels, nose mount), not a measurement.
 // Height and hitbox [PROPOSÉ]: a 2.2 m hull (112 px) for collisions, 140 px drawn with the turret;
 // wheels, ground clearance, hitch and turret points below are project placements.
-// Fidelity: documented appearance = the morphology above (Aliens, 1986); adapted = the Canvas
-// placeholder, the hitch for the Act V trailers; to define = the mission sprite (named slot below,
+// Fidelity: documented appearance = the morphology above (Aliens, 1986); adapted = the game's
+// side picture of the Act V sequences (m577-picture-v188.js, code-drawn while it loads), the hitch for the Act V trailers; to define = the mission sprite (named slot below,
 // none requested while absent). Nothing here claims a 1:1 reproduction.
 
+import { drawM577PictureV188 } from './m577-picture-v188.js';
 import { sheenV188, toneV188, polygonV188, plateV188, boltsV188, wheelV188, glowV188 } from './model-paint-v188.js';
 
 const freeze = Object.freeze;
 export const M577_VEHICLE_ID_V188 = 'vehicle-001-m577-armored-personnel-carrier';
 export const M577_SCALE_V188 = freeze({
   schema: 188, status: 'À VÉRIFIER', pixelsPerMetre: 51, metres: 8.8, w: 449, h: 112, drawnHeight: 140,
-  clearance: 22, wheelRadius: 30, wheels: freeze([.2, .7]), hitchHeight: 24, turret: freeze({ x0: .16, x1: .4, barrels: .56 }),
+  clearance: 22, wheelRadius: 30, wheels: freeze([.125, .681]), hitchHeight: 24, turret: freeze({ x0: .09, x1: .27, barrels: .325 }),
   legacy: freeze({ w: 190, h: 104, sheetId: 'vehicle.m577-apc.action' }),
   sources: freeze([
     freeze({ id: 'owner-2026-11-22', kind: 'owner', note: '≈ 8.8 m ≈ 450 px (question to the owner, decision of 2026-11-22)' }),
@@ -68,8 +69,9 @@ export function m577AnchorsV188(vehicle) {
   };
 }
 
-/** M577 drawn by code: wheels on the feet line `footY`, from x to x + w, nose towards `facing`. */
+/** M577: the game's own side picture (m577-picture-v188.js); drawn by code while it loads: wheels on the feet line `footY`, from x to x + w, nose towards `facing`. */
 export function drawM577ScaledPlaceholderV188(ctx, x, footY, facing = 1, { w = M577_SCALE_V188.w, wheelTurn = 0, hurt = 0, turretRecoil = 0, command = false, wreck = false } = {}) {
+  if (drawM577PictureV188(ctx, x, footY, facing, { w, turn: wheelTurn * M577_SCALE_V188.wheelRadius, hurt, recoil: turretRecoil, command, wreck, hitchHeight: M577_SCALE_V188.hitchHeight })) return;
   const S = M577_SCALE_V188, k = w / S.w, H = S.drawnHeight, green = hurt > 0 ? '#5a5140' : '#4a5340', dark = '#2c3127', sill = -S.clearance;
   ctx.save(); ctx.translate(x + w / 2, footY); ctx.scale(facing < 0 ? -k : k, k); ctx.translate(-S.w / 2, 0); ctx.lineJoin = 'round'; ctx.lineWidth = 2; ctx.strokeStyle = '#12150f';
   // Shadow, chassis and running gear behind the wheels.

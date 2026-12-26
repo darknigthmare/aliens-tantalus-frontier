@@ -492,6 +492,7 @@ const FORGE_TOOLING_V140 = new Set([
   // Obscura 2026-11-15: exact developer paths; never included in the built distribution.
   '.agents',
   '.agents/skills',
+  '.agents/skills/fidelity-followers', '.agents/skills/fidelity-followers/SKILL.md',
   '.agents/skills/obscura',
   '.agents/skills/obscura/SKILL.md',
   '.agents/skills/obscura/LICENSE',

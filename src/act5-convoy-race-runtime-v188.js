@@ -466,13 +466,13 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       // Drawbars, then towed trailers (each follows its own physics position).
       // The first drawbar hangs on the M577's rear hitch, each next one on the rear coupling of the trailer ahead.
       const hitch = m577AnchorsV188(this.vehicle).rearHitch;
-      let frontX = hitch.x;
+      let frontX = hitch.x, frontY = hitch.y;
       for (const trailer of state.trailers) {
-        const x = this.act5ScreenXV188(trailer.s) - size.w / 2, y = GROUND - 22 + trailer.bounce * 6;
-        ctx.strokeStyle = '#141a17'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x + size.w - 4, y); ctx.lineTo(frontX, hitch.y); ctx.stroke();
-        ctx.fillStyle = '#8a8f7a'; ctx.fillRect(frontX - 4, hitch.y - 4, 8, 8);
+        const x = this.act5ScreenXV188(trailer.s) - size.w / 2, y = GROUND - 42 + trailer.bounce * 6; // height of the couplings painted on the trailers
+        for (const [tone, width] of [['#15170f', 7], ['#7b7a66', 3.5]]) { ctx.strokeStyle = tone; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(x + size.w - 6, y); ctx.lineTo(frontX, frontY); ctx.stroke(); }
+        ctx.fillStyle = '#8a8f7a'; ctx.fillRect(frontX - 4, frontY - 4, 8, 8);
         this.drawAct5TrailerV188(ctx, trailer, size, false);
-        frontX = x + 4;
+        frontX = x + 4; frontY = y;
       }
       // The race owns its road: the template's floor, props and cover layers are not drawn, only the M577
       // (through the final drawVehicle, so the handover layer still hides or poses it).

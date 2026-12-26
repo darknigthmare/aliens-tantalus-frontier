@@ -51,7 +51,7 @@
 - [x] T031 M577 à l'échelle (8,8 m [À VÉRIFIER] = 449 px) dans la course et le convoi de l'Acte III, substitut Canvas derrière `m577-mission-side-scale`, attelage, tourelle, collisions et cadrage (`src/m577-scale-v188.js`).
 - [x] T032 Fret perdu : conteneurs retirés du compte, plus de « restitution », coût moral une fois, fin et épilogue FR/EN (`src/story-act5-v188.js`, champ additif `act5.restitutionLostV188`).
 - [x] T033 La Reine atteint toujours le carrefour : plancher de santé et état `recoil` pendant la poursuite, mort seulement au carrefour.
-- [ ] T034 Sprite de mission du M577 et longueur documentée — ouvert.
+- [x] T034 M577 de mission : l'image de profil déjà présente dans le jeu, à l'échelle, roues tournantes, variantes épave et commandement (`src/m577-picture-v188.js`, 2026-12-26). Longueur 8,8 m toujours [À VÉRIFIER] : aucune source primaire.
 - [x] T035 (second tour, 2026-11-22) Cadrage de la poursuite : silhouette entière de la Reine à courte portée, tourelle du M577 dans la vue (décalage puis recul jusqu'à 0,78, `ACT5_CHASE_FRAMING_V188` [PROPOSÉ]) ; recul de la Reine observé en QA navigateur (rejeu, deux remorques maintenues attachées, injection déclarée).
 
 ## Reporté

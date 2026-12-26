@@ -96,7 +96,7 @@ test('colony street: parked past the security lift shaft, driven both ways it st
   assert.ok(v.x >= (shaftEnd ?? lift.x + lift.w) - 1);
   const seat = v.facing < 0 ? v.x + .16 * v.w : v.x + .84 * v.w;
   assert.ok(Math.abs(p.x + p.w / 2 - seat) < 1, 'the driver sits in the cab');
-  const muzzle = engine.resolvePlayerMuzzleV124(p, { x: -1, y: 0 }), turretX = v.facing < 0 ? v.x + .72 * v.w : v.x + .28 * v.w;
+  const muzzle = engine.resolvePlayerMuzzleV124(p, { x: -1, y: 0 }), turretU = (M577_SCALE_V188.turret.x0 + M577_SCALE_V188.turret.x1) / 2, turretX = v.facing < 0 ? v.x + (1 - turretU) * v.w : v.x + turretU * v.w; // 2026-12-26: the turret of the painted side view
   assert.ok(Math.abs(muzzle.pivotX - turretX) < 1 && muzzle.pivotY < v.y, 'the turret fires from the rear roof mount');
   assert.equal(engine.toggleVehicle(p), true); tick(engine, 1.2);
   const door = v.facing < 0 ? v.x + .53 * v.w : v.x + .47 * v.w;

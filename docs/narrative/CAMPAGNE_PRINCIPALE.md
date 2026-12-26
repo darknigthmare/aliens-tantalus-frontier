@@ -5953,5 +5953,6 @@ Vérification : `scripts/verify-body-posture-v188.mjs`.
 - **Traversée** : Ilan Varga a un visage et un corps, caché derrière une caisse puis au travail. Une alerte de pont allume les gyrophares et l'alarme. L'équipage parle des jours dormis à 30, 120 et 365 jours (§13.6) **[PROPOSÉ]**.
 - **Bioforge** : Inez Harlow et BISHOP-9 observent depuis la galerie ; les cuves montrent la créature en file ; sas, douche et incinérateur s'entendent.
 - **Face-à-face** : BISHOP-9 et Inez montrent leur propre visage.
+- **M577** : en mission, le véhicule est l'image de profil déjà utilisée dans les séquences de l'Acte V, à l'échelle, avec ses roues qui tournent. Échelle inchangée, 8,8 m **[À VÉRIFIER]**.
 - **Écrans** : un seul filtre (`src/player-wording-v188.js`) retire les notes de fabrication de tout texte affiché, en français et en anglais ; les données gardent leurs mentions d'origine. Le registre de production est devenu « Opérations spéciales ». Les galeries de références restent dans le mode développeur.
 

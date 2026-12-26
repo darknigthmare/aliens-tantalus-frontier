@@ -10,7 +10,7 @@
 - [x] T008 Emplacements d'art nommés (PNG Asphodèle réemployés, primitives sinon), textes FR/EN, coque hors ligne, admission des sources
 - [x] T009 Tests moteur et parcours Chromium
 - [x] T013 S2 : interrogatoire de CASSIUS de la spec 010 raccordé (mission en pause, échanges enregistrés, issue au texte de la décision seulement)
-- [ ] T010 Art des emplacements en primitives (manivelle, ventilateur, craie, disjoncteur, panneau du réacteur, scellé du sas 3, œuf, journal, plaque, routeur, cadres scellés) — ouvert (images dédiées non produites ; formes dessinées)
+- [x] T010 Objets de la station (manivelle, ventilateur, craie, disjoncteur, réacteur, scellé, œuf, journal, plaque, routeur) : dessinés par le jeu avec matière et lumière, revus côte à côte le 2026-12-26. Aucune image séparée.
 - [ ] T011 Voix de CASSIUS et d'Idris Kwan — ouvert
 - [x] T012 Enregistrer l'issue des récupérateurs de S1 (champ additif `stationV188.s1Salvagers`) pour le quai de S4 — décision du 2026-11-23 (S9-2) : `stationGrueAtDockV188`, alliée / hostile / absente, repli pour les sauvegardes antérieures
 
@@ -22,6 +22,6 @@
 - [x] T017 Noms de zone propres à la station (plaques, ligne de zone, plan local), FR/EN
 - [x] T018 Correction : apparitions de la tenue de S4 abandonnées derrière la cloison de l'anneau fermée
 - [x] T019 Tests Node et parcours Chromium étendus (S1, S4, `station-s4@forced`)
-- [ ] T020 Art propre au collier (objets d'Echo-8) et silhouette des colons volontaires — ouvert (emplacements des cales réemployés, primitive Canvas)
+- [x] T020 Colons volontaires : silhouettes des habitants du port ; objets d'Echo-8 dessinés par le jeu (constaté le 2026-12-26).
 - [x] T021 Récupérateurs alliés armés pendant la tenue : fusil à pompe M37A2, tir visible et dégâts modestes [PROPOSÉ], jamais à travers une cloison fermée (2026-12-26, bible §56.35).
 - [ ] T022 Équilibrage de la tenue complète de S4 après playtest (S9-4) — ouvert
