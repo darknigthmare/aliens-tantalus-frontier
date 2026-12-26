@@ -81,3 +81,53 @@ test('worn metal falls back to the plain drawing when there is no canvas', async
   const { drawMetalSkinV188 } = await import('../src/metal-skin-v188.js'); let drawn = 0; const ctx = {};
   assert.equal(drawMetalSkinV188(ctx, { x: 0, y: 0, w: 10, h: 10 }, target => { drawn += 1; assert.equal(target, ctx); }), false); assert.equal(drawn, 1);
 });
+
+test('player wording: production notes leave the screen, everything else stays, in both languages', async () => {
+  const { playerWordingV188: f } = await import('../src/player-wording-v188.js');
+  for (const [from, to] of [
+    ['Xeno-Brute — Lot AlienTentalus — adaptation de jeu non canonique · coût 5', 'Xeno-Brute · coût 5'],
+    ['Eloise — Pack 270926 — design utilisateur, simulation non canonique · coût 3', 'Eloise · coût 3'],
+    ['Praetorian · atlas animé existant · coût 3', 'Praetorian · coût 3'], ['Praetorian · existing animated atlas', 'Praetorian'],
+    ['Haut · Tenue de travail · adaptation Amanda', 'Haut · Tenue de travail · Amanda'],
+    ['Référence utilisateur 06 — bipede tigre', 'Bipède tigre'], ['HIVE · Tantalus Original Adaptations', 'HIVE · Tantalus'],
+    ['Route rouge ou noire. Visuels originaux de prototype.', 'Route rouge ou noire.'], ['Large-scale duel. Original prototype visuals.', 'Large-scale duel.']
+  ]) assert.equal(f(from), to);
+  for (const same of ['M41 Darnall Prototype', 'Certification, confinement, poursuite, adaptation, ruche et apex.', 'Exporter la vue PNG', 'Pack dorsal cosmétique', 'CANON DE 20 mm', 'Même niveau 3 · validé', '', null, 12]) assert.equal(f(same), same);
+});
+
+test('the dock: allied salvagers are armed, fire at what they can see, and never through a closed bulkhead', async () => {
+  const { STATION_PEOPLE_V188 } = await import('../src/mission-people-v188.js');
+  const { resolveHeldWeaponProfileV125 } = await import('../src/held-weapon-profiles-v125.js');
+  for (const person of STATION_PEOPLE_V188.armedSalvagers) assert.ok(resolveHeldWeaponProfileV125({ id: person.armed })?.portable);
+  const { withStationMissionLevelsV188 } = await import('../src/station-mission-levels-v188.js');
+  const Engine = withStationMissionLevelsV188(class {}), hits = [], engine = Object.create(Engine.prototype);
+  Object.assign(engine, { stationLevelV188: { grue: 'ally', runtime: {}, places: { decks: { low: 700 }, grue: { x: 500 } } }, doors: [], enemies: [{ id: 'a', alive: true, x: 700, y: 610, w: 40, h: 90 }, { id: 'far', alive: true, x: 2000, y: 610, w: 40, h: 90 }],
+    applyEnemyDamage: (enemy, amount, source) => hits.push([enemy.id, amount, source.owner]) });
+  for (let i = 0; i < 40; i += 1) engine.fireSalvagersV188(.1);
+  assert.deepEqual(hits, [['a', 9, null], ['a', 9, null]]);
+  engine.doors = [{ x: 620, y: 500, w: 40, h: 200, open: false }]; for (let i = 0; i < 40; i += 1) engine.fireSalvagersV188(.1); assert.equal(hits.length, 2);
+});
+
+test('Bioforge cycles: each step of the airlock, the burn and the exit shower are heard once', async () => {
+  const { bioforgeLabCuesV188: cues, playPurgeBurnV188 } = await import('../src/bioforge-lab-sound-v188.js');
+  const { AUDIO_CUES_V188 } = await import('../src/audio-cues-v188.js');
+  const rest = { stage: 0, mode: null, active: false, complete: false, interrupted: 0 };
+  assert.deepEqual(cues(null, rest), []); assert.deepEqual(cues(rest, rest), []);
+  assert.deepEqual(cues(rest, { ...rest, stage: 1 }), ['door-open']); assert.deepEqual(cues({ ...rest, stage: 1 }, { ...rest, stage: 2 }), ['airlock-depressurize']);
+  const out = { ...rest, mode: 'egress' }; assert.deepEqual(cues(rest, out), ['burn']);
+  assert.deepEqual(cues(out, { ...out, active: true }), ['airlock-pressurize']); assert.deepEqual(cues({ ...out, active: true }, { ...out, interrupted: 1 }), ['panel-refused']);
+  assert.deepEqual(cues({ ...out, active: true }, { ...out, complete: true }), ['door-open']);
+  for (const id of ['door-open', 'airlock-depressurize', 'airlock-pressurize', 'panel-refused']) assert.ok(AUDIO_CUES_V188.some(cue => cue.id === id), id);
+  assert.equal(playPurgeBurnV188(null), false);
+});
+
+test('hypersleep: nothing under 30 days, then one steady remark per member; a synthetic watched', async () => {
+  const { crewSleepLineV188: line } = await import('../src/crew-sleep-lines-v188.js');
+  const save = days => ({ voyageV188: { sleepDays: days } });
+  assert.equal(line(save(12), 'inez-harlow'), null);
+  for (const days of [40, 200, 500]) for (const language of ['fr', 'en']) {
+    const human = line(save(days), 'inez-harlow', { language }), machine = line(save(days), 'bishop-9', { synthetic: true, language });
+    assert.ok(human && machine && human !== machine && !/\{days\}/.test(human + machine)); assert.equal(line(save(days), 'inez-harlow', { language }), human);
+  }
+  assert.match(line(save(40), 'bishop-9', { synthetic: true }), /40 jours/);
+});

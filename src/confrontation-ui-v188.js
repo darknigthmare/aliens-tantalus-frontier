@@ -21,6 +21,7 @@
 // and Inez Harlow, who listens, a small scientist bust (lab coat, goggles pushed up). Canvas
 // placeholders too, behind the named slots of the entry.
 
+import { getNpcDialoguePortraitV168 } from './npc-dialogue-portraits-v168.js';
 import { createConfrontationPortraitPoolV192, drawConfrontationPortraitV192 } from './confrontation-portrait-art-v192.js';
 
 export const CONFRONTATION_STAGE_V188 = Object.freeze({ width: 960, height: 360 });
@@ -114,7 +115,16 @@ function drawScientistBust(ctx, x, y, size) {
   ctx.fillStyle = 'rgba(35,26,22,.8)'; ctx.fillRect(x + size * .43, y + size * .39, size * .04, size * .014); ctx.fillRect(x + size * .53, y + size * .39, size * .04, size * .014);
   ctx.restore();
 }
-const PORTRAITS = Object.freeze({ 'crt-bust': drawCrtBust, 'core-eye': drawCoreEye, 'synthetic-bust': drawSyntheticBust, 'scientist-bust': drawScientistBust });
+// Spec 010 T015: BISHOP-9 and Inez Harlow show the face of their own sheet; the drawn bust stands in while it loads.
+const crewSheets = new Map();
+const crewBust = (crewId, drawn) => (ctx, x, y, size, time, still) => {
+  const profile = getNpcDialoguePortraitV168(crewId); let image = crewSheets.get(crewId);
+  if (!image && typeof Image === 'function') { image = new Image(); image.decoding = 'async'; image.src = profile.source; crewSheets.set(crewId, image); }
+  if (!image?.complete || !image.naturalWidth) return drawn(ctx, x, y, size, time, still);
+  const { x: sx, y: sy, w, h } = profile.crop, g = ctx.createLinearGradient(0, y, 0, y + size); g.addColorStop(0, '#26343a'); g.addColorStop(1, '#0b1215');
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, size, size); ctx.clip(); ctx.fillStyle = g; ctx.fillRect(x, y, size, size); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(image, sx, sy, w, h, x, y, size, size * h / w); ctx.restore();
+};
+const PORTRAITS = Object.freeze({ 'crt-bust': drawCrtBust, 'core-eye': drawCoreEye, 'synthetic-bust': crewBust('crew-05-bishop-9', drawSyntheticBust), 'scientist-bust': crewBust('crew-09-inez-harlow', drawScientistBust) });
 
 /**
  * Paints one frame of the stage from a view (confrontationViewV188). Pure drawing:

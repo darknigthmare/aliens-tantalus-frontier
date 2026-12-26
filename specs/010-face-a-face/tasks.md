@@ -14,4 +14,4 @@
 - [x] T012 Deux originaux adaptés au projet pour les portraits de Halloran et du cœur de CASSIUS (V192, PASS7) : identité/slot exacts, liaison CRT, anneau et œil pulsant natif, repli sur primitives pendant chargement/erreur, fermeture avant décodage, mouvement réduit. Deux parcours Halloran par import et vrais gestes/reload ; CASSIUS vérifié via ses véritables UI/états dans une fixture déclarée, sans parcours complet de S2. Preuve : `docs/development/CONFRONTATION_ART_V192_PASS7_20261203.json`. Visage et détails mécaniques restent des propositions artistiques, aucune fidélité franchise1:1 ni validation humaine revendiquée.
 - [ ] T013 Voix des répliques — ouvert
 - [x] T014 Troisième entrée (2026-11-23) : débat `ship-bioforge-care` de la quête « Ce qu'on garde en vie » ; extension additive du format (arguments propres `ownPieces`, portrait du témoin, libellés d'issue), entrées Halloran et CASSIUS inchangées
-- [ ] T015 Portraits de BISHOP-9 et d'Inez Harlow (substituts Canvas) — ouvert
+- [x] T015 Portraits de BISHOP-9 et d'Inez Harlow : tirés de leur propre planche (2026-12-26).

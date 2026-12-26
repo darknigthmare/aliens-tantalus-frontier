@@ -26,6 +26,7 @@ export const STORY_PEOPLE_V188 = F({
   'halloran': at('bench-3-5-halloran', 'halloran'),
   'rask': RASK_V188,
   'pallas-doctor': wear('medical-isolation-v188', face('#8a5e47', '#1b1411', 'short')),
+  'ilan-varga': wear('hadley-colonist-v188', face('#b08a68', '#3b2a1e', 'curly')), // the stowaway, once on the manifest (voyage)
   // — Station Asphodèle, on record —
   'dario-kessler': wear('dark-descent-marine-v186', face('#b98a69', '#2b211b', 'shaved', { beard: '#372a22' })),
   // — Éloïse, a Hyperdyne synthetic joined to a hive: no colour left in the skin or the hair —

@@ -6,6 +6,8 @@
 // actor, changes a collider or writes a save. Strings are French source text,
 // translated on the canvas by the V185 catalogue.
 import { createVfxPoolV188, spawnVfxParticleV188, stepVfxPoolV188, drawVfxParticlesV188 } from './vfx-v188.js';
+import { getNpcDialoguePortraitV168 } from './npc-dialogue-portraits-v168.js';
+import { BIOFORGE_TERRESTRIAL_ROSTER_V80 } from './bioforge-session-v80.js';
 import { signalColorV188 } from './colorblind-palette-v188.js';
 import {
   BIOFORGE_LAB_ZONES_V188, BIOFORGE_LAB_PROPS_V188, BIOFORGE_OBSERVATION_GALLERY_V188,
@@ -94,7 +96,7 @@ function drawZoneLight(ctx, zone, view) {
 function drawSign(ctx, zone, view) {
   const doorAt = (x) => view.doors.some(door => Math.abs(door.x + door.w / 2 - x) < 1);
   const left = zone.x + (doorAt(zone.x) ? PARTITION_W / 2 : 0), right = zone.x + zone.w - (doorAt(zone.x + zone.w) ? PARTITION_W / 2 : 0);
-  const w = Math.max(150, Math.min(220, right - left - 8));
+  const w = Math.max(168, Math.min(220, right - left - 8)); // the longest detail line fits
   const x = Math.max(zone.x + 4, Math.min(zone.x + zone.w - w - 4, (left + right) / 2 - w / 2));
   const y = zone.ceilingY != null ? zone.ceilingY - 46 : zone.id === 'containment-cell' ? BIOFORGE_OBSERVATION_GALLERY_V188.y + BIOFORGE_OBSERVATION_GALLERY_V188.h + 16 : view.level.world.ceilingY + 16;
   rect(ctx, 'rgba(6,12,10,.9)', x, y, w, 34); frame(ctx, zone.light, x, y, w, 34, 1);
@@ -146,14 +148,22 @@ function drawCatwalks(ctx, view) {
   }
 }
 
+// Who watches from the gallery (spec 013 T108): Inez Harlow and BISHOP-9, from their own sheets; standing cell of each one.
+const OBSERVERS = [['crew-09-inez-harlow', 180, false], ['crew-05-bishop-9', 262, true]], observerSheets = new Map();
+function drawObserver(ctx, crewId, x, floorY, mirrored) {
+  const source = getNpcDialoguePortraitV168(crewId)?.source; let image = observerSheets.get(source);
+  if (!image) { if (!source || typeof Image !== 'function') return false; image = new Image(); image.decoding = 'async'; image.src = source; observerSheets.set(source, image); }
+  if (!image.complete || !image.naturalWidth) return false;
+  ctx.save(); ctx.translate(x, floorY); if (mirrored) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(image, 0, 0, 256, 256, -52, -101, 104, 104); ctx.restore(); return true;
+}
 function drawGallery(ctx, view) {
   const g = BIOFORGE_OBSERVATION_GALLERY_V188;
   if (!visible(g.x, g.w, view)) return;
   rect(ctx, '#0a1110', g.x - 10, g.y - 10, g.w + 20, g.h + 20);
   rect(ctx, '#132320', g.x, g.y, g.w, g.h);
-  // Observers: anonymous placeholders (Inez / BISHOP-9 presence is to define).
-  ctx.fillStyle = '#0b1514';
-  for (const ox of [g.x + 180, g.x + 238, g.x + 720]) {
+  const shown = OBSERVERS.map(([crewId, dx, mirrored]) => drawObserver(ctx, crewId, g.x + dx, g.y + g.h, mirrored));
+  ctx.fillStyle = '#0b1514'; // a shape at the glass while a sheet loads, and a technician further on
+  for (const ox of [...OBSERVERS.filter((entry, i) => !shown[i]).map(entry => g.x + entry[1]), g.x + 720]) {
     ctx.beginPath(); ctx.arc(ox, g.y + g.h - 74, 9, 0, Math.PI * 2); ctx.fill();
     ctx.fillRect(ox - 11, g.y + g.h - 64, 22, 64);
   }
@@ -167,6 +177,21 @@ function drawGallery(ctx, view) {
   frame(ctx, '#56645f', g.x, g.y, g.w, g.h, 4);
 }
 
+// What floats in a tank: the creature queued there, from its own sheet, dark against the light behind the glass.
+const roster = new Map(BIOFORGE_TERRESTRIAL_ROSTER_V80.map(profile => [profile.profileId, profile])), floating = new Map();
+function drawSpecimen(ctx, profileId, cx, top, bottom, w, time) {
+  const profile = roster.get(profileId); if (!profile?.path || typeof Image !== 'function') return false;
+  let entry = floating.get(profileId); if (!entry) { const image = new Image(); image.decoding = 'async'; image.src = profile.path; floating.set(profileId, entry = { image }); if (floating.size > 12) floating.delete(floating.keys().next().value); }
+  if (!entry.shape) {
+    const { image } = entry; if (!image.complete || !image.naturalWidth) return false; const still = profile.visualMode === 'static-pose';
+    const cw = image.naturalWidth / (still ? 1 : 4), ch = image.naturalHeight / (still ? 1 : Number(profile.rows) || 8), k = 200 / Math.max(cw, ch), c = globalThis.document?.createElement?.('canvas'); if (!c?.getContext) return false;
+    c.width = Math.round(cw * k); c.height = Math.round(ch * k); const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0, cw, ch, 0, 0, c.width, c.height);
+    const px = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0; for (let y = 0; y < c.height; y += 1) for (let x = 0; x < c.width; x += 1) if (px[(y * c.width + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (x1 <= x0) return false; g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(10,34,22,.62)'; g.fillRect(0, 0, c.width, c.height); entry.shape = { c, box: [x0, y0, x1 - x0 + 1, y1 - y0 + 1] }; entry.image = null;
+  }
+  const { c, box } = entry.shape, turned = box[2] > box[3] * 1.25, long = turned ? box[2] : box[3], wide = turned ? box[3] : box[2], k = Math.min((bottom - top - 18) / long, (w - 8) / wide);
+  ctx.save(); ctx.globalAlpha *= .92; ctx.translate(cx, (top + bottom) / 2 + 4 + Math.sin(time * .7 + cx) * 2); if (turned) ctx.rotate(-Math.PI / 2 + .06); ctx.drawImage(c, ...box, -box[2] * k / 2, -box[3] * k / 2, box[2] * k, box[3] * k); ctx.restore(); return true;
+}
 function specimenSilhouette(ctx, cx, bottom, scale) {
   ctx.fillStyle = 'rgba(14,30,20,.82)';
   ctx.beginPath(); ctx.ellipse(cx + 6 * scale, bottom - 92 * scale, 12 * scale, 7 * scale, -.5, 0, Math.PI * 2); ctx.fill();
@@ -185,7 +210,7 @@ function drawTank(ctx, prop, tank, view) {
   if (liquid) {
     const level = glassTop + 10;
     ctx.save(); ctx.globalAlpha = .5; rect(ctx, liquid, x, level, w, glassBottom - level); ctx.restore();
-    specimenSilhouette(ctx, x + w / 2, glassBottom - 4, .95);
+    if (!drawSpecimen(ctx, tank.profileId, x + w / 2, glassTop + 10, glassBottom, w, Number(view.time) || 0)) specimenSilhouette(ctx, x + w / 2, glassBottom - 4, .95);
   } else if (tank.state === 'drained') {
     ctx.save(); ctx.globalAlpha = .4; rect(ctx, '#4fae6a', x, glassBottom - 8, w, 8); ctx.restore();
   }

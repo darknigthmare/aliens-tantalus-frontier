@@ -5947,3 +5947,11 @@ Vérification : `scripts/verify-body-posture-v188.mjs`.
 - **Écrans** : les mentions de production ont été retirées des affichages et des descriptions ; le panneau des chargeurs ne cache plus l'objectif.
 - **Reste** : corps propre et animation de Jeri ; animation d'Éloïse ; phases de SAINT visibles autrement que par ses attaques.
 
+### 56.35 Station, traversée, Bioforge, écrans (2026-12-26)
+
+- **S4, tenue du quai** : les récupérateurs ralliés portent un fusil à pompe M37A2 et tirent sur ce qu'ils voient ; cadence et dégâts **[PROPOSÉ]**.
+- **Traversée** : Ilan Varga a un visage et un corps, caché derrière une caisse puis au travail. Une alerte de pont allume les gyrophares et l'alarme. L'équipage parle des jours dormis à 30, 120 et 365 jours (§13.6) **[PROPOSÉ]**.
+- **Bioforge** : Inez Harlow et BISHOP-9 observent depuis la galerie ; les cuves montrent la créature en file ; sas, douche et incinérateur s'entendent.
+- **Face-à-face** : BISHOP-9 et Inez montrent leur propre visage.
+- **Écrans** : un seul filtre (`src/player-wording-v188.js`) retire les notes de fabrication de tout texte affiché, en français et en anglais ; les données gardent leurs mentions d'origine. Le registre de production est devenu « Opérations spéciales ». Les galeries de références restent dans le mode développeur.
+

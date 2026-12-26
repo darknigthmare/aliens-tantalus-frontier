@@ -67,7 +67,8 @@ export const STATION_LEVEL_RULES_V188 = Object.freeze({
   // Owner decisions 2026-11-23 [PROPOSÉ]. S9-2: allied salvagers at the dock take three creatures of the hold on
   // themselves (9 → 6, at most 3 at once instead of 4); hostile ones replace two creatures of the hold (the 2nd and
   // the 5th arrival) with armed salvagers. S9-5: at most six colonist figures are drawn, whatever the count.
-  grue: Object.freeze({ allyHoldTotal: 6, allyMaxAlive: 3, hostileSlots: Object.freeze([1, 4]), lineAfter: 6 }),
+  grue: Object.freeze({ allyHoldTotal: 6, allyMaxAlive: 3, hostileSlots: Object.freeze([1, 4]), lineAfter: 6,
+    shot: Object.freeze({ every: 1.7, reach: 520, damage: 9 }) }),
   volunteers: Object.freeze({ shownMax: 6, walkSeconds: 4 })
 });
 const R = STATION_LEVEL_RULES_V188;
@@ -581,6 +582,18 @@ export function withStationMissionLevelsV188(Base) {
       return null;
     }
 
+    /** S9-2: the two allied salvagers fire in turn at the nearest creature of the dock they can see; light damage [PROPOSÉ]. */
+    fireSalvagersV188(dt) {
+      const level = this.stationLevelV188, run = level.runtime, rule = R.grue.shot, { decks, grue } = level.places;
+      run.salvagerFlash = Math.max(0, (run.salvagerFlash || 0) - dt); run.salvagerClock = (run.salvagerClock ?? rule.every) - dt; if (run.salvagerClock > 0) return;
+      const i = (run.salvagerTurn || 0) % 2, x = grue.x + i * 48;
+      const target = (this.enemies || []).filter(enemy => enemy.alive && !enemy.dormant && Math.abs(centre(enemy) - x) <= rule.reach && Math.abs(feet(enemy) - decks.low) < 60 && !(this.doors || []).some(door => door.open !== true && !(door.openProgress >= .9) && door.x > Math.min(x, centre(enemy)) && door.x < Math.max(x, centre(enemy)) && door.y + door.h > decks.low - 50))
+        .sort((a, b) => Math.abs(centre(a) - x) - Math.abs(centre(b) - x))[0];
+      if (!target) { run.salvagerClock = .3; return; }
+      run.salvagerTurn = i + 1; run.salvagerClock = rule.every; run.salvagerFlash = .09; run.salvagerShot = { i, facing: centre(target) < x ? -1 : 1, to: centre(target), at: target.y + target.h * .4 };
+      this.applyEnemyDamage(target, rule.damage, { owner: null, kind: 'allied-salvager' }); this.onEvent?.({ type: 'station-salvager-shot-v188', target: target.id });
+    }
+
     // —— Update ——
     update(delta) {
       const level = this.stationLevelV188;
@@ -742,6 +755,7 @@ export function withStationMissionLevelsV188(Base) {
       if (phase === 'hold') {
         const inZone = actor?.alive && Math.abs(centre(actor) - p.hold.x) <= p.hold.radius && Math.abs(feet(actor) - p.decks.low) < 40;
         if (inZone) pr.holdRemaining = Math.max(0, pr.holdRemaining - dt);
+        if (level.grue === 'ally') this.fireSalvagersV188(dt);
         if (!level.runtime.grueLine && level.runtime.phaseElapsed >= R.grue.lineAfter && (level.grue === 'ally' || level.grue === 'hostile')) {
           level.runtime.grueLine = true; this.stationMessageV188(TX(level.grue === 'ally' ? 'grueAlly' : 'grueHostile'), 6);
           this.onEvent?.({ type: 'station-grue-dock-v188', mode: level.grue });
@@ -1003,7 +1017,15 @@ export function withStationMissionLevelsV188(Base) {
         if (id === 'station-s4') {
           const phase = this.stationPhaseIdV188();
           // S9-2: allied salvagers stand by the dock bulkhead from the hold on; Grue herself comes aboard with the team.
-          if (level.grue === 'ally' && (phase === 'hold' || pr.arrived)) for (let i = 0; i < 2; i++) person('salvagers', i, p.grue.x + i * 48);
+          if (level.grue === 'ally' && (phase === 'hold' || pr.arrived)) for (let i = 0; i < 2; i++) {
+            const x = p.grue.x + i * 48, shot = level.runtime.salvagerShot, facing = shot ? shot.facing : 1;
+            if (phase !== 'hold' || !drawMissionPersonV188(ctx, STATION_PEOPLE_V188.armedSalvagers[i], { x, feetY: decks.low, facing, time: this.animationTime || 0, reduced: Boolean(this.accessibilityRuntime?.reducedMotion) })) person('salvagers', i, x);
+            else if (shot?.i === i && level.runtime.salvagerFlash > 0) {
+              const mx = x + facing * 47, my = decks.low - 62; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+              ctx.strokeStyle = 'rgba(255,214,150,.4)'; ctx.lineWidth = 1.2; ctx.beginPath(); for (const spread of [-7, 0, 6]) { ctx.moveTo(mx, my); ctx.lineTo(shot.to, shot.at + spread); } ctx.stroke();
+              const glow = ctx.createRadialGradient(mx, my, 0, mx, my, 20); glow.addColorStop(0, 'rgba(255,238,190,.95)'); glow.addColorStop(.4, 'rgba(255,170,70,.55)'); glow.addColorStop(1, 'rgba(255,120,30,0)'); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(mx, my, 20, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            }
+          }
           if (pr.arrived) {
             for (let i = 0; i < 3; i++) person('technicians', i, p.arrival.x + 82 + i * 52);
             if (level.grueAllied) drawStationLevelSlotV188(ctx, loader, 'station-grue', p.arrival.x + 230, decks.low);

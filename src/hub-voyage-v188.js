@@ -7,6 +7,7 @@
 // which owns the rules (`voyage-v188.js`). Same pattern as `hub-echo8-locker-v188.js`.
 
 // Owner decision V-5 (2026-11-28): the stowaway entered on the manifest works in the vehicle bay (voyage-stowaway-v188.js).
+import { drawStoryPersonV188 } from './story-people-v188.js';
 import { VOYAGE_STOWAWAY_NPC_V188 } from './voyage-stowaway-v188.js';
 import { voyageNavigationImageV192, drawVoyageNavigationBodyV192, resetVoyageNavigationFailuresV192 } from './voyage-navigation-art-v192.js';
 
@@ -24,6 +25,23 @@ const easePoseV188 = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 export function podPoseAmountV188(phase, elapsed, duration) {
   const t = duration > 0 ? Math.max(0, Math.min(1, elapsed / duration)) : 1, k = easePoseV188(t);
   return phase === 'rise' ? 1 - k : phase === 'lie' ? k : 0;
+}
+
+/** Deck alert (spec 015 T024): under a crisis every room of the deck goes to its red emergency lamps; still under reduced motion. */
+export function drawDeckAlertV188(ctx, room, { time = 0, reduced = false, floorY = 0, ceiling = 0, label = '' } = {}) {
+  const x = room.xStart, w = room.xEnd - room.xStart; if (!(w > 0) || !(floorY > ceiling)) return false;
+  const pulse = reduced ? .5 : .5 + .5 * Math.sin(time * 3.4 + x * .002), lamps = Math.max(1, Math.round(w / 640));
+  ctx.save(); ctx.beginPath(); ctx.rect(x, ceiling, w, floorY - ceiling); ctx.clip();
+  ctx.fillStyle = `rgba(150,16,10,${(.07 + .07 * pulse).toFixed(3)})`; ctx.fillRect(x, ceiling, w, floorY - ceiling);
+  for (let i = 0; i < lamps; i++) {
+    const cx = x + w * (i + .5) / lamps, y = ceiling + 34, turn = reduced ? 0 : Math.sin(time * 2.6 + i * 1.7), reach = (floorY - y) * .95, lean = turn * reach * .7;
+    const beam = ctx.createLinearGradient(cx, y, cx + lean, floorY); beam.addColorStop(0, 'rgba(255,72,48,.34)'); beam.addColorStop(1, 'rgba(255,72,48,0)');
+    ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(cx - 5, y); ctx.lineTo(cx + 5, y); ctx.lineTo(cx + lean + 90, floorY); ctx.lineTo(cx + lean - 90, floorY); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#20272a'; ctx.fillRect(cx - 12, y - 14, 24, 6); ctx.fillStyle = `rgb(${Math.round(150 + 100 * pulse)},52,36)`; ctx.beginPath(); ctx.arc(cx, y - 6, 8, 0, Math.PI); ctx.fill(); // caged lamp
+    ctx.strokeStyle = '#20272a'; ctx.lineWidth = 1.5; ctx.strokeRect(cx - 9, y - 8, 18, 10);
+  }
+  if (label) { const cx = x + w / 2, y = ceiling + 62; ctx.font = '700 11px monospace'; ctx.textAlign = 'center'; const tw = ctx.measureText(label).width + 22; ctx.fillStyle = 'rgba(24,6,5,.86)'; ctx.fillRect(cx - tw / 2, y - 12, tw, 19); ctx.fillStyle = '#ff9a86'; ctx.fillText(label, cx, y + 2); }
+  ctx.restore(); return true;
 }
 
 export function withHubVoyageV188(Base) {
@@ -127,6 +145,10 @@ export function withHubVoyageV188(Base) {
       const result = super.drawInteractionProp(ctx, room);
       if (!ctx || this.forgeSessionV141) return result;
       const state = this.voyageHubStateV188 || {}, deck = this.state?.deck;
+      if (this.crisis?.active && room) {
+        const at = this.crisis.spawnDeckV188 ?? this.crisis.deckV188, here = at == null || at === deck;
+        drawDeckAlertV188(ctx, room, { time: this.animationTime || 0, reduced: Boolean(this.reducedMotion), floorY: VOYAGE_NAV_TABLE_V188.floorY, ceiling: 120, label: here ? 'ALERTE DE PONT · CONFINEMENT' : `ALERTE · PONT ${at + 1}` });
+      }
       ctx.save();
       if (room?.id === VOYAGE_NAV_TABLE_V188.roomId && deck === VOYAGE_NAV_TABLE_V188.deck) {
         const { x, w, h, floorY } = VOYAGE_NAV_TABLE_V188, top = floorY - h;
@@ -150,16 +172,26 @@ export function withHubVoyageV188(Base) {
       }
       if (state.searchActive && room?.id === VOYAGE_SEARCH_CONTACT_V188.roomId && deck === VOYAGE_SEARCH_CONTACT_V188.deck) {
         const { x, w, h, floorY } = VOYAGE_SEARCH_CONTACT_V188, top = floorY - h;
-        ctx.fillStyle = '#2a2f2a'; ctx.fillRect(x - 30, floorY - 46, 60, 46); ctx.strokeStyle = '#4a554a'; ctx.strokeRect(x - 30, floorY - 46, 60, 46); // freight crate
-        ctx.fillStyle = '#0c1010'; ctx.beginPath(); ctx.ellipse(x + w * .62, top + 38, 11, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(x + w * .62 - 13, top + 48, 26, 48); // crouched figure
+        // Crouched behind a freight crate: the picture is lowered and cut at the crate's top edge.
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 60, top - 60, 150, floorY - 46 - top + 60); ctx.clip();
+        if (!drawStoryPersonV188(ctx, 'ilan-varga', { x: x + 6, feetY: floorY + 18, facing: this.player && this.player.x < x ? -1 : 1, time: this.animationTime || 0, reduced: Boolean(this.reducedMotion) })) {
+          ctx.fillStyle = '#0c1010'; ctx.beginPath(); ctx.ellipse(x + 6, top + 42, 11, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(x - 8, top + 52, 28, 40); // shape while the picture loads
+        }
+        ctx.restore();
+        const crate = ctx.createLinearGradient(0, floorY - 48, 0, floorY); crate.addColorStop(0, '#6a6b58'); crate.addColorStop(.12, '#4b4d40'); crate.addColorStop(1, '#25281f');
+        ctx.fillStyle = crate; ctx.fillRect(x - 38, floorY - 48, 84, 48); ctx.fillStyle = '#1b1e18'; for (const at of [-24, 28]) ctx.fillRect(x + at, floorY - 48, 6, 48); // freight crate, strapped
+        ctx.strokeStyle = '#14170f'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 38, floorY - 48, 84, 48); ctx.beginPath(); ctx.moveTo(x - 38, floorY - 36); ctx.lineTo(x + 46, floorY - 36); ctx.stroke();
+        ctx.fillStyle = '#b9a35c'; ctx.fillRect(x - 10, floorY - 28, 28, 12); ctx.fillStyle = '#2a2414'; ctx.font = '700 7px monospace'; ctx.textAlign = 'center'; ctx.fillText('MÉRIDIEN', x + 4, floorY - 19, 26);
       }
       if (state.stowawayAboard && !state.searchActive && room?.id === VOYAGE_STOWAWAY_NPC_V188.roomId && deck === VOYAGE_STOWAWAY_NPC_V188.deck) {
-        // Slot `voyage-stowaway-npc`: the volunteer at work by the lift, in colony overalls (placeholder primitives, no sheet drawn).
+        // Slot `voyage-stowaway-npc`: the volunteer at work by the lift, in colony overalls (a body of the wardrobe; the drawn shape stands in while it loads).
         const { x, w, h, floorY } = VOYAGE_STOWAWAY_NPC_V188, top = floorY - h, cx = x + w / 2;
+        if (!drawStoryPersonV188(ctx, 'ilan-varga', { x: cx, feetY: floorY, facing: this.player && this.player.x + this.player.w / 2 < cx ? -1 : 1, time: this.animationTime || 0, reduced: Boolean(this.reducedMotion) })) {
         ctx.fillStyle = '#3a3428'; ctx.fillRect(cx - 12, top + 26, 24, 40); // overalls
         ctx.fillStyle = '#2a2620'; ctx.fillRect(cx - 11, top + 66, 9, 26); ctx.fillRect(cx + 2, top + 66, 9, 26); // legs
         ctx.fillStyle = '#b08a68'; ctx.beginPath(); ctx.arc(cx, top + 14, 11, 0, Math.PI * 2); ctx.fill(); // head
         ctx.fillStyle = '#5a4b36'; ctx.fillRect(cx + 12, top + 40, 22, 6); // grease gun
+        }
         ctx.fillStyle = '#d0ae61'; ctx.font = '700 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(state.labels?.stowawayName || 'ILAN VARGA', cx, top - 8);
       }
       ctx.restore();

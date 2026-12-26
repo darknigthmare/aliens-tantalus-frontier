@@ -23,5 +23,5 @@
 - [x] T018 Correction : apparitions de la tenue de S4 abandonnées derrière la cloison de l'anneau fermée
 - [x] T019 Tests Node et parcours Chromium étendus (S1, S4, `station-s4@forced`)
 - [ ] T020 Art propre au collier (objets d'Echo-8) et silhouette des colons volontaires — ouvert (emplacements des cales réemployés, primitive Canvas)
-- [ ] T021 Récupérateurs alliés armés pendant la tenue (aujourd'hui : vague réduite, silhouettes) — question Q-S9-7, ouvert
+- [x] T021 Récupérateurs alliés armés pendant la tenue : fusil à pompe M37A2, tir visible et dégâts modestes [PROPOSÉ], jamais à travers une cloison fermée (2026-12-26, bible §56.35).
 - [ ] T022 Équilibrage de la tenue complète de S4 après playtest (S9-4) — ouvert

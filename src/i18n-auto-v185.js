@@ -3,6 +3,7 @@
 // known French text where the player sees it: DOM text nodes, a few attributes
 // and Canvas 2D text. Unknown text is left in French. Nothing here touches the
 // save, game rules or identifiers; it only changes what is displayed.
+import { playerWordingV188 } from './player-wording-v188.js';
 import { currentLanguageV185, LANGUAGE_EVENT_V185 } from './i18n-v185.js';
 import { XENO_TRIALS_ORIGINAL_ARENAS_V193 } from './xeno-trials-original-arenas-v193.js';
 import { XENO_TRIALS_REFERENCED_STAGES_V196 } from './xeno-trials-referenced-stages-v196.js';
@@ -891,6 +892,9 @@ export function autoTranslateV185(text) {
   return lead + result + trail;
 }
 
+/** What is written on a screen: translated when English is on, and without production notes in both languages (V188). */
+const onScreen = text => playerWordingV188(autoTranslateV185(text));
+
 export function autoCatalogSizeV185() { return { exact: exact.size, patterns: compiled.length }; }
 
 // Keep both sides of each change. The game can reuse a node for another message
@@ -910,7 +914,7 @@ function translateTextNode(node) {
   if (originalText.get(node)?.translated === value) return;
   originalText.delete(node);
   if (!value || !value.trim() || skipped(node)) return;
-  const translated = autoTranslateV185(value);
+  const translated = onScreen(value);
   if (translated !== value) { originalText.set(node, { french: value, translated }); node.nodeValue = translated; }
 }
 
@@ -922,7 +926,7 @@ function translateAttributes(element) {
     if (saved[name]?.translated === value) continue;
     delete saved[name];
     if (!value) continue;
-    const translated = autoTranslateV185(value);
+    const translated = onScreen(value);
     if (translated === value) continue;
     saved[name] = { french: value, translated };
     originalAttributes.set(element, saved);
@@ -968,7 +972,7 @@ function patchCanvas(globalRef) {
   for (const name of ['fillText', 'strokeText', 'measureText']) {
     const original = prototype[name];
     if (typeof original !== 'function') continue;
-    prototype[name] = function translatedCanvasText(text, ...rest) { return original.call(this, autoTranslateV185(text), ...rest); };
+    prototype[name] = function translatedCanvasText(text, ...rest) { return original.call(this, onScreen(text), ...rest); };
   }
   Object.defineProperty(prototype, '__atfI18nV185', { value: true });
 }
@@ -981,7 +985,7 @@ export function installAutoTranslationV185({ documentRef = globalThis.document, 
   const run = () => {
     if (applying) return;
     applying = true;
-    try { if (currentLanguageV185() === 'en') walk(documentRef.body, documentRef); else restore(documentRef.body, documentRef); }
+    try { restore(documentRef.body, documentRef); walk(documentRef.body, documentRef); }
     finally { applying = false; }
   };
   const apply = () => {
@@ -989,7 +993,7 @@ export function installAutoTranslationV185({ documentRef = globalThis.document, 
     loadCatalogV185().then(run).catch(() => { /* Offline without the catalog: the game stays in French. */ });
   };
   const observer = new globalRef.MutationObserver(records => {
-    if (applying || currentLanguageV185() !== 'en') return;
+    if (applying) return;
     applying = true;
     try {
       for (const record of records) {

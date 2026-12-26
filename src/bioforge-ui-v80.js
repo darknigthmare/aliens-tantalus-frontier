@@ -3,7 +3,6 @@ import { getEnemyStaticPoseV96 as getEnemyUserCasteV87, sanitizeEnemyStaticPoseS
   getEnemyStaticPoseBaseStateLabelV96 as getEnemyStaticPoseBaseStateLabelV95 } from './enemy-static-poses-v96.js';
 import { getLegacyEnemyAlteredLabelV87 } from './enemy-user-castes-v87.js';
 import { getEnemyUserCampaignV88 } from './enemy-user-campaign-v88.js';
-import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v95.js';
 import { getEnemyImportArtV103 } from './enemy-import-admissions-v103.js';
 import { getEnemyImportAnimationV107 } from './enemy-import-animation-v107.js';
 import { getBioforgeCoverageV132 } from './bioforge-admissions-v132.js';
@@ -190,12 +189,12 @@ class CompositionEditorV87 {
     this.limit = TOTAL_LIMIT_V87;
     populateRosterV87(document, profile);
     // Fixed visual states share one biological identity, cost and discovery record.
-    this.stateLabelV95 = elementV87(document, 'label', 'bioforge-state-v95', 'ÉTAT VISUEL FIXE');
+    this.stateLabelV95 = elementV87(document, 'label', 'bioforge-state-v95', 'APPARENCE');
     this.stateSelectV95 = document.createElement('select');
     this.stateSelectV95.setAttribute('aria-label', 'État visuel du spécimen');
     this.stateLabelV95.appendChild(this.stateSelectV95);
     (profile.parentNode?.parentNode || host).appendChild(this.stateLabelV95);
-    this.stateLabelV95.hidden = true;
+    this.stateLabelV95.hidden = true; if (this.stateLabelV95.style) this.stateLabelV95.style.display = 'none';
     this.stateSelectV95.addEventListener('change', () => {
       const line = this.lines.find(entry => entry.lineId === this.selectedId);
       if (!line || this.disabled) return;
@@ -254,7 +253,7 @@ class CompositionEditorV87 {
   }
   showStatesV95(line) {
     const options = getEnemyStaticPoseStateOptionsV95(line?.profileId);
-    this.stateLabelV95.hidden = options.length < 2;
+    this.stateLabelV95.hidden = options.length < 2; if (this.stateLabelV95.style) this.stateLabelV95.style.display = options.length < 2 ? 'none' : '';
     this.stateSelectV95.replaceChildren(...options.map(state => {
       const option = this.document.createElement('option');
       option.value = state.stateId || state.id;
@@ -409,8 +408,6 @@ export class BioforgeUiV80 {
     this.terminalToggleV87.id = 'bioforge-terminal-toggle-v87';
     this.terminalToggleV87.className = 'button bioforge-terminal-toggle-v87';
     const terminal = root.querySelector('.bioforge-terminal-v80') || root;
-    const effects = createUserReferenceEffectsGalleryV95(this.document, { id: 'bioforge-reference-effects-v95' });
-    if (effects) terminal.appendChild(effects);
     if (terminal.prepend) terminal.prepend(this.terminalToggleV87);
     else terminal.appendChild(this.terminalToggleV87);
   }
@@ -439,16 +436,9 @@ export class BioforgeUiV80 {
     frameImportThumbnailV103(this.document, this.thumbnail, profile);
     this.profileName.textContent = getBioforgeProfileLabelV80(profile?.profileId);
     const baseStateLabel = supplied ? getEnemyStaticPoseBaseStateLabelV95(profile?.profileId) : null;
-    this.cost.textContent = `COÛT ACTIF UNITAIRE ${profile?.cost || 0}/12 · ${supplied
-      ? importedWalk ? `${importedWalk.label} · aperçu fixe · comportement labo simplifié`
-      : profile.dedicatedHistoricalPoseV96 ? 'Pose fixe dédiée · animations manquantes · comportement historique conservé'
-      : profile.specializedBehaviorV95?.runtimeScopes?.includes('bioforge')
-        ? 'Pose fixe · animations manquantes · garde défensive adaptée'
-        : 'Pose fixe · animations manquantes · comportement labo simplifié'
-      : profile?.animatedAdmissionV132 ? 'Atlas animé existant · combat du moteur · adaptation de laboratoire' : 'APERÇU NON DÉFORMÉ'}${profile?.locomotion === 'aquatic' ? ' · bassin de confinement'
-      : profile?.locomotion === 'flying' ? ' · déplacement aérien 2D' : ''}${profile?.stateLabelV95 ? ` · ${profile.stateLabelV95}`
-      : baseStateLabel ? importedWalk ? ` · Aperçu : ${baseStateLabel.toLocaleLowerCase('fr')}`
-        : ` · ${baseStateLabel}${getEnemyStaticPoseStateOptionsV95(profile.profileId).length > 1 ? '' : ' (seul état visuel disponible)'}` : ''}`;
+    // What a player needs: the cost, where the creature moves, its state. How its picture was made stays in the docs.
+    this.cost.textContent = `COÛT ACTIF UNITAIRE ${profile?.cost || 0}/12${profile?.locomotion === 'aquatic' ? ' · bassin de confinement'
+      : profile?.locomotion === 'flying' ? ' · déplacement aérien 2D' : ''}${profile?.stateLabelV95 ? ` · ${profile.stateLabelV95}` : baseStateLabel ? ` · ${baseStateLabel}` : ''}`;
     const definition = supplied ? getEnemyUserCampaignV88(profile.profileId) : null;
     this.renderMissionBehaviorV90(definition?.specializedBehaviorV95 || definition?.specializedBehaviorV90 || definition?.specializedBehaviorV89);
   }
@@ -459,18 +449,7 @@ export class BioforgeUiV80 {
     if (host.hidden) return;
     host.dataset.missionBehavior = behavior.id;
     const inLab = behavior.runtimeScopes?.includes('bioforge');
-    host.appendChild(elementV87(this.document, 'span', '', inLab
-      ? `MISSION ET BIOFORGE — ${behavior.label} · adaptation partielle. ${behavior.summary} ${behavior.adaptationNote} `
-      : `EN MISSION — ${behavior.label} · adaptation partielle. Non reproduit dans le labo simplifié. `));
-    for (const source of new Set(Array.isArray(behavior.sourceUrls) ? behavior.sourceUrls : [])) {
-      let url;
-      try { url = new URL(source); } catch { continue; }
-      if (url.protocol !== 'https:' || url.username || url.password) continue;
-      const link = elementV87(this.document, 'a', '', `Référence — ${url.hostname}`);
-      link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.referrerPolicy = 'no-referrer';
-      link.dataset.missionBehaviorSource = behavior.id;
-      host.appendChild(link);
-    }
+    host.appendChild(elementV87(this.document, 'span', '', `${inLab ? 'MISSION ET BIOFORGE' : 'EN MISSION'} — ${behavior.label}.`)); // sources and method: docs only
   }
   async submitReinforcements() {
     if (this.busy || !this.model?.canEditQueue || typeof this.onReinforce !== 'function' || !this.reinforcementEditor.valid()) return false;
@@ -572,7 +551,7 @@ export class BioforgeUiV80 {
     this.purge.hidden = false;
     this.start.textContent = model.outcome || model.phase === 'return' ? 'NOUVELLE SESSION' : 'LANCER LE CYCLE';
     this.phase.textContent = model.phaseLabel;
-    this.status.textContent = `${model.status} · ${model.coverageV132.label}`;
+    this.status.textContent = model.status;
     this.metrics.textContent = model.state.activeSession
       ? `SESSION — TOTAL ${model.quantity}/48 · EN ATTENTE ${model.pending} · IMPRIMÉS ${model.printed} · VIVANTS ${model.activeCount}/${model.maxConcurrent} · BUDGET ACTIF ${model.activeCost}/12 · RÉSERVÉ ${model.reservedCount} / COÛT ${model.reservedCost} · ANNULÉS ${model.cancelled} · NEUTRALISÉS ${model.kills} · SESSIONS ${model.historyCount}`
       : `AUCUNE SESSION EN COURS · SESSIONS TERMINÉES ${model.historyCount}`;

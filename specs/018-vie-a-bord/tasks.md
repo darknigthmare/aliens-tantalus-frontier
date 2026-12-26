@@ -7,4 +7,4 @@
 - [x] T1805 Temps passé : conversations et fiches (spec 011, T108)
 - [x] T1806 Nouvelle partie + (§55.8)
 - [x] T1807 Entrées de développement `life-*`, tests `scripts/verify-ship-life-v188.mjs`
-- [ ] T1808 Portraits des recrues et de Navarre [À CRÉER]
+- [x] T1808 Portraits des recrues et de Navarre : bustes affichés (constaté le 2026-12-26)

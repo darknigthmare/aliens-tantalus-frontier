@@ -10,6 +10,8 @@ import { resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js'
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
 import { WeaponImageCacheV125, weaponImageReadyV125 } from './weapon-image-cache-v125.js';
+import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
+import { getHeldWeaponPoseV125, drawHeldWeaponV125 } from './held-weapon-renderer-v125.js';
 import { personaHeadV188 } from './squad-crew-likeness-v188.js';
 
 const F = Object.freeze;
@@ -17,6 +19,7 @@ const face = (skin, hair, hairStyle = 'short', more = {}) => F({ headgear: 'none
 /**
  * step: the step beside which the person stands; dx: pixels from its post; pose: stand, crouch or lie;
  * holds: a tool turned weapon, held down along the leg (pipe, wrench, axe) — bible §38.6, shapes [PROPOSÉ];
+ * armed: the id of a weapon of the arsenal, shouldered as a marine holds it;
  * until: the last phase in which the person is still there (default: the phase of the step), shown from the first one.
  */
 const one = (step, dx, outfit, look, more = {}) => F({ step, dx, outfit: `outfit-${outfit}`, look, pose: 'stand', ...more });
@@ -53,6 +56,7 @@ export const RASK_V188 = one(null, 0, WY, face('#c99f80', '#4a4038', 'short', { 
 /** Grue's two salvagers and the three technicians the Tantalus sends, on Asphodèle station. */
 export const STATION_PEOPLE_V188 = F({
   salvagers: F([one(null, 0, 'crucible-salvager-v188', face('#b98f6d', '#2c211a', 'short', { beard: '#3b2d23' })), one(null, 0, 'crucible-salvager-v188', face('#6b4735', '#17110e', 'bun'))]),
+  armedSalvagers: F([one(null, 0, 'crucible-salvager-v188', face('#b98f6d', '#2c211a', 'short', { beard: '#3b2d23' }), { armed: 'weapon-007-m37a2-pump-shotgun' }), one(null, 0, 'crucible-salvager-v188', face('#6b4735', '#17110e', 'bun'), { armed: 'weapon-007-m37a2-pump-shotgun' })]), // the dock, once Grue has given her word
   technicians: F([one(null, 0, TECH, face('#dcb497', '#6a4527', 'swept')), one(null, 0, TECH, face('#84594a', '#1a1310', 'long')), one(null, 0, TECH, face('#c9a07f', '#55524c', 'shaved', { beard: '#6b665e' }))])
 });
 
@@ -75,7 +79,7 @@ const outfits = new Map(PLAYER_APPEARANCE_PRESETS_ALL_V165.map(preset => [preset
 export const missionPersonOutfitV188 = person => outfits.get(person.outfit) || null;
 const painted = new Map(); // one entry per person and side: { canvas } once painted, { images, cache } while loading
 const WALK = F({ speed: 95, stride: 55.5, frames: 8 }) /* pixels covered by one full walk cycle at this height */;
-const keyOf = (person, facing, step) => `${person.outfit}|${person.look.skin}|${person.look.hair}|${person.look.hairStyle}|${person.look.beard || ''}|${person.pose === 'crouch' ? 'crouch' : 'stand'}|${facing}|${step ?? ""}|${person.density || ""}`;
+const keyOf = (person, facing, step) => `${person.outfit}|${person.look.skin}|${person.look.hair}|${person.look.hairStyle}|${person.look.beard || ''}|${person.pose === 'crouch' ? 'crouch' : 'stand'}|${facing}|${step ?? ""}|${person.density || ""}|${person.armed || ""}`;
 
 /** The painted person, or null while the pieces load. The pieces are released as soon as the canvas holds them. */
 export function missionPersonPictureV188(person, facing = 1, step = null) { // step: one of the eight pictures of a walk, null standing
@@ -92,10 +96,13 @@ export function missionPersonPictureV188(person, facing = 1, step = null) { // s
     let waiting = false;
     for (const asset of [...(rig.bodyRig?.requiredAssets || []), ...(rig.requiredAssets || []), ...(modular.requiredAssets || [])])
       if (!weaponImageReadyV125(images.get(asset.imageKey), asset)) { cache.ensure(asset); waiting = true; }
+    const profile = person.armed ? resolveHeldWeaponProfileV125({ id: person.armed }) : null, gun = profile && images.get(profile.imageKey);
+    if (profile && !weaponImageReadyV125(gun, profile)) { cache.ensure(profile); waiting = true; }
     if (waiting) return null;
+    const weaponPose = profile ? getHeldWeaponPoseV125({ actor, descriptor: { id: person.armed }, bodyRig: rig.bodyRig, surface: 'mission', timeSeconds: 0, reducedMotion: true }) : null;
     const canvas = document.createElement('canvas'), k = person.density || ROOM.density; canvas.width = ROOM.w * k; canvas.height = ROOM.h * k;
     const c = canvas.getContext('2d'); c.scale(k, k); c.translate(ROOM.w / 2, ROOM.foot);
-    const render = drawPlayerModularRigV126(c, { bodyRig: rig.bodyRig, appearance, images, identityV188: personaHeadV188(person.look) });
+    const render = drawPlayerModularRigV126(c, { bodyRig: rig.bodyRig, appearance, images, identityV188: personaHeadV188(person.look), ...(weaponPose ? { weaponPose, drawWeapon: () => drawHeldWeaponV125(c, gun, weaponPose) } : {}) });
     painted.set(key, render.drawn ? { canvas } : { failed: render.reason || true }); images.clear();
     return render.drawn ? canvas : null;
   } catch (error) { painted.set(key, { failed: String(error?.message || error) }); return null; }

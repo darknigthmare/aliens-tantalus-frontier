@@ -5576,7 +5576,11 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: 'cd70062e094fa282536972fb8113467f7d89ec27970a0064784dea3fcad7204e',
-    currentSha256: 'e977a257f74406d035ec61a148d0af1d7090f2d81daaf6a8dc10d88ba14d0e6c'
+    currentSha256: 'e6a9a26fa4d5474c685df5f436779084f76d7ca0b5faa9a98a00142d7d211c64'
+  }),
+  'index.html': Object.freeze({
+    previousSha256: 'b677dc683fbf4ff35adde969bf5d2c090860f89c10c2fbda5aeb913f6e771148',
+    currentSha256: 'b728d8318d1cecb1dfce36733064e6385e44494a16945fd8d2dffac7a0f457c5'
   }),
   'package.json': Object.freeze({
     previousSha256: 'b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399',
@@ -5584,7 +5588,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc',
-    currentSha256: 'e3f71dc1d933a6716405422bc63efa2de64d24c53f88317adf0e01a91d3a49d1'
+    currentSha256: '57a43d03ddf68d4ee597e4a028da6e86b9c39659a0e85f86b6a0485882ef8b7b'
   }),
   'scripts/verify-place-walls-v188.mjs': Object.freeze({
     previousSha256: '39f92cede86c0ab88565dd79bbb139a11cc80d02f99840fb6c290a5ad69ccf5d',
@@ -5602,17 +5606,45 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
     previousSha256: '1069ab7f0f522e2af87b08ae6ae91c9753c7f144a495398fdef3804555299269',
     currentSha256: 'fa08fe18bf0e98893e9b92ce8a99d7a6a89b28681e1c80644389a6ec23fc3790'
   }),
+  'specs/010-face-a-face/tasks.md': Object.freeze({
+    previousSha256: 'd0a30b911f16277be7b316bc8b642525c80f8ac1364c8f82989a94683f6c7cf0',
+    currentSha256: 'e0b447ad4a62e8a61c234184f96c89382f8e2ce602a1946dbc5f43f499439b55'
+  }),
+  'specs/013-bioforge/tasks.md': Object.freeze({
+    previousSha256: '5f7629ea0c7d2c2909e1e40e652d16e3d784f19ebc2b5636f0844aa82de47061',
+    currentSha256: 'cfc35b7d521f4a0bd34746d252f914c6414bf08bd071bed93c10273e873e36e7'
+  }),
+  'specs/015-voyage-interstellaire/tasks.md': Object.freeze({
+    previousSha256: 'd5608ffe94d2b4c2dfefb45abcbf6d1cd1d7a40445a69795f269702807e5ec11',
+    currentSha256: 'cf8bbdc47461126e8a4522fe50802c5332a8eaf5c8bb9514ea9ae34a427d8395'
+  }),
   'src/annex-art-v188.js': Object.freeze({
     previousSha256: 'b674b86925eb74b4c320594131fa1edfaf906a1dc9203c737448fca467cf37e1',
     currentSha256: '3a58b23144bc7d5bde23a978f77f7de932f7fa5757d75617bb4b62f5e00a9fd1'
   }),
   'src/app.js': Object.freeze({
     previousSha256: 'f300e13629a91365f8cb305438a90ab1ed947e4c33c808774bf4b911f2f0473e',
-    currentSha256: '375e5e74434137e6686e7fd655972e2072a10374e2f11cefac9e704e42d2f129'
+    currentSha256: 'd1341c39c99aad8cee71bb16f533d80bcf1a792064fe9ccadb9d43e6da26afe2'
+  }),
+  'src/bioforge-lab-runtime-v188.js': Object.freeze({
+    previousSha256: '9acc14f76c21ac7dc8ff558954e82b7694324156c12fb4d7883091adbf2d6bce',
+    currentSha256: '5b79dd3ec9b1397113cbea25e71a3f63bfee481ea170ec67c0decfbb7a23bcbb'
+  }),
+  'src/bioforge-ui-v80.js': Object.freeze({
+    previousSha256: '38997175f469ab035f81d1a25604b05130ce79aaa1155b46ab77a6a493c5f3a0',
+    currentSha256: 'fea4521f133955f15916805d2f805ada6a365b4c7e0f587478b28bf7592ef3f7'
   }),
   'src/cinema-plates-v188.js': Object.freeze({
     previousSha256: '0c41f6afe6428646198c14b696122630346858887afe8263e39be659392b6df2',
     currentSha256: '3160d08263ce1fc7b988ea13c55ccca3d3c5470c1263b070571496448b267ccc'
+  }),
+  'src/confrontation-ui-v188.js': Object.freeze({
+    previousSha256: 'a28e63bd8b238cd65ec569e84bc3dd7074a47647d31bf17d226d76afc9b82967',
+    currentSha256: 'bc75106834ed0f01ec8772f0422c7db4c3e0f7f87708bd01b8dc864a05ae2e7f'
+  }),
+  'src/crew-ui-v85.js': Object.freeze({
+    previousSha256: '881d591a0e579467234d78906a77657ddeeaa120e9cabe4eb3a6f3d18d174bd5',
+    currentSha256: 'f080adae11a080b0dc465574b5aec3c2a79f419cda43d6e4b1bf599ba32d9bb0'
   }),
   'src/ecosystem-missions-v131.js': Object.freeze({
     previousSha256: 'f24312c116f25c4af841e258285e2e6c0e8dd672c905ca53a627f73a7899069e',
@@ -5630,13 +5662,21 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
     previousSha256: '0c317357d96ed9695092dca1d14c48752fb0addf8828b4d114cedd4265e7415e',
     currentSha256: '963ae9588b81a7e4b7f7f395e5ac56561d57499ee9624b41bac7eef9be676c09'
   }),
+  'src/hub-voyage-v188.js': Object.freeze({
+    previousSha256: '135ed84ada1c25a5619b343806696ce72dce398850d7f39d52034e5c6da1ea94',
+    currentSha256: '9c3d6976f1ae3baaa8917bbc81b455b0ea3a6641469bb29b3fa7564cd753e5e7'
+  }),
+  'src/i18n-auto-v185.js': Object.freeze({
+    previousSha256: '5912659aea008e2b4566d7ec890731c50043d1e8bae5263cb504f3f7e65c1591',
+    currentSha256: '2a3f0f4bd4053016a7fa3227d5ece95d2c81a963c64063d5c89cf1c276bc8740'
+  }),
   'src/mecha-missions-v131.js': Object.freeze({
     previousSha256: '9a380346b68d93c81f8d0daf9cf6177b1cfff46d699575d00dac2a9a16578bb9',
     currentSha256: '8aa8c582c86f0a6054f452336797c7a2d98d631a43943e25b8d6274519214b87'
   }),
   'src/mission-people-v188.js': Object.freeze({
     previousSha256: '2adf7d6601d1e45c7d150c80a36f3c6b3500785dcaee91b90104daa7ea377a16',
-    currentSha256: '0c15a4112c17b8cc4caa07383456691e5ec07f441b5b06409a1d62f9b63b4ca5'
+    currentSha256: '45807263fe39db3b1f138da62c1cfb3ca423ff1cba3f1d2b403e7e921b86eded'
   }),
   'src/player-work-outfits-v188.js': Object.freeze({
     previousSha256: '93d38165c998e73e9e52b4b31774acd1f6ca713357b0f2610a05d930d22b7e89',
@@ -5648,7 +5688,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52',
-    currentSha256: 'af4aac25ee899d24cceefe30b1679280b0be623dd0b4d03ee3fde92e1011cb6a'
+    currentSha256: '3e2773d4bddbfb75e73117861863b75e8acc9c8e77a0b6b84075e233b7c3b7bc'
   })
 });
 export function reviewedControlArch20270102(path, endpoint) {

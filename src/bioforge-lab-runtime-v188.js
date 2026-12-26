@@ -11,6 +11,7 @@
 //  - the lab presentation (bioforge-lab-render-v188.js).
 // The standby walk does not write a save. The post-purge exit checkpoints its
 // physical position and decontamination through the existing V81 save envelope.
+import { bioforgeLabCuesV188, playPurgeBurnV188 } from './bioforge-lab-sound-v188.js';
 import {
   BIOFORGE_ENTRY_MIST_SECONDS_V188, createBioforgeExitDeconV188, stepBioforgeExitDeconV188, isInsideBioforgeExitBoothV188,
   resolveBioforgeLabInteractionV188, getBioforgeTankDisplayV188, getBioforgeAdmissionBoardV188, getBioforgeLabZoneV188,
@@ -252,6 +253,9 @@ export function withBioforgeContainmentLabV188(Base) {
         if (this.bioforgeLabCaptionV188.remaining <= 0) this.bioforgeLabCaptionV188 = null;
       }
       if (this.bioforgeAmbulatoryV188 === 'egress') this.updateBioforgeEgressV188(dt);
+      const exitDecon = this.bioforgeExitDeconV188 || {}, heard = { stage: this.bioforgeTransferStageV80 || 0, mode: this.bioforgeAmbulatoryV188, active: Boolean(exitDecon.active), complete: Boolean(exitDecon.complete), interrupted: exitDecon.interrupted || 0 };
+      for (const cue of bioforgeLabCuesV188(this.bioforgeLabHeardV188, heard)) { if (cue === 'burn') playPurgeBurnV188(this.audio, BIOFORGE_PURGE_ANIMATION_SECONDS_V188); else this.audio?.cue?.(cue); }
+      this.bioforgeLabHeardV188 = heard;
       stepBioforgeLabAmbienceV188(this.bioforgeLabVfxV188, dt, this.buildBioforgeLabViewV188(), this.bioforgeLabRandomV188);
     }
 

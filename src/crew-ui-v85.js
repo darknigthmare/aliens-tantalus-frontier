@@ -1,6 +1,7 @@
 import { currentReactiveLineV188 } from './reactive-lines-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { crewTimeRecordV188 } from './ship-life-v188.js';
+import { crewSleepLineV188 } from './crew-sleep-lines-v188.js';
 import { act5CrewStatusV188 } from './story-act5-v188.js';
 import { APTITUDE_DEFINITIONS_V85, deriveRecruitIdentityV119, resolveCrewDefinitionV85 } from './crew-recruitment-v85.js';
 import { getPremiumPersonnelV119 } from './premium-personnel-v119.js';
@@ -27,6 +28,11 @@ export function buildCrewUiModelV85(save, catalog = []) {
   let sheetLanguage = 'fr'; try { sheetLanguage = currentLanguageV185(); } catch {}
   for (const member of members) member.timeRecordV188 = crewTimeRecordV188(save, member.id, sheetLanguage);
   for (const member of members) member.freeStatusV188 = act5CrewStatusV188(save, member.id, sheetLanguage)?.status || null; // spec 020: after the campaign
+  // V188 (spec 015 T027): what the days slept did to them, said with the answer on the watch.
+  for (const member of members) {
+    const conversation = member.conversationV120, line = conversation?.mode === 'service' && crewSleepLineV188(save, member.id, { synthetic: member.species === 'synthetic', language: sheetLanguage });
+    if (line && Array.isArray(conversation.topics)) member.conversationV120 = { ...conversation, topics: conversation.topics.map(topic => topic.id === 'readiness' ? { ...topic, answer: `${topic.answer} « ${line} »`, sleepV188: true } : topic) };
+  }
   // V188 (bible §53.6): the member's recent reaction is repeated in the mess debrief.
   for (const member of members) {
     const conversation = member.conversationV120, line = conversation?.mode === 'service'

@@ -1197,7 +1197,7 @@ const voyageUiV188 = createVoyageUiV188({
   showView: name => showView(name), hubEngine,
   arrivalExtras: settlement => settleJumpArrivalExtrasV188(settlement),
   // The « deck alert » wake is the hub's own crisis system: one hostile synthetic unit, wherever the hub routes it.
-  startWakeCrisis: candidate => { const crisis = createForcedHubCrisisV188(candidate, { kind: 'synthetic', force: true }); if (crisis && candidate.hub?.activeCrisis?.id === crisis.id) candidate.hub.activeCrisis.count = 1; return crisis; },
+  startWakeCrisis: candidate => { const crisis = createForcedHubCrisisV188(candidate, { kind: 'synthetic', force: true }); if (crisis && candidate.hub?.activeCrisis?.id === crisis.id) candidate.hub.activeCrisis.count = 1; if (crisis) audio.cue('alarm-quarantine'); return crisis; },
   plannedCampaign: worldId => { const campaign = CAMPAIGNS.find(entry => entry.id === saveSystem.data.strategy?.plannedCampaignId); return campaign?.worldId === worldId ? campaign : null; }
 });
 function currentOwnerV84() { return { profile: saveSystem.profile, epoch: profileEpochV78, timeline: saveSystem.data.createdAt }; }
@@ -1986,7 +1986,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...WORK_OUTFIT_PAIRS_V188, ...HIVE_CHAPTER_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([['APPARENCE', 'APPEARANCE'], ['ALERTE DE PONT · CONFINEMENT', 'DECK ALERT · CONTAINMENT'], ...[1, 2, 3, 4, 5].map(n => [`ALERTE · PONT ${n}`, `ALERT · DECK ${n}`]), ...Array.from({ length: 12 }, (_, i) => [`COÛT ACTIF UNITAIRE ${i + 1}/12`, `UNIT ACTIVE COST ${i + 1}/12`]), ...Array.from({ length: 12 }, (_, i) => [`MAX SIMULTANÉ ${i + 1}/12`, `MAX SIMULTANEOUS ${i + 1}/12`]), ['BUDGET ACTIF 12', 'ACTIVE BUDGET 12'], ['ACCESSIBLE À BORD', 'ON BOARD'], ['Le vaisseau et ses annexes : infirmerie, armurerie, serre, quartiers, ateliers et hangar.', 'The ship and her annexes: infirmary, armoury, greenhouse, quarters, workshops and hangar.'], ['Laboratoire de simulation à bord : choisissez une créature et son nombre, imprimez, combattez, purgez.', 'Shipboard simulation laboratory: pick a creature and its number, print, fight, purge.'], ['ARGOS // INITIALISATION', 'ARGOS // INITIALISING'], ['INDISPONIBLE', 'UNAVAILABLE'], ['JOUABLES', 'PLAYABLE'], ['Opération indisponible.', 'Operation unavailable.'], ['OPÉRATIONS', 'OPERATIONS'], ['USS TANTALUS // DOSSIERS SPÉCIAUX', 'USS TANTALUS // SPECIAL FILES'], ['Opérations spéciales', 'Special operations'], ['Missions hors campagne et services de bord. Une seule opération peut être engagée à la fois.', 'Missions outside the campaign and shipboard services. Only one operation can be under way at a time.'], ['SAUVEGARDE // ACCESSIBILITÉ', 'SAVE // ACCESSIBILITY'], ...PLAYER_BRIEF_PAIRS_V188, ...WORK_OUTFIT_PAIRS_V188, ...HIVE_CHAPTER_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: (id, options) => playStoryCinematicV188(id, options), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
@@ -3084,14 +3084,17 @@ function renderCampaigns() {
   renderOperationPlan();
 }
 
+// V188: the summaries of these two cards were a work order; the player reads what the place is.
+const SPECIAL_OPERATION_SUMMARY_V188 = Object.freeze([[/dix annexes physiques/u, 'Le vaisseau et ses annexes : infirmerie, armurerie, serre, quartiers, ateliers et hangar.'],
+  [/^Zone physique isolée/u, 'Laboratoire de simulation à bord : choisissez une créature et son nombre, imprimez, combattez, purgez.']]);
 function specialOperationStatusV67(operation) {
   if (operation.playable && operation.accessSurface === 'hub') {
-    return { label: operation.implementationStatus === 'effective' ? 'ACTIF DANS LE HUB' : 'PARTIEL · HUB JOUABLE', action: 'OUVRIR LE HUB', tone: operation.implementationStatus };
+    return { label: operation.implementationStatus === 'effective' ? 'ACTIF DANS LE HUB' : 'ACCESSIBLE À BORD', action: 'OUVRIR LE HUB', tone: operation.implementationStatus };
   }
   if (operation.implementationStatus === 'effective') return { label: 'JOUABLE', action: 'PLANIFIER', tone: 'effective' };
-  if (operation.implementationStatus === 'partial' && operation.playable) return { label: 'PARTIELLE · LOT JOUABLE', action: 'PLANIFIER LE LOT', tone: 'partial' };
-  if (operation.implementationStatus === 'partial') return { label: 'PARTIELLE', action: 'INTÉGRATION PARTIELLE', tone: 'partial' };
-  return { label: 'MANQUANTE', action: 'À PRODUIRE', tone: 'missing' };
+  if (operation.implementationStatus === 'partial' && operation.playable) return { label: 'JOUABLE', action: 'PLANIFIER', tone: 'partial' };
+  if (operation.implementationStatus === 'partial') return { label: 'INDISPONIBLE', action: 'INDISPONIBLE', tone: 'partial' };
+  return { label: 'INDISPONIBLE', action: 'INDISPONIBLE', tone: 'missing' };
 }
 
 function renderSpecialOperationsV67(term = '') {
@@ -3103,7 +3106,7 @@ function renderSpecialOperationsV67(term = '') {
     .filter((operation) => !term || JSON.stringify(operation).toLowerCase().includes(term))
     .slice()
     .sort((left, right) => left.productionOrder - right.productionOrder);
-  summary.innerHTML = `<span><b>${SPECIAL_OPERATION_COUNTS_V67.total}</b>OPÉRATIONS RECENSÉES</span><span><b>${SPECIAL_OPERATION_COUNTS_V67.playable}</b>LOTS JOUABLES</span><span><b>${SPECIAL_OPERATION_COUNTS_V67.partial}</b>PARTIELS</span><span><b>${SPECIAL_OPERATION_COUNTS_V67.missing}</b>MANQUANTS</span>`;
+  summary.innerHTML = `<span><b>${SPECIAL_OPERATION_COUNTS_V67.total}</b>OPÉRATIONS</span><span><b>${SPECIAL_OPERATION_COUNTS_V67.playable}</b>JOUABLES</span>`;
   list.innerHTML = operations.map((operation) => {
     const status = specialOperationStatusV67(operation);
     const campaign = operation.campaignId ? CAMPAIGNS.find((entry) => entry.id === operation.campaignId) : null;
@@ -3115,14 +3118,11 @@ function renderSpecialOperationsV67(term = '') {
     const hubSurface = operation.accessSurface === 'hub';
     const canPlan = operation.playable && (hubSurface || worldUnlocked) && !blockedByOperation;
     const action = active ? 'OPÉRATION ACTIVE' : planned ? 'PLANIFIÉE' : status.action;
-    const mechanics = operation.requiredMechanics.slice(0, 3).map((mechanic) => `<span>${escapeHtml(mechanic.replaceAll('-', ' '))}</span>`).join('');
     const unavailableReason = blockedByOperation ? 'Une autre opération est active.'
       : operation.playable && !hubSurface && !worldUnlocked ? 'Route verrouillée.'
-        : operation.implementationStatus === 'partial' ? 'Promesse recensée, intégration encore incomplète.'
-          : operation.implementationStatus === 'missing' ? 'Promesse recensée, runtime non produit.'
-            : '';
+        : operation.playable ? '' : 'Opération indisponible.';
     const actionAttribute = campaign ? `data-plan-campaign="${campaign.id}"` : hubSurface ? 'data-open-hub' : '';
-    return `<article class="special-operation-card ${status.tone} ${planned || active ? 'selected' : ''}" data-special-operation="${operation.id}"><header><span class="special-operation-order">ORDRE ${String(operation.productionOrder).padStart(2, '0')}</span><span class="special-operation-status ${status.tone}">${status.label}</span></header><p class="eyebrow">${escapeHtml(operation.kind === 'system' ? 'SYSTÈME' : 'MISSION')} · ${escapeHtml('REGISTRE TANTALUS')}</p><h3>${escapeHtml(operation.promisedTitle)}</h3><p>${escapeHtml(operation.promiseSummary)}</p><div class="mini-tags">${mechanics}</div><footer><span>${campaign ? escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier') : hubSurface ? 'USS TANTALUS · HUB PHYSIQUE' : 'REGISTRE DES OPÉRATIONS'}</span><button class="button compact" ${actionAttribute} ${canPlan ? '' : 'disabled'} title="${escapeHtml(unavailableReason)}">${action}</button></footer></article>`;
+    return `<article class="special-operation-card ${status.tone} ${planned || active ? 'selected' : ''}" data-special-operation="${operation.id}"><header><span class="special-operation-order">DOSSIER ${String(operation.productionOrder).padStart(2, '0')}</span><span class="special-operation-status ${status.tone}">${status.label}</span></header><p class="eyebrow">${escapeHtml(operation.kind === 'system' ? 'SYSTÈME' : 'MISSION')} · ${escapeHtml('REGISTRE TANTALUS')}</p><h3>${escapeHtml(operation.promisedTitle)}</h3><p>${escapeHtml(SPECIAL_OPERATION_SUMMARY_V188.find(([pattern]) => pattern.test(operation.promiseSummary))?.[1] || operation.promiseSummary)}</p><footer><span>${campaign ? escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier') : hubSurface ? 'USS TANTALUS' : 'REGISTRE DES OPÉRATIONS'}</span><button class="button compact" ${actionAttribute} ${canPlan ? '' : 'disabled'} title="${escapeHtml(unavailableReason)}">${action}</button></footer></article>`;
   }).join('') || '<p class="special-operation-empty">Aucune opération ne correspond à cette recherche.</p>';
 }
 
