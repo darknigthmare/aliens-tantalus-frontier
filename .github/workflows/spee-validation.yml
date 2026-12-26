@@ -19,5 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install the contact-sheet composer dependency
+        run: python3 -m pip install --break-system-packages pillow
       - name: Run SPEE tests
         run: node --test scripts/verify-spee-*.mjs
