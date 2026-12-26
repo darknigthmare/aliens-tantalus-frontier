@@ -25,7 +25,9 @@ const SOURCES = [
   ['medical-tunic', 'Tenue de soins', 'Medical tunic', 'Chemise de soins claire à col et pantalon vert d’eau ; le personnel médical, hors isolement.', 'Pale collared care shirt and sea-green trousers; medical staff, outside isolation.',
     { torso: ['torso-bishop-utility-v165', '#b4bcb6'], arms: ['arms-bishop-utility-v165', '#b4bcb6'], legs: ['legs-bishop-utility-v165', '#6f8f86', '#4a4e4e'] }],
   ['company-office', 'Tenue de bureau', 'Office wear', 'Chemise grise boutonnée et pantalon sombre ; administrateurs, juristes et cadres de la Compagnie.', 'Buttoned grey shirt and dark trousers; administrators, lawyers and Company executives.',
-    { torso: ['torso-bishop-utility-v165', '#6b6f78'], arms: ['arms-bishop-utility-v165', '#6b6f78'], legs: ['legs-bishop-utility-v165', '#2c2e35', '#1c1a1a'] }]
+    { torso: ['torso-bishop-utility-v165', '#6b6f78'], arms: ['arms-bishop-utility-v165', '#6b6f78'], legs: ['legs-bishop-utility-v165', '#2c2e35', '#1c1a1a'] }],
+  ['extreme-cold', 'Grand froid', 'Extreme cold', 'Veste matelassée blanc cassé, pantalon doublé et bottes, pour les glaces de Hiéron. Aucun effet protecteur.', 'Off-white quilted jacket, lined trousers and boots, for the ice of Hiéron. No protective effect.',
+    { torso: ['torso-rain-jacket-v165', '#b9bfc0'], arms: ['arms-rain-jacket-v165', '#b9bfc0'], legs: ['legs-andy-coveralls-v181', '#8f989b', '#3a3f42'], back: 'back-field-pack-v126' }]
 ];
 const items = [], presets = [], variants = {}, pairs = [];
 for (const [slug, name, nameEn, description, descriptionEn, pieces] of SOURCES) {

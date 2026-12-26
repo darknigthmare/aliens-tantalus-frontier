@@ -73,6 +73,7 @@ import { isAct5RaceCampaignV188, act5RaceCueV188 } from './act5-convoy-race-v188
 import { Act5AssetLoaderV188, watchAct5PictureV188 } from './act5-slots-v188.js';
 import { storyDossierV188 } from './story-dossier-v188.js';
 import { appendStoryDossierIllustrationV188 } from './story-dossier-illustrations-v188.js';
+import { withHubGuestsV188, hubGuestsAboardV188, hubGuestLineV188 } from './hub-guests-v188.js';
 import { withHubEcho8LockerV188, echo8LockerNotesV188 } from './hub-echo8-locker-v188.js';
 import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
@@ -423,7 +424,7 @@ const NativeHubGame = [
   withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
   withHubVoyageV188
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
-const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
+const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubGuestsV188(withHubEcho8LockerV188(NativeHubGame)))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
 const StationHubGameV188 = withCrewSheetHolesV188(withHubAmbienceV188(withHubAsphodeleV188(withPortVisitV188(HubGame))));
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
@@ -1044,6 +1045,7 @@ function showView(name) {
         catch (error) { console.warn('[interlude] reconcile', error); }
       }
       hubEngine.kesslerTagInLockerV188 = kesslerTagInLockerV188(saveSystem.data);
+      hubEngine.guestsAboardV188 = standaloneContext ? [] : hubGuestsAboardV188(saveSystem.data);
       hubEngine.kesslerBelongingsV188 = addedKesslerBelongingsV188(saveSystem.data); // MD-1 (d)
       // V188 spec 015: a confirmed jump or a mid-route wake is recalled when the player enters the ship.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); const voyageObjectiveV188 = voyageUiV188.hubObjective(); if (voyageObjectiveV188 && activeView !== 'hub') toast(voyageObjectiveV188); }
@@ -5583,6 +5585,11 @@ function handleHubAction(interaction) {
     if (kesslerTagPendingV188(saveSystem.data) && !standaloneContext && !creatorOwnerV84 && ownsTimelineV84(hubOwnerV84)) return openKesslerTagDialogV188(notes);
     toast(notes.map(note => note.text).join(' · '));
     return true;
+  }
+  if (interaction.action.startsWith('guest:')) {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'fr', line = hubGuestLineV188(interaction.action.slice(6), saveSystem.data.clock?.day, lang); if (!line) return;
+    hubEngine.pause(); if (!openContentSceneDialogV188({ language: lang, title: line.title, text: line.text, options: [{ id: 'close', label: lang === 'en' ? 'CLOSE' : 'FERMER' }], onChoose: () => null, onClose: () => { if (activeView === 'hub' && !activeHubStation) hubEngine.resume(); } })) hubEngine.resume();
+    return;
   }
   // V188 spec 015: navigation table, hypersleep pod, mid-route wake contact.
   if (interaction.action.startsWith('voyage:')) return voyageUiV188.handleHubAction(interaction);

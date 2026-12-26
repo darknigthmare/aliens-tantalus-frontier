@@ -8,6 +8,7 @@ import { drawPlacePieceFxV188 } from './place-vfx-v188.js';
 import { storyShelfFallV188 } from './story-vfx-v188.js';
 import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
+import { drawLedStoryPersonV188 } from './story-people-v188.js';
 import { carriedGroupV188, drawCarriedV188, drawEscortedV188 } from './escort-behaviour-v188.js';
 import { civilianHeadV188, drawPathogenSkinV188 } from './pathogen-art-v188.js';
 
@@ -448,6 +449,7 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
       if (group?.members.includes(f)) { if (f === group.members.find(person => seen(person.x))) drawCarriedV188(ctx, group, { feetY: p.groundAt(f.x), time }); continue; }
       if (actor === 'herd') herdAnimal(ctx, f.x, p.groundAt(f.x), f.row, f.facing || 1, f.moving ? time * 5 : 0);
       // The child is the slight, fair-haired drawing of the sheet, to a child's height.
+      else if (drawLedStoryPersonV188(ctx, m.spec.id, f, { feetY: p.groundAt(f.x), time })) continue;
       else drawEscortedV188(ctx, f, { feetY: p.groundAt(f.x), time, ...(actor === 'child' ? { row: 2, scale: .68 } : {}) });
     }
     const hunter = m.runtime.hunter;

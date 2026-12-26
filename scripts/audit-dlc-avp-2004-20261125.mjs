@@ -5576,15 +5576,59 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: 'cd70062e094fa282536972fb8113467f7d89ec27970a0064784dea3fcad7204e',
-    currentSha256: '194cb14836df4569f02d7229759198f7aece093d200c7a76ddceab9fadc2832b'
+    currentSha256: '5a21db3a5c4757a4dc796b545cdd8b4f4e4d0e75c6d559876224a7930bbdd7ed'
+  }),
+  'package.json': Object.freeze({
+    previousSha256: 'b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399',
+    currentSha256: 'f0b184f2ce8b9c1d7db34ce13137aef8557f973c3e5bf2ece37a7b25373775ba'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc',
-    currentSha256: '3ad750a5d93388f3e3e3378ca50e5d042380bd8a2cd555f778c6b3f7c3f54674'
+    currentSha256: '0e81ab609c5eb693665edcacfe7ea608d37d100b6da75bd522eabc04b77130e6'
+  }),
+  'scripts/verify-public-release-v86.mjs': Object.freeze({
+    previousSha256: '81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f',
+    currentSha256: '298357ae2d9485be1873a13e3bbc42f768a946be52036abb480f71a437bc4876'
+  }),
+  'scripts/verify-work-outfits-v188.mjs': Object.freeze({
+    previousSha256: '1069ab7f0f522e2af87b08ae6ae91c9753c7f144a495398fdef3804555299269',
+    currentSha256: 'fa08fe18bf0e98893e9b92ce8a99d7a6a89b28681e1c80644389a6ec23fc3790'
+  }),
+  'src/annex-art-v188.js': Object.freeze({
+    previousSha256: 'b674b86925eb74b4c320594131fa1edfaf906a1dc9203c737448fca467cf37e1',
+    currentSha256: '81b8ae1831402bfdc378bc820ce8035e5696cc2ae50e410ce02cf2e81f68c0ed'
+  }),
+  'src/app.js': Object.freeze({
+    previousSha256: 'f300e13629a91365f8cb305438a90ab1ed947e4c33c808774bf4b911f2f0473e',
+    currentSha256: 'b17d88e6d47bdc9a40414f07220014e85b0d49fa9ca1c9afdfef05746106d353'
+  }),
+  'src/cinema-plates-v188.js': Object.freeze({
+    previousSha256: '0c41f6afe6428646198c14b696122630346858887afe8263e39be659392b6df2',
+    currentSha256: '3160d08263ce1fc7b988ea13c55ccca3d3c5470c1263b070571496448b267ccc'
+  }),
+  'src/game-production-runtime.js': Object.freeze({
+    previousSha256: '992b96bc8b028353e2c78f893a8a17ee8d42dfc722d883ad75cff5f791206c8b',
+    currentSha256: '17fffe60591b96fb9c0303335d8b8c993c837dbd6fdf809ca7346f60ba2320aa'
+  }),
+  'src/hub-port-visit-v188.js': Object.freeze({
+    previousSha256: '0c317357d96ed9695092dca1d14c48752fb0addf8828b4d114cedd4265e7415e',
+    currentSha256: '963ae9588b81a7e4b7f7f395e5ac56561d57499ee9624b41bac7eef9be676c09'
+  }),
+  'src/mission-people-v188.js': Object.freeze({
+    previousSha256: '2adf7d6601d1e45c7d150c80a36f3c6b3500785dcaee91b90104daa7ea377a16',
+    currentSha256: 'bb7e98085dd91a190c0b54c9462f8cd37862ba28f44b744ed457a0ca182cf717'
+  }),
+  'src/player-work-outfits-v188.js': Object.freeze({
+    previousSha256: '93d38165c998e73e9e52b4b31774acd1f6ca713357b0f2610a05d930d22b7e89',
+    currentSha256: '58e2556a32dc78326db6b131718d6bf200a1d1ac359ec2b211a0175638762be9'
+  }),
+  'src/story-cinematics-v188.js': Object.freeze({
+    previousSha256: '0b4cb7e0f50627785110baafd9a1a8478c10c1a128b823d4e92744126130828f',
+    currentSha256: 'd64512d1a051bf612ddf80319565b5357f202bbaa08496480e80af8f9e34f56d'
   }),
   'sw.js': Object.freeze({
     previousSha256: 'a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52',
-    currentSha256: '2d5677f603b8017bf36142ad416e6b23092e4e78903cb639fac1a7d504e808ca'
+    currentSha256: 'c5ea52d6651b306a69bc449d677f4f98ab59382bb7fd3c6987b4fc64c112c417'
   })
 });
 export function reviewedControlArch20270102(path, endpoint) {

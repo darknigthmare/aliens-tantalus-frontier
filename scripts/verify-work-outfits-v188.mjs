@@ -10,7 +10,7 @@ import { PORT_RESIDENTS_V188 } from '../src/port-life-v188.js';
 import { ARCHIVE_PERSONAS_V188 } from '../src/archive-persona-looks-v188.js';
 
 test('every working outfit is complete, wearable, and survives a save', () => {
-  assert.equal(WORK_OUTFIT_PRESETS_V188.length, 9);
+  assert.equal(WORK_OUTFIT_PRESETS_V188.length, 10);
   assert.equal(new Set(PLAYER_APPEARANCE_ITEMS_V126.map(entry => entry.id)).size, PLAYER_APPEARANCE_ITEMS_V126.length);
   for (const preset of WORK_OUTFIT_PRESETS_V188) {
     const save = { player: {} }; equipPlayerAppearancePresetV129(save, { presetId: preset.id });

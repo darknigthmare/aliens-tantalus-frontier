@@ -355,7 +355,7 @@ export function annexBeatV188(save, language = 'fr', { fuel = null, days = null 
       if (arc.arc < 3 && arcSettled(def, state, arc) && unseen(`debrief-${arc.arc}`)) finals.push(out(def, 'scene', `debrief-${arc.arc}`, { title: fill(UI.debrief[lang], { title: arc.place[lang] }), text: def.debriefs[arc.arc][lang] }));
     }
     if (def.recruit && state.done.includes(def.recruit.after) && !state.passenger && (!def.recruit.needsRask || raskAlive(save)))
-      return out(def, 'passenger', 'passenger', { title: UI.passenger[lang], text: `${def.recruit.text[lang]}\n\n${ANNEX_PASSENGERS_V188[def.id].effect[lang]}.`, options: [{ id: 'aboard', label: UI.aboard[lang] }, { id: 'declined', label: UI.decline[lang] }] });
+      return out(def, 'passenger', 'passenger', { person: ANNEX_PASSENGERS_V188[def.id].name, title: UI.passenger[lang], text: `${def.recruit.text[lang]}\n\n${ANNEX_PASSENGERS_V188[def.id].effect[lang]}.`, options: [{ id: 'aboard', label: UI.aboard[lang] }, { id: 'declined', label: UI.decline[lang] }] });
     if (finals.length) return finals[0];
     if (!state.ending && state.done.includes(def.ending.after) && !def.ending.fromResult) {
       const evidence = annexEvidenceV188(save).count, refused = [];

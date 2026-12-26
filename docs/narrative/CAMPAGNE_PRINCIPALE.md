@@ -3489,20 +3489,20 @@ Ces missions réutilisent au maximum les décors de zone **[PRÉSENT]** (`ship-*
 
 | Créature | Statut |
 | --- | --- |
-| Reine récifale, lignée fouisseuse, lignée aérienne | [À CRÉER] (variantes de castes [PRÉSENT]) |
+| Reine récifale, lignée fouisseuse, lignée aérienne | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] ; la jeune reine récifale de *La seconde reine* la porte aussi |
 | Reine volante | Art local Broodstorm [PRÉSENT] ; atterrissage et autres rencontres [À CRÉER] |
 | Reine-Mère adulte | Art et huit poses du chapitre local [PRÉSENT] ; autres rencontres [À CRÉER] |
 | Gardes de la Reine-Mère | Présentation locale adaptée de l'atlas praetorian [PRÉSENT] ; aucune nouvelle attribution de caste |
 | Chœurs locaux de la Reine-Mère | Présentation originale des trois cibles [PRÉSENT] ; aucune attribution de caste |
 | Casting royal complet et Ruche-monde | [DETTE] |
 | Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [DETTE] |
-| Synthétique de maintenance industrielle (boss de Kéos) | [À CRÉER] |
+| Synthétique de maintenance industrielle (boss de Kéos) | [EXISTANT] V188 : « Le contremaître », mission 2.5, grande taille, carénage de chantier jaune et noir [PROPOSÉ] |
 | Faune de Pangaea, castes Sauria, Porte-Ruche Colosse | [DETTE] |
-| Ingénieur | [À CRÉER] |
-| Patients transformés du *Clémence* | [À CRÉER] (base néomorphe [PRÉSENT]) |
-| Broods blindés de Khepri | [À CRÉER] (base fonderie [PRÉSENT]) |
+| Ingénieur | [EXISTANT] V188 : le Bâtisseur éveillé, dessiné et animé (`src/annex-art-v188.js`) |
+| Patients transformés du *Clémence* | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] : lambeaux de blouse, taches noires |
+| Broods blindés de Khepri | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] : plaques d’acier rivées |
 | Loaders Z-110, Reine de siège Morrigan, armure-reine, TALOS, Titan | [DETTE] |
-| Reine du dépôt (poursuite, Acte V) | [À CRÉER] |
+| Reine du dépôt (poursuite, Acte V) | [EXISTANT] V188 : poursuite jouable, planche de combat de la Reine (`src/act5-race-art-v188.js`) |
 
 ### 37.3 Mécaniques à créer
 
@@ -3558,13 +3558,13 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Groupe | Personnages | Nombre | Lot par personnage | Statut |
 | --- | --- | --- | --- | --- |
 | Équipage du Tantalus | 16 membres | 16 | Planches de déplacement et de mission **présentes** ; **poses de dialogue assises / au poste** et **poses blessées** pour les quêtes | Partiel |
-| Recrues | Mara Voss, Nadia Bensaïd, Jonas Reed, Jun Seo | 4 | Lot complet | [À CRÉER] |
-| Campagne principale | Adèle Sarrazin, Tomas Wren, Lucia Ferro, Halloran, Grue, Kessler, Ivarsson, I. Voss | 8 | Lot complet (Kessler, Ivarsson, Voss : portrait + enregistrement seulement) | [À CRÉER] |
-| Campagnes annexes | Navarre, Rask, Oyelaran, Viret, Szabo, Moreau, Asch, chercheur d'Ombelle | 8 | Lot complet | [À CRÉER] |
-| Archives MIRE | Okonedo, Varga, Akintola, Brennan, Ferreira, technicien du Nostromo | 6 | Lot complet (rôles joués : planches de combat, interaction et outils comme Echo-9) | [À CRÉER] |
-| Missions par planète | Juges et avocats de l'ICC, équipe militaire de Fiorina, équipe de relevé de LV-1201, équipe Hyperdyne | 4 groupes | PNJ de décor | [À CRÉER] |
-| Génériques | Colons (hommes, femmes, âgés, enfants), ouvriers, mineurs, pêcheurs, scientifiques, détenus, opérateurs de raffinerie, récupérateurs Crucible, techniciens de station, patients, colons en hypersommeil | ≥ 14 silhouettes | PNJ de décor, variantes de couleur | [À CRÉER] |
-| Synthétiques originaux | Synthétique d'accueil de Kéos, vieux synthétique, synthétique de maintenance industrielle (boss) | 3 | Lot ennemi ou PNJ | [À CRÉER] |
+| Recrues | Mara Voss, Nadia Bensaïd, Jonas Reed, Jun Seo | 4 | Lot complet | [EXISTANT] V188 : visage, corps et vues tournées à partir des pièces du jeu (`src/story-people-v188.js`, `src/figure-turn-v188.js`) ; apparences [PROPOSÉ] |
+| Campagne principale | Adèle Sarrazin, Tomas Wren, Lucia Ferro, Halloran, Grue, Kessler, Ivarsson, I. Voss | 8 | Lot complet (Kessler, Ivarsson, Voss : portrait + enregistrement seulement) | [EXISTANT] V188 : visage, corps et vues tournées à partir des pièces du jeu (`src/story-people-v188.js`, `src/figure-turn-v188.js`) ; apparences [PROPOSÉ] ; Grue garde sa planche |
+| Campagnes annexes | Navarre, Rask, Oyelaran, Viret, Szabo, Moreau, Asch, chercheur d'Ombelle | 8 | Lot complet | [EXISTANT] V188 : visage, corps et vues tournées à partir des pièces du jeu (`src/story-people-v188.js`, `src/figure-turn-v188.js`) ; apparences [PROPOSÉ] |
+| Archives MIRE | Okonedo, Varga, Akintola, Brennan, Ferreira, technicien du Nostromo | 6 | Lot complet (rôles joués : planches de combat, interaction et outils comme Echo-9) | [EXISTANT] V188 (`src/archive-persona-looks-v188.js`) |
+| Missions par planète | Juges et avocats de l'ICC, équipe militaire de Fiorina, équipe de relevé de LV-1201, équipe Hyperdyne | 4 groupes | PNJ de décor | [EXISTANT] V188 (`src/mission-people-v188.js`) : tenues réemployées |
+| Génériques | Colons (hommes, femmes, âgés, enfants), ouvriers, mineurs, pêcheurs, scientifiques, détenus, opérateurs de raffinerie, récupérateurs Crucible, techniciens de station, patients, colons en hypersommeil | ≥ 14 silhouettes | PNJ de décor, variantes de couleur | [EXISTANT] V188 : habitants et groupes de mission ayant chacun leur visage ; enfants et personnes âgées en nombre réduit |
+| Synthétiques originaux | Synthétique d'accueil de Kéos, vieux synthétique, synthétique de maintenance industrielle (boss) | 3 | Lot ennemi ou PNJ | [PARTIEL] V188 : contremaître distinct ; accueil et vieux synthétique sur la planche Seegson |
 | IA | CASSIUS (interface, pas de corps) | 1 | Interface animée | [PARTIEL] V188 : terminal du pont de contrôle (`cassius-terminal-v188.js`, 2026-12-23) : état, secteurs, archives, parole ; trois comportements selon la décision de S2. Voix enregistrée absente. |
 
 **Total : 30 personnages nommés (dont une IA), 4 groupes de PNJ de mission et au moins 14 silhouettes génériques à créer, plus des poses supplémentaires pour l'équipage.**
@@ -3573,10 +3573,10 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Élément | Statut | Base existante |
 | --- | --- | --- |
-| Lignée récifale (drone, lurker) | Variante [À CRÉER] | `ceto-reef-predator`, `reef-spitter`, `reef-stalker` |
-| Reine récifale | [À CRÉER] | `xenomorph-queen-*` |
-| Lignée fouisseuse | Variante [À CRÉER] | `xenomorph-crusher`, `xenomorph-burster` |
-| Lignée aérienne (planeurs) | [À CRÉER] | — |
+| Lignée récifale (drone, lurker) | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `ceto-reef-predator`, `reef-spitter`, `reef-stalker` |
+| Reine récifale | [EXISTANT] V188 : reine de profil du jeu, teinte et nageoire de sa lignée ; chapitre Abysse Noir avec son art propre | `xenomorph-queen-*` |
+| Lignée fouisseuse | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `xenomorph-crusher`, `xenomorph-burster` |
+| Lignée aérienne (planeurs) | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] : membranes entre bras et hanches | — |
 | Reine volante | Art local Broodstorm [PRÉSENT] ; autres rencontres [À CRÉER] | Trois planches de quatre poses ; §56.17 |
 | Reine-Mère adulte | Art local [PRÉSENT] ; autres rencontres [À CRÉER] | Deux planches de corps, quatre bras composés ; §56.18 |
 | Gardes de la Reine-Mère | Présentation locale adaptée [PRÉSENT] | Atlas praetorian existant, seize cellules, six gardes initiaux et douze renforts possibles ; §56.19 |
@@ -3584,16 +3584,16 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Casting royal complet et Ruche-monde | [DETTE] | Les trois objets locaux illustrés ne définissent pas les trois castes reliées ni le casting étendu de TR-0 |
 | Jeri, SAINT, Éloïse, HUSH-6, Chasseur de Mères | [DETTE] | — |
 | Faune de Pangaea, castes Sauria, Porte-Ruche Colosse | [DETTE] | `wild-boar-host` (principe d'hôte animal) |
-| Ingénieur (le Dormeur) | [À CRÉER] | — |
-| Patients transformés du *Clémence* | Variante [À CRÉER] | `neomorph-locomotion-sheet`, `pathogen-mimic` |
-| Broods blindés de Khepri | Variante [À CRÉER] | `foundry-crusher`, `foundry-drone` |
+| Ingénieur (le Dormeur) | [EXISTANT] V188 (`src/annex-art-v188.js`) | — |
+| Patients transformés du *Clémence* | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `neomorph-locomotion-sheet`, `pathogen-mimic` |
+| Broods blindés de Khepri | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `foundry-crusher`, `foundry-drone` |
 | Loaders Z-110, Reine de siège Morrigan | [DETTE] | `combat-power-loader`, `siege-royal` |
 | Armure-reine A.T.A.X.-Q | [DETTE] | `atarax-controller`, outil `ripper-xenoarmor` |
 | TALOS, Titan | [DETTE] | — |
-| Reine du dépôt (poursuite, Acte V) | [À CRÉER] | `xenomorph-queen-*` |
-| Récupérateurs Crucible armés | Variante [À CRÉER] | `colonial-raider`, `pale-crucible-hunter` |
-| Équipes de sécurité Hyperdyne | [À CRÉER] | `weyland-yutani-commando` (gabarit) |
-| Vermine de Fiorina | Variante [À CRÉER] | `tantalus-tunnel-vermin` |
+| Reine du dépôt (poursuite, Acte V) | [EXISTANT] V188 (`src/act5-race-art-v188.js`) | `xenomorph-queen-*` |
+| Récupérateurs Crucible armés | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `colonial-raider`, `pale-crucible-hunter` |
+| Équipes de sécurité Hyperdyne | [EXISTANT] V188 : synthétiques de combat aux couleurs Hyperdyne sur Murmure, LV-895 et Kéos ; aucune garde humaine distincte | `weyland-yutani-commando` (gabarit) |
+| Vermine de Fiorina | [EXISTANT] V188 (2026-12-26) : variante portée par les créatures de ses missions (`src/lineage-looks-v188.js`), sans image nouvelle ; formes et teintes [PROPOSÉ] | `tantalus-tunnel-vermin` |
 
 **Animations ennemies transverses à créer :** sortie de berceau ou de conteneur, sortie du sol, piqué aérien, nage, sortie de cuve, transformation humaine, capture (créature entravée), réveil d'Ingénieur, synthétique qui se décroche d'une chaîne, synthétique immobile qui tourne la tête.
 
@@ -3604,19 +3604,19 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | M577 | Acte III, Acte V, missions | [PRÉSENT] |
 | Cheyenne | Insertion, Echo Basin, Broodstorm | [PRÉSENT] ; modulaire [DETTE] |
 | Scaphandre HADAL, sous-marin MANTA-6 | Chapitre local Abysse Noir ; arc Nacre-7 proposé | Tenue HADAL modulaire et coque statique MANTA-6 [PRÉSENT] (V188, 17 novembre 2026) ; cycle de nage et animations supplémentaires [DETTE] (`dedicated-hadal-manta-art`) |
-| USS Tantalus, vue extérieure | Cinématiques, carte galactique | [À CRÉER] (aucun fichier trouvé ; `tantalus-command-skiff` est une navette) |
-| Station Asphodèle, vue extérieure et anneau | Cinématiques, hub | [À CRÉER] |
-| Vaisseau de Grue (Crucible) | Asphodèle, Tyndare | [À CRÉER] |
-| Vaisseau de récupération W-Y (Rask, Halloran) | Campagnes 1 et 5 | [À CRÉER] (base possible : `weyland-yutani-executive-shuttle`) |
-| Vaisseau-hôpital *Clémence* | Campagne 4 | [À CRÉER] |
-| Transport colonial *Bonne-Espérance* | Campagne 5 | [À CRÉER] |
-| Vaisseau en croissant des Ingénieurs | Campagne 3 | [À CRÉER] |
-| Navette de l'expédition Viret | Campagne 3 | [À CRÉER] |
-| Satellites de quarantaine (Orphée) | Campagne 4 | [À CRÉER] |
+| USS Tantalus, vue extérieure | Cinématiques, carte galactique | [EXISTANT] V188 : vue extérieure des cinématiques et de l’arrimage |
+| Station Asphodèle, vue extérieure et anneau | Cinématiques, hub | [EXISTANT] V188 : vue extérieure des cinématiques et de l’arrimage |
+| Vaisseau de Grue (Crucible) | Asphodèle, Tyndare | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
+| Vaisseau de récupération W-Y (Rask, Halloran) | Campagnes 1 et 5 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ], au-dessus du dépôt dans *L’atterrissage* |
+| Vaisseau-hôpital *Clémence* | Campagne 4 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
+| Transport colonial *Bonne-Espérance* | Campagne 5 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
+| Vaisseau en croissant des Ingénieurs | Campagne 3 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] ; croissant d’*Alien* (1979), adaptation |
+| Navette de l'expédition Viret | Campagne 3 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ], troisième transport du film *Livré au client* |
+| Satellites de quarantaine (Orphée) | Campagne 4 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
 | Transport Kappa | Acte IV | Présent dans le code de Cocon noir ; art dédié à vérifier |
-| Navette civile qui explose | Campagne 4 | [À CRÉER] (base : `rt01-group-transport`) |
-| Canots de Nacre-7 | Campagne 1 | [À CRÉER] (base : `reef-hydrofoil`, `ceto-patrol-boat`) |
-| Rame de métro | New Albion | [À CRÉER] (base : `maglev-personnel-car`) |
+| Navette civile qui explose | Campagne 4 | [EXISTANT] V188 (2026-12-26) : coque composée d’images du jeu (`src/space-hulls-v188.js`) ; forme [PROPOSÉ] |
+| Canots de Nacre-7 | Campagne 1 | [EXISTANT] V188 : hydroptère du jeu, dans le film du quai noyé |
+| Rame de métro | New Albion | [EXISTANT] V188 (`src/annex-art-v188.js`, pièce `train`) |
 | Moissonneuse | Capua VII | [À CRÉER] (base : `daihotai-tractor`) |
 | Chargeurs Atlas, Vulcain, Cerbère, Méduse ; TALOS | Campagne 5 | [DETTE] |
 | Caravane minière | Campagne 2 | [PRÉSENT] (`crucible-caravan-crawler`) |
@@ -3625,17 +3625,17 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Élément | Utilisé dans | Statut |
 | --- | --- | --- |
-| Arme anti-Reine (récompense de la campagne 1) | Campagne 1 | [À CRÉER] |
-| Outil de commande d'arrêt synthétique | Campagne 2 | [À CRÉER] (base : `neuro-link-disruptor`, `signal-jammer`) |
-| Traitement d'exposition (consommable) | Campagne 4 | [À CRÉER] |
-| Masques et filtres améliorés | Campagne 4 | Base [PRÉSENT] (`rebreather`, `hazmat-suit`) ; versions améliorées [À CRÉER] |
-| Scaphandre froid extrême | Campagne 3 | Base [PRÉSENT] (`pressure-suit`) ; variante [À CRÉER] |
-| Scanner de contamination | Campagne 3 et 4 | [PRÉSENT] (`pathogen-scanner`) ; mécanique [À CRÉER] |
-| Perche de capture | Interlude, campagnes 1 et 3 | [PRÉSENT] (`catch-pole`) ; mécanique [À CRÉER] |
-| Capteurs sismiques | Campagne 1 | [PRÉSENT] (`seismic-surveyor`) ; mécanique [À CRÉER] |
+| Arme anti-Reine (récompense de la campagne 1) | Campagne 1 | [EXISTANT] V188 : munitions anti-Reine, récompense de la campagne 1 |
+| Outil de commande d'arrêt synthétique | Campagne 2 | [EXISTANT] V188 : commande d’arrêt des missions du Chœur |
+| Traitement d'exposition (consommable) | Campagne 4 | [EXISTANT] V188 : cinq doses au plus, utilisables en mission |
+| Masques et filtres améliorés | Campagne 4 | [EXISTANT] V188 : les filtres du *Clémence* ralentissent l’exposition ; l’aspect du masque ne change pas |
+| Scaphandre froid extrême | Campagne 3 | [PARTIEL] V188 : tenue « Grand froid » portable (aucun effet) ; le froid de Hiéron se gère aux chauffages |
+| Scanner de contamination | Campagne 3 et 4 | [EXISTANT] V188 (`src/field-equipment-v188.js`) |
+| Perche de capture | Interlude, campagnes 1 et 3 | [EXISTANT] V188 (`src/field-equipment-v188.js`) |
+| Capteurs sismiques | Campagne 1 | [EXISTANT] V188 (`src/field-equipment-v188.js`) |
 | Outils de fonderie (archive 005) | MIRE | [À CRÉER] (creuset, crochet, torche) |
 | Armes improvisées des civils | Colonie, MIRE | [À CRÉER] (outils, fusées de détresse) |
-| Fusées éclairantes | C5, missions de nuit | [À CRÉER] |
+| Fusées éclairantes | C5, missions de nuit | [EXISTANT] V188 (`src/flares-v188.js`) |
 | Armes Hyperdyne | Campagne 2, LV-895 | [À CRÉER] (base : catalogue d'armes existant) |
 
 **Arsenal (spec 014, 22 novembre 2026).** Le catalogue garde ses 178 armes et en ajoute trois sans plaque native, donc non achetables : le fusil à pompe de Hicks (*Aliens*, 1986 ; identification Ithaca 37 par l'IMFDB, source secondaire), le fusil à pompe et le lance-flammes de Sevastopol (*Alien: Isolation*, classes nommées par le manuel Feral) — silhouettes Canvas provisoires [À CRÉER : plaques]. Alimentations raccordées au jeu pour les armes des marines : tube et pompe (M37A2, fusils ajoutés), barillet (.357), bande (M56), réservoir (M240, lance-flammes de Sevastopol), une roquette par tube (M6B, M83, M5). Seul le M41A garde un chargeur physique (preuve V193) ; aucun autre chargeur n'est inventé. Capacités, cadences et temps : réglages du projet [PROPOSÉ]. Animations natives de pompe, barillet, bande et réservoir, sons propres et plaques : [À CRÉER]. Inventaire complet : `docs/development/ARSENAL_COMPLETION_V188.md`. Aucune arme n'est déclarée fidèle « 1:1 ».
@@ -3667,10 +3667,10 @@ Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` comp
 
 | Famille | Exemples | Nombre approximatif | Statut |
 | --- | --- | --- | --- |
-| Biologie de la ruche | Berceaux réfrigérés QZ17 (fermé, ouvert de l'intérieur), œufs-coraux, nids de falaise, cocons humains avec badges, résine murale | 12 | [À CRÉER] / cocons [DETTE] |
+| Biologie de la ruche | Berceaux réfrigérés QZ17 (fermé, ouvert de l'intérieur), œufs-coraux, nids de falaise, cocons humains avec badges, résine murale | 12 | [EXISTANT] V188 : images du jeu réemployées (`src/level-slot-pictures-v188.js`) |
 | Fret et preuves | Conteneurs scellés (états), écran de manifeste, registres, PDA, plaques d'identité | 10 | Partiel (collectables V68 [CODE]) |
 | Colonie | Lits d'infirmerie, poste de triage, table de reconstruction, autel du culte, barricades, panneaux de quartier | 15 | [À CRÉER] |
-| Chantiers de reconstruction | 7 chantiers × 3 niveaux | 21 états | [À CRÉER] |
+| Chantiers de reconstruction | 7 chantiers × 3 niveaux | 21 états | [EXISTANT] V188 : les niveaux 1 à 3 changent les bâtiments du plan au sol (`src/port-plan-art-v188.js`) |
 | Station | Noyau de CASSIUS, consoles Seegson, baies hydroponiques, mémorial, quais d'arrimage, barricades d'Echo-8 | 14 | [EXISTANT] V188 (`assets/asphodele/v188`, `station-level-art-v188.js`) |
 | Usine de synthétiques | Chaînes de montage, cuves de liquide synthétique, baies de serveurs, têtes et membres | 10 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
 | Ingénieurs | Ampoules (intactes, fendues, brisées), siège du pilote, fresques (6 panneaux minimum), caisson de stase, monolithe | 14 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
@@ -3712,7 +3712,7 @@ Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocon
 | Poses assises et au poste (équipage) | Quêtes du Tantalus | [PARTIEL] V188 : équipage assis au mess pendant le repas, parfois en passerelle, briefing et CIC (`hub-seated-crew-v188.js`) ; au poste, images de travail existantes. Équipiers armés et Inez Harlow debout. Durées [PROPOSÉ] |
 | Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [PARTIEL] V188 : au hub, l'interlocuteur se tourne, ouvre la main ou pointe la console ou la table de la salle (cinq personnages) ; en cinématique, Tamsin Velez, Asha Mbaye et DAVID-8R font leur geste quand ils parlent dans le prologue et le port, durée [PROPOSÉ] ; les autres n'ont pas de pose de parole |
 | Civils escortés : suivre, s'arrêter, paniquer | Colonie, MIRE | [EXISTANT] V188 : marche à pieds posés, accroupis quand un ennemi approche ou qu'on tire, puis reprise plus rapide ; peur plafonnée, règle de réussite inchangée (`civilian-rig-v188.js`, `escort-behaviour-v188.js`). Seuils et durées [PROPOSÉ] |
-| Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [PARTIEL] V188 : déplacement fait, silhouettes de profil ; planches de face et de dos [À CRÉER] |
+| Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [PARTIEL] V188 : V3 : personnages tournés selon huit directions (`src/figure-turn-v188.js`). V2 garde le profil, comme les jeux d’arcade à bande de sol qui lui servent de modèle |
 
 ### 38.11 VFX — manques
 
@@ -3774,7 +3774,7 @@ Tests : `scripts/verify-crew-painted-v188.mjs`, `scripts/verify-squad-motion-rig
 | État de campagne `storyCampaign` (drapeaux `story-*`, dossier QZ17) | [EXISTANT] V188 (`story-campaign-v188.js`, `story-dossier-v188.js`) |
 | Gestion de colonie (chantiers, population, paliers, événements) | [EXISTANT] V188 (`colony-reconstruction-v188.js`, `colony-life-v188.js`) |
 | Second hub Asphodèle (navigation, modules, PNJ) | [EXISTANT] V188 (`asphodele-hub-v188.js`) ; art partiel |
-| Vue plan au sol 2.5D (§40) | [PARTIEL] V188 : V3 de Port-Méridien (spec 026) ; V2 [À CRÉER] |
+| Vue plan au sol 2.5D (§40) | [PARTIEL] V188 : V3 de Port-Méridien (spec 026) et V2 au hub et dans les cales ; plan général d’Asphodèle [À CRÉER] |
 | Voyage galactique avec temps et carburant | [EXISTANT] V188 (`galaxy-travel-v188.js`, `voyage-v188.js`) |
 | Archives MIRE en sauvegarde isolée, protocoles | [EXISTANT] V188 (`world-archive-v188.js`, `mire-protocols-v188.js`) |
 | Gravité faible, apesanteur | [EXISTANT] V188 : gravité faible dans 11 missions, apesanteur totale dans trois ; valeurs [PROPOSÉ] |
@@ -3821,7 +3821,7 @@ Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 81 bruitages de synth�
 | Jauge de contamination, résultat de test biologique | [EXISTANT] V188 (missions de *Fièvre noire*) |
 | Audience de l'ICC | [EXISTANT] V188 : *L'audience* (`active-gateway-1`, choix des pièces et réponses) et audience sans tir avec Halloran ; juges et avocats à dessiner en propre |
 | Isolement des synthétiques du bord | [EXISTANT] V188 |
-| Portraits de dialogue des nouveaux personnages | [À CRÉER] (système [CODE], `npc-dialogue-portraits-v168.js`) |
+| Portraits de dialogue des nouveaux personnages | [EXISTANT] V188 : buste tiré de la silhouette de chacun (`src/story-people-v188.js`) |
 
 ### 38.15 Cinématiques — manques
 
@@ -3961,7 +3961,7 @@ Reprises du contrat du homeworld de Yautja, adaptées à ce moteur Canvas 2D :
 | Routines des PNJ sur grille au sol | [EXISTANT] V188 (A* huit directions) |
 | Caméra V3 avec défilement en deux axes | [EXISTANT] V188 |
 | Transitions de porte V1 ↔ V2/V3 | V1 ↔ V3 : [EXISTANT] V188 (quai ↔ colonie) ; V1 ↔ V2 : [EXISTANT] V188 (portes du hub et sas des cales, sur le rail) |
-| Planches 8 directions pour le joueur et chaque PNJ présent en V2/V3 | [À CRÉER] |
+| Planches 8 directions pour le joueur et chaque PNJ présent en V2/V3 | V3 : [EXISTANT] V188 (`src/figure-turn-v188.js`). V2 : profil conservé par choix, sur le modèle d’arcade déclaré au §40.2 |
 | Tests : empreintes sans chevauchement, chemins vers chaque porte et poste, aller-retour, reprise (sur le modèle de `audit-homeworld-geometry-v64.mjs` du dépôt Yautja) | V3 : [EXISTANT] V188 (`verify-port-plan-v188.mjs`) |
 
 ---
@@ -5927,3 +5927,12 @@ Vérifications : `scripts/verify-franchise-figures-v188.mjs`, `scripts/verify-we
 **[EXISTANT] V188.** Les personnages modulaires suivent des proportions d'adulte, mesurées sur la taille dessinée : bras, avant-bras, cuisses et tibias (`player-human-proportions-v160.js`, `human-motion-v136.js`). Chaque morceau de membre est dessiné selon son axe mesuré sur l'image (`player-limb-axes-v188.js`), les bottes à plat dans le bon sens. Debout, un pied est légèrement devant l'autre et les mains tombent entre hanche et genou. Le cou relie la tête au col. Sous les armures des Marines, la manche sort devant le plastron et l'épaulière la recouvre. Chaque type d'arme a sa tenue, dégagée de la poitrine ; visant le sol au pistolet, le bras reste devant les genoux ; un arc se tient par la poignée.
 Le harnais du smartgun part de la ceinture et rejoint le dessous de l'arme. Angles et écarts [PROPOSÉ].
 Vérification : `scripts/verify-body-posture-v188.mjs`.
+
+### 56.33 Personnages, vaisseaux et lignées : fin des emprunts génériques (2026-12-26) — [PARTIEL] V188
+
+- **Personnages.** Quinze personnages de l'histoire ont un visage et un corps à eux, visibles dans les films, les dialogues, les missions et le port. Neuf d'entre eux se rencontrent à bord du *Tantalus* selon l'avancement (`src/hub-guests-v188.js`).
+- **Vues tournées.** Sur le plan au sol, le joueur et les habitants se montrent de face, de dos et de trois quarts. Ces vues sont déduites des pièces de profil ; ce ne sont pas des planches peintes.
+- **Vaisseaux.** Douze coques composées d'images du jeu. L'insertion montre le bon lieu (vide, atmosphère, mer, désert) et la navette s'aligne sur le collier d'arrimage.
+- **Lignées.** Récifale, fouisseuse, aérienne, Reine-Mère, broods de Khepri, patients du *Clémence*, récupérateurs du Crucible, synthétiques Hyperdyne, contremaître de Kéos et vermine de Fiorina ont un aspect propre. Comportement, points de vie et zones touchées ne changent pas.
+- **Documenté :** une créature prend des traits de son hôte (*Alien 3*, 1992). **[PROPOSÉ] :** toutes les lignées, leurs formes et leurs teintes, les visages et les coques.
+- **Reste à faire :** images propres aux lieux inventés, plaques natives d'armes, voix enregistrées, relecture anglaise par une personne de langue maternelle, essais sur téléphone.

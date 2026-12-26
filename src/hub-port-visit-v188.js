@@ -1,6 +1,7 @@
 // V188 spec 020 — the visit to Port-Méridien (bible §43.3). Outermost hub layer: it replays the finished quay
 // of `hub-port-meridien-v90.js` (same floor, props, colliders, shop) with the hour of the ship's clock and the
 // inhabitants of `port-life-v188.js`. The quay's own mission state is neither read nor written, nothing is saved.
+import { figureViewV188, drawTurnedFigureV188 } from './figure-turn-v188.js';
 import { residentFrameV188 } from './port-resident-looks-v188.js';
 import { HubGame as PlayerRenderer } from './hub-game.js';
 import { HubGame as PhysicalHub } from './hub-v71-runtime.js';
@@ -104,7 +105,7 @@ export function withPortVisitV188(Base) {
     stepPortPlanV188(delta) {
       const dt = Math.max(0, Math.min(.1, Number(delta) || 0)), plan = this.portPlanV188, held = this.keys, on = (...codes) => codes.some(code => held.has(code));
       this.animationTime += dt; const dx = Number(on('KeyD', 'ArrowRight')) - Number(on('KeyA', 'ArrowLeft')), dy = Number(on('KeyS', 'ArrowDown')) - Number(on('KeyW', 'ArrowUp')), run = on('ShiftLeft', 'ShiftRight');
-      const next = stepPortWalkerV188(plan.marine, { dx, dy, run }, dt, plan.blocks), speed = dt ? next.walked / dt : 0; Object.assign(plan.marine, { x: next.x, y: next.y, moving: speed > .3 }); if (dx) plan.marine.facing = dx;
+      const next = stepPortWalkerV188(plan.marine, { dx, dy, run }, dt, plan.blocks), speed = dt ? next.walked / dt : 0; Object.assign(plan.marine, { x: next.x, y: next.y, moving: speed > .3 }); if (dx) plan.marine.facing = dx; plan.marine.view = figureViewV188(dx, dy, plan.marine.view); if (plan.marine.moving) plan.marine.phase = (plan.marine.phase || 0) + next.walked * 4.2;
       // The figure's own stride follows the metres walked, whatever the direction.
       const facing = plan.marine.facing; Object.assign(this.player, { facing, vx: plan.marine.moving ? facing * speed * 270 / PORT_PLAN_SPEED_V188.walk : 0, vy: 0, grounded: true, climbing: false, crouching: false }); this.player.x += facing * next.walked * 51;
       stepPortPlanCrowdV188(plan.crowd, dt, plan.marine); this.emitStatus();
@@ -165,7 +166,7 @@ export function withPortVisitV188(Base) {
       const camera = plan.camera = { x: Math.round(Math.max(0, Math.min(w - 1280, at.x - 640))), y: Math.round(Math.max(0, Math.min(h - 720 + 60, at.y - 390))) };
       ctx.save(); ctx.clearRect(0, 0, 1280, 720); ctx.fillStyle = '#0a0d0e'; ctx.fillRect(0, 0, 1280, 720);
       const figure = (px, py, draw) => { ctx.save(); ctx.translate(px, py); ctx.scale(PLAN_FIGURE, PLAN_FIGURE); draw(); ctx.restore(); };
-      const actors = [...plan.crowd.map(actor => ({ x: actor.x, y: actor.y, draw: (c, px, py) => figure(px, py, () => this.drawPortFigureV188(c, actor, 0, 0)) })), { x: plan.marine.x, y: plan.marine.y, draw: (c, px, py) => figure(px, py, () => { c.translate(-(this.player.x + this.player.w / 2), -(this.player.y + this.player.h)); PlayerRenderer.prototype.drawPlayer.call(this, c); }) }];
+      const actors = [...plan.crowd.map(actor => ({ x: actor.x, y: actor.y, draw: (c, px, py) => figure(px, py, () => { if (!this.drawPortTurnedV188(c, actor)) this.drawPortFigureV188(c, actor, 0, 0); }) })), { x: plan.marine.x, y: plan.marine.y, draw: (c, px, py) => figure(px, py, () => { if (!this.drawPortMarineTurnedV188(c, plan.marine)) this.drawPortMarineProfileV188(c); }) }];
       drawPortPlanV188(ctx, plan, { camera, light, time, reduced, marine: plan.marine, actors });
       drawPortPlanLightV188(ctx, plan, { camera, light, marine: plan.marine, carriers: plan.crowd.filter(actor => actor.lamp).map(actor => [actor.x + actor.facing * .8, actor.y]) });
       if (Math.floor(plan.view.day) % 3 !== 0) drawPortPlanRainV188(ctx, camera, time, reduced);
@@ -213,9 +214,19 @@ export function withPortVisitV188(Base) {
       return this.portCrowdV188.map(actor => ({ z: actor.z, draw: () => this.drawPortResidentV188(ctx, actor) }));
     }
     drawPortResidentV188(ctx, actor) { this.drawPortFigureV188(ctx, actor, actor.x, FLOOR + depthToScreenOffsetV188(actor.z)); }
+    drawPortMarineProfileV188(c) { c.translate(-(this.player.x + this.player.w / 2), -(this.player.y + this.player.h)); PlayerRenderer.prototype.drawPlayer.call(this, c); }
+    drawPortMarineTurnedV188(ctx, { view = 'side', facing, phase = 0, moving }) {
+      const { player } = this, key = `marine|${player.currentWeaponId || player.weaponId || ''}|${JSON.stringify(player.appearance || this.appearanceV126 || null)}`;
+      return drawTurnedFigureV188(ctx, key, c => { const { facing: way, vx } = player; Object.assign(player, { facing: 1, vx: 0 }); try { this.drawPortMarineProfileV188(c); } finally { Object.assign(player, { facing: way, vx }); } }, { view, facing, phase, moving: moving && !this.reducedMotion, now: this.animationTime || 0 });
+    }
+    drawPortTurnedV188(ctx, actor) {
+      const still = { ...actor, facing: 1, moving: false, lamp: false }; if (!drawTurnedFigureV188(ctx, `${actor.id || ''}|${actor.art}`, c => this.drawPortFigureV188(c, still, 0, 0), { view: actor.view, facing: actor.facing, phase: actor.phase, moving: actor.moving && !this.reducedMotion, now: this.animationTime || 0 })) return false;
+      if (actor.lamp && !actor.view.startsWith('back')) { ctx.fillStyle = '#ffe9b0'; ctx.fillRect(actor.facing * 13 - 2, -40, 5, 8); } return true;
+    }
     drawPortFigureV188(ctx, actor, x, feetY) {
+      let ready = true; // false: a stand-in was drawn, the picture is not there yet
       if (actor.art.startsWith('asph-npc-')) {
-        drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion), dressed: (image, fit, frame) => residentFrameV188(actor.id || actor.art, image, fit, frame) });
+        ready = drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion), dressed: (image, fit, frame) => residentFrameV188(actor.id || actor.art, image, fit, frame) }) !== 'primitive';
       } else {
         const image = this.portVisitImageV188(actor.art), rect = PROLOGUE_ART_SOURCE_RECTS_V188[actor.art], foot = PROLOGUE_ART_ANCHORS_V188[actor.art]?.foot;
         ctx.save();
@@ -224,10 +235,11 @@ export function withPortVisitV188(Base) {
           const scale = actor.h / (foot[1] - rect[1]);
           ctx.translate(x, feetY); ctx.scale(scale * (actor.facing < 0 ? -1 : 1), scale);
           ctx.drawImage(image, rect[0], rect[1], rect[2], rect[3], rect[0] - foot[0], rect[1] - foot[1], rect[2], rect[3]);
-        } else { ctx.fillStyle = '#5b574d'; ctx.fillRect(x - 11, feetY - actor.h, 22, actor.h); }
+        } else { ready = false; ctx.fillStyle = '#5b574d'; ctx.fillRect(x - 11, feetY - actor.h, 22, actor.h); }
         ctx.restore();
       }
       if (actor.lamp) { ctx.fillStyle = '#ffe9b0'; ctx.fillRect(x + actor.facing * 15 - 2, feetY - 46, 5, 8); }
+      return ready;
     }
     /** Dusk and night: one dark sheet over the quay, holed by its lamps and by the watch. */
     drawPortVisitLightV188(ctx, camera) {

@@ -9,6 +9,7 @@ import { cinemaPlateSourcesV188, drawCinemaPlateV188 } from './cinema-plates-v18
 import { getNpcDialoguePortraitV168, drawNpcDialoguePortraitV168 } from './npc-dialogue-portraits-v168.js';
 import { getPlaceholderPortraitV188, drawPlaceholderPortraitV188 } from './placeholder-portraits-v188.js';
 import { getColonyPortraitV188, drawColonyPortraitV188 } from './colony-portraits-v188.js';
+import { storyPersonIdV188, drawStoryBustV188 } from './story-people-v188.js';
 import { colorblindPaletteActiveV188 } from './colorblind-palette-v188.js';
 import { STATION_CINEMATICS_V188, STATION_CINEMATIC_SETS_V188, STATION_CINEMATIC_PALETTES_V188, drawStationSetItemV188, drawStationSetArtV188,
   drawStationShotV188, drawStationBackgroundV188, drawStationTerminalV188, drawStationHelmetV188, drawStationHelmetHudV188, stationCinematicSourcesV188 } from './station-cinematics-v188.js';
@@ -588,8 +589,10 @@ export function cinematicSpeakerPortraitKindV188(line) {
   if (line?.crewId && getNpcDialoguePortraitV168(line.crewId)) return 'crew-crop';
   if (!line?.crewId && getColonyPortraitV188(line?.speaker)) return 'colony-portrait';
   // CIN-A-1 (owner decision 2026-12-06): Grue's drawn placeholder bust instead of her initials.
-  return !line?.crewId && getPlaceholderPortraitV188(line?.speaker) ? 'placeholder-portrait' : 'initials';
+  if (!line?.crewId && getPlaceholderPortraitV188(line?.speaker)) return 'placeholder-portrait';
+  return !line?.crewId && storyPersonIdV188(line?.speaker) ? 'story-bust' : 'initials';
 }
+const HALLORAN_SCREEN = '/assets/story/confrontation-v192/halloran-crt.png'; // the picture her calls already use
 function portrait(ctx, images, crewId, name, x, y, size) {
   ctx.fillStyle = '#0a1210'; ctx.fillRect(x, y, size, size);
   ctx.strokeStyle = 'rgba(131,213,161,.6)'; ctx.strokeRect(x + .5, y + .5, size - 1, size - 1);
@@ -604,6 +607,9 @@ function portrait(ctx, images, crewId, name, x, y, size) {
   // Wren, Ferro, Sarrazin (Q78), Grue (CIN-A-1): keep a readable bust when the art is unavailable.
   const placeholder = crewId ? null : getPlaceholderPortraitV188(name);
   if (placeholder) { drawPlaceholderPortraitV188(ctx, placeholder, { x: x + 4, y: y + 4, size: size - 8, colorblind: colorblindPaletteActiveV188() }); return true; }
+  const screen = !crewId && storyPersonIdV188(name) === 'halloran' && images[HALLORAN_SCREEN];
+  if (screen && ready(screen)) { const w = screen.naturalWidth * .5; ctx.drawImage(screen, screen.naturalWidth * .25, 0, w, w, x + 4, y + 4, size - 8, size - 8); return true; }
+  if (!crewId && drawStoryBustV188(ctx, storyPersonIdV188(name), { x: x + 4, y: y + 4, size: size - 8 })) return true;
   const initials = String(name).split(/[\s·.]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
   ctx.fillStyle = '#83d5a1'; ctx.font = `700 ${Math.round(size / 3)}px monospace`; ctx.textAlign = 'center';
   ctx.fillText(initials, x + size / 2, y + size / 2 + size / 9); ctx.textAlign = 'left'; return false;
@@ -892,6 +898,8 @@ export class CinematicPlayerV188 {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;
       if (colony) sources.add(colony.source);
+      if (/HALLORAN/.test(entry.line?.speaker || '')) sources.add(HALLORAN_SCREEN);
+      if (entry.line && !entry.line.crewId) drawStoryBustV188(null, storyPersonIdV188(entry.line.speaker)); // starts loading the pieces
     }
     for (const source of sources) if ((!this.images[source] || ((act5Sources || biologicalSources || prologueSources) && this.images[source].complete && !this.images[source].naturalWidth)) && this.ImageCtor) {
       const image = new this.ImageCtor(); image.src = source; this.images[source] = image;

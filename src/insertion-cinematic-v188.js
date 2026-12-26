@@ -11,6 +11,7 @@
 // named slots of insertion-asset-slots-v188.js. Look based on documented
 // references from Aliens (1986); not presented as 1:1 or franchise-certified.
 // Values marked [PROPOSÉ] are project choices (bible, insertion fidelity table).
+import { drawSpaceHullV188, hullForWorldV188, preloadSpaceHullV188 } from './space-hulls-v188.js';
 import { INSERTION_ASSET_SLOT_IDS_V188, InsertionAssetLoaderV188 } from './insertion-asset-slots-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -39,19 +40,31 @@ export const INSERTION_APC_TEMPLATE_IDS_V188 = Object.freeze(['colony-multiroute
 export const INSERTION_PLACE_OVERRIDES_V188 = Object.freeze({
   'world-04-sevastopol': 'space', 'world-07-katanga': 'space', 'world-13-renaissance-station': 'space',
   'world-14-usm-auriga': 'space', 'world-15-uscss-nostromo': 'space', 'world-16-sulaco-drift': 'space',
-  'world-17-gateway-station': 'space', 'world-05-lethe': 'atmosphere'
+  'world-17-gateway-station': 'space', 'world-05-lethe': 'atmosphere',
+  // Read from what each place is, not from its generated biome: stations and ships were landed on, an ocean and a desert were docked with.
+  'world-08-pioneer-station': 'space', 'world-36-sevastopol-drift': 'space', 'world-40-pioneer-station-frontier': 'space', 'world-45-renaissance-station-station': 'space',
+  'world-46-usm-auriga-colony': 'space', 'world-48-sulaco-drift-frontier': 'space', 'world-49-gateway-station-prime': 'space', 'world-60-palimpste-drift': 'space', 'world-61-pallas-rift-station': 'space',
+  'world-23-ryushi': 'atmosphere', 'world-55-ryushi-depths': 'atmosphere', 'world-31-nacre-7': 'atmosphere', 'world-63-nacre-7-depths': 'atmosphere',
+  'world-35-fiorina-161-basin': 'atmosphere', 'world-41-purdan-prime': 'atmosphere', 'world-53-bg-386-station': 'atmosphere'
 });
 // Weather and local time: documented where noted, [PROPOSÉ] otherwise.
 // Acheron: the film's landing at Hadley's Hope in high wind and rain, at night.
 export const INSERTION_WEATHER_OVERRIDES_V188 = Object.freeze({
   'world-01-acheron-lv-426': Object.freeze({ weather: 'storm', timeOfDay: 'night' }),
   'world-05-lethe': Object.freeze({ weather: 'rain', timeOfDay: 'dusk' }),
-  'world-12-jackson-s-star': Object.freeze({ weather: 'rain', timeOfDay: 'night' })
+  'world-12-jackson-s-star': Object.freeze({ weather: 'rain', timeOfDay: 'night' }),
+  'world-23-ryushi': Object.freeze({ weather: 'dust', timeOfDay: 'day' }), 'world-55-ryushi-depths': Object.freeze({ weather: 'dust', timeOfDay: 'dusk' }),
+  'world-31-nacre-7': Object.freeze({ weather: 'rain', timeOfDay: 'night' }), 'world-63-nacre-7-depths': Object.freeze({ weather: 'storm', timeOfDay: 'night' })
 });
+/** Worlds of water: the far ground is the sea (Nacre-7, Ceto). */
+const SEA_WORLDS_V188 = Object.freeze(['world-10-ceto', 'world-31-nacre-7', 'world-42-ceto-reach', 'world-63-nacre-7-depths']);
+/** Ground of the worlds whose generated biome names a station. */
+const GROUND_V188 = Object.freeze({ 'world-23-ryushi': 'badlands', 'world-55-ryushi-depths': 'badlands', 'world-31-nacre-7': 'oceanic', 'world-63-nacre-7-depths': 'oceanic' });
 
 /** Pure: 'atmosphere' | 'airless' | 'space', from the world and campaign data. */
 export function deriveInsertionPlaceTypeV188({ world = {}, campaign = null } = {}) {
   const override = INSERTION_PLACE_OVERRIDES_V188[world?.id];
+  if (/^station-/.test(String(campaign?.id || ''))) return 'space'; // the Asphodèle arc is listed under the world the station orbits
   if (override) return override;
   const primary = String(world?.biomes?.[0] || '');
   if (primary === 'orbital' || primary === 'shipyard') return 'space';
@@ -101,7 +114,7 @@ export function insertionWorldProfileV188(world = {}, { campaign = null } = {}) 
   const timeOfDay = override.timeOfDay || ['night', 'dusk', 'day', 'dawn'][h % 4]; // [PROPOSÉ] no world data
   const light = TIME_LIGHT[timeOfDay];
   const sky = (SKY[weather] || SKY.overcast).map((entry, index) => placeType === 'atmosphere' ? shade(entry, index ? light : Math.min(1, light + .2)) : entry);
-  const terrain = (TERRAIN[world?.biomes?.[0]] || TERRAIN.colony).map(entry => shade(entry, placeType === 'airless' ? .9 : light));
+  const terrain = (TERRAIN[GROUND_V188[world?.id] || world?.biomes?.[0]] || TERRAIN.colony).map(entry => shade(entry, placeType === 'airless' ? .9 : light));
   const hour = { night: 1, dusk: 19, day: 12, dawn: 6 }[timeOfDay] + (h >>> 8) % 3;
   return Object.freeze({
     worldId: world?.id || null, name: String(world?.name || '—'), sector: String(world?.sector || ''), placeType, weather, timeOfDay,
@@ -530,6 +543,7 @@ function planetBody(ctx, assets, profile, cx, cy, r, { airless = false, time = 0
   }
 }
 function vessel(ctx, assets, x, y, scale, time, steady, worldId) {
+  const hull = hullForWorldV188(worldId); if (hull && drawSpaceHullV188(ctx, hull, x, y, 1600 * scale)) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
   assets.draw(ctx, 'target-vessel', -800, -350, 1600, 700, () => {
     ctx.fillStyle = '#25282b'; ctx.fillRect(-760, -160, 1400, 300); ctx.fillStyle = '#1b1d20'; ctx.fillRect(-600, -260, 500, 110); ctx.fillRect(200, 130, 380, 90);
@@ -558,6 +572,12 @@ function clouds(ctx, assets, profile, scroll, y, height, alpha, slotId = 'cloud-
 }
 function terrainHeight(seed, x) { return Math.sin(x * .004 + seed) * 40 + Math.sin(x * .011 + seed * 2) * 18 + Math.sin(x * .031 + seed * 3) * 6; }
 function terrain(ctx, assets, profile, scroll, horizon, slotId = 'terrain-far', near = false) {
+  if (!near && SEA_WORLDS_V188.includes(profile.worldId)) {
+    const sea = ctx.createLinearGradient(0, horizon - 26, 0, H); sea.addColorStop(0, shade(profile.sky[1], .95)); sea.addColorStop(.12, shade(profile.sky[1], .5)); sea.addColorStop(1, '#04080b'); ctx.fillStyle = sea; ctx.fillRect(0, horizon - 26, W, H - horizon + 26);
+    for (let row = 0; row < 16; row++) { const depth = row / 15, y = horizon - 24 + depth * depth * (H - horizon + 20), length = 14 + depth * 120, gap = length * 2.7; ctx.fillStyle = `rgba(190,214,222,${.1 + depth * .1})`;
+      for (let i = -1; i < W / gap + 2; i++) { const jitter = hash(`sea:${row}:${i}`) % 100 / 100; ctx.fillRect((i + jitter) * gap - (scroll * (.2 + depth)) % gap, y + jitter * 6 * depth, length * (.4 + jitter * .6), 1 + depth * 2); } }
+    return;
+  }
   const image = assets.image(slotId), layerHeight = H - horizon + 120;
   const tileWidth = image?.naturalHeight > 0 ? layerHeight * image.naturalWidth / image.naturalHeight : W;
   assets.draw(ctx, slotId, 0, horizon - 120, tileWidth, layerHeight, () => {
@@ -857,7 +877,10 @@ function bayInterior(ctx, assets, sequence, state, local, progress, time, option
   // the clamp holds the UD-4L; at the end of the insertion bay shot it releases
   // insertion: the rail lowers the UD-4L toward the open doors; return: it rises into the clamp
   const drop = returning ? (1 - ease(progress)) * 260 : ease(progress) * 70;
-  ctx.fillStyle = '#30353a'; ctx.fillRect(600, 146, 80, 70 + (returning ? 0 : Math.min(drop, 20))); ctx.fillRect(560, 210, 160, 14);
+const held = returning ? progress > .9 : progress < .8, open = held ? 0 : returning ? 1 : clamp01((progress - .8) / .1), low = 292 + (held ? drop : returning ? 0 : 70 * ease(.8));
+  const steel = (x, y, w, h, tone = 1) => { const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, shade('#596066', tone)); g.addColorStop(.35, shade('#8a9298', tone)); g.addColorStop(1, shade('#24292d', tone)); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); };
+  steel(596, 92, 88, 40, .8); steel(616, 120, 48, 96, .9); steel(626, 200, 28, Math.max(0, low - 236), 1.25); steel(540, low - 40, 200, 20, .9); // carriage, cylinder, rod, beam
+  for (const side of [-1, 1]) { ctx.save(); ctx.translate(640 + side * 90, low - 26); ctx.rotate(-side * open * .5); steel(-9, 0, 18, 42, .85); steel(side > 0 ? -26 : -9, 34, 35, 10, .7); ctx.restore(); ctx.fillStyle = held ? '#ff5a3c' : '#8df0b0'; ctx.fillRect(640 + side * 62 - 4, low - 34, 8, 6); }
   dropship(ctx, assets, 640, 330 + drop, .9, { apc: state.apcAttached, engine: returning ? .5 : 0, gear: false, time, steady: options.reducedMotion });
 }
 
@@ -935,7 +958,8 @@ function drawShot(ctx, assets, sequence, at, state, time, options) {
     }
     case 'docking': case 'undock': {
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); stars(ctx, assets, time * 3);
-      vessel(ctx, assets, 520, 360, .75, time, steady, profile.worldId);
+      const target = hullForWorldV188(profile.worldId), hull = target !== null; // its collar meets the ramp of the UD-4L
+      vessel(ctx, assets, hull ? target === 'crescent' ? 436 : 290 : 520, hull ? 338 : 360, .75, time, steady, profile.worldId);
       const k = ease(progress), docking = entry.kind === 'docking';
       const gap = docking ? lerp(420, 0, k) : lerp(0, 420, k);
       dropship(ctx, assets, 1040 + gap, 330, .5, { engine: .35, time, tilt: 0, steady, ramp: state.rampOpen ? .2 : 0 });
@@ -1011,7 +1035,7 @@ export class InsertionCinematicPlayerV188 {
   }
   play(sequence, { language = 'fr', reducedMotion = false, colorblind = false, shake = 1, onCue = null } = {}) {
     if (!sequence?.shots?.length || !this.document?.body) return Promise.resolve('unavailable');
-    this.stop('replaced'); this.assets.preload(INSERTION_ASSET_SLOT_IDS_V188); this.assets.preloadWorld?.(sequence.profile.worldId);
+    this.stop('replaced'); this.assets.preload(INSERTION_ASSET_SLOT_IDS_V188); preloadSpaceHullV188(hullForWorldV188(sequence.profile.worldId)); this.assets.preloadWorld?.(sequence.profile.worldId);
     const en = language === 'en', overlay = this.document.createElement('div');
     overlay.className = 'cinematic-v188 insertion-cinematic-v188'; overlay.setAttribute('role', 'dialog');
     overlay.dataset.placeType = sequence.placeType; overlay.dataset.direction = sequence.direction; overlay.dataset.length = sequence.short ? 'short' : 'full';

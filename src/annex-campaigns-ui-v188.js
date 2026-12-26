@@ -77,7 +77,7 @@ export function createAnnexCampaignsUiV188({ document = globalThis.document, sav
     if (beat.kind === 'scene' && !settle('continue')) { open = false; return false; }
     const dialog = () => {
       if (!beat.text) { done(); return; }
-      const scene = openDialog({ language: lang(), loader, slot: `annex-${beat.art}`, title: beat.title, text: tied(beat.text), options: beat.options,
+      const scene = openDialog({ language: lang(), loader, slot: `annex-${beat.art}`, title: beat.title, person: beat.person || null, text: tied(beat.text), options: beat.options,
         onChoose: option => {
           if (beat.kind === 'scene') return null;
           if (beat.kind === 'call' && option === 'later') { postponed = true; return null; }

@@ -99,7 +99,9 @@ export const INSERTION_TARGET_SHIPS_BY_WORLD_V188 = Object.freeze({
   'world-14-usm-auriga': 'usm-auriga',
   'world-15-uscss-nostromo': 'uscss-nostromo',
   'world-16-sulaco-drift': 'uss-sulaco',
-  'world-47-uscss-nostromo-depths': 'uscss-nostromo'
+  'world-47-uscss-nostromo-depths': 'uscss-nostromo',
+  'world-46-usm-auriga-colony': 'usm-auriga',
+  'world-48-sulaco-drift-frontier': 'uss-sulaco'
 });
 export const INSERTION_ORIGINAL_TARGET_WORLD_IDS_V188 = Object.freeze(['world-31-nacre-7', 'world-63-nacre-7-depths']);
 export function insertionTargetArtV188(worldId) {

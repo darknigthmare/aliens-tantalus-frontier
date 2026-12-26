@@ -5,6 +5,7 @@
 import { ContentGapAssetLoaderV188 } from './content-gap-slots-v188.js';
 import { ColonyCrewAssetLoaderV188, getColonyCrewSlotV188 } from './colony-crew-slots-v188.js';
 
+import { storySpeakerCanvasV188 } from './story-people-v188.js';
 import { AnnexSceneLoaderV188, SHIP_LIFE_SLOTS_V188 } from './annex-scene-plates-v188.js';
 
 let sharedLoader = null, sharedColonyLoader = null, sharedLifeLoader = null;
@@ -17,7 +18,7 @@ const loaderOf = (loader, slot) => loader || (SHIP_LIFE_SLOTS_V188.includes(slot
  * `dismissLabel` cannot be dismissed (a story decision).
  */
 export function openContentSceneDialogV188({ document = globalThis.document, loader = null, language = 'fr', slot = null,
-  title = '', text = '', options = [], dismissLabel = null, onChoose = null, onClose = null } = {}) {
+  title = '', text = '', person = null, options = [], dismissLabel = null, onChoose = null, onClose = null } = {}) {
   if (!document?.body) return null;
   const dialog = document.createElement('dialog'); dialog.className = 'story-choice-v188 m577-manifest-v188 content-scene-v188';
   dialog.dataset.contentSceneV188 = slot || 'none';
@@ -26,8 +27,9 @@ export function openContentSceneDialogV188({ document = globalThis.document, loa
   Object.assign(canvas.style, { width: '100%', maxWidth: '640px', height: 'auto', display: 'block', margin: '0 auto 12px', borderRadius: '4px' });
   canvas.setAttribute('aria-hidden', 'true');
   const paragraph = document.createElement('p'); paragraph.setAttribute('aria-live', 'polite');
+  const bust = storySpeakerCanvasV188(document, person || title); // who speaks, when nothing else shows their face
   const feedback = document.createElement('p'); feedback.className = 'hint'; feedback.hidden = true;
-  const footer = document.createElement('footer'); footer.style.flexWrap = 'wrap'; // V188 spec 007: longer option lists wrap instead of overflowing
+  const footer = document.createElement('footer'); footer.style.flexWrap = 'wrap'; footer.style.clear = 'both'; // V188 spec 007: longer option lists wrap instead of overflowing
   let closed = false, pictureRevision = 0, releasePicture = () => {};
   const close = () => {
     if (closed) return;
@@ -75,7 +77,7 @@ export function openContentSceneDialogV188({ document = globalThis.document, loa
   };
   dialog.addEventListener('cancel', event => { event.preventDefault(); if (dismissLabel) close(); });
   dialog.addEventListener('close', close);
-  dialog.append(heading, canvas, paragraph, feedback, footer); document.body.append(dialog);
+  dialog.append(heading, canvas, ...(bust ? [bust] : []), paragraph, feedback, footer); document.body.append(dialog);
   render({ title, text, options });
   dialog.showModal?.();
   return Object.freeze({ dialog, close, render });

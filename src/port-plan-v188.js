@@ -2,6 +2,7 @@
 // y to the south; the camera looks north at 35°. Pure rules: districts, buildings and their work levels, footprints,
 // eight-direction walking, paths of the inhabitants. Nothing is saved: the plan reads the colony and the ship's clock.
 // Sizes, layout, posts and lines are [PROPOSÉ].
+import { figureViewV188 } from './figure-turn-v188.js';
 import { colonySnapshotV188 } from './colony-reconstruction-v188.js';
 import { PORT_RESIDENTS_V188, portPhaseV188 } from './port-life-v188.js';
 
@@ -194,19 +195,20 @@ const EXTRA_ART = ['asph-npc-docker', 'asph-npc-merchant', 'asph-npc-technician'
 export function createPortPlanCrowdV188(view, grid) {
   const phase = portPhaseV188(view?.hour), crowd = [];
   const add = (entry, id, art, h, lamp = false) => { const [x, y, x2, y2] = entry, path = x2 === undefined ? null : findPortPathV188(grid, { x, y }, { x: x2, y: y2 });
-    crowd.push({ id, art, h, x: path ? path[0].x : x, y: path ? path[0].y : y, path, at: 0, way: 1, wait: 1 + crowd.length * .6, facing: crowd.length % 2 ? 1 : -1, moving: false, phase: 0, lamp }); };
+    crowd.push({ id, art, h, x: path ? path[0].x : x, y: path ? path[0].y : y, path, at: 0, way: 1, wait: 1 + crowd.length * .6, facing: crowd.length % 2 ? 1 : -1, moving: false, phase: 0, view: crowd.length % 3 === 1 ? 'front-3q' : 'front', lamp }); };
   for (const entry of PORT_RESIDENTS_V188) { const post = !PORT_INTERIOR_POSTS_V188[entry.id]?.[phase] && PORT_PLAN_POSTS_V188[entry.id]?.[phase]; if (post) add(post, entry.id, entry.art, entry.h, phase === 'night' && post.length === 4); }
   const passers = phase === 'night' ? 0 : Math.min(EXTRA_WALKS.length, Math.floor((Number(view?.population) || 0) / (phase === 'evening' ? 8 : 4)));
   for (let i = 0; i < passers; i++) add(EXTRA_WALKS[i], null, EXTRA_ART[i % 3], [89, 87, 90][i % 3]);
   return crowd;
 }
+// The way somebody looks, among eight directions (figure-turn-v188.js).
 export function stepPortPlanCrowdV188(crowd, delta, marine = null) {
   const dt = Math.max(0, Math.min(.1, Number(delta) || 0));
   for (const actor of crowd) {
-    actor.moving = false; if (marine && Math.hypot(marine.x - actor.x, marine.y - actor.y) < 1.7) { if (Math.abs(marine.x - actor.x) > .15) actor.facing = marine.x < actor.x ? -1 : 1; continue; }
+    actor.moving = false; if (marine && Math.hypot(marine.x - actor.x, marine.y - actor.y) < 1.7) { if (Math.abs(marine.x - actor.x) > .15) actor.facing = marine.x < actor.x ? -1 : 1; actor.view = figureViewV188(marine.x - actor.x, marine.y - actor.y, actor.view); continue; }
     if (!actor.path || actor.path.length < 2) continue; if (actor.wait > 0) { actor.wait -= dt; continue; }
     const next = actor.path[actor.at + actor.way]; if (!next) { actor.way *= -1; actor.wait = 5; continue; }
-    const dx = next.x - actor.x, dy = next.y - actor.y, far = Math.hypot(dx, dy), step = PORT_PLAN_SPEED_V188.resident * dt;
+    const dx = next.x - actor.x, dy = next.y - actor.y, far = Math.hypot(dx, dy), step = PORT_PLAN_SPEED_V188.resident * dt; if (far > .05) actor.view = figureViewV188(dx, dy, actor.view);
     if (Math.abs(dx) > .1) actor.facing = Math.sign(dx); if (far <= step) { actor.x = next.x; actor.y = next.y; actor.at += actor.way; } else { actor.x += dx / far * step; actor.y += dy / far * step; } actor.moving = true; actor.phase += dt * 5.2;
   }
   return crowd;

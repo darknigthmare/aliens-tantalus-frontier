@@ -72,17 +72,18 @@ const W = 44, H = 92, ROOM = F({ w: 150, h: 128, foot: 118, density: 2 });
 const outfits = new Map(PLAYER_APPEARANCE_PRESETS_ALL_V165.map(preset => [preset.id, preset]));
 export const missionPersonOutfitV188 = person => outfits.get(person.outfit) || null;
 const painted = new Map(); // one entry per person and side: { canvas } once painted, { images, cache } while loading
-const keyOf = (person, facing) => `${person.outfit}|${person.look.skin}|${person.look.hair}|${person.look.hairStyle}|${person.look.beard || ''}|${person.pose === 'crouch' ? 'crouch' : 'stand'}|${facing}`;
+const WALK = F({ speed: 95, stride: 55.5, frames: 8 }) /* pixels covered by one full walk cycle at this height */;
+const keyOf = (person, facing, step) => `${person.outfit}|${person.look.skin}|${person.look.hair}|${person.look.hairStyle}|${person.look.beard || ''}|${person.pose === 'crouch' ? 'crouch' : 'stand'}|${facing}|${step ?? ""}|${person.density || ""}`;
 
 /** The painted person, or null while the pieces load. The pieces are released as soon as the canvas holds them. */
-export function missionPersonPictureV188(person, facing = 1) {
-  const key = keyOf(person, facing); let entry = painted.get(key);
+export function missionPersonPictureV188(person, facing = 1, step = null) { // step: one of the eight pictures of a walk, null standing
+  const key = keyOf(person, facing, step); let entry = painted.get(key);
   if (entry?.canvas) return entry.canvas;
   if (entry?.failed || typeof document === 'undefined') return null;
   if (!entry) { const images = new Map(); painted.set(key, entry = { images, cache: new WeaponImageCacheV125({ imageStore: images, maxImages: 24 }) }); }
   try {
     const appearance = normalizePlayerAppearanceV126({ schema: 126, slots: missionPersonOutfitV188(person)?.slots }), { images, cache } = entry;
-    const actor = { x: -W / 2, y: -H, w: W, h: H, vx: 0, vy: 0, facing, grounded: true, crouching: person.pose === 'crouch', alive: true, health: 100, maxHealth: 100 };
+    const actor = { x: -W / 2, y: -H, w: W, h: H, vx: step === null ? 0 : WALK.speed * facing, vy: 0, facing, grounded: true, crouching: person.pose === 'crouch', alive: true, health: 100, maxHealth: 100, ...(step === null ? {} : { weaponRigMotionV125: { distance: (step / WALK.frames + 2) * WALK.stride } }) };
     const base = resolvePlayerBodyRigV125({ actor, surface: 'mission', images, timeSeconds: 0, reducedMotion: true });
     const rig = resolvePlayerLocomotionRigV129({ actor, bodyRig: base, appearance, images, legDefinitions: LEGS });
     const modular = resolvePlayerModularRigV126({ bodyRig: rig.bodyRig, appearance, images });
@@ -90,7 +91,7 @@ export function missionPersonPictureV188(person, facing = 1) {
     for (const asset of [...(rig.bodyRig?.requiredAssets || []), ...(rig.requiredAssets || []), ...(modular.requiredAssets || [])])
       if (!weaponImageReadyV125(images.get(asset.imageKey), asset)) { cache.ensure(asset); waiting = true; }
     if (waiting) return null;
-    const canvas = document.createElement('canvas'), k = ROOM.density; canvas.width = ROOM.w * k; canvas.height = ROOM.h * k;
+    const canvas = document.createElement('canvas'), k = person.density || ROOM.density; canvas.width = ROOM.w * k; canvas.height = ROOM.h * k;
     const c = canvas.getContext('2d'); c.scale(k, k); c.translate(ROOM.w / 2, ROOM.foot);
     const render = drawPlayerModularRigV126(c, { bodyRig: rig.bodyRig, appearance, images, identityV188: personaHeadV188(person.look) });
     painted.set(key, render.drawn ? { canvas } : { failed: render.reason || true }); images.clear();
@@ -99,10 +100,15 @@ export function missionPersonPictureV188(person, facing = 1) {
 }
 export const missionPeopleStatusV188 = () => [...painted].map(([key, entry]) => ({ key, ready: Boolean(entry.canvas), failed: entry.failed || null }));
 
+/** The same person walking: the picture of the moment, or the standing one while it loads. Returns false without any. */
+export function drawWalkingPersonV188(ctx, person, { x, feetY, facing = 1, walked = 0, reduced = false }) {
+  const step = reduced ? null : Math.floor(((walked / WALK.stride) % 1 + 1) % 1 * WALK.frames), picture = missionPersonPictureV188(person, facing, step) || missionPersonPictureV188(person, facing); if (!picture) return false;
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(x, feetY - 1, 20, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.drawImage(picture, x - ROOM.w / 2, feetY - ROOM.foot, ROOM.w, ROOM.h); ctx.restore(); return true;
+}
 /** One person on the ground at x: soft shadow, slow breath above the belt. Returns false while the picture is not there. */
 export function drawMissionPersonV188(ctx, person, { x, feetY, facing = 1, time = 0, reduced = false, scale = 1 } = {}) {
   const picture = missionPersonPictureV188(person, facing); if (!picture) return false;
-  const k = ROOM.density, breath = reduced ? 0 : Math.sin(time * 1.5 + x) * .45, waist = 64, lying = person.pose === 'lie';
+  const k = person.density || ROOM.density, breath = reduced ? 0 : Math.sin(time * 1.5 + x) * .45, waist = 64, lying = person.pose === 'lie';
   ctx.save();
   try {
     ctx.translate(x, feetY); ctx.scale(scale, scale);
