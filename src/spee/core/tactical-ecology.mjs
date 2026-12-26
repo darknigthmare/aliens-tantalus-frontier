@@ -4,20 +4,38 @@
 import {createBioEcologySim,XX121_CASTES_V162,PATHOGEN_SPECS_V162,assertDistinctLineages} from './bio-lifecycle.mjs';
 import {createAdaptiveXenomorph,stepAdaptiveXenomorph,routeAroundTurrets,createEnemyUnit,stepEnemyUnit} from './xeno-ai.mjs';
 import {createFieldGear,scanMotionTracker,stepTorch,consumeAmmo,useFlamethrower,weldDoor,createHostileEnvironment,stepHostileEnvironment} from './field-gear.mjs';
+import {createUscmArsenalLoadout} from './arsenal-1to1.mjs';
 
 const TACTICAL_NODES=Object.freeze([
- {id:'west_airlock',surface:'floor'},
- {id:'main_hall',surface:'floor'},
- {id:'bio_lab',surface:'floor'},
- {id:'vent_shaft',surface:'vent'}
+ {id:'west_airlock',surface:'floor',pos:[-6.0,0,-3.5]},
+ {id:'main_hall',surface:'floor',pos:[0,0,-1.0]},
+ {id:'bio_lab',surface:'floor',pos:[0,0,5.2]},
+ {id:'vent_shaft',surface:'vent',pos:[-2.8,3.2,1.5]}
 ]);
+
+const NOISE_THRESHOLDS=Object.freeze({
+ m314_ping:0.45,
+ welder_arc:0.85,
+ sprint_step:0.65,
+ gunshot:0.95
+});
 
 export function createTacticalEcologySession(checkpoint=null){
  assertDistinctLineages();
  let bio=createBioEcologySim('vespera-or41-hive',['bio_lab','vent_shaft']);
  let gear=createFieldGear({ammoLoaded:32,ammoReserve:96,flamethrowerFuel:100,torchBattery:100,welderFuel:100,suitIntegrity:100});
+ let arsenal=createUscmArsenalLoadout();
  let environment=createHostileEnvironment('clear',0);
  let stalker=createAdaptiveXenomorph('stalker-alpha',{caste:'drone',tier:'stalker'});
+ let stalkerPos=[0,0,5.2];
+ let stalkerSurface='floor';
+ let stalkerNode='bio_lab';
+ let lastHeardNoise=null;
+ let sectorLearning={
+  main_hall:{turretSightings:0,fireExposure:0,weldBlocks:0},
+  bio_lab:{turretSightings:0,fireExposure:0,weldBlocks:0},
+  west_airlock:{turretSightings:0,fireExposure:0,weldBlocks:0}
+ };
  let swarm=[
   createAdaptiveXenomorph('swarm-w1',{caste:'warrior',tier:'swarm'}),
   createAdaptiveXenomorph('swarm-w2',{caste:'warrior',tier:'swarm'})
@@ -39,8 +57,14 @@ export function createTacticalEcologySession(checkpoint=null){
   if(checkpoint?.version!==1||!checkpoint.bio||!checkpoint.gear||!checkpoint.stalker)throw Error('Invalid tactical ecology checkpoint');
   bio=createBioEcologySim('vespera-or41-hive',['bio_lab','vent_shaft'],checkpoint.bio);
   gear=structuredClone(checkpoint.gear);
+  if(checkpoint.arsenal)arsenal=createUscmArsenalLoadout(checkpoint.arsenal);
   environment=createHostileEnvironment(checkpoint.environment?.kind??'clear',checkpoint.environment?.intensity??0);
   stalker=structuredClone(checkpoint.stalker);
+  if(Array.isArray(checkpoint.stalkerPos)&&checkpoint.stalkerPos.length===3)stalkerPos=[...checkpoint.stalkerPos];
+  stalkerSurface=checkpoint.stalkerSurface==='vent'?'vent':'floor';
+  stalkerNode=typeof checkpoint.stalkerNode==='string'?checkpoint.stalkerNode:'bio_lab';
+  lastHeardNoise=checkpoint.lastHeardNoise?structuredClone(checkpoint.lastHeardNoise):null;
+  if(checkpoint.sectorLearning)sectorLearning=structuredClone(checkpoint.sectorLearning);
   swarm=structuredClone(checkpoint.swarm??swarm);
   hostiles=structuredClone(checkpoint.hostiles??hostiles);
   pathogenVector=structuredClone(checkpoint.pathogenVector??pathogenVector);
@@ -54,7 +78,7 @@ export function createTacticalEcologySession(checkpoint=null){
  const buildTracker=()=>{
   const contacts=[
    {id:'steam-valve-fp',position:[-3.2,1.6,-3.5],speed:0.7,kind:'false_positive',falsePositive:true},
-   {id:stalker.id,position:[0,0,5.2],speed:stalker.mode==='ambush'?0:2.4,kind:'xx121_stalker'},
+   {id:stalker.id,position:stalkerPos,speed:stalker.mode==='ambush'?0:stalkerSurface==='vent'?3.0:2.4,kind:'xx121_stalker'},
    ...swarm.map((sw,idx)=>({id:sw.id,position:[-2+idx*4,0,4.5],speed:sw.mode==='patrol'?0:3.1,kind:'xx121_swarm'})),
    ...hostiles.map(h=>({id:h.id,position:h.position,speed:h.hp>0&&h.mode!=='emp_stunned'&&h.mode!=='take_cover'?h.speed:0,kind:h.archetype}))
   ];
@@ -70,6 +94,11 @@ export function createTacticalEcologySession(checkpoint=null){
   ];
   const r=routeAroundTurrets(TACTICAL_NODES,edges,'bio_lab','west_airlock',stalker);
   ventRerouted=Boolean(r?.usedVent);
+  if(ventRerouted){
+   stalkerSurface='vent';
+   stalkerNode='vent_shaft';
+   stalkerPos=[-2.8,3.2,1.5];
+  }
   return r;
  };
 
@@ -84,9 +113,15 @@ export function createTacticalEcologySession(checkpoint=null){
     pathogenVector:{...pathogenVector},
     lineagesSeparated:true,
     stalker:structuredClone(stalker),
+    stalkerPos:[...stalkerPos],
+    stalkerSurface,
+    stalkerNode,
+    lastHeardNoise:lastHeardNoise?structuredClone(lastHeardNoise):null,
+    sectorLearning:structuredClone(sectorLearning),
     swarm:structuredClone(swarm),
     hostiles:structuredClone(hostiles),
     gear:structuredClone(gear),
+    arsenal:arsenal.state,
     environment:structuredClone(environment),
     tracker,
     parasitismLog:[...parasitismLog]
@@ -101,36 +136,71 @@ export function createTacticalEcologySession(checkpoint=null){
   },
   setSheltered(flag){sheltered=Boolean(flag);return sheltered;},
   toggleTorch(){gear={...gear,torchOn:!gear.torchOn&&gear.torchBattery>0};return gear.torchOn;},
+  emitPlayerNoise(kind='m314_ping',sourcePos=[0,0,-5]){
+   const intensity=NOISE_THRESHOLDS[kind];
+   if(!intensity)throw Error('Unknown noise kind: '+kind);
+   if(kind==='m314_ping')arsenal.drainTacticalBattery('m314',1.5);
+   if(kind==='welder_arc')arsenal.drainTacticalBattery('welder',4);
+   lastHeardNoise={kind,intensity,sourcePos:[...sourcePos],tick};
+   const audible=intensity>=0.45&&environment.ambientNoise<0.8;
+   if(audible){
+    stalker=stepAdaptiveXenomorph(stalker,0.5,{audibleTarget:sourcePos,ventAvailable:true});
+    if(ventRerouted||kind==='welder_arc'){
+     stalkerSurface='vent';
+     stalkerNode='vent_shaft';
+     stalkerPos=[-2.2,3.2,-1.2];
+    }else{
+     stalkerSurface='floor';
+     stalkerNode='main_hall';
+     stalkerPos=[0,0,1.6];
+    }
+   }
+   return {ok:true,heard:audible,kind,stalkerMode:stalker.mode,stalkerSurface,stalkerPos:[...stalkerPos]};
+  },
   weldMainDoor(){
    const w=weldDoor(gear,'door-main',1.2);
    gear=w.gear;
+   arsenal.drainTacticalBattery('welder',10);
    if(w.sealed){
+    sectorLearning.main_hall.weldBlocks+=1;
+    lastHeardNoise={kind:'welder_arc',intensity:0.85,sourcePos:[0,1,-2.2],tick};
     stalker=stepAdaptiveXenomorph(stalker,0.5,{doorWelded:true,audibleTarget:[0,0,-2],ventAvailable:true});
     recomputeRoute();
    }
-   return {ok:w.sealed,integrity:w.integrity,stalkerMode:stalker.mode,ventRerouted};
+   return {ok:w.sealed,integrity:w.integrity,stalkerMode:stalker.mode,stalkerSurface,ventRerouted};
   },
   deploySentryTurret(){
    if(turretsActive>=2)return {ok:false,reason:'max_turrets'};
    turretsActive+=1;
+   sectorLearning.main_hall.turretSightings+=1;
    stalker=stepAdaptiveXenomorph(stalker,0.5,{turretDetected:true,turretEdgeId:'door-main',ventAvailable:true});
    stalker=stepAdaptiveXenomorph(stalker,0.5,{turretDetected:true,turretEdgeId:'door-main',ventAvailable:true});
    const r=recomputeRoute();
-   return {ok:true,turretsActive,stalkerMode:stalker.mode,ventRerouted,route:r};
+   return {ok:true,turretsActive,stalkerMode:stalker.mode,stalkerSurface,ventRerouted,route:r};
   },
   fireFlamethrowerBurst(){
    const f=useFlamethrower(gear,0.5);
    gear=f.gear;
    if(!f.active)return {ok:false,reason:f.reason};
+   arsenal.equipWeapon('m240_incinerator');
+   arsenal.fireActiveWeapon(8);
    const burn=bio.applyFireSuppression(0.8);
+   sectorLearning.main_hall.fireExposure+=1;
    stalker=stepAdaptiveXenomorph(stalker,0.5,{flamethrowerActive:true,visibleTarget:[0,0,-2],ventAvailable:true});
+   // Thermal recoil into ceiling vent shaft with progressive fire adaptation (Isolation doctrine)
+   stalkerSurface='vent';
+   stalkerNode='vent_shaft';
+   stalkerPos=[2.6,3.2,4.4];
    swarm=swarm.map(sw=>stepAdaptiveXenomorph(sw,0.5,{flamethrowerActive:true,alliesNearby:0,ventAvailable:true}));
-   return {ok:true,fuel:gear.flamethrowerFuel,burnedEggs:burn.burnedEggs,stalkerMode:stalker.mode};
+   return {ok:true,fuel:gear.flamethrowerFuel,burnedEggs:burn.burnedEggs,stalkerMode:stalker.mode,stalkerSurface,fireExposure:sectorLearning.main_hall.fireExposure};
   },
   firePulseRifleAt(unitId,rounds=4){
    const shot=consumeAmmo(gear,rounds);
    if(!shot.fired)return {ok:false,reason:shot.reason};
    gear=shot.gear;
+   arsenal.equipWeapon('m41a_pulse_rifle');
+   arsenal.fireActiveWeapon(rounds);
+   lastHeardNoise={kind:'gunshot',intensity:0.95,sourcePos:[0,1.2,-5],tick};
    let targetOut=null;
    hostiles=hostiles.map(h=>{
     if(h.id!==unitId)return h;
@@ -139,7 +209,17 @@ export function createTacticalEcologySession(checkpoint=null){
     return targetOut;
    });
    if(!targetOut)throw Error('Unknown hostile unit: '+unitId);
-   return {ok:true,ammoLoaded:gear.ammoLoaded,targetId:unitId,hp:targetOut.hp,mode:targetOut.mode,fluidColor:targetOut.fluidColor};
+   return {ok:true,ammoLoaded:gear.ammoLoaded,m41aLed:arsenal.state.m41aLed,targetId:unitId,hp:targetOut.hp,mode:targetOut.mode,fluidColor:targetOut.fluidColor};
+  },
+  throwTacticalFlare(){
+   return arsenal.throwFlare();
+  },
+  resupplyArsenal(requisitions=200){
+   const r=arsenal.resupplyFromArmory({source:'colony_armory',requisitionsAvailable:requisitions});
+   if(r.ok){
+    gear={...gear,ammoLoaded:32,ammoReserve:96,flamethrowerFuel:100,torchBattery:100,welderFuel:100};
+   }
+   return r;
   },
   attemptFacehuggerParasitism(unitId){
    const u=hostiles.find(h=>h.id===unitId);
@@ -172,7 +252,15 @@ export function createTacticalEcologySession(checkpoint=null){
    return this.state;
   },
   checkpoint(){
-   return {version:1,tick,sheltered,turretsActive,ventRerouted,bio:bio.checkpoint(),gear:structuredClone(gear),environment:structuredClone(environment),stalker:structuredClone(stalker),swarm:structuredClone(swarm),hostiles:structuredClone(hostiles),pathogenVector:structuredClone(pathogenVector),parasitismLog:structuredClone(parasitismLog)};
+   return {
+    version:1,tick,sheltered,turretsActive,ventRerouted,
+    bio:bio.checkpoint(),gear:structuredClone(gear),arsenal:arsenal.checkpoint(),
+    environment:structuredClone(environment),stalker:structuredClone(stalker),
+    stalkerPos:[...stalkerPos],stalkerSurface,stalkerNode,lastHeardNoise:lastHeardNoise?structuredClone(lastHeardNoise):null,
+    sectorLearning:structuredClone(sectorLearning),
+    swarm:structuredClone(swarm),hostiles:structuredClone(hostiles),
+    pathogenVector:structuredClone(pathogenVector),parasitismLog:structuredClone(parasitismLog)
+   };
   }
  };
 }

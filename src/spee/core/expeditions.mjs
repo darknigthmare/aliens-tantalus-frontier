@@ -32,22 +32,68 @@ export const USCM_EXPEDITIONS_21=Object.freeze([
  stages:Object.freeze([...e.stages])
 })));
 
+export const EXPEDITION_HAZARDS=Object.freeze([
+ 'clear','acid_rain','emp_storm','cryo_squall','zero_g_vacuum','abyssal_pressure'
+]);
+
+const BIOME_PALETTES=Object.freeze({
+ clear:{bg:0x0b141a,hemi:0x88b4cc,lamp:0xeef7ff,floor:0x36424a},
+ acid_rain:{bg:0x0f1d12,hemi:0x88cc77,lamp:0xa8ff66,floor:0x2d3c2e},
+ emp_storm:{bg:0x091324,hemi:0x77aaff,lamp:0x66ccff,floor:0x2d384c},
+ cryo_squall:{bg:0x0d1b26,hemi:0xb8e0ff,lamp:0xd8f4ff,floor:0x4a5d6c},
+ zero_g_vacuum:{bg:0x050910,hemi:0x778ca6,lamp:0xff6644,floor:0x2a313a},
+ abyssal_pressure:{bg:0x04131c,hemi:0x4ca2be,lamp:0x44ddff,floor:0x1f3640}
+});
+
+export const EXPEDITION_3D_PROFILES_21=Object.freeze({
+ E01:{hazard:'clear',hazardIntensity:0.0,glbs:['vesta6-crt-console','ud4l-cheyenne-hull','m41a-pulse-rifle'],countermeasure:'calibration_circuits'},
+ E02:{hazard:'emp_storm',hazardIntensity:0.65,glbs:['engineer-juggernaut-urn','m314-motion-tracker','hh-bulkhead-5m'],countermeasure:'faraday_shield'},
+ E03:{hazard:'acid_rain',hazardIntensity:0.75,glbs:['m577-apc-hull','uscm-cargo-crate','m314-motion-tracker'],countermeasure:'apc_hull_shelter'},
+ E04:{hazard:'abyssal_pressure',hazardIntensity:0.55,glbs:['uscm-cargo-crate','m314-motion-tracker','arc-welder-torch'],countermeasure:'pressure_equalizer'},
+ E05:{hazard:'acid_rain',hazardIntensity:0.6,glbs:['medpod-720i','ovomorph-egg','uscm-airlock-door'],countermeasure:'bio_containment_seal'},
+ E06:{hazard:'zero_g_vacuum',hazardIntensity:0.85,glbs:['uscm-airlock-door','uscm-cargo-crate','arc-welder-torch'],countermeasure:'mag_boots_tether'},
+ E07:{hazard:'clear',hazardIntensity:0.15,glbs:['vesta6-crt-console','uscm-cryotube','medpod-720i'],countermeasure:'shift_rotation'},
+ E08:{hazard:'zero_g_vacuum',hazardIntensity:0.8,glbs:['uss-sulaco-conestoga','uscm-cryotube','uscm-airlock-door'],countermeasure:'bus_power_restore'},
+ E09:{hazard:'acid_rain',hazardIntensity:0.5,glbs:['hh-bulkhead-5m','atmospheric-processor','p5000-power-loader'],countermeasure:'p1_dome_pressurize'},
+ E10:{hazard:'emp_storm',hazardIntensity:0.7,glbs:['working-joe-frame','seegson-rewire-panel','muthur-interface-core'],countermeasure:'rewire_bus_isolate'},
+ E11:{hazard:'cryo_squall',hazardIntensity:0.65,glbs:['ud4l-cheyenne-hull','m314-motion-tracker','vesta6-crt-console'],countermeasure:'thermal_suit_heater'},
+ E12:{hazard:'emp_storm',hazardIntensity:0.5,glbs:['vesta6-crt-console','m577-apc-hull','ua571c-sentry-gun'],countermeasure:'escort_ecm_relay'},
+ E13:{hazard:'clear',hazardIntensity:0.3,glbs:['sevastopol-airlock','arc-welder-torch','m314-motion-tracker'],countermeasure:'silent_bulkhead_weld'},
+ E14:{hazard:'acid_rain',hazardIntensity:0.7,glbs:['medpod-720i','uscm-airlock-door','m240-incinerator'],countermeasure:'quarantine_decon'},
+ E15:{hazard:'abyssal_pressure',hazardIntensity:0.9,glbs:['engineer-juggernaut-urn','uscm-airlock-door','arc-welder-torch'],countermeasure:'abyssal_rig_ballast'},
+ E16:{hazard:'cryo_squall',hazardIntensity:0.9,glbs:['uscm-cargo-crate','arc-welder-torch','m314-motion-tracker'],countermeasure:'eva_thermal_patch'},
+ E17:{hazard:'emp_storm',hazardIntensity:0.75,glbs:['muthur-interface-core','seegson-rewire-panel','uscm-airlock-door'],countermeasure:'vault_tape_decrypt'},
+ E18:{hazard:'emp_storm',hazardIntensity:0.85,glbs:['ud4l-cheyenne-hull','atmospheric-processor','vesta6-crt-console'],countermeasure:'sky_anchor_stabilize'},
+ E19:{hazard:'cryo_squall',hazardIntensity:0.6,glbs:['engineer-juggernaut-urn','uscm-cargo-crate','m314-motion-tracker'],countermeasure:'cavern_thermal_beacon'},
+ E20:{hazard:'zero_g_vacuum',hazardIntensity:0.75,glbs:['uss-otago-hull','p5000-power-loader','uscm-cargo-crate'],countermeasure:'drydock_mag_tether'},
+ E21:{hazard:'zero_g_vacuum',hazardIntensity:0.95,glbs:['narcissus-shuttle','uscm-cryotube','uscm-airlock-door'],countermeasure:'eva_life_support_link'}
+});
+
+export function getExpedition3dProfile(id){
+ const base=EXPEDITION_3D_PROFILES_21[id];
+ if(!base)throw Error('Unknown expedition 3D profile: '+id);
+ return Object.freeze({...base,theme:BIOME_PALETTES[base.hazard]});
+}
+
 export function validateExpeditionsCatalog(){
  if(USCM_EXPEDITIONS_21.length!==21)throw Error('Expected 21 USCM expeditions');
  const ids=new Set();
- const roles=new Set(),mechs=new Set();
+ const roles=new Set(),mechs=new Set(),hazards=new Set();
  for(const e of USCM_EXPEDITIONS_21){
   if(ids.has(e.id))throw Error('Duplicate expedition id: '+e.id);
   ids.add(e.id);
   if(!QUEST_ROLES.includes(e.role))throw Error('Invalid expedition role: '+e.role);
   if(e.homageSite!==false||!e.worldId.startsWith('OR-'))throw Error('Expedition must target original frontier world: '+e.id);
+  const prof=EXPEDITION_3D_PROFILES_21[e.id];
+  if(!prof||!EXPEDITION_HAZARDS.includes(prof.hazard)||!Array.isArray(prof.glbs)||prof.glbs.length<3)throw Error('Invalid 3D profile for expedition: '+e.id);
+  hazards.add(prof.hazard);
   roles.add(e.role);
   for(const m of e.mechanics){
    if(!QUEST_MECHANICS.includes(m))throw Error('Invalid mechanic: '+m);
    mechs.add(m);
   }
  }
- return {ok:true,count:ids.size,rolesCovered:[...roles].sort(),mechanicsCovered:[...mechs].sort()};
+ return {ok:true,count:ids.size,rolesCovered:[...roles].sort(),mechanicsCovered:[...mechs].sort(),hazardsCovered:[...hazards].sort()};
 }
 
 export function createExpeditionBoardSession(checkpoint=null){
@@ -70,6 +116,7 @@ export function createExpeditionBoardSession(checkpoint=null){
  const findExp=id=>USCM_EXPEDITIONS_21.find(e=>e.id===id);
  return {
   catalog:USCM_EXPEDITIONS_21,
+  profiles3d:EXPEDITION_3D_PROFILES_21,
   get state(){
    return {
     totalCatalog:USCM_EXPEDITIONS_21.length,
@@ -86,8 +133,26 @@ export function createExpeditionBoardSession(checkpoint=null){
    const exp=findExp(id);
    if(!exp)throw Error('Unknown expedition: '+id);
    if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid expedition seed');
-   activeRun={id:exp.id,title:exp.title,worldId:exp.worldId,role:exp.role,seed,completedStages:[],status:'in_progress'};
+   const prof=getExpedition3dProfile(exp.id);
+   activeRun={
+    id:exp.id,title:exp.title,worldId:exp.worldId,role:exp.role,seed,
+    hazard:prof.hazard,hazardIntensity:prof.hazardIntensity,countermeasure:prof.countermeasure,
+    hazardMitigated:prof.hazard==='clear',suitIntegrityPct:100,
+    glbs:[...prof.glbs],completedStages:[],status:'in_progress'
+   };
    return {ok:true,run:structuredClone(activeRun)};
+  },
+  mitigateActiveHazard(){
+   if(!activeRun)return {ok:false,reason:'no_active_expedition'};
+   activeRun.hazardMitigated=true;
+   return {ok:true,hazard:activeRun.hazard,countermeasure:activeRun.countermeasure,hazardMitigated:true};
+  },
+  stepHazardTick(dt=1){
+   if(!activeRun)return {ok:false,reason:'no_active_expedition'};
+   if(!Number.isFinite(dt)||dt<=0||dt>10)throw Error('Invalid hazard tick dt');
+   const drain=activeRun.hazardMitigated?0:Math.round(activeRun.hazardIntensity*dt*4.5*10)/10;
+   activeRun.suitIntegrityPct=Math.max(0,Math.round((activeRun.suitIntegrityPct-drain)*10)/10);
+   return {ok:true,hazard:activeRun.hazard,drainApplied:drain,suitIntegrityPct:activeRun.suitIntegrityPct,hazardMitigated:activeRun.hazardMitigated};
   },
   advanceExpeditionStage(stageId){
    if(!activeRun)return {ok:false,reason:'no_active_expedition'};
@@ -105,7 +170,7 @@ export function createExpeditionBoardSession(checkpoint=null){
      if(exp.rewardCurrency==='uscm_req')uscmRequisitions+=exp.rewardAmount;
      else civilCredits+=exp.rewardAmount;
     }
-    archivedRuns.push({id:exp.id,seed:activeRun.seed,firstCompletion});
+    archivedRuns.push({id:exp.id,seed:activeRun.seed,hazard:activeRun.hazard,hazardMitigated:activeRun.hazardMitigated,firstCompletion});
     activeRun=null;
    }
    return {ok:true,stageId,settled,firstCompletion,completedCount:completedIds.length};
@@ -113,6 +178,7 @@ export function createExpeditionBoardSession(checkpoint=null){
   completeExpeditionNow(id,seed=2179){
    this.startExpedition(id,seed);
    const exp=findExp(id);
+   this.mitigateActiveHazard();
    let last=null;
    for(const st of exp.stages)last=this.advanceExpeditionStage(st);
    return last;

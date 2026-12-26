@@ -73,10 +73,39 @@ export function runH01Audit({repoRoot=process.cwd(),alienBaseDir=null}={}){
  };
 }
 
+export function auditAlienBaseSnapshotBundle(bundlePath,{repoRoot=process.cwd()}={}){
+ if(typeof bundlePath!=='string'||!fs.existsSync(bundlePath))throw Error('Authorized alien_base bundle not found: '+bundlePath);
+ const raw=JSON.parse(fs.readFileSync(bundlePath,'utf8'));
+ if(!raw||typeof raw!=='object'||!Array.isArray(raw.entities)||typeof raw.sourceCommit!=='string')throw Error('Invalid alien_base export bundle schema');
+ const baseAudit=runH01Audit({repoRoot});
+ const byLot=Object.fromEntries(H01_LOTS_V164.map(l=>[l.id,[]]));
+ for(const ent of raw.entities){
+  const lotId=typeof ent?.lotId==='string'&&Object.hasOwn(byLot,ent.lotId)?ent.lotId:'H01-VER-01';
+  if(typeof ent?.id==='string')byLot[lotId].push(ent.id);
+ }
+ return {
+  ok:baseAudit.ok&&raw.entities.length>0,
+  sourceCommit:raw.sourceCommit,
+  bundleEntityCount:raw.entities.length,
+  autoApprovedCount:0,
+  humanReviewRequired:true,
+  verified1To1Count:0,
+  lotMatches:H01_LOTS_V164.map(l=>({
+   id:l.id,
+   doc:l.doc,
+   openMarkers:baseAudit.lots.find(x=>x.id===l.id)?.openMarkers??0,
+   matchedBundleEntities:byLot[l.id].length,
+   status:byLot[l.id].length>0?'READY_FOR_HUMAN_DIFF_REVIEW':'NO_BUNDLE_ENTRIES'
+  }))
+ };
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const idx=process.argv.indexOf('--alien-base-dir');
  const alienBaseDir=idx!==-1?process.argv[idx+1]:null;
- const report=runH01Audit({alienBaseDir});
+ const bIdx=process.argv.indexOf('--bundle');
+ const bundlePath=bIdx!==-1?process.argv[bIdx+1]:null;
+ const report=bundlePath?auditAlienBaseSnapshotBundle(bundlePath):runH01Audit({alienBaseDir});
  console.log(JSON.stringify(report,null,2));
  if(!report.ok)process.exit(1);
 }
