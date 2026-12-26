@@ -282,6 +282,9 @@ const build=(id,kind,worldId,stages,row,extra={})=>{
  return Object.freeze({id,kind,worldId,fr,en,briefFr,briefEn,env,threat:Object.freeze({...threat}),level:ENEMY_LEVEL[worldId]??3,
   stages:Object.freeze([...stages]),objectives:Object.freeze(objectivesFor(stages)),...opt,...extra});
 };
+// Generated work (contracts, encounters) shares the same shape as authored missions.
+export const composeMission=(id,kind,worldId,objectives,[fr,en,briefFr,briefEn,env,threat={},opt={}],extra={})=>Object.freeze({id,kind,worldId,fr,en,briefFr,briefEn,env,threat:Object.freeze({...threat}),level:ENEMY_LEVEL[worldId]??3,
+ stages:Object.freeze(objectives.map(o=>o.stage)),objectives:Object.freeze(objectives.map(o=>Object.freeze(o))),...opt,...extra});
 const LOYALTY_AFTER={'loyalty-lindholm':2,'loyalty-mensah':3,'loyalty-zielinski':5,'loyalty-deshmukh':5,'loyalty-alden3':6,'loyalty-marceau':6,'loyalty-morales':10};
 const FACTION_AFTER={'faction-uscm-ua':2,'faction-weyland-yutani':4,'faction-seegson':5,'faction-upp-3we':7,'faction-colonists-cmb':9};
 const WORLD_AFTER={'OR-11':1,'OR-12':2,'OR-14':3,'OR-17':4,'OR-22':5,'OR-29':4,'OR-27':6,'OR-31':7,'OR-36':8,'OR-38':7,'OR-41':9};

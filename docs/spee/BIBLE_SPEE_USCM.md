@@ -373,6 +373,7 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V190 — Silhouettes Haute Fidélité (10 GLB Iconiques + PBR 256×256), Rigs Multi-Joints glTF 2.0, Escouade 3D USCM, Boucle Détresse 4 Phases, MU/TH/UR & Seegson Rewire, Planches 2×2 & Registre Humain](SPEE_USCM_V190_SILHOUETTES10_RIGS_ESCOUADE3D_DETRESSE4P_MUTHUR_2X2.md)
 - [V191 — Reçu de validation V190 : 10 Silhouettes Haute Fidélité + PBR 256×256, 6 Rigs glTF 2.0, Escouade 3D, Boucle Détresse 4 Phases, MU/TH/UR & Seegson Rewire, Planches 2×2 & QA 48 Parcours](SPEE_USCM_V191_RECU_GATE_V190_48_PARCOURS_2X2.md)
 - [V192–V193 — Le jeu 3D d'un seul tenant : campagne jouable, vestiaire, armes alternatives, image](SPEE_USCM_V192_JEU_UNIFIE.md)
+- [V194 — Service : spécialités, recrues, vaisseau, factions, commerce, contrats, rencontres, ruche vivante](SPEE_USCM_V194_SERVICE.md)
 
 
 

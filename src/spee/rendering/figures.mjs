@@ -284,6 +284,30 @@ export function buildFacehugger(seed=0){
 }
 export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false}={}){h.t+=dt;h.phase+=dt*speed*5;h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*6);h.legs.forEach((l,i)=>{l.rotation.set(0,Math.sin(h.phase+i*1.9)*.4*(speed>.1?1:0),(dead?(i%2?1:-1)*.9:Math.sin(h.t*2+i)*.05));});let x=0,z=-.1;h.tail.forEach((s,i)=>{const a=Math.sin(h.t*3-i*.6)*.35;x+=Math.sin(a)*.05;z-=.05;s.position.set(x,.06+Math.sin(h.t*2-i*.4)*.012,z);s.rotation.set(Math.PI/2,0,-a);});h.body.position.y=attack*.7;h.body.rotation.z=h.fall*Math.PI;h.body.rotation.x=-attack*.7;if(dead)h.body.position.y=.12;}
 
+// The egg: a leathery flask on its roots; four lips peel back and something pale moves inside.
+export function buildEgg(seed=0){
+ const root=new T.Group(),m=mat('egg',0x6f6650,{rough:.42}),lip=mat('egl',0x8f7458,{rough:.34}),k=.92+(seed*37%10)/50;root.scale.setScalar(k);root.rotation.y=seed*1.7;
+ add(root,loft('eggb',[[0,.2,.19],[.08,.3,.29],[.26,.36,.35],[.46,.35,.34],[.62,.27,.26],[.7,.19,.18],[.69,.15,.15],[.6,.13,.13]],26,2),m);add(root,ballG(.15,14,10),mat('hole',0x120806,{rough:.3}),0,.6,0).scale.y=.35;
+ const petals=[];for(let i=0;i<4;i++){const g=group(root,0,.66,0);g.rotation.y=i*Math.PI/2+.4;const q=group(g,0,0,.165);add(q,G('eggp',()=>{const o=new T.SphereGeometry(.17,12,8,0,Math.PI,0,Math.PI/2);o.scale(.86,.95,.34);o.translate(0,.015,-.02);return o;}),lip,0,0,-.055,-.55);petals.push(q);}
+ for(let i=0;i<7;i++){const a=i*.9+seed;add(root,limbGeo('eggr',.34,[[0,.075],[.45,.045],[1,.01]]),m,Math.sin(a)*.2,.075,Math.cos(a)*.2,-Math.cos(a)*1.45,0,Math.sin(a)*1.45);}
+ const skin=add(root,ballG(.09,12,8),mat('fh',0xb99a72,{rough:.5}),0,.52,0);return {root,petals,skin,seed,t:seed,open:0,kind:'egg'};
+}
+export function animateEgg(h,dt,state){h.t+=dt;const to=state==='closed'?0:state==='opening'?.62:state==='open'?1:.75;h.open+=(to-h.open)*Math.min(1,dt*(state==='opening'?2.2:5));h.petals.forEach((p,i)=>{p.rotation.x=h.open*(1.75+i%2*.2)+Math.sin(h.t*2.2+i)*.015;});h.skin.visible=state==='opening'||state==='closed';h.skin.position.y=.5+h.open*.12+Math.sin(h.t*7)*.012*h.open;if(state==='dead'){h.root.scale.y+=(.42-h.root.scale.y)*Math.min(1,dt*4);}}
+export function buildChestburster(seed=0){
+ const root=new T.Group(),sk=mat('fh',0xc2a184,{rough:.36}),dk=mat('fh2',0x7d5b46,{rough:.4}),seg=[];for(let i=0;i<11;i++){const r=.052*(1-(i/12)**1.6)+.006;seg.push(add(root,ballG(+r.toFixed(3),10,8),i%2?dk:sk));}
+ const head=group(root);add(head,plateG(.075,.07,.17,.6),sk,0,.012,.03);add(head,plateG(.05,.02,.06,.4),mat('teeth',0xb9c0c2,{rough:.2,metal:.7}),0,-.024,.085);for(const s of [-1,1])add(root,capG(.009,.05,6),sk,s*.05,.15,.05,.7,0,s*.8);return {root,seg,head,seed,t:seed,kind:'newborn'};
+}
+export function animateChestburster(h,dt,{speed=0,dead=false}={}){h.t+=dt*(1+speed*1.6);h.seg.forEach((o,i)=>{const k=i/10,a=Math.sin(h.t*3-i*.75)*.05*k*(dead?0:1),up=Math.max(0,1-k*2.2);o.position.set(a,.045+(dead?0:up*up*.2),.12-k*.52+up*.02);});h.head.position.set(h.seg[0].position.x,dead?.05:.275,.15);h.head.rotation.set(dead?.2:Math.sin(h.t*2)*.12,Math.sin(h.t*1.3)*.3,dead?1.3:0);}
+// Somebody held in the wall: the person is real, the resin is grown over them.
+export function buildCocoon(look=0){
+ const root=new T.Group(),m=mat('resin',0x2b241d,{rough:.26,metal:.2}),who=buildHuman({outfit:look%3===0?'tech':'civil',seed:look,skin:look%5,hair:look%6,weapon:null});for(let i=0;i<4;i++)animateHuman(who,.3,{});who.root.position.set(0,.3,-.17);who.root.rotation.x=.1;root.add(who.root);
+ const r=rng('cocoon'+look);for(let i=0;i<15;i++){const y=.14+i*.1+(r()-.5)*.05,s=i%2?1:-1,w=.66-Math.abs(i-7)*.012;add(root,G('ccr'+i%4,()=>{const o=new T.TorusGeometry(.34,.045+i%4*.012,8,20,Math.PI*1.1);o.scale(1,1,.9);return o;}),m,s*.05,y,-.14,Math.PI/2+(r()-.5)*.9,(r()-.5)*.8,(r()-.5)*.9).scale.setScalar(w/.6);}
+ for(let i=0;i<8;i++){const s=i%2?1:-1;add(root,limbGeo('ccs',1.5,[[0,.05],[.4,.03],[.8,.05],[1,.09]]),m,s*(.28+r()*.3),1.9-r()*.3,-.12,0,0,s*(.12+r()*.3));}
+ for(let i=0;i<10;i++)add(root,limbGeo('ccw'+i%3,.9+i%3*.35,[[0,.035],[.5,.02],[1,.05]]),m,(r()-.5)*.7,1.75-r()*.5,.02+r()*.07,(r()-.5)*.3,0,(r()-.5)*2.1);
+ add(root,loft('ccb',[[0,.7,.34,-.2],[.3,.56,.3,-.22],[.9,.48,.2,-.27],[1.6,.55,.2,-.32],[2.1,.62,.2,-.3],[2.6,.75,.16,-.3]],20,2.2),m);return {root,who,m,kind:'cocoon',t:look};
+}
+export function animateCocoon(h,dt,state){h.t+=dt;h.who.root.visible=state!=='free';h.who.head&&(h.who.head.rotation.z=.28+Math.sin(h.t*.9)*.05,h.who.head.rotation.x=.28);if(state==='dead'){h.who.head&&(h.who.head.rotation.x=.7);}}
+
 // --- Vehicles --------------------------------------------------------------------------------------------------------------
 const prism=(key,pts,depth)=>G(key,()=>{const s=new T.Shape();pts.forEach(([a,b],i)=>i?s.lineTo(a,b):s.moveTo(a,b));s.closePath();const g=new T.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1});g.translate(0,0,-depth/2);g.rotateY(-Math.PI/2);return g;});
 // Nose toward +Z. Profile points are (length, height).

@@ -18,7 +18,7 @@ export function createAutopilot(op,{immortal=false}={}){
    if(v){const yaw=v.x||v.z?Math.atan2(v.x,v.z):Math.atan2(t.x-p.x,t.z-p.z);
     if(fight){const a=yaw-Math.atan2(foe.x-p.x,foe.z-p.z);input.forward=Math.cos(a);input.side=Math.sin(a);}else{input.yaw=yaw;input.forward=1;input.sprint=true;}}
   }
-  if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2(foe.y+.9-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
+  if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((foe.climb>.05?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
   if(work&&!fight)input.use=true;
   if(o?.type==='escort'&&!op.joined&&d<4.4)input.use=true;
   return op.step(dt,input);
