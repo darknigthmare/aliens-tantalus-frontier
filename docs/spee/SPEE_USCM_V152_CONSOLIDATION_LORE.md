@@ -1,10 +1,10 @@
-# V152 — Consolidation lore, matrice de complétude V01–V187 et lacunes restantes — USCM : THE PERPETUAL CONQUEST
+# V152 — Consolidation lore, matrice de complétude V01–V191 et lacunes restantes — USCM : THE PERPETUAL CONQUEST
 
 Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branche `docs/spee-uscm-foundation` à partir du commit `2726991368825d771778f75db465d7a4c99fdfbf`. Ne modifie ni ne remplace les registres gelés [V99](SPEE_USCM_V99_REGISTRE.json) (461 entrées), [V115](SPEE_USCM_V115_ADDENDA.json) (163 entrées) et [V135](SPEE_USCM_V135_ADDENDA.json) (96 entrées, soit **720 IDs gelés**). Aucun merge ni déploiement.
 
 **Règle territoriale propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426 / Hadley's Hope*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *USM Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère ou en Archive d'époque), jamais les planètes principales du fil rouge qui se déploie sur la *Marche d'Ophir* (`OR-11` à `OR-41`, [V168](SPEE_USCM_V168_FIL_ROUGE_QUETES_EXPEDITIONS.md)).
 
-## 1. Points comblés dans cette vague complète (`V122` + `V146–V187`)
+## 1. Points comblés dans cette vague complète (`V122` + `V146–V191`)
 | Lot | Annexe | Couverture |
 |---|---|---|
 | Survie & médical | [V122](SPEE_USCM_V122_MEDECINE_SURVIE_CRYOGENIE.md) (`MED122-01..12`) | Cryogénie, infirmeries/MedPods, 6 zones, EVA, quarantaine, stress |
@@ -51,16 +51,18 @@ Statut : index de consolidation documentaire (`UNASSESSED`) établi sur la branc
 | Reçu gate V186 / `test:all` / 43 parcours | [V187](SPEE_USCM_V187_RECU_GATE_V186_TEST_ALL_QA.md) | `496/496` suites 2D ciblées, `207/207` SPEE, QA Chromium `43/43`, planche 1:1 (`30` GLB), build public, `check` & push |
 | Studio 1:1, Traqueur 3D, Intérieurs, Arsenal, Exp. 21 & `main` | [V188](SPEE_USCM_V188_STUDIO_1TO1_TRAQUEUR3D_INTERIEURS_ARSENAL_EXP21_MAIN.md) (`PRO188-01..12`) | Studio 4 angles + planches contact (`120` vues), Traqueur 3D conduits/bruit/feu, intérieurs Baie D -> *UD-4L* -> *M577*, arsenal 1:1 LED (`95/99`), `21` expéditions 3D + `6` aléas, pipeline H01 & diagnostic `main` |
 | Reçu gate V188 / Studio PNG / 46 parcours | [V189](SPEE_USCM_V189_RECU_GATE_V188_STUDIO_EXP21_MAIN.md) | QA Chromium `46/46` parcours + captures PNG 4 angles, `213/213` SPEE, diagnostic `main`, build public, `check` & push |
+| 10 Silhouettes + PBR 256, 6 Rigs, Escouade 3D, Détresse 4P, MU/TH/UR & 2×2 | [V190](SPEE_USCM_V190_SILHOUETTES10_RIGS_ESCOUADE3D_DETRESSE4P_MUTHUR_2X2.md) (`PRO190-01..12`) | `10` silhouettes composées (`120–192` tris, `0 m`) + PBR `256×256`, `6` squelettes multi-joints glTF 2.0, Escouade 3D (`4` Marines + `ALDEN-3`), boucle détresse continue `4` phases, *MU/TH/UR 6000* + *Seegson Rewire* `4` circuits + `3` indices, planches `2×2` PNG & registre humain |
+| Reçu gate V190 / Planches 2×2 / 48 parcours | [V191](SPEE_USCM_V191_RECU_GATE_V190_48_PARCOURS_2X2.md) | QA Chromium `48/48` parcours + `10` planches `2×2` PNG propres (`1280×798`), `220/220` SPEE, build public, `check` & push |
 
 ## 2. Comptage consolidé (sans altérer les snapshots gelés)
 - **Snapshot gelé [V135](SPEE_USCM_V135_REGISTRE_PRODUCTION.md)** : `461` (V99) + `163` (V115) + `96` (V135) = **`720` IDs** (inchangés).
-- **Nouveaux addenda documentaires (`35` annexes × `12`)** : **`420` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 140` tâches indépendantes).
-- **Total documentaire avant déduplication** : `720 + 420 = 1 140` identifiants (hors subdivisions `CB133` et `ART144`).
+- **Nouveaux addenda documentaires (`36` annexes × `12`)** : **`432` entrées** (`UNASSESSED`, toutes rattachées aux parents `V99`/`V115`/`V135` — jamais `1 152` tâches indépendantes).
+- **Total documentaire avant déduplication** : `720 + 432 = 1 152` identifiants (hors subdivisions `CB133` et `ART144`).
 
 ## 3. État technique vérifié le 2026-12-26
-- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`213/213` PASS**, `0` fail (`64` suites couvrant `60` modules ESM `src/spee/`).
-- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`46/46` parcours + captures PNG 4 angles)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
+- **Prototypes runtime & tests SPEE (`node --test scripts/verify-spee-*.mjs`)** : **`220/220` PASS**, `0` fail (`69` suites couvrant `64` modules ESM `src/spee/`).
+- **Build Vite `tools/spee-preview` + QA Playwright Chromium (`48/48` parcours + `10` planches contact `2×2` PNG propres)** : **PASS**, `0` erreur console / `0` erreur page, toutes reprises `resume=1` exactes, sentinelle 2D `atf_sentinel_v1` intacte.
 - **Build public 2D (`npm run build` + `npm run check:built`) & `npm run check`** : **PASS**, zéro fuite SPEE dans `dist/` (`SPEE_SOURCE_FILES_V150` source-only).
-- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM (pipeline offline prêt), certification visuelle humaine `VERIFIED_1TO1` = `0` (planches contact `30` GLB × `4` angles + captures WebGL PNG prêtes pour revue), réconciliation volontaire des `9` scripts historiques de gel SHA-256 à effectuer lors d'une PR vers `main`, maillages artistiques haute densité & textures finales restant à produire au-delà des `30` GLB + PBR `64×64`.
+- **Limites ouvertes** : accès direct dépôt privé `darknigthmare/alien_base` toujours `HTTP 403` hors scope du jeton VM (pipeline offline prêt), certification visuelle humaine `VERIFIED_1TO1` = `0/30` (planches `2×2` PNG + registre SHA-256 prêts pour signature humaine), réconciliation volontaire des `9` scripts historiques de gel SHA-256 à effectuer lors d'une PR vers `main`, maillages haute densité artistique pour les `20` actifs restants au-delà des `10` silhouettes composées + PBR `256×256` & `6` rigs glTF 2.0.
 
 

@@ -324,15 +324,15 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V144 — Plan de production assets Silent Colony](SPEE_USCM_V144_PLAN_ASSETS.md)
 - [V145 — Gate de production et prompt maître](SPEE_USCM_V145_GATE_PRODUCTION.md)
 
-## Addenda V146–V187 — Lore Alien, 30 GLB LOD/Anim, Fil rouge Ch. 01–12, 7 Loyautés, 5 Factions, 12 Incidents, Médical V122, Population RTS/FPS & CRT/Gamepad
-408 nouveaux addenda documentaires (`34` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
+## Addenda V146–V191 — Lore Alien, 30 GLB Haute Fidélité & Rigs, Fil rouge Ch. 01–12, 7 Loyautés, 5 Factions, Escouade 3D, Boucle Détresse 4 Phases & Planches 2×2
+432 nouveaux addenda documentaires (`36` annexes × `12`, tous `UNASSESSED` et **hors snapshot gelé V135 de 720 IDs**). **Décision propriétaire (2026-12-25) :** les lieux connus de la franchise (*LV-426*, *LV-223*, *Sevastopol*, *Fiorina 161*, *Planet 4*, *Jackson's Star / Renaissance*, *Auriga*, *LV-895*, *Lethe*) sont de **vrais lieux physiques placés sur leur planète/station respective à leur bonne position dans leur système solaire et dans l'univers** (`physical_homage_site`, visitables en voyage spatial selon l'ère active ou en Archive d'époque), **jamais** les planètes principales du fil rouge, qui se déploie sur des **mondes frontaliers originaux** (*Marche d'Ophir* `OR-11` à `OR-41`).
 - [V146 — Chronologie multi-continuités et ponts transmedia](SPEE_USCM_V146_CHRONOLOGIE_CONTINUITES.md)
 - [V147 — Géopolitique, factions, corporations et directives](SPEE_USCM_V147_GEOPOLITIQUE_FACTIONS.md)
 - [V148 — Atlas stellaire, secteurs, colonies et lieux emblématiques](SPEE_USCM_V148_ATLAS_SECTEURS_LIEUX.md)
 - [V149 — Taxonomie biologique, pathogène noir et écologie](SPEE_USCM_V149_BIOLOGIE_PATHOGENE_ECOLOGIE.md)
 - [V150 — Architecture navale, « Cassette Futurism » et vie à bord](SPEE_USCM_V150_VAISSEAUX_TECHNOLOGIE_VIE_BORD.md)
 - [V151 — Doctrine narrative, ton horrifique, campagne étoffée et pont Tantalus 2D](SPEE_USCM_V151_TON_HORREUR_PONT_TANTALUS.md)
-- [V152 — Consolidation lore, matrice de complétude V01–V187 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
+- [V152 — Consolidation lore, matrice de complétude V01–V191 et lacunes restantes](SPEE_USCM_V152_CONSOLIDATION_LORE.md)
 - [V153 — Doctrine militaire USCM, arsenal fictif et véhicules tactiques](SPEE_USCM_V153_DOCTRINE_USCM_ARSENAL_VEHICULES.md)
 - [V154 — Synthétiques, androïdes industriels, IA centrales et éthique artificielle](SPEE_USCM_V154_SYNTHETIQUES_IA_ETHIQUE.md)
 - [V155 — Civilisation des Ingénieurs, archéologie xéno et mystère cosmique](SPEE_USCM_V155_INGENIEURS_ARCHEOLOGIE_MYSTERE.md)
@@ -370,6 +370,8 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 - [V187 — Reçu de validation global : 7 Loyautés, 5 Factions, 12 Incidents, Médical V122, LOD/Anim GLB, WebAudio 3D, Population RTS/FPS, CRT/Gamepad, test:all & QA 43 parcours](SPEE_USCM_V187_RECU_GATE_V186_TEST_ALL_QA.md)
 - [V188 — Studio Revue 1:1 (4 Angles), Traqueur 3D Conduits/Bruit/Feu, Intérieurs Baie D/UD-4L/M577, Arsenal 1:1 LED, 21 Expéditions 3D & Passerelle H01/main](SPEE_USCM_V188_STUDIO_1TO1_TRAQUEUR3D_INTERIEURS_ARSENAL_EXP21_MAIN.md)
 - [V189 — Reçu de validation V188 : Studio 1:1 (4 angles + PNG), Traqueur 3D conduits, Intérieurs Baie D/UD-4L/M577, Arsenal 1:1 LED, 21 Expéditions 3D & Passerelle main](SPEE_USCM_V189_RECU_GATE_V188_STUDIO_EXP21_MAIN.md)
+- [V190 — Silhouettes Haute Fidélité (10 GLB Iconiques + PBR 256×256), Rigs Multi-Joints glTF 2.0, Escouade 3D USCM, Boucle Détresse 4 Phases, MU/TH/UR & Seegson Rewire, Planches 2×2 & Registre Humain](SPEE_USCM_V190_SILHOUETTES10_RIGS_ESCOUADE3D_DETRESSE4P_MUTHUR_2X2.md)
+- [V191 — Reçu de validation V190 : 10 Silhouettes Haute Fidélité + PBR 256×256, 6 Rigs glTF 2.0, Escouade 3D, Boucle Détresse 4 Phases, MU/TH/UR & Seegson Rewire, Planches 2×2 & QA 48 Parcours](SPEE_USCM_V191_RECU_GATE_V190_48_PARCOURS_2X2.md)
 
 
 
