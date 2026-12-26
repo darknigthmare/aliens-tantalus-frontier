@@ -5588,7 +5588,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc',
-    currentSha256: 'bc96e3e3f5b8c0709f6e4a980068bc4a20ecbe871929aac901077d0fea601f3f'
+    currentSha256: '182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8'
   }),
   'scripts/verify-m577-everywhere-v188.mjs': Object.freeze({
     previousSha256: '0dc423efebd85c422710c3ef7d6e972498bf8feedea7068a17a72fb77894c532',
@@ -5632,7 +5632,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: 'f300e13629a91365f8cb305438a90ab1ed947e4c33c808774bf4b911f2f0473e',
-    currentSha256: 'd1341c39c99aad8cee71bb16f533d80bcf1a792064fe9ccadb9d43e6da26afe2'
+    currentSha256: '48d2f9a771dabd2adb4fb256a88c1286a8832905accd5b8a6d57b455244244c0'
   }),
   'src/bioforge-lab-runtime-v188.js': Object.freeze({
     previousSha256: '9acc14f76c21ac7dc8ff558954e82b7694324156c12fb4d7883091adbf2d6bce',
@@ -5696,7 +5696,7 @@ export const CONTROL_ARCH_SUCCESSORS_20270102 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52',
-    currentSha256: '7619ce6b8c3eaf5d609d395cffb32382d189b124f2dd76d6504ae44ab1245c23'
+    currentSha256: 'd94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4'
   })
 });
 export function reviewedControlArch20270102(path, endpoint) {
