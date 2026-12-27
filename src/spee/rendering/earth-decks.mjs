@@ -4,7 +4,7 @@ import {mat} from './figures.mjs';
 import {enhance,shared} from './surface-maps.mjs';
 import {onFoot} from '../earth/decks.mjs';
 import {luck} from '../earth/zone.mjs';
-const CELL=300,CLOSE=230;
+const CELL=300,CLOSE=230,REACH=1500;
 class Sweep{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];}
  face(a,b,c,d,uv,k){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const L=Math.hypot(...n)||1;n=n.map(q=>q/L);const o=this.p.length/3;[a,b,c,d].forEach((q,i)=>{this.p.push(...q);this.n.push(...n);this.u.push(uv[i<1||i>2?0:1],uv[i<2?2:3]);this.c.push(...k);});this.i.push(o,o+1,o+2,o,o+2,o+3);}
  // A profile is a list of [sideways, height]; consecutive points make faces that look to the left of their direction.
@@ -30,11 +30,12 @@ float flow(vec2 u){float s=uTime*(.35+vF*2.6);return bn(vec2(u.x*2.1,u.y*.9-s))*
  const steelM=mat('edsteel',0x5b6466,{rough:.5,metal:.6}),concM=mat('edconc',0x7c7a73,{rough:.95,metal:0}),woodM=mat('edwood',0x4a4034,{rough:.95,metal:0}),rockM=mat('edrock',0x5e5b54,{rough:.95,metal:0}),beaconM=mat('edbeacon',0xff3322,{emissive:0xff2a14,glow:4});
  const m4=new T.Matrix4(),q4=new T.Quaternion(),e4=new T.Euler();
 
- function build(ways,piers,brooks){
+ // In steps, so that a frame never waits for a whole quarter of bridges.
+ function* build(ways,piers,brooks){let work=0;
   const group=new T.Group(),close=new T.Group(),own=[],keep=o=>{own.push(o);return o;},S={road:new Sweep(),conc:new Sweep(),steel:new Sweep(),wood:new Sweep(),mark:new Sweep()},F={rails:new Sweep()},I={},add=(k,x,y,z,yaw=0,sx=1,sy=1,sz=1,pitch=0,roll=0)=>(I[k]??=[]).push([x,y,z,yaw,sx,sy,sz,pitch,roll]);group.add(close);
   const C=[.52,.51,.49],D=[.4,.4,.39],steel=[.2,.22,.23],rust=[.27,.17,.12];
   const rail=(l,o,steelK=steel)=>{for(const [h,t] of [[1.06,.055],[.56,.03],[.1,.03]])F.rails.along(l,[[o-t/2,h-t/2],[o-t/2,h+t/2],[o+t/2,h+t/2],[o+t/2,h-t/2],[o-t/2,h-t/2]],steelK);for(let d=.3;d<l.at.at(-1);d+=1.7){const p=spot(l,d);add('post',p.x+p.sx*o,p.y,p.z+p.sz*o,p.yaw);}};
-  for(const r of ways){if(r.ys.length<2)continue;const l=lined(r.pts,r.ys),w=r.w/2,L=l.at.at(-1),foot=onFoot(r),track=['rail','transit'].includes(r.kind),k=luck(r.pts[0][0],r.pts[0][1],3);
+  for(const r of ways){if(r.ys.length<2)continue;if((work+=r.ys.length+8)>40){work=0;yield;}const l=lined(r.pts,r.ys),w=r.w/2,L=l.at.at(-1),foot=onFoot(r),track=['rail','transit'].includes(r.kind),k=luck(r.pts[0][0],r.pts[0][1],3);
    if(r.pier){// Timber jetty: planks across, two beams, piles down to the bed.
     S.wood.along(l,[[w,0],[-w,0]],[.62,.58,.5],1.6);for(const s of [-1,1])S.wood.along(l,s>0?[[w,-.28],[w,.06],[w-.14,.06]]:[[-w+.14,.06],[-w,.06],[-w,-.28]],[.36,.32,.27]);for(let d=.6;d<L;d+=5){const p=spot(l,d);if(!zone.wetAt(p.x,p.z)&&d>6)continue;for(const s of [-1,1])add('pile',p.x+p.sx*s*(w-.1),p.y-1.6,p.z+p.sz*s*(w-.1),0,1,4.2+(d%15<5&&s>0?1.4:0),1);if(d%15<5)add('bollard',p.x+p.sx*(w-.3),p.y,p.z+p.sz*(w-.3),0,.7,.8,.7);}continue;}
    const depth=foot?.32:track?1.1:.75+Math.min(1.1,L*.006);
@@ -56,26 +57,30 @@ float flow(vec2 u){float s=uTime*(.35+vF*2.6);return bn(vec2(u.x*2.1,u.y*.9-s))*
    else{const every=foot?15:track?22:27,off=L<every*1.3?L/2:every*.6;for(let d=off;d<L-3;d+=every){const p=spot(l,d),wet=zone.wetAt(p.x,p.z),bed=(wet?.level??zone.land(p.x,p.z))-(wet?2.5:.4),H=p.y-depth-bed;if(H<2.2+(wet?2.5:0)||!wet&&zone.onRoad(p.x,p.z,.6))continue;if(L<=every*1.3&&L<16)continue;
      if(foot)add('column',p.x,bed+H/2,p.z,0,.55,H,.55);else if(r.w>8)for(const s of [-1,1])add('column',p.x+p.sx*s*w*.55,bed+H/2,p.z+p.sz*s*w*.55,0,1.15,H,1.15);else add('column',p.x,bed+H/2,p.z,0,1.5,H,1.5);add('capC',p.x,p.y-depth-.3,p.z,p.yaw,r.w*(foot?.8:.92),.75,foot?.6:1.3);if(wet)add('capC',p.x,wet.level-.4,p.z,p.yaw,r.w*(foot?.6:.8),2.2,foot?1.2:2.8);}}
   }
-  for(const q of piers){const V=q.rings.map(r=>r.map(p=>new T.Vector2(...p))),all=V.flat(),y=q.y;for(const t of T.ShapeUtils.triangulateShape(V[0].slice(),V.slice(1))){const [a,b,c]=t.map(i=>all[i]),o=S.conc.p.length/3;for(const v of [a,b,c]){S.conc.p.push(v.x,y,v.y);S.conc.n.push(0,1,0);S.conc.u.push(v.x/3,v.y/3);S.conc.c.push(.6,.58,.54);}S.conc.i.push(o,o+1,o+2);}
+  for(const q of piers){yield;const V=q.rings.map(r=>r.map(p=>new T.Vector2(...p))),all=V.flat(),y=q.y;for(const t of T.ShapeUtils.triangulateShape(V[0].slice(),V.slice(1))){const [a,b,c]=t.map(i=>all[i]),o=S.conc.p.length/3;for(const v of [a,b,c]){S.conc.p.push(v.x,y,v.y);S.conc.n.push(0,1,0);S.conc.u.push(v.x/3,v.y/3);S.conc.c.push(.6,.58,.54);}S.conc.i.push(o,o+1,o+2);}
    for(const r of q.rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[j],b=r[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)continue;S.conc.face([a[0],q.level-2.6,a[1]],[b[0],q.level-2.6,b[1]],[b[0],y,b[1]],[a[0],y,a[1]],[0,L/4,0,1],[.36,.35,.32]);const n=[(b[1]-a[1])/L,-(b[0]-a[0])/L];for(let d=5;d<L-3;d+=10){const x=a[0]+(b[0]-a[0])*d/L,z=a[1]+(b[1]-a[1])*d/L;add('pile',x,(y+q.level)/2-.6,z,0,1.3,y-q.level+2.8,1.3);const s=insideRing(q.rings[0],x-n[0]*.7,z-n[1]*.7)?-1:1;add('bollard',x+n[0]*.7*s,y,z+n[1]*.7*s);}}}
-  const water=new Sweep();for(const b of brooks){if(b.dry)continue;const l=lined(b.pts,b.ys),w=b.w/2,n=b.pts.length;for(let i=1;i<n;i++){const s=Math.min(1,Math.abs(b.ys[i]-b.ys[i-1])/(l.at[i]-l.at[i-1]||1)*2.2);water.along({pts:l.pts.slice(i-1,i+1),ys:l.ys.slice(i-1,i+1),sx:l.sx.slice(i-1,i+1),sz:l.sz.slice(i-1,i+1),at:l.at.slice(i-1,i+1)},[[w,0],[-w,0]],[s,b.w,0],1);}
+  const water=new Sweep();for(const b of brooks){if(b.dry)continue;if((work+=b.pts.length)>60){work=0;yield;}const l=lined(b.pts,b.ys),w=b.w/2,n=b.pts.length;for(let i=1;i<n;i++){const s=Math.min(1,Math.abs(b.ys[i]-b.ys[i-1])/(l.at[i]-l.at[i-1]||1)*2.2);water.along({pts:l.pts.slice(i-1,i+1),ys:l.ys.slice(i-1,i+1),sx:l.sx.slice(i-1,i+1),sz:l.sz.slice(i-1,i+1),at:l.at.slice(i-1,i+1)},[[w,0],[-w,0]],[s,b.w,0],1);}
    const built=zone.urban>.4||b.kind!=='stream',K=built?[.5,.49,.46]:[.2,.165,.115];for(const s of [-1,1]){const p=built?[[w,-.12],[w,.2],[w+.28,.2],[w+.28,-.3]]:[[w-.12,-.1],[w+.1,.1],[w+.5,.15],[w+1.1,-.18]];S.conc.along(l,s>0?p:p.map(([o,h])=>[-o,h]).reverse(),K,2);}
    if(!built)for(let d=.8;d<l.at.at(-1);d+=1.5){const p=spot(l,d),k=luck(p.x,p.z,21);if(k>.62)continue;const s=k<.31?-1:1,o=s*(w*(.55+luck(p.x,p.z,22)*.9)),z=.09+Math.pow(luck(p.x,p.z,23),3)*.55;add('stone',p.x+p.sx*o,p.y-.02,p.z+p.sz*o,k*20,z*1.2,z,z);}}
-  for(const [k,s] of Object.entries(S)){const o=s.mesh(T,M[k],keep,k!=='mark');if(o)group.add(o);}{const o=F.rails.mesh(T,M.steel,keep,false);if(o)close.add(o);}
+  for(const [k,s] of Object.entries(S)){yield;const o=s.mesh(T,M[k],keep,k!=='mark');if(o)group.add(o);}{const o=F.rails.mesh(T,M.steel,keep,false);if(o)close.add(o);}
   if(water.i.length){const o=water.mesh(T,brookM,keep,false);o.renderOrder=2;group.add(o);}
   const LOOK={post:[G.post,steelM,1],column:[G.column,concM,0],pile:[G.pile,woodM,0],capC:[G.cap,concM,0],bollard:[G.bollard,steelM,1],stone:[G.stone,rockM,1],sleeper:[G.sleeper,woodM,1],cable:[G.cable,steelM,0],beacon:[G.cap,beaconM,0]};
-  for(const [k,list] of Object.entries(I)){const [g,m,near]=LOOK[k],o=new T.InstancedMesh(g,m,list.length);list.forEach(([x,y,z,yaw,sx,sy,sz,pitch,roll],i)=>o.setMatrixAt(i,m4.compose(new T.Vector3(x,y,z),q4.setFromEuler(e4.set(pitch,yaw,roll,'YXZ')),new T.Vector3(sx,sy,sz))));o.computeBoundingSphere();o.castShadow=k!=='sleeper'&&k!=='cable';o.receiveShadow=true;(near?close:group).add(o);own.push(o);}
+  for(const [k,list] of Object.entries(I)){yield;const [g,m,near]=LOOK[k],o=new T.InstancedMesh(g,m,list.length);list.forEach(([x,y,z,yaw,sx,sy,sz,pitch,roll],i)=>o.setMatrixAt(i,m4.compose(new T.Vector3(x,y,z),q4.setFromEuler(e4.set(pitch,yaw,roll,'YXZ')),new T.Vector3(sx,sy,sz))));o.computeBoundingSphere();o.castShadow=k!=='sleeper'&&k!=='cable';o.receiveShadow=true;(near?close:group).add(o);own.push(o);}
   return {group,close,own};
  }
+ const free=c=>{root.remove(c.group);for(const o of c.own)o.dispose?.();};
  const middle=pts=>pts[pts.length>>1],cellOf=p=>Math.floor(p[0]/CELL)+','+Math.floor(p[1]/CELL);
- function sort(eye){seen=zone.version??0;const by=new Map(),put=(p,k,o)=>{if(drawn.has(o))return;drawn.add(o);const c=cellOf(p);if(!by.has(c))by.set(c,{ways:[],piers:[],brooks:[],x:(Math.floor(p[0]/CELL)+.5)*CELL,z:(Math.floor(p[1]/CELL)+.5)*CELL});by.get(c)[k].push(o);};
-  for(const r of [...zone.roads,...zone.rails])if(r.bridge&&r.ys)put(middle(r.pts),'ways',r);for(const q of zone.piers??[])put(q.rings[0][0],'piers',q);for(const b of zone.brooks??[])put(middle(b.pts),'brooks',b);queue.push(...by.values());queue.sort((a,b)=>Math.hypot(a.x-eye.x,a.z-eye.z)-Math.hypot(b.x-eye.x,b.z-eye.z));}
- const next=()=>{const q=queue.shift(),b=build(q.ways,q.piers,q.brooks);root.add(b.group);cells.push({...q,...b});};
- return {root,get waiting(){return queue.length;},
-  // Near cells first, one at a time; the first call draws what surrounds the craft.
-  update(dt,eye){if(seen!==(zone.version??0)){sort(eye);for(let i=0;i<4&&queue.length;i++)next();}else if(queue.length)next();if((looked-=dt)>0)return;looked=.4;for(const c of cells){const d=Math.max(0,Math.hypot(c.x-eye.x,c.z-eye.z)-CELL*.71);c.close.visible=d<(small?CLOSE*.5:CLOSE);}},
+ function sort(){seen=zone.version??0;const by=new Map(),put=(p,k,o)=>{if(drawn.has(o))return;drawn.add(o);const c=cellOf(p);if(!by.has(c))by.set(c,{ways:[],piers:[],brooks:[],x:(Math.floor(p[0]/CELL)+.5)*CELL,z:(Math.floor(p[1]/CELL)+.5)*CELL});by.get(c)[k].push(o);};
+  for(const r of [...zone.roads,...zone.rails])if(r.bridge&&r.ys)put(middle(r.pts),'ways',r);for(const q of zone.piers??[])put(q.rings[0][0],'piers',q);for(const b of zone.brooks??[])put(middle(b.pts),'brooks',b);queue.push(...by.values());}
+ // Cells come within reach and go: nearest first, as one job of the zone when it has a list of them, at once otherwise.
+ const reach=small?REACH*.6:REACH,far=(c,eye)=>Math.max(0,Math.hypot(c.x-eye.x,c.z-eye.z)-CELL*.71);let going=null;
+ function* raise(q){const b=yield* build(q.ways,q.piers,q.brooks);root.add(b.group);cells.push({...q,...b});going=null;}
+ function next(eye,now=false){let n=-1,d=reach;queue.forEach((q,i)=>{const e=far(q,eye);if(e<d){d=e;n=i;}});if(n<0)return false;const [q]=queue.splice(n,1),g=raise(going=q);if(!now&&zone.jobs)zone.jobs.add(g,{key:'decks',rank:d/1e3-.2});else while(!g.next().done);return true;}
+ return {root,get waiting(){return queue.length+(going?1:0);},
+  // `all` builds what is within reach before returning: the first picture.
+  update(dt,eye,all=false){if(seen!==(zone.version??0))sort();if(all){while(next(eye,true));}else if(!going&&queue.length)next(eye);if((looked-=dt)>0)return;looked=.4;for(let i=cells.length;i--;){const c=cells[i],d=far(c,eye);c.close.visible=d<(small?CLOSE*.5:CLOSE);if(d>reach+300){free(c);cells.splice(i,1);queue.push({ways:c.ways,piers:c.piers,brooks:c.brooks,x:c.x,z:c.z});}}},
   // Data that left the zone leaves the scene too.
-  drop(test){for(let i=cells.length;i--;)if(test(cells[i])){const c=cells[i];for(const l of [c.ways,c.piers,c.brooks])for(const o of l)drawn.delete(o);root.remove(c.group);for(const o of c.own)o.dispose?.();cells.splice(i,1);}},
+  drop(test){for(let i=cells.length;i--;)if(test(cells[i])){const c=cells[i];for(const l of [c.ways,c.piers,c.brooks])for(const o of l)drawn.delete(o);free(c);cells.splice(i,1);}for(let i=queue.length;i--;)if(test(queue[i])){for(const l of [queue[i].ways,queue[i].piers,queue[i].brooks])for(const o of l)drawn.delete(o);queue.splice(i,1);}},
   dispose(){this.drop(()=>true);scene.remove(root);for(const o of shareds)o.dispose?.();}};
 }
 const insideRing=(r,x,z)=>{let k=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>z!==r[j][1]>z&&x<(r[j][0]-r[i][0])*(z-r[i][1])/(r[j][1]-r[i][1])+r[i][0])k=!k;return k;};

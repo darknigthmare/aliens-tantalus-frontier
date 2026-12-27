@@ -10,7 +10,11 @@ export const CELL=48,REACH=2;
 export const BODY=Object.freeze({bench:[1.8,.62,.85],seat:[2.4,.6,.48],planter:[1.7,1.7,.75],trough:[2.2,.7,.62],bollard:[.2,.2,.95],hydrant:[.34,.34,.9],bin:[.5,.5,1.05],postbox:[.55,.42,1.35],cabinet:[1.15,.42,1.35],rack:[2.1,.5,.85],table:[.72,.72,.75],chair:[.42,.42,.8],parasol:[.12,.12,2.4],kiosk:[2.3,2.3,3],fountain:[0,0,.62],grille:null,column:[1.15,1.15,3.4]});
 const BASIN=2.75,made=new WeakMap();
 export function streetOf(zone){
- if(made.has(zone))return made.get(zone);const cells=new Map(),L=(x,z,n)=>luck(x+zone.lat*31,z+zone.lon*17,n);let version=zone.version;
+ if(made.has(zone))return made.get(zone);const cells=new Map(),L=(x,z,n)=>luck(x+zone.lat*31,z+zone.lon*17,n);let version=zone.version,moves=0;const whole=new Set();
+ // A cell laid while the map all around it was in stays as it is; the others are laid again when more of the map comes.
+ const settle=()=>{if(version===zone.version)return;version=zone.version;if(!zone.covered){cells.clear();return;}for(;moves<(zone.moved?.length??0);moves++){const b=zone.moved[moves];for(const k of whole){const [i,j]=k.split(',').map(Number);if(i*CELL<b.x1&&(i+1)*CELL>b.x0&&j*CELL<b.z1&&(j+1)*CELL>b.z0)whole.delete(k);}}for(const k of [...cells.keys()])if(!whole.has(k))cells.delete(k);};
+ // Trees, lamps and parked things belong to the sectors the cell and its margin touch.
+ const planted=(name,x0,z0)=>{if(!zone.dress)return zone[name]??[];const S=160,out=[];for(let j=Math.floor((z0-24)/S);j*S<z0+CELL+24;j++)for(let i=Math.floor((x0-24)/S);i*S<x0+CELL+24;i++)out.push(...zone.dress(i,j)[name]);return out;};
  // A house that stands open is still a house: nothing is set down in it.
  const shut=(x,z,r=0)=>zone.blocked(x,z,r)||zone.buildingsNear(x,z,r+.1).some(b=>b.open&&(contains(b.rings[0],x,z)||b.rings[0].some((p,i,a)=>segmentDistance(x,z,a[(i+a.length-1)%a.length],p)<r)));
  // Free distance to the nearest wall, and to the nearest edge of a roadway.
@@ -18,7 +22,7 @@ export function streetOf(zone){
  const toRoad=(x,z,m)=>{let d=m;for(const r of zone.roadsNear(x,z,m+9)){if(r.kind==='pedestrian'||r.kind==='path'||r.w<3.2)continue;for(let i=1;i<r.pts.length;i++)d=Math.min(d,segmentDistance(x,z,r.pts[i-1],r.pts[i])-r.w/2);}for(const r of zone.rails??[]){if(r.bridge||Math.abs(r.pts[0][0]-x)+Math.abs(r.pts[0][1]-z)>900)continue;for(let i=1;i<r.pts.length;i++)d=Math.min(d,segmentDistance(x,z,r.pts[i-1],r.pts[i])-1.6);}return d;};
  function lay(ci,cj){
   const out=[],x0=ci*CELL,z0=cj*CELL,cx=x0+CELL/2,cz=z0+CELL/2,town=zone.urbanAt?.(cx,cz)??zone.urban;if(town<.3||!zone.roadsNear||Math.hypot(cx,cz)>9e5)return out;
-  const inside=(x,z)=>x>=x0&&x<x0+CELL&&z>=z0&&z<z0+CELL,trees=(zone.trees??[]).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),lamps=(zone.lamps??[]).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),cars=(zone.parked??[]).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),soft=(x,z)=>['grass','wood','farmland'].includes(zone.coverAt?.(x,z));
+  const inside=(x,z)=>x>=x0&&x<x0+CELL&&z>=z0&&z<z0+CELL,trees=planted('trees',x0,z0).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),lamps=planted('lamps',x0,z0).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),cars=planted('parked',x0,z0).filter(t=>Math.abs(t.x-cx)<CELL&&Math.abs(t.z-cz)<CELL),soft=(x,z)=>['grass','wood','farmland'].includes(zone.coverAt?.(x,z));
   const free=(x,z,r)=>!shut(x,z,r)&&!zone.wetAt(x,z)&&!zone.onRoad(x,z,r)&&Math.hypot(x,z)>13+r&&!trees.some(t=>Math.hypot(t.x-x,t.z-z)<r+.45)&&!lamps.some(t=>Math.hypot(t.x-x,t.z-z)<r+.3)&&!cars.some(t=>Math.hypot(t.x-x,t.z-z)<r+Math.hypot(t.size[0],t.size[2])/2)&&!(zone.posts??[]).some(p=>Math.hypot(p.x-x,p.z-z)<8+r)&&!out.some(o=>Math.hypot(o.x-x,o.z-z)<r+(o.kind==='fountain'?BASIN:BODY[o.kind]?Math.hypot(BODY[o.kind][0],BODY[o.kind][1])/2:.1));
   const put=(kind,x,z,yaw,r,s=L(x,z,7))=>{if(!inside(x,z)||!free(x,z,r)||shut(x,z,kind==='bollard'?2.2:Math.max(r+1.5,2.9)))return false;out.push({kind,x,z,y:zone.land(x,z),yaw,s});return true;};
   // The line everything in a square falls in with: the longest street or wall nearby.
@@ -43,9 +47,9 @@ export function streetOf(zone){
   if(town>.35)for(const t of trees)if(inside(t.x,t.z)&&t.kind!=='conifer'&&!soft(t.x,t.z)&&!zone.onRoad(t.x,t.z,.7)&&!shut(t.x,t.z,.9)&&Math.hypot(t.x,t.z)>13)out.push({kind:'grille',x:t.x,z:t.z,y:t.y,yaw:turn,s:t.scale});
   return out;
  }
- const street={cell(i,j){if(version!==zone.version){version=zone.version;cells.clear();}const k=i+','+j;let c=cells.get(k);if(!c){if(cells.size>160)cells.clear();cells.set(k,c=lay(i,j));}return c;},
+ const street={cell(i,j){settle();const k=i+','+j;let c=cells.get(k);if(!c){if(cells.size>160){cells.clear();whole.clear();}cells.set(k,c=lay(i,j));if(zone.covered?.({x0:i*CELL-60,z0:j*CELL-60,x1:(i+1)*CELL+60,z1:(j+1)*CELL+60}))whole.add(k);}return c;},
   // Everything within `n` cells of a spot; at most `fresh` new cells a call.
-  near(x,z,n=REACH,fresh=99){if(version!==zone.version){version=zone.version;cells.clear();}const ci=Math.floor(x/CELL),cj=Math.floor(z/CELL),out=[];let whole=true;for(let r=0;r<=n;r++)for(let j=cj-r;j<=cj+r;j++)for(let i=ci-r;i<=ci+r;i++){if(Math.max(Math.abs(i-ci),Math.abs(j-cj))!==r)continue;if(!cells.has(i+','+j)&&fresh--<=0){whole=false;continue;}out.push({key:i+','+j,list:this.cell(i,j)});}return {cells:out,whole};},
+  near(x,z,n=REACH,fresh=99){settle();const ci=Math.floor(x/CELL),cj=Math.floor(z/CELL),out=[];let whole=true;for(let r=0;r<=n;r++)for(let j=cj-r;j<=cj+r;j++)for(let i=ci-r;i<=ci+r;i++){if(Math.max(Math.abs(i-ci),Math.abs(j-cj))!==r)continue;if(!cells.has(i+','+j)&&fresh--<=0){whole=false;continue;}out.push({key:i+','+j,list:this.cell(i,j)});}return {cells:out,whole};},
   held:new Map(),
   follow(solids,x,z){const {cells:list,whole}=this.near(x,z,1,1),now=new Set(list.map(c=>c.key));for(const [k,l] of this.held)if(!now.has(k)&&whole||l.solids!==solids){this.held.get(k).solids.remove('street:'+k);this.held.delete(k);}for(const c of list)if(this.held.get(c.key)?.list!==c.list){solids.add('street:'+c.key,wallsOf(c.list));this.held.set(c.key,{list:c.list,solids});}return whole;}};
  made.set(zone,street);return street;

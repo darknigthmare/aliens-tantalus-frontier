@@ -167,6 +167,23 @@ export function grid(items, box, cell = 40) {
     } };
 }
 
+// The parts of a line that lie inside a box, cut exactly on its border.
+export const clipLine = (points, box) => split(points, false, box) ?? [points];
+
+// The same buckets for things that come and go. `boxes(item)` gives one or several boxes: a street is filed under its stretches.
+export function liveGrid(boxes, cell = 40) {
+  const cells = new Map(), key = (i, j) => (i + 32768) * 65536 + j + 32768, at = v => Math.floor(v / cell);
+  const visit = (item, fn) => { for (const b of [].concat(boxes(item))) for (let j = at(b.y0); j <= at(b.y1); j++) for (let i = at(b.x0); i <= at(b.x1); i++) fn(key(i, j)); };
+  return { add: item => visit(item, k => { const c = cells.get(k); if (!c) cells.set(k, [item]); else if (c.at(-1) !== item && !c.includes(item)) c.push(item); }),
+    remove: item => visit(item, k => { const c = cells.get(k), n = c ? c.indexOf(item) : -1; if (n >= 0) { c.splice(n, 1); if (!c.length) cells.delete(k); } }),
+    at: (x, y) => cells.get(key(at(x), at(y))) || [], get size() { return cells.size; },
+    near(x, y, radius) {
+      const found = new Set();
+      for (let j = at(y - radius); j <= at(y + radius); j++) for (let i = at(x - radius); i <= at(x + radius); i++) { const c = cells.get(key(i, j)); if (c) for (const item of c) found.add(item); }
+      return found;
+    } };
+}
+
 // Inside test for one large outline asked thousands of times: its edges are sorted into bands first. Holes count as outside.
 export function insider(rings) {
   const b = bounds(rings[0]), edges = rings.flatMap(r => r.map((p, i) => [r[(i + r.length - 1) % r.length], p])), n = Math.max(1, Math.min(400, edges.length >> 3)), h = (b.y1 - b.y0) / n || 1, bands = Array.from({ length: n }, () => []);

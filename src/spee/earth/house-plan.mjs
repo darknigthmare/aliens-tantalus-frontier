@@ -60,8 +60,10 @@ const LIFE={// What stands in each kind of room: [thing, width, depth, height]. 
  studio:[['units',1.8,.62,.92],['bed',1.4,2.02,.6],['cold',.65,.66,1.7],['wardrobe',1.1,.6,2.1],['sofa',1.7,.85,.82],['*dining',.9,.75,.75],['bookcase',1.1,.34,2],['set',1.1,.42,1.05],['plant',.4,.4,1.2],['desk',1.1,.58,.75]]};
 
 // On a slope the shallow version may stand where the deep one would have the hill in its back room.
-export function planHouse(zone,b,{force=false}={}){if(!force&&!mayOpen(b))return null;return layHouse(zone,b,b.kind==='shed'?16:12)??layHouse(zone,b,7);}
-function layHouse(zone,b,deep){
+export const planHouse=(zone,b,o)=>{const g=planSteps(zone,b,o);for(;;){const r=g.next();if(r.done)return r.value;}};
+// The same, handed over in small pieces.
+export function* planSteps(zone,b,{force=false}={}){if(!force&&!mayOpen(b))return null;yield;return (yield* layHouse(zone,b,b.kind==='shed'?16:12))??(yield* layHouse(zone,b,7));}
+function* layHouse(zone,b,deep){
  const f=facadeOf(b,zone),door=streetDoor(zone,b,f);if(!door)return null;const ring=f.rings[0],{e}=door,rnd=random(luck(b.x,b.z,72));
  // The floor sits just above the highest ground under it; a step at the door makes up the difference.
  let high=zone.land(...e.at(door.t,.9));
@@ -76,7 +78,7 @@ function layHouse(zone,b,deep){
  const pb=bounds(poly);for(let j=0;j<=6;j++)for(let i=0;i<=6;i++){const x=pb.x0+(pb.x1-pb.x0)*i/6,z=pb.y0+(pb.y1-pb.y0)*j/6;if(contains(poly,x,z))high=Math.max(high,zone.land(x,z));}for(const [x,z] of poly)high=Math.max(high,zone.land(x,z));
  // Outlines that overlap on the plan share walls nobody could walk through.
  for(const q of zone.buildingsNear((pb.x0+pb.x1)/2,(pb.y0+pb.y1)/2,Math.max(pb.x1-pb.x0,pb.y1-pb.y0)/2+1)){if(q===b||q.low>2.4)continue;const r=q.rings[0];if(r.some(([x,z])=>contains(poly,x,z)&&wallGap(poly,x,z)>.05)||poly.some(([x,z])=>contains(r,x,z))||contains(r,...world(0,.5))||[.8,.3,-.2,-.6].some(v=>{const [x,z]=world(0,-v);return r.some((k,i)=>segmentDistance(x,z,r[(i+r.length-1)%r.length],k)<.5);}))return null;}
- const base=high+.05;
+ yield;const base=high+.05;
  let flight=.9,street=zone.land(...e.at(door.t,1.25));for(let n=0;n<2;n++){flight=Math.max(.9,(base-street)*1.5);street=zone.land(...e.at(door.t,.35+flight));}
  if(base-street>1.15||base-f.base>1.05||f.base-base>1.1)return null;const [ox,oz]=e.at(door.t,flight+.5);if(base-street>.5&&(zone.blocked(ox,oz,.35)||zone.onRoad(ox,oz,-.4)))return null;
  // Floors: the street front is one storey, the rest follow the windows.
@@ -89,6 +91,7 @@ function layHouse(zone,b,deep){
  let stairs=null;if(two){let bs=-1e9;for(const [run,W] of [[Math.max(3.7,rise*1.32),1.02],[Math.max(2.7,rise*1.06),.9]])if(!stairs)for(const g of edges){if(g.L<run+1.15)continue;for(const off of [.95,(g.L-run)/2,g.L-run-.95]){if(off<.9||off+run>g.L-.2&&off+run+.9>g.L+.01)continue;for(const way of [1,-1]){const s=off+run/2,x=g.a[0]+g.u[0]*s+g.n[0]*(W/2+.03),z=g.a[1]+g.u[1]*s+g.n[1]*(W/2+.03),o={floor:0,x,z,u:g.u,w:run,d:W};if(!holds(poly,o)||!free(o))continue;
    const ends=[-1,1].map(k=>({floor:0,x:x+g.u[0]*k*(run/2+.45),z:z+g.u[1]*k*(run/2+.45),u:g.u,w:.9,d:W}));if(!ends.every(q=>holds(poly,q)))continue;const low=ends[way>0?0:1],high=ends[way>0?1:0],[lu,lv]=loc(low.x,low.z),[,hv]=loc(high.x,high.z),onFront=Math.abs(g.n[0]*V[0]+g.n[1]*V[1])>.7&&loc(...g.a)[1]<1?-7:0,score=-Math.hypot(lu,lv-2)*.5+(hv-lv)*.35+onFront+rnd()*.5;if(score>bs){bs=score;stairs={x,z,u:g.u.map(v=>v*way),run,w:W,rise,wall:g,steps:Math.round(rise/.185),low,high,box:o};}}}}
   if(!stairs&&size>62)return null;if(!stairs)two=false;else busy.push({...stairs.box,why:'stairs'},{...stairs.low,why:'way'},{...stairs.box,floor:1,why:'stairs'},{...stairs.high,floor:1,why:'way'});}
+ yield;
  // Rooms: one line across the depth, with a doorway in it.
  const use=b.kind==='shed'?'workshop':f.shops&&f.front?(luck(b.x,b.z,73)<.3?'cafe':'shop'):!f.front?'living':'lobby',depth=Math.max(...L.map(p=>p[1])),partitions=[],rooms=[],ceil=[low0,two?Math.min(b.y1-.12,upTop-.12):0];
  const split=(floor,kinds,shares)=>{const y0=base+(floor?rise:0),y1=ceil[floor];let made=null;
@@ -101,6 +104,7 @@ function layHouse(zone,b,deep){
   rooms.push(...(made??[{floor,kind:kinds[2]??kinds[0],poly,y0,y1}]));};
  const fix=p=>area(p)<0?[...p].reverse():p;
  split(0,use==='living'?['living','kitchen','living']:use==='lobby'?['lobby','store','lobby']:[use,'store',use],use==='lobby'?[.5,.42,.6]:[.62,.7,.5]);if(two)split(1,['living','bedroom','studio'],[.55,.48,.62]);
+ yield;
  // Real windows: the painted ones that open on these rooms.
  const openings=[];for(let i=0;i<ring.length;i++){const w=edgeOf(ring,i);if(w.L<1)continue;for(const o of openingsOf(f,w,b)){if(o.kind==='door'&&!(i===e.i&&o.bay===door.opening.bay&&o.t0===door.opening.t0)){if(!f.shops)continue;}if(o.storey>(two?1:0))continue;const Y0=f.base+o.y0,Y1=f.base+o.y1,fl=o.storey;if(o.kind!=='door'&&(Y0<base+(fl?rise:0)+.02||Y1>ceil[fl]-.02&&Y1-ceil[fl]>.6))continue;
    const mine=o.t0===door.opening.t0&&i===e.i&&fl===0&&o.kind==='door',room=[o.t0-.06,o.t1+.06].every(t=>edges.some(g=>{const [x,z]=w.at(t,-WALL),s=(x-g.a[0])*g.u[0]+(z-g.a[1])*g.u[1];return s>.05&&s<g.L-.05&&Math.abs((x-g.a[0])*g.n[0]+(z-g.a[1])*g.n[1])<.06;}));if(!room&&!mine)continue;if(!mine&&!onlySelf(zone,b,...w.at((o.t0+o.t1)/2,1),.1))continue;
@@ -116,29 +120,31 @@ function layHouse(zone,b,deep){
   for(let n=0;n<16;n++){const g=list[Math.floor(rnd()*list.length)],s=n%3===0?w/2+.05:n%3===1?g.l-w/2-.05:w/2+.05+rnd()*(g.l-w-.1),nx=-g.u[1],nz=g.u[0],o={floor:room.floor,x:g.p[0]+g.u[0]*s+nx*(d/2+.04),z:g.p[1]+g.u[1]*s+nz*(d/2+.04),u:g.u,w,d};if(!holds(room.poly,o)||!free(o))continue;
    if(openings.some(q=>q.storey===room.floor&&q.y0-room.y0<h-.05&&[.1,.5,.9].some(t=>{const [x,z]=q.wall.at(q.t0+(q.t1-q.t0)*t,-WALL-d/2);const du=(x-o.x)*o.u[0]+(z-o.z)*o.u[1],dv=-(x-o.x)*o.u[1]+(z-o.z)*o.u[0];return Math.abs(du)<w/2+.05&&Math.abs(dv)<d/2+.2;})))continue;
    items.push({...o,h,name,seed:rnd(),room});busy.push({...o,why:'item'});return true;}return false;};
- for(const room of rooms){const A=Math.abs(area(room.poly));let n=0;const most=Math.min(LIFE[room.kind].length,2+Math.floor(A/5));for(const [k,w,d,h] of LIFE[room.kind]){if(n>=most)break;if(h<room.y1-room.y0-.1&&put(room,k,w,d,h))n++;}const c=middle(room.poly);room.lamp=[c[0],Math.min(room.y1-.32,room.y0+2.75),c[1]];}
+ for(const room of rooms){yield;const A=Math.abs(area(room.poly));let n=0;const most=Math.min(LIFE[room.kind].length,2+Math.floor(A/5));for(const [k,w,d,h] of LIFE[room.kind]){if(n>=most)break;if(h<room.y1-room.y0-.1&&put(room,k,w,d,h))n++;}const c=middle(room.poly);room.lamp=[c[0],Math.min(room.y1-.32,room.y0+2.75),c[1]];}
  const plan={id:b.id,b,f,ring,poly,edges,base,rise,two,street,flight,ceil,rooms,partitions,openings,main,door:{e,t:mt,half},stairs,items,use,seed:b.seed,world,loc,bay:e};
  // Someone of ordinary build must reach every room: what stands in the way is taken out again.
- const out=[];for(;;){const miss=lost(plan);if(!miss)break;const k=items.findLastIndex(q=>q.floor===miss.floor);if(k<0)return null;out.push(...items.splice(k,1));}
+ const out=[];for(;;){yield;const miss=yield* lost(plan);if(!miss)break;const k=items.findLastIndex(q=>q.floor===miss.floor);if(k<0)return null;out.push(...items.splice(k,1));}
  // Most of it was innocent: put back whatever leaves the way free.
- const some=out.reverse().slice(1);items.push(...some);if(some.length&&lost(plan)){items.length-=some.length;for(const q of some){items.push(q);if(lost(plan))items.pop();}}
- plan.controls=controls(plan);return plan;
+ const some=out.reverse().slice(1);items.push(...some);if(some.length&&(yield* lost(plan))){items.length-=some.length;for(const q of some){items.push(q);yield;if(yield* lost(plan))items.pop();}}
+ yield;plan.controls=controls(plan);return plan;
 }
 // Rooms that cannot be walked to; null when all can.
 const MASK=new WeakMap();
-export function reachable(plan){
+export const reachable=plan=>{const g=reachSteps(plan);for(;;){const r=g.next();if(r.done)return r.value;}};
+function* reachSteps(plan){
  const S=.18,R=.37,b=bounds(plan.poly),w=Math.ceil((b.x1-b.x0)/S)+1,h=Math.ceil((b.y1-b.y0)/S)+1,at=k=>[b.x0+k%w*S,b.y0+Math.floor(k/w)*S];
  // The outline does not change while furniture is tried: asked once.
- let inside=MASK.get(plan.poly);if(!inside){inside=new Uint8Array(w*h);for(let k=0;k<w*h;k++)if(!contains(plan.poly,...at(k)))inside[k]=1;MASK.set(plan.poly,inside);}
- const back=[0,1].map(f=>{const g=new Int32Array(w*h).fill(-3);// -3 shut or not visited, otherwise the cell one came from
+ let inside=MASK.get(plan.poly);if(!inside){inside=new Uint8Array(w*h);for(let k=0;k<w*h;k++){if(k%900===899)yield;if(!contains(plan.poly,...at(k)))inside[k]=1;}MASK.set(plan.poly,inside);}
+ const back=[];for(const f of [0,1])back.push(yield* flow(f));
+ function* flow(f){const g=new Int32Array(w*h).fill(-3);// -3 shut or not visited, otherwise the cell one came from
   const shut=inside.slice();
-  const y=plan.base+(f?plan.rise:0);for(const s of solidsOf(plan,true,f)){if(s.y0>y+1.7||s.y1<y+.15)continue;const i0=Math.max(0,Math.floor((Math.min(s.ax,s.bx)-R-b.x0)/S)),i1=Math.min(w-1,Math.ceil((Math.max(s.ax,s.bx)+R-b.x0)/S)),j0=Math.max(0,Math.floor((Math.min(s.az,s.bz)-R-b.y0)/S)),j1=Math.min(h-1,Math.ceil((Math.max(s.az,s.bz)+R-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(!shut[k]&&segmentDistance(b.x0+i*S,b.y0+j*S,[s.ax,s.az],[s.bx,s.bz])<R)shut[k]=1;}}
-  if(f&&!plan.stairs)return g;const [x,z]=f?[plan.stairs.high.x,plan.stairs.high.z]:plan.world(0,.6);let start=-1,d=.8;for(let k=0;k<w*h;k++)if(!shut[k]){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;start=k;}}
-  if(start<0)return g;g[start]=-1;const q=[start];for(let n=0;n<q.length;n++){const k=q[n],i=k%w;for(const [m,ok] of [[k+1,i<w-1],[k-1,i>0],[k+w,k+w<w*h],[k-w,k>=w]])if(ok&&!shut[m]&&g[m]===-3){g[m]=k;q.push(m);}}return g;});
+  const y=plan.base+(f?plan.rise:0);let n=0;for(const s of solidsOf(plan,true,f)){if(++n%12===0)yield;if(s.y0>y+1.7||s.y1<y+.15)continue;const i0=Math.max(0,Math.floor((Math.min(s.ax,s.bx)-R-b.x0)/S)),i1=Math.min(w-1,Math.ceil((Math.max(s.ax,s.bx)+R-b.x0)/S)),j0=Math.max(0,Math.floor((Math.min(s.az,s.bz)-R-b.y0)/S)),j1=Math.min(h-1,Math.ceil((Math.max(s.az,s.bz)+R-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(!shut[k]&&segmentDistance(b.x0+i*S,b.y0+j*S,[s.ax,s.az],[s.bx,s.bz])<R)shut[k]=1;}}
+  if(f&&!plan.stairs)return g;yield;const [x,z]=f?[plan.stairs.high.x,plan.stairs.high.z]:plan.world(0,.6);let start=-1,d=.8;for(let k=0;k<w*h;k++)if(!shut[k]){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;start=k;}}
+  if(start<0)return g;g[start]=-1;const q=[start];for(let n=0;n<q.length;n++){const k=q[n],i=k%w;for(const [m,ok] of [[k+1,i<w-1],[k-1,i>0],[k+w,k+w<w*h],[k-w,k>=w]])if(ok&&!shut[m]&&g[m]===-3){g[m]=k;q.push(m);}}yield;return g;}
  const nearest=(f,x,z)=>{let c=-1,d=1e9;const g=back[f];for(let k=0;k<g.length;k++)if(g[k]>-3){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;c=k;}}return [c,d];};
  return {has(f,x,z,r=.5){const g=back[f],i0=Math.max(0,Math.floor((x-r-b.x0)/S)),i1=Math.min(w-1,Math.ceil((x+r-b.x0)/S)),j0=Math.max(0,Math.floor((z-r-b.y0)/S)),j1=Math.min(h-1,Math.ceil((z+r-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)if(g[j*w+i]>-3&&Math.hypot(b.x0+i*S-x,b.y0+j*S-z)<r)return true;return false;},path(f,x,z){let [c]=nearest(f,x,z);const out=[];while(c>=0){out.unshift(at(c));c=back[f][c];}return out;}};
 }
-function lost(plan){const r=reachable(plan);if(plan.stairs&&!r.has(0,plan.stairs.low.x,plan.stairs.low.z))return {floor:0};for(const q of plan.rooms){const c=[q.lamp[0],q.lamp[2]];let any=false;for(let k=0;k<12&&!any;k++){const a=k*.52,x=c[0]+Math.cos(a)*(k%3)*.5,z=c[1]+Math.sin(a)*(k%3)*.5;any=contains(q.poly,x,z)&&r.has(q.floor,x,z,.45);}if(!any)return q;}return null;}
+function* lost(plan){const r=yield* reachSteps(plan);if(plan.stairs&&!r.has(0,plan.stairs.low.x,plan.stairs.low.z))return {floor:0};for(const q of plan.rooms){const c=[q.lamp[0],q.lamp[2]];let any=false;for(let k=0;k<12&&!any;k++){const a=k*.52,x=c[0]+Math.cos(a)*(k%3)*.5,z=c[1]+Math.sin(a)*(k%3)*.5;any=contains(q.poly,x,z)&&r.has(q.floor,x,z,.45);}if(!any)return q;}return null;}
 // Walls as the walk wants them. `open`: the leaf is out of the way. Outside faces, inside faces, partitions, stair sides, furniture.
 export function solidsOf(plan,open=false,floor=-1){
  const out=[],{b,base,rise,main,two}=plan,put=(p,q,y0,y1,fl=-1)=>{if(floor<0||fl<0||fl===floor)out.push({ax:p[0],az:p[1],bx:q[0],bz:q[1],y0,y1});},top=b.y1+2,m=main.wall;

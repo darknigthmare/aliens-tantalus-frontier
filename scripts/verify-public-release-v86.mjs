@@ -2898,6 +2898,14 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/rendering/earth-movers.mjs",
   "src/spee/rendering/earth-people.mjs",
   "src/spee/rendering/earth-vehicles.mjs",
+  "docs/spee/SPEE_USCM_V225_STREAM.md",
+  "scripts/verify-spee-earth-stream-v225.mjs",
+  "src/spee/earth/jobs.mjs",
+  "src/spee/earth/solids.mjs",
+  "src/spee/earth/stream.mjs",
+  "src/spee/rendering/earth-beacon.mjs",
+  "src/spee/rendering/earth-sectors.mjs",
+  "src/spee/rendering/earth-skin-worker.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

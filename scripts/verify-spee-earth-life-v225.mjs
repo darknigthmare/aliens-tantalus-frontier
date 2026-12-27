@@ -54,7 +54,8 @@ test('traffic drives without overlaps, off no road, and gives way to someone on 
  for(let i=0;i<2400;i++){t.step(.05,eye,{soft:[],share:1});if(i%10||i<400)continue;for(const c of t.cars){n++;sum+=c.v;if(!zone.onRoad(c.x,c.z,2.5))off++;for(const o of t.cars)if(o!==c&&Math.hypot(o.x-c.x,o.z-c.z)<1.2)over++;}}
  assert.ok(n>500);assert.ok(sum/n>1.5,'traffic must flow: '+sum/n);assert.ok(off/n<.01,'off the road: '+off/n);assert.ok(over/n<.01,'overlaps: '+over/n);
  // Someone stands well ahead of a moving car: it brakes and does not hit them.
- const c=t.cars.filter(q=>q.v>4)[0];assert.ok(c);const o={x:c.x+c.fx*22,z:c.z+c.fz*22,r:.35,vx:0,vz:0,player:true};let hit=0;for(let i=0;i<200;i++){t.step(.05,eye,{soft:[o],share:1});hit+=t.events.filter(e=>e.type==='hit'&&e.speed>1.5).length;}assert.equal(hit,0);
+ // The spot itself must be free: nobody is dropped onto another car.
+ const c=t.cars.find(q=>q.v>4&&!t.cars.some(o=>o!==q&&Math.hypot(o.x-q.x-q.fx*22,o.z-q.z-q.fz*22)<14));assert.ok(c);const o={x:c.x+c.fx*22,z:c.z+c.fz*22,r:.35,vx:0,vz:0,player:true};let hit=0;for(let i=0;i<200;i++){t.step(.05,eye,{soft:[o],share:1});hit+=t.events.filter(e=>e.type==='hit'&&e.speed>1.5).length;}assert.equal(hit,0);
 });
 test('same place, same steps, same town; a town of people stays out of walls',()=>{
  const run=()=>{const l=full(),p=body(),q=[];for(let i=0;i<900;i++)l.step(.05,p,[]);for(const c of l.cars.cars)q.push(c.x,c.z);for(const m of l.crowd.people)q.push(m.x,m.z);return{l,s:q.map(v=>v.toFixed(3)).join()};};

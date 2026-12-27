@@ -8,18 +8,21 @@ export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1
  // An open house is no wall for the player, but nobody else walks through its front.
  const shut=(x,z,r=0)=>zone.blocked(x,z,r)||(zone.buildingsNear?.(x,z,r+.1)??[]).some(b=>b.open&&(contains(b.rings[0],x,z)||r>0&&b.rings[0].some((p,i,a)=>segmentDistance(x,z,a[(i+a.length-1)%a.length],p)<r)));
  let r=(seed*2246822519)>>>0||1,time=0,serial=0,scan=0;const rand=()=>((r=Math.imul(r^r>>>15,r|1),r^=r+Math.imul(r^r>>>7,r|61),(r^r>>>14)>>>0)/4294967296);
- const people=[],events=[],terraces=[],spots=[],stats={born:0,gone:0},alarms=[];let spotted=null;
+ const people=[],events=[],terraces=[],spots=[],stats={born:0,gone:0},alarms=[];let spotted=null,looking=null;
  const total=Math.max(4,Math.round(count*(rain?Math.min(share,.62):share)*(.45+.55*Math.min(1,(zone.urban??1)*1.6))));
  // Full figures: the look belongs to the slot, so nobody has to be modelled again when someone new comes near.
  const figures=Array.from({length:slots},(_,i)=>({id:'earth'+i,look:i*3+Math.floor(luck(i,i)*9),child:i%9===7,sex:i%2?'female':'male',civil:true,crowd:true,hidden:true,i,x:0,y:-900,z:0,yaw:0,moving:0,talking:0,who:null}));
  // Places near a wall: terraces (dry daytime), sheltered doorways, goods being handled.
- function survey(x,z){spots.length=0;const old=terraces.splice(0);const edges=[...streets.net.index.near(x,z,95)].sort((a,b)=>a.from.x-b.from.x||a.from.z-b.from.z);
-  for(const e of edges){if(e.len<9||e.bridge)continue;for(const s of [-1,1]){const d=streets.pavement(e,s);if(d===null)continue;const n=right(e.u,s);for(let t=4+luck(e.from.x,e.to.z,s+5)*3;t<e.len-4;t+=9.5){const px=e.from.x+e.u[0]*t,pz=e.from.z+e.u[1]*t;if(Math.hypot(px-x,pz-z)>95)continue;let wall=0;for(let k=d+.8;k<d+7;k+=.5)if(shut(px+n[0]*k,pz+n[1]*k)){wall=k;break;}if(!wall)continue;
+ // Worked out a little at a time; the old places stay in use until the new ones are complete.
+ function* survey(x,z){const spots=[],terraces=[],version=zone.version,built=streets.built;const edges=[...streets.net.index.near(x,z,95)].sort((a,b)=>a.from.x-b.from.x||a.from.z-b.from.z);
+  for(const e of edges){if(e.len<9||e.bridge)continue;for(const s of [-1,1]){const d=streets.pavement(e,s);if(d===null)continue;const n=right(e.u,s);for(let t=4+luck(e.from.x,e.to.z,s+5)*3;t<e.len-4;t+=9.5){yield;const px=e.from.x+e.u[0]*t,pz=e.from.z+e.u[1]*t;if(Math.hypot(px-x,pz-z)>95)continue;let wall=0;for(let k=d+.8;k<d+7;k+=.5)if(shut(px+n[0]*k,pz+n[1]*k)){wall=k;break;}if(!wall)continue;
     const at=k=>({x:px+n[0]*k,z:pz+n[1]*k}),l=luck(Math.round(px),Math.round(pz),71),yaw=Math.atan2(-n[0],-n[1]);
     if(wall-d>2.4&&e.w<9&&l<.42&&terraces.length<7){const c=at(wall-1.15);if(Math.hypot(c.x,c.z)>16&&!shut(c.x,c.z,.85)&&!zone.wetAt(c.x,c.z)&&!zone.onRoad(c.x,c.z,.3))terraces.push({...c,y:ground(c.x,c.z),yaw,key:Math.round(c.x)+','+Math.round(c.z)});}
     else if(wall-d>.5){const c=at(wall-.42);if(!shut(c.x,c.z,.3)&&!zone.onRoad(c.x,c.z,.1)&&Math.hypot(c.x,c.z)>12)spots.push({...c,yaw,kind:'wall'});}}}}
-  for(const p of zone.parked??[])if(p.kind!=='pylon'&&p.kind!=='seawall'&&Math.hypot(p.x-x,p.z-z)<95){const a=luck(p.x,p.z,3)*6.28,d=Math.hypot(p.size[0],p.size[2])/2+.45,c={x:p.x+Math.sin(a)*d,z:p.z+Math.cos(a)*d};if(!shut(c.x,c.z,.35)&&!zone.onRoad(c.x,c.z,-.4))spots.push({...c,yaw:a+Math.PI,kind:'work'});}
-  for(const t of terraces)t.seats=old.find(o=>o.key===t.key)?.seats??[null,null];spotted={x,z,version:zone.version,built:streets.built};}
+  for(const p of zone.parked??[])if(p.kind!=='pylon'&&p.kind!=='seawall'&&Math.hypot(p.x-x,p.z-z)<95){yield;const a=luck(p.x,p.z,3)*6.28,d=Math.hypot(p.size[0],p.size[2])/2+.45,c={x:p.x+Math.sin(a)*d,z:p.z+Math.cos(a)*d};if(!shut(c.x,c.z,.35)&&!zone.onRoad(c.x,c.z,-.4))spots.push({...c,yaw:a+Math.PI,kind:'work'});}
+  return{x,z,version,built,spots,terraces};}
+ function adopt(q){for(const t of q.terraces)t.seats=terraces.find(o=>o.key===t.key)?.seats??[null,null];spots.length=0;spots.push(...q.spots);terraces.length=0;terraces.push(...q.terraces);spotted=q;looking=null;
+  for(const p of people){if(p.spot){const s=spots.find(s=>Math.hypot(s.x-p.x,s.z-p.z)<.3);if(s){s.who=p;p.spot=s;}}if(p.terrace)p.terrace=terraces.find(t=>t.key===p.terrace.key)??p.terrace;}}
  const hidden=(x,z,eye)=>{const dx=x-eye.x,dz=z-eye.z,L=Math.hypot(dx,dz);for(let t=4;t<L-2;t+=4)if(shut(eye.x+dx*t/L,eye.z+dz*t/L))return true;return false;};
  const usable=(eye,x,z,first)=>{const d=Math.hypot(x-eye.x,z-eye.z);return d<RANGE&&d>(first?3:8)&&(first||d>60||hidden(x,z,eye))&&Math.hypot(x,z)>9;};
  const make=(o)=>{const p={id:++serial,tone:Math.floor(rand()*1e6),size:.94+rand()*.12,sex:rand()<.5?'male':'female',pace:1.05+rand()*.5,side:(rand()-.5)*.9,yaw:rand()*6.28,moving:0,wait:0,talking:0,fear:0,phase:rand()*6,mode:'walk',slot:null,vx:0,vz:0,t:0,...o};const e=p.link?.edge;p.y=e?.bridge&&e.y0!=null?ground(p.x,p.z,e.y0+(e.y1-e.y0)*Math.max(0,Math.min(1,(p.x-e.from.x)*e.u[0]/e.len+(p.z-e.from.z)*e.u[1]/e.len))+.6):ground(p.x,p.z,zone.land(p.x,p.z)+.6);people.push(p);stats.born++;return p;};
@@ -53,7 +56,8 @@ export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1
   // Something loud or frightening at a point: a shot, a crash.
   noise(x,z,reach=60,kind='shot'){alarms.push({x,z,reach,kind});},
   step(dt,eye,{armed=false,fresh=false,player=eye,ride=null}={}){time+=dt;eyeAt.x=player.x;eyeAt.z=player.z;events.length=0;if(!streets.net)return;
-   if(!spotted||spotted.version!==zone.version||Math.hypot(eye.x-spotted.x,eye.z-spotted.z)>45||fresh&&spotted.built!==streets.built){survey(eye.x,eye.z);for(const p of people){if(p.spot){const s=spots.find(s=>Math.hypot(s.x-p.x,s.z-p.z)<.3);if(s){s.who=p;p.spot=s;}}if(p.terrace)p.terrace=terraces.find(t=>t.key===p.terrace.key)??p.terrace;}}
+   if(!looking&&(!spotted||spotted.version!==zone.version||Math.hypot(eye.x-spotted.x,eye.z-spotted.z)>45||fresh&&spotted.built!==streets.built))looking=survey(eye.x,eye.z);
+   if(looking)for(let n=0;n<(spotted?6:1e6);n++){const q=looking.next();if(q.done){adopt(q.value);break;}}
    if(fresh)for(const p of people)if(p.link){const n=p.link.to.node&&streets.net.find(p.link.to.x,p.link.to.z,16);p.at={x:p.x,z:p.z};if(!n)join(p);else{let b=null,d=9;for(let i=0;i<Math.max(2,n.out.length)&&(n.out.length!==1||i<2);i++){const c=streets.corner(n,i),k=Math.hypot(c.x-p.link.to.x,c.z-p.link.to.z);if(k<d&&!c.bad){d=k;b=c;}}if(b)p.link={to:b,edge:null};else join(p);}}
    if(!stats.born)for(let k=0;k<total*8&&people.length<total;k++)born(eye,true);else if(people.length<total)born(eye,false);
    around.length=0;around.push(player);if(ride)around.push(...ride);

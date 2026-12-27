@@ -7,18 +7,20 @@ export const TRAINS=Object.freeze({rail:{cars:5,len:19.2,wid:2.9,gap:.7,speed:23
 export function railLines(zone,opts){const w=weld(zone,opts);for(;;){const q=w.next();if(q.done)return q.value;}}
 function* weld(zone,{reach=1500}={}){
  const list=(zone.rails??[]).filter(r=>(r.kind==='rail'||r.kind==='transit')&&r.pts.length>1&&!r.service),key=p=>Math.round(p[0])+','+Math.round(p[1]),ends=new Map(),used=new Set(),out=[];for(const r of list)for(const e of [0,1]){const k=key(e?r.pts.at(-1):r.pts[0]);if(!ends.has(k))ends.set(k,[]);ends.get(k).push({r,e});}
+ // A line that runs off the map goes on out there; any other end is a terminus.
+ const leaves=p=>zone.ready?[[60,0],[-60,0],[0,60],[0,-60]].some(([a,b])=>!zone.ready(p.x+a,p.z+b)):Math.hypot(p.x,p.z)>reach*.72;
  const size=r=>r.pts.reduce((a,p,i)=>a+(i?Math.hypot(p[0]-r.pts[i-1][0],p[1]-r.pts[i-1][1]):0),0),dir=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/L,(b[1]-a[1])/L];};
  for(const first of [...list].sort((a,b)=>size(b)-size(a))){if(used.has(first))continue;yield;used.add(first);const lift=r=>r.pts.map((p,i)=>({x:p[0],z:p[1],y:(r.ys?.[i]??zone.land(...p)+.12)+.16}));let P=lift(first);
   for(const back of [0,1]){if(back)P.reverse();for(let n=0;n<80;n++){const tip=P.at(-1),was=P.at(-2),u=dir([was.x,was.z],[tip.x,tip.z]);let best=null,turn=.86;for(const {r,e} of ends.get(key([tip.x,tip.z]))??[]){if(used.has(r)||r.kind!==first.kind)continue;const l=e?[...r.pts].reverse():r.pts,v=dir(l[0],l[1]),c=u[0]*v[0]+u[1]*v[1];if(c>turn){turn=c;best={r,e};}}if(!best)break;used.add(best.r);const q=lift(best.r);if(best.e)q.reverse();P.push(...q.slice(1));}if(back)P.reverse();}
   // Even steps, softened heights: a track never jolts.
-  const E=[];let run=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b.x-a.x,b.z-a.z);for(;run<L;run+=5){const t=run/L;E.push({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),y:mix(a.y,b.y,t)});}run-=L;}
+  yield;const E=[];let run=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b.x-a.x,b.z-a.z);for(;run<L;run+=5){const t=run/L;E.push({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),y:mix(a.y,b.y,t)});}run-=L;}
   if(E.length*5<(first.kind==='rail'?260:140))continue;for(let k=0;k<3;k++)for(let i=1;i<E.length-1;i++){E[i].x=(E[i-1].x+2*E[i].x+E[i+1].x)/4;E[i].z=(E[i-1].z+2*E[i].z+E[i+1].z)/4;}for(let k=0;k<6;k++)for(let i=1;i<E.length-1;i++)E[i].y=(E[i-1].y+E[i].y+E[i+1].y)/3;let d=0;E.forEach((p,i)=>{if(i)d+=Math.hypot(p.x-E[i-1].x,p.z-E[i-1].z);p.d=d;});
-  out.push({kind:first.kind,P:E,length:d,far:[E[0],E.at(-1)].map(p=>Math.hypot(p.x,p.z)>reach*.72)});}
+  out.push({kind:first.kind,P:E,length:d,far:[E[0],E.at(-1)].map(leaves)});}
  return out;
 }
 const on=(line,d,out)=>{const P=line.P,i=Math.max(0,Math.min(P.length-2,Math.floor(d/line.length*(P.length-1)))),a=P[i],b=P[i+1],t=(d-a.d)/(b.d-a.d||1);out.x=mix(a.x,b.x,t);out.y=mix(a.y,b.y,t);out.z=mix(a.z,b.z,t);return out;};
 // Water as cells of `S` metres around a point, with the distance to the shore: a generator, one row at a time.
-function* sound(zone,cx,cz,S,N){const W=2*N+1,level=new Float32Array(W*W).fill(NaN),deep=new Int8Array(W*W),near=(zone.water??[]).filter(w=>!w.flows&&w.kind!=='swimming_pool'&&(w.wide??=Math.abs(area(w.rings[0])))>4000);
+function* sound(zone,cx,cz,S,N){const version=zone.version,whole=Boolean(zone.covered?.({x0:cx-S*N,z0:cz-S*N,x1:cx+S*N,z1:cz+S*N})),W=2*N+1,level=new Float32Array(W*W).fill(NaN),deep=new Int8Array(W*W),near=(zone.water??[]).filter(w=>!w.flows&&w.kind!=='swimming_pool'&&(w.wide??=Math.abs(area(w.rings[0])))>4000);
  // Each row of cells is cut by every outline at once, so a coast of thousands of points stays cheap.
  for(let j=0;j<W;j++){const z=cz+(j-N)*S+.013;for(const w of near){const xs=[];for(const r of w.rings)for(let i=0,k=r.length-1;i<r.length;k=i++){const a=r[k],b=r[i];if(a[1]>z!==b[1]>z)xs.push(a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1]));}xs.sort((a,b)=>a-b);for(let k=0;k+1<xs.length;k+=2)for(let i=Math.max(0,Math.ceil((xs[k]-cx)/S)+N);i<W&&(i-N)*S+cx<=xs[k+1];i++){const n=j*W+i;level[n]=w.kind==='ocean'?zone.seaY:w.level;deep[n]=99;}}if(j%3===2)yield;}
  // Jetties and low bridges close the way.
@@ -26,7 +28,7 @@ function* sound(zone,cx,cz,S,N){const W=2*N+1,level=new Float32Array(W*W).fill(N
  for(const r of zone.rails??[])if(r.bridge&&r.ys)for(let k=0;k<r.pts.length;k++){const i=Math.round((r.pts[k][0]-cx)/S)+N,j=Math.round((r.pts[k][1]-cz)/S)+N;if(i>=0&&j>=0&&i<W&&j<W&&r.ys[k]-level[j*W+i]<7.5)deep[j*W+i]=0;}
  for(const p of zone.piers??[])for(let j=0;j<W;j++){const z=cz+(j-N)*S;if(z<p.box.y0-6||z>p.box.y1+6)continue;for(let i=0;i<W;i++){const x=cx+(i-N)*S;if(x>p.box.x0-6&&x<p.box.x1+6)deep[j*W+i]=0;}}
  yield;for(let j=0;j<W;j++)for(let i=0;i<W;i++){const n=j*W+i;if(deep[n])deep[n]=Math.min(deep[n],i&&j&&i<W-1?Math.min(deep[n-1],deep[n-W],deep[n-W-1],deep[n-W+1])+1:3);}for(let j=W-1;j>=0;j--)for(let i=W-1;i>=0;i--){const n=j*W+i;if(deep[n])deep[n]=Math.min(deep[n],i&&j<W-1&&i<W-1?Math.min(deep[n+1],deep[n+W],deep[n+W+1],deep[n+W-1])+1:3);}
- return{cx,cz,S,N,W,level,deep,version:zone.version};}
+ return{cx,cz,S,N,W,level,deep,version,whole};}
 export const BOATS=Object.freeze({launch:{len:8.4,wid:2.5,deep:2,speed:5.5},ferry:{len:27,wid:7.2,deep:3,speed:6.5},barge:{len:52,wid:9.6,deep:4,speed:3.6}});
 export const CRAFT_TYPES=Object.freeze({liner:{len:34,speed:62,low:330},hopper:{len:13,speed:44,low:170},lifter:{len:24,speed:36,low:240}});
 
@@ -64,7 +66,9 @@ export function createMovers(zone,{boats=5,trains=3,craft=5,moored=12,seed=11,sh
  function fly(dt,eye){while(air.length<craft){const roll=rand(),type=roll<.4?'hopper':roll<.72?'lifter':'liner',K=CRAFT_TYPES[type],a=rand()*6.283,off=(rand()-.5)*900,ux=Math.sin(a),uz=Math.cos(a),x=eye.x-uz*off,z=eye.z+ux*off,s=air.first?-1500:-1500+rand()*2800;const y=Math.max(eye.y+K.low+rand()*140,tops(x,z,ux,uz));air.push({type,x:x+ux*s,z:z+uz*s,y,fx:ux,fz:uz,yaw:a,v:K.speed*(.85+rand()*.3),paint:Math.floor(rand()*99),pitch:0,bank:0});}air.first=true;
   for(let i=air.length-1;i>=0;i--){const c=air[i];c.x+=c.fx*c.v*dt;c.z+=c.fz*c.v*dt;const dx=c.x-eye.x,dz=c.z-eye.z;if(dx*c.fx+dz*c.fz>1500||Math.hypot(dx,dz)>2600)air.splice(i,1);}}
  return{trains:fleet,ships,air,gates,events,get moored(){return ports;},get lines(){return lines;},get sea(){return sea;},
-  step(dt,eye,player=eye){time+=dt;events.length=0;if(seen!==zone.version&&!welding){seen=zone.version;welding=weld(zone);}if(welding){const t0=performance.now();while(performance.now()-t0<(lines?.7:1e9)){const q=welding.next();if(q.done){lines=q.value;welding=null;tracks(eye);break;}}}if(!job&&(!sea||sea.version!==zone.version||Math.hypot(eye.x-sea.cx,eye.z-sea.cz)>260))job=chart(eye.x,eye.z);
+  // Lines and water around the first spot, in small steps, before anything moves.
+  *prepare(eye){if(lines)return;seen=zone.version;lines=yield* weld(zone);tracks(eye);yield;const q=yield* chart(eye.x,eye.z);sea=q.next;ports=q.ports;launch(eye);},
+  step(dt,eye,player=eye){time+=dt;events.length=0;if(seen!==zone.version&&!welding){seen=zone.version;welding=weld(zone);}if(welding){const t0=performance.now();while(performance.now()-t0<(lines?.7:1e9)){const q=welding.next();if(q.done){lines=q.value;welding=null;tracks(eye);break;}}}if(!job&&(!sea||sea.version!==zone.version&&!sea.whole||Math.hypot(eye.x-sea.cx,eye.z-sea.cz)>260))job=chart(eye.x,eye.z);
    if(job){const t0=performance.now(),slice=sea?.8:1e9;while(performance.now()-t0<slice){const q=job.next();if(q.done){sea=q.value.next;ports=q.value.ports;job=null;for(let i=ships.length-1;i>=0;i--)if(cell(ships[i].x,ships[i].z)<0)ships.splice(i,1);launch(eye);break;}}}
    rideRails(dt,player);sail(dt);fly(dt,eye);return events;},
   // Keeps a round body out of trains.

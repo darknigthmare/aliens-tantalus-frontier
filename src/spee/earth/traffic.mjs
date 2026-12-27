@@ -18,8 +18,9 @@ export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
  let r=(seed*2654435761)>>>0||1,time=0,serial=0;const rand=()=>((r=Math.imul(r^r>>>15,r|1),r^=r+Math.imul(r^r>>>7,r|61),(r^r>>>14)>>>0)/4294967296);
  const cars=[],events=[],claims=new Map(),stats={spawned:0,freed:0,hits:0,horns:0},cells=new Map(),still=new Map();
  const key=(x,z)=>Math.floor(x/CELL)*4099+Math.floor(z/CELL),put=(m,o)=>{const k=key(o.x,o.z);const c=m.get(k);if(c)c.push(o);else m.set(k,[o]);};
- for(const s of statics)put(still,s);
- const usable=e=>e.drive&&e.way>=0&&(e.open??=e.back.open??(()=>{for(let t=3;t<e.len;t+=6)if(zone.blocked(e.from.x+e.u[0]*t,e.from.z+e.u[1]*t,.9))return false;return true;})());
+ // What stands still at the kerb; told again when the walker is somewhere else.
+ const park=list=>{statics=list;still.clear();for(const s of list)put(still,s);};park(statics);
+ const usable=e=>e.drive&&e.way>=0&&streets.open(e);
  const ground=(x,z,q)=>q.b?q.y:zone.land(x,z),span=(e,t)=>e.bridge&&e.y0!=null?mix(e.y0,e.y1,Math.max(0,Math.min(1,t/e.len))):null;
 
  // --- Path: points {x,z,d,lim,b}, junction marks {node,d,key,stop,u}.
@@ -83,7 +84,7 @@ export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
   c.spin+=c.v*dt;c.brake=a<-.7||c.v<.1;c.wait=c.v<.3?c.wait+dt:0;c.push=Math.max(0,c.push-dt);c.brush=Math.max(0,(c.brush??0)-dt);if(c.wait>11&&who&&who!=='line'&&who.car===undefined&&who.type)c.push=3,c.wait=0;
   c.signal=c.turn&&c.turnAt>c.s-4&&c.turnAt<c.s+28?c.turn:0;settle(c,dt);}
 
- const api={cars,events,stats,get time(){return time;},
+ const api={cars,events,stats,park,get time(){return time;},
   light:(box,u)=>lightOf(box,u,time),
   // Pushes a round body out of every vehicle; returns the vehicle touched.
   push(o,rad){let hit=null;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)for(const q of cells.get(key(o.x+j*CELL,o.z+i*CELL))??[]){if(Math.hypot(q.x-o.x,q.z-o.z)>7)continue;const c=q.car,S=FLEET[c.type],dx=o.x-c.x,dz=o.z-c.z,a=dx*c.fx+dz*c.fz,b=dx*-c.fz+dz*c.fx,A=S.len/2+rad,B=S.wid/2+rad;if(Math.abs(a)>=A||Math.abs(b)>=B||o.y!==undefined&&Math.abs(o.y-c.y)>3)continue;const pa=A-Math.abs(a),pb=B-Math.abs(b),k=pa<pb?[c.fx*Math.sign(a||1)*pa,c.fz*Math.sign(a||1)*pa]:[-c.fz*Math.sign(b||1)*pb,c.fx*Math.sign(b||1)*pb];o.x+=k[0];o.z+=k[1];hit=c;}return hit;},

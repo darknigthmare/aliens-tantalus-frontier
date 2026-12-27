@@ -16,6 +16,7 @@ const along=(p,a,b)=>{const x=b[0]-a[0],z=b[1]-a[1];return ((p[0]-a[0])*x+(p[1]-
 
 // One network around (cx,cz). A generator: every `yield` is a place where the work may wait for the next step.
 function* weave(zone,cx,cz){
+ const version=zone.version,whole=Boolean(zone.covered?.({x0:cx-REGION,z0:cz-REGION,x1:cx+REGION,z1:cz+REGION}));
  const side=keepsLeft(zone.lat,zone.lon)?-1:1,segs=[];
  for(const r of zone.roadsNear(cx,cz,REGION)){if(r.pier)continue;const drive=r.kind in PACE&&(r.w>=5||r.oneway&&r.w>=3.4);if(!drive&&!(r.kind in FOOT))continue;let L=0;
   for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),s=L;L+=l;if(l<.05||segmentDistance(cx,cz,a,b)>REGION)continue;segs.push({a,b,r,drive,ya:r.bridge?r.ys?.[i-1]??null:null,yb:r.bridge?r.ys?.[i]??null:null,cuts:[0,1],s});}}
@@ -40,7 +41,7 @@ function* weave(zone,cx,cz){
  for(const n of lit){if(n.box)continue;const box={x:0,z:0,nodes:[],id:0},todo=[n];n.box=box;while(todo.length){const q=todo.pop();box.nodes.push(q);for(const m of lit)if(!m.box&&Math.hypot(m.x-n.x,m.z-n.z)<34&&Math.hypot(m.x-q.x,m.z-q.z)<24){m.box=box;todo.push(m);}}
   const wide=box.nodes.flatMap(q=>q.cars).sort((a,b)=>b.w-a.w)[0];box.x=box.nodes.reduce((a,q)=>a+q.x,0)/box.nodes.length;box.z=box.nodes.reduce((a,q)=>a+q.z,0)/box.nodes.length;box.axis=wide.u;box.shift=Math.floor(luck(box.x,box.z,91)*CYCLE);if(++work%40===0)yield;}
  const boxes=[...new Set(lit.map(n=>n.box))];
- return {side,cx,cz,version:zone.version,nodes,edges,boxes,index:grid(edges.filter((e,i)=>i%2===0),e=>({x0:Math.min(e.from.x,e.to.x),x1:Math.max(e.from.x,e.to.x),y0:Math.min(e.from.z,e.to.z),y1:Math.max(e.from.z,e.to.z)}),40),find:(x,z,d=2)=>{let best=null,g=d;for(let j=Math.floor(z-d);j<=Math.floor(z+d);j++)for(let i=Math.floor(x-d);i<=Math.floor(x+d);i++)for(const n of cells.get(i+','+j)??[]){const k=Math.hypot(n.x-x,n.z-z);if(k<g){g=k;best=n;}}return best;}};
+ return {side,cx,cz,version,whole,nodes,edges,boxes,index:grid(edges.filter((e,i)=>i%2===0),e=>({x0:Math.min(e.from.x,e.to.x),x1:Math.max(e.from.x,e.to.x),y0:Math.min(e.from.z,e.to.z),y1:Math.max(e.from.z,e.to.z)}),40),find:(x,z,d=2)=>{let best=null,g=d;for(let j=Math.floor(z-d);j<=Math.floor(z+d);j++)for(let i=Math.floor(x-d);i<=Math.floor(x+d);i++)for(const n of cells.get(i+','+j)??[]){const k=Math.hypot(n.x-x,n.z-z);if(k<g){g=k;best=n;}}return best;}};
 }
 export const right=(u,s=1)=>[-u[1]*s,u[0]*s];
 // Which way a traffic light looks at an approach: 'go', 'amber' or 'stop'. The box has two phases, along its widest street and across it.
@@ -48,11 +49,17 @@ export function lightOf(box,u,time){const mine=Math.abs(u[0]*box.axis[0]+u[1]*bo
 
 export function createStreets(zone){
  let net=null,job=null,want=null,built=0;const run=(ms)=>{const t=performance.now();for(;;){const r=job.next();if(r.done){net=r.value;job=null;built++;return true;}if(performance.now()-t>ms)return false;}};
+ // A new network, with what everyone near will ask of it first (pavements, corners, clear roadways) already worked out.
+ function* renew(x,z){const n=yield* weave(zone,x,z),near=[...n.index.near(x,z,150)],was=net;for(const e of near){const d=Math.hypot(e.from.x-x,e.from.z-z);if(e.drive)api.open(e);if(d<110){net=n;api.pavement(e,1);api.pavement(e,-1);net=was;}yield;}for(const p of new Set(near.map(e=>e.from)))if(Math.hypot(p.x-x,p.z-z)<95){net=n;for(let i=0;i<Math.max(2,p.out.length)&&(p.out.length!==1||i<2);i++)api.steps(api.corner(p,i));net=was;yield;}return n;}
  const api={
   get net(){return net;},get built(){return built;},get left(){return net?.side===-1;},
-  // Follows the eye. Returns true on the step a new network takes over.
-  follow(x,z,ms=1){if(!net&&!job){job=weave(zone,x,z);run(1e9);return true;}
-   if(!job&&(Math.hypot(x-net.cx,z-net.cz)>SHIFT||net.version!==zone.version))job=weave(zone,x,z);return job?run(ms):false;},
+ // The first network, in small steps, before anything moves.
+  *prepare(x,z){if(!net){net=yield* renew(x,z);built++;}},
+  // A roadway wide enough for a vehicle all along.
+  open:e=>e.open??=e.back.open??(()=>{for(let t=3;t<e.len;t+=6)if(zone.blocked(e.from.x+e.u[0]*t,e.from.z+e.u[1]*t,.9))return false;return true;})(),
+  // Follows the eye. A network whose whole area was on the map is left alone when more of the map comes in further out. Returns true on the step a new network takes over.
+  follow(x,z,ms=1){if(!net&&!job){job=renew(x,z);run(1e9);return true;}
+   if(!job&&(Math.hypot(x-net.cx,z-net.cz)>SHIFT||net.version!==zone.version&&!net.whole))job=renew(x,z);return job?run(ms):false;},
   // Where signal posts stand, facing the traffic they hold: {x,z,yaw,box,u}.
   posts(){return net.posts??=net.boxes.flatMap(box=>box.nodes.flatMap(n=>n.cars.filter(e=>e.way<=0&&!box.nodes.includes(e.to)&&e.len>5).flatMap(e=>{const cr=Math.max(2.4,...n.cars.filter(q=>q!==e).map(q=>q.w/2)),u=e.back.u,k=right(u,net.side),d=Math.min(e.len*.8,cr+1.7),o=e.w/2+.55,x=n.x+e.u[0]*d+k[0]*o,z=n.z+e.u[1]*d+k[1]*o;return zone.blocked(x,z,.15)||zone.onRoad(x,z,.1)?[]:[{x,z,yaw:Math.atan2(-u[0],-u[1]),box,u}];})));},
   // Another roadway drawn so close beside this one that both paintings overlap: each then keeps to its middle.

@@ -1,11 +1,12 @@
 // V225 — The houses that really open: a few at a time around the walker, planned when needed, let go when far. Same address, same house.
-//  const houses=createHouses(zone,{solids,dark}); houses.step(dt,player,others); houses.floor(x,z,y) -> metres or null; houses.use(fixture)
+//  const houses=createHouses(zone,{solids,dark,jobs});   with `jobs` (jobs.mjs) the plans are made in small steps
+//   houses.step(dt,player,others); houses.floor(x,z,y) -> metres or null; houses.use(fixture)
 //  houses.live [{id,plan,door:{k,want,shut,lock},lights:[bool]}] and houses.version (rises when the set changes) are what the view draws.
 import {contains} from './shapes.mjs';
-import {planHouse,mayOpen,solidsOf,floorAt,random} from './house-plan.mjs';
+import {planHouse,planSteps,mayOpen,solidsOf,floorAt,random} from './house-plan.mjs';
 import {luck} from './zone.mjs';
 export const LIVE=3,REACH=46,LEAVE=72;
-export function createHouses(zone,{solids,dark=false,live:most=LIVE,reach=REACH,leave=LEAVE}={}){
+export function createHouses(zone,{solids,dark=false,jobs=null,live:most=LIVE,reach=REACH,leave=LEAVE}={}){
  const plans=new Map(),live=[],keep=new Map();let version=0,wait=0,heard=null,seen=zone.version;
  const towers=()=>new Set((zone.century?.towers??[]).map(t=>t.b.id)),busy=b=>towers().has(b.id);
  const planOf=b=>{if(!plans.has(b.id)){if(plans.size>240)plans.clear();plans.set(b.id,busy(b)?null:planHouse(zone,b));}return plans.get(b.id);};
@@ -35,7 +36,9 @@ export function createHouses(zone,{solids,dark=false,live:most=LIVE,reach=REACH,
    for(const h of [...live])if(away(h,player)>leave&&!this.bodies.some(p=>within(h,p)))close(h);
    // One new house a turn, the nearest first; a far one gives its place up when nobody is in it.
    const gate=pl=>{const [x,z]=pl.main.wall.at(pl.door.t);return Math.hypot(x-player.x,z-player.z);},near=zone.buildingsNear(player.x,player.z,reach).filter(b=>!b.open&&plans.get(b.id)!==null&&mayOpen(b)).map(b=>({b,d:plans.has(b.id)?gate(plans.get(b.id)):Math.hypot(Math.max(b.box.x0-player.x,player.x-b.box.x1,0),Math.max(b.box.y0-player.z,player.z-b.box.y1,0))})).filter(q=>q.d<reach).sort((a,c)=>a.d-c.d).find(q=>!this.bodies.some(p=>contains(q.b.rings[0],p.x,p.z)));
-   if(!near)return heard;const plan=planOf(near.b);if(!plan){wait=.1;return heard;}
+   if(!near)return heard;
+   // Planning takes its share of the frame like everything else that is built.
+   if(jobs&&!plans.has(near.b.id)&&!busy(near.b)){const b=near.b,key='plan'+b.id;wait=.05;jobs.add(planSteps(zone,b),{key,rank:-.8,then:p=>{if(plans.size>240)plans.clear();plans.set(b.id,p);}});return heard;}const plan=planOf(near.b);if(!plan){wait=.1;return heard;}
    if(live.length>=most){const last=live.filter(h=>!this.bodies.some(p=>within(h,p,1.2))&&(h.door.k===0||away(h,player)>12)).sort((a,c)=>away(c,player)-away(a,player))[0],d=gate(plan);if(!last||away(last,player)<d+(d<7?.8:9))return heard;close(last);}
    open(near.b);return heard;},
   dispose(){for(const h of [...live])close(h);plans.clear();}
