@@ -3,6 +3,8 @@ import * as T from 'three';
 import {createCareer,saveCareer,loadCareer,listCareers,CAREER_KEY,RANKS,ARMORY_OFFERS,TURRET_COST,FUEL_COST,buildState} from '../../src/spee/game/career.mjs';
 import {createFieldOperation,SQUAD_NAMES,SQUAD_ORDERS} from '../../src/spee/game/field-sim.mjs';
 import {createAutopilot} from '../../src/spee/game/autopilot.mjs';
+import {createOrbit,createVoyage} from '../../src/spee/game/orbit.mjs';
+import {createOrbitView,createVoyageView} from '../../src/spee/rendering/orbit-view.mjs';
 import {createApproach} from '../../src/spee/game/approach.mjs';
 import {createWalker} from '../../src/spee/game/walker.mjs';
 import {createNav,createHubSite,createColonySite,createMissionSite,createPostSite} from '../../src/spee/game/site.mjs';
@@ -52,7 +54,7 @@ let ratio=1,chain=null,chainFor=-1;const QUALITY=[.45,.75,1];
 // Low quality draws straight to the screen; the two others pass through the image chain.
 function draw(){const scene=G.studio?.scene??world,camera=G.studio?.camera??eyes;if(chainFor!==opt.quality){chain?.dispose();chainFor=opt.quality;chain=opt.quality?createImageChain(T,renderer,{samples:opt.quality>1?4:2,steps:opt.quality>1?18:10}):null;}
  if(!chain){renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
- const w=canvas.width,b=canvas.height;chain.setSize(w,b);if(!G.studio)G.view?.reflect(camera);chain.render(scene,camera,{exposure:renderer.toneMappingExposure,time:G.time,air:G.studio?null:G.view?.air??null});}
+ const w=canvas.width,b=canvas.height;chain.setSize(w,b);if(!G.studio)G.view?.reflect?.(camera);chain.render(scene,camera,{exposure:renderer.toneMappingExposure,time:G.time,air:G.studio?null:G.view?.air??null});}
 
 function resize(){const w=innerWidth,b=innerHeight;ratio=Math.min(devicePixelRatio||1,[.8,1.25,2][opt.quality]);renderer.setPixelRatio(ratio);renderer.setSize(w,b,false);camera.aspect=w/b;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);
@@ -67,14 +69,14 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){G.view?.dispose();G.view=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){G.view?.dispose();G.view=null;G.orbit=null;G.voyage=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
 async function cut(fn){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
 
 // --- Panels -----------------------------------------------------------------------------------------------------------
 function show(kind,...kids){if(kind!=='dock')closeStudio();ui.replaceChildren(...kids);ui.className='on '+kind;hud.classList.toggle('on',false);$('touch').classList.remove('on');G.panel=kind;release();queueMicrotask(()=>ui.querySelector('button.main:not(:disabled),button:not(:disabled)')?.focus());}
-function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;const play=['hub','field','colony','approach'].includes(G.mode);hud.classList.toggle('on',play);$('touch').classList.toggle('on',play&&touchDevice);clearKeys();if(['hub','field','colony'].includes(G.mode))capture();}
+function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;const play=['hub','field','colony','approach','orbit'].includes(G.mode);hud.classList.toggle('on',play);$('touch').classList.toggle('on',play&&touchDevice);clearKeys();if(['hub','field','colony'].includes(G.mode))capture();}
 const sheet=(title,body,foot=[],w=820,onClose=hide)=>show('panel',h('section',{cls:'sheet',style:`--w:${w}px`,role:'dialog'},h('header',{},h('i',{cls:'leds','aria-hidden':'true'}),h('h2',{},title),onClose?btn(L('close'),onClose):null),h('div',{cls:'body'},body),foot.length?h('footer',{},foot):null));
 let backTo=null;
 
@@ -126,7 +128,7 @@ const clearKeys=()=>{keys.clear();pressed.clear();touch.held.clear();touch.mx=to
 addEventListener('keydown',e=>{
  if(G.rebind){e.preventDefault();const {code,back}=G.rebind;G.rebind=null;if(e.code!=='Escape'&&!/^Digit|^Arrow|^Meta|^Tab/.test(e.code)){const was=meaning(e.code);if(was&&was!==code)opt.binds[was]=actual(code);if(e.code===code)delete opt.binds[code];else opt.binds[code]=e.code;applyOptions();}back();return;}
  if(e.target.matches?.('input,select')&&e.code!=='Escape')return;
- if(e.code==='Escape'&&!e.repeat){if(!G.panel&&['hub','field','colony','approach'].includes(G.mode))pauseScreen();else if(G.panel==='panel')ui.querySelector('header button')?.click();return;}
+ if(e.code==='Escape'&&!e.repeat){if(!G.panel&&['hub','field','colony','approach','orbit'].includes(G.mode))pauseScreen();else if(G.panel==='panel')ui.querySelector('header button')?.click();return;}
  if(G.panel)return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();const c=meaning(e.code);if(!c)return;if(!e.repeat)pressed.add(c);keys.add(c);});
 addEventListener('keyup',e=>{const c=meaning(e.code);if(c)keys.delete(c);});addEventListener('blur',clearKeys);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -134,7 +136,7 @@ const turnLook=(dx,dy,k=.0022)=>{look.yaw-=dx*k*opt.sens;look.pitch=Math.max(-1.
 canvas.addEventListener('mousedown',e=>{audio.unlock();if(G.panel)return;if(!document.pointerLockElement&&!touchDevice){capture();if(canvas.requestPointerLock&&!query.has('qa'))return;}pressed.add('Mouse'+e.button);keys.add('Mouse'+e.button);});
 addEventListener('mouseup',e=>keys.delete('Mouse'+e.button));
 addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas)turnLook(e.movementX,e.movementY);});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!G.panel&&!G.fadeBusy&&['hub','field','colony'].includes(G.mode)&&!touchDevice)pauseScreen();});
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!G.panel&&!G.fadeBusy&&['hub','field','colony','orbit'].includes(G.mode)&&!touchDevice)pauseScreen();});
 { // Touch: left half walks, right half looks, thumbs keep their own buttons.
  const st=$('stick'),fingers=new Map();
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||G.panel)return;audio.unlock();const left=e.clientX<innerWidth*.42;fingers.set(e.pointerId,{left,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY});if(left){st.style.display='block';st.style.left=e.clientX-58+'px';st.style.top=e.clientY-58+'px';}});
@@ -178,7 +180,7 @@ function photoMode(){if(G.panel||!['hub','field','colony'].includes(G.mode))retu
 function pauseScreen(){
  if(G.panel)return;backTo=()=>pauseScreen.call(null);const f=G.mode==='field'||G.mode==='approach';
  show('panel',h('section',{cls:'sheet',style:'--w:420px',role:'dialog'},h('header',{},h('h2',{},L('pause')),btn(L('close'),hide)),h('div',{cls:'body list'},btn(L('continue'),hide,{cls:'main'}),btn(L('options'),()=>optionsScreen(()=>{G.panel=null;pauseScreen();})),
-  f?btn(L('quitMission'),()=>{G.career.abandon();persist();cut(()=>enterHub('C'));},{cls:'bad'}):null,btn(L('backTitle'),()=>{if(G.mode==='field'&&G.op.status==='active'&&!G.career.state.op)G.career.recordCheckpoint(G.op.checkpoint());persist();cut(title);}))));
+  G.mode==='orbit'?btn(L('recall'),()=>{hide();G.orbit.recall();},{cls:'bad'}):null,f?btn(L('quitMission'),()=>{G.career.abandon();persist();cut(()=>enterHub('C'));},{cls:'bad'}):null,btn(L('backTitle'),()=>{if(G.mode==='field'&&G.op.status==='active'&&!G.career.state.op)G.career.recordCheckpoint(G.op.checkpoint());persist();cut(title);}))));
 }
 
 // --- Aboard VESTA-6 -------------------------------------------------------------------------------------------------------
@@ -190,7 +192,7 @@ function enterHub(deck){
  known.clear();const things=fixtures(deck,G.career,G.desk=createDesk()).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));G.token=G.offer=null;G.walker=createWalker(site,{absent,people:extra,fixtures:things});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L('deck'+deck),3);
 }
 // The words of each plate, from the facts of the thing.
-const WHY={busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
+const WHY={busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',s_busy:'s_busy',s_flare:'s_flare',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
 function plateOf(fx){
  const [what,id]=fx.act,s=S(),en=opt.lang==='en';
  if(what==='heading')return {tone:'ask',top:.12,lines:[[`${L('crewOf')}   ${s.squad.length} / 3`,.62,'b']]};
@@ -213,6 +215,7 @@ function plateOf(fx){
   case'sleep':return {tone:q.can?'ask':'dim',lines:[[L('cryo-bay'),.17,'dim'],[q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep'),.22,'b']]};
   case'lie':return {tone:'ask',lines:[[L('quarantine-hold'),.18,'b'],[L('decon'),.16,'dim']]};
   case'course':return {name:tr(WORLDS[id]).split(',')[0]};
+  case'sortie':return {tone:q.can?'go':'dim',lines:[[L('sortie'),.18,'b'],[q.can?L('o_go2'):why??L('s_locked'),.14]]};
   case'launch':return q.state==='none'?{tone:'dim',lines:[[L('ud4l-hangar'),.17,'b'],[L('noMission'),.14]]}:{tone:q.can?'go':'no',lines:[[tr(q.mission),.18,'b'],[q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel'),.16]]};
   case'ship':{const c=FLEET[id],v=q.ship,head=[`${tr(c)}   ${L('f_'+c.role)}`,.27,'b'];return v?{tone:q.state==='idle'?'go':'ask',lines:[head,[q.state==='transit'?`${L('f_transit')} ${tr(WORLDS[v.to]).split(',')[0]}, ${v.daysLeft} ${L('days')}`:q.state==='dock'?`${L('f_dock')}, ${v.daysLeft} ${L('days')}`:`${tr(WORLDS[v.at]).split(',')[0]}   ${L('f_hull')} ${Math.round(v.hull)} %`,.22]]}:{tone:q.state==='building'?'ask':q.can?'ask':'no',lines:[head,[q.state==='building'?`${L('f_building')}, ${q.days} ${L('days')}`:`${q.credits} ${L('credits_')}  ${q.req} ${L('req')}`,.22]]};}
   case'order':{const m=q.mission;return m?{tone:'ask',lines:[[tr(m),.25,'b'],[`${placeName(m)} · ${L('level')} ${m.level}`,.17,'dim'],[q.state==='active'?L('accepted'):q.state==='done'?L('done'):`${threatText(m)} · ${rewardText(m)}`,.17,'dim']]}:null;}
@@ -236,6 +239,7 @@ function verbOf(fx){
   case'sleep':return q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep');case'lie':return L(G.deck==='B'?'v_lie':'v_decon');
   case'ship':{const n=tr(FLEET[id]);return q.state==='idle'?`${L(G.token===id?'f_back':'f_take')} ${n}`:q.state==='planned'?q.can?`${L('f_build')} ${n}`:L('f_yard'):q.state==='building'?`${n} — ${L('f_building')}, ${q.days} ${L('days')}`:`${n} — ${q.state==='dock'?L('f_dock'):L('f_transit')+' '+tr(WORLDS[q.ship.to]).split(',')[0]}, ${q.ship.daysLeft} ${L('days')}`;}
   case'course':if(G.token){const n=tr(FLEET[G.token]),k=G.career.fleetQuote(G.token,id),w=tr(WORLDS[id]).split(',')[0];return k.ok?`${L('f_send')} ${n} — ${w}, ${k.days} ${L('days')}`:`${w} — ${k.reason==='hull'?L('f_low'):L('here')}`;}return `${tr(WORLDS[id]).split(',')[0]} — ${q.state==='here'?L('here'):`${q.light.toFixed(1)} ${opt.lang==='en'?'ly':'al'}, ${q.days} ${L('days')}, ${L('fuel').toLowerCase()} ${q.fuel}`}`;
+  case'sortie':return L(q.can?'sortie':'s_locked');
   case'launch':return q.state==='none'?L('noMission'):q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel');case'post':return L('visitPost');case'colony':return `${L('w_do_'+id)} — ${tr(WORLDS[q.world]).split(',')[0]}`;case'incident':return L(id);case'nextColony':return L('w_colony');case'nextBase':return L('w_base');case'garrison':return `${L('reinforce')} ${tr(q.base)} (${q.cost} ${L('req')})`;case'load':case'unload':return `${L(what==='load'?'buyT':'sellT')} ${q.units} × ${pair(GOODS[id])} (${q.units*q.price} ${L('credits_')})`;case'answer':return tr(fx);case'desk':return L(id==='kind'?'o_drawer':'o_page');case'order':return q.mission?`${L(q.state==='active'?'o_taken':'o_take')} ${tr(q.mission)}`:L('o_empty');
  }return '';
 }
@@ -248,9 +252,10 @@ function handOn(fx){
  const p=G.walker.player,busy=()=>G.fadeBusy||p.still>0;if(busy())return;
  if(what==='ship'){G.token=G.token===id?null:id;audio.play('plate',fx);if(G.token)say(null,L('f_hold'),3);return;}
  if(what==='lie'){audio.play('pod',fx);const back={x:p.x,z:p.z,yaw:look.yaw},bed=G.deck==='B';p.still=bed?4.2:.01;if(bed){p.lying=true;p.x=fx.x-.78;p.z=fx.z;look.yaw=Math.PI/2;look.pitch=.95;}G.after=()=>{if(bed){p.lying=false;p.x=back.x;p.z=back.z;look.yaw=back.yaw;look.pitch=0;}G.career.heal();persist();audio.play('ok');say('Marceau',L('healed'),4);};return;}
- if(what==='sleep'){audio.play('pod',fx);p.still=1.6;const first=facts(fx).state==='first';G.after=async()=>{if(first)hubTask('ftl_hypersleep_jump');else G.career.rest(id);persist();await cut(async()=>{});G.mode='cards';await cards(first?opt.lang==='en'?['The lid closes. The cold comes from the feet.','You do not dream.',`Day ${Math.floor(S().day)}. VESTA-6 holds its guard orbit.`]:['Le couvercle descend. Le froid monte par les pieds.','On ne rêve pas.',`Jour ${Math.floor(S().day)}. Le VESTA-6 tient son orbite de garde.`]:[L('asleep'),`${L('day')} ${Math.floor(S().day)}.`],{seconds:first?3:2.2});await cut(()=>enterHub('B'));};return;}
+ if(what==='sleep'){audio.play('pod',fx);p.still=1.6;const first=facts(fx).state==='first';G.after=()=>{if(first)hubTask('ftl_hypersleep_jump');else G.career.rest(id);persist();cut(()=>wakeInPod(first?opt.lang==='en'?'VESTA-6 holds its guard orbit.':'Le VESTA-6 tient son orbite de garde.':''));};return;}
  if(what==='course'){audio.play('done_lever',fx);travelTo(id);return;}
  if(what==='launch'){const s=S(),m=G.career.mission(s.active);audio.play('done_lever',fx);cut(()=>s.op?.missionId===m.id||m.archiveIsolated?startField():startApproach());return;}
+ if(what==='sortie'){audio.play('done_lever',fx);cut(startOrbit);return;}
  if(what==='answer'){audio.play('done_lever',fx);answerCall(id);return;}
  if(what==='post'){audio.play('done_lever',fx);cut(()=>enterPost(id));}
 }
@@ -291,8 +296,45 @@ function mapScreen(kind='main',sel=null){
 function takeOrder(m){const r=G.career.accept(m.id);if(r.ok){G.report=null;audio.play('ok');persist();}return r;}
 const lanes=new Map(),routeOf=id=>{const k=S().location+id;if(!lanes.has(k))lanes.set(k,G.career.routeTo(id).systems);return lanes.get(k);};
 async function travelTo(worldId){
- const from=S().location,r=G.career.travel(worldId);if(!r.ok){mapScreen();return;}hide();persist();
- await cut(async()=>{});G.mode='cards';await cards([`${tr(WORLDS[from])} → ${tr(WORLDS[worldId])}. ${r.days} ${L('days')}.`,L('asleep'),`${L('day')} ${Math.floor(S().day)}. ${tr(WORLDS[worldId])}.`],{seconds:2.6});await cut(()=>enterHub(r.encounter?'A':'B'));if(r.encounter){audio.play('alarm');say(CREW.deshmukh.name,L('h_go')+'.',5);}
+ const from=S().location,r=G.career.travel(worldId);if(!r.ok){mapScreen();return;}if(!r.days)return;hide();persist();
+ await cut(()=>{clearView();G.mode='voyage';hud.classList.add('on');$('touch').classList.remove('on');G.voyage={sim:createVoyage({days:r.days}),from,to:worldId,days:r.days,start:S().day-r.days,call:Boolean(r.encounter),phase:''};G.view=createVoyageView(T,scene,camera,{from,to:worldId});G.view.update(.01,G.time,G.voyage.sim.at);audio.ambience('space');say(null,`${tr(WORLDS[from]).split(',')[0]} → ${tr(WORLDS[worldId]).split(',')[0]}`,4);});
+}
+// The crossing plays outside the hull; any key brings the end closer. One wakes in the pod, or to the alarm on the bridge.
+function stepVoyage(dt,i){
+ const v=G.voyage,a=v.sim.at;if(i.usePressed||i.jump||i.fire)v.sim.skip();v.sim.step(dt);G.view.update(dt,G.time,a);
+ if(a.id!==v.phase){v.phase=a.id;if(a.id==='jump')audio.play('jump');if(a.id==='arrive'){audio.play('thud');say(null,`${L('day')} ${Math.floor(S().day)}. ${tr(WORLDS[v.to])}`,5);}}
+ if(a.id==='burn'||a.id==='arrive')audio.play('engine',a.id==='burn'?.5+a.k:.9-a.k*.6);if(a.id==='dark')say(null,`${L('day')} ${Math.floor(v.start+a.passed)}`,.4);
+ if(v.sim.done&&!G.fadeBusy){const call=v.call;cut(()=>{if(call){enterHub('A');audio.play('alarm');say(CREW.deshmukh.name,L('h_go')+'.',5);}else wakeInPod(tr(WORLDS[v.to]));});}
+}
+function wakeInPod(note=''){
+ enterHub('B');const p=G.walker?.player,fx=G.walker?.fixtures?.find(q=>q.id==='pod');if(p&&fx){const back={x:p.x,z:p.z};p.lying=true;p.still=2.6;p.x=fx.x-.78;p.z=fx.z;look.yaw=Math.PI/2;look.pitch=.95;audio.play('pod',fx);G.after=()=>{p.lying=false;Object.assign(p,back);look.yaw=0;look.pitch=0;};}
+ say(null,`${L('day')} ${Math.floor(S().day)}. ${note}`,4.5);
+}
+
+// --- Flight round a world (V211) ----------------------------------------------------------------------------------------------
+const contactName=c=>c.kind==='fleet'?tr(FLEET[c.ship]):L(c.known?'c_'+c.kind:'c_unknown');
+function startOrbit(){
+ const o=G.career.sortieOptions();clearView();G.mode='orbit';G.orbit=createOrbit(o);G.view=createOrbitView(T,scene,camera,G.orbit,{fov:opt.fov,quality:QUALITY[opt.quality]});look.yaw=look.pitch=0;audio.setMuffle(false);audio.ambience('space');hide();
+ say('Zielinski',o.meeting?.id==='raiders'?L('e_raid'):`${tr(WORLDS[o.worldId])}.`,4);
+}
+function stepOrbit(raw,i){
+ const o=G.orbit;let left=Math.min(.1,raw),first=true;while(left>.001&&o.status==='flying'){const s=Math.min(.034,left);o.step(s,first?i:{...i,torch:false});left-=s;first=false;}
+ const p=o.player,dt=Math.min(.05,raw);for(const e of o.drain()){G.view.event(e);switch(e.type){
+  case'shot':audio.play('m56_smartgun');break;case'foeShot':audio.play('enemyShot');break;case'strike':G.hitAt=G.time;break;case'kill':audio.play('blast');break;case'hit':G.hurtAt=G.time;audio.play('hurt');break;case'bump':audio.play('thud');break;
+  case'hot':audio.play('empty');say(null,L('e_hot'),2);break;case'known':audio.play('ok');say(null,`${L('e_known')} : ${contactName(o.contacts.find(c=>c.id===e.id))}`,3);break;case'hooked':audio.play('done_lever');say(null,L('e_hooked'),3);break;
+  case'mended':case'surveyed':case'delivered':case'serviced':case'rescued':case'clear':audio.play(e.type==='serviced'?'done_wheel':'ok');say(null,L('e_'+e.type),4);break;case'edge':case'dry':audio.play('refuse');say(null,L('e_'+e.type),4);if(e.type==='dry')setTimeout(()=>{if(G.orbit===o)o.recall();},3500);break;case'over':endOrbit(o);break;default:}}
+ if(p.use>0)audio.play(p.target?.known?'work_wheel':'work_probe');if(p.burn>.05)audio.play('engine',.25+p.burn);audio.tension(o.contacts.some(c=>c.kind==='raider'&&!c.done)?.7:.05);if(p.hull<30)audio.play('heart');G.view.update(dt,G.time,{shake:opt.shake});
+}
+function endOrbit(o){
+ const r=o.result(),how=r.how,s=G.career.settleSortie(r);persist();audio.play(how==='lost'?'blast':'thud');
+ if(s.mission){cut(()=>startField());return;}
+ const got=[s.req?[L('reward'),`${s.req} ${L('req')}`]:null,s.credits?[L('reward'),`${s.credits} ${L('credits_')}`]:null,...Object.entries(s.goods??{}).map(([k,n])=>[pair(GOODS[k]),`+${n}`]),s.xp?['XP',`+${s.xp}`]:null,[L('hullT'),`${r.hull} %`]].filter(Boolean),notes=[...r.repaired.map(()=>L('e_mended')),...r.surveyed.map(()=>L('e_surveyed')),s.ended==='raiders'?L('e_clear'):null,s.ended==='distress'?L('e_rescued'):null].filter(Boolean);
+ cut(()=>{enterHub(how==='lost'?'B':'C');G.say=null;G.report={ok:how==='home',title:L('r_sortie'),why:how==='lost'?L('r_lost'):how==='towed'?L('r_towed'):null,rows:got,notes:notes.length||s.xp?notes:[L('r_nothing')],until:G.time+12};});
+}
+// Radar: a flat disc seen from above, each contact with a stem for its height.
+function drawRadar(){
+ const c=$('trk'),x=c.getContext('2d'),o=G.orbit,p=o.player,R=1500;c.style.display='block';x.clearRect(0,0,300,224);const cx=150,cy=128,rx=138,ry=62;x.fillStyle='#060d0acc';x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.strokeStyle='#4c8f6c';x.lineWidth=2;for(const k of [1,.62,.28]){x.beginPath();x.ellipse(cx,cy,rx*k,ry*k,0,0,7);x.stroke();}x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-44,cy-58);x.moveTo(cx,cy);x.lineTo(cx+44,cy-58);x.stroke();
+ for(const q of o.contacts){if(q.stowed||q.done&&q.kind!=='home')continue;const d=q.pos.map((v,n)=>v-p.pos[n]),L2=Math.hypot(d[0],d[2]),a=Math.atan2(d[0],d[2])-p.yaw,k=Math.min(1,Math.sqrt(L2/R)),px=cx-Math.sin(a)*k*rx,py=cy-Math.cos(a)*k*ry,h=Math.max(-46,Math.min(46,-d[1]*.09)),col=q.kind==='raider'?'#ff6a4a':q.id===p.target?.id?'#ffb84a':q.known?'#c8ffd8':'#7f978a';x.strokeStyle=x.fillStyle=col;x.beginPath();x.moveTo(px,py);x.lineTo(px,py+h);x.stroke();x.beginPath();if(q.kind==='home')x.rect(px-6,py+h-6,12,12);else x.arc(px,py+h,q.id===p.target?.id?7:5,0,7);x.fill();}
 }
 // A call in flight is answered on the bridge, by pulling one of two levers under the screen that shows it.
 function answerCall(k){const e=S().encounter,r=G.career.answerEncounter(k);if(!r.ok){audio.play('refuse');return;}persist();if(r.mission){cut(()=>k==='repel'?startField():startApproach());return;}G.reply={fr:r.fr,en:r.en,title:tr(e)};say(null,tr(r),6);}
@@ -452,7 +494,7 @@ function drawTracker(){
 const v3=new T.Vector3();
 function updateHud(){
  if(!hud.classList.contains('on'))return;const f=G.mode==='field',op=G.op;
- $('trk').style.visibility=f?'visible':'hidden';$('aim').style.display=f&&op.armed?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):0;
+ const fly=G.mode==='orbit'?G.orbit:null;$('trk').style.visibility=f||fly?'visible':'hidden';$('aim').style.display=f&&op.armed||fly?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):fly?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,fly.player.hull<30?.35+.12*Math.sin(G.time*5):0):0;
  const s=G.say&&G.say.until>G.time&&(opt.subs||!G.say.who)?G.say:null;put('say',s?s.text+(s.who??''):'',()=>s?h('span',{},s.who?h('b',{},s.who+' : '):null,s.text):null);
  let mark=null,prompt=null,prog=0,spot=null;
  if(f){
@@ -468,6 +510,12 @@ function updateHud(){
   if(p.health<35)audio.play('heart');if(p.use>0&&['weld','weldDoor','cut'].includes(p.prompt))audio.play('weld');
  }else if(G.mode==='approach'){const s2=G.approach?.sim.state;if(s2)put('obj',[s2.range|0,s2.speed|0,s2.x|0,opt.lang].join(),()=>[h('b',{},tr(G.approach.mission)),h('dl',{style:'max-width:240px'},[[L(s2.mode==='dock'?'range':'altitude'),`${Math.round(s2.range)} m`],[L('speed'),`${s2.speed.toFixed(s2.mode==='dock'?1:0)} m/s`],[L('drift'),`${s2.x>0?'◀':'▶'} ${Math.abs(s2.x).toFixed(0)} m${s2.mode==='dock'?`  ${s2.y>0?'▼':'▲'} ${Math.abs(s2.y).toFixed(0)} m`:''}`]].map(([x,y])=>[h('dt',{},x),h('dd',{},y)]))]);
   for(const k of ['vit','gun','sqd'])put(k,'',()=>null);prompt=`${keyName('Space')} · ${keyName('KeyA')} / ${keyName('KeyD')}`;}
+ else if(G.mode==='voyage'){for(const k of ['obj','vit','gun','sqd'])put(k,'',()=>null);}
+ else if(fly){const p=fly.player,t=p.target,q=t?fly.check(t):null,sp=Math.hypot(...p.vel);drawRadar();
+  put('obj',[t?.id,t?.known,q?.range|0,opt.lang,p.tow].join(),()=>[h('b',{},t?contactName(t):tr(WORLDS[fly.worldId])),t?h('dl',{style:'max-width:240px'},[[L('range'),`${Math.max(0,q?.range??fly.gap(t))|0} m`]].map(([a,b])=>[h('dt',{},a),h('dd',{},b)])):null]);
+  put('vit',[p.hull|0,p.fuel|0,opt.lang].join(),()=>[h('div',{cls:'row sp'},h('span',{},L('hullT')),h('span',{},`${Math.ceil(p.hull)}`)),bar(p.hull),h('div',{cls:'row sp'},h('span',{},L('tankT')),h('span',{},`${Math.ceil(p.fuel)}`)),bar(p.fuel)]);
+  put('gun',[sp|0,p.heat*20|0,p.hot,p.assist,opt.lang].join(),()=>[h('b',{},String(sp|0)),h('div',{style:p.hot?'color:var(--red)':''},h('span',{},`m/s · ${L('gunHeat')} ${Math.min(100,Math.round(p.heat*100))} %`)),h('div',{},h('small',{},`${keyName('KeyF')} — ${L(p.assist?'assistOn':'assistOff')}`))]);put('sqd','',()=>null);
+  if(q){prompt=q.why?`${L('y_'+q.why)}${q.why==='fast'?` (${q.speed|0} m/s)`:''}`:L('a_'+q.act);prog=p.useNeed?p.use/p.useNeed:0;}}
  else{const goal=G.mode==='hub'?hubGoal():null;G.goal=goal;const epi=G.epi&&G.mode==='colony'?G.walker.npcs.filter(q=>CREW[q.id]):null;put('obj',(epi?'e'+G.epi.size:'')+(goal?.[2]??'')+G.deck+G.mode+(G.post??'')+opt.lang,()=>[h('b',{},epi?G.epi.size<epi.length?`${L('e_walk')} (${G.epi.size}/${epi.length})`:L('e_leave'):goal?.[2]??(G.mode==='colony'?G.post?tr(G.career.outposts().find(q=>q.id===G.post)):tr(WORLDS['OR-41']):L('deck'+G.deck)))]);for(const k of ['vit','gun','sqd'])put(k,'',()=>null);
   const fo=G.focus;if(fo?.type==='fixture')prog=G.walker.player.use;if(fo?.panel)spot=fo.type==='lift'?{...fo.panel,y:LIFT_TOP-LIFT_STEP*DECKS.indexOf(fo.deck)}:fo.panel;if(fo)prompt=fo.type==='fixture'?verbOf(fo.fx):fo.type==='lift'?L('deck'+fo.deck):fo.type==='door'?L(fo.door.held>0?'p_shutDoor':'p_openDoor'):fo.type==='npc'?fo.npc.job?`${L('talk')} ${fo.npc.name}`:G.offer?.id===fo.npc.id?`${L('o_crew')} ${tr(G.offer.mission)}`:(fo.npc.look!==undefined?L('talk')+'…':`${L('talk')} ${CREW[fo.id].name.split(' ')[0]}`).replace('à…','un colon').replace('to…','a settler'):L(fo.id);
   if(goal&&goal[0]===G.deck){mark=goal[1]==='hail'?{x:3.1,z:13.4,h:2.75}:goal[1]==='orders'?{x:-2.42,z:13.7,h:2.45}:goal[3]?starAt(goal[3]):G.walker.site.stations.find(q=>q.id===goal[1]);}else if(goal)mark=G.walker.site.stations.find(q=>q.id==='lift');if(epi)mark=epi.find(q=>!G.epi.has(q.id))??G.walker.site.stations.find(q=>q.id==='leave-colony');if(fo)mark=null;}
@@ -475,9 +523,9 @@ function updateHud(){
  // The words sit on the thing itself; the ring round the key fills as the hand works.
  G.mark=mark;const pr=$('pr');let on=false;if(spot&&prompt){v3.set(spot.x,spot.y,spot.z).project(camera);if(v3.z<1&&Math.abs(v3.x)<.96&&Math.abs(v3.y)<.96){on=true;pr.style.left=Math.max(14,Math.min(86,v3.x*50+50))+'%';pr.style.top=Math.max(12,Math.min(70,50-v3.y*50))+'%';}}
  pr.classList.toggle('on3d',on);if(!on){pr.style.left='';pr.style.top='';}pr.style.setProperty('--k',prog);
- put('pr',(prompt??'')+(prog>0)+on+(on?'':Math.round(prog*20))+opt.layout,()=>prompt?[on?[h('i',{cls:'ring'},h('b',{},touchDevice?'':keyName('KeyE'))),h('span',{},prompt)]:h('div',{},G.mode==='approach'?null:h('kbd',{},keyName('KeyE')),prompt),!on&&prog>0?bar(prog,1):null]:null);
+ put('pr',(prompt??'')+(prog>0)+on+(on?'':Math.round(prog*20))+opt.layout,()=>prompt?[on?[h('i',{cls:'ring'},h('b',{},touchDevice?'':keyName('KeyE'))),h('span',{},prompt)]:h('div',{},G.mode==='approach'||fly&&(!fly.player.target||fly.check(fly.player.target)?.why)?null:h('kbd',{},keyName('KeyE')),prompt),!on&&prog>0?bar(prog,1):null]:null);
  $('dot').style.display=!f&&['hub','colony'].includes(G.mode)?'block':'none';
- const mk=$('mk');if(mark){v3.set(mark.x,(G.walker??op).site.ground(mark.x,mark.z)+(mark.h??1.9),mark.z).project(camera);const behind=v3.z>1,sx=Math.max(.05,Math.min(.95,(behind?-v3.x:v3.x)*.5+.5)),sy=behind?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5)),q=f?op.player:G.walker.player;mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.round(Math.hypot(mark.x-q.x,mark.z-q.z))} m`;}else mk.style.display='none';
+ const mk=$('mk');if(mark){v3.set(mark.x,(G.walker??op).site.ground(mark.x,mark.z)+(mark.h??1.9),mark.z).project(camera);const behind=v3.z>1,sx=Math.max(.05,Math.min(.95,(behind?-v3.x:v3.x)*.5+.5)),sy=behind?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5)),q=f?op.player:G.walker.player;mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.round(Math.hypot(mark.x-q.x,mark.z-q.z))} m`;}else if(fly){const home=fly.contacts[0],foe=fly.contacts.filter(c=>c.kind==='raider'&&!c.done).sort((a,b)=>fly.gap(a)-fly.gap(b))[0],c=foe??fly.player.target??home,o=c.pos.map((v,n)=>v+(foe?(c.vel[n]-fly.player.vel[n])*fly.gap(c)/760:0));v3.set(...o).project(camera);const back=v3.z>1,sx=Math.max(.05,Math.min(.95,(back?-v3.x:v3.x)*.5+.5)),sy=back?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5));mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%${foe?';color:var(--red)':''}`;mk.textContent=`${foe?'◎ ':''}${Math.max(0,fly.gap(c))|0} m`;}else mk.style.display='none';
 }
 
 const giveOrder=n=>{const op=G.op,p=op.player;op.command(SQUAD_ORDERS[n],{x:p.x+Math.sin(p.yaw)*9,z:p.z+Math.cos(p.yaw)*9});};
@@ -486,7 +534,7 @@ let last=performance.now(),slow=0;
 function frame(now){
  requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=Math.min(.05,Math.max(.001,raw));G.time+=dt;
  const live=!G.panel&&!G.fadeBusy;if(!live&&ui.classList.contains('on'))menuPad(dt);
- if(live&&['hub','colony','field','approach'].includes(G.mode)){
+ if(live&&['hub','colony','field','approach','orbit','voyage'].includes(G.mode)){
   const i=readInput(dt);
   if(G.mode==='field'){
    const op=G.op,p=op.player;
@@ -502,7 +550,7 @@ function frame(now){
    if(G.mode==='field'){audio.listener(p.x,p.z,p.yaw);G.stepAt+=p.moving*dt*3.5;if(G.stepAt>1.5&&!p.vehicle&&!op.site.zeroG){G.stepAt=0;audio.play('step',op.site.indoor);}if(p.vehicle)audio.play('engine',.5+Math.abs(op.vehicle.speed)/14);const x=op.enemies.find(e=>e.visible&&e.hp>0&&['drone','warrior','runner','queen','praetorian'].includes(e.kind));if(x)audio.play('hissing',x);
     audio.tension(Math.min(1,op.enemies.reduce((a,e)=>a+(e.hp>0&&e.visible?.35:e.hp>0&&e.awake&&!e.hidden?.08:0),p.health<35?.3:.08)));
     G.view?.update(dt,{aim:i.aim,third:opt.third,goreOn:opt.gore,calmOn:opt.calm,shakeOn:opt.shake,fov:opt.fov,time:G.time,marker:op.objective&&['use','take','scan','weld','choice','hold','seize'].includes(op.objective.type)?op.target:!op.objective?op.site.exit:null});}
-  }else if(G.mode==='approach')stepApproach(dt,i);
+  }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
    const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);
@@ -512,6 +560,7 @@ function frame(now){
    audio.tension(.02);G.view?.update(dt,{third:opt.third,shakeOn:opt.shake,fov:opt.fov,time:G.time,talking:G.talk&&G.talk.until>G.time?G.talk.id:null,marker:G.mark,deck:G.focus?.type==='lift'?G.focus.deck:null,goalDeck:G.goal?.[0]??null,goalStar:G.goal?.[3]??null,token:G.token,route:G.focus?.fx?.act[0]==='course'?G.token?G.career.fleetQuote(G.token,G.focus.fx.act[1]).systems??null:routeOf(G.focus.fx.act[1]):null});
   }
   updateHud();
+ }else if(G.mode==='voyage'&&G.view){G.view.update(dt,G.time,G.voyage.sim.at);updateHud();
  }else if(G.mode==='title'&&G.view){G.walker.step(dt,{});const c=Math.sin(G.time*.05);G.view.update(dt,{time:G.time,fov:56});const q=G.walker.site.ship;camera.position.set(q.x+8.3,1.2+c*.12,q.z+1.9+c*.3);camera.lookAt(q.x+1,1.85,q.z+1.9);}
  if(G.studio)G.studio.step(raw);if(G.view||G.approach)draw();
  // Resolution follows the machine: it drops when frames run long, never below six tenths.
@@ -520,4 +569,4 @@ function frame(now){
 addEventListener('pagehide',()=>{if(G.mode==='field'&&G.op?.status==='active'&&S().op)persist();});
 applyOptions();G.relabelTouch();title();requestAnimationFrame(frame);
 if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,mapScreen,cityScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,startOrbit,travelTo,mapScreen,cityScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

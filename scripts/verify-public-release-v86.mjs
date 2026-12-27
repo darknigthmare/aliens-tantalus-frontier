@@ -2794,6 +2794,11 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-operations-v209.mjs",
   "scripts/verify-spee-traces-v210.mjs",
   "src/spee/game/traces.mjs",
+  "docs/spee/SPEE_USCM_V211_VOL_ORBITAL.md",
+  "docs/spee/SPEE_USCM_V212_TRAVERSEE.md",
+  "scripts/verify-spee-orbit-v211.mjs",
+  "src/spee/game/orbit.mjs",
+  "src/spee/rendering/orbit-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

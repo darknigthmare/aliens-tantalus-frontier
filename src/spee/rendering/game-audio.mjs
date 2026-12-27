@@ -67,6 +67,7 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'alarm':for(let i=0;i<3;i++){tone(520,520,.22,.09,{type:'square',delay:i*.5});tone(390,390,.22,.09,{type:'square',delay:i*.5+.24});}break;
    case'heart':once('heart',.85,()=>{tone(62,40,.12,.3);tone(56,36,.12,.22,{delay:.2});});break;
    case'egg':hiss(900,.7,.22,{q:3,to:300,at:arg});tone(120,64,.6,.12,{type:'sawtooth',at:arg});break;
+   case'jump':tone(46,190,1.5,.4,{type:'sawtooth'});hiss(180,1.7,.5,{type:'lowpass',to:2600});tone(60,24,1.4,.6,{delay:1.5});hiss(900,1.2,.5,{type:'lowpass',to:60,delay:1.5});break;
    case'thud':tone(74,28,.5,.6);hiss(300,.5,.4,{type:'lowpass',to:70});break;
    case'engine':once('eng',.24,()=>hiss(260,.34,.2*(arg??1),{type:'lowpass',to:220}));break;
    default:}}

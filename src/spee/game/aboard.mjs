@@ -42,6 +42,7 @@ export function fixtures(deck,career,desk=null){
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('hold','C'),(i%3-1)*.78+s*.2,i<3?1.27:.52,.22),.12,.45,[way,k]);});
   career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
   put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
+  put('sortie','lever',front(on('console','C',2),0,1.38,0),.3,1.2,['sortie']);
   const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
@@ -69,6 +70,7 @@ export function factsOf(career,fx){
   case'incident':{const i=career.incidents.state.active;return {state:i?'call':'quiet',incident:i,can:Boolean(i),why:i?null:'quiet'};}
   case'garrison':{const p=fx.desk.base(career),why=p.owner!=='uscm'?'theirs':p.garrison>=GARRISON_MAX?'full':s.wallet.req<GARRISON_COST?'funds':null;return {state:why??'ready',base:p,cost:GARRISON_COST,can:!why,why};}
   case'load':case'unload':{const m=career.market(),g=m.goods[id],have=s.cargo[id]??0,n=what==='load'?Math.min(PALLET,HOLD_UNITS-s.hold,Math.floor(s.wallet.credits/g.buy)):Math.min(PALLET,have),why=m.embargo?'embargo':n>0?null:what==='unload'?'none':s.hold>=HOLD_UNITS?'full':'funds';return {state:why??'ready',have,units:Math.max(0,n),price:what==='load'?g.buy:g.sell,can:!why,why};}
+  case'sortie':{const why=career.sortieWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
   case'post':return {state:'post',can:career.canVisitPost(id)};
  }throw Error('Unknown fixture');
