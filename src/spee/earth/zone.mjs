@@ -2,6 +2,8 @@
 // (unknown heights, facade family, roof shape, single trees, street lamps) is estimated here and flagged as such.
 // Input: metres from the landing request, x east and y south. Output: game metres around the craft, +z north and +x west.
 import {area,bounds,centroid,contains,grid,segmentDistance,simplifyRing} from './shapes.mjs';
+import {heightGuess} from './heights.mjs';
+import {raiseSpans} from './decks.mjs';
 
 export const PLAY=320,NEAR=345,WIDE=1700;
 export const UNKNOWN_HEIGHT=5;// What the tiles write when nobody measured the building.
@@ -72,9 +74,7 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  for(const q of layers.transportation??[]){const p=q.properties,kind=p.class==='path'?(ROAD_WIDTH[p.subclass]?p.subclass:'path'):p.class?.replace('_construction','');if(p.brunnel==='tunnel'||['ferry','aerialway'].includes(p.class))continue;
   if(q.type===3){const s=shape(q);if(reach(s,WIDE)&&p.class!=='bridge')squares.push({...s,kind:p.class==='pier'?'pier':'square'});continue;}
   if(q.type!==2||!(kind in ROAD_WIDTH))continue;for(const l of q.lines){const pts=turn(l);if(!pts.some(([x,z])=>Math.abs(x)<WIDE&&Math.abs(z)<WIDE))continue;const r={pts,kind,w:ROAD_WIDTH[kind]*(p.ramp?.6:1),bridge:p.brunnel==='bridge',level:p.layer??0,oneway:Boolean(p.oneway),dirt:p.surface==='unpaved'};(['rail','transit'].includes(kind)?rails:roads).push(r);}}
- // A deck runs straight from bank to bank; where two decks meet, the joint stays up in the air.
- const ends=new Map(),key=([x,z])=>Math.round(x)+','+Math.round(z),spans=[...roads,...rails].filter(r=>r.bridge);for(const r of spans)for(const p of [r.pts[0],r.pts.at(-1)])ends.set(key(p),(ends.get(key(p))??0)+1);
- for(const r of spans){const lift=p=>{const y=land(...p),w=wetAt(...p);return ends.get(key(p))>1?Math.max(y,w?w.level+3.4:y)+Math.max(1,r.level||1)*3.6:w?Math.max(y,w.level+2.4):y;};let L=0;const at=r.pts.map((p,i)=>L+=i?Math.hypot(p[0]-r.pts[i-1][0],p[1]-r.pts[i-1][1]):0),a=lift(r.pts[0]),b=lift(r.pts.at(-1));r.ys=at.map(d=>a+(b-a)*(L?d/L:0)+.25);r.length=L;}
+ raiseSpans([...roads,...rails],{land,wetAt});
  const names=(layers.transportation_name??[]).filter(q=>q.type===2&&q.properties.name).flatMap(q=>q.lines.map(l=>({name:q.properties.name,pts:turn(l)}))).filter(q=>q.pts.some(([x,z])=>Math.hypot(x,z)<NEAR+60)),nameIx=grid(names,q=>bounds(q.pts),40);
  const streetAt=(x,z,d=18)=>{let best=null,g=d;for(const q of nameIx.near(x,z,d))for(let i=1;i<q.pts.length;i++){const k=segmentDistance(x,z,q.pts[i-1],q.pts[i]);if(k<g){g=k;best=q.name;}}return best;};
  // Greens and bare ground.
@@ -85,11 +85,9 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  let list=[];for(const q of homes){const rings=q.lines.map(turn),b=bounds(rings[0]);if(b.x0>WIDE||b.x1<-WIDE||b.y0>WIDE||b.y1<-WIDE)continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const [x,z]=centroid(rings[0]),h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({rings,box:b,size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0,colour:q.properties.colour??null});}
  const built=list.filter(b=>b.d<300&&!b.low).reduce((a,b)=>a+b.size,0)/(Math.PI*300*300),urban=Math.min(1,built/.28);
  list=list.map(b=>({...b,score:b.d<NEAR+60?1e9-b.d:b.size*Math.max(b.h,6)/(b.d+100)})).sort((a,b)=>b.score-a.score).slice(0,most);
- const sure=grid(list.filter(b=>b.known&&!b.low&&b.size>25),b=>({x0:b.x,y0:b.z,x1:b.x,y1:b.z}),60);
- // A small thing on its own in a built-up place is a kiosk or a pavilion, not a sliver of apartment block.
- const boxes=grid(list,b=>b.box,40),alone=b=>b.size<180&&urban>.12&&![...boxes.near(b.x,b.z,20)].some(q=>q!==b&&q.box.x0<b.box.x1+4&&q.box.x1>b.box.x0-4&&q.box.y0<b.box.y1+4&&q.box.y1>b.box.y0-4);
+ const guess=heightGuess(list,{region,urban,luck:luckAt});
  for(const b of list){const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??null;b.seed=k;b.use=use;
-  if(!b.known){const n=[...sure.near(b.x,b.z,110)].map(q=>q.h).sort((p,q)=>p-q);b.h=b.size<30?2.6+k:alone(b)?3.4+k*.8:n.length>2?n[n.length>>1]*(.85+k*.3):b.size>1400?7+k*3:region==='alpine'||urban<.35?5.6+Math.floor(k*3)*2.7:9+Math.floor(k*4)*3;}
+  if(!b.known)b.h=guess(b,k);
   const [main,other]=FAMILY[region],tall=region!=='alpine'&&(b.h>45||b.h>30&&k>.45);b.kind=tall?(k>.3||b.h>90?'glass':'slab'):(use==='industrial'||use==='railway'||b.size>1500&&b.h<13)?'shed':b.h>24&&region!=='west'&&region!=='med'?'slab':b.size<26&&b.h<4?'shed':luckAt(b.x,b.z,1)<.74?main:other;if(b.kind==='chalet'&&b.h>15)b.kind='plaster';
   const T=TINTS[b.kind];b.tint=/^#[0-9a-f]{6}$/i.test(b.colour??'')?parseInt(b.colour.slice(1),16):T[Math.floor(luckAt(b.x,b.z,2)*T.length)];b.near=b.d<NEAR+60;
   if(!b.near){const s=simplifyRing(b.rings[0],b.d>900?3:1.6);b.rings=[s.length>2?s:b.rings[0]];}
@@ -111,6 +109,8 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  if(urban>.12)for(const r of roads){if(r.bridge||r.w<5.5||r.kind==='motorway'||parked.length>27)continue;for(let i=1;i<r.pts.length&&parked.length<28;i++){const [a,b]=[r.pts[i-1],r.pts[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<14)continue;const u=[(b[0]-a[0])/L,(b[1]-a[1])/L];for(let t=8;t<L-7;t+=12){const k=luckAt(a[0]+t,a[1],61);if(k>.42)continue;const s=k<.21?-1:1,kind=['sciencerover','rover','sciencerover','truck','forklift','rover'][Math.floor(k/.42*36)%6],o=s*(r.w/2-(r.w>=8?1.75:.35)),x=a[0]+u[0]*t-u[1]*o,z=a[1]+u[1]*t+u[0]*o;if(Math.hypot(x,z)>210||!room(x,z,10)||blocked(x,z,2.1)||wetAt(x,z)||onRoad(x,z,1.2,r))continue;parked.push({kind,x,z,y:land(x,z),yaw:Math.atan2(u[0]*s,u[1]*s),size:PARKED[kind]});}}}
  if(urban>.12)for(const b of list){if(parked.length>56)break;if(!b.near||b.low||b.d>140||b.size<60)continue;const r=b.rings[0];for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[j],c=r[i],L=Math.hypot(c[0]-a[0],c[1]-a[1]),k=luckAt(a[0],a[1],62);if(L<5||k>.3)continue;const g=Math.sign(area(r)),n=[(c[1]-a[1])/L*g,-(c[0]-a[0])/L*g],kind=k<.16?'crate':'barrel',t=.2+k*2,x=a[0]+(c[0]-a[0])*t+n[0]*.95,z=a[1]+(c[1]-a[1])*t+n[1]*.95;if(!room(x,z,1.6)||blocked(x,z,.7)||onRoad(x,z,1)||wetAt(x,z))continue;parked.push({kind,x,z,y:land(x,z),yaw:Math.atan2(n[0],n[1])+(k-.15),size:PARKED[kind]});}}
  for(let i=trees.length;i--;)if(Math.hypot(trees[i].x,trees[i].z)<215&&parked.some(p=>p.size[2]>2&&Math.hypot(p.x-trees[i].x,p.z-trees[i].z)<p.size[2]/2+.6))trees.splice(i,1);
- return {ok:true,posts,parked,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,name,bloc:BLOCS[bloc]?bloc:null,lat,lon,altitude:alt,region,urban,spot,seaY,near,wide,water,water2,wetAt,land,far:(x,z)=>read(raw.far,x,z),hasFar:raw.wide,roads,rails,squares,covers,coverAt,buildings,homeIx,blocked,onRoad,streetAt,trees,lamps,
+ // Everything alive asks these two for what is around it; the answer may grow while the walker goes, `version` then rises.
+ const roadsNear=(x,z,d)=>[...new Set(roadIx.near(x,z,d))],buildingsNear=(x,z,d)=>[...new Set(homeIx.near(x,z,d))];
+ return {ok:true,version:0,roadsNear,buildingsNear,posts,parked,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,name,bloc:BLOCS[bloc]?bloc:null,lat,lon,altitude:alt,region,urban,spot,seaY,near,wide,water,water2,wetAt,land,far:(x,z)=>read(raw.far,x,z),hasFar:raw.wide,roads,rails,squares,covers,coverAt,buildings,homeIx,blocked,onRoad,streetAt,trees,lamps,
   stats:{buildings:list.length,known:list.filter(b=>b.known).length,roads:roads.length,water:water.length}};
 }

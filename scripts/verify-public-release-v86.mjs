@@ -2864,6 +2864,8 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/earth/zone.mjs",
   "src/spee/rendering/earth-maps.mjs",
   "src/spee/rendering/earth-view.mjs",
+  "src/spee/earth/decks.mjs",
+  "src/spee/earth/heights.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

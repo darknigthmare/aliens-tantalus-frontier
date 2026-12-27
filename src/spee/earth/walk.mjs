@@ -1,6 +1,7 @@
 // V224 — On foot in a mapped place: real walls (any polygon), slopes, quays, bridges, and a few people of the zone going about.
 import {aimedFixture,createHold} from '../game/aboard.mjs';
-import {bounds} from './shapes.mjs';
+import {createDecks} from './decks.mjs';
+export {createDecks};
 import {PLAY,luck} from './zone.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),BODY=.34,CELL=8;
 // The craft stands at the origin, nose to the clearest side; its hull blocks the way like any wall.
@@ -16,10 +17,6 @@ export function createSolids(zone,yaw=0){
   // Pushes a disc out of every wall it touches.
   settle(o,r=BODY){for(let n=0;n<4;n++){let hit=false;for(const w of near(o.x,o.z)){if((o.y??0)>w.y1-.1||(o.y??0)+1.7<w.y0)continue;const dx=w.bx-w.ax,dz=w.bz-w.az,L=dx*dx+dz*dz||1e-9,t=Math.max(0,Math.min(1,((o.x-w.ax)*dx+(o.z-w.az)*dz)/L)),px=o.x-w.ax-dx*t,pz=o.z-w.az-dz*t,d=Math.hypot(px,pz);if(d>=r)continue;hit=true;if(d>1e-6){o.x+=px/d*(r-d);o.z+=pz/d*(r-d);}else{const l=Math.sqrt(L);o.x+=-dz/l*r;o.z+=dx/l*r;}}if(!hit)return n;}return 4;},
   ray(o,d,max){let best=max;const h=Math.hypot(d[0],d[2]);if(h<1e-6)return max;const seen=new Set();for(let s=0;s<=max*h+CELL;s+=CELL*.45){const x=o[0]+d[0]/h*s,z=o[2]+d[2]/h*s;for(const w of near(x,z)){if(seen.has(w))continue;seen.add(w);const ex=w.bx-w.ax,ez=w.bz-w.az,k=d[0]*ez-d[2]*ex;if(Math.abs(k)<1e-9)continue;const t=((w.ax-o[0])*ez-(w.az-o[2])*ex)/k,u=((w.ax-o[0])*d[2]-(w.az-o[2])*d[0])/k;if(t>.01&&t<best&&u>=0&&u<=1){const y=o[1]+d[1]*t;if(y>=w.y0&&y<=w.y1)best=t;}}if(best<s/h-CELL)break;}return best;}};
-}
-export function createDecks(zone){
- const spans=[...zone.roads,...zone.rails].filter(r=>r.bridge&&r.pts.some(([x,z])=>Math.hypot(x,z)<PLAY+60)).map(r=>({...r,box:bounds(r.pts)}));if(!spans.length)return ()=>null;
- return (x,z)=>{let best=null;for(const r of spans){const B=r.box;if(x<B.x0-7||x>B.x1+7||z<B.y0-7||z>B.y1+7)continue;for(let i=1;i<r.pts.length;i++){const [a,b]=[r.pts[i-1],r.pts[i]],dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1e-9,t=((x-a[0])*dx+(z-a[1])*dz)/L;if(t<-.02||t>1.02)continue;const d=Math.abs((x-a[0])*dz-(z-a[1])*dx)/Math.sqrt(L);if(d>r.w/2+.5)continue;const y=r.ys[i-1]+(r.ys[i]-r.ys[i-1])*Math.max(0,Math.min(1,t));if(best===null||y>best)best=y;}}return best;};
 }
 // Strolls: along real streets, a metre off the roadway.
 function strolls(zone,count){
