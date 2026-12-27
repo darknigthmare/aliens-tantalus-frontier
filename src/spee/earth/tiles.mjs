@@ -62,18 +62,28 @@ function lines(commands, close) {
 
 // -> { layer: [{ id, type: 1|2|3, properties, lines: [[[x, y]...]...] }] }, coordinates as fractions of the tile.
 export function vector(bytes, wanted) {
-  const layers = {};
-  fields(bytes, (field, r) => {
-    if (field !== 3) return false;
-    const raw = r.slice(), keys = [], values = [], decoded = [], features = [];
+  const job = vectorSteps(bytes, wanted);
+  for (;;) { const r = job.next(); if (r.done) return r.value; }
+}
+
+// The same reader, handing back control every few hundred features so that a frame never waits for a whole tile.
+export function* vectorSteps(bytes, wanted, every = 160) {
+  const layers = {}, blocks = [];
+  fields(bytes, (field, r) => { if (field !== 3) return false; blocks.push(r.slice()); return true; });
+  yield;
+  for (const raw of blocks) {
+    const keys = [], values = [], decoded = [], features = [];
     let name = '', extent = 4096;
     fields(raw, (part, s) => {
       if (part === 1) name = decode(s.slice()); else if (part === 2) features.push(s.slice()); else if (part === 3) keys.push(decode(s.slice()));
       else if (part === 4) values.push(s.slice()); else if (part === 5) extent = s.varint(); else return false;
       return true;
     });
-    if (wanted && !wanted.includes(name)) return true;
-    layers[name] = features.map(feature => {
+    if (wanted && !wanted.includes(name)) continue;
+    const list = layers[name] = [];
+    let spent = 0;
+    yield;
+    for (const feature of features) {
       const out = { id: 0, type: 0, properties: {}, lines: [] };
       let tags = [], commands = [];
       fields(feature, (part, s) => {
@@ -86,12 +96,17 @@ export function vector(bytes, wanted) {
         if (!(n in decoded)) decoded[n] = value(values[n]);
         out.properties[keys[tags[i]]] = decoded[n];
       }
+      const huge = commands.length > 3000;
+      if (huge) yield;
       out.lines = lines(commands, out.type > 1);
+      if (huge) yield;
       for (const line of out.lines) for (const point of line) { point[0] /= extent; point[1] /= extent; }
-      return out;
-    });
-    return true;
-  });
+      list.push(out);
+      spent += 1 + commands.length / 40;
+      if (spent > every) { spent = 0; yield; }
+    }
+    yield;
+  }
   return layers;
 }
 
