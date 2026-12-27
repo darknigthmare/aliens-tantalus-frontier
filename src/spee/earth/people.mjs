@@ -41,6 +41,8 @@ export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1
   // Step around the player and around a vehicle that stands in the way.
   for(const q of around){const ax=q.x-p.x,az=q.z-p.z,d=Math.hypot(ax,az);if(d<1.15&&ax*mx+az*mz>0){const s=ax*-mz+az*mx>0?-1:1;mx+=-mz*s*1.2;mz+=dx/L*s*1.2;break;}}const k=Math.hypot(mx,mz)||1,s=Math.min(v*dt,L);p.x+=mx/k*s;p.z+=mz/k*s;if(zone.blocked(p.x,p.z,.18)){p.x=ox;p.z=oz;p.stuck=(p.stuck??0)+dt;}else p.stuck=0;cars.push(p,.24);p.vx=(p.x-ox)/dt;p.vz=(p.z-oz)/dt;const m=Math.hypot(p.vx,p.vz);p.moving=m<.12?0:Math.min(m,v);if(m>.12)p.yaw+=wrap(Math.atan2(p.vx,p.vz)-p.yaw)*Math.min(1,dt*7);p.y=ground(p.x,p.z,p.y);return L;};
  const around=[];
+ // Nobody ends up under the machine: whoever is touched is thrown clear of its side.
+ const out=(p,ride)=>{for(const q of ride){const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz),r=q.r+.3;if(d>=r)continue;const a0=d>.05?Math.atan2(dx,dz):p.id;for(const k of [0,.6,-.6,1.2,-1.2,1.9,-1.9,2.6,-2.6]){const x=q.x+Math.sin(a0+k)*r,z=q.z+Math.cos(a0+k)*r;if(!zone.blocked(x,z,.2)){p.x=x;p.z=z;p.fear=Math.max(p.fear,4);p.threat={x:q.x,z:q.z};break;}}}};
  return{people,figures,events,stats,terraces,spots,total,
   // Something loud or frightening at a point: a shot, a crash.
   noise(x,z,reach=60,kind='shot'){alarms.push({x,z,reach,kind});},
@@ -55,7 +57,7 @@ export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1
     if(armed&&near<9&&p.fear<=0&&p.mode!=='run'&&(p.hush<=0)){const a=wrap(Math.atan2(p.x-player.x,p.z-player.z)-player.yaw);if(Math.abs(a)<.5){p.fear=5;p.threat={x:player.x,z:player.z};p.hush=14;events.push({type:'scared',who:p});if(p.mode!=='walk')join(p);}}
     // A vehicle about to pass over them: a jump to the side.
     if(near<40||d<40){const c=cars.near(p.x,p.z,.9);if(c&&c.v>2.2){const s=(p.x-c.x)*-c.fz+(p.z-c.z)*c.fx>0?1:-1;p.x+=-c.fz*s*3.2*dt;p.z+=c.fx*s*3.2*dt;p.moving=3;p.hop=.3;continue;}}
-    if(ride){const q=ride.find(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.6+Math.hypot(q.vx,q.vz)*.55&&(p.x-q.x)*q.vx+(p.z-q.z)*q.vz>-.5);if(q&&Math.hypot(q.vx,q.vz)>1.5){const l=Math.hypot(q.vx,q.vz),s=(p.x-q.x)*-q.vz+(p.z-q.z)*q.vx>0?1:-1,x=p.x-q.vz/l*s*3.8*dt,z=p.z+q.vx/l*s*3.8*dt;if(!zone.blocked(x,z,.25)){p.x=x;p.z=z;}if(p.mode!=='walk')join(p);p.moving=3.8;p.yaw=Math.atan2(-q.vz*s,q.vx*s);if(!(p.hush>0)){p.hush=9;events.push({type:'dodge',who:p});}continue;}}
+    if(ride){const q=ride.find(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.6+Math.hypot(q.vx,q.vz)*.55&&(p.x-q.x)*q.vx+(p.z-q.z)*q.vz>-.5);if(q&&Math.hypot(q.vx,q.vz)>1.5){const l=Math.hypot(q.vx,q.vz),s=(p.x-q.x)*-q.vz+(p.z-q.z)*q.vx>0?1:-1,hop=k=>{const x=p.x-q.vz/l*k*dt,z=p.z+q.vx/l*k*dt;if(zone.blocked(x,z,.25))return false;p.x=x;p.z=z;return true;};p.flee??=s;if(!hop(p.flee*4.6)&&hop(-p.flee*4.6))p.flee*=-1;if(p.mode!=='walk')join(p);p.moving=3.8;p.yaw=Math.atan2(-q.vz*p.flee,q.vx*p.flee);if(!(p.hush>0)){p.hush=9;events.push({type:'dodge',who:p});}out(p,ride);continue;}p.flee=undefined;out(p,ride);}
     if(p.talking>0){p.moving=0;p.vx=p.vz=0;p.yaw+=wrap(Math.atan2(player.x-p.x,player.z-p.z)-p.yaw)*Math.min(1,dt*5);continue;}
     if(p.mode!=='walk'){p.moving=0;p.vx=p.vz=0;if(p.mode==='chat'&&(!p.mate||p.mate.mode!=='chat')||time>p.until){if(p.mode==='chat'){p.mode='walk';p.mate=null;}else if(!(rain&&p.mode==='stand'&&(p.until=time+30)))join(p);}continue;}
     if(!p.link){join(p);continue;}const l=p.link,c=l.to;

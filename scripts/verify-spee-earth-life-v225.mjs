@@ -63,6 +63,8 @@ test('same place, same steps, same town; a town of people stays out of walls',()
 });
 test('people run from a noise and from a weapon in hand',()=>{
  const l=full(),p=body();for(let i=0;i<600;i++)l.step(.05,p,[]);assert.equal(l.crowd.people.filter(m=>m.fear>0).length,0);const m=l.crowd.people[0];l.crowd.noise(m.x,m.z,40,'shot');l.step(.05,p,[]);assert.ok(m.fear>0);
+ // The player's machine drives straight at people: they get clear of it, whatever stands beside them.
+ const t=full(),q=body();for(let i=0;i<600;i++)t.step(.05,q,[]);t.driving=true;let near=9,met=0;for(const o of t.crowd.people.filter(o=>o.moving).slice(0,8)){met++;const d={x:o.x-25,z:o.z,r:1.3,vx:12,vz:0};for(let i=0;i<60;i++){d.x+=.6;t.ride=[d];q.x=d.x;q.z=d.z;t.step(.05,q,[]);if(t.crowd.people.includes(o))near=Math.min(near,Math.hypot(o.x-d.x,o.z-d.z));}}assert.ok(met>3);assert.ok(near>1.3,'someone under the machine: '+near);
 });
 test('being run over hurts, is announced, and never puts a healthy player down at once',()=>{
  const l=full(),p=body();for(let i=0;i<600;i++)l.step(.05,p,[]);let hits=0,horns=0;for(let i=0;i<40&&!hits;i++){const c=l.cars.cars.find(q=>q.v>5);if(!c){for(let k=0;k<20;k++)l.step(.05,p,[]);continue;}p.x=c.x+c.fx*6;p.z=c.z+c.fz*6;for(let k=0;k<30;k++){l.step(.05,p,[]);for(const e of l.events){if(e.type==='hit')hits++;if(e.type==='horn')horns++;}if(hits)break;}}
