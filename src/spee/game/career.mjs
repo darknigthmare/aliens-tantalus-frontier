@@ -16,6 +16,7 @@ import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureP
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
 import {SQUAD_NAMES} from './field-sim.mjs';
 import {createOutposts,outpostMission,OUTPOSTS,GARRISON_COST} from './outposts.mjs';
+import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
 import {rng} from './site.mjs';
 
 import {SPECIALTIES,perksOf,makeRecruit,RECRUIT_PLACES,REPLACEMENT_DAYS,freshCondition,mateStats,DECORATIONS,readShip,repairCost,travelPenalty,wearShip,readStanding,standingAfter,GOODS,HOLD_UNITS,market,contractBoard,contractMission,encounterById,rollEncounter,encounterMission,codexOpen,CODEX} from './service.mjs';
@@ -69,6 +70,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   if(avp.state.enabled)list.push({mission:AVP_MISSION,done:done.includes(AVP_MISSION.id),available:true});
   if(n>=1)for(const m of contracts())list.push({mission:m,done:false,available:true});
   for(const m of posts.missions())list.push({mission:m,done:false,available:n>=m.after});
+  for(const m of surveyMissions())list.push({mission:m,done:done.includes(m.id),available:n>=m.after&&!done.includes(m.id)});
   if(meeting?.accepted)list.push({mission:encounterMission(meeting.id,location,meeting.seed),done:false,available:true});
   return list;
  }
@@ -76,7 +78,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const s2={paid:[...(s?.paid??[])]};
  const context=()=>({...stats,day,conduct,chapters:completed(),homage:done.filter(d=>d.startsWith('homage-')).length,seen,done});
  const give=(amount,currency)=>{if(currency==='civil_credits')spent.credits-=amount;else spent.req-=amount;};
- const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):missionById(id));
+ const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):groundOf(id)?surveyMission(id):missionById(id));
  // --- Colony on Solstice -------------------------------------------------------------------------------------------
  function cityTier(){const n=completed(),p=city?.settlers??0;return n>=12?5:p>=80?4:n>=11||p>=40?3:n>=10||p>=16?2:1;}
  function cityView(){
@@ -239,15 +241,18 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    else if(m.kind==='incident'){if(incidents.state.active)incidents.resolveActiveIncident('intervene');spent.req-=m.reward;gain+=30;}
    else if(m.kind==='contract'){give(pay2,m.currency);stats.contracts++;s2.paid.push(m.id);if(s2.paid.length>40)s2.paid.shift();if(m.spec.type==='patrol'&&share===1)stats.surveys++;job=null;gain+=Math.round(35*share);if(result.choices.ct_open==='burn')give(-pay2,m.currency);}
    else if(m.kind==='outpost'){give(pay2,m.currency);gain+=70;}
+   else if(m.kind==='survey'&&first){const g=groundOf(m.id);give(pay2,m.currency);stats.surveys++;gain+=25;note(g.findFr,g.findEn);report.find={fr:g.findFr,en:g.findEn};}
    else if(m.kind==='encounter'){give(pay2,m.currency);if(m.fuel)fuel=Math.min(100,fuel+m.fuel);meeting=null;gain+=40;}
    if(!['main','loyalty','faction','expedition','contract','encounter','outpost'].includes(m.kind)&&first)done.push(m.id);
    for(const [k,v] of Object.entries(result.choices))flags[k]=v;
    if(isolated)gain=first?30:0;const before=rankIndex();xp+=gain;const promoted=rankIndex()>before;
    for(const d of DECORATIONS)if(!medals.some(q=>q.id===d.id)&&d.test(context())){medals.push({id:d.id,day:Math.floor(day)});report.medals.push(d);note(`Décoration : ${d.fr}`,`Decoration: ${d.en}`);}
    if(!isolated)advance(1);note(`Terminé : ${m.fr}`,`Completed: ${m.en}`);if(promoted)note(`Promotion : ${RANKS[rankIndex()][1]}`,`Promotion: ${RANKS[rankIndex()][2]}`);
-   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter','outpost'].includes(m.kind)?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
+   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter','outpost'].includes(m.kind)||m.kind==='survey'&&first?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
   },
   outposts:()=>posts.view(),
+  // A held post can be walked when the ship is over its world.
+  canVisitPost(id){const p=posts.view().find(q=>q.id===id);return Boolean(p&&p.owner==='uscm'&&p.attack===null&&p.worldId===location);},
   reinforceOutpost(id){if(wallet().req<GARRISON_COST)return {ok:false,reason:'funds'};const r=posts.reinforce(id);if(r.ok)pay(GARRISON_COST);return r;},
   answerIncident(action){const i=incidents.state.active;if(!i)return {ok:false};if(action==='intervene')return {ok:true,mission:incidentMission(i,location)};const r=incidents.resolveActiveIncident(action);if(action==='report')xp+=10;return r;},
   // --- Colony

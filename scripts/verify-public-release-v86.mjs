@@ -2758,6 +2758,10 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-light-v200.mjs",
   "src/spee/rendering/atmosphere.mjs",
   "src/spee/rendering/spray.mjs",
+  "docs/spee/SPEE_USCM_V201_EXPLORATION_POSTES_MANETTE.md",
+  "scripts/verify-spee-explore-v201.mjs",
+  "src/spee/game/menu-pad.mjs",
+  "src/spee/game/survey.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

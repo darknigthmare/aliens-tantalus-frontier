@@ -219,6 +219,10 @@ const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true
   for(const [x,z] of [[-3.6,6.5],[3.6,26.5],[13.6,8]]){solid('flood',x,z,x<5?Math.PI/2:-Math.PI/2);lamp(x+(x<5?1:-1),2.5,z);}
   for(const z of [2.5,7.5,22.5])show('sulaco_catwalk',14.75,z,-Math.PI/2);show('sulaco_bay_door',-4.7,17.5,Math.PI/2);show('sulaco_chain_hoist',4,14);
  }});};
+// V201 — A held post in quiet times: the same ground as the assault, with somebody to talk to and a way back.
+export function createPostSite(mission,seed=2179){
+ const site=createMissionSite(mission,seed);site.id=mission.base+':visit';site.stations=[{id:'leave-post',x:site.spawn.x,z:site.spawn.z-2.5},{id:'post-desk',x:0,z:30}];return site;
+}
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
