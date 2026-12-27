@@ -7,13 +7,15 @@ export const TRAINS=Object.freeze({rail:{cars:5,len:19.2,wid:2.9,gap:.7,speed:23
 export function railLines(zone,opts){const w=weld(zone,opts);for(;;){const q=w.next();if(q.done)return q.value;}}
 function* weld(zone,{reach=1500}={}){
  const list=(zone.rails??[]).filter(r=>(r.kind==='rail'||r.kind==='transit')&&r.pts.length>1&&!r.service),key=p=>Math.round(p[0])+','+Math.round(p[1]),ends=new Map(),used=new Set(),out=[];for(const r of list)for(const e of [0,1]){const k=key(e?r.pts.at(-1):r.pts[0]);if(!ends.has(k))ends.set(k,[]);ends.get(k).push({r,e});}
+ // A line that runs off the map goes on out there; any other end is a terminus.
+ const leaves=p=>zone.ready?[[60,0],[-60,0],[0,60],[0,-60]].some(([a,b])=>!zone.ready(p.x+a,p.z+b)):Math.hypot(p.x,p.z)>reach*.72;
  const size=r=>r.pts.reduce((a,p,i)=>a+(i?Math.hypot(p[0]-r.pts[i-1][0],p[1]-r.pts[i-1][1]):0),0),dir=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/L,(b[1]-a[1])/L];};
  for(const first of [...list].sort((a,b)=>size(b)-size(a))){if(used.has(first))continue;yield;used.add(first);const lift=r=>r.pts.map((p,i)=>({x:p[0],z:p[1],y:(r.ys?.[i]??zone.land(...p)+.12)+.16}));let P=lift(first);
   for(const back of [0,1]){if(back)P.reverse();for(let n=0;n<80;n++){const tip=P.at(-1),was=P.at(-2),u=dir([was.x,was.z],[tip.x,tip.z]);let best=null,turn=.86;for(const {r,e} of ends.get(key([tip.x,tip.z]))??[]){if(used.has(r)||r.kind!==first.kind)continue;const l=e?[...r.pts].reverse():r.pts,v=dir(l[0],l[1]),c=u[0]*v[0]+u[1]*v[1];if(c>turn){turn=c;best={r,e};}}if(!best)break;used.add(best.r);const q=lift(best.r);if(best.e)q.reverse();P.push(...q.slice(1));}if(back)P.reverse();}
   // Even steps, softened heights: a track never jolts.
-  const E=[];let run=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b.x-a.x,b.z-a.z);for(;run<L;run+=5){const t=run/L;E.push({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),y:mix(a.y,b.y,t)});}run-=L;}
+  yield;const E=[];let run=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b.x-a.x,b.z-a.z);for(;run<L;run+=5){const t=run/L;E.push({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),y:mix(a.y,b.y,t)});}run-=L;}
   if(E.length*5<(first.kind==='rail'?260:140))continue;for(let k=0;k<3;k++)for(let i=1;i<E.length-1;i++){E[i].x=(E[i-1].x+2*E[i].x+E[i+1].x)/4;E[i].z=(E[i-1].z+2*E[i].z+E[i+1].z)/4;}for(let k=0;k<6;k++)for(let i=1;i<E.length-1;i++)E[i].y=(E[i-1].y+E[i].y+E[i+1].y)/3;let d=0;E.forEach((p,i)=>{if(i)d+=Math.hypot(p.x-E[i-1].x,p.z-E[i-1].z);p.d=d;});
-  out.push({kind:first.kind,P:E,length:d,far:[E[0],E.at(-1)].map(p=>Math.hypot(p.x,p.z)>reach*.72)});}
+  out.push({kind:first.kind,P:E,length:d,far:[E[0],E.at(-1)].map(leaves)});}
  return out;
 }
 const on=(line,d,out)=>{const P=line.P,i=Math.max(0,Math.min(P.length-2,Math.floor(d/line.length*(P.length-1)))),a=P[i],b=P[i+1],t=(d-a.d)/(b.d-a.d||1);out.x=mix(a.x,b.x,t);out.y=mix(a.y,b.y,t);out.z=mix(a.z,b.z,t);return out;};

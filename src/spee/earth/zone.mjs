@@ -16,7 +16,7 @@ import {area,bounds,centroid,contains,grid,insider,liveGrid,segmentDistance} fro
 import {tileSteps,tileBox} from './sources.mjs';
 import {heightSteps} from './measured.mjs';
 import {createJobs} from './jobs.mjs';
-import {heightGuess} from './heights.mjs';
+import {guessSteps} from './heights.mjs';
 import {centuryOf,towersOf} from './century.mjs';
 import {joinSteps,lowerShore} from './shore.mjs';
 import {brooksOf,layPiers,raiseSteps} from './decks.mjs';
@@ -149,7 +149,7 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
   // Buildings: each belongs to the tile its middle stands in, so none comes twice.
   const list=batch.buildings;for(const q of flat(layers.building)){if(!standing(q))continue;const rings=q.lines.map(turn),[x,z]=centroid(rings[0]);if(due(rings[0].length/3))yield;if(!inBox(box,x,z))continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({id:`b${Math.round(x*2)}_${Math.round(z*2)}_${Math.round(size)}`,rings,box:bounds(rings[0]),size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0&&q.properties.height_from!=='image',tags:q.properties,colour:q.properties.colour??null,near:true,t:mine});}
   // How dense the place around its typical roof is, 0 to 1.
-  yield;const cells=new Map();for(const b of list)if(!b.low){const k=Math.floor(b.x/200)+','+Math.floor(b.z/200);cells.set(k,(cells.get(k)??0)+b.size);}const built=[...cells.values()],urban=Math.min(1,built.reduce((a,v)=>a+v*v,0)/(built.reduce((a,v)=>a+v,0)||1)/4e4/.28),guess=heightGuess(list,{region,urban,luck:luckAt});yield;
+  yield;const cells=new Map();for(const b of list)if(!b.low){const k=Math.floor(b.x/200)+','+Math.floor(b.z/200);cells.set(k,(cells.get(k)??0)+b.size);}const built=[...cells.values()],urban=Math.min(1,built.reduce((a,v)=>a+v*v,0)/(built.reduce((a,v)=>a+v,0)||1)/4e4/.28),guess=yield* guessSteps(list,{region,urban,luck:luckAt});yield;
   for(const b of list){if(due(2+b.rings[0].length/2+(b.known?0:4)))yield;const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??LAND_USE[b.tags.use]??null;b.seed=k;b.use=use;
    if(!b.known)b.h=guess(b,k);
    const [main,other]=FAMILY[region],tall=region!=='alpine'&&(b.h>45||b.h>30&&k>.45);b.kind=tall?(k>.3||b.h>90?'glass':'slab'):(use==='industrial'||use==='railway'||b.size>1500&&b.h<13)?'shed':b.h>24&&region!=='west'&&region!=='med'?'slab':b.size<26&&b.h<4?'shed':luckAt(b.x,b.z,1)<.74?main:other;if(b.kind==='chalet'&&b.h>15)b.kind='plaster';

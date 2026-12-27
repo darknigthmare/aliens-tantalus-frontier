@@ -30,7 +30,7 @@ export function skyFor(sun,weather){const night=sun.elevation<-5,low=!night&&sun
 
 const CELL=800,LATTICE=SECTOR/5+1,SUBS=(CELL/SECTOR)**2;
 
-export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3,houses=null,life=null}={}){
+export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3,houses=null,life=null,machine=null}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},S=skyFor(sunNow,weather),bloc=BLOCS[zone.bloc??'none'],small=quality<.5,size=skinSize(quality),lens={near:camera.near,far:camera.far},hall=new T.Scene();
  // Built in a hall of its own; enter() opens it to the player's scene.
  hall.add(root);
@@ -237,8 +237,8 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  // `slice` is the time spent at once, in milliseconds: small while something else is being played.
  async function ready(at,slice=()=>40){Object.assign(eyeAt,{x:at.x,z:at.z});for(let n=0;n<9000;n++){survey();centurySurvey();jobs.run(slice());blend(1);if(!missing())break;await new Promise(ok=>setTimeout(ok,slice()<20?8:0));}
   blend(1);decksSurvey();decksView.update(1,eyeAt,true);pools.update(eyeAt,true);lawn.update(eyeAt,true);for(let n=0;n<40;n++){trim.update(eyeAt);things.update(0,eyeAt);if(slice()<20)await new Promise(ok=>setTimeout(ok,8));}}
- // Shaders are made ready under the lamps the game adds: the torch, the muzzle flash and two flares; `chained` when the picture goes through the lens effects.
- let inside=false;const lampsOfGame=[new T.SpotLight(0xffffff,0),...[0,1,2].map(()=>new T.PointLight(0xffffff,0))];
+ // Shaders are made ready under the lamps the game adds: the torch, the muzzle flash, two flares, and the headlights and cabin lamp of the `machine` brought along (its spec); `chained` when the picture goes through the lens effects.
+ let inside=false;const lampsOfGame=[...Array.from({length:1+(machine?quality>.6?machine.lamps.length:1:0)},()=>new T.SpotLight(0xffffff,0)),...Array.from({length:3+(machine?machine.seats.bay?2:1:0)},()=>new T.PointLight(0xffffff,0))];
  function compile(eye=camera,chained=quality>=.5){if(!renderer||inside)return Promise.resolve();hall.add(...lampsOfGame);const rt=chained?new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}):null,old=renderer.getRenderTarget();if(rt)renderer.setRenderTarget(rt);const p=renderer.compileAsync(hall,eye);renderer.setRenderTarget(old);rt?.dispose();hall.remove(...lampsOfGame);return p;}
  function enter(){if(inside)return;inside=true;scene.add(root);scene.fog=hall.fog;scene.environment=env;scene.environmentIntensity=hall.environmentIntensity;shared.wet.value=S.rain?1:0;shared.caustic.value=0;shared.planarOn.value=0;shared.planarMatrix.value??=new T.Matrix4();camera.near=.09;camera.far=24000;camera.updateProjectionMatrix();}
  return {root,stats,skin,pools,sectors,cells,ready,enter,compile,beacon,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
