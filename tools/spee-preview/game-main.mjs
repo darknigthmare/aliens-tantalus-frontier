@@ -82,7 +82,7 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
 async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
@@ -476,23 +476,28 @@ function enterPost(id){
 }
 // --- The real Earth, on foot (V224) ------------------------------------------------------------------------------------------
 // The map of the place is fetched only now. Offline, the descent is refused where the player stands and nothing changes.
-const earthParts=()=>Promise.all([import('../../src/spee/earth/sources.mjs'),import('../../src/spee/earth/zone.mjs'),import('../../src/spee/earth/walk.mjs'),import('../../src/spee/earth/sun.mjs'),import('../../src/spee/rendering/earth-view.mjs'),import('../../src/spee/earth/stream.mjs')]);
-// Read and built in small slices, so that it can go on while the craft comes down.
-async function surveyEarth({lat,lon},onStep=()=>{},slice=()=>6){const [{loadEarth},{zoneSteps}]=await earthParts(),raw=await loadEarth({lat,lon},{radius:1200,onStep}),g=zoneSteps(raw);for(let t=performance.now();;){const r=g.next();if(r.done)return r.value;if(performance.now()-t>slice()){await wait(6);t=performance.now();}}}
-function prepareEarth(site){const key=site.lat+','+site.lon;if(G.survey?.key===key)return;const q=G.survey={key};q.zone=surveyEarth(site,k=>q.step?.(k),()=>q.step?40:6);q.zone.catch(()=>{if(G.survey===q)G.survey=null;});}
+const earthParts=()=>Promise.all([import('../../src/spee/earth/sources.mjs'),import('../../src/spee/earth/zone.mjs'),import('../../src/spee/earth/walk.mjs'),import('../../src/spee/earth/sun.mjs'),import('../../src/spee/rendering/earth-view.mjs'),import('../../src/spee/earth/stream.mjs'),import('../../src/spee/rendering/earth-sectors.mjs')]);
+// A place of the Earth is read, built and its shaders made ready in small slices, so that it can go on while the craft comes down.
+function prepareEarth({lat,lon,name='',bloc=null,date=new Date(),weather=null}){
+ const key=lat+','+lon;if(G.survey?.key===key)return G.survey;G.survey?.drop();
+ const q=G.survey={key,hurry:false,dead:false,made:null,share:0,drop(){q.dead=true;q.made?.stage.dispose();q.made=null;if(G.survey===q)G.survey=null;}},slice=()=>q.hurry?40:5;
+ const run=async g=>{for(let t=performance.now();;){const r=g.next();if(r.done||q.dead)return r.value;if(performance.now()-t>slice()){await wait(q.hurry?0:8);t=performance.now();}}};
+ q.done=(async()=>{const [{loadEarth},{zoneSteps,BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView,earthModelSteps},{createEarthStream},{prepareSurfaces}]=await earthParts(),level=opt.quality,drawn=prepareSurfaces(T,QUALITY[level]),raw=await loadEarth({lat,lon},{radius:1200,onStep:k=>{q.share=k;q.step?.(k);}});
+  const zone=await run(zoneSteps(raw));if(q.dead||!zone.ok)return zone;zone.name=name;zone.hold(bloc);await furniture;await run(earthModelSteps(T));await drawn;if(q.dead)return zone;
+  const sun=sunAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever')});await wait(0);if(q.dead)return zone;zone.stream=createEarthStream(zone);
+  const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw});q.made={w,stage,sun,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
+ q.done.catch(()=>{if(G.survey===q)q.drop();});return q;}
 async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date(),weather=null}={}){
- if(G.landing||G.fadeBusy)return {ok:false,reason:'busy'};G.landing=true;const from=G.mode;say(null,L('eg_scan'),60);
+ if(G.landing||G.fadeBusy)return {ok:false,reason:'busy'};G.landing=true;const from=G.mode;say(null,L('eg_scan'),60);let q=null;
  try{
-  const [{ATTRIBUTION},{BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView},{createEarthStream}]=await earthParts();prepareEarth({lat,lon});const q=G.survey;q.step=k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60);
-  const zone=await q.zone;if(G.survey===q)G.survey=null;if(zone.ok){zone.name=name;zone.hold(bloc);}
-  if(G.mode!==from){G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
-  const sun=sunAt(lat,lon,date);await cut(async()=>{clearView();G.mode='earth';G.post=null;zone.stream=createEarthStream(zone);const w=createEarthWalk(zone,{people:[8,13,18][opt.quality],label:()=>L('eg_lever')});G.walker=w;G.earth={zone,sun,bloc:BLOCS[zone.bloc??'none'],back,credit:ATTRIBUTION,limit:0};
-   const stage=G.earth.stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[opt.quality],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw});G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[opt.quality],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
-   // Everything near is built and its shaders are ready before the veil lifts.
-   camera.position.set(w.player.x,w.player.y+1.66,w.player.z);await stage.ready();await renderer.compileAsync(scene,camera);
-   look.yaw=w.player.yaw;look.pitch=0;audio.ambience('wind');hide();say(null,[name,tr(G.earth.bloc)].filter(Boolean).join(' — '),5);});
+  const [{ATTRIBUTION}]=await earthParts();q=prepareEarth({lat,lon,name,bloc,date,weather});q.hurry=true;q.step=k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60);
+  const zone=await q.done;if(G.mode!==from){q.drop();G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){q.drop();audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
+  const {w,stage,sun,level,bloc:holder}=q.made;q.made=null;if(G.survey===q)G.survey=null;zone.name=name||zone.name;
+  await cut(async()=>{clearView();G.mode='earth';G.post=null;G.walker=w;G.earth={zone,sun,stage,bloc:holder,back,credit:ATTRIBUTION,limit:0};stage.enter();
+   G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[level],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
+   look.yaw=w.player.yaw;look.pitch=0;audio.ambience('wind');hide();say(null,[zone.name,tr(holder)].filter(Boolean).join(' — '),5);});
   return {ok:true,zone};
- }catch(e){if(e?.name!=='EarthOffline')console.error(e);audio.play('refuse');say(null,L('eg_offline'),6);return {ok:false,reason:'offline'};}finally{G.landing=false;}
+ }catch(e){q?.drop();if(e?.name!=='EarthOffline')console.error(e);audio.play('refuse');say(null,L('eg_offline'),6);return {ok:false,reason:'offline'};}finally{G.landing=false;}
 }
 const earthStreet=()=>{const p=G.walker.player,q=G.earth;if(!(q.next>G.time)){q.next=G.time+.6;q.street=q.zone.streetAt(p.x,p.z)??'';}return q.street;};
 const earthSheet=()=>{const q=G.earth,m=Math.floor(q.sun.hour%1*60);return [h('b',{},q.zone.name||tr(q.bloc)),q.street?h('div',{},q.street):null,h('small',{},`${q.zone.name?tr(q.bloc)+' · ':''}${String(Math.floor(q.sun.hour)).padStart(2,'0')}:${String(m).padStart(2,'0')}`),h('small',{cls:'osm',style:'display:block;margin-top:.8em;opacity:.85;font-size:.66em;max-width:30em;line-height:1.35'},q.credit)];};
@@ -508,7 +513,7 @@ const missionSky=m=>typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky??'night
 // From orbit to the ground in one breath: fire, clouds, then the same descent the hangar gives, never a black screen.
 const hazeOf=m=>({rain:0x5b6a72,storm:0x4b5660,ash:0x8c6242,snow:0xb3c2cb,mist:0x9fb4b5,gas:0xd3a566,dusk:0xc48a5c,dust:0xa58b67,solday:0xc7b190,soldawn:0xd29a86}[missionSky(m)]??0x3a444e),hex=c=>'#'+c.toString(16).padStart(6,'0');
 function startEntry(){
- if(G.career.sol){const site=G.career.sol.site;clearView();G.mode='entry';prepareEarth(site);G.entry={sim:createEntry({seed:Math.round(Math.abs(site.lat*91+site.lon*37)),wind:.35,tough:G.career.sortieOptions().perks.vehicle??1}),haze:0xa9c0d0,said:0,earth:site};G.view=createEntryView(T,scene,camera,G.entry.sim,{worldId:SOL,site,fov:opt.fov,haze:0xa9c0d0});audio.setMuffle(false);audio.ambience('space');hide();say('Zielinski',L('n_hold'),4);return;}
+ if(G.career.sol){const site=G.career.sol.site;clearView();G.mode='entry';prepareEarth({...site,name:tr(pointName(site))});G.entry={sim:createEntry({seed:Math.round(Math.abs(site.lat*91+site.lon*37)),wind:.35,tough:G.career.sortieOptions().perks.vehicle??1}),haze:0xa9c0d0,said:0,earth:site};G.view=createEntryView(T,scene,camera,G.entry.sim,{worldId:SOL,site,fov:opt.fov,haze:0xa9c0d0});audio.setMuffle(false);audio.ambience('space');hide();say('Zielinski',L('n_hold'),4);return;}
  const o=G.career.fieldOptions(),m=o.mission,haze=hazeOf(m);clearView();G.mode='entry';G.entry={sim:createEntry({seed:o.seed??2179,wind:.25+.5*(m.hazardIntensity??.2),tough:G.career.sortieOptions().perks.vehicle??1}),haze,said:0};G.view=createEntryView(T,scene,camera,G.entry.sim,{worldId:m.worldId,fov:opt.fov,haze});audio.setMuffle(false);audio.ambience('space');hide();say('Zielinski',L('n_hold'),4);
 }
 function stepEntry(dt,i){

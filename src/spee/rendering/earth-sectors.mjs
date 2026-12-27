@@ -4,7 +4,8 @@
 //  createPools(T,root)               pools.add(name,{levels:[{to,parts:[{geo,mat,cast}],cap}]}); pools.put(name,key,matrices) / pools.clear(key)
 //                                    every instance is drawn by the first level whose distance `to` it stands within, and not at all past the last
 //  poses(list)                       [[x,y,z,yaw,sx,sy,sz]] to matrices
-//  machineLods(T,id,keep)            a model of machine-models as levels for a pool: whole up close, clustered further out
+//  prepareSurfaces(T,quality)       draws every surface in a worker, before landing
+//  machineLods(T,id,o)                a model of machine-models as levels for a pool: whole up close, clustered further out
 import {enhance} from './surface-maps.mjs';
 import {facadeMaps,frontMaps,roofMaps,groundMaps} from './earth-maps.mjs';
 import {FACADES} from '../earth/zone.mjs';
@@ -23,15 +24,32 @@ export class Sheet{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=
 // --- One skin -------------------------------------------------------------------------------------------------------------
 const LIGHT=1.25,DEPTH=20;
 export const SURFACES=Object.freeze([...Object.keys(FACADES).map(k=>'wall:'+k),'front:shop','front:plain','roof:tile','roof:zinc','roof:slate','roof:felt','paving','plain','metal']);
+export const skinSize=quality=>quality>.8?768:quality>.5?512:384,groundSize=quality=>quality<.5?512:1024;
+// Colour and window mask in one layer; slope, roughness and metal in the other. A drawing's rows run downwards, a layer's upwards.
+export function bakeLayer(T,k,size){
+ const A=new Uint8Array(size*size*4),B=new Uint8Array(size*size*4),[a,b]=k.split(':'),row=size*4;let set=null,bump=1,flat=null;
+ if(a==='wall'){set=facadeMaps(T,b,size);bump=b==='glass'?.55:1;}else if(a==='front')set=frontMaps(T,b,Math.min(size,768));else if(a==='roof'){set=roofMaps(T,b,512);bump=.9;}else if(k==='paving'){set=groundMaps(T,size>400?1024:512).paving;bump=.9;}else flat=k==='metal'?[.35,.8]:[.92,0];
+ if(flat){for(let i=0;i<A.length;i+=4){A[i]=A[i+1]=A[i+2]=250;B[i]=B[i+1]=128;B[i+2]=flat[0]*255;B[i+3]=flat[1]*255;}return [A,B];}
+ const work=document.createElement('canvas');work.width=work.height=size;const cx=work.getContext('2d',{willReadFrequently:true}),read=t=>{cx.globalCompositeOperation='copy';cx.drawImage(t.image,0,0,size,size);return cx.getImageData(0,0,size,size).data;},c=read(set.map),m=read(set.normalMap),o=read(set.roughnessMap),e=set.emissiveMap?read(set.emissiveMap):null;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4,j=(size-1-y)*row+x*4,ao=.55+.45*o[i]/255;A[j]=c[i]*ao;A[j+1]=c[i+1]*ao;A[j+2]=c[i+2]*ao;A[j+3]=e?e[i]:0;B[j]=128+(m[i]-128)*bump;B[j+1]=128+(m[i+1]-128)*bump;B[j+2]=o[i+1];B[j+3]=o[i+2];}
+ return [A,B];}
+export const bakeGround=(T,size)=>groundMaps(T,size);
+// What is drawn stays for the next landing: one book of surfaces, at the size of the current quality.
+let book=null,grounds=null;
+const bookOf=size=>book?.size===size?book:book={size,A:new Uint8Array(size*size*4*DEPTH),B:new Uint8Array(size*size*4*DEPTH),has:new Set(),asked:null};
+const file=(b,k,[a,n])=>{const at=SURFACES.indexOf(k)*b.size*b.size*4;b.A.set(a,at);b.B.set(n,at);b.has.add(k);};
+export function groundOf(T,size){if(grounds?.size!==size)grounds={size,set:bakeGround(T,size)};return grounds.set;}
+// Has everything drawn beside the game; resolves even if it could not, and then each surface is drawn when first needed.
+export function prepareSurfaces(T,quality){
+ const size=skinSize(quality),b=bookOf(size),keys=SURFACES.filter(k=>!b.has.has(k)),ground=groundSize(quality);if(!keys.length&&grounds?.size===ground)return Promise.resolve(true);if(b.asked)return b.asked;
+ return b.asked=new Promise(done=>{let w=null;const end=ok=>{w?.terminate();b.asked=null;done(ok);};if(typeof Worker!=='function'||typeof OffscreenCanvas!=='function')return end(false);
+  try{w=new Worker(new URL('./earth-skin-worker.mjs',import.meta.url),{type:'module'});}catch{return end(false);}
+  w.onerror=()=>end(false);w.onmessage=({data:q})=>{if(q.error)return end(false);if(q.key){file(b,q.key,[q.a,q.b]);return;}
+   const set={};for(const [k,s] of Object.entries(q.ground)){set[k]={};for(const [n,i] of Object.entries(s)){const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);i.close();const t=set[k][n]=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(n==='map')t.colorSpace=T.SRGBColorSpace;}}
+   grounds={size:ground,set};end(true);};w.postMessage({size,ground,keys});});}
 export function createSkin(T,{size=512,lit={value:0}}={}){
- const layers=new Map(),A=new Uint8Array(size*size*4*DEPTH),B=new Uint8Array(size*size*4*DEPTH),tex=(d,srgb)=>{const t=new T.DataArrayTexture(d,size,size,DEPTH);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;},tA=tex(A,true),tB=tex(B,false);
- const work=document.createElement('canvas');work.width=work.height=size;const cx=work.getContext('2d',{willReadFrequently:true}),read=img=>{cx.globalCompositeOperation='copy';cx.drawImage(img,0,0,size,size);return cx.getImageData(0,0,size,size).data;};
- // Colour and window mask in one layer; slope, roughness and metal in the other. A drawing's rows run downwards, a layer's upwards.
- function draw(n,set,{bump=1.1,flat=null}={}){const at=n*size*size*4,row=size*4;if(flat){for(let i=0;i<size*size;i++){A.set([250,250,250,0],at+i*4);B.set([128,128,flat[0]*255,flat[1]*255],at+i*4);}}
-  else{const c=read(set.map.image).slice(),m=read(set.normalMap.image).slice(),o=read(set.roughnessMap.image).slice(),e=set.emissiveMap?read(set.emissiveMap.image):null;for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4,j=at+(size-1-y)*row+x*4,ao=.55+.45*o[i]/255;A[j]=c[i]*ao;A[j+1]=c[i+1]*ao;A[j+2]=c[i+2]*ao;A[j+3]=e?e[i]:0;B[j]=128+(m[i]-128)*Math.min(1,bump/1.1);B[j+1]=128+(m[i+1]-128)*Math.min(1,bump/1.1);B[j+2]=o[i+1];B[j+3]=o[i+2];}}
-  for(const t of [tA,tB]){t.addLayerUpdate(n);t.needsUpdate=true;}}
- const layer=k=>{if(layers.has(k))return layers.get(k);const n=layers.size;if(n>=DEPTH)return layers.get('plain')??0;layers.set(k,n);const [a,b]=k.split(':');
-  if(a==='wall')draw(n,facadeMaps(T,b,size),{bump:b==='glass'?.6:1.1});else if(a==='front')draw(n,frontMaps(T,b,Math.min(size,768)));else if(a==='roof')draw(n,roofMaps(T,b,512),{bump:1});else if(k==='paving')draw(n,groundMaps(T,size>400?1024:512).paving,{bump:1});else draw(n,null,{flat:k==='metal'?[.35,.8]:[.92,0]});return n;};
+ const b=bookOf(size),tex=(d,srgb)=>{const t=new T.DataArrayTexture(d,size,size,DEPTH);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;},tA=tex(b.A,true),tB=tex(b.B,false),fresh=b.has.size>0;
+ const layer=k=>{const n=SURFACES.indexOf(k);if(n<0)return SURFACES.indexOf('plain');if(!b.has.has(k)){file(b,k,bakeLayer(T,k,size));for(const t of [tA,tB]){if(fresh)t.addLayerUpdate(n);t.needsUpdate=true;}}return n;};
  const common={uA:{value:tA},uB:{value:tB},uLit:lit};
  function material(fade={value:1},over=null){const m=enhance(new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:1}),'world'),was=m.onBeforeCompile;if(over)Object.assign(m,over);
   m.onBeforeCompile=s=>{was(s);Object.assign(s.uniforms,common,{uFade:fade});
@@ -45,7 +63,7 @@ diffuseColor.rgb*=mix(1.,(.68+.56*big)*(1.-.42*run),k*(1.-gl*.6));diffuseColor.r
     .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 a=dFdx(vS),b=dFdy(vS);vec3 N=normal,u=cross(q1,N),v=cross(N,q0),X=u*a.x+v*b.x,Y=u*a.y+v*b.y;float det=max(dot(X,X),dot(Y,Y)),g=det==0.?0.:inversesqrt(det);vec2 e=(sB.xy*255.-128.)/127.;normal=normalize(X*g*e.x+Y*g*e.y+N*sqrt(max(.05,1.-dot(e,e))));}`)
     .replace('#include <emissivemap_fragment>',`if(wall>.5&&uLit>.01){vec2 c=floor(vS*4.);float h=h31(vec3(c,3.)+floor(vO/37.)),on=step(1.-.34*uLit,h);totalEmissiveRadiance=vec3(1.,.82,.58)*sA.a*on*mix(vec3(1.,.72,.42),vec3(.72,.86,1.),step(.72,fract(h*17.)))*(.35+.9*fract(h*7.))*mix(.3,.42,uLit)*(.3+.8*smoothstep(.05,.85,fract(vS.y*4.)))*(.55+.6*fb(vec3(vS*26.,h*9.)));}`);};
   m.customProgramCacheKey=()=>'earthskin';return m;}
- return {layer,material,textures:[tA,tB],bytes:A.length*2,
+ return {layer,material,textures:[tA,tB],
   // Everything of one sector goes into one sheet; into(key) gives the pen for one surface of it.
   sheet(){const s=new Sheet();s.l=[];const pens=new Map();return {s,into(k){let p=pens.get(k);if(!p){p=Object.create(s);p.layer=layer(k);pens.set(k,p);}return p;}};},
   pack(s){if(!s.i.length)return null;const n=s.p.length/3,g=new T.BufferGeometry(),N=new Int8Array(n*4),C=new Uint8Array(n*4);for(let i=0;i<n;i++){for(let k=0;k<3;k++){N[i*4+k]=Math.round(Math.max(-1,Math.min(1,s.n[i*3+k]))*127);C[i*4+k]=Math.round(Math.sqrt(Math.min(1,Math.max(0,s.c[i*3+k])/LIGHT))*255);}C[i*4+3]=s.l[i];}
@@ -78,14 +96,15 @@ export function merge(T,list){let n=0,k=0;for(const {geo} of list){n+=geo.attrib
   const m=geo.index?geo.index.count:p.count;for(let i=0;i<m;i++)I[j++]=at+(geo.index?geo.index.getX(i):i);at+=p.count;}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setAttribute('color',new T.BufferAttribute(C,3));g.setIndex(new T.BufferAttribute(I,1));return g;}
 // Points gathered by cells of `cell` metres: small parts vanish, the outline stays.
-export function cluster(T,geo,cell){const p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color,I=geo.index.array,ids=new Map(),of=new Int32Array(p.count),sum=[];
- for(let i=0;i<p.count;i++){const k=Math.round(p.getX(i)/cell)+','+Math.round(p.getY(i)/cell)+','+Math.round(p.getZ(i)/cell);let q=ids.get(k);if(q===undefined){ids.set(k,q=sum.length);sum.push([0,0,0,0]);}of[i]=q;const s=sum[q];s[0]+=p.getX(i);s[1]+=p.getY(i);s[2]+=p.getZ(i);s[3]++;}
+export function* cluster(T,geo,cell){const p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color,I=geo.index.array,ids=new Map(),of=new Int32Array(p.count),sum=[];
+ for(let i=0;i<p.count;i++){if(i%3000===2999)yield;const k=Math.round(p.getX(i)/cell)+','+Math.round(p.getY(i)/cell)+','+Math.round(p.getZ(i)/cell);let q=ids.get(k);if(q===undefined){ids.set(k,q=sum.length);sum.push([0,0,0,0]);}of[i]=q;const s=sum[q];s[0]+=p.getX(i);s[1]+=p.getY(i);s[2]+=p.getZ(i);s[3]++;}
  const seen=new Set(),points=new Map(),P=[],N=[],C=[],out=[],a=[0,0,0],b=[0,0,0],put=(q,i,m,axis)=>{const k=q*8+axis;let o=points.get(k);if(o===undefined){points.set(k,o=P.length/3);const s=sum[q];P.push(s[0]/s[3],s[1]/s[3],s[2]/s[3]);N.push(0,0,0);C.push(c.getX(i),c.getY(i),c.getZ(i));}for(let e=0;e<3;e++)N[o*3+e]+=m[e];return o;};
- for(let t=0;t<I.length;t+=3){const [i,j,k]=[I[t],I[t+1],I[t+2]],x=of[i],y=of[j],z=of[k];if(x===y||y===z||x===z)continue;for(let e=0;e<3;e++){a[e]=sum[y][e]/sum[y][3]-sum[x][e]/sum[x][3];b[e]=sum[z][e]/sum[z][3]-sum[x][e]/sum[x][3];}const m=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],L=Math.hypot(...m);if(L<cell*cell*.02)continue;const u=m.map(v=>v/L),w=Math.abs(u[0])>Math.abs(u[1])?Math.abs(u[0])>Math.abs(u[2])?0:2:Math.abs(u[1])>Math.abs(u[2])?1:2,axis=w*2+(u[w]>0?1:0),key=[x,y,z].sort((p,q)=>p-q).join()+axis;if(seen.has(key))continue;seen.add(key);out.push(put(x,i,m,axis),put(y,j,m,axis),put(z,k,m,axis));}
+ for(let t=0;t<I.length;t+=3){if(t%6000===5997)yield;const [i,j,k]=[I[t],I[t+1],I[t+2]],x=of[i],y=of[j],z=of[k];if(x===y||y===z||x===z)continue;for(let e=0;e<3;e++){a[e]=sum[y][e]/sum[y][3]-sum[x][e]/sum[x][3];b[e]=sum[z][e]/sum[z][3]-sum[x][e]/sum[x][3];}const m=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],L=Math.hypot(...m);if(L<cell*cell*.02)continue;const u=m.map(v=>v/L),w=Math.abs(u[0])>Math.abs(u[1])?Math.abs(u[0])>Math.abs(u[2])?0:2:Math.abs(u[1])>Math.abs(u[2])?1:2,axis=w*2+(u[w]>0?1:0),key=[x,y,z].sort((p,q)=>p-q).join()+axis;if(seen.has(key))continue;seen.add(key);out.push(put(x,i,m,axis),put(y,j,m,axis),put(z,k,m,axis));}
  for(let i=0;i<N.length;i+=3){const L=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=L;N[i+1]/=L;N[i+2]/=L;}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(out);return g;}
 const lods=new Map();let plain=null;
-export function machineLods(T,id,{near=22,mid=75,far=230,caps=[4,24,80],cells=[.1,.26]}={}){
- let q=lods.get(id);if(!q){const root=buildMany(id,[{x:0,z:0}]),by=new Map(),all=[],M=new T.Matrix4();for(const o of root.children){o.getMatrixAt(0,M);const part={geo:o.geometry,matrix:M.clone()};if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(part);const c=o.material.color,e=o.material.emissive;if(!(o.material.transparent&&o.material.opacity<.1))all.push({...part,colour:[c.r+e.r*.4,c.g+e.g*.4,c.b+e.b*.4]});o.dispose();}
-  const whole=merge(T,all);plain??=new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:.22});q={full:[...by].map(([mat,l])=>({geo:merge(T,l),mat,cast:!mat.transparent})),lod:cells.map(c=>[{geo:cluster(T,whole,c),mat:plain}])};whole.dispose();lods.set(id,q);}
+export const CELLS={crate_uscm:[.07,.2],barrel:[.07,.2]};
+export function* machineSteps(T,id){if(lods.has(id))return lods.get(id);const cells=CELLS[id]??[.1,.26],root=buildMany(id,[{x:0,z:0}]),by=new Map(),all=[],M=new T.Matrix4();for(const o of root.children){o.getMatrixAt(0,M);const part={geo:o.geometry,matrix:M.clone()};if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(part);const c=o.material.color,e=o.material.emissive;if(!(o.material.transparent&&o.material.opacity<.1))all.push({...part,colour:[c.r+e.r*.4,c.g+e.g*.4,c.b+e.b*.4]});o.dispose();}
+  yield;const whole=merge(T,all),lod=[];yield;for(const c of cells)lod.push([{geo:yield* cluster(T,whole,c),mat:plain??=new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:.22})}]);const full=[];for(const [mat,l] of by){yield;full.push({geo:merge(T,l),mat,cast:!mat.transparent});}whole.dispose();const q={full,lod};lods.set(id,q);return q;}
+export function machineLods(T,id,{near=22,mid=75,far=230,caps=[4,24,80]}={}){const g=machineSteps(T,id);let r;do r=g.next();while(!r.done);const q=r.value;
  return [{to:near,cap:caps[0],parts:q.full},{to:mid,cap:caps[1],parts:q.lod[0]},{to:far,cap:caps[2],parts:q.lod[1]}];}
