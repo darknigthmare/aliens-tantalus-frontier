@@ -5,6 +5,7 @@ import {landmarkOf,landmarkSpot} from './landmarks.mjs';
 import {fittedBoxes} from './aboard-plan.mjs';
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
+import {deckedShip} from './wells.mjs';
 
 export const CELL=10;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);
@@ -231,7 +232,7 @@ export function createPostSite(mission,seed=2179){
 }
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
@@ -307,6 +308,8 @@ export function createNav(site,radius=.42){
  const free=c=>c>=0&&open[c]===1&&!blocked.has(c);
  // Nearest open cell to a point, so actors pressed against a wall still get a route.
  const snap=(x,z)=>{const c=cell(x,z);if(free(c))return c;let best=-1,bd=1e9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const k=cell(x+i*step,z+j*step);if(free(k)){const d=i*i+j*j;if(d<bd){bd=d;best=k;}}}return best;};
+ // A well is one step long, however far apart its two feet are drawn.
+ const gate=new Map();for(const a of site.wells??[]){const b=site.wells.find(q=>q.id===a.twin);gate.set(snap(a.foot.x,a.foot.z),{to:snap(b.foot.x,b.foot.z),well:a});}
  const nav={w,h,step,minX,minZ,open,cell,free,snap,
   center:c=>({x:minX+(c%w+.5)*step,z:minZ+(Math.floor(c/w)+.5)*step}),
   setDoor(d,shut){const [ax,az]=d.axis==='x'?[.35,d.width/2]:[d.width/2,.35];for(let z=d.z-az;z<=d.z+az+.01;z+=step/2)for(let x=d.x-ax;x<=d.x+ax+.01;x+=step/2){const c=cell(x,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}
@@ -314,10 +317,10 @@ export function createNav(site,radius=.42){
    for(const s of [-.5,.5]){const x=d.axis==='x'?d.x+s:d.x,z=d.axis==='x'?d.z:d.z+s;for(let t=-d.width/2;t<=d.width/2;t+=step/2){const c=d.axis==='x'?cell(x,z+t):cell(x+t,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}}},
   // Distance field from a goal: every actor chasing the same goal shares it.
   field(x,z){const dist=new Int32Array(w*h).fill(-1),g=snap(x,z);if(g<0)return dist;const q=new Int32Array(w*h);let a=0,b=0;q[b++]=g;dist[g]=0;
-   while(a<b){const c=q[a++],i=c%w,j=(c-i)/w,d=dist[c]+1;if(i>0&&dist[c-1]<0&&free(c-1)){dist[c-1]=d;q[b++]=c-1;}if(i<w-1&&dist[c+1]<0&&free(c+1)){dist[c+1]=d;q[b++]=c+1;}if(j>0&&dist[c-w]<0&&free(c-w)){dist[c-w]=d;q[b++]=c-w;}if(j<h-1&&dist[c+w]<0&&free(c+w)){dist[c+w]=d;q[b++]=c+w;}}
+   while(a<b){const c=q[a++],i=c%w,j=(c-i)/w,d=dist[c]+1,g2=gate.get(c)?.to;if(g2!==undefined&&dist[g2]<0&&free(g2)){dist[g2]=d;q[b++]=g2;}if(i>0&&dist[c-1]<0&&free(c-1)){dist[c-1]=d;q[b++]=c-1;}if(i<w-1&&dist[c+1]<0&&free(c+1)){dist[c+1]=d;q[b++]=c+1;}if(j>0&&dist[c-w]<0&&free(c-w)){dist[c-w]=d;q[b++]=c-w;}if(j<h-1&&dist[c+w]<0&&free(c+w)){dist[c+w]=d;q[b++]=c+w;}}
    return dist;},
   // Direction to walk from (x,z) down a field; null when there is no route.
-  toward(field,x,z){const c=snap(x,z);if(c<0||field[c]<0)return null;if(field[c]===0)return {x:0,z:0,left:0};let best=c;const i=c%w,j=(c-i)/w;
+  toward(field,x,z){const c=snap(x,z);if(c<0||field[c]<0)return null;if(field[c]===0)return {x:0,z:0,left:0};{const g=gate.get(c);if(g&&field[g.to]>=0&&field[g.to]<field[c])return {x:0,z:0,left:field[c]*step,well:g.well};}let best=c;const i=c%w,j=(c-i)/w;
    for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=w||nj>=h)continue;const k=nj*w+ni;if(field[k]<0||!free(k))continue;if(di&&dj&&(!free(c+di)||!free(c+dj*w)))continue;if(field[k]<field[best])best=k;}
    const t=nav.center(best),dx=t.x-x,dz=t.z-z,L=Math.hypot(dx,dz)||1;return {x:dx/L,z:dz/L,left:field[c]*step};}
  };

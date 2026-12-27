@@ -216,7 +216,7 @@ const none={};
 const M={
  'ch01-vesta6-briefing':['Première affectation','First posting','Vous sortez d\'hypersommeil à bord du VESTA-6. Une colonie de la Marche d\'Ophir ne répond plus. Le major Koury vous attend en passerelle.','You come out of hypersleep aboard VESTA-6. A colony in the Ophir March has gone quiet. Major Koury is waiting on the bridge.','station',none,{hub:true}],
  'ch02-silent-colony':['Silent Colony','Silent Colony','Six secteurs, quarante-trois personnes, aucun signal depuis neuf jours. Entrez, trouvez ce qui s\'est passé, sortez ceux qui peuvent l\'être.','Six sectors, forty-three people, no signal for nine days. Get in, find out what happened, bring out whoever you can.','colony',{drone:3},{civilians:3}],
- 'ch03-uscss-alcor':['L\'épave de l\'Alcor','The wreck of the Alcor','Le cargo minier Alcor dérive sans gravité. Sa boîte noire dira ce qu\'il a transporté depuis Silent Colony.','The mining freighter Alcor is drifting without gravity. Its recorder will tell what it carried away from Silent Colony.','ship',{drone:2},{zeroG:true}],
+ 'ch03-uscss-alcor':['L\'épave de l\'Alcor','The wreck of the Alcor','Le cargo minier Alcor dérive sans gravité. Sa boîte noire dira ce qu\'il a transporté depuis Silent Colony.','The mining freighter Alcor is drifting without gravity. Its recorder will tell what it carried away from Silent Colony.','ship',{drone:2},{zeroG:true,decks:3}],
  'ch04-cendres-mining':['Cendres','Cendres','La mine de Cendres accuse Seegson de sabotage. Les mineurs du poste 3 sont coupés du pad.','The Cendres mine blames Seegson for sabotage. The miners at post 3 are cut off from the pad.','colony',{joe:3,drone:1},{civilians:4}],
  'ch05-borealis-relay':['Le relais Borealis','The Borealis relay','Un brouilleur coupe la moitié de la Marche. Des hommes sans insigne tiennent la station.','A jammer is cutting off half of the March. Men without insignia hold the station.','station',{merc:4},none],
  'ch06-styx-quarantine':['Quarantaine sur Styx','Quarantine on Styx','Styx a fermé son aile biologique de l\'intérieur. Personne n\'est censé savoir ce qu\'elle conservait.','Styx sealed its biology wing from the inside. Nobody is supposed to know what it was keeping.','station',{drone:2,facehugger:3},none],
@@ -243,7 +243,7 @@ const M={
  E03:[,'USCM cartographers','Trois relevés en M577 avant que la tempête d\'acide ne ferme le plateau.','Three surveys by M577 before the acid storm closes the plateau.','surface',none,{vehicle:true}],
  E04:[,'Giants of Pelagis','Une équipe est coincée derrière un troupeau. On ne tire pas.','A team is trapped behind a herd. Nobody shoots.','surface',none,{civilians:3,fauna:5}],
  E05:[,'Exobiology','Prélever, étancher, analyser.','Sample, seal, analyse.','station',{facehugger:2}],
- E06:[,'Missing freighter','Un transpondeur bat encore dans la ceinture.','A transponder is still beating in the belt.','ship',{pirate:3},{zeroG:true}],
+ E06:[,'Missing freighter','Un transpondeur bat encore dans la ceinture.','A transponder is still beating in the belt.','ship',{pirate:3},{zeroG:true,decks:3}],
  E07:[,'VESTA-6 duty cycle','Trois quarts, un mess à tenir, un compte rendu.','Three watches, a mess to run, a report.','station',none,{social:true}],
  E08:[,'Lost cruiser','Une frégate de classe Conestoga dérive tous feux éteints.','A Conestoga-class frigate is drifting with its lights out.','ship',{drone:4},{civilians:4}],
  E09:[,'New colony','Borner, assembler, accueillir.','Mark out, assemble, welcome.','surface',none,{civilians:4,vehicle:true}],

@@ -8,6 +8,7 @@ import {tracesFor,crisisOf,TRACE_SECONDS} from './traces.mjs';
 import {createDiegeticTerminalSession} from '../core/diegetic-terminal.mjs';
 import {placeDevices,deviceBoxes,aimedDevice,aimedPanel,workPanel,doorShut,doorWanted,CHOICE_SECONDS,GRAVITY_SECONDS,GRID_BUDGET,FORCE_SECONDS} from './devices.mjs';
 import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';
+import {aimedWell,twinOf,wellToward,climbStep,WELL_SECONDS} from './wells.mjs';
 
 export const ENEMIES=Object.freeze({
  drone:{hp:75,speed:4.7,damage:15,reach:1.7,family:'xeno',caste:'drone',acid:1,height:2},
@@ -185,9 +186,13 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
 
  const fields=new Map();
  function fieldTo(key,x,z){const f=fields.get(key);if(f&&time-f.t<.45&&Math.hypot(f.x-x,f.z-z)<3)return f.f;const n={t:time,x,z,f:nav.field(x,z)};fields.set(key,n);if(fields.size>24)fields.delete(fields.keys().next().value);return n.f;}
+ // Through a hatch: a moment of hands on the wheel, then the other deck. Whoever is there hears it.
+ function passWell(o,w,dt){o.moving=0;o.yaw=Math.PI;if(o.well!==w.id){o.well=w.id;o.wellT=0;emit('hatch',{id:w.id,x:w.x,z:w.z});emit('hatch',{id:w.twin,...at2(w)});}o.wellT+=dt;if(o.wellT>=WELL_SECONDS){const t=twinOf(site,w);o.x=t.foot.x;o.z=t.foot.z;o.y=site.zeroG?.6:floor(o.x,o.z);o.well=null;}}
+ const at2=w=>{const t=twinOf(site,w);return {x:t.x,z:t.z};};
  function walk(o,key,x,z,speed,dt,radius=.36){
   const d=Math.hypot(x-o.x,z-o.z);if(d<.25){o.moving=0;return true;}
   let v;if(d<3.5&&clearLine(site,o,{x,z},{y0:.6,y1:.6}))v={x:(x-o.x)/d,z:(z-o.z)/d};else v=nav.toward(fieldTo(key,x,z),o.x,o.z);
+  if(v?.well){passWell(o,v.well,dt);return false;}
   if(!v||(!v.x&&!v.z)){o.moving=0;return v!==null&&v.left===0;}
   const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);
   o.pace=Math.hypot(o.x-bx,o.z-bz)/dt;o.moving=o.pace/Math.max(.1,speed);o.yaw+=wrap(Math.atan2(v.x,v.z)-o.yaw)*Math.min(1,dt*9);o.y=site.zeroG?o.y:floor(o.x,o.z);return false;
@@ -282,6 +287,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(Math.hypot(g.x-c.x,g.z-c.z)>1.1)walk(c,toExit?'exit':'player',g.x,g.z,player.vehicle?9:3.9,dt);else c.moving=0;
  }
  function movePlayer(dt,input){
+  if(player.climb){const c=player.climb,s=climbStep(c,dt,site.height),w=site.wells.find(q=>q.id===(s.half?c.from:c.to));player.yaw=input.yaw??player.yaw;player.pitch=clamp(input.pitch??0,-1.45,1.45);const out=s.half?Math.max(0,1-s.y*c.dir*2):Math.max(0,1-Math.abs(s.y)*2);player.x=w.x;player.z=w.z+out*1.35*(s.half?1:1);player.y=s.y;player.vx=player.vz=player.vy=0;player.moving=.5;player.grounded=true;if(s.done){player.climb=null;player.x=w.foot.x;player.z=w.foot.z;player.y=site.zeroG?.3:0;makeNoise(player.x,player.z,12);}return;}
   player.yaw=Number.isFinite(input.yaw)?input.yaw:player.yaw;player.pitch=clamp(Number.isFinite(input.pitch)?input.pitch:player.pitch,-1.45,1.45);player.crouch=Boolean(input.crouch)&&!player.loader;
   const f=clamp(input.forward||0,-1,1),s=clamp(input.side||0,-1,1),n=Math.max(1,Math.hypot(f,s)),bx=player.x,bz=player.z;
   if(player.vehicle&&player.seat==='command'){vehicle.speed=0;vehicle.steer=0;player.moving=0;return;}
@@ -327,6 +333,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const own=devices.some(q=>q.index===objective)&&!player.vehicle,dev=own?aimedDevice(devices,objective,player):null;
   if(dev){if(player.last!==dev){player.last=dev;player.use=0;}player.device=dev;player.prompt=o.type;player.useNeed=USE_SECONDS[o.type];
    if(want){player.use+=dt*work;player.reach=.35;if(o.type==='weld')makeNoise(player.x,player.z,14);if(player.use>=player.useNeed){player.use=0;dev.picked=true;emit('device',{kind:dev.kind,x:dev.x,z:dev.z});finishObjective(dev.value??null);}}else player.use=Math.max(0,player.use-dt*2);return;}
+  const well=site.wells&&!player.climb?aimedWell(site,player):null;
+  if(well){player.well=well;player.prompt=well.dir>0?'wellUp':'wellDown';player.useNeed=WELL_SECONDS;if(want){player.use+=dt*work;player.reach=.35;if(player.use>=WELL_SECONDS){player.use=0;player.climb={t:0,dir:well.dir,from:well.id,to:well.twin};emit('hatch',{id:well.id,x:well.x,z:well.z});emit('hatch',{id:well.twin,...at2(well)});}}else player.use=Math.max(0,player.use-dt*2);return;}
   const plate=player.vehicle?null:aimedDevice(devices,'gravity',player);
   if(plate){if(player.last!==plate){player.last=plate;player.use=0;player.spent=want;}if(!want)player.spent=false;player.device=plate;player.prompt='gravity';player.useNeed=GRAVITY_SECONDS;
    if(want&&!player.spent){player.use+=dt*work;player.reach=.35;if(player.use>=GRAVITY_SECONDS){player.use=0;player.spent=true;setGravity(site.zeroG);emit('device',{kind:'breaker',x:plate.x,z:plate.z});}}else player.use=Math.max(0,player.use-dt*2);return;}
@@ -371,6 +379,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  return {
   mission,site,nav,player,enemies,mates,civilians,pools,flares,turrets,eggs,cocoons,loot,traces,get solved(){return solved;},get pressure(){return pressure;},vehicle,get arsenal(){return gun;},medical:med,armed,allowed,
   get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},
+  get waypoint(){const t=this.target;if(!site.deckAt||!t)return t;const w=wellToward(site,site.deckAt(player.x),site.deckAt(t.x));return w?{x:w.x,z:w.z,well:true}:t;},
   get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current();if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
   get holdLeft(){return holdLeft;},get seized(){return seized;},get joined(){return joined;},
   devices,get grid(){return grid?grid.state:null;},drain(){return events.splice(0);},

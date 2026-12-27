@@ -16,6 +16,7 @@ export function createAutopilot(op,{immortal=false}={}){
   if(!work&&!wait&&d>1.2){
    const k=Math.round(t.x)+','+Math.round(t.z);if(k!==key||op.time-at>2){field=nav.field(t.x,t.z);key=k;at=op.time;}
    const v=nav.toward(field,p.x,p.z);
+   if(v?.well){input.yaw=Math.atan2(v.well.x-p.x,v.well.z-p.z);input.use=true;return op.step(dt,input);}
    if(v){const yaw=v.x||v.z?Math.atan2(v.x,v.z):Math.atan2(t.x-p.x,t.z-p.z);
     if(fight){const a=yaw-Math.atan2(foe.x-p.x,foe.z-p.z);input.forward=Math.cos(a);input.side=Math.sin(a);}else{input.yaw=yaw;input.forward=1;input.sprint=true;}}
   }
