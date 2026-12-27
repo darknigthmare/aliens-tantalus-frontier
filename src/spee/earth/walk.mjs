@@ -2,6 +2,7 @@
 import {aimedFixture,createHold} from '../game/aboard.mjs';
 import {createDecks} from './decks.mjs';
 import {createHouses} from './houses.mjs';
+import {streetOf} from './street.mjs';
 export {createDecks};
 import {PLAY,luck} from './zone.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),BODY=.34,CELL=8;
@@ -36,7 +37,7 @@ export function createEarthWalk(zone,{people=14,guards=4,label=()=>'',dark=false
  let yaw=0,room=-1;for(let k=0;k<16;k++){const a=k/16*6.283;let d=0;while(d<26&&!zone.blocked(-Math.sin(a)*(8+d),-Math.cos(a)*(8+d),1)&&!zone.wetAt(-Math.sin(a)*(8+d),-Math.cos(a)*(8+d)))d+=2;const wings=[-1,1].reduce((n,s)=>n+(zone.blocked(Math.cos(a)*s*5,-Math.sin(a)*s*5,.6)?-30:0)+(zone.blocked(Math.sin(a)*8,Math.cos(a)*8,1)?-15:0),0);if(d+wings>room||room<0&&k===0){room=d+wings;yaw=a;}}
  const solids=createSolids(zone,yaw),deckAt=createDecks(zone),ct=Math.cos(yaw),st=Math.sin(yaw),craftAt=(x,z)=>({x:x*ct+z*st,z:-x*st+z*ct});
  // Bridges are walked over from their ends and passed under from below.
- const houses=createHouses(zone,{solids,dark}),ground=(x,z,y=Infinity)=>{const h=houses.floor(x,z,y);if(h!==null)return h;const g=zone.land(x,z),d=deckAt(x,z,Math.max(y,g)+.9);return d===null?g:zone.wetAt(x,z)?d:Math.max(d,g);};
+ const street=streetOf(zone),houses=createHouses(zone,{solids,dark}),ground=(x,z,y=Infinity)=>{const h=houses.floor(x,z,y);if(h!==null)return h;const g=zone.land(x,z),d=deckAt(x,z,Math.max(y,g)+.9);return d===null?g:zone.wetAt(x,z)?d:Math.max(d,g);};
  const board=craftAt(CRAFT.side,CRAFT.boardZ-1.2),lever={id:'earth-board',kind:'lever',...board,y:zone.land(board.x,board.z)+1.02,yaw:yaw+Math.PI/2,r:.34,reach:2.3,hold:1.3,act:['earthBoard'],free:true,index:'earth',label,state:()=>'next'};
  const start=craftAt(CRAFT.side+2.4,CRAFT.boardZ-1.8),player={x:start.x,z:start.z,y:0,yaw:yaw+Math.PI/2,pitch:0,vx:0,vz:0,moving:0,crouch:false,reach:0,use:0};player.y=ground(player.x,player.z);solids.settle(player);
  const site={id:zone.id,seed:Math.round(Math.abs(zone.lat*1000)),env:'surface',indoor:false,rooms:[],boxes:[],doors:[],vents:[],lamps:zone.lamps,props:[],stations:[],links:[],spawn:start,ground:(x,z)=>ground(x,z,player.y),ray:(o,d,max)=>solids.ray(o,d,max),height:0,bounds:{minX:-PLAY,maxX:PLAY,minZ:-PLAY,maxZ:PLAY}};
@@ -45,11 +46,11 @@ export function createEarthWalk(zone,{people=14,guards=4,label=()=>'',dark=false
  if(paths.length)Array.from({length:people},(_,i)=>paths[i%paths.length]).forEach((path,i)=>{const n=Math.floor(luck(i,path.length,5)*path.length);add({id:'earth'+i,look:i*3+Math.floor(luck(i,i)*9),child:i%9===7,sex:i%2?'female':'male',civil:true,path,at:n,way:1,pace:1.05+luck(i,3)*.45},{x:path[n].x,z:path[n].z});});
  // The zone's own guards: two by the craft, the others on the nearest streets.
  for(let i=0;i<guards;i++){const post=i<2,p=post?craftAt(i?-7.2:7.6,i?-9:-10.5):paths[(i*3)%Math.max(1,paths.length)]?.[0];if(p)add({id:'eguard'+i,outfit:'merc',post,path:post?null:paths[(i*3)%paths.length],at:0,way:1,pace:1.2},{x:p.x,z:p.z});}
- const hold=createHold();let time=0,edge=0;
+ const hold=createHold();let time=0,edge=0,beat=0;for(let n=0;n<12&&!street.follow(solids,player.x,player.z);n++);solids.settle(player);
  const go=(o,dx,dz,r=BODY)=>{const x=o.x,z=o.z,try1=(a,b)=>{o.x=x+a;o.z=z+b;solids.settle(o,r);const g=ground(o.x,o.z,o.y),run=Math.hypot(o.x-x,o.z-z);const inside=zone.blocked(o.x,o.z),low=deckAt.over(o.x,o.z,Math.max(o.y,g)+.9),wet=zone.wetAt(o.x,o.z)&&deckAt(o.x,o.z,o.y+.9)===null||low!==null&&low-g<1.95;if(inside||wet||o.y-g>1.7||Math.hypot(o.x,o.z)>PLAY||run>1e-4&&(g-o.y)/run>1.15&&g-o.y>.26){o.x=x;o.z=z;return false;}return true;};return try1(dx,dz)||try1(dx,0)||try1(0,dz);};
  return {site,zone,player,npcs,yaw,lever,solids,houses,get fixtures(){return [lever,...houses.fixtures];},get time(){return time;},get edge(){return edge;},
   step(dt,input={}){
-   time+=dt;this.heard=houses.step(dt,player,npcs);player.yaw=input.yaw??player.yaw;player.pitch=Math.max(-1.4,Math.min(1.4,input.pitch??player.pitch));player.crouch=Boolean(input.crouch);
+   time+=dt;this.heard=houses.step(dt,player,npcs);if((beat-=dt)<0)beat=street.follow(solids,player.x,player.z)?.5:.05;player.yaw=input.yaw??player.yaw;player.pitch=Math.max(-1.4,Math.min(1.4,input.pitch??player.pitch));player.crouch=Boolean(input.crouch);
    const f=input.forward||0,s=input.side||0,n=Math.max(1,Math.hypot(f,s)),sp=player.crouch?1.6:input.sprint?5.6:3,wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n*sp,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n*sp,k=Math.min(1,dt*10);
    player.vx+=(wx-player.vx)*k;player.vz+=(wz-player.vz)*k;const bx=player.x,bz=player.z,rim=Math.hypot(player.x,player.z);let left=dt;while(left>1e-4){const q=Math.min(left,.05);go(player,player.vx*q,player.vz*q);left-=q;}
    player.moving=Math.hypot(player.x-bx,player.z-bz)/dt;const g=ground(player.x,player.z,player.y);player.y+=(g-player.y)*Math.min(1,dt*14);edge=rim>PLAY-6&&Math.hypot(wx,wz)>.5&&player.x*wx+player.z*wz>0?edge+dt:0;

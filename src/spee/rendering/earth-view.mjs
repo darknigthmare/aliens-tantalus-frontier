@@ -11,6 +11,7 @@ import {createCentury} from './earth-century.mjs';
 import {centuryOf} from '../earth/century.mjs';
 import {createDecksView} from './earth-decks.mjs';
 import {BLOCS,NEAR,WIDE,luck} from '../earth/zone.mjs';
+import {createStreetView} from './earth-street.mjs';
 import {raiseHouse,createVeil,createSurfaces,createTrim,Sheet} from './earth-house.mjs';
 import {rng} from '../game/site.mjs';
 
@@ -88,7 +89,7 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  const clutter={ac:[],tank:[],hut:[],mast:[],pipe:[],panel:[],plate:[],balcony:[]},signs=[],red=[],veil=createVeil(),topped=new Set((zone.century?.towers??[]).map(t=>t.b));
  for(const b of zone.buildings){raiseHouse(T,zone,b,k=>into(k,b.x,b.z,b.near),{clutter:b.near&&b.d<330?clutter:null,signs:b.near&&b.d<230&&signs.length<70?signs:null,tower:topped.has(b),part:'shell'});if(b.h>60&&!b.low)red.push([b.x,b.y1+4,b.z],[b.x,b.y1,b.z]);}
  for(const [id,s] of sheets){sheets.delete(id);const [k,n]=id.split('|'),o=s.mesh(T,matOf(k),keep);if(o){veil.add(o.geometry);if(n==='f')o.castShadow=false;root.add(o);}}
- const trim=createTrim(T,root,zone,surfaces);trim.update(camera.position.y?camera.position:{x:0,z:0},true);
+ const street=createStreetView(T,root,zone,{night:S.dusk?1:0});street.update(0,camera.position,true);const trim=createTrim(T,root,zone,surfaces);trim.update(camera.position.y?camera.position:{x:0,z:0},true);
  // --- Small things, one draw per kind ------------------------------------------------------------------------------------
  const M4=new T.Matrix4(),Q=new T.Quaternion(),up=new T.Vector3(0,1,0),many=(geo,m,list,{cast=true}={})=>{if(!list.length)return null;const o=new T.InstancedMesh(keep(geo),m,list.length);list.forEach(([x,y,z,yaw=0,sx=1,sy=1,sz=1],i)=>o.setMatrixAt(i,M4.compose(new T.Vector3(x,y,z),Q.setFromAxisAngle(up,yaw),new T.Vector3(sx,sy,sz))));o.castShadow=cast;o.receiveShadow=true;o.frustumCulled=false;root.add(o);return o;};
  const steel=mat('steel',0x8b9294,{rough:.42,metal:.7}),dark=mat('pdark',0x24282a,{rough:.6,metal:.4}),pale=mat('ethpale',0xa9aaa2,{rough:.7,metal:.2}),rust=mat('rust',0x7a4a2c,{rough:.9,metal:.3}),conc=mat('slab',0x6f6d66,{rough:.95}),box=(w,h,d,y=0)=>new T.BoxGeometry(w,h,d).translate(0,y,0),join=list=>{const s=new Sheet();for(const g of list){const q=g.toNonIndexed(),p=q.attributes.position,n=q.attributes.normal,u=q.attributes.uv;for(let i=0;i<p.count;i++)s.i.push(s.vert(p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i),u.getX(i),u.getY(i),[1,1,1]));g.dispose();q.dispose();}const o=s.mesh(T,dark,x=>x);return o.geometry;};
@@ -137,9 +138,9 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  return {root,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
   air:{colour:low.clone().multiplyScalar(.32),density:S.rain?.012:S.night?.0035:.0014,maxD:60,lights:pool,sun,sunPower:S.night?.45:.22,floorY:0,sky:{open:true,dir:new T.Vector3(...S.dir).normalize(),colour:new T.Color(S.sun).multiplyScalar(sunNow.elevation<25&&!S.night?.8:2.6),far:low.clone().multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(top.toArray(),low.toArray())).multiplyScalar(thin),power:S.power*.1}},
   reflect(){},
-  update(dt,eye){time+=dt;trim.update(eye);decksView.update(dt,eye);century.update(dt,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
+  update(dt,eye){time+=dt;trim.update(eye);street.update(dt,eye);decksView.update(dt,eye);century.update(dt,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
    if(pool.length){const near=zone.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x+Math.sin(q.l.yaw)*1.1,q.l.y-.3,q.l.z+Math.cos(q.l.yaw)*1.1);p.intensity=62*Math.max(0,1-Math.sqrt(q.d)/60)*(q.l.flicker&&Math.sin(time*21+i)+Math.sin(time*7.1)<.2?.15:1);});}
    if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);},
-  dispose(){trim.dispose();decksView.dispose();century.dispose();scene.remove(root);for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
+  dispose(){trim.dispose();street.dispose();decksView.dispose();century.dispose();scene.remove(root);for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
  };
 }
