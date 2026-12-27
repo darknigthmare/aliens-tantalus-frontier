@@ -1,6 +1,7 @@
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
 import {setDoorModes} from './devices.mjs';
+import {landmarkOf,landmarkSpot} from './landmarks.mjs';
 import {fittedBoxes} from './aboard-plan.mjs';
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
@@ -114,21 +115,24 @@ export function surfaceGround(seed){
 }
 const FLORA={'planet-4':'conifer','OR-41':'steppe'};
 function missionSurface(m,seed){
- const r=rng(m.id+':'+seed),n=m.objectives.length,boxes=[],props=[],lamps=[],R=74,ground=surfaceGround(m.id+seed),points=[];
+ const r=rng(m.id+':'+seed),n=m.objectives.length,boxes=[],props=[],lamps=[],R=74,wild=surfaceGround(m.id+seed),points=[];
  const a0=r()*.8-.4,dir=r()<.5?1:-1;
  m.objectives.forEach((o,i)=>{const t=n===1?.5:i/(n-1),a=a0+dir*(t*2.6-1.3),d=26+18*Math.sin(t*Math.PI)+r()*8;points.push({x:Math.sin(a)*d,z:Math.cos(a)*d-6});});
  const spawn={x:0,z:-52},path=[spawn,...points,spawn];
+ // The ground of a landmark is levelled, and nothing else is set down on it.
+ const lm=landmarkOf(m.id),at=lm?landmarkSpot(points,spawn,R):null,level=at?wild(at.x,at.z):0,ground=at?(x,z)=>{const k=Math.min(1,Math.max(0,(Math.hypot(x-at.x,z-at.z)-lm.r)/6));return level+(wild(x,z)-level)*k*k*(3-2*k);}:wild;
  const nearPath=(x,z,k)=>path.some((p,i)=>{if(!i)return false;const q=path[i-1],vx=p.x-q.x,vz=p.z-q.z,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-q.x)*vx+(z-q.z)*vz)/L));return Math.hypot(x-q.x-vx*t,z-q.z-vz*t)<k;});
- const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
+ const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);if(at&&Math.hypot(x-at.x,z-at.z)<lm.r+Math.max(w,d)/2)return;props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
  for(let i=0,tries=0;i<44&&tries<500;tries++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.hypot(x,z+52)<16||nearPath(x,z,6))continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
  const flora=FLORA[m.worldId]??null;if(flora==='conifer'){const t=rng(m.id+':trees:'+seed);for(let i=0,k=0;i<95&&k<900;k++){const x=(t()*2-1)*(R-3),z=(t()*2-1)*(R-3);if(Math.hypot(x,z+52)<15||nearPath(x,z,7.5)||boxes.some(b=>x>b.min[0]-1&&x<b.max[0]+1&&z>b.min[2]-1&&z<b.max[2]+1))continue;solid('tree',x,z,.75+t()*.6,t()*6.28);i++;}}
  points.forEach((p,i)=>{const s=i%2?1:-1;solid('shelter',p.x+s*7.5,p.z+3.2,1);solid('crate',p.x-s*3.4,p.z+2.4);solid('barrel',p.x-s*3.6,p.z-2);lamps.push({x:p.x+s*2.6,y:ground(p.x,p.z)+3,z:p.z+2.8,outdoor:true});});
  // Working machines beside the shelters: what a site does shows from the road.
  if(!m.homageSite)points.forEach((p,i)=>{const k=['rover','digger','sciencerover','truck','drill'][(i+m.id.length)%5],s=i%2?-1:1,[w,,d]=propSize(k),x=p.x+s*10,z=p.z-5;if(Math.abs(x)>R-6||nearPath(x,z,4.6)||Math.hypot(x,z+52)<14||boxes.some(b=>x+w>b.min[0]&&x-w<b.max[0]&&z+d*.7>b.min[2]&&z-d*.7<b.max[2]))return;solid(k,x,z);});
+ if(at)for(const [dx,dz,w,h,d] of lm.solids)boxes.push({id:'l'+boxes.length,min:[at.x+dx-w/2,level-2,at.z+dz-d/2],max:[at.x+dx+w/2,level+h,at.z+dz+d/2],mat:'prop'});
  solid('crate',-7,-55);solid('light',7,-46);lamps.push({x:7,y:3,z:-46,outdoor:true});
  for(const [x0,z0,x1,z1] of [[-R-1,-R-1,-R,R+1],[R,-R-1,R+1,R+1],[-R-1,-R-1,R+1,-R],[-R-1,R,R+1,R+1]])boxes.push({id:'b'+boxes.length,min:[x0,-20,z0],max:[x1,30,z1],mat:'bound'});
  return {id:m.id,env:'surface',flora,indoor:false,height:60,rooms:[],links:[],boxes,doors:[],props,lamps,vents:[],bounds:{minX:-R,maxX:R,minZ:-R,maxZ:R},spawn,exit:{x:0,z:-54},
-  ground,navStep:2,points,spots:points.map((p,i)=>({x:p.x+(i%2?9:-9),z:p.z+10,depth:i+1}))};
+  landmark:at?{id:lm.id,x:at.x,y:level,z:at.z}:null,ground,navStep:2,points,spots:points.map((p,i)=>({x:p.x+(i%2?9:-9),z:p.z+10,depth:i+1}))};
 }
 // A fortified post: outer wall with a gate to the south and a breach to the west, three zones to hold inside.
 function missionBase(m,seed){

@@ -1,4 +1,6 @@
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
+import {buildLandmark} from './landmarks-view.mjs';
+import {BODIES} from './structures.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
 import {propSize,rng,CELL} from '../game/site.mjs';
 import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehugger,animateFacehugger,buildWeapon} from './figures.mjs';
@@ -161,7 +163,7 @@ function buildSky(T,s,seed){
  const o=new T.Mesh(new T.SphereGeometry(420,32,20),m);o.frustumCulled=false;o.renderOrder=-10;return o;
 }
 // One mesh per material: a town of forty buildings stays a few hundred draws.
-function fuse(T,g){
+export function fuse(T,g){
  g.updateMatrixWorld(true);const by=new Map(),inv=g.matrixWorld.clone().invert(),mx=new T.Matrix4(),nm=new T.Matrix3(),v=new T.Vector3();
  g.traverse(o=>{if(!o.isMesh)return;const k=by.get(o.material)??{p:[],n:[],u:[]};by.set(o.material,k);mx.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(mx);const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry,P=q.attributes.position,N=q.attributes.normal,U=q.attributes.uv;
   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(mx);k.p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();k.n.push(v.x,v.y,v.z);k.u.push(U?U.getX(i):0,U?U.getY(i):0);}if(q!==o.geometry)q.dispose();if(o.userData.own)o.geometry.dispose();});
@@ -194,7 +196,21 @@ export function buildColonyBuilding(T,b){
  if(pr<1){ // Site stages: slab, frame, cladding rising.
   B(w,.3,d,conc,0,.15,0);const top=h*Math.min(1,Math.max(.12,pr*1.15)),n=Math.max(1,Math.round(w/4));for(let i=0;i<=n;i++)for(const z of [-d/2+.2,d/2-.2]){B(.2,top,.2,yl,-w/2+.2+i*(w-.4)/n,top/2,z);}for(let y=2.4;y<top;y+=2.4)for(const z of [-d/2+.2,d/2-.2])B(w,.14,.14,yl,0,y,z);if(pr>.3)hull(w-.7,Math.max(.6,h*Math.min(1,(pr-.3)*1.3)),d-.7);
   if(b.w>8)lattice(w/2-.8,d/2-.8,1,h+7),B(Math.min(12,w),.3,.3,yl,w/2-.8-Math.min(12,w)/3,h+7.1,d/2-.8);for(let i=0;i<3;i++)B(1.4,.5,.9,dk,-w/2+1.4+i*1.7,.55,-d/2+1);const o=fuse(T,g);o.position.set(b.x,0,b.z);return o;}
- if(id==='CB-SUP-06'){C(w*.2,w*.46,h*.72,m,0,h*.36,0,28);C(w*.24,w*.2,h*.12,dk,0,h*.76,0,28);C(w*.16,w*.22,h*.16,m,0,h*.9,0,28);for(let i=0;i<8;i++){const a=i*Math.PI/4;B(1.6,h*.55,2.2,dk,Math.sin(a)*w*.36,h*.27,Math.cos(a)*w*.36,a);pipe(.5,h*.5,steel,Math.sin(a+.4)*w*.33,h*.25,Math.cos(a+.4)*w*.33,'y');}for(let i=0;i<42;i++){const a=i*.45;B(.9,.5,.1,win,Math.sin(a)*w*.345,h*.18+i%6*2.1,Math.cos(a)*w*.345,a);}for(let i=0;i<4;i++)put(new T.TorusGeometry(w*(.43-i*.06),.22,8,48),dk,0,h*(.06+i*.17),0,Math.PI/2);mast(w*.12,0,h*.97,6);}
+ const own=BODIES[id];
+ if(own){const cloth=[mat('cl0',0x6b3a2c,{rough:.95}),mat('cl1',0x3c5566,{rough:.95}),mat('cl2',0x8a7a46,{rough:.95})];
+  own({T,g,w,d,h,put,B,C,hull,skirt,pipe,vault,ribs,panes,porch,roof,mast,dish,tank,lattice,m,dk,win,yl,steel,conc,red,cloth,cubes:[mat('cb0',0x6a4632,{rough:.9,metal:.3}),mat('cb1',0x5b6468,{rough:.8,metal:.5}),mat('cb2',0x6e6a3e,{rough:.9,metal:.3})],
+   kitTank:mat('tk'+b.kit,kit,{rough:.6,metal:.35}),blue:mat('pblue',0x2f5368,{rough:.55,metal:.3}),green:mat('gled',0x021007,{emissive:0x4dff9a,glow:2}),amber:mat('amb',0x1a0d02,{emissive:0xffa030,glow:2}),cool:mat('cool',0x061014,{emissive:0xa8dcff,glow:1.1}),ember:mat('ember',0x1c0500,{emissive:0xff6a1e,glow:2.2}),
+   white:mat('dome0',0xaeb8b6,{rough:.35,metal:.3}),frost:mat('frost',0xb6c3c8,{rough:.4,metal:.35}),olive:mat('oliv',0x575c43,{rough:.8,metal:.2}),sand:mat('sand',0x8b7d5c,{rough:.98}),brick:mat('brick',0x6b4a3a,{rough:.95}),rust:mat('rust',0x7a4a2c,{rough:.9,metal:.3}),earth:mat('earth',0x5d564a,{rough:1}),wood:mat('plank',0x6d5539,{rough:.9}),hole:mat('hole',0x0b0d0e,{rough:.95}),amberPaint:mat('apaint',0xa86f1f,{rough:.6,metal:.25}),
+   water:mat('basin',0x1b3a3c,{rough:.08,metal:.4}),glass:mat('conco',0xb9d0d8,{rough:.08,opacity:.26,emissive:0xffd9a0,glow:.18}),
+   hoop:(r,t,x,y,z,ax='x')=>ax==='y'?put(new T.TorusGeometry(r,t,8,36),dk,x,y,z,Math.PI/2):put(new T.TorusGeometry(r,t,6,24,Math.PI),dk,x,y,z,0,Math.PI/2),
+   saw:(x,y,z,W,L)=>{const e=new T.CylinderGeometry(1,1,L,3,1);e.scale(W*.52,1,.9);e.rotateX(Math.PI/2);put(e,dk,x,y+.25,z);},
+   bush:(x,y,z,r)=>{for(let i=0;i<4;i++)put(new T.IcosahedronGeometry(r*(.7+i%3*.15),1),mat(i%2?'crop':'crop2',i%2?0x3f7a3a:0x6b8f3c,{rough:.9}),x+Math.cos(i*1.7)*r*.5,y+(i%2)*r*.35,z+Math.sin(i*1.7)*r*.5,i,i*2);},
+   ore:(x,z)=>{for(let i=0;i<9;i++){const e=new T.IcosahedronGeometry(.45+(seed>>i)%4*.11,1);e.scale(1.2,.75,1);put(e,mat('ore',0x5a4a3c,{rough:.98}),x+Math.cos(i*2.4)*(.25*Math.sqrt(i)),.6+(i<3?.45:0),z+Math.sin(i*2.4)*(.25*Math.sqrt(i)),i,i);}},
+   cross:(x,y,z,s,ax='z')=>{if(ax==='x'){B(.06,s*1.7,s*.5,red,x,y,z);B(.06,s*.5,s*1.7,red,x,y,z);}else{B(s*1.7,s*.5,.06,red,x,y,z-.08);B(s*.5,s*1.7,.06,red,x,y,z-.08);}},
+   beam:(a,c,r,q)=>{const A=new T.Vector3(...a),D=new T.Vector3(...c).sub(A),o=put(new T.CylinderGeometry(r,r,D.length(),8),q,0,0,0);o.position.copy(A).addScaledVector(D,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),D.normalize());}});
+  // A piece sent far away is a piece this plot does not need (a pane behind the door).
+  for(const o of [...g.children])if(Math.abs(o.position.x)>500||Math.abs(o.position.y)>500){g.remove(o);o.geometry.dispose();}}
+ else if(id==='CB-SUP-06'){C(w*.2,w*.46,h*.72,m,0,h*.36,0,28);C(w*.24,w*.2,h*.12,dk,0,h*.76,0,28);C(w*.16,w*.22,h*.16,m,0,h*.9,0,28);for(let i=0;i<8;i++){const a=i*Math.PI/4;B(1.6,h*.55,2.2,dk,Math.sin(a)*w*.36,h*.27,Math.cos(a)*w*.36,a);pipe(.5,h*.5,steel,Math.sin(a+.4)*w*.33,h*.25,Math.cos(a+.4)*w*.33,'y');}for(let i=0;i<42;i++){const a=i*.45;B(.9,.5,.1,win,Math.sin(a)*w*.345,h*.18+i%6*2.1,Math.cos(a)*w*.345,a);}for(let i=0;i<4;i++)put(new T.TorusGeometry(w*(.43-i*.06),.22,8,48),dk,0,h*(.06+i*.17),0,Math.PI/2);mast(w*.12,0,h*.97,6);}
  else if(id==='CB-DEF-01'){B(w,h,1.2,mat('conc',0x7a786f,{rough:.95}),0,h/2,0);for(let i=0;i<4;i++)B(.4,h+.5,1.7,dk,-w/2+i*w/3,h/2,0);B(w,.12,.5,yl,0,h+.05,0);}
  else if(id==='CB-DEF-02'){for(const s of [-1,1])hull(w*.24,h+1.4,d,s*w*.38,0,0,m,.3);B(w,1.1,d*.6,dk,0,h+.9,0);for(let i=0;i<6;i++)B(w*.54,.5,.24,i%2?yl:dk,0,.35+i*.55,-d*.2);B(w*.5,.14,.1,red,0,h+.5,-d*.31);}
  else if(id==='CB-DEF-03'){B(w,.7,d,conc,0,.35,0);B(1.4,.5,1.4,dk,0,.95,0);const q=buildSentry();q.scale.setScalar(1.15);q.position.y=1.2;q.rotation.y=Math.PI;g.add(q);}
@@ -268,6 +284,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  else if(site.indoor&&site.rooms[0].open&&site.env!=='vesta6'){const s=buildDropship();s.position.set(site.rooms[0].x,-.3,site.rooms[0].z-13.5);root.add(s);}
  if(site.ship?.full){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);root.add(s);}
  if(site.deck==='C'){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);s.scale.setScalar(.72);s.rotation.y=Math.PI/2;root.add(s);const a=buildApc(),b=site.rooms.find(r=>r.id==='hangar2');a.position.set(b.x+1.4,0,b.z-1.6);a.rotation.y=-.5;a.scale.setScalar(.8);root.add(a);}
+ if(site.landmark){const o=buildLandmark(T,site.landmark.id,fuse);o.position.set(site.landmark.x,site.landmark.y,site.landmark.z);root.add(o);}
  if(site.buildings)for(const b of site.buildings)root.add(buildColonyBuilding(T,b));
  // Streets of the colony: beaten tracks between plots, a post under every lamp, a parked M577 by the way in.
  if(site.colony){const g=new T.Group(),track=mat('slabr',0x5e5a50,{rough:.98}),pole=mat('pdark',0x24282a,{rough:.6,metal:.4}),yl=mat('pyl',0xb08a2c,{rough:.6,metal:.25}),B=(w,h,d,q,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),q);o.userData.own=true;o.position.set(x,y,z);g.add(o);};

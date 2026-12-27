@@ -25,7 +25,7 @@ test('V203 duty board, breakers, valve and stars do what their windows did',()=>
  const save=structuredClone(settled().save());save.ship={...(save.ship??{}),hull:60,reactor:100,engines:100,life:100,sensors:100};const c=createCareer({},save);
  const on=c.state.squad[0],q=by(c,'C','crew:'+on);assert.equal(factsOf(c,q).state,'on');workFixture(c,q);assert.ok(!c.state.squad.includes(on));workFixture(c,q);assert.ok(c.state.squad.includes(on));
  const hull=by(c,'D','system:hull');assert.equal(factsOf(c,hull).state,'worn');const r=workFixture(c,hull);assert.equal(r.did,'repaired');assert.equal(c.state.ship.hull,100);assert.equal(workFixture(c,hull).ok,false);
- const here=by(c,'A','star:'+c.state.location);assert.equal(workFixture(c,here).ok,false);const far=fixtures('A',c).find(k=>factsOf(c,k).can);assert.deepEqual([workFixture(c,far).journey,c.state.location],['course',here.act[1]]);assert.equal(fixtures('A',c).length,Object.keys(WORLDS).length);
+ const here=by(c,'A','star:'+c.state.location);assert.equal(workFixture(c,here).ok,false);const far=fixtures('A',c).find(k=>factsOf(c,k).can);assert.deepEqual([workFixture(c,far).journey,c.state.location],['course',here.act[1]]);assert.equal(fixtures('A',c).filter(k=>k.kind==='star').length,Object.keys(WORLDS).length);
  assert.equal(workFixture(c,by(c,'C','launch')).ok,false);assert.equal(fixtures('C',c).some(k=>k.id.startsWith('post:')),false);
 });
 test('V203 a hand must stay, and must let go before it works again',()=>{

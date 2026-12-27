@@ -2,6 +2,7 @@
 // a breaker by the reactor, a pod to lie in, a star on the map table. Pure rules: where things are, what a hand does to them, and why not.
 import {ARMORY_OFFERS,TURRET_COST,FUEL_COST} from './career.mjs';
 import {SHIP_SYSTEMS,repairCost} from './service.mjs';
+import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
 export {FITTED,fittedBoxes} from './aboard-plan.mjs';
@@ -15,6 +16,7 @@ const front=(q,dx,y,out)=>({x:q.x+Math.cos(q.yaw)*dx+Math.sin(q.yaw)*out,y,z:q.z
 export function fixtures(deck,career){
  const s=career.state,list=[],put=(id,kind,at,r,hold,act,more={})=>list.push({id,kind,...at,r,hold,act,...more});
  if(deck==='A')for(const id of Object.keys(WORLDS))put('star:'+id,'star',{...starAt(id),yaw:0},.07,1.1,['course',id],{reach:3.4});
+ if(deck==='A')Object.keys(FLEET).forEach((id,i)=>put('ship:'+id,'ship',front(on('shiprack','A'),(i%3-1)*.74,i<3?1.5:.95,.2),.26,FLEET[id].yard&&!career.fleet().ships.some(q=>q.id===id)?1.4:0,['ship',id]));
  if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
@@ -40,6 +42,7 @@ export function factsOf(career,fx){
   case'lie':return {state:'body',can:true};
   case'course':{const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
   case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
+  case'ship':{const v=career.fleet(),q=v.ships.find(k=>k.id===id);if(q)return {state:q.status,ship:q,can:q.status==='idle'};const [credits,req]=FLEET[id].yard;if(v.yard)return {state:v.yard.id===id?'building':'planned',days:v.yard.left,credits,req,can:false};const ok=s.wallet.credits>=credits&&s.wallet.req>=req;return {state:'planned',credits,req,can:ok,why:ok?null:'funds'};}
   case'post':return {state:'post',can:career.canVisitPost(id)};
  }throw Error('Unknown fixture');
 }
@@ -53,6 +56,7 @@ export function workFixture(career,fx){
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
   case'repair':return {...career.repairShip(id),did:'repaired'};
   case'fuel':return {...career.refuel(),did:'fuelled'};
+  case'ship':return q.state==='planned'?{...career.fleetBuild(id),did:'repaired'}:{ok:true,journey:what,id};
   default:return {ok:true,journey:what,id};
  }
 }

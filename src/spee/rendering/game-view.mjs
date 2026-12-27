@@ -82,7 +82,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    else if(e.type==='punch')shake=.6;
    return p;
   },
-  update(dt,{aim=false,shakeOn=true,fov=74,talking=null,time=0,marker=null,deck=null,goalDeck=null,route=null,goalStar=null,third=false,goreOn=true,calmOn=false}={}){
+  update(dt,{aim=false,shakeOn=true,fov=74,talking=null,time=0,marker=null,deck=null,goalDeck=null,route=null,goalStar=null,token=null,third=false,goreOn=true,calmOn=false}={}){
    gore=goreOn;calm=calmOn;sprayLight.copy(view.ambient.color).multiplyScalar(view.ambient.intensity*.8+(view.sun?.intensity??0)*.3+.1);spray.update(dt,sprayLight);
    // Rain that reaches the ground breaks on it; wheels throw up what they roll over.
    if(view.rainy&&view.air.sky?.open){drops+=dt*(quality>.8?70:quality>.5?40:14);for(;drops>=1;drops--){const a=Math.random()*6.283,q=1.2+Math.sqrt(Math.random())*9,x=camera.position.x+Math.sin(a)*q,z=camera.position.z+Math.cos(a)*q;spray.emit('splash',[x,site.ground(x,z)+.02,z]);}}
@@ -112,7 +112,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    // One left hand: off the weapon while it works.
    if(offHand)offHand.visible=touch<.12;
    held.position.y-=touch*.09;held.position.x+=touch*.05;
-   handles.update(dt,time,{index:op?op.objectiveIndex:-1,aimed:p.device??null,use:p.device&&p.useNeed?Math.min(1,p.use/p.useNeed):0,deck,goal:goalDeck});deckView?.update(dt,time,{aimed:p.device??null,use:p.use??0,lying:p.lying?1:0,route,goal:goalStar});
+   handles.update(dt,time,{index:op?op.objectiveIndex:-1,aimed:p.device??null,use:p.device&&p.useNeed?Math.min(1,p.use/p.useNeed):0,deck,goal:goalDeck});deckView?.update(dt,time,{aimed:p.device??null,use:p.use??0,lying:p.lying?1:0,route,goal:goalStar,token});
    if(op&&p.device&&p.use>0&&(p.reach??0)>0){work+=dt*(p.device.kind==='seam'?55:p.device.kind==='wheel'?9:0);for(;work>=1;work--){const q=handles.source(p.device);if(q)burst(q.at,p.device.kind==='seam'?'spark':'dust',q.dir,p.device.kind==='seam'?.5:.6);}if(p.device.kind==='seam'){flash.position.set(p.device.x,p.y+.9,p.device.z);flash.color.set(0x9fc4ff);flash.intensity=calm?3:7+Math.sin(time*71)*4;}}
    // Lights
    const on=op?(p.torch&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);torch.intensity=on?(site.indoor?38:44):0;flash.intensity*=Math.exp(-dt*22);

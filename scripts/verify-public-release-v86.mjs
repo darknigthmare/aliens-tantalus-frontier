@@ -2771,6 +2771,13 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/aboard-plan.mjs",
   "src/spee/game/aboard.mjs",
   "src/spee/rendering/aboard-view.mjs",
+  "docs/spee/SPEE_USCM_V204_BATIMENTS_LIEUX_FLOTTE.md",
+  "scripts/verify-spee-fleet-v204.mjs",
+  "scripts/verify-spee-places-v204.mjs",
+  "src/spee/game/fleet.mjs",
+  "src/spee/game/landmarks.mjs",
+  "src/spee/rendering/landmarks-view.mjs",
+  "src/spee/rendering/structures.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
