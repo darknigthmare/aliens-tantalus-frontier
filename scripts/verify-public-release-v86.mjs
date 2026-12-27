@@ -2786,6 +2786,9 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "docs/spee/SPEE_USCM_V207_ORDRES_SCAPHANDRES_TABLEAU.md",
   "scripts/verify-spee-grid-v207.mjs",
   "scripts/verify-spee-orders-v207.mjs",
+  "docs/spee/SPEE_USCM_V208_NIDS_ENTRAINEMENT.md",
+  "scripts/verify-spee-nests-v208.mjs",
+  "src/spee/game/nests.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

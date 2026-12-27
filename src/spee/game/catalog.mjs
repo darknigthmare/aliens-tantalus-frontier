@@ -309,9 +309,10 @@ const CRISIS={
  emp_outage:['Panne générale','Blackout','La colonie est dans le noir et les synthétiques ne répondent plus.','The colony is dark and the synthetics no longer answer.',{joe:3},['crisis_repair']]
 };
 // A colony crisis from the frontier simulation, played on foot.
-export function crisisMission(worldId,crisis){
+const NEST_WORDS=[['',''],[' Le nid a eu le temps de grandir.',' The nest has had time to grow.'],[' Le nid tient tout le niveau technique. Ne venez pas seul.',' The nest holds the whole service level. Do not come alone.']];
+export function crisisMission(worldId,crisis,nest=null){
  const c=CRISIS[crisis?.kind];if(!c||!WORLDS[worldId])throw Error('Unknown crisis');
- const m=build(`crisis:${worldId}:${crisis.kind}`,'crisis',worldId,c[5],[c[0],c[1],c[2],c[3],'colony',c[4]],{after:0,reward:80+crisis.severity*30,currency:'uscm_req'});
+ const m=build(`crisis:${worldId}:${crisis.kind}`,'crisis',worldId,c[5],[c[0],c[1],c[2]+(nest?NEST_WORDS[nest.stage][0]:''),c[3]+(nest?NEST_WORDS[nest.stage][1]:''),'colony',nest?.threat??c[4]],{after:0,reward:80+crisis.severity*30+(nest?.stage??0)*40,currency:'uscm_req'});
  return m;
 }
 const ZONE_ENV={orbit:'ship',surface:'surface',station:'station',hub:'station',colony:'colony'};
