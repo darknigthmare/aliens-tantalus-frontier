@@ -12,6 +12,7 @@ export const BLOCS=Object.freeze({
  threshold:{fr:'Zone Threshold',en:'Threshold zone',colour:0x7f8fe0,light:0xa9b6ff,glyph:2},lynch:{fr:'Zone Lynch',en:'Lynch zone',colour:0xd0603f,light:0xff9a72,glyph:3},
  dynamic:{fr:'Zone Dynamic',en:'Dynamic zone',colour:0xb873c4,light:0xe6a8f0,glyph:4},none:{fr:'Hors zone',en:'Outside the zones',colour:0x8d8f88,light:0xd8dccf,glyph:5}});
 export const ROAD_WIDTH=Object.freeze({motorway:11,trunk:10,primary:9.5,secondary:8.5,tertiary:7.5,minor:5.8,service:3.8,busway:7,track:3,raceway:9,path:2,pedestrian:6,footway:2,cycleway:2.2,steps:2.4,pier:3,rail:3.2,transit:3.2});
+const LAND_USE={industrial:'industrial',commercial:'commercial',education:'school',medical:'hospital',military:'military'};// Use written on the building itself, in the words of the plan.
 const KINDS=Object.freeze({stone:{storey:3.2,bay:2.6},plaster:{storey:3.1,bay:2.9},brick:{storey:3.3,bay:2.6},slab:{storey:3,bay:3.2},glass:{storey:3.8,bay:3},chalet:{storey:2.8,bay:3.2},shed:{storey:4.5,bay:5}});
 export const FACADES=KINDS;
 // What stands in the streets, [width, height, length]: working vehicles left along the kerb, goods against the walls. Ours, not the map's.
@@ -82,11 +83,11 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  const covers=[...flat(layers.landcover??[]).map(q=>({...shape(q),cover:COVER[q.properties.class]})),...flat(layers.landuse??[]).map(q=>({...shape(q),cover:USE[q.properties.class]}))].filter(p=>p.cover&&reach(p,WIDE)).map(p=>({...p,size:Math.abs(area(p.rings[0]))})).sort((a,b)=>b.size-a.size);
  const uses=flat(layers.landuse??[]).map(q=>({...shape(q),use:q.properties.class})).filter(p=>['industrial','commercial','retail','school','hospital','railway','military'].includes(p.use)&&reach(p,WIDE)),useIx=grid(uses,boxOf,120);
  // Buildings.
- let list=[];for(const q of homes){const rings=q.lines.map(turn),b=bounds(rings[0]);if(b.x0>WIDE||b.x1<-WIDE||b.y0>WIDE||b.y1<-WIDE)continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const [x,z]=centroid(rings[0]),h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({rings,box:b,size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0,colour:q.properties.colour??null});}
+ let list=[];for(const q of homes){const rings=q.lines.map(turn),b=bounds(rings[0]);if(b.x0>WIDE||b.x1<-WIDE||b.y0>WIDE||b.y1<-WIDE)continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const [x,z]=centroid(rings[0]),h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({rings,box:b,size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0&&q.properties.height_from!=='image',tags:q.properties,colour:q.properties.colour??null});}
  const built=list.filter(b=>b.d<300&&!b.low).reduce((a,b)=>a+b.size,0)/(Math.PI*300*300),urban=Math.min(1,built/.28);
  list=list.map(b=>({...b,score:b.d<NEAR+60?1e9-b.d:b.size*Math.max(b.h,6)/(b.d+100)})).sort((a,b)=>b.score-a.score).slice(0,most);
  const guess=heightGuess(list,{region,urban,luck:luckAt});
- for(const b of list){const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??null;b.seed=k;b.use=use;
+ for(const b of list){const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??LAND_USE[b.tags.use]??null;b.seed=k;b.use=use;
   if(!b.known)b.h=guess(b,k);
   const [main,other]=FAMILY[region],tall=region!=='alpine'&&(b.h>45||b.h>30&&k>.45);b.kind=tall?(k>.3||b.h>90?'glass':'slab'):(use==='industrial'||use==='railway'||b.size>1500&&b.h<13)?'shed':b.h>24&&region!=='west'&&region!=='med'?'slab':b.size<26&&b.h<4?'shed':luckAt(b.x,b.z,1)<.74?main:other;if(b.kind==='chalet'&&b.h>15)b.kind='plaster';
   const T=TINTS[b.kind];b.tint=/^#[0-9a-f]{6}$/i.test(b.colour??'')?parseInt(b.colour.slice(1),16):T[Math.floor(luckAt(b.x,b.z,2)*T.length)];b.near=b.d<NEAR+60;
