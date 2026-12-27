@@ -7,6 +7,7 @@
 import {mat,buildDropship} from './figures.mjs';
 import {machineReady} from './machine-models.mjs';
 import {shared} from './surface-maps.mjs';
+import {createLifeView} from './earth-life.mjs';
 import {opticalDepth} from './atmosphere.mjs';
 import {buildSky,environmentFor} from './site-view.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
@@ -29,7 +30,7 @@ export function skyFor(sun,weather){const night=sun.elevation<-5,low=!night&&sun
 
 const CELL=800,LATTICE=SECTOR/5+1,SUBS=(CELL/SECTOR)**2;
 
-export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3,houses=null}={}){
+export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3,houses=null,life=null}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},S=skyFor(sunNow,weather),bloc=BLOCS[zone.bloc??'none'],small=quality<.5,size=skinSize(quality),lens={near:camera.near,far:camera.far},hall=new T.Scene();
  // Built in a hall of its own; enter() opens it to the player's scene.
  hall.add(root);
@@ -223,6 +224,7 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
   for(const c of cells.values())if(c.s.fade.value<1){c.s.fade.value=Math.min(1,c.s.fade.value+dt*2);if(c.s.fade.value>=1){if(c.was){release(c.was);c.was=null;}horizonDirty=true;}}if(horizonDirty)cutHorizon();}
  // --- What the eye meets at arm's length: trim of the nearest fronts, benches and posts, houses that open ------------------------------------
  const trim=createTrim(T,root,zone,skin),things=createStreetView(T,root,zone,{night:S.dusk?1:0}),rooms=houses?createInteriorView(T,root,zone,houses,{surfaces:skin,veil,trim,sky:S,shadows:!small,jobs}):null;
+ const alive=life&&createLifeView(T,root,life,{quality,bloc:bloc.colour,renderer,ambient:S});
  // --- The craft that waits, sky, light ----------------------------------------------------------------------------------------
  const craft=buildDropship();craft.position.set(0,zone.land(0,0)+.02,0);craft.rotation.y=craftYaw;root.add(craft);const beacon=createBeacon(T,root,{x:0,y:zone.land(0,0)+3.2,z:0,night:S.dusk,colour:bloc.light});const floods=[-1,1].map(s=>{const l=new T.PointLight(0xffe2b8,S.dusk?22:0,15,1.7);l.position.set(Math.cos(craftYaw)*s*3.4-Math.sin(craftYaw)*5.6,zone.land(0,0)+2.7,-Math.sin(craftYaw)*s*3.4-Math.cos(craftYaw)*5.6);root.add(l);return l;});
  const sky=buildSky(T,S,1);sky.material.uniforms.dir.value.set(...S.dir).normalize();root.add(sky);const sun=new T.DirectionalLight(S.sun,S.power*1.35);sun.castShadow=!small;const half=quality>.8?95:70;sun.shadow.mapSize.set(quality>.5?2048:1024,quality>.5?2048:1024);Object.assign(sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:700});sun.shadow.bias=-.0004;sun.shadow.normalBias=.09;sun.shadow.radius=1.4;root.add(sun,sun.target);
@@ -242,10 +244,12 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  return {root,stats,skin,pools,sectors,cells,ready,enter,compile,beacon,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
   air:{colour:low.clone().multiplyScalar(.32),density:S.rain?.012:S.night?.0035:.0014,maxD:60,lights,sun,sunPower:S.night?.45:.22,floorY:0,sky:{open:true,dir:new T.Vector3(...S.dir).normalize(),colour:new T.Color(S.sun).multiplyScalar(sunNow.elevation<25&&!S.night?.8:2.6),far:low.clone().multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(top.toArray(),low.toArray())).multiplyScalar(thin),power:S.power*.1}},
   reflect(){},
+  // Cars of the guided line, for the ear.
+  get line(){return centuries.get('home')?.view.cars??[];},
   update(dt,eye){time+=dt;eyeAt.x=eye.x;eyeAt.y=eye.y;eyeAt.z=eye.z;think-=dt;if(think<=0||version!==zone.version){think=.25;version=zone.version;survey();centurySurvey();decksSurvey();}rooms?.update(dt);trim.update(eye);things.update(dt,eye);jobs.run(budget);decksView.update(dt,eye);for(const c of centuries.values())c.view.update(dt,eye);blend(dt);pools.update(eyeAt);lawn.update(eyeAt);beacon.update(time,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
    if(lights.length){if(!((lit++)%12))nearest=zone.lamps.map(l=>({l,d:0})).filter(q=>(q.d=(q.l.x-eye.x)**2+(q.l.z-eye.z)**2)<4900).sort((a,b)=>a.d-b.d).slice(0,lights.length);const near=nearest;lights.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x+Math.sin(q.l.yaw)*1.1,q.l.y-.3,q.l.z+Math.cos(q.l.yaw)*1.1);p.intensity=62*Math.max(0,1-Math.sqrt(q.d)/60)*(q.l.flicker&&Math.sin(time*21+i)+Math.sin(time*7.1)<.2?.15:1);});}
-   if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);},
-  dispose(){rooms?.dispose();trim.dispose();things.dispose();decksView.dispose();for(const c of centuries.values())c.view.dispose();jobs.clear();zone.stream?.close();for(const s of slots)for(const k of ['body','marks','wires'])s[k]?.geometry.dispose();horizon.mesh?.geometry.dispose();pools.dispose();lawn.dispose();beacon.dispose();root.removeFromParent();for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();if(!inside)return;scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
+   if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);alive?.update(dt,eye);},
+  dispose(){alive?.dispose();rooms?.dispose();trim.dispose();things.dispose();decksView.dispose();for(const c of centuries.values())c.view.dispose();jobs.clear();zone.stream?.close();for(const s of slots)for(const k of ['body','marks','wires'])s[k]?.geometry.dispose();horizon.mesh?.geometry.dispose();pools.dispose();lawn.dispose();beacon.dispose();root.removeFromParent();for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();if(!inside)return;scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
  };
 }
 // The parked models, made lighter ahead of time.

@@ -292,7 +292,7 @@ const mateOf=id=>{const m=G.career.mate(id);return m.recruit?m.name:CREW[id].nam
 const DID={scanned:'done_probe',treated:'buckle',tended:'done_case',washed:'done_wheel',assayed:'done_keypad',saluted:'plate',pulled:'done_lever',taken:'reload',stowed:'thud',supplied:'reload',plate:'plate',repaired:'done_breaker',fuelled:'done_wheel'};
 function handOn(fx){
  if(fx.act[0]==='ehouse'){const r=G.walker.houses.use(fx);if(r){audio.play(r.sound,r.at);if(r.say)say(null,L(r.say),2.4);}return;}
- if(fx.act[0]==='earthBoard'){if(G.fadeBusy)return;audio.play('done_lever',fx);const back=G.earth?.back??(()=>enterHub('C'));say(null,L('eg_leave'),3);cut(back);return;}
+ if(fx.act[0]==='earthBoard'){if(G.fadeBusy)return;audio.play('done_lever',fx);if(G.walker.op)G.career.parkRide(G.walker.op.rig.outcome());const back=G.earth?.back??(()=>enterHub('C'));say(null,L('eg_leave'),3);cut(back);return;}
  if(G.yard){G.yard.work(fx);return;}
  if(warMode.hand(fx))return;
  if(G.token&&fx.act[0]==='course'&&fx.act[1]!==SOL){const id=G.token,r=G.career.fleetSend(id,fx.act[1]);if(!r.ok){audio.play('refuse',fx);return;}G.token=null;audio.play('done_lever',fx);persist();say(null,`${tr(FLEET[id])} ${L('f_sent')} — ${tr(WORLDS[fx.act[1]]).split(',')[0]}, ${r.days} ${L('days')}`,4);return;}
@@ -318,7 +318,7 @@ function hubGoal(){if(G.transit){const w=G.transit.watch;return w.done?['B',null
 function hubTask(stage){const r=G.career.hubTask(stage);if(r.ok){audio.play('ok');persist();}return r;}
 function talkTo(npc){
  const s=S(),id=npc.id;npc.talking=5.5;G.talk={id,until:G.time+5.5};
- if(G.mode==='earth'){const list=npc.outfit?['eg_g1','eg_g2','eg_g3']:npc.child?['eg_k1','eg_k2']:['eg_c1','eg_c2','eg_c3','eg_c4','eg_c5','eg_c6'];npc.said=(npc.said??-1)+1;say(null,L(list[(npc.i+npc.said)%list.length]),5);return;}
+ if(G.mode==='earth'){const q=G.earth;say(null,L(q.line(q.zone,npc,{hour:q.sun.hour,weather:q.weather,ride:Boolean(G.walker.machine)})),5.5);return;}
  if(G.mode==='colony'&&G.post){const list=POST_LINES[npc.job?'hand':'guard'];say(null,pair(list[(npc.i+(npc.said=(npc.said??-1)+1))%list.length]),5);return;}
  if(G.epi&&CREW[id]){const st=G.career.campaign.state,l=pair(epilogueLine(id,st));npc.talking=Math.max(5.5,l.length/14);G.talk={id,until:G.time+npc.talking};G.epi.add(id);say(CREW[id].name,l,npc.talking);return;}
  {const l=PORT_LINES[npc.job]&&warMode.talk(npc);if(l){say(npc.name,l,Math.max(5,l.length/15));return;}}
@@ -477,7 +477,7 @@ function enterPost(id){
 }
 // --- The real Earth, on foot (V224) ------------------------------------------------------------------------------------------
 // The map of the place is fetched only now. Offline, the descent is refused where the player stands and nothing changes.
-const earthParts=()=>Promise.all([import('../../src/spee/earth/sources.mjs'),import('../../src/spee/earth/zone.mjs'),import('../../src/spee/earth/walk.mjs'),import('../../src/spee/earth/sun.mjs'),import('../../src/spee/rendering/earth-view.mjs'),import('../../src/spee/earth/stream.mjs'),import('../../src/spee/rendering/earth-sectors.mjs')]);
+const earthParts=()=>Promise.all([import('../../src/spee/earth/sources.mjs'),import('../../src/spee/earth/zone.mjs'),import('../../src/spee/earth/walk.mjs'),import('../../src/spee/earth/sun.mjs'),import('../../src/spee/rendering/earth-view.mjs'),import('../../src/spee/earth/stream.mjs'),import('../../src/spee/rendering/earth-sectors.mjs'),import('../../src/spee/earth/talk.mjs'),import('../../src/spee/rendering/earth-audio.mjs')]);
 // A place of the Earth is read, built and its shaders made ready in small slices, so that it can go on while the craft comes down.
 function prepareEarth({lat,lon,name='',bloc=null,date=new Date(),weather=null}){
  const key=lat+','+lon;if(G.survey?.key===key)return G.survey;G.survey?.drop();
@@ -485,21 +485,25 @@ function prepareEarth({lat,lon,name='',bloc=null,date=new Date(),weather=null}){
  const run=async g=>{for(let t=performance.now();;){const r=g.next();if(r.done||q.dead)return r.value;if(performance.now()-t>slice()){await wait(q.hurry?0:8);t=performance.now();}}};
  q.done=(async()=>{const [{loadEarth},{zoneSteps,BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView,earthModelSteps},{createEarthStream},{prepareSurfaces}]=await earthParts(),level=opt.quality,drawn=prepareSurfaces(T,QUALITY[level]),raw=await loadEarth({lat,lon},{radius:1200,onStep:k=>{q.share=k;q.step?.(k);}});
   const zone=await run(zoneSteps(raw));if(q.dead||!zone.ok)return zone;zone.name=name;zone.hold(bloc);await furniture;await run(earthModelSteps(T));await drawn;if(q.dead)return zone;
-  const sun=sunAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever'),dark:sun.elevation<11,jobs:zone.jobs});await wait(0);if(q.dead)return zone;zone.stream=createEarthStream(zone);
-  const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw,houses:w.houses});q.made={w,stage,sun,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
+  const sun=sunAt(lat,lon,date),sky=weather??weatherAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever'),dark:sun.elevation<11,jobs:zone.jobs,life:{traffic:[14,26,38][level],people:[26,46,70][level],fleet:{boats:[3,5,6][level],moored:[6,10,14][level],craft:[3,4,5][level]},hour:sun.hour,elevation:sun.elevation,weather:sky},ride:(q=>q.units[q.pick].fit?{id:q.pick,...q.units[q.pick]}:null)(G.career.motorPool())});await wait(0);if(q.dead)return zone;await run(w.life.prepare(w.player));if(q.dead)return zone;zone.stream=createEarthStream(zone);
+  const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:sky,craftYaw:w.yaw,houses:w.houses,life:w.life});q.made={w,stage,sun,sky,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
  q.done.catch(()=>{if(G.survey===q)q.drop();});return q;}
 async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date(),weather=null}={}){
  if(G.landing||G.fadeBusy)return {ok:false,reason:'busy'};G.landing=true;const from=G.mode;say(null,L('eg_scan'),60);let q=null;
  try{
-  const [{ATTRIBUTION}]=await earthParts();q=prepareEarth({lat,lon,name,bloc,date,weather});q.hurry=true;q.step=k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60);
+  const [{ATTRIBUTION},,,,,,,{lineFor},{createEarthAudio}]=await earthParts();q=prepareEarth({lat,lon,name,bloc,date,weather});q.hurry=true;q.step=k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60);
   const zone=await q.done;if(G.mode!==from){q.drop();G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){q.drop();audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
-  const {w,stage,sun,level,bloc:holder}=q.made;q.made=null;if(G.survey===q)G.survey=null;zone.name=name||zone.name;
-  await cut(async()=>{clearView();G.mode='earth';G.post=null;G.walker=w;G.earth={zone,sun,stage,bloc:holder,back,credit:ATTRIBUTION,limit:0};stage.enter();
+  const {w,stage,sun,sky,level,bloc:holder}=q.made;q.made=null;if(G.survey===q)G.survey=null;zone.name=name||zone.name;
+  await cut(async()=>{clearView();G.mode='earth';G.post=null;G.walker=w;G.earth={zone,sun,stage,bloc:holder,back,credit:ATTRIBUTION,limit:0,line:lineFor,weather:sky};stage.enter();
    G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[level],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
-   look.yaw=w.player.yaw;look.pitch=0;audio.ambience('wind');hide();say(null,[zone.name,tr(holder)].filter(Boolean).join(' — '),5);});
+   G.earth.sound=createEarthAudio(audio.bench,zone,w.life,{line:()=>stage.line,hour:sun.hour,weather:sky});look.yaw=w.player.yaw;look.pitch=0;audio.ambience(null);hide();say(null,[zone.name,tr(holder)].filter(Boolean).join(' — '),5);});
   return {ok:true,zone};
  }catch(e){q?.drop();if(e?.name!=='EarthOffline')console.error(e);audio.play('refuse');say(null,L('eg_offline'),6);return {ok:false,reason:'offline'};}finally{G.landing=false;}
 }
+// V225 — What the street does to the player: a horn first, then a knock that hurts; three knocks in a row put them down, and the guards carry them back to the craft.
+function earthLife(w){if(w.op){w.op.time=G.time;for(const e of w.op.events.splice(0)){G.view.event(e);rides.event(e,w.op);if(e.type==='rideShot')w.life.crowd.noise(w.op.rig.ride.x,w.op.rig.ride.z,90,'shot');else if(e.type==='rideCrash'){if(e.speed>4.5)w.life.crowd.noise(e.x,e.z,26,'crash');if(w.life.body.calm<.2){G.hurtAt=G.time;audio.play('hurt');}}else if(e.type==='vehicleLost'){audio.play('blast');say(null,L('vehicleLost'),5);}}rides.step(w.op,1/60);}
+ for(const e of w.life.events){if(e.type==='hit'){G.hurtAt=G.time;audio.play('hurt');audio.play('thud',e);say(null,L(w.life.body.health<45?'el_hit2':'el_hit1'),4);}
+  else if(e.type==='fall'&&!G.fadeBusy){cut(()=>{if(G.walker!==w)return;w.revive();look.yaw=w.player.yaw;look.pitch=0;say(null,L('el_carried'),6);});}else if((e.type==='dodge'||e.type==='scared')&&Math.hypot(e.who.x-w.player.x,e.who.z-w.player.z)<14&&!(G.say?.until>G.time))say(null,L(e.type==='dodge'?'el_dodge'+(1+e.who.id%2):'el_f'+(1+e.who.id%3)),2.5);}}
 const earthStreet=()=>{const p=G.walker.player,q=G.earth;if(!(q.next>G.time)){q.next=G.time+.6;q.street=q.zone.streetAt(p.x,p.z)??'';}return q.street;};
 const earthSheet=()=>{const q=G.earth,m=Math.floor(q.sun.hour%1*60);return [h('b',{},q.zone.name||tr(q.bloc)),q.street?h('div',{},q.street):null,h('small',{},`${q.zone.name?tr(q.bloc)+' · ':''}${String(Math.floor(q.sun.hour)).padStart(2,'0')}:${String(m).padStart(2,'0')}`),h('small',{cls:'osm',style:'display:block;margin-top:.8em;opacity:.85;font-size:.66em;max-width:30em;line-height:1.35'},q.credit)];};
 function enterColony(){G.post=null;
@@ -595,7 +599,7 @@ function drawTracker(){
 const v3=new T.Vector3();
 function updateHud(){
  if(!hud.classList.contains('on'))return;const f=G.mode==='field',op=G.op;
- const fly=G.mode==='orbit'?G.orbit:null,walk=G.mode==='eva'?G.eva:null;$('trk').style.visibility=f||fly?'visible':'hidden';$('aim').style.display=f&&op.armed||fly?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):fly?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,fly.player.hull<30?.35+.12*Math.sin(G.time*5):0):walk?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,walk.player.suit<30?.35+.12*Math.sin(G.time*5):0):0;
+ const fly=G.mode==='orbit'?G.orbit:null,walk=G.mode==='eva'?G.eva:null;$('trk').style.visibility=f||fly?'visible':'hidden';$('aim').style.display=f&&op.armed||fly?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):fly?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,fly.player.hull<30?.35+.12*Math.sin(G.time*5):0):walk?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,walk.player.suit<30?.35+.12*Math.sin(G.time*5):0):G.mode==='earth'&&G.walker?.life?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,G.walker.life.body.health<35?.3+.1*Math.sin(G.time*5):0):0;
  const s=G.say&&G.say.until>G.time&&(opt.subs||!G.say.who)?G.say:null;put('say',s?s.text+(s.who??''):'',()=>s?h('span',{},s.who?h('b',{},s.who+' : '):null,s.text):null);
  let mark=null,prompt=null,prog=0,spot=null;
  if(f){
@@ -661,7 +665,7 @@ function frame(now){
   }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);else if(G.mode==='entry')stepEntry(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
-   const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);
+   const w=G.walker,lie=w.player.still>0,vy=w.op?.rig.ride.yaw,seat0=w.player.seat;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);if(w.op&&w.player.vehicle&&G.mode==='earth')rides.look(w.op,look,vy,seat0);
    if(lie){w.player.still=Math.max(0,w.player.still-dt);if(!w.player.still){const next=G.after;G.after=null;next?.();}}
    const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play(w.player.device.act?.[0]==='salve'?'care_'+w.player.device.act[1]:'work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub'||Boolean(w.houses?.inside(w.player.x,w.player.z)));}
    if(i.usePressed&&G.focus){if(G.focus.type==='fixture');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else if(G.deck==='D'&&sealed(G.career)&&!G.career.nextTask()){audio.play('refuse');say(null,L('sv_sealed'),4);}else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}

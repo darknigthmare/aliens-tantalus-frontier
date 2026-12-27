@@ -1,13 +1,13 @@
 // V225 — The map follows the walker. Tiles are asked for before they are needed, read and built a few milliseconds a frame, and let go far behind.
 //  const stream=createEarthStream(zone,{loader}); zone.stream=stream;
 //  stream.step(eye,dt)      eye {x,z}, called every frame by the walk; asks, builds, drops
-//  stream.ahead(x,z,dx,dz)  metres of loaded ground in that direction, 60 at most: whoever moves slows down before it runs out
+//  stream.ahead(x,z,dx,dz)  metres of loaded ground in that direction, 90 at most: whoever moves slows down before it runs out
 //  stream.silent            true while the tiles wanted do not arrive (no link); it tries again by itself
 import {vectorSteps,terrarium,column,row} from './tiles.mjs';
 import {measure,heightSteps} from './measured.mjs';
 import {ZOOM,FAR_ZOOM,LAYERS,tileSteps} from './sources.mjs';
 import {SECTOR} from './zone.mjs';
-export const REACH=2150,LEAVE=3300,LOOK=60,DRESSED=560;
+export const REACH=2150,LEAVE=3300,LOOK=90,DRESSED=560;
 const KEEP_WIDE=52000;
 export function createEarthStream(zone,{loader=zone.raw.loader,reach=REACH,leave=LEAVE,parallel=4}={}){
  const {raw,jobs,spot}=zone,p=raw.projection,state=new Map(),stats={asked:0,failed:0,built:0,dropped:0};let busy=0,silent=false,wait=0,clock=0,px=null,pz=0,vx=0,vz=0,closed=false,sinceTrim=0;
