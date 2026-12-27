@@ -2839,6 +2839,11 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/colony-yard.mjs",
   "src/spee/game/settlement.mjs",
   "src/spee/rendering/settlement-view.mjs",
+  "docs/spee/SPEE_USCM_V217_VEHICULES.md",
+  "scripts/verify-spee-vehicles-v217.mjs",
+  "src/spee/game/vehicles.mjs",
+  "src/spee/rendering/ride-bay.mjs",
+  "src/spee/rendering/vehicle-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

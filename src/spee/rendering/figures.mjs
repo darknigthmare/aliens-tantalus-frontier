@@ -253,7 +253,7 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
   if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
-  else if(sit)t=v(7,s*.15,py+.13,.34);
+  else if(sit)t=sit.length?v(7,s*.17,py+sit[0],sit[1]):v(7,s*.15,py+.13,.34);
   else if(float)t=v(7,s*.38,r.y-.28,.26);
   else if(h.outfit==='joe'&&h.aim>.3)t=v(7,s*.12,r.y-.06,.47);
   else t=v(7,s*(.225+.02*(1-m)),r.y-.5+run*.2*m+Math.abs(sw)*.03*m,.055+sw*(.13+run*.17)*m+run*.12*m);

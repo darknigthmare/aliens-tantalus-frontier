@@ -9,6 +9,7 @@ import {WORLDS} from './catalog.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
 import {warFixtures,warFacts,workWar} from './war-table.mjs';
+import {RIDE_IDS} from './vehicles.mjs';
 export {FITTED,fittedBoxes} from './aboard-plan.mjs';
 const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
@@ -63,6 +64,7 @@ export function fixtures(deck,career,desk=null,craft=null){
   put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
   put('sortie','lever',front(on('console','C',2),0,1.38,0),.3,1.2,['sortie']);
   put('eva','lever',front(on('console','C',3),0,1.38,0),.3,1.2,['eva']);
+  RIDE_IDS.forEach((id,i)=>put('ride:'+id,'ridekey',front(on('ridepost','C'),(i-1)*.54,1.36,.12),.2,.45,['ride',id]));put('ridefuel','ridehose',front(on('ridepump','C'),0,1.02,.3),.34,1.9,['ridefuel']);put('ridefix','ridearc',front(on('ridetorch','C'),0,.98,.26),.34,2.4,['ridefix']);
   const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
@@ -70,7 +72,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews']);
+const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -111,6 +113,8 @@ export function factsOf(career,fx){
   case'traffic':{const n=(fx.contacts??[]).filter(c=>!c.known).length;return {state:n?'ready':'known',count:n,can:n>0};}
   case'eva':{const why=career.evaWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'sortie':{const why=career.sortieWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
+  case'ride':{const q=career.motorPool(),u=q.units[id],why=s.op?'vh_down':null;return {state:q.pick===id?'on':'off',unit:u,can:q.pick!==id&&!why,why};}
+  case'ridefuel':case'ridefix':{const q=career.motorPool(),u=q.units[q.pick],cost=what==='ridefuel'?u.fill:u.fix,why=s.op?'vh_down':!cost?null:s.wallet.req<cost?'funds':null;return {state:cost?'open':'sound',id:q.pick,unit:u,cost,can:Boolean(cost)&&!why,why};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
   case'post':return {state:'post',can:career.canVisitPost(id)};
  }throw Error('Unknown fixture');
@@ -120,6 +124,7 @@ export function workFixture(career,fx){
  const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};
  switch(what){
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
+  case'ride':return {...career.pickRide(id),did:'taken',ride:id};case'ridefuel':return {...career.serviceRide('fuel'),did:'fuelled'};case'ridefix':return {...career.serviceRide('fix'),did:'repaired'};
   case'ammo':return {...career.resupply(),did:'supplied'};
   case'turret':return {...career.buyTurret(),did:'taken'};
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
