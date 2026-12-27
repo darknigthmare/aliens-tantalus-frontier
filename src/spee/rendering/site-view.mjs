@@ -165,6 +165,8 @@ function buildSky(T,s,seed){
  const o=new T.Mesh(new T.SphereGeometry(420,32,20),m);o.frustumCulled=false;o.renderOrder=-10;return o;
 }
 // One mesh per material: a town of forty buildings stays a few hundred draws.
+// What a place built for itself goes with it: instance buffers, bone textures, simple shapes. Loaded models stay, they serve again.
+export const release=root=>root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton?.dispose();if(o.geometry&&o.geometry.type!=='BufferGeometry')o.geometry.dispose();});
 export function fuse(T,g){
  g.updateMatrixWorld(true);const by=new Map(),inv=g.matrixWorld.clone().invert(),mx=new T.Matrix4(),nm=new T.Matrix3(),v=new T.Vector3();
  g.traverse(o=>{if(!o.isMesh)return;const k=by.get(o.material)??{p:[],n:[],u:[]};by.set(o.material,k);mx.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(mx);const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry,P=q.attributes.position,N=q.attributes.normal,U=q.attributes.uv;
@@ -330,6 +332,6 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    if(this.air.sky&&site.indoor)this.air.sky.open=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
    if(weather){const inside=site.indoor&&!site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2);weather.visible=!inside;const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
   },
-  dispose(){scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
+  dispose(){release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
  };
 }
