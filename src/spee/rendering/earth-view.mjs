@@ -3,6 +3,7 @@
 import {mat,buildDropship} from './figures.mjs';
 import {machineReady,buildMany} from './machine-models.mjs';
 import {enhance,shared} from './surface-maps.mjs';
+import {createLifeView} from './earth-life.mjs';
 import {opticalDepth} from './atmosphere.mjs';
 import {buildSky,environmentFor,flake} from './site-view.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
@@ -27,7 +28,7 @@ const areaOf=r=>{let s=0;for(let i=0,j=r.length-1;i<r.length;j=i++)s+=r[j][0]*r[
 function inset(r,d){const n=r.length,out=r.map((p,i)=>{const a=r[(i+n-1)%n],b=r[(i+1)%n],e=[p[0]-a[0],p[1]-a[1]],f=[b[0]-p[0],b[1]-p[1]],E=Math.hypot(...e)||1,F=Math.hypot(...f)||1,u=[-e[1]/E,e[0]/E],v=[-f[1]/F,f[0]/F],k=1+u[0]*v[0]+u[1]*v[1];if(k<.25)return null;return [p[0]+(u[0]+v[0])/k*d,p[1]+(u[1]+v[1])/k*d];});if(out.includes(null))return null;const A=areaOf(r),B=areaOf(out);return B>A*.3&&B<A&&out.every((p,i)=>{const q=out[(i+1)%n],s=r[i],t=r[(i+1)%n];return (q[0]-p[0])*(t[0]-s[0])+(q[1]-p[1])*(t[1]-s[1])>0;})?out:null;}
 const corners=r=>r.filter((p,i)=>{const a=r[(i+r.length-1)%r.length],b=r[(i+1)%r.length],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return Math.abs((p[0]-a[0])*(b[1]-a[1])-(p[1]-a[1])*(b[0]-a[0]))/L>.45;});
 
-export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0}={}){
+export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,life=null}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},S=skyFor(sunNow,weather),bloc=BLOCS[zone.bloc??'none'],small=quality<.5,size=quality>.8?1024:quality>.5?768:384,lens={near:camera.near,far:camera.far};
  scene.add(root);camera.near=.09;camera.far=24000;camera.updateProjectionMatrix();
  const col=(hex,k=1)=>{const c=new T.Color(hex);return [c.r*k,c.g*k,c.b*k];},put=(o,cast=true)=>{if(o){o.castShadow=cast;root.add(o);}return o;};
@@ -177,12 +178,13 @@ diffuseColor.rgb*=mix(1.,(.68+.56*big)*(1.-.42*run),k*(1.-gl*.6));diffuseColor.r
  const pool=Array.from({length:!lampOn?0:quality>.8?6:quality>.5?4:2},()=>{const l=new T.PointLight(0xffd9a4,0,26,1.5);root.add(l);return l;});
  let rain=null;if(S.rain){const n=Math.round(2600*quality*S.rain),q=new Float32Array(n*6),r=rng('w');for(let i=0;i<n;i++){const x=(r()-.5)*50,y=r()*22,z=(r()-.5)*50;q.set([x,y,z,x+.05,y-.55,z+.03],i*6);}const g=keep(new T.BufferGeometry());g.setAttribute('position',new T.BufferAttribute(q,3));rain=new T.LineSegments(g,keep(new T.LineBasicMaterial({color:0x9fb4c2,transparent:true,opacity:.32})));rain.frustumCulled=false;root.add(rain);}
  const low=new T.Color(S.low),top=new T.Color(S.top),thin=S.rain?.32:weather==='grey'?.12:.055;let time=0;
+ const alive=life&&createLifeView(T,scene,life,{quality,bloc:BLOCS[zone.bloc??'none'].colour,renderer,ambient:S});
  return {root,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
   air:{colour:low.clone().multiplyScalar(.32),density:S.rain?.012:S.night?.0035:.0014,maxD:60,lights:pool,sun,sunPower:S.night?.45:.22,floorY:0,sky:{open:true,dir:new T.Vector3(...S.dir).normalize(),colour:new T.Color(S.sun).multiplyScalar(sunNow.elevation<25&&!S.night?.8:2.6),far:low.clone().multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(top.toArray(),low.toArray())).multiplyScalar(thin),power:S.power*.1}},
   reflect(){},
   update(dt,eye){time+=dt;shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
    if(pool.length){const near=zone.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x+Math.sin(q.l.yaw)*1.1,q.l.y-.3,q.l.z+Math.cos(q.l.yaw)*1.1);p.intensity=62*Math.max(0,1-Math.sqrt(q.d)/60)*(q.l.flicker&&Math.sin(time*21+i)+Math.sin(time*7.1)<.2?.15:1);});}
-   if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);},
-  dispose(){scene.remove(root);for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
+   if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);alive?.update(dt,eye);},
+  dispose(){alive?.dispose();scene.remove(root);for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
  };
 }

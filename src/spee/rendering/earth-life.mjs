@@ -1,0 +1,8 @@
+// V225 — Draws what life.mjs moves: vehicles, trains, boats, craft in the sky, people in the distance.
+import {createVehicleView,signalGeo} from './earth-vehicles.mjs';
+export function createLifeView(T,scene,life,{quality=1,bloc='#8a8f8a'}={}){
+ const root=new T.Group();root.name='earth-life';scene.add(root);const c=new T.Color(bloc),cars=createVehicleView(T,root,{count:life.cars.cars.length+30,bloc:[c.r,c.g,c.b],shadow:quality>.5});let time=0;
+ const POSTS=40,pg=signalGeo().done(T),lamp=new T.InstancedBufferAttribute(new Float32Array(POSTS*4),4);pg.setAttribute('aPaint',new T.InstancedBufferAttribute(new Float32Array(POSTS*3).fill(1),3));pg.setAttribute('aLamp',lamp);const posts=new T.InstancedMesh(pg,cars.material,POSTS);posts.frustumCulled=false;posts.castShadow=quality>.7;posts.count=0;root.add(posts);let shown=[],next=0;const M=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),one=new T.Vector3(1,1,1),up=new T.Vector3(0,1,0);
+ const signals=(t,eye)=>{if(t>next){next=t+.7;shown=life.streets.posts().map(o=>({o,d:(o.x-eye.x)**2+(o.z-eye.z)**2})).filter(v=>v.d<4e4).sort((a,b)=>a.d-b.d).slice(0,POSTS).map(v=>v.o);shown.forEach((o,i)=>posts.setMatrixAt(i,M.compose(p.set(o.x,o.y??=life.ground(o.x,o.z),o.z),q.setFromAxisAngle(up,o.yaw),one)));posts.count=shown.length;posts.instanceMatrix.needsUpdate=true;}shown.forEach((o,i)=>{const l=life.cars.light(o.box,o.u);lamp.setXYZW(i,l==='stop'?1:0,l==='amber'?1:0,l==='go'?1:0,0);});lamp.needsUpdate=true;};
+ return{root,update(dt,eye){time+=dt;cars.update(time,life.cars.cars,{night:life.night,eye});signals(time,eye);},dispose(){pg.dispose();posts.dispose();cars.dispose();scene.remove(root);}};
+}

@@ -482,12 +482,15 @@ async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date
   const [{loadEarth,ATTRIBUTION},{buildZone,BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView}]=await Promise.all([import('../../src/spee/earth/sources.mjs'),import('../../src/spee/earth/zone.mjs'),import('../../src/spee/earth/walk.mjs'),import('../../src/spee/earth/sun.mjs'),import('../../src/spee/rendering/earth-view.mjs')]);
   const raw=await loadEarth({lat,lon},{onStep:k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60)}),zone=buildZone(raw,{name,bloc,most:[2600,5000,7000][opt.quality]});
   if(G.mode!==from){G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
-  const sun=sunAt(lat,lon,date);await cut(()=>{clearView();G.mode='earth';G.post=null;const w=createEarthWalk(zone,{people:[8,13,18][opt.quality],label:()=>L('eg_lever')});G.walker=w;G.earth={zone,sun,bloc:BLOCS[zone.bloc??'none'],back,credit:ATTRIBUTION,limit:0};
-   const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[opt.quality],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw});G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[opt.quality],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
+  const sun=sunAt(lat,lon,date);await cut(()=>{clearView();G.mode='earth';G.post=null;const sky=weather??weatherAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][opt.quality],label:()=>L('eg_lever'),life:{traffic:[14,26,38][opt.quality],hour:sun.hour,elevation:sun.elevation,weather:sky}});G.walker=w;G.earth={zone,sun,bloc:BLOCS[zone.bloc??'none'],back,credit:ATTRIBUTION,limit:0};
+   const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[opt.quality],renderer,sun,weather:sky,craftYaw:w.yaw,life:w.life});G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[opt.quality],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
    look.yaw=w.player.yaw;look.pitch=0;audio.ambience('wind');hide();say(null,[name,tr(G.earth.bloc)].filter(Boolean).join(' — '),5);});
   return {ok:true,zone};
  }catch(e){if(e?.name!=='EarthOffline')console.error(e);audio.play('refuse');say(null,L('eg_offline'),6);return {ok:false,reason:'offline'};}finally{G.landing=false;}
 }
+// V225 — What the street does to the player: a horn first, then a knock that hurts; three knocks in a row put them down, and the guards carry them back to the craft.
+function earthLife(w){for(const e of w.life.events){if(e.type==='hit'){G.hurtAt=G.time;audio.play('hurt');audio.play('thud',e);say(null,L(w.life.body.health<45?'el_hit2':'el_hit1'),4);}
+  else if(e.type==='fall'&&!G.fadeBusy){cut(()=>{if(G.walker!==w)return;w.revive();look.yaw=w.player.yaw;look.pitch=0;say(null,L('el_carried'),6);});}}}
 const earthStreet=()=>{const p=G.walker.player,q=G.earth;if(!(q.next>G.time)){q.next=G.time+.6;q.street=q.zone.streetAt(p.x,p.z)??'';}return q.street;};
 const earthSheet=()=>{const q=G.earth,m=Math.floor(q.sun.hour%1*60);return [h('b',{},q.zone.name||tr(q.bloc)),q.street?h('div',{},q.street):null,h('small',{},`${q.zone.name?tr(q.bloc)+' · ':''}${String(Math.floor(q.sun.hour)).padStart(2,'0')}:${String(m).padStart(2,'0')}`),h('small',{cls:'osm',style:'display:block;margin-top:.8em;opacity:.85;font-size:.66em;max-width:30em;line-height:1.35'},q.credit)];};
 function enterColony(){G.post=null;
@@ -583,7 +586,7 @@ function drawTracker(){
 const v3=new T.Vector3();
 function updateHud(){
  if(!hud.classList.contains('on'))return;const f=G.mode==='field',op=G.op;
- const fly=G.mode==='orbit'?G.orbit:null,walk=G.mode==='eva'?G.eva:null;$('trk').style.visibility=f||fly?'visible':'hidden';$('aim').style.display=f&&op.armed||fly?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):fly?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,fly.player.hull<30?.35+.12*Math.sin(G.time*5):0):walk?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,walk.player.suit<30?.35+.12*Math.sin(G.time*5):0):0;
+ const fly=G.mode==='orbit'?G.orbit:null,walk=G.mode==='eva'?G.eva:null;$('trk').style.visibility=f||fly?'visible':'hidden';$('aim').style.display=f&&op.armed||fly?'block':G.mode==='approach'?'block':'none';$('aim').classList.toggle('hit',G.time-G.hitAt<.12);$('hit').style.opacity=f?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,op.player.health<30?.35+.12*Math.sin(G.time*5):0):fly?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,fly.player.hull<30?.35+.12*Math.sin(G.time*5):0):walk?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,walk.player.suit<30?.35+.12*Math.sin(G.time*5):0):G.mode==='earth'&&G.walker?.life?Math.max(0,.75-(G.time-(G.hurtAt??-9))*1.6,G.walker.life.body.health<35?.3+.1*Math.sin(G.time*5):0):0;
  const s=G.say&&G.say.until>G.time&&(opt.subs||!G.say.who)?G.say:null;put('say',s?s.text+(s.who??''):'',()=>s?h('span',{},s.who?h('b',{},s.who+' : '):null,s.text):null);
  let mark=null,prompt=null,prog=0,spot=null;
  if(f){
@@ -652,6 +655,7 @@ function frame(now){
    const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play(w.player.device.act?.[0]==='salve'?'care_'+w.player.device.act[1]:'work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub');}
    if(i.usePressed&&G.focus){if(G.focus.type==='fixture');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else if(G.deck==='D'&&sealed(G.career)&&!G.career.nextTask()){audio.play('refuse');say(null,L('sv_sealed'),4);}else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}
    if(G.mode==='hub')rides.hub(dt,G.time,w,G.career);
+   if(w.life)earthLife(w);
    if(G.mode==='earth'&&w.edge>.35&&G.earth.limit<G.time){G.earth.limit=G.time+9;say(null,L('eg_limit'),4);}
    audio.tension(.02);G.view?.update(dt,{third:opt.third,shakeOn:opt.shake,fov:opt.fov,time:G.time,talking:G.talk&&G.talk.until>G.time?G.talk.id:null,marker:G.mark,deck:G.focus?.type==='lift'?G.focus.deck:null,goalDeck:G.goal?.[0]??null,goalStar:G.goal?.[3]??null,token:G.token,route:G.focus?.fx?.act[0]==='course'?G.token?G.career.fleetQuote(G.token,G.focus.fx.act[1]).systems??null:routeOf(G.focus.fx.act[1]):null});
   }
