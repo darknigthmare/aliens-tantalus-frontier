@@ -42,7 +42,17 @@ export function placeDevices(site,mission){
   if(kind!=='lever'){list.push({index,kind,x:p.x,z:p.z,yaw:a});return;}
   const n=o.options.length,row=yaw=>o.options.map(([value,fr,en],i)=>{const k=(i-(n-1)/2)*(n>2?1.05:1.2);return {index,kind,value,fr,en,x:p.x+Math.cos(yaw)*k,z:p.z-Math.sin(yaw)*k,yaw};}),flat=row(a),turned=row(a+Math.PI/2);
   list.push(...(flat.some(q=>hit(q.x,q.z))&&!turned.some(q=>hit(q.x,q.z))?turned:flat));});
+ if(mission.zeroG&&mission.kind!=='training'){const g=gravityBreaker(site,list,hit);if(g)list.push(g);}
  return list;
+}
+// V206 — A wreck keeps one breaker for its deck plates: against a wall, out of the way, facing open floor.
+export const GRAVITY_SECONDS=1.6;
+function gravityBreaker(site,list,hit){
+ const used=site.points.filter(Boolean),far=(x,z,k,o)=>o.every(q=>Math.hypot(q.x-x,q.z-z)>k);
+ for(const rm of [...site.rooms].sort((a,b)=>Math.hypot(a.x-site.spawn.x,a.z-site.spawn.z)-Math.hypot(b.x-site.spawn.x,b.z-site.spawn.z)).slice(1))for(const w of [4.1,3.6,3.1])for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2])for(const s of [2.6,-2.6,1.8,-1.8]){
+  const sx=Math.sin(a),cz=Math.cos(a),x=rm.x-sx*w+cz*s,z=rm.z-cz*w-sx*s;if(hit(x,z)||[.7,1.2,1.7].some(k=>hit(x+sx*k,z+cz*k))||!far(x,z,2.2,site.doors)||!far(x,z,2.6,[...used,...list,site.spawn,site.exit]))continue;
+  return {index:'gravity',kind:'breaker',gravity:true,x,z,yaw:a};}
+ return null;
 }
 export const deviceBoxes=(list,x,z)=>list.filter(q=>Math.abs(q.x-x)<2&&Math.abs(q.z-z)<2).map(q=>({min:[q.x-.24,-20,q.z-.24],max:[q.x+.24,30,q.z+.24]}));
 export function aimedDevice(list,index,p){

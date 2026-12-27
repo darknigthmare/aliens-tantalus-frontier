@@ -2781,6 +2781,8 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "docs/spee/SPEE_USCM_V205_FIN_A_PIED.md",
   "scripts/verify-spee-epilogue-v205.mjs",
   "src/spee/game/epilogue.mjs",
+  "docs/spee/SPEE_USCM_V206_GRAVITE.md",
+  "scripts/verify-spee-gravity-v206.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
