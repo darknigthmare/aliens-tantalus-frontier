@@ -30,7 +30,7 @@ export function createHouses(zone,{solids,dark=false,live:most=LIVE,reach=REACH,
    for(const h of live){const d=h.door,was=d.k>.5;if(d.free>0&&(d.free-=dt)<=0&&!d.want&&h.plan.swing.how==='code')d.lock=true;
     if(d.shut>0&&d.want&&!this.stuck(h)&&(d.shut-=dt)<=0){d.want=0;heard={sound:'eh_shut',at:{x:h.plan.world(0,0)[0],z:h.plan.world(0,0)[1],y:h.plan.base+1}};}
     if(d.want<d.k&&this.stuck(h))continue;d.k+=Math.sign(d.want-d.k)*Math.min(Math.abs(d.want-d.k),dt/.85);if(was!==d.k>.5)walls(h);if(d.k===0&&d.want===0&&h.plan.swing.how==='code'&&!(d.free>0))d.lock=true;}
-   if((wait-=dt)>0)return heard;wait=.3;
+   if((wait-=dt)>0||!zone.buildingsNear)return heard;wait=.3;
    if(seen!==zone.version){seen=zone.version;for(const h of [...live])if(!zone.buildingsNear(h.b.x,h.b.z,2).includes(h.b))close(h);}
    for(const h of [...live])if(away(h,player)>leave&&!this.bodies.some(p=>within(h,p)))close(h);
    // One new house a turn, the nearest first; a far one gives its place up when nobody is in it.

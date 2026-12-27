@@ -119,19 +119,24 @@ function layHouse(zone,b,deep){
  for(const room of rooms){const A=Math.abs(area(room.poly));let n=0;const most=Math.min(LIFE[room.kind].length,2+Math.floor(A/5));for(const [k,w,d,h] of LIFE[room.kind]){if(n>=most)break;if(h<room.y1-room.y0-.1&&put(room,k,w,d,h))n++;}const c=middle(room.poly);room.lamp=[c[0],Math.min(room.y1-.32,room.y0+2.75),c[1]];}
  const plan={id:b.id,b,f,ring,poly,edges,base,rise,two,street,flight,ceil,rooms,partitions,openings,main,door:{e,t:mt,half},stairs,items,use,seed:b.seed,world,loc,bay:e};
  // Someone of ordinary build must reach every room: what stands in the way is taken out again.
- for(;;){const miss=lost(plan);if(!miss)break;const k=items.findLastIndex(q=>q.floor===miss.floor);if(k<0)return null;items.splice(k,1);}
+ const out=[];for(;;){const miss=lost(plan);if(!miss)break;const k=items.findLastIndex(q=>q.floor===miss.floor);if(k<0)return null;out.push(...items.splice(k,1));}
+ // Most of it was innocent: put back whatever leaves the way free.
+ const some=out.reverse().slice(1);items.push(...some);if(some.length&&lost(plan)){items.length-=some.length;for(const q of some){items.push(q);if(lost(plan))items.pop();}}
  plan.controls=controls(plan);return plan;
 }
 // Rooms that cannot be walked to; null when all can.
+const MASK=new WeakMap();
 export function reachable(plan){
  const S=.18,R=.37,b=bounds(plan.poly),w=Math.ceil((b.x1-b.x0)/S)+1,h=Math.ceil((b.y1-b.y0)/S)+1,at=k=>[b.x0+k%w*S,b.y0+Math.floor(k/w)*S];
+ // The outline does not change while furniture is tried: asked once.
+ let inside=MASK.get(plan.poly);if(!inside){inside=new Uint8Array(w*h);for(let k=0;k<w*h;k++)if(!contains(plan.poly,...at(k)))inside[k]=1;MASK.set(plan.poly,inside);}
  const back=[0,1].map(f=>{const g=new Int32Array(w*h).fill(-3);// -3 shut or not visited, otherwise the cell one came from
-  const shut=new Uint8Array(w*h);for(let k=0;k<w*h;k++)if(!contains(plan.poly,...at(k)))shut[k]=1;
+  const shut=inside.slice();
   const y=plan.base+(f?plan.rise:0);for(const s of solidsOf(plan,true,f)){if(s.y0>y+1.7||s.y1<y+.15)continue;const i0=Math.max(0,Math.floor((Math.min(s.ax,s.bx)-R-b.x0)/S)),i1=Math.min(w-1,Math.ceil((Math.max(s.ax,s.bx)+R-b.x0)/S)),j0=Math.max(0,Math.floor((Math.min(s.az,s.bz)-R-b.y0)/S)),j1=Math.min(h-1,Math.ceil((Math.max(s.az,s.bz)+R-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(!shut[k]&&segmentDistance(b.x0+i*S,b.y0+j*S,[s.ax,s.az],[s.bx,s.bz])<R)shut[k]=1;}}
   if(f&&!plan.stairs)return g;const [x,z]=f?[plan.stairs.high.x,plan.stairs.high.z]:plan.world(0,.6);let start=-1,d=.8;for(let k=0;k<w*h;k++)if(!shut[k]){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;start=k;}}
   if(start<0)return g;g[start]=-1;const q=[start];for(let n=0;n<q.length;n++){const k=q[n],i=k%w;for(const [m,ok] of [[k+1,i<w-1],[k-1,i>0],[k+w,k+w<w*h],[k-w,k>=w]])if(ok&&!shut[m]&&g[m]===-3){g[m]=k;q.push(m);}}return g;});
  const nearest=(f,x,z)=>{let c=-1,d=1e9;const g=back[f];for(let k=0;k<g.length;k++)if(g[k]>-3){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;c=k;}}return [c,d];};
- return {has:(f,x,z,r=.5)=>nearest(f,x,z)[1]<r,path(f,x,z){let [c]=nearest(f,x,z);const out=[];while(c>=0){out.unshift(at(c));c=back[f][c];}return out;}};
+ return {has(f,x,z,r=.5){const g=back[f],i0=Math.max(0,Math.floor((x-r-b.x0)/S)),i1=Math.min(w-1,Math.ceil((x+r-b.x0)/S)),j0=Math.max(0,Math.floor((z-r-b.y0)/S)),j1=Math.min(h-1,Math.ceil((z+r-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)if(g[j*w+i]>-3&&Math.hypot(b.x0+i*S-x,b.y0+j*S-z)<r)return true;return false;},path(f,x,z){let [c]=nearest(f,x,z);const out=[];while(c>=0){out.unshift(at(c));c=back[f][c];}return out;}};
 }
 function lost(plan){const r=reachable(plan);if(plan.stairs&&!r.has(0,plan.stairs.low.x,plan.stairs.low.z))return {floor:0};for(const q of plan.rooms){const c=[q.lamp[0],q.lamp[2]];let any=false;for(let k=0;k<12&&!any;k++){const a=k*.52,x=c[0]+Math.cos(a)*(k%3)*.5,z=c[1]+Math.sin(a)*(k%3)*.5;any=contains(q.poly,x,z)&&r.has(q.floor,x,z,.45);}if(!any)return q;}return null;}
 // Walls as the walk wants them. `open`: the leaf is out of the way. Outside faces, inside faces, partitions, stair sides, furniture.
