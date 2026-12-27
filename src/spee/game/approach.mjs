@@ -1,9 +1,10 @@
 // V192 — Piloted approaches: atmospheric descent with the UD-4L, or docking on a hull. Offsets in metres from the target axis.
 import {rng} from './site.mjs';
-export function createApproach({mode='descent',seed=2179,wind=.4}={}){
+export function createApproach({mode='descent',seed=2179,wind=.4,drift=null}={}){
  if(!['descent','dock'].includes(mode))throw Error('Invalid approach');
  const r=rng('approach'+mode+seed),phase=r()*6,start=mode==='descent'?1400:320;
  const s={mode,range:start,start,speed:mode==='descent'?62:16,x:(r()-.5)*160*(mode==='dock'?.25:1),y:mode==='dock'?(r()-.5)*24:0,vx:0,vy:0,time:0,heat:0,done:false,result:null,auto:false};
+ if(Number.isFinite(drift)&&mode==='descent')s.x=Math.max(-1,Math.min(1,drift))*130;
  return {state:s,setAuto(on=true){s.auto=on;},
   step(dt,{side=0,up=0,brake=0}={}){
    if(s.done)return s;if(!Number.isFinite(dt)||dt<=0||dt>.1)throw Error('Invalid approach step');s.time+=dt;

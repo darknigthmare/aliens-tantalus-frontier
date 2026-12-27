@@ -181,7 +181,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    for(const id of new Set(r.fixed??[]))if(can.includes(id)){const was=ship[id];ship={...ship,[id]:Math.min(100,was+EVA_GAIN)};out.mended[id]=[Math.round(was),Math.round(ship[id])];out.xp+=15;}
    xp+=out.xp;if(Object.keys(out.mended).length)note('Coque réparée en scaphandre','Hull mended in a suit');if(r.how==='lost')note('Un scaphandre ramené au filin, sans connaissance','A suit reeled in on its line, unconscious');advance(r.how==='lost'?1:.25);return out;
   },
-  sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
+  // An order in force on the ground of this world: the craft may go down with it, straight from orbit.
+  sortieGround(){const m=active?find(active):null;return Boolean(m&&m.worldId===location&&!m.homageSite&&!m.archiveIsolated&&!['ship','station'].includes(m.env)&&(typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky)!=='space');},
+  sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,ground:career.sortieGround(),fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
   settleSortie(r){
    if(career.sortieWhy()||r?.worldId!==location)return {ok:false,reason:'invalid'};
    const known=new Map(orbitContacts(location,career.sortieOptions()).map(c=>[c.id,c])),fresh=(l,kind)=>[...new Set(l??[])].filter(id=>{const c=known.get(id);return c?.kind===kind&&!c.done;}),out={ok:true,req:0,xp:0,goods:{},credits:0,mission:null,ended:null};
@@ -252,8 +254,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(!city||(flags.council??-9)+3>day)return {ok:false,reason:'busy'};if(action==='fair_shares'&&!pay(60,'credits'))return {ok:false,reason:'funds'};
    if(action==='enforce_quota')spent.credits-=150;const r=population.mediateLaborGrievance(action);flags.council=day;city.morale=Math.max(0,Math.min(100,city.morale+(action==='enforce_quota'?-8:action==='fair_shares'?5:2)));conduct=Math.max(0,Math.min(100,conduct+(action==='enforce_quota'?-3:1)));return {ok:true,...r};
   },
-  market(){return market(location,day,standing,profile.seed);},
-  trade(good,units){const m=market(location,day,standing,profile.seed),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
+  market({quay=false}={}){return market(location,day,standing,profile.seed,quay);},
+  trade(good,units,{quay=false}={}){const m=market(location,day,standing,profile.seed,quay),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
    if(units>0){if(Object.values(cargo).reduce((a,b)=>a+b,0)+units>HOLD_UNITS)return {ok:false,reason:'hold'};if(!pay(g.buy*units,'credits'))return {ok:false,reason:'funds'};cargo[good]+=units;}else{if(cargo[good]<-units)return {ok:false,reason:'none'};cargo[good]+=units;spent.credits+=g.sell*units;}return {ok:true};},
   answerEncounter(k){
    if(!meeting||meeting.accepted)return {ok:false};const e=encounterById(meeting.id),key=profile.seed+':'+day;if(!e.options.some(q=>q[0]===k))return {ok:false};

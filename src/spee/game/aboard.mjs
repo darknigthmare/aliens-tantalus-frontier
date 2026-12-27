@@ -35,7 +35,7 @@ export function createDesk(){
 }
 const on=(kind,deck,n=0)=>FITTED[deck].filter(q=>q.kind===kind)[n];
 const front=(q,dx,y,out)=>({x:q.x+Math.cos(q.yaw)*dx+Math.sin(q.yaw)*out,y,z:q.z-Math.sin(q.yaw)*dx+Math.cos(q.yaw)*out,yaw:q.yaw});
-export function fixtures(deck,career,desk=null){
+export function fixtures(deck,career,desk=null,craft=null){
  const s=career.state,list=[],put=(id,kind,at,r,hold,act,more={})=>list.push({id,kind,...at,r,hold,act,...more});
  if(deck==='A')for(const id of Object.keys(WORLDS))put('star:'+id,'star',{...starAt(id),yaw:0},.07,1.1,['course',id],{reach:3.4});
  if(deck==='A')Object.keys(FLEET).forEach((id,i)=>put('ship:'+id,'ship',front(on('shiprack','A'),(i%3-1)*.74,i<3?1.5:.95,.2),.26,FLEET[id].yard&&!career.fleet().ships.some(q=>q.id===id)?1.4:0,['ship',id]));
@@ -44,6 +44,13 @@ export function fixtures(deck,career,desk=null){
  if(deck==='A'&&desk){const t=on('theatre','A'),n=on('incident','A'),p=on('posts','A');COLONY_ORDERS.forEach((k,i)=>put('colony:'+k,'pull',front(t,(i-2)*.57,1.06,.2),.17,.9,['colony',k],{desk}));put('colony:next','button',front(t,0,.62,.2),.15,0,['nextColony'],{desk});
   INCIDENT_ANSWERS.forEach((k,i)=>put('incident:'+k,'pull',front(n,(i-1)*.57,1.06,.2),.17,.9,['incident',k]));put('garrison','pull',front(p,0,1.06,.2),.17,.9,['garrison'],{desk});put('garrison:next','button',front(p,0,.62,.2),.15,0,['nextBase'],{desk});}
  if(deck==='A'&&desk){const t=on('citytable','A'),n=on('citydesk','A');list.push({id:'plot:0:0',kind:'plot',x:t.x,y:PLOT.y,z:t.z,yaw:0,ox:t.x,oz:t.z,at:{x:0,z:0},r:.3,hold:.8,act:['plot'],reach:3.4,desk});CITY_PULLS.forEach((k,i)=>put('town:'+k,'pull',front(n,(i-2.5)*.54,1.06,.2),.17,k==='day'||k==='visit'?.9:.25,['town',k],{desk,reach:3.9}));}
+ if(deck==='P'){
+  // The berth works on the craft itself: what the hand opens fills the tank that will fly.
+  put('undock','lever',front(on('console','P'),0,1.38,0),.3,1.2,['undock']);put('traffic','pull',front(on('traffic','P'),0,1.06,.2),.17,.9,['traffic'],{contacts:craft?.contacts});
+  put('tank','wheel',front(on('valve','P'),0,1.12,0),.3,1.8,['tank'],{craft:craft?.player});put('patch','breaker',front(on('cabinet','P'),0,1.32,0),.32,1.5,['patch'],{craft:craft?.player});
+  Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('stall','P',i>>1),(i%2-.5)*1.12+s*.23,.8,.45),.12,.45,[way,k],{quay:true});});
+  for(let i=0;i<FOLDERS;i++)put('order:'+i,'folder',front(on('orders','P'),(i%2-.5)*.94,1.66-Math.floor(i/2)*.3,.2),.2,.6,['order',i],{desk});put('desk:page','button',front(on('orders','P'),.47,.74,.2),.14,0,['desk','page'],{desk});
+ }
  if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
@@ -79,12 +86,15 @@ export function factsOf(career,fx){
   case'nextColony':case'nextBase':return {state:'turn',can:true};
   case'incident':{const i=career.incidents.state.active;return {state:i?'call':'quiet',incident:i,can:Boolean(i),why:i?null:'quiet'};}
   case'garrison':{const p=fx.desk.base(career),why=p.owner!=='uscm'?'theirs':p.garrison>=GARRISON_MAX?'full':s.wallet.req<GARRISON_COST?'funds':null;return {state:why??'ready',base:p,cost:GARRISON_COST,can:!why,why};}
-  case'load':case'unload':{const m=career.market(),g=m.goods[id],have=s.cargo[id]??0,n=what==='load'?Math.min(PALLET,HOLD_UNITS-s.hold,Math.floor(s.wallet.credits/g.buy)):Math.min(PALLET,have),why=m.embargo?'embargo':n>0?null:what==='unload'?'none':s.hold>=HOLD_UNITS?'full':'funds';return {state:why??'ready',have,units:Math.max(0,n),price:what==='load'?g.buy:g.sell,can:!why,why};}
+  case'load':case'unload':{const m=career.market({quay:fx.quay}),g=m.goods[id],have=s.cargo[id]??0,n=what==='load'?Math.min(PALLET,HOLD_UNITS-s.hold,Math.floor(s.wallet.credits/g.buy)):Math.min(PALLET,have),why=m.embargo?'embargo':n>0?null:what==='unload'?'none':s.hold>=HOLD_UNITS?'full':'funds';return {state:why??'ready',have,units:Math.max(0,n),price:what==='load'?g.buy:g.sell,can:!why,why};}
   case'plot':{const q=fx.desk.plot(career,fx.at),v=q.view,why0=v?null:'c_none';if(!v)return {state:'none',can:false,why:why0};
    if(q.on){const cost=Math.round(getStructureProfile(q.on.profileId).costCredits*.25),hurt=v.damaged.includes(q.on.instanceId);if(q.crane&&hurt){const ok=s.wallet.credits>=cost;return {...q,state:'mend',cost,can:ok,why:ok?null:'c_funds'};}return q.crane?{...q,state:'built',done:v.progress[q.on.instanceId],can:false}:{...q,state:'raze',can:true};}
    if(!q.crane)return {...q,state:'bare',can:false};
    const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),why=p.tier>v.grid.tier?'c_rank':clash?'c_clash':s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
   case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
+  case'undock':return {state:'ready',can:true};
+  case'tank':case'patch':{const v=fx.craft?.[what==='tank'?'fuel':'hull']??100;return {state:v>99.5?what==='tank'?'full':'sound':'open',value:Math.floor(v),can:v<=99.5};}
+  case'traffic':{const n=(fx.contacts??[]).filter(c=>!c.known).length;return {state:n?'ready':'known',count:n,can:n>0};}
   case'eva':{const why=career.evaWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'sortie':{const why=career.sortieWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
@@ -99,6 +109,9 @@ export function workFixture(career,fx){
   case'ammo':return {...career.resupply(),did:'supplied'};
   case'turret':return {...career.buyTurret(),did:'taken'};
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
+  case'tank':fx.craft.fuel=100;fx.craft.heat=0;fx.craft.hot=false;return {ok:true,did:'fuelled'};
+  case'patch':fx.craft.hull=100;return {ok:true,did:'repaired'};
+  case'traffic':for(const c of fx.contacts)c.known=true;return {ok:true,did:'pulled',traffic:q.count};
   case'repair':return {...career.repairShip(id),did:'repaired'};
   case'fuel':return {...career.refuel(),did:'fuelled'};
   case'ship':return q.state==='planned'?{...career.fleetBuild(id),did:'repaired'}:{ok:true,journey:what,id};
@@ -111,7 +124,7 @@ export function workFixture(career,fx){
   case'nextBase':fx.desk.nextBase(career);return {ok:true,did:'plate'};
   case'incident':{const r=career.answerIncident(id);return {...r,did:r.mission?'order':'pulled',...(r.mission?{ok:career.accept(r.mission.id).ok}:{})};}
   case'garrison':return {...career.reinforceOutpost(q.base.id),did:'pulled'};
-  case'load':case'unload':return {...career.trade(id,what==='load'?q.units:-q.units),did:'supplied',units:q.units};
+  case'load':case'unload':return {...career.trade(id,what==='load'?q.units:-q.units,{quay:fx.quay}),did:'supplied',units:q.units};
   default:return {ok:true,journey:what,id};
  }
 }

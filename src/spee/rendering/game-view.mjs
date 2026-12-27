@@ -37,7 +37,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const bloodOf=k=>k==='joe'?'white':UNITS[k]?'red':'blood';let last='drone';
  for(const d of op?.devices??[]){if(d.gravity){d.free=true;d.state=()=>site.zeroG?'next':'done';continue;}if(d.circuit){d.free=true;d.on=()=>op.grid.circuits[d.circuit];d.state=()=>d.on()?'done':'next';d.name=()=>GRID_NAMES[d.circuit][lang()==='en'?1:0];continue;}const o=op.mission.objectives[d.index];d.label=()=>lang()==='en'?o.en:o.fr;}
  const deckView=aboard?createAboardView(T,site.deck,{...aboard,finish:wear.finish,quality}):null;if(deckView)root.add(deckView.root);
- const handles=createDevicesView(T,site,{devices:op?.devices??aboard?.devices??[],lang,liftDeck:site.deck??null});root.add(handles.root);let work=0,touch=0;
+ const handles=createDevicesView(T,site,{devices:op?.devices??aboard?.devices??[],lang,liftDeck:site.deck==='P'?null:site.deck??null});root.add(handles.root);let work=0,touch=0;
  // The weapon in hand, with the marine's own forearms.
  const mySex=profile.body==='f'?'female':'male',held=new T.Group();camera.add(held);
  const reachArm=new T.Group();reachArm.rotation.y=Math.PI;reachArm.visible=false;camera.add(reachArm);let armReady=false,offHand=null;

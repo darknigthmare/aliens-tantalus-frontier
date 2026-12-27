@@ -2805,6 +2805,13 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-eva-v214.mjs",
   "src/spee/game/eva.mjs",
   "src/spee/rendering/eva-view.mjs",
+  "docs/spee/SPEE_USCM_V215_PORT.md",
+  "docs/spee/SPEE_USCM_V216_DESCENTE.md",
+  "scripts/verify-spee-entry-v216.mjs",
+  "scripts/verify-spee-port-v215.mjs",
+  "src/spee/game/entry.mjs",
+  "src/spee/game/port.mjs",
+  "src/spee/rendering/entry-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

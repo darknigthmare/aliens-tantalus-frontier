@@ -10,6 +10,7 @@ import {opticalDepth,SCATTER} from './atmosphere.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
+ port:{wall:'#8f8c80',floor:'#4d4f4a',ceil:'#4c4d47',trim:'#b8642a',lamp:0xffe9c4,fog:0x14130f,ambient:.5,style:'ship'},
  ship:{wall:'#6b7274',floor:'#3b4042',ceil:'#383d40',trim:'#a3852f',lamp:0xd2e4ee,fog:0x07090c,ambient:.2,style:'ship'},
  station:{wall:'#8c8a7e',floor:'#46473f',ceil:'#45463f',trim:'#b0642b',lamp:0xf1ead2,fog:0x0b0c0c,ambient:.22,style:'ship'},
  colony:{wall:'#6f7a80',floor:'#3f4548',ceil:'#383e42',trim:'#b88a2c',lamp:0xcfe2f2,fog:0x080c10,ambient:.2,style:'colony'},
@@ -27,6 +28,7 @@ const SKIES={night:{top:0x05080e,low:0x2a323c,sun:0xa9bfdc,power:.9,stars:1,grou
 const DEEP={top:0x2f7f86,low:0x0b2c33,sun:0x9fe6dc,power:1.5,stars:.0,disc:0,ground:0x4d5a50,rain:0,dust:0,snow:.55,ambient:0x1c5a60};
 const HAZARD_SKY={acid_rain:{rain:1,tint:0x9fc27a},cryo_squall:{snow:1.4,top:0x4e606f,low:0x9fb0ba,sun:0xe3ecf4,ground:0xaab4ba},emp_storm:{dust:.5}};
 
+const lived=site=>site.env==='vesta6'||site.env==='port';
 const canvases=new Map();
 function tex(T,key,size,draw,{srgb=true}={}){if(!canvases.has(key)){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size,rng(key));const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;canvases.set(key,t);}return canvases.get(key);}
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`;};
@@ -281,7 +283,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  }
  // The way in.
  if(site.env==='surface'&&!site.colony){const s=buildDropship();s.position.set(0,site.ground(0,-64),-64);root.add(s);}
- else if(site.indoor&&site.rooms[0].open&&site.env!=='vesta6'){const s=buildDropship();s.position.set(site.rooms[0].x,-.3,site.rooms[0].z-13.5);root.add(s);}
+ else if(site.indoor&&site.rooms[0].open&&!lived(site)){const s=buildDropship();s.position.set(site.rooms[0].x,-.3,site.rooms[0].z-13.5);root.add(s);}
  if(site.ship?.full){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);root.add(s);}
  if(site.deck==='C'){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);s.scale.setScalar(.72);s.rotation.y=Math.PI/2;root.add(s);const a=buildApc(),b=site.rooms.find(r=>r.id==='hangar2');a.position.set(b.x+1.4,0,b.z-1.6);a.rotation.y=-.5;a.scale.setScalar(.8);root.add(a);}
  if(site.landmark){const o=buildLandmark(T,site.landmark.id,fuse);o.position.set(site.landmark.x,site.landmark.y,site.landmark.z);root.add(o);}
@@ -299,14 +301,14 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  if(site.underwater)scene.fog=new T.Fog(0x0f3a41,2,46);
  // Image light and floor mirror.
  const env=renderer?environmentFor(T,renderer,site.indoor&&!site.rooms[0]?.open?'in'+pal.lamp:'out'+S.top,site.indoor&&!site.rooms[0]?.open?{lamp:pal.lamp}:{lamp:S.sun,top:S.top,low:S.low,floor:S.ground}):null;
- scene.environment=env;scene.environmentIntensity=site.env==='vesta6'?1.5:site.indoor?.55:.7;if(env)amb.intensity*=.75;
+ scene.environment=env;scene.environmentIntensity=lived(site)?1.5:site.indoor?.55:.7;if(env)amb.intensity*=.75;
  shared.caustic.value=site.underwater?2.4:0;shared.wet.value=site.underwater?0:S.rain?1:S.snow?.35:0;shared.planarOn.value=0;
  const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
  const floorMesh=root.userData.floor??null,vt=new T.Vector3(),vd=new T.Vector3();
  let time=0;const sm=new T.Matrix4(),sp=new T.Matrix4();
  return {root,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
   // Air for the volumetric pass.
-  air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(site.env==='vesta6'?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
+  air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(lived(site)?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
   rainy:Boolean(S.rain)&&!site.underwater,
   reflect(camera,hidden=[]){
    if(!mirror)return;camera.updateMatrixWorld();mcam.projectionMatrix.copy(camera.projectionMatrix);mcam.far=camera.far;vt.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(vd);mcam.position.set(vt.x,-vt.y,vt.z);mcam.up.set(0,1,0).applyQuaternion(camera.getWorldQuaternion(new T.Quaternion()));mcam.up.y*=-1;mcam.lookAt(vt.x+vd.x,-(vt.y+vd.y),vt.z+vd.z);mcam.updateMatrixWorld();mcam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
@@ -321,7 +323,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    for(const {d,leaves,lm} of doors){const o=d.open*d.open*(3-2*d.open);if(leaves)leaves[0].position.x=-o*(d.width/2-.04);if(leaves)leaves[1].position.x=o*(d.width/2-.04);lm.material=d.welded||d.mode==='crank'&&!d.jacked?mat('dl1',0x140200,{emissive:0xff3a1a,glow:2}):d.mode==='panel'&&d.open<.5?mat('dl2',0x140a00,{emissive:0xffa62a,glow:1.8}):mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8});}
    // Only the closest lamps are real lights; the others stay emissive tubes.
    const near=site.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);
-   pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x,q.l.y-.35,q.l.z);const f=q.l.flicker?(Math.sin(time*23+i)+Math.sin(time*7.3+q.l.x)>.35?1:.12):1,fade=Math.max(0,1-Math.sqrt(q.d)/34);p.intensity=(q.l.outdoor?26:site.env==='vesta6'?34:21)*f*fade*(dark?.05:1)*(off&&!q.l.outdoor?i<1?.1:0:1)*(height>4?1.7:1);p.color.set(off||alarm>0&&i%2?0xff3b22:pal.lamp);});
+   pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x,q.l.y-.35,q.l.z);const f=q.l.flicker?(Math.sin(time*23+i)+Math.sin(time*7.3+q.l.x)>.35?1:.12):1,fade=Math.max(0,1-Math.sqrt(q.d)/34);p.intensity=(q.l.outdoor?26:lived(site)?34:21)*f*fade*(dark?.05:1)*(off&&!q.l.outdoor?i<1?.1:0:1)*(height>4?1.7:1);p.color.set(off||alarm>0&&i%2?0xff3b22:pal.lamp);});
    if(skyMesh){skyMesh.position.set(eye.x,0,eye.z);skyMesh.material.uniforms.time.value=time;}
    if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x+SUN[0],SUN[1],eye.z+SUN[2]);}
    if(this.air.sky&&site.indoor)this.air.sky.open=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));

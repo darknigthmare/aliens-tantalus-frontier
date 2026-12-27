@@ -7,7 +7,7 @@ const start=(meeting=null)=>{const c=createCareer({name:'Petrel'});for(const s o
 test('every world has its own fixed contacts, apart from one another and inside the guard orbit',()=>{
  for(const w of Object.keys(WORLDS)){const a=orbitContacts(w),b=orbitContacts(w);assert.deepEqual(a,b);assert.equal(new Set(a.map(c=>c.id)).size,a.length);for(const c of a){assert.ok(Math.hypot(...c.pos)<RANGE);assert.ok(SHELLS[c.kind]);assert.ok(ACTIONS[c.kind]);}
   for(const x of a)for(const y of a)if(x!==y&&![x,y].some(q=>q.kind==='pod'))assert.ok(Math.hypot(...x.pos.map((v,i)=>v-y.pos[i]))>150,`${w} ${x.id} ${y.id}`);}
- assert.notDeepEqual(orbitContacts('OR-11')[1].pos,orbitContacts('OR-12')[1].pos);assert.throws(()=>orbitContacts('OR-99'));
+ assert.notDeepEqual(orbitContacts('OR-11').find(c=>c.id==='port').pos,orbitContacts('OR-12').find(c=>c.id==='port').pos);assert.throws(()=>orbitContacts('OR-99'));
 });
 test('assist stops the craft; without it the craft coasts, and burning costs fuel',()=>{
  const o=createOrbit({worldId:'OR-11'}),p=o.player;for(let i=0;i<60;i++)o.step(.05,{yaw:0,pitch:.5,forward:1});const v=Math.hypot(...p.vel);assert.ok(v>30);assert.ok(p.fuel<100);

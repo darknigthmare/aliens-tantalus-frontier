@@ -3,6 +3,8 @@ import * as T from 'three';
 import {createCareer,saveCareer,loadCareer,listCareers,CAREER_KEY,RANKS,ARMORY_OFFERS,TURRET_COST,FUEL_COST,buildState} from '../../src/spee/game/career.mjs';
 import {createFieldOperation,SQUAD_NAMES,SQUAD_ORDERS} from '../../src/spee/game/field-sim.mjs';
 import {createAutopilot} from '../../src/spee/game/autopilot.mjs';
+import {createEntry} from '../../src/spee/game/entry.mjs';
+import {createEntryView} from '../../src/spee/rendering/entry-view.mjs';
 import {createEva,HATCH} from '../../src/spee/game/eva.mjs';
 import {createEvaView} from '../../src/spee/rendering/eva-view.mjs';
 import {createOrbit,createVoyage} from '../../src/spee/game/orbit.mjs';
@@ -15,7 +17,8 @@ import {OUTFIT_CATALOG,FINISH_CATALOG,isUnlocked,unlockText,outfitById} from '..
 import {KIT_SLOTS,ARCHETYPES,archetypeById,composeLook,crewLook,usable} from '../../src/spee/game/marine-kit.mjs';
 import {SPECIALTIES,DECORATIONS,SHIP_SYSTEMS,repairCost,FACTIONS,standingLabel,GOODS,HOLD_UNITS,WORLD_OWNER} from '../../src/spee/game/service.mjs';
 import {weaponSpec} from '../../src/spee/core/arsenal-1to1.mjs';
-import {POST_LINES,CREW,crewLine,COLONIST_LINES,RESIDENT_LINES} from '../../src/spee/game/crew.mjs';
+import {createPortSite} from '../../src/spee/game/port.mjs';
+import {PORT_LINES,POST_LINES,CREW,crewLine,COLONIST_LINES,RESIDENT_LINES} from '../../src/spee/game/crew.mjs';
 import {tracesFor} from '../../src/spee/game/traces.mjs';
 import {GRID_NAMES,t,ENEMY_NAMES,WEAPON_NAMES,structureName,PROLOGUE,ENDINGS} from '../../src/spee/game/text.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../../src/spee/core/citybuilder-catalog.mjs';
@@ -71,14 +74,14 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.voyage=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
-async function cut(fn){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
+async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
 
 // --- Panels -----------------------------------------------------------------------------------------------------------
 function show(kind,...kids){if(kind!=='dock')closeStudio();ui.replaceChildren(...kids);ui.className='on '+kind;hud.classList.toggle('on',false);$('touch').classList.remove('on');G.panel=kind;release();queueMicrotask(()=>ui.querySelector('button.main:not(:disabled),button:not(:disabled)')?.focus());}
-function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;const play=['hub','field','colony','approach','orbit','eva'].includes(G.mode);hud.classList.toggle('on',play);$('touch').classList.toggle('on',play&&touchDevice);clearKeys();if(['hub','field','colony'].includes(G.mode))capture();}
+function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;const play=['hub','field','colony','approach','orbit','eva','entry'].includes(G.mode);hud.classList.toggle('on',play);$('touch').classList.toggle('on',play&&touchDevice);clearKeys();if(['hub','field','colony'].includes(G.mode))capture();}
 const sheet=(title,body,foot=[],w=820,onClose=hide)=>show('panel',h('section',{cls:'sheet',style:`--w:${w}px`,role:'dialog'},h('header',{},h('i',{cls:'leds','aria-hidden':'true'}),h('h2',{},title),onClose?btn(L('close'),onClose):null),h('div',{cls:'body'},body),foot.length?h('footer',{},foot):null));
 let backTo=null;
 
@@ -130,7 +133,7 @@ const clearKeys=()=>{keys.clear();pressed.clear();touch.held.clear();touch.mx=to
 addEventListener('keydown',e=>{
  if(G.rebind){e.preventDefault();const {code,back}=G.rebind;G.rebind=null;if(e.code!=='Escape'&&!/^Digit|^Arrow|^Meta|^Tab/.test(e.code)){const was=meaning(e.code);if(was&&was!==code)opt.binds[was]=actual(code);if(e.code===code)delete opt.binds[code];else opt.binds[code]=e.code;applyOptions();}back();return;}
  if(e.target.matches?.('input,select')&&e.code!=='Escape')return;
- if(e.code==='Escape'&&!e.repeat){if(!G.panel&&['hub','field','colony','approach','orbit','eva'].includes(G.mode))pauseScreen();else if(G.panel==='panel')ui.querySelector('header button')?.click();return;}
+ if(e.code==='Escape'&&!e.repeat){if(!G.panel&&['hub','field','colony','approach','orbit','eva','entry'].includes(G.mode))pauseScreen();else if(G.panel==='panel')ui.querySelector('header button')?.click();return;}
  if(G.panel)return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();const c=meaning(e.code);if(!c)return;if(!e.repeat)pressed.add(c);keys.add(c);});
 addEventListener('keyup',e=>{const c=meaning(e.code);if(c)keys.delete(c);});addEventListener('blur',clearKeys);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -188,10 +191,12 @@ function pauseScreen(){
 // --- Aboard VESTA-6 -------------------------------------------------------------------------------------------------------
 const DECKS=['A','B','C','D'];
 function enterHub(deck){
+ if(deck!=='P')G.docked=null;
  if(G.career.epilogue()&&G.career.cityView()){enterEpilogue();return;}
- clearView();G.mode='hub';G.deck=deck;const s=S(),site=createHubSite(deck),absent=Object.keys(CREW).filter(id=>s.injured[id]&&id!=='marceau');if(s.completed<2)absent.push('morales');
- const extra=deck==='B'?Object.keys(s.injured).slice(0,2).map((id,i)=>({id,x:site.rooms[2].x-1+i*2,z:site.rooms[2].z-1.4})):[];
- known.clear();const things=fixtures(deck,G.career,G.desk=createDesk()).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));G.token=G.offer=null;G.walker=createWalker(site,{absent,people:extra,fixtures:things});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L('deck'+deck),3);
+ clearView();G.mode='hub';G.deck=deck;const s=S(),site=deck==='P'?createPortSite(s.location,{embargo:G.career.market().embargo}):createHubSite(deck),absent=Object.keys(CREW).filter(id=>s.injured[id]&&id!=='marceau');if(s.completed<2)absent.push('morales');
+ const extra=deck==='B'?Object.keys(s.injured).slice(0,2).map((id,i)=>({id,x:site.rooms[2].x-1+i*2,z:site.rooms[2].z-1.4})):deck==='P'?site.people:[];
+ if(deck==='P')(G.desk=createDesk()).show('contract');
+ known.clear();const things=fixtures(deck,G.career,deck==='P'?G.desk:G.desk=createDesk(),G.docked).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));G.token=G.offer=null;G.walker=createWalker(site,{absent,people:extra,fixtures:things});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L('deck'+deck),3);
 }
 // The words of each plate, from the facts of the thing.
 const WHY={busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',s_busy:'s_busy',s_sound:'s_sound',c_none:'m_none',c_funds:'m_funds',c_far:'m_far',c_clash:'m_clash',c_rank:'m_rank',s_flare:'s_flare',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
@@ -200,6 +205,9 @@ function plateOf(fx){
  if(what==='heading')return {tone:'ask',top:.12,lines:[[`${L('crewOf')}   ${s.squad.length} / 3`,.62,'b']]};
  if(what==='body'){const m=G.career.medical.state,bad=Object.values(m.zones).some(z=>z.bleeding||z.integrity<55);return {tone:bad?'no':'go',top:.03,lines:[[L('medpod-marceau'),.075,'b'],...Object.entries(m.zones).map(([z,v])=>[`${L(z)}  ${Math.round(v.integrity)} %${v.bleeding?' ●':''}`,.058]),[`${L('decon')} : ${['clean','cleared'].includes(m.quarantineStatus)?L('clean'):'…'}`,.06,'dim']]};}
  if(what==='drawer'){const v=G.desk.view(G.career);return {tone:'ask',top:.1,lines:[[`${L(v.kind)}   ${v.page+1} / ${v.pages}`,.66,'b']]};}
+ if(what==='worldHue')return WORLDS[s.location].color;
+ if(what==='berth')return {tone:'go',lines:[[L('q_berth'),.5,'b']]};
+ if(what==='traffic'&&!fx.id){const l=G.docked?.contacts??[],n=k=>l.filter(c=>c.kind===k&&!c.stowed).length,un=l.filter(c=>!c.known).length;return {tone:un?'ask':'go',top:.05,lines:[[L('q_board'),.22,'b'],[`${L('c_barge')} ${n('barge')}   ${L('c_raider')} ${l.filter(c=>c.kind==='raider'&&!c.done).length}`,.17],[`${L('c_unknown')} ${un}`,.17]]};}
  if(what==='theatre'){const c=G.desk.colony(G.career),k=c.crisis?G.career.missions().find(e=>e.mission.kind==='crisis'&&e.mission.worldId===c.worldId):null;return {tone:c.crisis?'no':'go',top:.03,lines:[[`${tr(WORLDS[c.worldId])}${c.crisis?`   ${k?tr(k.mission):L('crisis')}`:''}`,.22,'b'],[`${L('security')} ${Math.round(c.security)}   ${L('morale')} ${Math.round(c.morale)}   ${L('oxygen')} ${Math.round(c.oxygenReserve)}   ${L('terraforming')} ${c.terraformingPct} %`,.15],[`${L('industryT')} ${c.industry.ore} / ${c.industry.alloy} / ${c.industry.parts}   ${L('authority')} : ${L(c.jurisdiction)}`,.15,'dim']]};}
  if(what==='citydesk'){const q=G.desk.town(G.career),v=q.view;if(!v)return {tone:'dim',top:.3,lines:[[L('m_none'),.24]]};const n=k=>(k>0?'+':'')+Math.round(k*10)/10,f=v.budget.flows??v.budget,c=Math.round(q.piece.costCredits*COLONY_KITS[q.kit].costMult);return {tone:v.crisis?'no':'go',top:.03,lines:[[`${structureName(q.piece,opt.lang)}   ${c} ${L('credits_')}   ${q.piece.cellsW} × ${q.piece.cellsD}`,.19,'b'],[`${L('settlers')} ${v.settlers} / ${v.budget.housing}   ${L('morale')} ${Math.round(v.morale)}   ${L('credits_')} ${s.wallet.credits} (${n(v.income)})`,.14],[`${L('energy')} ${n(f.energy??0)}   ${L('oxygen')} ${n(f.oxygen??0)}   ${L('water')} ${n(f.water??0)}   ${L('food')} ${v.food}`,.14],[`${v.crisis?L('crisis')+'   ':''}${L('tier')} ${v.grid.tier}   ${L('day')} ${Math.floor(s.day)}`,.12,'dim']]};}
  if(what==='incidentHead'){const i=G.career.incidents.state.active;return i?{tone:'no',top:.06,lines:[[L('incident'),.16,'dim'],[incidentTitle(i,opt.lang),.2,'b']]}:{tone:'dim',top:.2,lines:[[L('incident'),.16,'dim'],[L('noIncident'),.2]]};}
@@ -219,6 +227,7 @@ function plateOf(fx){
   case'lie':return {tone:'ask',lines:[[L('quarantine-hold'),.18,'b'],[L('decon'),.16,'dim']]};
   case'course':return {name:tr(WORLDS[id]).split(',')[0]};
   case'town':return {tone:q.can?'ask':'dim',top:.04,lines:[[L('m_'+id),.3,'b'],[why??(id==='family'?L(q.family):id==='piece'?structureName(q.piece,opt.lang):id==='kit'?{wy:'Weyland-Yutani',seegson:'Seegson',frontier:opt.lang==='en'?'Independent':'Indépendant'}[q.kit]:id==='tool'?L(q.crane?'m_crane':'m_dozer'):''),.21,'dim']]};
+  case'undock':return {tone:'go',lines:[[L('q_undock'),.2,'b']]};case'tank':case'patch':return {tone:q.can?'ask':'go',bar:q.value/100,lines:[[L(what==='tank'?'tankT':'hullT'),.2,'b'],[`${q.value} %`,.2]]};case'traffic':return {tone:q.can?'ask':'dim',top:.06,lines:[[L(q.can?'q_traffic':'q_known'),.24,'b']]};
   case'eva':return {tone:q.can?'go':'dim',lines:[[L('v_title'),.18,'b'],[q.can?L('v_out'):why??L('s_locked'),.14]]};
   case'sortie':return {tone:q.can?'go':'dim',lines:[[L('sortie'),.18,'b'],[q.can?L('o_go2'):why??L('s_locked'),.14]]};
   case'launch':return q.state==='none'?{tone:'dim',lines:[[L('ud4l-hangar'),.17,'b'],[L('noMission'),.14]]}:{tone:q.can?'go':'no',lines:[[tr(q.mission),.18,'b'],[q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel'),.16]]};
@@ -229,7 +238,7 @@ function plateOf(fx){
   case'incident':return {tone:q.can?'ask':'dim',top:.2,lines:[[L(id),.28,'b']]};
   case'garrison':return {tone:q.can?'ask':'dim',top:.06,lines:[[L('reinforce'),.26,'b'],[why??`${q.cost} ${L('req')}`,.2,'dim']]};
   case'nextColony':return {tone:'ask',top:.12,lines:[[L('w_colony'),.46,'b']]};case'nextBase':return {tone:'ask',top:.12,lines:[[L('w_base'),.46,'b']]};
-  case'load':{const m=G.career.market().goods[id];return {tone:q.have?'go':'ask',top:.04,lines:[[`${pair(GOODS[id])}  × ${q.have}`,.36,'b'],[`${L('buyT')} ${m.buy}   ${L('sellT')} ${m.sell}`,.3,'dim']]};}
+  case'load':{const m=G.career.market({quay:fx.quay}).goods[id];return {tone:q.have?'go':'ask',top:.04,lines:[[`${pair(GOODS[id])}  × ${q.have}`,.36,'b'],[`${L('buyT')} ${m.buy}   ${L('sellT')} ${m.sell}`,.3,'dim']]};}
   case'post':return {tone:'go',lines:[[tr(G.career.outposts().find(p=>p.id===id)),.2,'b'],[L('visitPost'),.16]]};
  }return null;
 }
@@ -245,6 +254,7 @@ function verbOf(fx){
   case'ship':{const n=tr(FLEET[id]);return q.state==='idle'?`${L(G.token===id?'f_back':'f_take')} ${n}`:q.state==='planned'?q.can?`${L('f_build')} ${n}`:L('f_yard'):q.state==='building'?`${n} — ${L('f_building')}, ${q.days} ${L('days')}`:`${n} — ${q.state==='dock'?L('f_dock'):L('f_transit')+' '+tr(WORLDS[q.ship.to]).split(',')[0]}, ${q.ship.daysLeft} ${L('days')}`;}
   case'course':if(G.token){const n=tr(FLEET[G.token]),k=G.career.fleetQuote(G.token,id),w=tr(WORLDS[id]).split(',')[0];return k.ok?`${L('f_send')} ${n} — ${w}, ${k.days} ${L('days')}`:`${w} — ${k.reason==='hull'?L('f_low'):L('here')}`;}return `${tr(WORLDS[id]).split(',')[0]} — ${q.state==='here'?L('here'):`${q.light.toFixed(1)} ${opt.lang==='en'?'ly':'al'}, ${q.days} ${L('days')}, ${L('fuel').toLowerCase()} ${q.fuel}`}`;
   case'town':return L('m_'+id);case'plot':{const n=q.on?structureName(getStructureProfile(q.on.profileId),opt.lang):q.piece?structureName(q.piece,opt.lang):'';return q.state==='site'?`${L('m_site')} ${n} (${q.cost} ${L('credits_')})`:q.state==='mend'?`${L('m_mend')} ${n} (${q.cost} ${L('credits_')})`:q.state==='raze'?`${L('m_raze')} ${n}`:q.on?`${n} — ${pair(buildState(q.done).slice(1))}`:L('m_bare');}
+  case'undock':return L('q_undock');case'tank':return q.can?L('q_tank'):`${L('tankT')} — 100 %`;case'patch':return q.can?L('q_patch'):`${L('hullT')} — 100 %`;case'traffic':return L(q.can?'q_traffic':'q_known');
   case'eva':return L(q.can?'v_title':'s_locked');
   case'sortie':return L(q.can?'sortie':'s_locked');
   case'launch':return q.state==='none'?L('noMission'):q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel');case'post':return L('visitPost');case'colony':return `${L('w_do_'+id)} — ${tr(WORLDS[q.world]).split(',')[0]}`;case'incident':return L(id);case'nextColony':return L('w_colony');case'nextBase':return L('w_base');case'garrison':return `${L('reinforce')} ${tr(q.base)} (${q.cost} ${L('req')})`;case'load':case'unload':return `${L(what==='load'?'buyT':'sellT')} ${q.units} × ${pair(GOODS[id])} (${q.units*q.price} ${L('credits_')})`;case'answer':return tr(fx);case'desk':return L(id==='kind'?'o_drawer':'o_page');case'order':return q.mission?`${L(q.state==='active'?'o_taken':'o_take')} ${tr(q.mission)}`:L('o_empty');
@@ -255,7 +265,7 @@ function handOn(fx){
  if(G.token&&fx.act[0]==='course'){const id=G.token,r=G.career.fleetSend(id,fx.act[1]);if(!r.ok){audio.play('refuse',fx);return;}G.token=null;audio.play('done_lever',fx);persist();say(null,`${tr(FLEET[id])} ${L('f_sent')} — ${tr(WORLDS[fx.act[1]]).split(',')[0]}, ${r.days} ${L('days')}`,4);return;}
  const r=workFixture(G.career,fx),[what,id]=fx.act;
  if(!r.ok){audio.play('refuse',fx);if(WHY[r.reason])say(null,L(WHY[r.reason]),2);return;}
- if(!r.journey){audio.play(DID[r.did]??'ok',fx);if(r.did==='order'){G.report=null;say(null,brief(r.mission),7);}if(r.town){if(r.town==='day')say(null,`${L('day')} ${Math.floor(S().day)}.`,2);else say(null,L(r.town==='site'?'m_placed':r.town==='raze'?'m_razed':'sent'),2.5);}else if(r.did==='pulled')say(null,what==='colony'&&r.crisisCleared?L('w_cleared'):L('sent'),2.5);if(['gun','ammo'].includes(what)&&G.career.nextTask()==='armory_prep')hubTask('armory_prep');persist();return;}
+ if(!r.journey){audio.play(DID[r.did]??'ok',fx);if(r.did==='order'){G.report=null;say(null,brief(r.mission),7);}if(r.town){if(r.town==='day')say(null,`${L('day')} ${Math.floor(S().day)}.`,2);else say(null,L(r.town==='site'?'m_placed':r.town==='raze'?'m_razed':'sent'),2.5);}else if(r.traffic)say(null,`${L('q_heard')} : ${r.traffic}`,3);else if(r.did==='pulled')say(null,what==='colony'&&r.crisisCleared?L('w_cleared'):L('sent'),2.5);if(['gun','ammo'].includes(what)&&G.career.nextTask()==='armory_prep')hubTask('armory_prep');persist();return;}
  const p=G.walker.player,busy=()=>G.fadeBusy||p.still>0;if(busy())return;
  if(what==='ship'){G.token=G.token===id?null:id;audio.play('plate',fx);if(G.token)say(null,L('f_hold'),3);return;}
  if(what==='lie'){audio.play('pod',fx);const back={x:p.x,z:p.z,yaw:look.yaw},bed=G.deck==='B';p.still=bed?4.2:.01;if(bed){p.lying=true;p.x=fx.x-.78;p.z=fx.z;look.yaw=Math.PI/2;look.pitch=.95;}G.after=()=>{if(bed){p.lying=false;p.x=back.x;p.z=back.z;look.yaw=back.yaw;look.pitch=0;}G.career.heal();persist();audio.play('ok');say('Marceau',L('healed'),4);};return;}
@@ -263,17 +273,19 @@ function handOn(fx){
  if(what==='course'){audio.play('done_lever',fx);travelTo(id);return;}
  if(what==='launch'){const s=S(),m=G.career.mission(s.active);audio.play('done_lever',fx);cut(()=>s.op?.missionId===m.id||m.archiveIsolated?startField():startApproach());return;}
  if(what==='town'){audio.play('done_lever',fx);cut(enterColony);return;}
+ if(what==='undock'){audio.play('done_lever',fx);const o=G.docked;cut(()=>mountOrbit(o));return;}
  if(what==='eva'){audio.play('done_lever',fx);cut(startEva);return;}
  if(what==='sortie'){audio.play('done_lever',fx);cut(startOrbit);return;}
  if(what==='answer'){audio.play('done_lever',fx);answerCall(id);return;}
  if(what==='post'){audio.play('done_lever',fx);cut(()=>enterPost(id));}
 }
-function hubGoal(){const s=S(),n=G.career.nextTask();if(n)return {briefing_koury:['A','bridge-map',L('firstOrder')],armory_prep:['C','armory-m41a',L('firstArmory')],ftl_hypersleep_jump:['B','cryo-bay',L('firstCryo')]}[n];if(s.encounter?.options&&!s.active)return ['A','hail',L('h_go')];if(s.active){const m=G.career.mission(s.active);return m.worldId===s.location||m.homageSite||m.archiveIsolated?['C','ud4l-hangar',L('goHangar')]:['A','bridge-map',L('setCourse')+' : '+tr(WORLDS[m.worldId]),m.worldId];}return ['A','orders',L(s.completed<12?'nextChapter':'o_go')];}
+function hubGoal(){if(G.deck==='P')return null;const s=S(),n=G.career.nextTask();if(n)return {briefing_koury:['A','bridge-map',L('firstOrder')],armory_prep:['C','armory-m41a',L('firstArmory')],ftl_hypersleep_jump:['B','cryo-bay',L('firstCryo')]}[n];if(s.encounter?.options&&!s.active)return ['A','hail',L('h_go')];if(s.active){const m=G.career.mission(s.active);return m.worldId===s.location||m.homageSite||m.archiveIsolated?['C','ud4l-hangar',L('goHangar')]:['A','bridge-map',L('setCourse')+' : '+tr(WORLDS[m.worldId]),m.worldId];}return ['A','orders',L(s.completed<12?'nextChapter':'o_go')];}
 function hubTask(stage){const r=G.career.hubTask(stage);if(r.ok){audio.play('ok');persist();}return r;}
 function talkTo(npc){
  const s=S(),id=npc.id;npc.talking=5.5;G.talk={id,until:G.time+5.5};
  if(G.mode==='colony'&&G.post){const list=POST_LINES[npc.job?'hand':'guard'];say(null,pair(list[(npc.i+(npc.said=(npc.said??-1)+1))%list.length]),5);return;}
  if(G.epi&&CREW[id]){const st=G.career.campaign.state,l=pair(epilogueLine(id,st));npc.talking=Math.max(5.5,l.length/14);G.talk={id,until:G.time+npc.talking};G.epi.add(id);say(CREW[id].name,l,npc.talking);return;}
+ if(PORT_LINES[npc.job]){const l=PORT_LINES[npc.job];say(npc.name,pair(l[(npc.said=(npc.said??-1)+1)%l.length]),5);return;}
  if(npc.job){const p=G.career.colonyLife();say(npc.name,pair(RESIDENT_LINES[npc.job][npc.routine==='work_shift'||npc.routine==='infirmary'||p.hour>6&&p.hour<20&&npc.child?0:1]),5);return;}
  if(npc.look!==undefined){say(null,pair(COLONIST_LINES[npc.look%COLONIST_LINES.length]),5);return;}
  if(G.offer?.id===id&&G.mode==='hub'){takeOrder(G.offer.mission);G.offer=null;say(CREW[id].name,L('o_ok'),4);return;}
@@ -336,8 +348,9 @@ function endEva(o){
  const r=o.result(),s=G.career.settleEva(r);persist();audio.play(r.how==='home'?'door':'thud');audio.setMuffle(false);
  cut(()=>{enterHub(r.how==='lost'?'B':'C');G.say=null;const rows=Object.entries(s.mended??{}).map(([k,[a,b]])=>[pair(SHIP_SYSTEMS[k]),`${a} → ${b} %`]);if(s.xp)rows.push(['XP',`+${s.xp}`]);G.report={ok:r.how!=='lost',title:L('v_title'),why:r.how==='lost'?L('v_lost'):null,rows,notes:rows.length?[]:[L('r_nothing')],until:G.time+12};});
 }
+function mountOrbit(o){o.setGround(G.career.sortieGround());clearView();G.docked=null;G.mode='orbit';G.orbit=o;G.view=createOrbitView(T,scene,camera,o,{fov:opt.fov,quality:QUALITY[opt.quality]});look.yaw=o.player.yaw;look.pitch=o.player.pitch;audio.setMuffle(false);audio.ambience('space');hide();}
 function startOrbit(){
- const o=G.career.sortieOptions();clearView();G.mode='orbit';G.orbit=createOrbit(o);G.view=createOrbitView(T,scene,camera,G.orbit,{fov:opt.fov,quality:QUALITY[opt.quality]});look.yaw=look.pitch=0;audio.setMuffle(false);audio.ambience('space');hide();
+ const o=G.career.sortieOptions();mountOrbit(createOrbit(o));
  say('Zielinski',o.meeting?.id==='raiders'?L('e_raid'):`${tr(WORLDS[o.worldId])}.`,4);
 }
 function stepOrbit(raw,i){
@@ -345,12 +358,14 @@ function stepOrbit(raw,i){
  const p=o.player,dt=Math.min(.05,raw);for(const e of o.drain()){G.view.event(e);switch(e.type){
   case'shot':audio.play('m56_smartgun');break;case'foeShot':audio.play('enemyShot');break;case'strike':G.hitAt=G.time;break;case'kill':audio.play('blast');break;case'hit':G.hurtAt=G.time;audio.play('hurt');break;case'bump':audio.play('thud');break;
   case'hot':audio.play('empty');say(null,L('e_hot'),2);break;case'known':audio.play('ok');say(null,`${L('e_known')} : ${contactName(o.contacts.find(c=>c.id===e.id))}`,3);break;case'hooked':audio.play('done_lever');say(null,L('e_hooked'),3);break;
-  case'mended':case'surveyed':case'delivered':case'serviced':case'rescued':case'clear':audio.play(e.type==='serviced'?'done_wheel':'ok');say(null,L('e_'+e.type),4);break;case'edge':case'dry':audio.play('refuse');say(null,L('e_'+e.type),4);if(e.type==='dry')setTimeout(()=>{if(G.orbit===o)o.recall();},3500);break;case'over':endOrbit(o);break;default:}}
+  case'docked':audio.play('door');{const o=G.orbit;cut(()=>{G.docked=o;enterHub('P');say(null,L('q_docked'),4);});}break;
+  case'mended':case'surveyed':case'delivered':case'rescued':case'clear':audio.play('ok');say(null,L('e_'+e.type),4);break;case'edge':case'dry':audio.play('refuse');say(null,L('e_'+e.type),4);if(e.type==='dry')setTimeout(()=>{if(G.orbit===o)o.recall();},3500);break;case'over':endOrbit(o);break;default:}}
  if(p.use>0)audio.play(p.target?.known?'work_wheel':'work_probe');if(p.burn>.05)audio.play('engine',.25+p.burn);audio.tension(o.contacts.some(c=>c.kind==='raider'&&!c.done)?.7:.05);if(p.hull<30)audio.play('heart');G.view.update(dt,G.time,{shake:opt.shake});
 }
 function endOrbit(o){
  const r=o.result(),how=r.how,s=G.career.settleSortie(r);persist();audio.play(how==='lost'?'blast':'thud');
  if(s.mission){cut(()=>startField());return;}
+ if(how==='descend'){startEntry();return;}
  const got=[s.req?[L('reward'),`${s.req} ${L('req')}`]:null,s.credits?[L('reward'),`${s.credits} ${L('credits_')}`]:null,...Object.entries(s.goods??{}).map(([k,n])=>[pair(GOODS[k]),`+${n}`]),s.xp?['XP',`+${s.xp}`]:null,[L('hullT'),`${r.hull} %`]].filter(Boolean),notes=[...r.repaired.map(()=>L('e_mended')),...r.surveyed.map(()=>L('e_surveyed')),s.ended==='raiders'?L('e_clear'):null,s.ended==='distress'?L('e_rescued'):null].filter(Boolean);
  cut(()=>{enterHub(how==='lost'?'B':'C');G.say=null;G.report={ok:how==='home',title:L('r_sortie'),why:how==='lost'?L('r_lost'):how==='towed'?L('r_towed'):null,rows:got,notes:notes.length||s.xp?notes:[L('r_nothing')],until:G.time+12};});
 }
@@ -426,9 +441,18 @@ function enterColony(){G.post=null;
 
 // --- Descent and mission ----------------------------------------------------------------------------------------------------
 const missionSky=m=>typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky??'night';
-function startApproach(){
+// From orbit to the ground in one breath: fire, clouds, then the same descent the hangar gives, never a black screen.
+const hazeOf=m=>({rain:0x5b6a72,storm:0x4b5660,ash:0x8c6242,snow:0xb3c2cb,mist:0x9fb4b5,gas:0xd3a566,dusk:0xc48a5c,dust:0xa58b67,solday:0xc7b190,soldawn:0xd29a86}[missionSky(m)]??0x3a444e),hex=c=>'#'+c.toString(16).padStart(6,'0');
+function startEntry(){
+ const o=G.career.fieldOptions(),m=o.mission,haze=hazeOf(m);clearView();G.mode='entry';G.entry={sim:createEntry({seed:o.seed??2179,wind:.25+.5*(m.hazardIntensity??.2),tough:G.career.sortieOptions().perks.vehicle??1}),haze,said:0};G.view=createEntryView(T,scene,camera,G.entry.sim,{worldId:m.worldId,fov:opt.fov,haze});audio.setMuffle(false);audio.ambience('space');hide();say('Zielinski',L('n_hold'),4);
+}
+function stepEntry(dt,i){
+ const e=G.entry,s=e.sim.state;if(s.done){if(!G.fadeBusy){const r=s.result;cut(()=>{G.entry=null;if(r.scorched)G.career.roughLanding('rough');startApproach(r.drift);if(r.scorched)say('Zielinski',L('n_burnt'),4);},hex(e.haze));}return;}
+ e.sim.step(dt,{side:-(i.side||0),up:i.forward||0});if(s.heat>.1)audio.play('engine',.4+s.heat*1.5);if(s.off>1&&s.heat>.2){G.hurtAt=G.time-.35;audio.play('alarm');}audio.tension(s.heat*.7);if(!e.said&&s.k>.86){e.said=1;audio.ambience('wind');say('Zielinski',L('n_clouds'),3);}G.view.update(dt,G.time,{shake:opt.shake});
+}
+function startApproach(drift=null){
  const o=G.career.fieldOptions(),m=o.mission,dock=['ship','station'].includes(m.env)||missionSky(m)==='space';clearView();G.mode='approach';
- const a=createApproach({mode:dock?'dock':'descent',seed:o.seed??2179,wind:.25+.5*(m.hazardIntensity??.2)});G.approach={sim:a,mission:m,opts:o,group:null,at:null,done:0};
+ const a=createApproach({mode:dock?'dock':'descent',seed:o.seed??2179,wind:.25+.5*(m.hazardIntensity??.2),drift});G.approach={sim:a,mission:m,opts:o,group:null,at:null,done:0};
  if(dock){const g=buildDock(T,{color:WORLDS[m.worldId]?.color??0x7c93a3,seed:(o.seed??2179)%97});const lamp=new T.SpotLight(0xffffff,900,130,.34,.6,1.6);lamp.position.set(0,0,0);camera.add(lamp);camera.add(lamp.target);lamp.target.position.set(0,0,-10);G.approach.lamp=lamp;scene.add(g);G.approach.group=g;scene.background=new T.Color(0x010204);scene.environmentIntensity=.35;audio.ambience('space');}
  else{const site=createMissionSite(m,o.seed??2179);G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality]*.9,walker:createWalker(site),profile:G.career.profile,wardrobe:G.career.dress});G.approach.at=site.env==='surface'?{x:0,z:-64}:{x:site.rooms[0].x,z:site.rooms[0].z-13.5};if(site.env==='surface'||site.indoor){const g=buildLowland(T,{color:G.view.site.land,...G.approach.at,seed:(o.seed??2179)%9});scene.add(g);G.approach.group=g;}G.approach.fog=scene.fog?{near:scene.fog.near,far:scene.fog.far}:null;audio.ambience('wind');}
  // Cockpit frame, fixed to the eye.
@@ -436,7 +460,7 @@ function startApproach(){
 }
 function endApproach(){const a=G.approach;if(!a)return;camera.remove(a.cockpit);if(a.lamp){camera.remove(a.lamp,a.lamp.target);}if(a.group){scene.remove(a.group);a.group.traverse(o=>o.geometry?.dispose());scene.background=null;}G.approach=null;}
 function stepApproach(dt,i){
- const a=G.approach,s=a.sim.state;if(s.done){a.done+=dt;if(a.done>1.5&&!G.fadeBusy)cut(()=>{const o=a.opts,r=s.result;endApproach();startField(o,r);});return;}
+ const a=G.approach,s=a.sim.state;if(s.done){a.done+=dt;if(a.done>1.5&&!G.fadeBusy)cut(()=>{const o=a.opts,r=s.result;endApproach();startField(o,r);},s.mode==='descent'?hex(hazeOf(a.mission)):'#000');return;}
  if(query.has('qa'))a.sim.setAuto();a.sim.step(dt,{side:-(i.side||0),up:i.forward||0,brake:keys.has('Space')||i.jump||i.fire||touch.held.has('Mouse0')?1:0});audio.play('engine',Math.min(1.4,s.speed/50));
  a.group?.userData.step?.(G.time);const roll=-s.vx*.006,jig=opt.shake?Math.sin(G.time*31)*.05*(s.mode==='descent'?1:.2):0;
  if(s.mode==='dock'){camera.position.set(-s.x,s.y,-s.range+1.6);camera.rotation.set(0,Math.PI,roll,'YXZ');}
@@ -519,6 +543,7 @@ function updateHud(){
   put('vit',[p.hull|0,p.fuel|0,opt.lang].join(),()=>[h('div',{cls:'row sp'},h('span',{},L('hullT')),h('span',{},`${Math.ceil(p.hull)}`)),bar(p.hull),h('div',{cls:'row sp'},h('span',{},L('tankT')),h('span',{},`${Math.ceil(p.fuel)}`)),bar(p.fuel)]);
   put('gun',[sp|0,p.heat*20|0,p.hot,p.assist,opt.lang].join(),()=>[h('b',{},String(sp|0)),h('div',{style:p.hot?'color:var(--red)':''},h('span',{},`m/s · ${L('gunHeat')} ${Math.min(100,Math.round(p.heat*100))} %`)),h('div',{},h('small',{},`${keyName('KeyF')} — ${L(p.assist?'assistOn':'assistOff')}`))]);put('sqd','',()=>null);
   if(q){prompt=q.why?`${L('y_'+q.why)}${q.why==='fast'?` (${q.speed|0} m/s)`:''}`:L('a_'+q.act);prog=p.useNeed?p.use/p.useNeed:0;}}
+ else if(G.mode==='entry'){const s=G.entry.sim.state;put('obj',[s.off>1,opt.lang].join(),()=>[h('b',{},L('c_corridor')),s.off>1?h('div',{style:'color:var(--red)'},L('n_out')):null]);put('vit',[s.shield|0,opt.lang].join(),()=>[h('div',{cls:'row sp'},h('span',{},L('n_shield')),h('span',{},String(Math.ceil(s.shield)))),bar(s.shield)]);put('gun','',()=>null);put('sqd','',()=>null);}
  else if(walk){const p=walk.player,t=p.target,st=walk.storm,wait=st?st.at-walk.time:0;
   put('obj',[p.nav?.id,walk.sites.filter(q=>q.done).length,st?Math.ceil(wait):'',p.safe,opt.lang].join(),()=>[h('b',{},st?wait>0?`${L('v_storm')} ${Math.ceil(wait)} s`:L('v_storm').split(' ')[0]:p.nav?pair(SHIP_SYSTEMS[p.nav.id]):L('v_all')),st?h('div',{style:`color:var(--${p.safe?'amber':'red'})`},L(p.safe?'v_hide':'v_open')):h('small',{},`${walk.sites.filter(q=>q.done).length} / ${walk.sites.length}`)]);
   put('vit',[p.oxygen|0,p.suit|0,p.gas|0,opt.lang].join(),()=>[['v_oxygen',p.oxygen],['v_suit',p.suit]].flatMap(([k,v])=>[h('div',{cls:'row sp'},h('span',{},L(k)),h('span',{},String(Math.ceil(v)))),bar(v)]));{const sp=Math.hypot(...p.vel);put('gun',[sp*10|0,p.gas|0,p.lamp,opt.lang].join(),()=>[h('b',{},sp.toFixed(1)),h('div',{style:p.gas<15?'color:var(--red)':''},`m/s · ${L('v_gas')} ${Math.ceil(p.gas)} %`)]);}put('sqd','',()=>null);
@@ -532,7 +557,7 @@ function updateHud(){
  pr.classList.toggle('on3d',on);if(!on){pr.style.left='';pr.style.top='';}pr.style.setProperty('--k',prog);
  put('pr',(prompt??'')+(prog>0)+on+(on?'':Math.round(prog*20))+opt.layout,()=>prompt?[on?[h('i',{cls:'ring'},h('b',{},touchDevice?'':keyName('KeyE'))),h('span',{},prompt)]:h('div',{},G.mode==='approach'||fly&&(!fly.player.target||fly.check(fly.player.target)?.why)?null:h('kbd',{},keyName('KeyE')),prompt),!on&&prog>0?bar(prog,1):null]:null);
  $('dot').style.display=!f&&['hub','colony'].includes(G.mode)?'block':'none';
- const mk=$('mk');if(mark){v3.set(mark.x,(G.walker??op).site.ground(mark.x,mark.z)+(mark.h??1.9),mark.z).project(camera);const behind=v3.z>1,sx=Math.max(.05,Math.min(.95,(behind?-v3.x:v3.x)*.5+.5)),sy=behind?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5)),q=f?op.player:G.walker.player;mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.round(Math.hypot(mark.x-q.x,mark.z-q.z))} m`;}else if(fly){const home=fly.contacts[0],foe=fly.contacts.filter(c=>c.kind==='raider'&&!c.done).sort((a,b)=>fly.gap(a)-fly.gap(b))[0],c=foe??fly.player.target??home,o=c.pos.map((v,n)=>v+(foe?(c.vel[n]-fly.player.vel[n])*fly.gap(c)/760:0));v3.set(...o).project(camera);const back=v3.z>1,sx=Math.max(.05,Math.min(.95,(back?-v3.x:v3.x)*.5+.5)),sy=back?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5));mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%${foe?';color:var(--red)':''}`;mk.textContent=`${foe?'◎ ':''}${Math.max(0,fly.gap(c))|0} m`;}else if(walk&&!walk.player.target){const o=walk.player.nav?.at??HATCH.at,w=o.map((v,n)=>v-walk.player.pos[n]);v3.set(...o).project(camera);const back=v3.z>1,sx=Math.max(.05,Math.min(.95,(back?-v3.x:v3.x)*.5+.5)),sy=back?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5));mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.hypot(...w)|0} m`;}else mk.style.display='none';
+ const mk=$('mk');if(mark){v3.set(mark.x,(G.walker??op).site.ground(mark.x,mark.z)+(mark.h??1.9),mark.z).project(camera);const behind=v3.z>1,sx=Math.max(.05,Math.min(.95,(behind?-v3.x:v3.x)*.5+.5)),sy=behind?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5)),q=f?op.player:G.walker.player;mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.round(Math.hypot(mark.x-q.x,mark.z-q.z))} m`;}else if(fly){const home=fly.contacts[0],foe=fly.contacts.filter(c=>c.kind==='raider'&&!c.done).sort((a,b)=>fly.gap(a)-fly.gap(b))[0],c=foe??fly.player.target??home,o=fly.aimAt(c).map((v,n)=>v+(foe?(c.vel[n]-fly.player.vel[n])*fly.gap(c)/760:0));v3.set(...o).project(camera);const back=v3.z>1,sx=Math.max(.05,Math.min(.95,(back?-v3.x:v3.x)*.5+.5)),sy=back?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5));mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%${foe?';color:var(--red)':''}`;mk.textContent=`${foe?'◎ ':''}${Math.max(0,fly.gap(c))|0} m`;}else if(G.mode==='entry'){const s=G.entry.sim.state,x=50+s.x*13,y=44+s.y*13;mk.style.cssText=`display:block;left:${x}%;top:${y}%${s.off>1?';color:var(--red)':''}`;mk.textContent='';}else if(walk&&!walk.player.target){const o=walk.player.nav?.at??HATCH.at,w=o.map((v,n)=>v-walk.player.pos[n]);v3.set(...o).project(camera);const back=v3.z>1,sx=Math.max(.05,Math.min(.95,(back?-v3.x:v3.x)*.5+.5)),sy=back?.72:Math.max(.12,Math.min(.72,-v3.y*.5+.5));mk.style.cssText=`display:block;left:${sx*100}%;top:${sy*100}%`;mk.textContent=`${Math.hypot(...w)|0} m`;}else mk.style.display='none';
 }
 
 const giveOrder=n=>{const op=G.op,p=op.player;op.command(SQUAD_ORDERS[n],{x:p.x+Math.sin(p.yaw)*9,z:p.z+Math.cos(p.yaw)*9});};
@@ -541,7 +566,7 @@ let last=performance.now(),slow=0;
 function frame(now){
  requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=Math.min(.05,Math.max(.001,raw));G.time+=dt;
  const live=!G.panel&&!G.fadeBusy;if(!live&&ui.classList.contains('on'))menuPad(dt);
- if(live&&['hub','colony','field','approach','orbit','eva','voyage'].includes(G.mode)){
+ if(live&&['hub','colony','field','approach','orbit','eva','voyage','entry'].includes(G.mode)){
   const i=readInput(dt);
   if(G.mode==='field'){
    const op=G.op,p=op.player;
@@ -557,7 +582,7 @@ function frame(now){
    if(G.mode==='field'){audio.listener(p.x,p.z,p.yaw);G.stepAt+=p.moving*dt*3.5;if(G.stepAt>1.5&&!p.vehicle&&!op.site.zeroG){G.stepAt=0;audio.play('step',op.site.indoor);}if(p.vehicle)audio.play('engine',.5+Math.abs(op.vehicle.speed)/14);const x=op.enemies.find(e=>e.visible&&e.hp>0&&['drone','warrior','runner','queen','praetorian'].includes(e.kind));if(x)audio.play('hissing',x);
     audio.tension(Math.min(1,op.enemies.reduce((a,e)=>a+(e.hp>0&&e.visible?.35:e.hp>0&&e.awake&&!e.hidden?.08:0),p.health<35?.3:.08)));
     G.view?.update(dt,{aim:i.aim,third:opt.third,goreOn:opt.gore,calmOn:opt.calm,shakeOn:opt.shake,fov:opt.fov,time:G.time,marker:op.objective&&['use','take','scan','weld','choice','hold','seize'].includes(op.objective.type)?op.target:!op.objective?op.site.exit:null});}
-  }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);
+  }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);else if(G.mode==='entry')stepEntry(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
    const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);
@@ -576,4 +601,4 @@ function frame(now){
 addEventListener('pagehide',()=>{if(G.mode==='field'&&G.op?.status==='active'&&S().op)persist();});
 applyOptions();G.relabelTouch();title();requestAnimationFrame(frame);
 if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,startOrbit,startEva,travelTo,mapScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
