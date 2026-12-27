@@ -2854,6 +2854,16 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "tools/spee-preview/survival-mode.mjs",
   "tools/spee-preview/vehicles-mode.mjs",
   "tools/spee-preview/war-mode.mjs",
+  "docs/spee/SPEE_USCM_V224_TERRE_SOL.md",
+  "scripts/verify-spee-earth-ground-v224.mjs",
+  "src/spee/earth/shapes.mjs",
+  "src/spee/earth/sources.mjs",
+  "src/spee/earth/sun.mjs",
+  "src/spee/earth/tiles.mjs",
+  "src/spee/earth/walk.mjs",
+  "src/spee/earth/zone.mjs",
+  "src/spee/rendering/earth-maps.mjs",
+  "src/spee/rendering/earth-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

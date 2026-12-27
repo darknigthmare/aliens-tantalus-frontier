@@ -340,6 +340,7 @@ export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){
 }
 // First solid along a ray, for shots and the view model.
 export function rayDistance(site,o,dir,max){
+ if(site.ray)return site.ray(o,dir,max);
  let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
  for(const k of site.boxes)test(k.min,k.max);
  for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
