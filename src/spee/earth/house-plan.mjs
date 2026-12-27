@@ -40,8 +40,8 @@ export function streetDoor(zone,b,f=facadeOf(b,zone)){
  for(let i=0;i<ring.length;i++){const e=edgeOf(ring,i);if(e.L<3.1)continue;const [mx,mz]=e.at(e.L/2,2.2);let d=30;for(const r of zone.roadsNear(mx,mz,30)){if(r.bridge)continue;for(let k=1;k<r.pts.length;k++)d=Math.min(d,segmentDistance(mx,mz,r.pts[k-1],r.pts[k])-r.w/2);}
   if(d>22)continue;const doors=openingsOf(f,e,b).filter(o=>o.kind==='door'),mid=e.L/2;let list=doors.map(o=>({...o,own:true}));
   if(!list.length){const n=Math.max(1,Math.round(e.L/f.F.bay)),w=e.L/n;list=Array.from({length:n},(_,k)=>({t0:(k+.5)*w-.5,t1:(k+.5)*w+.5,y0:.06,y1:2.3,kind:'door',storey:0,bay:k}));}
-  for(const o of list){const t=(o.t0+o.t1)/2;if(t<.85||t>e.L-.85)continue;const s=d+Math.abs(t-mid)*.12+(o.own?0:3)-Math.min(6,e.L)*.4;if(best&&s>=best.s)continue;
-   if([.45,.9,1.4].some(k=>{const [x,z]=e.at(t,k);return zone.blocked(x,z,k<.6?.1:.4)&&!onlySelf(zone,b,x,z,k<.6?.1:.4)||zone.wetAt(x,z);}))continue;best={s,e,t,opening:o};}}
+  for(const o of list){const t=(o.t0+o.t1)/2,[gx,gz]=e.at(t,.9);if((zone.parked??[]).some(q=>Math.hypot(q.x-gx,q.z-gz)<Math.hypot(q.size[0],q.size[2])/2+.75))continue;if(t<.85||t>e.L-.85)continue;const s=d+Math.abs(t-mid)*.12+(o.own?0:3)-Math.min(6,e.L)*.4;if(best&&s>=best.s)continue;
+   if([.45,.9,1.4,1.95].some(k=>{const [x,z]=e.at(t,k);return zone.blocked(x,z,k<.6?.1:.4)&&!onlySelf(zone,b,x,z,k<.6?.1:.4)||zone.wetAt(x,z);}))continue;best={s,e,t,opening:o};}}
  return best;
 }
 const onlySelf=(zone,b,x,z,r)=>{for(const q of zone.buildingsNear(x,z,r+.01)){if(q===b||q.low>2.4)continue;if(contains(q.rings[0],x,z)||q.rings.some(g=>g.some((p,i)=>segmentDistance(x,z,g[(i+g.length-1)%g.length],p)<r)))return false;}return true;};
@@ -59,20 +59,26 @@ const LIFE={// What stands in each kind of room: [thing, width, depth, height]. 
  bedroom:[['bed',1.5,2.02,.6],['wardrobe',1.3,.6,2.1],['night',.42,.4,.5],['desk',1.15,.58,.75],['chest',1,.45,.8],['armchair',.75,.75,.85]],
  studio:[['units',1.8,.62,.92],['bed',1.4,2.02,.6],['cold',.65,.66,1.7],['wardrobe',1.1,.6,2.1],['sofa',1.7,.85,.82],['*dining',.9,.75,.75],['bookcase',1.1,.34,2],['set',1.1,.42,1.05],['plant',.4,.4,1.2],['desk',1.1,.58,.75]]};
 
-export function planHouse(zone,b,{force=false}={}){
- if(!force&&!mayOpen(b))return null;const f=facadeOf(b,zone),door=streetDoor(zone,b,f);if(!door)return null;const ring=f.rings[0],{e}=door,rnd=random(luck(b.x,b.z,72));
+// On a slope the shallow version may stand where the deep one would have the hill in its back room.
+export function planHouse(zone,b,{force=false}={}){if(!force&&!mayOpen(b))return null;return layHouse(zone,b,b.kind==='shed'?16:12)??layHouse(zone,b,7);}
+function layHouse(zone,b,deep){
+ const f=facadeOf(b,zone),door=streetDoor(zone,b,f);if(!door)return null;const ring=f.rings[0],{e}=door,rnd=random(luck(b.x,b.z,72));
  // The floor sits just above the highest ground under it; a step at the door makes up the difference.
- const out=e.at(door.t,.9),street=zone.land(...out),bx=b.box;let high=street;
+ let high=zone.land(...e.at(door.t,.9));
  const tight=corners(ring);if(tight.length<3)return null;const shell=inset(tight,WALL);if(!shell)return null;
  // Only the part behind the door is lived in: eleven metres of front, twelve deep at most.
  const O=e.at(door.t,-WALL),U=e.u,V=[-e.n[0],-e.n[1]],loc=(x,z)=>[(x-O[0])*U[0]+(z-O[1])*U[1],(x-O[0])*V[0]+(z-O[1])*V[1]],world=(u,v)=>[O[0]+U[0]*u+V[0]*v,O[1]+U[1]*u+V[1]*v];
  let L=shell.map(p=>loc(...p)),u0=Math.min(...L.map(p=>p[0])),u1=Math.max(...L.map(p=>p[0]));const wide=11;if(u1-u0>wide){const mid=Math.max(u0+wide/2,Math.min(u1-wide/2,(rnd()-.5)*5));u0=Math.max(u0,mid-wide/2);u1=u0+wide;}
- L=clip(clip(clip(L,1,0,u1),-1,0,-u0),0,1,b.kind==='shed'?16:12);if(L.length<3)return null;
+ L=clip(clip(clip(L,1,0,u1),-1,0,-u0),0,1,deep);if(L.length<3)return null;
  // A cut through a hollow shape may leave two pieces joined by a line: such a house stays shut.
  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const p=L[i],q=L[(i+1)%L.length],r=L[j],s=L[(j+1)%L.length],du=[q[0]-p[0],q[1]-p[1]],dv=[s[0]-r[0],s[1]-r[1]];if(Math.abs(du[0]*dv[1]-du[1]*dv[0])<.02*Math.hypot(...du)*Math.hypot(...dv)&&du[0]*dv[0]+du[1]*dv[1]<0&&segmentDistance((r[0]+s[0])/2,(r[1]+s[1])/2,p,q)<.35)return null;}
  if(area(L)<0)L.reverse();const poly=L.map(([u,v])=>world(u,v));if(area(poly)<0)poly.reverse();const size=Math.abs(area(poly));if(size<17||!contains(poly,...world(0,.5)))return null;
  const pb=bounds(poly);for(let j=0;j<=6;j++)for(let i=0;i<=6;i++){const x=pb.x0+(pb.x1-pb.x0)*i/6,z=pb.y0+(pb.y1-pb.y0)*j/6;if(contains(poly,x,z))high=Math.max(high,zone.land(x,z));}for(const [x,z] of poly)high=Math.max(high,zone.land(x,z));
- const base=high+.05;if(base-street>.5||base-f.base>.55||f.base-base>.75)return null;
+ // Outlines that overlap on the plan share walls nobody could walk through.
+ for(const q of zone.buildingsNear((pb.x0+pb.x1)/2,(pb.y0+pb.y1)/2,Math.max(pb.x1-pb.x0,pb.y1-pb.y0)/2+1)){if(q===b||q.low>2.4)continue;const r=q.rings[0];if(r.some(([x,z])=>contains(poly,x,z)&&wallGap(poly,x,z)>.05)||poly.some(([x,z])=>contains(r,x,z))||contains(r,...world(0,.5))||[.8,.3,-.2,-.6].some(v=>{const [x,z]=world(0,-v);return r.some((k,i)=>segmentDistance(x,z,r[(i+r.length-1)%r.length],k)<.5);}))return null;}
+ const base=high+.05;
+ let flight=.9,street=zone.land(...e.at(door.t,1.25));for(let n=0;n<2;n++){flight=Math.max(.9,(base-street)*1.5);street=zone.land(...e.at(door.t,.35+flight));}
+ if(base-street>1.15||base-f.base>1.05||f.base-base>1.1)return null;const [ox,oz]=e.at(door.t,flight+.5);if(base-street>.5&&(zone.blocked(ox,oz,.35)||zone.onRoad(ox,oz,-.4)))return null;
  // Floors: the street front is one storey, the rest follow the windows.
  const above=f.front?f.levels:f.levels-1,rise=f.front?f.fh+f.base-base:f.storey+f.base-base,upTop=f.base+f.fh+f.storey*(f.front?1:Math.min(2,f.levels)),canClimb=above>0&&rise>2.3&&rise<5;let two=canClimb;
  const top0=two?base+rise-.24:Math.min(b.y1-.15,f.base+(f.front?f.fh:f.storey)-.15),low0=Math.min(top0,base+4.2);if(low0-base<2.35)return null;
@@ -111,7 +117,7 @@ export function planHouse(zone,b,{force=false}={}){
    if(openings.some(q=>q.storey===room.floor&&q.y0-room.y0<h-.05&&[.1,.5,.9].some(t=>{const [x,z]=q.wall.at(q.t0+(q.t1-q.t0)*t,-WALL-d/2);const du=(x-o.x)*o.u[0]+(z-o.z)*o.u[1],dv=-(x-o.x)*o.u[1]+(z-o.z)*o.u[0];return Math.abs(du)<w/2+.05&&Math.abs(dv)<d/2+.2;})))continue;
    items.push({...o,h,name,seed:rnd(),room});busy.push({...o,why:'item'});return true;}return false;};
  for(const room of rooms){const A=Math.abs(area(room.poly));let n=0;const most=Math.min(LIFE[room.kind].length,2+Math.floor(A/5));for(const [k,w,d,h] of LIFE[room.kind]){if(n>=most)break;if(h<room.y1-room.y0-.1&&put(room,k,w,d,h))n++;}const c=middle(room.poly);room.lamp=[c[0],Math.min(room.y1-.32,room.y0+2.75),c[1]];}
- const plan={id:b.id,b,f,ring,poly,edges,base,rise,two,street,ceil,rooms,partitions,openings,main,door:{e,t:mt,half,out},stairs,items,use,seed:b.seed,world,loc,bay:e};
+ const plan={id:b.id,b,f,ring,poly,edges,base,rise,two,street,flight,ceil,rooms,partitions,openings,main,door:{e,t:mt,half},stairs,items,use,seed:b.seed,world,loc,bay:e};
  // Someone of ordinary build must reach every room: what stands in the way is taken out again.
  for(;;){const miss=lost(plan);if(!miss)break;const k=items.findLastIndex(q=>q.floor===miss.floor);if(k<0)return null;items.splice(k,1);}
  plan.controls=controls(plan);return plan;
@@ -121,7 +127,7 @@ export function reachable(plan){
  const S=.18,R=.37,b=bounds(plan.poly),w=Math.ceil((b.x1-b.x0)/S)+1,h=Math.ceil((b.y1-b.y0)/S)+1,at=k=>[b.x0+k%w*S,b.y0+Math.floor(k/w)*S];
  const back=[0,1].map(f=>{const g=new Int32Array(w*h).fill(-3);// -3 shut or not visited, otherwise the cell one came from
   const shut=new Uint8Array(w*h);for(let k=0;k<w*h;k++)if(!contains(plan.poly,...at(k)))shut[k]=1;
-  for(const s of solidsOf(plan,true,f)){const i0=Math.max(0,Math.floor((Math.min(s.ax,s.bx)-R-b.x0)/S)),i1=Math.min(w-1,Math.ceil((Math.max(s.ax,s.bx)+R-b.x0)/S)),j0=Math.max(0,Math.floor((Math.min(s.az,s.bz)-R-b.y0)/S)),j1=Math.min(h-1,Math.ceil((Math.max(s.az,s.bz)+R-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(!shut[k]&&segmentDistance(b.x0+i*S,b.y0+j*S,[s.ax,s.az],[s.bx,s.bz])<R)shut[k]=1;}}
+  const y=plan.base+(f?plan.rise:0);for(const s of solidsOf(plan,true,f)){if(s.y0>y+1.7||s.y1<y+.15)continue;const i0=Math.max(0,Math.floor((Math.min(s.ax,s.bx)-R-b.x0)/S)),i1=Math.min(w-1,Math.ceil((Math.max(s.ax,s.bx)+R-b.x0)/S)),j0=Math.max(0,Math.floor((Math.min(s.az,s.bz)-R-b.y0)/S)),j1=Math.min(h-1,Math.ceil((Math.max(s.az,s.bz)+R-b.y0)/S));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(!shut[k]&&segmentDistance(b.x0+i*S,b.y0+j*S,[s.ax,s.az],[s.bx,s.bz])<R)shut[k]=1;}}
   if(f&&!plan.stairs)return g;const [x,z]=f?[plan.stairs.high.x,plan.stairs.high.z]:plan.world(0,.6);let start=-1,d=.8;for(let k=0;k<w*h;k++)if(!shut[k]){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;start=k;}}
   if(start<0)return g;g[start]=-1;const q=[start];for(let n=0;n<q.length;n++){const k=q[n],i=k%w;for(const [m,ok] of [[k+1,i<w-1],[k-1,i>0],[k+w,k+w<w*h],[k-w,k>=w]])if(ok&&!shut[m]&&g[m]===-3){g[m]=k;q.push(m);}}return g;});
  const nearest=(f,x,z)=>{let c=-1,d=1e9;const g=back[f];for(let k=0;k<g.length;k++)if(g[k]>-3){const [u,v]=at(k),q=Math.hypot(u-x,v-z);if(q<d){d=q;c=k;}}return [c,d];};
@@ -132,7 +138,7 @@ function lost(plan){const r=reachable(plan);if(plan.stairs&&!r.has(0,plan.stairs
 export function solidsOf(plan,open=false,floor=-1){
  const out=[],{b,base,rise,main,two}=plan,put=(p,q,y0,y1,fl=-1)=>{if(floor<0||fl<0||fl===floor)out.push({ax:p[0],az:p[1],bx:q[0],bz:q[1],y0,y1});},top=b.y1+2,m=main.wall;
  for(let i=0;i<plan.ring.length;i++){const e=edgeOf(plan.ring,i);if(floor>=0)break;if(i!==main.edge){put(e.from,e.to,b.y0,top);continue;}put(e.from,e.at(main.t0),b.y0,top);put(e.at(main.t1),e.to,b.y0,top);put(e.at(main.t0),e.at(main.t1),main.y1+.02,top);}
- const o=plan.world(0,0);for(const g of plan.edges){const s=(o[0]-g.a[0])*g.u[0]+(o[1]-g.a[1])*g.u[1],d=Math.abs((o[0]-g.a[0])*g.n[0]+(o[1]-g.a[1])*g.n[1]);if(d<.06&&s>0&&s<g.L){const at=t=>[g.a[0]+g.u[0]*t,g.a[1]+g.u[1]*t],h=plan.door.half;put(g.a,at(s-h),b.y0,top);put(at(s+h),g.b,b.y0,top);put(at(s-h),at(s+h),main.y1+.02,top);}else put(g.a,g.b,b.y0,top);}
+ const o=plan.world(0,0);for(const g of plan.edges){const s=(o[0]-g.a[0])*g.u[0]+(o[1]-g.a[1])*g.u[1],d=Math.abs((o[0]-g.a[0])*g.n[0]+(o[1]-g.a[1])*g.n[1]);if(d<.4&&s>plan.door.half&&s<g.L-plan.door.half&&Math.abs(g.n[0]*m.n[0]+g.n[1]*m.n[1])>.9){const at=t=>[g.a[0]+g.u[0]*t,g.a[1]+g.u[1]*t],h=plan.door.half;put(g.a,at(s-h),b.y0,top);put(at(s+h),g.b,b.y0,top);put(at(s-h),at(s+h),main.y1+.02,top);}else put(g.a,g.b,b.y0,top);}
  for(const t of [main.t0,main.t1])put(m.at(t),m.at(t,-WALL),base-1,main.y1);if(!open)put(m.at(main.t0,-.12),m.at(main.t1,-.12),base-1,main.y1);
  for(const p of plan.partitions){for(const [a,c] of p.spans)put(a,c,p.y0-.1,p.y1,p.floor);put(...p.gap,p.head,p.y1,p.floor);}
  if(two){const s=plan.stairs,k=boxPoly({x:s.x,z:s.z,u:s.u,w:s.run,d:s.w}),y=base,F=base+rise;// k: low-, high-, high+, low+
@@ -143,7 +149,7 @@ export function solidsOf(plan,open=false,floor=-1){
 // What is underfoot inside, on the stairs and on the doorstep; null anywhere else.
 export function floorAt(plan,x,z,y=Infinity){
  const {base,rise,main,two}=plan,m=main.wall,t=(x-m.from[0])*m.u[0]+(z-m.from[1])*m.u[1],d=(x-m.from[0])*m.n[0]+(z-m.from[1])*m.n[1];
- if(t>main.t0-.15&&t<main.t1+.15&&d>-WALL-.05&&d<1.25&&y<base+1.6)return d<=.35?base:Math.max(plan.street,base+(plan.street-base)*Math.min(1,(d-.35)/.9));
+ if(t>main.t0-.15&&t<main.t1+.15&&d>-WALL-.05&&d<.35+plan.flight&&y<base+1.6)return d<=.35?base:Math.max(plan.street,base+(plan.street-base)*(d-.35)/plan.flight);
  if(!contains(plan.poly,x,z))return null;
  if(two){const s=plan.stairs,a=(x-s.x)*s.u[0]+(z-s.z)*s.u[1],c=-(x-s.x)*s.u[1]+(z-s.z)*s.u[0];if(Math.abs(a)<s.run/2&&Math.abs(c)<s.w/2+.02)return base+rise*(a/s.run+.5);if(y>base+rise*.55)return base+rise;}
  return base;
