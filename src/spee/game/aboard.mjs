@@ -92,7 +92,8 @@ export function factsOf(career,fx){
    if(!q.crane)return {...q,state:'bare',can:false};
    const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),why=p.tier>v.grid.tier?'c_rank':clash?'c_clash':s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
   case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
-  case'undock':return {state:'ready',can:true};
+  case'undock':case'bed':return {state:'ready',can:true};
+  case'watch':return {state:fx.watch.done?'done':'open',can:!fx.watch.done};
   case'tank':case'patch':{const v=fx.craft?.[what==='tank'?'fuel':'hull']??100;return {state:v>99.5?what==='tank'?'full':'sound':'open',value:Math.floor(v),can:v<=99.5};}
   case'traffic':{const n=(fx.contacts??[]).filter(c=>!c.known).length;return {state:n?'ready':'known',count:n,can:n>0};}
   case'eva':{const why=career.evaWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
@@ -109,6 +110,7 @@ export function workFixture(career,fx){
   case'ammo':return {...career.resupply(),did:'supplied'};
   case'turret':return {...career.buyTurret(),did:'taken'};
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
+  case'watch':fx.watch.done=true;return {ok:true,did:'repaired',watch:true};
   case'tank':fx.craft.fuel=100;fx.craft.heat=0;fx.craft.hot=false;return {ok:true,did:'fuelled'};
   case'patch':fx.craft.hull=100;return {ok:true,did:'repaired'};
   case'traffic':for(const c of fx.contacts)c.known=true;return {ok:true,did:'pulled',traffic:q.count};

@@ -18,7 +18,8 @@ import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureP
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
 import {SQUAD_NAMES} from './field-sim.mjs';
 import {createOutposts,outpostMission,OUTPOSTS,GARRISON_COST} from './outposts.mjs';
-import {createFleet,FLEET} from './fleet.mjs';
+import {WATCHES,WATCH_GAIN} from './watch.mjs';
+import {createFleet,FLEET,HOME,YARD_DAYS} from './fleet.mjs';
 import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
 import {rng} from './site.mjs';
 
@@ -183,16 +184,18 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   },
   // An order in force on the ground of this world: the craft may go down with it, straight from orbit.
   sortieGround(){const m=active?find(active):null;return Boolean(m&&m.worldId===location&&!m.homageSite&&!m.archiveIsolated&&!['ship','station'].includes(m.env)&&(typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky)!=='space');},
-  sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,ground:career.sortieGround(),fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
+  sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,ground:career.sortieGround(),yard:location===HOME&&fleet.yard?{id:fleet.yard.id,built:1-fleet.yard.left/YARD_DAYS}:null,fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
   settleSortie(r){
    if(career.sortieWhy()||r?.worldId!==location)return {ok:false,reason:'invalid'};
    const known=new Map(orbitContacts(location,career.sortieOptions()).map(c=>[c.id,c])),fresh=(l,kind)=>[...new Set(l??[])].filter(id=>{const c=known.get(id);return c?.kind===kind&&!c.done;}),out={ok:true,req:0,xp:0,goods:{},credits:0,mission:null,ended:null};
    const pay=n=>{out.req+=n;spent.req-=n;},learn=n=>{out.xp+=n;xp+=n;};
    for(const id of fresh(r.repaired,'relay')){settleOrbit(id);pay(45);learn(25);standing={...standing,colonists:Math.min(100,standing.colonists+4)};}
+   for(const id of fresh(r.built,'yard')){settleOrbit(id);if(fleet.weld())out.built=true;learn(20);}
    for(const id of fresh(r.surveyed,'moon')){settleOrbit(id);learn(35);stats.surveys=(stats.surveys??0)+1;}
    for(const id of fresh(r.towed,'pod')){settleOrbit(id);const g=['parts','alloy','medical'][Number(id.slice(3))%3],held=Object.values(cargo).reduce((a,b)=>a+b,0),n=Math.min(4,HOLD_UNITS-held);if(n>0){cargo[g]=(cargo[g]??0)+n;out.goods[g]=(out.goods[g]??0)+n;}if(n<4){out.credits+=(4-n)*25;spent.credits-=(4-n)*25;}learn(10);}
    if(meeting?.id==='raiders'&&r.raiders>=2){out.ended='raiders';meeting=null;pay(140);learn(60);note('Deux vedettes pillardes abattues','Two raider launches shot down');}
    else if(meeting?.id==='distress'&&r.rescued){out.ended='distress';meeting=null;stats.civiliansSaved+=4;learn(40);standing={...standing,colonists:Math.min(100,standing.colonists+9)};note('Quatre naufragés ramenés à bord','Four castaways brought aboard');}
+   if(r.how==='pod'){ship=wearShip(ship,{hit:3},'sortie'+day);learn(10);note('Appareil perdu, pilote rentré en capsule','Craft lost, pilot home in the pod');}
    if(r.how==='lost'){ship=wearShip(ship,{hit:8},'sortie'+day);note('Appareil perdu, pilote repêché','Craft lost, pilot recovered');}
    advance(r.how==='towed'||r.how==='lost'?1:.25);
    if(r.how==='board'){const c=known.get(r.board);if(c&&!c.done&&(c.kind==='wreck'&&!meeting||c.kind==='derelict'&&meeting?.id==='derelict')){if(c.kind==='wreck'){meeting={id:'derelict',seed:7+Object.keys(WORLDS).indexOf(location)*13,orbit:c.id};if(active)shelved=active;}meeting.accepted=true;const m=encounterMission('derelict',location,meeting.seed);active=m.id;out.mission=m;}}
@@ -220,6 +223,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   fleet(){return {ships:fleet.ships.map(q=>({...q,place:fleet.place(q.id)})),yard:fleet.yard};},
   fleetQuote(id,to){if(!FLEET[id]||!WORLDS[to])throw Error('Unknown ship or system');const c=fleet.canSend(id,to);if(!c.ok)return c;const p=planRoute(OPHIR_ATLAS,fleet.ships.find(q=>q.id===id).at,to),legs=p.systems.slice(1).map((w,i)=>[w,dist([p.systems[i],w])]);return {ok:true,legs,systems:p.systems,days:Math.max(1,Math.ceil(legs.reduce((n,l)=>n+l[1],0)/.9))};},
   fleetSend(id,to){const q=career.fleetQuote(id,to);return q.ok?fleet.send(id,to,q.legs):q;},
+  // The night watch leaves its mark on the system it was about, good or bad.
+  settleWatch(kind,done){const k=WATCHES[kind]?.system;if(!k)return {ok:false};ship={...ship,[k]:Math.max(1,Math.min(100,ship[k]+(done?WATCH_GAIN:-WATCH_GAIN)))};if(done)xp+=20;note(done?'Quart de nuit : panne réglée':'Quart de nuit : panne laissée',done?'Night watch: fault cleared':'Night watch: fault left alone');return {ok:true,system:k,value:Math.round(ship[k])};},
   fleetBuild(id){const r=fleet.canBuild(id);if(!r.ok)return r;const [credits,req]=r.cost;if(wallet().credits<credits||wallet().req<req)return {ok:false,reason:'funds'};pay(credits,'credits');pay(req);return fleet.build(id);},
   // The epilogue is owed once the last chapter is closed, until it has been walked.
   epilogue(v){if(v)flags.epilogue=v;return flags.epilogue==='owed'?campaign.state.epilogue:null;},

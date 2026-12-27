@@ -28,6 +28,8 @@ export function createFleet(checkpoint=null){
   send(id,to,legs){const r=this.canSend(id,to);if(!r.ok)return r;if(!legs?.length||legs.at(-1)[0]!==to||legs.some(l=>!(l[1]>0)))throw Error('Invalid route');const s=find(id);s.path=legs.map(l=>[...l]);s.gone=0;return {ok:true,days:Math.max(1,Math.ceil(total(s)/FLEET_SPEED))};},
   canBuild(id){return !FLEET[id]?.yard||find(id)?{ok:false,reason:'none'}:yard?{ok:false,reason:'yard'}:{ok:true,cost:FLEET[id].yard};},
   build(id){const r=this.canBuild(id);if(!r.ok)return r;yard={id,left:YARD_DAYS};return r;},
+  // A shift of welding by hand is worth a day of the yard; the last day belongs to the yard itself.
+  weld(){if(!yard||yard.left<=1)return false;yard.left-=1;return true;},
   // One day for everyone. `hooks.arrive(ship,from,to)` does the work of the port and returns the damage taken there; `hooks.refit(points)` pays the dock.
   day(hooks={}){
    const events=[];
