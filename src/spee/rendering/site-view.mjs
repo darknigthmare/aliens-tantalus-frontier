@@ -142,14 +142,14 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
  for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}
   if(p.kind==='tank'&&site.passages&&by.has('medlab_tank')){const h=buildFacehugger(Math.round(p.x));animateFacehugger(h,.4,{});h.root.scale.setScalar(.8);h.root.rotation.x=-1.25;h.root.position.set(p.x,p.y+1.45,p.z);out.add(h.root);}}
  return out;}
-let flakeMap=null;const flake=T=>{if(!flakeMap){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);flakeMap=new T.CanvasTexture(c);}return flakeMap;};
+let flakeMap=null;export const flake=T=>{if(!flakeMap){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);flakeMap=new T.CanvasTexture(c);}return flakeMap;};
 const rocks=[];function rockGeo(T,i){if(!rocks[i]){const g=new T.SphereGeometry(1,44,30),p=g.attributes.position,u=g.attributes.uv,r=rng('rock'+i),w=Array.from({length:14},()=>{const a=r()*6.28,b=r()*2-1,c=Math.sqrt(1-b*b);return [Math.cos(a)*c,b,Math.sin(a)*c,.42+r()*.38];}),k=Array.from({length:5},()=>[r()*3+1,r()*3+1,r()*3+1,r()*6]);for(let n=0;n<p.count;n++){const x=p.getX(n),y=p.getY(n),z=p.getZ(n);let s=1;
  // Fracture planes first, weathering after.
  for(const [a,b,c,d] of w){const q=x*a+y*b+z*c;if(q*s>d)s=d/q;}for(const [a,b,c,q] of k)s+=.03*Math.sin(x*a+y*b+z*c+q)+.012*Math.sin(x*a*4+z*c*4+y*b*3+q);p.setXYZ(n,x*s,y*s*.85,z*s);u.setXY(n,u.getX(n)*3,u.getY(n)*2);}g.computeVertexNormals();rocks[i]=g;}return rocks[i];}
 
 // Same bearing for the painted sun, the light that casts shadows and the glow in the air.
 const SUN=[-36,38,48];
-function buildSky(T,s,seed){
+export function buildSky(T,s,seed){
  const top=new T.Color(s.top),low=new T.Color(s.low),tau=new T.Vector3(...opticalDepth(top.toArray(),low.toArray())),m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color(s.top)},low:{value:new T.Color(s.low)},sun:{value:new T.Color(s.sun)},dir:{value:new T.Vector3(...SUN).normalize()},tau:{value:tau},stars:{value:s.stars},time:{value:0},cover:{value:s.stars>=1?.0:.62}},
   vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 d;uniform vec3 top,low,sun,dir,tau;uniform float stars,time,cover;${SCATTER}
@@ -237,7 +237,7 @@ export function buildColonyBuilding(T,b){
  const out=fuse(T,g);out.position.set(b.x,0,b.z);out.rotation.y=b.yaw??0;return out;
 }
 
-const envs=new Map();function environmentFor(T,renderer,key,o){if(!envs.has(key))envs.set(key,createEnvironment(T,renderer,o).texture);return envs.get(key);}
+const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.has(key))envs.set(key,createEnvironment(T,renderer,o).texture);return envs.get(key);}
 export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null}={}){
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);

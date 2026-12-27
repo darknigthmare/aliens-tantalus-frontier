@@ -15,8 +15,8 @@ import {createWellsView} from './wells-view.mjs';
 const UNITS={joe:'joe',merc:'merc',pirate:'pirate',yautja:'yautja'};
 const turn=(o,yaw,k)=>{o.rotation.y+=Math.atan2(Math.sin(yaw-o.rotation.y),Math.cos(yaw-o.rotation.y))*Math.min(1,k);};
 
-export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality=1,profile={},wardrobe=null,op=null,walker=null,renderer=null,lang=()=>'fr',aboard=null}={}){
- initFigures(T);const view=createSiteView(T,scene,site,{sky,hazard,quality,renderer}),root=new T.Group();scene.add(root);
+export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality=1,profile={},wardrobe=null,op=null,walker=null,renderer=null,lang=()=>'fr',aboard=null,stage=null,devices=[]}={}){
+ initFigures(T);const view=stage??createSiteView(T,scene,site,{sky,hazard,quality,renderer}),root=new T.Group();scene.add(root);
  const wear=readWardrobe(wardrobe),airless=Boolean(op&&(site.airless||site.underwater)&&!op.mission.archiveIsolated&&!op.mission.homageSite),chosen=composeLook(outfitById(wear.outfit).look,wear.parts,{name:wardrobe?.name,rank:wardrobe?.rank}),myLook=airless&&!chosen.sealed?VACUUM_LOOK:chosen,squadBase=outfitById(wear.squad).look,squadLook=id=>crewLook(squadBase,wardrobe?.crew?.[id]);
  const actors=new Map(),fx=[],own=[];const keep=o=>{own.push(o);return o;};
  let glare=1; // Close to a surface the eye closes down: the beam must not burn what is being looked at.
@@ -38,7 +38,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const bloodOf=k=>k==='joe'?'white':UNITS[k]?'red':'blood';let last='drone';
  for(const d of op?.devices??[]){if(d.gravity){d.free=true;d.state=()=>site.zeroG?'next':'done';continue;}if(d.circuit){d.free=true;d.on=()=>op.grid.circuits[d.circuit];d.state=()=>d.on()?'done':'next';d.name=()=>GRID_NAMES[d.circuit][lang()==='en'?1:0];continue;}const o=op.mission.objectives[d.index];d.label=()=>lang()==='en'?o.en:o.fr;}
  const deckView=aboard?createAboardView(T,site.deck,{...aboard,finish:wear.finish,quality}):null;if(deckView)root.add(deckView.root);
- const handles=createDevicesView(T,site,{devices:op?.devices??aboard?.devices??[],lang,liftDeck:site.deck==='P'?null:site.deck??null});root.add(handles.root);let work=0,touch=0;
+ const handles=createDevicesView(T,site,{devices:op?.devices??aboard?.devices??devices,lang,liftDeck:site.deck==='P'?null:site.deck??null});root.add(handles.root);let work=0,touch=0;
  const wells=site.wells?createWellsView(T,site,{lang}):null;if(wells)root.add(wells.root);
  // The weapon in hand, with the marine's own forearms.
  const mySex=profile.body==='f'?'female':'male',held=new T.Group();camera.add(held);
@@ -156,7 +156,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     if(apc){const v=op.vehicle;apc.visible=!seat;apc.position.set(v.x,site.ground(v.x,v.z),v.z);apc.rotation.y=v.yaw;apc.userData.wheels.forEach(w=>w.rotation.x+=v.speed*dt/(apc.userData.radius??.62));apc.userData.turret.rotation.y=p.vehicle?(p.seat==='turret'?p.yaw:v.gun??v.yaw)-v.yaw:0;
      if(seat){cabin??=(()=>{const q=buildInterior(T,{renderer,scene,quality});root.add(q.group);return q;})();cabin.group.visible=true;cabin.update(dt,op,p.seat,[apc,held,beacon]);}else if(cabin)cabin.group.visible=false;}
     flags.forEach(f=>f.update(dt,op,time));
-   }else for(const n of walker.npcs){const h=actor('n'+n.id,()=>n.look!==undefined?buildHuman({outfit:n.job==='child_family'?'civil':n.job==='maintenance_synth'?'joe':n.job==='miner_tech'||n.look%5===0?'tech':'civil',sex:n.sex,child:n.child,seed:n.look,skin:n.look%5,hair:n.look%6,weapon:null,scale:n.child?.72:n.look%6===5?.93:1}):crewFigure(n.id,null,n.i));place(h,n,dt*7);animateHuman(h,dt,{speed:n.moving,talk:talking===n.id});}
+   }else for(const n of walker.npcs){const h=actor('n'+n.id,()=>n.outfit?buildHuman({outfit:n.outfit,seed:n.i+3,skin:n.i%5,hair:n.i%6}):n.look!==undefined?buildHuman({outfit:n.job==='child_family'?'civil':n.job==='maintenance_synth'?'joe':n.job==='miner_tech'||n.look%5===0?'tech':'civil',sex:n.sex,child:n.child,seed:n.look,skin:n.look%5,hair:n.look%6,weapon:null,scale:n.child?.72:n.look%6===5?.93:1}):crewFigure(n.id,null,n.i));place(h,n,dt*7);animateHuman(h,dt,{speed:n.moving,talk:talking===n.id});}
    beacon.visible=Boolean(marker);if(marker){beacon.position.set(marker.x,site.ground(marker.x,marker.z)+.03+Math.abs(Math.sin(time*1.6))*.06,marker.z);beaconMat.opacity=.25+.2*Math.sin(time*3.2);}
    for(const [k,a] of actors)if(!a.seen){root.remove(a.root);actors.delete(k);}
    for(let i=fx.length;i--;){const q=fx[i];q.life-=dt;if(q.life<=0){root.remove(q.o);fx.splice(i,1);}else q.step(q.life/q.max);}
