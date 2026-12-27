@@ -14,16 +14,16 @@ export const FLEET=Object.freeze({
 const KEYS=Object.keys(FLEET),NEAR=90,HIDE=150,GONE=235,BOX=4,CELL=8;
 const mix=(a,b,t)=>a+(b-a)*t;
 
-export function createTraffic(zone,streets,{count=24,seed=7,floor=null,statics=[]}={}){
+export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
  let r=(seed*2654435761)>>>0||1,time=0,serial=0;const rand=()=>((r=Math.imul(r^r>>>15,r|1),r^=r+Math.imul(r^r>>>7,r|61),(r^r>>>14)>>>0)/4294967296);
  const cars=[],events=[],claims=new Map(),stats={spawned:0,freed:0,hits:0,horns:0},cells=new Map(),still=new Map();
  const key=(x,z)=>Math.floor(x/CELL)*4099+Math.floor(z/CELL),put=(m,o)=>{const k=key(o.x,o.z);const c=m.get(k);if(c)c.push(o);else m.set(k,[o]);};
  for(const s of statics)put(still,s);
  const usable=e=>e.drive&&e.way>=0&&(e.open??=e.back.open??(()=>{for(let t=3;t<e.len;t+=6)if(zone.blocked(e.from.x+e.u[0]*t,e.from.z+e.u[1]*t,.9))return false;return true;})());
- const ground=(x,z,b)=>b?floor?.(x,z)??zone.land(x,z):zone.land(x,z);
+ const ground=(x,z,q)=>q.b?q.y:zone.land(x,z),span=(e,t)=>e.bridge&&e.y0!=null?mix(e.y0,e.y1,Math.max(0,Math.min(1,t/e.len))):null;
 
  // --- Path: points {x,z,d,lim,b}, junction marks {node,d,key,stop,u}.
- const push=(c,x,z,lim,b)=>{const q=c.path.at(-1);const d=q?Math.hypot(x-q.x,z-q.z):0;if(q&&d<.05)return;c.path.push({x,z,d:(q?.d??0)+d,lim,b});};
+ const push=(c,x,z,lim,b,y=null)=>{const q=c.path.at(-1);const d=q?Math.hypot(x-q.x,z-q.z):0;if(q&&d<.05)return;c.path.push({x,z,d:(q?.d??0)+d,lim,b,y:b&&y!==null?y:zone.land(x,z)});};
  const lanePoint=(e,t,o)=>{const n=right(e.u);return[e.from.x+e.u[0]*t+n[0]*o,e.from.z+e.u[1]*t+n[1]*o];};
  function next(c,e){const all=e.to.cars.filter(f=>f!==e.back&&usable(f)&&Math.hypot(f.to.x-streets.net.cx,f.to.z-streets.net.cz)<425);if(!all.length)return e.w>=5.6&&!e.way?e.back:null;
   const S=FLEET[c.type],fit=all.filter(f=>f.w>=S.road),from=fit.length?fit:all;let sum=0;const w=from.map(f=>{const k=f.u[0]*e.u[0]+f.u[1]*e.u[1];const q=k<-.75?.02:(.35+Math.max(0,k)*1.5)*(f.w/8)**1.4;sum+=q;return q;});let k=rand()*sum;for(let i=0;i<from.length;i++)if((k-=w[i])<=0)return from[i];return from.at(-1);}
@@ -31,23 +31,23 @@ export function createTraffic(zone,streets,{count=24,seed=7,floor=null,statics=[
  function extend(c){const e=c.edge,f=next(c,e);if(!f)return false;const n=e.to,k=e.u[0]*f.u[0]+e.u[1]*f.u[1],turn=Math.acos(Math.max(-1,Math.min(1,k))),S=FLEET[c.type],lane=f.way&&f.w>=7.5?(k>.7?c.lane:rand()<.5?0:1):0,oa=c.o,ob=streets.lane(f,lane),cr=Math.max(0,...n.cars.filter(q=>q!==e.back&&q!==f).map(q=>q.w/2));
   const want=turn<.12?.6:turn>2.6?.5:Math.min(9,2.2+S.base*.75+turn*1.6),ra=Math.min(want,Math.max(.1,e.len*.48)),rb=Math.min(want,f.len*.48),A=lanePoint(e,e.len-ra,oa),B=lanePoint(f,rb,ob);
   let C=null;const den=e.u[0]*f.u[1]-e.u[1]*f.u[0];if(Math.abs(den)>.12){const t=((B[0]-A[0])*f.u[1]-(B[1]-A[1])*f.u[0])/den;if(t>0&&t<ra+14)C=[A[0]+e.u[0]*t,A[1]+e.u[1]*t];}C??=turn>2.6?[(A[0]+B[0])/2+e.u[0]*6,(A[1]+B[1])/2+e.u[1]*6]:[(A[0]+B[0])/2,(A[1]+B[1])/2];
-  const radius=turn<.12?99:Math.max(2.4,Math.min(ra,rb))/Math.tan(Math.min(1.45,turn/2)),lim=Math.max(2.4,Math.sqrt(2.5*radius)),b=e.bridge&&f.bridge;
-  push(c,...A,PACE[e.kind]??8,e.bridge);const at=c.path.at(-1).d;if(n.busy||n.box)c.marks.push({node:n,key:n.box??n,stop:at+ra-(Math.max(cr,2.4)+1.9),mid:at+ra,out:0,u:e.u,from:e,to:f,major:e.w});
-  for(let i=1;i<=6;i++){const t=i/6,s=1-t;push(c,A[0]*s*s+2*C[0]*s*t+B[0]*t*t,A[1]*s*s+2*C[1]*s*t+B[1]*t*t,lim,b);}
+  const soft=turn<.7?(Math.min(e.len,14)+Math.min(f.len,14))/2/Math.max(.02,turn):0,radius=turn<.12?99:Math.max(soft,Math.max(2.4,Math.min(ra,rb))/Math.tan(Math.min(1.45,turn/2))),lim=Math.max(2.4,Math.sqrt(2.5*radius));
+  push(c,...A,PACE[e.kind]??8,e.bridge,span(e,e.len-ra));const at=c.path.at(-1).d;if(n.busy||n.box)c.marks.push({node:n,key:n.box??n,stop:at+ra-(Math.max(cr,2.4)+1.9),mid:at+ra,out:0,u:e.u,from:e,to:f,major:e.w});
+  for(let i=1;i<=6;i++){const t=i/6,s=1-t;push(c,A[0]*s*s+2*C[0]*s*t+B[0]*t*t,A[1]*s*s+2*C[1]*s*t+B[1]*t*t,lim,e.bridge||f.bridge,mix(span(e,e.len-ra)??zone.land(...A),span(f,rb)??zone.land(...B),t));}
   const m=c.marks.at(-1);if(m?.node===n&&!m.out)m.out=c.path.at(-1).d+Math.max(0,cr-rb)+1;
   c.edge=f;c.o=ob;c.lane=lane;c.turn=turn<.35?0:Math.sign(den);c.turnAt=at;return true;}
- const pose=(c,s,out)=>{const P=c.path;let i=c.i;while(i<P.length-2&&P[i+1].d<s)i++;while(i>0&&P[i].d>s)i--;const a=P[i],b=P[i+1]??a,t=b.d>a.d?(s-a.d)/(b.d-a.d):0;out.x=mix(a.x,b.x,t);out.z=mix(a.z,b.z,t);out.b=b.b;out.lim=b.lim;const L=b.d-a.d||1;out.ux=(b.x-a.x)/L;out.uz=(b.z-a.z)/L;return out;};
+ const pose=(c,s,out)=>{const P=c.path;let i=c.i;while(i<P.length-2&&P[i+1].d<s)i++;while(i>0&&P[i].d>s)i--;const a=P[i],b=P[i+1]??a,t=b.d>a.d?(s-a.d)/(b.d-a.d):0;out.x=mix(a.x,b.x,t);out.z=mix(a.z,b.z,t);out.b=a.b||b.b;out.y=mix(a.y,b.y,t);out.lim=b.lim;const L=b.d-a.d||1;out.ux=(b.x-a.x)/L;out.uz=(b.z-a.z)/L;return out;};
  const F={},R={},Q={};
  const discs=(c)=>{const S=FLEET[c.type],n=Math.max(1,Math.round(S.len/S.wid));for(let i=0;i<n;i++){const t=S.wid/2+(S.len-S.wid)*(n>1?i/(n-1):.5)-S.len/2,q=c.discs[i]??={car:c,r:S.wid/2};q.x=c.x+c.fx*t;q.z=c.z+c.fz*t;put(cells,q);}};
  function settle(c,dt=0){const S=FLEET[c.type];pose(c,c.s,F);while(c.i<c.path.length-2&&c.path[c.i+1].d<c.s-S.len)c.i++;pose(c,c.s-S.base,R);if(dt){const d=c.want-c.side,m=dt*Math.min(1.1,.12*c.v+.05);c.side+=Math.max(-m,Math.min(m,d));}
   const n=c.side;const fx=F.x-F.uz*n,fz=F.z+F.ux*n,rx=R.x-R.uz*(c.back??n),rz=R.z+R.ux*(c.back??n);if(dt)c.back=(c.back??n)+(n-(c.back??n))*Math.min(1,c.v*dt/S.base);
-  const L=Math.hypot(fx-rx,fz-rz)||1;c.fx=(fx-rx)/L;c.fz=(fz-rz)/L;const m=S.len/2-S.nose;c.x=fx-c.fx*m;c.z=fz-c.fz*m;c.yaw=Math.atan2(c.fx,c.fz);const ya=ground(fx,fz,F.b),yb=ground(rx,rz,R.b);c.y=mix(ya,yb,m/S.base);c.pitch=Math.atan2(ya-yb,S.base);c.steer=Math.max(-.6,Math.min(.6,Math.atan2(F.ux*c.fz-F.uz*c.fx,F.ux*c.fx+F.uz*c.fz)));}
+  const L=Math.hypot(fx-rx,fz-rz)||1;c.fx=(fx-rx)/L;c.fz=(fz-rz)/L;const m=S.len/2-S.nose;c.x=fx-c.fx*m;c.z=fz-c.fz*m;c.yaw=Math.atan2(c.fx,c.fz);const ya=ground(fx,fz,F),yb=ground(rx,rz,R);c.y=mix(ya,yb,m/S.base);c.pitch=Math.atan2(ya-yb,S.base);c.steer=Math.max(-.6,Math.min(.6,Math.atan2(F.ux*c.fz-F.uz*c.fx,F.ux*c.fx+F.uz*c.fz)));}
  const hidden=(x,z,eye)=>{const dx=x-eye.x,dz=z-eye.z,L=Math.hypot(dx,dz);let hit=0;for(let t=5;t<L-4;t+=5)if(zone.blocked(eye.x+dx*t/L,eye.z+dz*t/L)&&++hit>1)return true;return false;};
  function spawn(eye,first){const list=streets.net?.edges;if(!list?.length)return false;
   for(let k=0;k<14;k++){const e=list[Math.floor(rand()*list.length)];if(!e.drive||e.len<5||rand()>(e.w/9)*(e.len/30+.25)||!usable(e))continue;const t=2+rand()*(e.len-3),x=e.from.x+e.u[0]*t,z=e.from.z+e.u[1]*t,d=Math.hypot(x-eye.x,z-eye.z);if(d>GONE-15||d<(first?16:45)||k<9&&d>135||!first&&d<HIDE+15&&!hidden(x,z,eye))continue;
    const fit=KEYS.filter(q=>FLEET[q].road<=e.w);let sum=0;for(const q of fit)sum+=FLEET[q].share;let p=rand()*sum;const type=fit.find(q=>(p-=FLEET[q].share)<=0)??'pod',S=FLEET[type];
    const c={id:++serial,type,path:[],marks:[],i:0,edge:e,lane:rand()<.5?0:1,s:0,v:0,side:0,want:0,discs:[],paint:Math.floor(rand()*1e6),mood:.88+rand()*.22,wait:0,brake:0,horn:-9,spin:0,turn:0,push:0};c.o=streets.lane(e,c.lane);
-   push(c,...lanePoint(e,Math.min(t,.2)-S.len-1,c.o),9,e.bridge);push(c,...lanePoint(e,.1,c.o),PACE[e.kind],e.bridge);c.s=S.len+1+t;for(let q=0;q<9&&c.path.at(-1).d<c.s+70;q++)if(!extend(c))break;if(c.path.at(-1).d<c.s+12)continue;
+   push(c,...lanePoint(e,Math.min(t,.2)-S.len-1,c.o),9,e.bridge,span(e,0));push(c,...lanePoint(e,.1,c.o),PACE[e.kind],e.bridge,span(e,0));c.s=S.len+1+t;for(let q=0;q<9&&c.path.at(-1).d<c.s+70;q++)if(!extend(c))break;if(c.path.at(-1).d<c.s+12)continue;
    settle(c);c.v=Math.min(PACE[e.kind],F.lim)*.7;if(near(c.x,c.z,S.len/2+5)||statics.some(s=>Math.hypot(s.x-c.x,s.z-c.z)<S.len/2+s.r))continue;if(c.marks[0]&&c.marks[0].stop<c.s+4){c.v=0;if(c.marks[0].stop<c.s)continue;}
    discs(c);cars.push(c);stats.spawned++;return true;}return false;}
  const near=(x,z,d,but)=>{for(let j=Math.floor((x-d)/CELL);j<=Math.floor((x+d)/CELL);j++)for(let i=Math.floor((z-d)/CELL);i<=Math.floor((z+d)/CELL);i++)for(const q of cells.get(j*4099+i)??[])if(q.car!==but&&Math.hypot(q.x-x,q.z-z)<d+q.r)return q;return null;};

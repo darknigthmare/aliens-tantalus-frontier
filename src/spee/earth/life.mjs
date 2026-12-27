@@ -2,14 +2,13 @@
 import {createStreets} from './lanes.mjs';
 import {createTraffic} from './traffic.mjs';
 import {createPeople} from './people.mjs';
-import {createDecks} from './decks.mjs';
 // How busy a place is, from the hour and the weather: 0 to 1.
 export const bustle=(hour,weather='clear')=>{const h=((hour%24)+24)%24,day=h<5?.16:h<7?.16+(h-5)*.3:h<19?.9+.1*Math.cos((h-12.5)*.9):h<23?.9-(h-19)*.15:.3-(h-23)*.14;return Math.max(.12,Math.min(1,day))*({rain:.8,storm:.6,snow:.6}[weather]??1);};
 export const darkness=elevation=>Math.max(0,Math.min(1,(3-elevation)/9));
 
 export function createLife(zone,{traffic=22,people=40,slots=12,ground=null,hour=12,weather='clear',elevation=40}={}){
- const streets=createStreets(zone),floor=createDecks(zone),statics=(zone.parked??[]).map(p=>({x:p.x,z:p.z,r:Math.min(1.15,Math.max(.4,p.size[0]/2))})),cars=createTraffic(zone,streets,{count:traffic,seed:Math.round(Math.abs(zone.lat*997+zone.lon*331))+1,floor,statics}),share=bustle(hour,weather),night=darkness(elevation),events=[],crowd=createPeople(zone,streets,cars,{count:people,slots,share,rain:weather==='rain'||weather==='storm',night,ground:ground??((x,z)=>zone.land(x,z)),seed:Math.round(Math.abs(zone.lat*613+zone.lon*89))+5}),body={health:100,calm:99,falls:0};
- return{streets,cars,crowd,floor,ground:(x,z)=>zone.land(x,z),night,share,hour,weather,events,body,ride:null,
+ const streets=createStreets(zone),statics=(zone.parked??[]).map(p=>({x:p.x,z:p.z,r:Math.min(1.15,Math.max(.4,p.size[0]/2))})),cars=createTraffic(zone,streets,{count:traffic,seed:Math.round(Math.abs(zone.lat*997+zone.lon*331))+1,statics}),share=bustle(hour,weather),night=darkness(elevation),events=[],crowd=createPeople(zone,streets,cars,{count:people,slots,share,rain:weather==='rain'||weather==='storm',night,ground:ground??((x,z)=>zone.land(x,z)),seed:Math.round(Math.abs(zone.lat*613+zone.lon*89))+5}),body={health:100,calm:99,falls:0};
+ return{streets,cars,crowd,ground:(x,z)=>zone.land(x,z),night,share,hour,weather,events,body,ride:null,
   // One step. `player` is the walker's body, `people` the others on foot.
   step(dt,player,people=[]){events.length=0;const fresh=streets.follow(player.x,player.z,1),soft=[{x:player.x,z:player.z,r:.35,vx:player.vx,vz:player.vz,player:true,ride:Boolean(this.ride)}];if(this.ride)for(const d of this.ride)soft.push({...d,player:true,ride:true});
    for(const p of crowd.people)if((p.link?.cross||p.fear>0)&&p.moving>0||p.link?.cross&&p.clear)soft.push({x:p.x,z:p.z,r:.3,vx:p.vx,vz:p.vz});

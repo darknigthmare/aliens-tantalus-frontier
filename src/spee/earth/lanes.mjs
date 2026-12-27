@@ -17,7 +17,7 @@ const along=(p,a,b)=>{const x=b[0]-a[0],z=b[1]-a[1];return ((p[0]-a[0])*x+(p[1]-
 // One network around (cx,cz). A generator: every `yield` is a place where the work may wait for the next step.
 function* weave(zone,cx,cz){
  const side=keepsLeft(zone.lat,zone.lon)?-1:1,segs=[];
- for(const r of zone.roadsNear(cx,cz,REGION)){const drive=r.kind in PACE&&(r.w>=5||r.oneway&&r.w>=3.4);if(!drive&&!(r.kind in FOOT))continue;let L=0;
+ for(const r of zone.roadsNear(cx,cz,REGION)){if(r.pier)continue;const drive=r.kind in PACE&&(r.w>=5||r.oneway&&r.w>=3.4);if(!drive&&!(r.kind in FOOT))continue;let L=0;
   for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),s=L;L+=l;if(l<.05||segmentDistance(cx,cz,a,b)>REGION)continue;segs.push({a,b,r,drive,ya:r.bridge?r.ys?.[i-1]??null:null,yb:r.bridge?r.ys?.[i]??null:null,cuts:[0,1],s});}}
  yield;
  // Streets that meet without a shared point: the map drops points that lie on a straight line.
@@ -25,7 +25,7 @@ function* weave(zone,cx,cz){
  for(let i=0;i<segs.length;i++){const p=segs[i];p.i=i;}
  for(const p of segs){const seen=near.near((p.a[0]+p.b[0])/2,(p.a[1]+p.b[1])/2,Math.hypot(p.b[0]-p.a[0],p.b[1]-p.a[1])/2+1);
   for(const q of seen){if(q.i<=p.i||q.r===p.r&&Math.abs(q.s-p.s)<1e-6)continue;if(++work%700===0)yield;
-   for(const [m,n] of [[p,q],[q,p]])for(const e of [m.a,m.b]){const t=along(e,n.a,n.b);if(t>0&&t<1&&segmentDistance(e[0],e[1],n.a,n.b)<SNAP)n.cuts.push(t);}
+   for(const [m,n] of [[p,q],[q,p]])if(m.r.bridge===n.r.bridge||m.r.ramp||n.r.ramp)for(const e of [m.a,m.b]){const t=along(e,n.a,n.b);if(t>0&&t<1&&segmentDistance(e[0],e[1],n.a,n.b)<SNAP)n.cuts.push(t);}
    if(p.r.bridge!==q.r.bridge||(p.r.level??0)!==(q.r.level??0))continue;const k=cross(p.a,p.b,q.a,q.b);if(k){p.cuts.push(k[0]);q.cuts.push(k[1]);}}}
  yield;
  const nodes=[],cells=new Map(),nodeAt=(x,z)=>{const i=Math.floor(x),j=Math.floor(z);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)for(const n of cells.get((i+u)+','+(j+v))??[])if(Math.hypot(n.x-x,n.z-z)<SNAP)return n;const n={id:nodes.length,x,z,out:[]};nodes.push(n);const k=i+','+j;if(cells.has(k))cells.get(k).push(n);else cells.set(k,[n]);return n;};
