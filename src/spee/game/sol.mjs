@@ -22,6 +22,7 @@ export function placeAt(lat,lon,{snap=0}={}){
 // Unit vectors on the globe: +z is Greenwich, +y the north pole, east to the right of whoever looks from outside.
 export const toVector=(lat,lon)=>{const c=Math.cos(lat*RAD);return [c*Math.sin(lon*RAD),Math.sin(lat*RAD),c*Math.cos(lon*RAD)];};
 export const toPlace=([x,y,z])=>({lat:Math.asin(Math.max(-1,Math.min(1,y)))/RAD,lon:Math.atan2(x,z)/RAD});
+// It stands with Greenwich toward the bridge doors: Europe and Africa first.
 export const GLOBE=f({y:1.62,r:.62});
 // Where a line of sight meets the globe over the table, or null.
-export function aimGlobe(o,d,centre){const v=[o[0]-centre[0],o[1]-centre[1],o[2]-centre[2]],b=v[0]*d[0]+v[1]*d[1]+v[2]*d[2],c=v[0]**2+v[1]**2+v[2]**2-GLOBE.r**2,q=b*b-c;if(q<0||c<=0)return null;const t=-b-Math.sqrt(q);if(t<=0)return null;const p=v.map((k,i)=>(k+d[i]*t)/GLOBE.r);return {t,p,...toPlace(p)};}
+export function aimGlobe(o,d,centre){const v=[o[0]-centre[0],o[1]-centre[1],o[2]-centre[2]],b=v[0]*d[0]+v[1]*d[1]+v[2]*d[2],c=v[0]**2+v[1]**2+v[2]**2-GLOBE.r**2,q=b*b-c;if(q<0||c<=0)return null;const t=-b-Math.sqrt(q);if(t<=0)return null;const p=v.map((k,i)=>(k+d[i]*t)/GLOBE.r);return {t,p,...toPlace([-p[0],p[1],-p[2]])};}

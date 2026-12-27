@@ -14,7 +14,7 @@ vec3 earth(vec3 p,vec3 N,vec3 V,vec3 L){vec2 u=at(p);vec4 d=look(data,u);float l
  float hx=look(data,u+vec2(e.x,0.)).r-look(data,u-vec2(e.x,0.)).r,hy=look(data,u+vec2(0.,e.y)).r-look(data,u-vec2(0.,e.y)).r;
  vec3 E=normalize(vec3(p.z,0.,-p.x)+1e-5),Q=cross(p,E);vec3 lift=E*hx/c+Q*hy;vec3 col=look(day,u).rgb;col=mix(col,pow(col,vec3(.9))*vec3(.92,1.02,1.12),1.-land);
  float raw=dot(N,L),l=smoothstep(-.1,.3,raw),slope=clamp(dot(lift,LP)*-5.,-.6,.6)*land;
- float cl=smoothstep(.5,.72,fbm(p*3.4+vec3(t*.003,0.,fbm(p*2.6+3.)*1.7))*(.86+.28*n(p*vec3(1.4,7.,1.4))))*(1.-zones);
+ float cl=0.;if(zones<.5)cl=smoothstep(.5,.72,fbm(p*3.4+vec3(t*.003,0.,fbm(p*2.6+3.)*1.7))*(.86+.28*n(p*vec3(1.4,7.,1.4))));
  vec3 o=col*(l*1.45*(1.+slope)+.01);vec3 H=normalize(L+V);o+=vec3(1.,.93,.8)*pow(max(0.,dot(N,H)),90.)*(1.-land)*1.1*l*(1.-cl);
  float lamp=look(night,u).r;o+=vec3(1.7,1.05,.5)*lamp*lamp*(1.-smoothstep(-.12,.12,raw))*(1.-cl*.8);o=mix(o,vec3(.93,.95,.98)*(l*1.25+.012),cl*.86);
  if(zones>0.){float w=who(u);vec3 k=tint[int(w)];float edge=0.;vec2 s=vec2(1./2048.,1./1024.)*1.1;edge+=step(.5,abs(who(u+vec2(s.x,0.))-w))+step(.5,abs(who(u-vec2(s.x,0.))-w))+step(.5,abs(who(u+vec2(0.,s.y))-w))+step(.5,abs(who(u-vec2(0.,s.y))-w));
@@ -36,7 +36,7 @@ export function buildEarth(T,{radius=1500,site={lat:44,lon:5},face=null,sun,zone
 }
 // The globe over the map table, with the point in the hand and the landing place already chosen.
 export function buildTableGlobe(T,{pin}){
- const g=new T.Group(),e=buildEarth(T,{radius:GLOBE.r,zones:1,rise:.075,sun:[.3,.7,.5],detail:[320,200]});g.add(e);const mark=(c,r)=>{const m=new T.Group(),k=new T.MeshBasicMaterial({color:c,fog:false}),ring=new T.Mesh(new T.TorusGeometry(r,.0022,8,40),k),post=new T.Mesh(new T.CylinderGeometry(.0014,.0014,.09,8).rotateX(Math.PI/2).translate(0,0,.045),k),dot=new T.Mesh(new T.SphereGeometry(.007,14,10),k);dot.position.z=.09;m.add(ring,post,dot);m.visible=false;g.add(m);return m;},hand=mark(new T.Color(2.4,1.5,.4),.022),chosen=mark(new T.Color(.6,2.4,1.2),.03);
+ const g=new T.Group(),e=buildEarth(T,{radius:GLOBE.r,zones:1,rise:.075,sun:[-.3,.7,-.5],detail:[320,200]});g.rotation.y=Math.PI;g.add(e);const mark=(c,r)=>{const m=new T.Group(),k=new T.MeshBasicMaterial({color:c,fog:false}),ring=new T.Mesh(new T.TorusGeometry(r,.0022,8,40),k),post=new T.Mesh(new T.CylinderGeometry(.0014,.0014,.09,8).rotateX(Math.PI/2).translate(0,0,.045),k),dot=new T.Mesh(new T.SphereGeometry(.007,14,10),k);dot.position.z=.09;m.add(ring,post,dot);m.visible=false;g.add(m);return m;},hand=mark(new T.Color(2.4,1.5,.4),.022),chosen=mark(new T.Color(.6,2.4,1.2),.03);
  const put=(m,q)=>{m.visible=Boolean(q);if(!q)return;const v=new T.Vector3(...toVector(q.lat,q.lon));m.position.copy(v).multiplyScalar(GLOBE.r*1.012);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v);};
  return {g,update(dt,time,{aim=null,use=0}={}){e.userData.u.t.value=time;put(hand,aim);hand.scale.setScalar(1+use*.7);put(chosen,pin());}};
 }
