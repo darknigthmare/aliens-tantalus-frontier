@@ -2866,6 +2866,12 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/rendering/earth-view.mjs",
   "src/spee/earth/decks.mjs",
   "src/spee/earth/heights.mjs",
+  "docs/spee/SPEE_USCM_V225_PONTS_RIVES_SIECLE.md",
+  "scripts/verify-spee-earth-spans-v225.mjs",
+  "src/spee/earth/century.mjs",
+  "src/spee/earth/shore.mjs",
+  "src/spee/rendering/earth-century.mjs",
+  "src/spee/rendering/earth-decks.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

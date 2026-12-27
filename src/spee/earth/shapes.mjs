@@ -183,3 +183,15 @@ export function liveGrid(boxes, cell = 40) {
       return found;
     } };
 }
+
+// Inside test for one large outline asked thousands of times: its edges are sorted into bands first. Holes count as outside.
+export function insider(rings) {
+  const b = bounds(rings[0]), edges = rings.flatMap(r => r.map((p, i) => [r[(i + r.length - 1) % r.length], p])), n = Math.max(1, Math.min(400, edges.length >> 3)), h = (b.y1 - b.y0) / n || 1, bands = Array.from({ length: n }, () => []);
+  for (const e of edges) for (let k = Math.max(0, Math.floor((Math.min(e[0][1], e[1][1]) - b.y0) / h)); k <= Math.min(n - 1, Math.floor((Math.max(e[0][1], e[1][1]) - b.y0) / h)); k++) bands[k].push(e);
+  return (x, y) => {
+    if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) return false;
+    let inside = false;
+    for (const [p, q] of bands[Math.min(n - 1, Math.floor((y - b.y0) / h))]) if ((p[1] > y) !== (q[1] > y) && x < (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) + p[0]) inside = !inside;
+    return inside;
+  };
+}

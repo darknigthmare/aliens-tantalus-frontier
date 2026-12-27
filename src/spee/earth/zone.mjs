@@ -8,13 +8,17 @@
 //  zone.ready(x,z)         the plan of this spot is loaded; zone.tiles lists the loaded squares {key,x0,z0,x1,z1}
 //  zone.roadsNear / buildingsNear / wetAt / blocked / onRoad / streetAt / coverAt / urbanAt   ask anywhere
 //  zone.dress(ix,iz)       trees, lamps, parked things of one sector of SECTOR metres; made on demand, always the same
+//  zone.hold(bloc)         gives the place to a bloc and raises what the century added; zone.centuries lists it by tile, 'home' around the craft
+//  zone.moved              boxes whose ground changed after a new shore was read: whoever drew them draws them again
 //  building.id             stable name; its walls are the solids of the same id (solids.mjs); building.open=true lets people in
 //  zone.jobs               work spread over frames: zone.jobs.add(generator,{rank,key}), a few milliseconds a frame
-import {area,bounds,centroid,contains,grid,liveGrid,segmentDistance} from './shapes.mjs';
+import {area,bounds,centroid,contains,grid,insider,liveGrid,segmentDistance} from './shapes.mjs';
 import {tileSteps,tileBox} from './sources.mjs';
 import {createJobs} from './jobs.mjs';
 import {heightGuess} from './heights.mjs';
-import {raiseSpans} from './decks.mjs';
+import {centuryOf,towersOf} from './century.mjs';
+import {joinSea,lowerShore} from './shore.mjs';
+import {brooksOf,layPiers,raiseSpans} from './decks.mjs';
 
 export const PLAY=320,NEAR=345,WIDE=1700,SECTOR=160;
 export const UNKNOWN_HEIGHT=5;// What the tiles write when nobody measured the building.
@@ -63,16 +67,18 @@ export function landingSpot(buildings,waters,relief,{reach=300,half=9.5,tracks=[
 
 const segments=(pts,m=0)=>{const out=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];out.push({x0:Math.min(a[0],b[0])-m,y0:Math.min(a[1],b[1])-m,x1:Math.max(a[0],b[0])+m,y1:Math.max(a[1],b[1])+m});}return out;};
 // Ground heights on one lattice of five metres for the whole visit, worked out square by square when somebody asks.
-function lattice(raw,spot,alt,salts,seaY){
- const N=SECTOR/5+1,M=N+4,made=new Map(),a=new Float32Array(M*M),b=new Float32Array(M*M);let last=null,lx=NaN,lz=NaN;
+function lattice(raw,spot,alt,salts,tides,seaY){
+ const N=SECTOR/5+1,M=N+4,made=new Map(),a=new Float32Array(M*M),b=new Float32Array(M*M);let field=null,last=null,lx=NaN,lz=NaN;
  const soft=(p,q,m)=>{for(let j=m;j<M-m;j++)for(let i=m;i<M-m;i++){const k=j*M+i;q[k]=(p[k]*4+(p[k-1]+p[k+1]+p[k-M]+p[k+M])*2+p[k-M-1]+p[k-M+1]+p[k+M-1]+p[k+M+1])/16;}};
  const make=(ci,cj)=>{const X=ci*SECTOR,Z=cj*SECTOR;if(!raw.patch?.(spot.x-X+10,spot.y-Z+10,5,M,a))for(let j=0;j<M;j++)for(let i=0;i<M;i++){if(raw.patch&&a[j*M+i]===a[j*M+i])continue;const h=raw.relief(spot.x-X+10-i*5,spot.y-Z+10-j*5);a[j*M+i]=Number.isFinite(h)?h:alt;}
   soft(a,b,1);soft(b,a,2);const h=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++)h[j*N+i]=a[(j+2)*M+i+2]-alt;
   for(const p of salts){const q=boxOf(p);if(X>q.x1+50||X+SECTOR<q.x0-50||Z>q.y1+50||Z+SECTOR<q.y0-50)continue;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=X+i*5,z=Z+j*5,k=j*N+i;if(h[k]<seaY+1.2&&x>=q.x0-50&&x<=q.x1+50&&z>=q.y0-50&&z<=q.y1+50)h[k]=seaY+1.2;}}
+  // The built shore comes down to its water; whole squares agree at their edges, as each looks 145 m around itself.
+  const R=145,shore=tides.filter(p=>{const q=boxOf(p);return X<=q.x1+R&&X+SECTOR>=q.x0-R&&Z<=q.y1+R&&Z+SECTOR>=q.y0-R;});if(shore.length){let top=-1e9;for(const v of h)if(v>top)top=v;if(top>seaY+1.7){const n=N+58,w=field??=new Float32Array(n*n);w.fill(-1e9);for(let j=0;j<N;j++)w.set(h.subarray(j*N,j*N+N),(j+29)*n+29);lowerShore({n,step:5,h:w,x0:X-R,z0:Z-R},shore,seaY);for(let j=0;j<N;j++)h.set(w.subarray((j+29)*n+29,(j+29)*n+29+N),j*N);}}
   return h;};
  const chunk=(i,j)=>{if(i===lx&&j===lz)return last;const k=(i+32768)*65536+j+32768;let h=made.get(k);if(!h){if(made.size>2600)made.clear();made.set(k,h=make(i,j));}last=h;lx=i;lz=j;return h;};
  return {chunk,get size(){return made.size;},
-  forget(b){last=null;lx=NaN;for(const k of made.keys()){const i=Math.floor(k/65536)-32768,j=k%65536-32768;if(i*SECTOR<b.x1+60&&(i+1)*SECTOR>b.x0-60&&j*SECTOR<b.z1+60&&(j+1)*SECTOR>b.z0-60)made.delete(k);}},
+  forget(b){last=null;lx=NaN;for(const k of made.keys()){const i=Math.floor(k/65536)-32768,j=k%65536-32768;if(i*SECTOR<b.x1+150&&(i+1)*SECTOR>b.x0-150&&j*SECTOR<b.z1+150&&(j+1)*SECTOR>b.z0-150)made.delete(k);}},
   at(x,z){const ci=Math.floor(x/SECTOR),cj=Math.floor(z/SECTOR),h=chunk(ci,cj),u=(x-ci*SECTOR)/5,v=(z-cj*SECTOR)/5,i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),s=u-i,t=v-j,p=j*N+i,q=h[p+1],r=h[p+N];return s+t<1?h[p]+s*(q-h[p])+t*(r-h[p]):h[p+N+1]+(1-s)*(r-h[p+N+1])+(1-t)*(q-h[p+N+1]);}};
 }
 const LOAD=60;// Rough cost of one step of work, in outline points.
@@ -86,9 +92,9 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
  const sea=raw.relief(spot.x,spot.y),alt=Number.isFinite(sea)?sea:0,read=(f,x,z)=>{const h=f(spot.x-x,spot.y-z);return Number.isFinite(h)?h-alt:0;},seaY=-alt,region=regionOf(lat,lon,alt),luckAt=luck,cold=region==='alpine'||Math.abs(lat)>58;
  const turn=r=>r.map(([x,y])=>[spot.x-x,spot.y-y]),shape=q=>({rings:q.lines.map(turn),kind:q.properties.class??'',sub:q.properties.subclass??''}),inBox=(b,x,z)=>x>=b.x0&&x<b.x1&&z>=b.z0&&z<b.z1;
  // Everything the map says, tile after tile. The arrays keep their identity for the whole visit.
- const water=[],roads=[],rails=[],squares=[],covers=[],buildings=[],trees=[],lamps=[],parked=[],posts=[],salts=[],tiles=[],held={water,roads,rails,squares,covers,buildings},ground=lattice(raw,spot,alt,salts,seaY),land=ground.at;
+ const water=[],roads=[],rails=[],squares=[],covers=[],buildings=[],trees=[],lamps=[],parked=[],posts=[],piers=[],brooks=[],salts=[],tides=[],banks=new Set(),moved=[],centuries=new Map(),tiles=[],held={water,roads,rails,squares,covers,buildings,piers,brooks},ground=lattice(raw,spot,alt,salts,tides,seaY),land=ground.at;
  const waterIx=liveGrid(boxOf,40),homeIx=liveGrid(b=>b.box,24),roadIx=liveGrid(r=>segments(r.pts,6),30),coverIx=liveGrid(boxOf,80),useIx=liveGrid(boxOf,120),nameIx=liveGrid(q=>segments(q.pts),40),loose=new Set();
- const wetNow=(x,z)=>waterIx.at(x,z).find(p=>insideOf(p,x,z))??null;let settled=new Map(),density=new Map();
+ const wetNow=(x,z)=>waterIx.at(x,z).find(p=>(p.test??=insider(p.rings))(x,z))??null;let settled=new Map(),density=new Map();
   // Far from any bank the answer is the same for the whole four-metre cell.
  const wetAt=(x,z)=>{const near=waterIx.at(x,z);if(!near.length)return null;const i=Math.floor(x/4),j=Math.floor(z/4),k=(i+1e6)*2e6+j+1e6;let c=settled.get(k);if(!c){const u=i*4+2,v=j*4+2;c={sure:near.every(p=>edgeGap(p.rings,u,v)>3),body:wetNow(u,v)};if(settled.size>60000)settled.clear();settled.set(k,c);}return c.sure?c.body:wetNow(x,z);};
  const streetAt=(x,z,d=18)=>{let best=null,g=d;for(const q of nameIx.near(x,z,d))for(let i=1;i<q.pts.length;i++){const k=segmentDistance(x,z,q.pts[i-1],q.pts[i]);if(k<g){g=k;best=q.name;}}return best;};
@@ -98,28 +104,40 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
  // How built-up a place is, 0 to 1: roofs within 300 m, read between the corners of the sectors.
  const dense=(i,j)=>{const k=i+','+j;let v=density.get(k);if(v===undefined){let s=0;const x=i*SECTOR,z=j*SECTOR;for(const b of homeIx.near(x,z,300))if(!b.low&&(b.x-x)**2+(b.z-z)**2<9e4)s+=b.size;density.set(k,v=Math.min(1,s/(Math.PI*9e4)/.28));}return v;};
  const urbanAt=(x,z)=>{const u=x/SECTOR,v=z/SECTOR,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;return (dense(i,j)*(1-a)+dense(i+1,j)*a)*(1-b)+(dense(i,j+1)*(1-a)+dense(i+1,j+1)*a)*b;};
- const zone={ok:true,version:0,name,bloc:BLOCS[bloc]?bloc:null,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,lat,lon,altitude:alt,region,urban:0,spot,seaY,raw,jobs:createJobs(),tiles,ground,land,far:(x,z)=>read(raw.far,x,z),rough:(x,z)=>read(raw.relief,x,z),hasFar:raw.wide,water,roads,rails,squares,covers,buildings,trees,lamps,parked,posts,wetAt,blocked,onRoad,streetAt,coverAt,urbanAt,homeIx,
+ const zone={ok:true,version:0,name,bloc:BLOCS[bloc]?bloc:null,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,lat,lon,altitude:alt,region,urban:0,spot,seaY,raw,jobs:createJobs(),tiles,ground,land,far:(x,z)=>read(raw.far,x,z),rough:(x,z)=>read(raw.relief,x,z),hasFar:raw.wide,water,roads,rails,squares,covers,buildings,trees,lamps,parked,posts,piers,brooks,moved,centuries,century:null,hold,wetAt,blocked,onRoad,streetAt,coverAt,urbanAt,homeIx,
   roadsNear:(x,z,d)=>[...roadIx.near(x,z,d)],buildingsNear:(x,z,d)=>[...homeIx.near(x,z,d)],coversNear:(x,z,d)=>[...coverIx.near(x,z,d)],watersNear:(x,z,d)=>[...waterIx.near(x,z,d)],
   ready:(x,z)=>tiles.some(b=>inBox(b,x,z)),covered:b=>{for(const x of [b.x0,b.x1])for(const z of [b.z0,b.z1])if(!tiles.some(t=>x>=t.x0-1&&x<=t.x1+1&&z>=t.z0-1&&z<=t.z1+1))return false;return true;},
   boxOfTile:at=>{const b=tileBox(at,projection);return {x0:spot.x-b.x1,x1:spot.x-b.x0,z0:spot.y-b.y1,z1:spot.y-b.y0};},take,drop,dress,dressSteps,undress,woodSteps};
  // One more tile of the map, in steps; nothing of it shows before the last one.
- function* take(key,box,layers){
-  if(tiles.some(t=>t.key===key))return;const mine=key,batch={water:[],roads:[],rails:[],squares:[],covers:[],buildings:[]},uses=[],names=[];let work=0;const due=c=>(work+=c)>LOAD?(work=0,true):false,edge=([x,z])=>Math.min(Math.abs(x-box.x0),Math.abs(x-box.x1),Math.abs(z-box.z0),Math.abs(z-box.z1))<.4;
-  // Water first: the relief next to it depends on it.
-  for(const q of flat(layers.water).filter(dryland)){const p={...shape(q),t:mine,tile:box};batch.water.push(p);if(p.kind==='ocean')salts.push(p);if(due(p.rings[0].length/4))yield;}
-  ground.forget(box);yield;for(const p of batch.water){if(p.kind==='ocean'){p.level=seaY;continue;}if(due(p.rings[0].length))yield;
+ // Water first, for one tile or several at once: the relief next to it depends on it.
+ const flooded=new Map();
+ function* flood(list){
+  let work=0;const due=c=>(work+=c)>LOAD?(work=0,true):false,all=[];
+  for(const {key,box,layers} of list){const mine=[];for(const q of flat(layers.water).filter(dryland)){const p={...shape(q),t:key,tile:box};mine.push(p);all.push(p);if(p.kind==='ocean')salts.push(p);if(due(p.rings[0].length/4))yield;}flooded.set(key,mine);}
+  for(const {box} of list)ground.forget(box);yield;for(const p of all){const box=p.tile;if(p.kind==='ocean'){p.level=seaY;continue;}if(due(p.rings[0].length))yield;
    // A lake cut by a tile border keeps the level it already has on the other side.
-   const b=boxOf(p),twin=water.find(o=>{if(o.kind!==p.kind||o.t===mine)return false;const c=boxOf(o);return c.x0<b.x1&&c.x1>b.x0&&c.y0<b.y1&&c.y1>b.y0&&(b.x0<box.x0||b.x1>box.x1||b.y0<box.z0||b.y1>box.z1)&&(p.rings[0].some(([x,z])=>insideOf(o,x,z))||o.rings[0].some(([x,z])=>insideOf(p,x,z)));});if(twin){p.level=twin.level;p.flows=twin.flows;continue;}
+   const b=boxOf(p),twin=water.find(o=>{if(o.kind!==p.kind||o.t===p.t)return false;const c=boxOf(o);return c.x0<b.x1&&c.x1>b.x0&&c.y0<b.y1&&c.y1>b.y0&&(b.x0<box.x0||b.x1>box.x1||b.y0<box.z0||b.y1>box.z1)&&(p.rings[0].some(([x,z])=>insideOf(o,x,z))||o.rings[0].some(([x,z])=>insideOf(p,x,z)));});if(twin){p.level=twin.level;p.flows=twin.flows;continue;}
    const hs=p.rings[0].map(([x,z])=>land(x,z)).sort((a,b)=>a-b),low=hs[Math.floor(hs.length*.05)];p.flows=p.kind==='river'&&hs.at(-1)-low>5;p.level=low<seaY+2.5?seaY:low-(p.kind==='river'?1:.45);}
+  yield;const sea=joinSea(all,seaY,banks);yield;if(sea.size){tides.push(...sea);for(const {box} of list)ground.forget(box);
+   // Houses already standing across the border follow the ground down, and what was drawn there is drawn again.
+   for(const {box} of list){const near=[...sea].filter(p=>p.tile===box).map(boxOf);for(const t of tiles){const b={x0:Math.max(t.x0,box.x0-150),x1:Math.min(t.x1,box.x1+150),z0:Math.max(t.z0,box.z0-150),z1:Math.min(t.z1,box.z1+150)};if(b.x0>=b.x1||b.z0>=b.z1||!near.some(q=>q.x0<b.x1+150&&q.x1>b.x0-150&&q.y0<b.z1+150&&q.y1>b.z0-150))continue;moved.push(b);for(const h of homeIx.near((b.x0+b.x1)/2,(b.z0+b.z1)/2,Math.max(b.x1-b.x0,b.z1-b.z0)/2))if(inBox(b,h.x,h.z)){seat(h);if(due(h.rings[0].length/2))yield;}}}}
+ }
+ // Where a building stands on the ground, and how high that takes it.
+ const seat=b=>{const hs=b.rings[0].map(([x,z])=>land(x,z));b.y0=Math.min(...hs)-.4;b.yb=hs.reduce((a,c)=>a+c,0)/hs.length;b.y1=Math.max(b.yb+b.h,Math.max(...hs)+.8);b.floor=b.low>0?b.yb+b.low:b.y0;};
+ function* take(key,box,layers){
+  if(tiles.some(t=>t.key===key))return;if(!flooded.has(key))yield* flood([{key,box,layers}]);const mine=key,batch={water:flooded.get(key),roads:[],rails:[],squares:[],covers:[],buildings:[],piers:[],brooks:[]},uses=[],names=[];flooded.delete(key);let work=0;const due=c=>(work+=c)>LOAD?(work=0,true):false,edge=([x,z])=>Math.min(Math.abs(x-box.x0),Math.abs(x-box.x1),Math.abs(z-box.z0),Math.abs(z-box.z1))<.4;
   for(const p of batch.water){waterIx.add(p);water.push(p);if(due(10))yield;}settled=new Map();yield;
   // Streets. A bridge sliced by the border is put back together with its other half.
   const spent=new Set();
   for(const q of layers.transportation??[]){const p=q.properties,kind=p.class==='path'?(ROAD_WIDTH[p.subclass]?p.subclass:'path'):p.class?.replace('_construction','');if(p.brunnel==='tunnel'||['ferry','aerialway'].includes(p.class))continue;
    if(q.type===3){if(q.lines[0]?.length>2&&p.class!=='bridge')batch.squares.push({...shape(q),kind:p.class==='pier'?'pier':'square',t:mine});continue;}
    if(q.type!==2||!(kind in ROAD_WIDTH))continue;for(const l of q.lines){const r={pts:turn(l),kind,w:ROAD_WIDTH[kind]*(p.ramp?.6:1),bridge:p.brunnel==='bridge',level:p.layer??0,oneway:Boolean(p.oneway),dirt:p.surface==='unpaved',t:mine};
-     if(r.bridge)for(let again=true;again;){again=false;for(const o of loose){if(o.kind!==kind||o.t===mine||spent.has(o))continue;const m=[[0,0],[0,1],[1,0],[1,1]].find(([a,b])=>{const u=r.pts.at(a?-1:0),v=o.pts.at(b?-1:0);return Math.hypot(u[0]-v[0],u[1]-v[1])<1.5;});if(!m)continue;const was=o.pts;r.pts=m[0]?[...r.pts,...(m[1]?[...was].reverse():was).slice(1)]:[...(m[1]?was:[...was].reverse()).slice(0,-1),...r.pts];spent.add(o);again=true;break;}}
+     if(r.bridge)for(let again=true;again;){again=false;for(const o of loose){if(o.kind!==kind||o.t===mine||spent.has(o))continue;const m=[[0,0],[0,1],[1,0],[1,1]].find(([a,b])=>{const u=r.pts.at(a?-1:0),v=o.pts.at(b?-1:0);return Math.hypot(u[0]-v[0],u[1]-v[1])<1.5;});if(!m)continue;const was=o.pts;r.pts=m[0]?[...r.pts,...(m[1]?[...was].reverse():was).slice(1)]:[...(m[1]?was:[...was].reverse()).slice(0,-1),...r.pts];spent.add(o);if(o.ys)(r.held??=[]).push([m[1]?o.pts[0]:o.pts.at(-1),m[1]?o.ys[0]:o.ys.at(-1)]);again=true;break;}}
      (['rail','transit'].includes(kind)?batch.rails:batch.roads).push(r);if(due(r.pts.length+loose.size))yield;}}
-  yield;const more=raiseSpans([...batch.roads,...batch.rails],{land,wetAt})??[];for(const r of more){r.t=mine;batch.roads.push(r);}yield;
+  yield;for(const r of raiseSpans([...batch.roads,...batch.rails],{land,wetAt:wetNow})){r.t=mine;(['rail','transit'].includes(r.kind)?batch.rails:batch.roads).push(r);}yield;
+  // A bridge put back together arrives at the height its first half already had.
+  for(const r of [...batch.roads,...batch.rails])if(r.held&&r.ys){for(const [p,y] of r.held)for(const e of [0,1]){const n=r.pts.length,q=e?r.pts[n-1]:r.pts[0];if(Math.hypot(q[0]-p[0],q[1]-p[1])>1.5)continue;const gap=y-(e?r.ys[n-1]:r.ys[0]),run=20+Math.abs(gap)*16;let d=0;for(let k=0;k<n&&d<run;k++){const i=e?n-1-k:k,j=e?i+1:i-1;if(k)d+=Math.hypot(r.pts[i][0]-r.pts[j][0],r.pts[i][1]-r.pts[j][1]);if(d<run)r.ys[i]+=gap*(1-d/run);}}delete r.held;}
+  for(const p of layPiers(batch.roads,batch.squares,{land,wetAt:wetNow,seaY})){p.t=mine;batch.piers.push(p);}yield;for(const b of brooksOf(layers.waterway??[],{turn,land,wetAt:wetNow,half:1e9})){b.t=mine;batch.brooks.push(b);}yield;
   for(const q of layers.transportation_name??[])if(q.type===2&&q.properties.name)for(const l of q.lines)names.push({name:q.properties.name,pts:turn(l),t:mine});
   // Greens and bare ground.
   for(const [src,table] of [[layers.landcover,COVER],[layers.landuse,USE]])for(const q of flat(src)){const cover=table[q.properties.class];if(!cover)continue;const c={...shape(q),cover,t:mine};c.size=Math.abs(area(c.rings[0]));batch.covers.push(c);if(due(c.rings[0].length/3))yield;}
@@ -131,15 +149,15 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
    if(!b.known)b.h=guess(b,k);
    const [main,other]=FAMILY[region],tall=region!=='alpine'&&(b.h>45||b.h>30&&k>.45);b.kind=tall?(k>.3||b.h>90?'glass':'slab'):(use==='industrial'||use==='railway'||b.size>1500&&b.h<13)?'shed':b.h>24&&region!=='west'&&region!=='med'?'slab':b.size<26&&b.h<4?'shed':luckAt(b.x,b.z,1)<.74?main:other;if(b.kind==='chalet'&&b.h>15)b.kind='plaster';
    const T=TINTS[b.kind];b.tint=/^#[0-9a-f]{6}$/i.test(b.colour??'')?parseInt(b.colour.slice(1),16):T[Math.floor(luckAt(b.x,b.z,2)*T.length)];
-   const hs=b.rings[0].map(([x,z])=>land(x,z));b.y0=Math.min(...hs)-.4;b.yb=hs.reduce((a,c)=>a+c,0)/hs.length;b.y1=Math.max(b.yb+b.h,Math.max(...hs)+.8);b.floor=b.low>0?b.yb+b.low:b.y0;
+   seat(b);
    b.roof=b.kind==='chalet'?'gable':b.low||b.h>27||['glass','slab','shed'].includes(b.kind)&&b.size>60||b.size<20?'flat':luckAt(b.x,b.z,3)<PITCHED[region]?(b.kind==='stone'?'mansard':'pitch'):'flat';b.poor=Math.min(1,Math.max(0,.5+.55*Math.sin(b.x*.011+lat*9)*Math.cos(b.z*.013+lon*7)));}
   // The indexes are filled before anything is announced.
   for(const b of list){homeIx.add(b);if(due(.5))yield;}for(const r of batch.roads){roadIx.add(r);if(due(r.pts.length))yield;}for(const c of batch.covers){coverIx.add(c);if(due(3))yield;}for(const q of names){nameIx.add(q);if(due(q.pts.length))yield;}
-  if(spent.size){for(const r of spent){roadIx.remove(r);loose.delete(r);}for(const a of [roads,rails])sift(a,r=>!spent.has(r));}for(const r of [...batch.roads,...batch.rails])if(r.bridge&&(edge(r.pts[0])||edge(r.pts.at(-1))))loose.add(r);
-  batch.covers.sort((a,b)=>b.size-a.size);for(const k of ['roads','rails','squares','covers','buildings'])for(const o of batch[k])held[k].push(o);density=new Map();tiles.push({key,...box,uses,names});zone.version++;
+  if(spent.size){for(const r of spent){r.gone=true;roadIx.remove(r);loose.delete(r);}for(const a of [roads,rails])sift(a,r=>!spent.has(r));}for(const r of [...batch.roads,...batch.rails])if(r.bridge&&(edge(r.pts[0])||edge(r.pts.at(-1))))loose.add(r);
+  batch.covers.sort((a,b)=>b.size-a.size);for(const k of ['roads','rails','squares','covers','buildings','piers','brooks'])for(const o of batch[k])held[k].push(o);density=new Map();if(zone.century)skyline(key,list,urban);tiles.push({key,...box,uses,names});zone.version++;
  }
  const sift=(a,keep)=>{let n=0;for(const o of a)if(keep(o))a[n++]=o;a.length=n;};
- function drop(key){const i=tiles.findIndex(t=>t.key===key);if(i<0)return;const [t]=tiles.splice(i,1),mine=o=>o.t===key;for(const [ix,a] of [[waterIx,water],[homeIx,buildings],[roadIx,roads],[coverIx,covers],[useIx,t.uses],[nameIx,t.names]])for(const o of a)if(mine(o))ix.remove(o);for(const a of Object.values(held))sift(a,o=>!mine(o));sift(salts,o=>!mine(o));for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
+ function drop(key){const i=tiles.findIndex(t=>t.key===key);if(i<0)return;const [t]=tiles.splice(i,1),mine=o=>o.t===key;for(const [ix,a] of [[waterIx,water],[homeIx,buildings],[roadIx,roads],[coverIx,covers],[useIx,t.uses],[nameIx,t.names]])for(const o of a)if(mine(o))ix.remove(o);for(const a of [roads,rails,piers,brooks])for(const o of a)if(mine(o))o.gone=true;for(const a of [...Object.values(held),salts,tides])sift(a,o=>!mine(o));centuries.delete(key);for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
  // Trees and lamps: the tiles do not carry them one by one. Each sector is always planted the same way, whoever walks in first.
  const dressed=new Map(),free=(x,z,r)=>!blocked(x,z,r)&&!wetAt(x,z)&&Math.hypot(x,z)>15,tree=(x,z,conifer,wild)=>{const k=luckAt(x,z,5),poor=.5+.5*Math.sin(x*.011+lat*9)*Math.cos(z*.013+lon*7);return {x,z,y:land(x,z),yaw:k*6.28,scale:(conifer?.7:.62)+luckAt(x,z,6)*.6,kind:!wild&&k<.16+poor*.34?'dead':conifer?'conifer':'leaf'};};
  // `thin` keeps two trees in five: enough for a wood seen from afar.
@@ -157,11 +175,15 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
  function dress(ix,iz){const g=dressSteps(ix,iz);for(;;){const r=g.next();if(r.done)return r.value;}}
  // Sectors left behind are forgotten; they come back identical.
  function undress(x,z,reach){const gone=new Set();for(const [k,d] of dressed)if(Math.max(Math.abs((d.ix+.5)*SECTOR-x),Math.abs((d.iz+.5)*SECTOR-z))>reach){dressed.delete(k);for(const o of [...d.trees,...d.lamps,...d.parked])gone.add(o);}if(gone.size)for(const a of [trees,lamps,parked])sift(a,o=>!gone.has(o));return gone.size;}
- for(const q of parts){const b=zone.boxOfTile(q.key.split(',').map(Number));yield* take(q.key,b,q.layers);}
+ // What the bloc built since: towers tile by tile, always the same ones; the guided line, covered bridges and sea walls once, around the craft.
+ function skyline(key,list,urban){const towers=towersOf({...zone,urban,buildings:list});if(towers.length)centuries.set(key,{towers,bridges:[],line:null,walls:[]});return towers;}
+ function hold(bloc){zone.bloc=BLOCS[bloc]?bloc:null;if(zone.century)return;const home=centuryOf({...zone,buildings:buildings.filter(b=>b.d<900)});centuries.set('home',{...home,towers:[]});zone.century=home;home.towers=[];for(const t of tiles){const list=buildings.filter(b=>b.t===t.key);home.towers.push(...skyline(t.key,list,urbanAt((t.x0+t.x1)/2,(t.z0+t.z1)/2)));}}
+ for(const q of parts)q.box=zone.boxOfTile(q.key.split(',').map(Number));yield* flood(parts);for(const q of parts)yield* take(q.key,q.box,q.layers);
  zone.urban=Math.min(1,buildings.filter(b=>b.d<300&&!b.low).reduce((a,b)=>a+b.size,0)/(Math.PI*300*300)/.28);
  // Checkpoints of whoever holds the zone: a booth beside the two nearest real streets.
  for(const r of roads.filter(r=>!r.bridge&&r.w>=5&&r.kind!=='motorway')){if(posts.length>1)break;for(let i=1;i<r.pts.length;i++){const [a,b]=[r.pts[i-1],r.pts[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2,d=Math.hypot(x,z);if(L<9||d<24||d>95||posts.some(p=>Math.hypot(p.x-x,p.z-z)<45))continue;const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],s=[1,-1].find(s=>{const X=x-u[1]*s*(r.w/2+1.5),Z=z+u[0]*s*(r.w/2+1.5);return free(X,Z,1.25)&&!onRoad(X,Z,1.1);});if(!s)continue;posts.push({x,z,w:r.w,yaw:Math.atan2(u[0],u[1]),booth:{x:x-u[1]*s*(r.w/2+1.5),z:z+u[0]*s*(r.w/2+1.5)},side:s});break;}}
  for(let j=-1;j<1;j++)for(let i=-1;i<1;i++)yield* dressSteps(i,j);
+ if(bloc)hold(bloc);
  zone.stats={buildings:buildings.length,known:buildings.filter(b=>b.known).length,roads:roads.length,water:water.length};
  return zone;
 }

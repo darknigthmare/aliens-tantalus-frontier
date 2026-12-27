@@ -484,7 +484,7 @@ async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date
  if(G.landing||G.fadeBusy)return {ok:false,reason:'busy'};G.landing=true;const from=G.mode;say(null,L('eg_scan'),60);
  try{
   const [{ATTRIBUTION},{BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView},{createEarthStream}]=await earthParts();prepareEarth({lat,lon});const q=G.survey;q.step=k=>say(null,`${L('eg_scan')} ${Math.round(k*100)} %`,60);
-  const zone=await q.zone;if(G.survey===q)G.survey=null;if(zone.ok){zone.name=name;zone.bloc=BLOCS[bloc]?bloc:null;}
+  const zone=await q.zone;if(G.survey===q)G.survey=null;if(zone.ok){zone.name=name;zone.hold(bloc);}
   if(G.mode!==from){G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
   const sun=sunAt(lat,lon,date);await cut(async()=>{clearView();G.mode='earth';G.post=null;zone.stream=createEarthStream(zone);const w=createEarthWalk(zone,{people:[8,13,18][opt.quality],label:()=>L('eg_lever')});G.walker=w;G.earth={zone,sun,bloc:BLOCS[zone.bloc??'none'],back,credit:ATTRIBUTION,limit:0};
    const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[opt.quality],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw});G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[opt.quality],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
