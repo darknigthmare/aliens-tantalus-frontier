@@ -8,7 +8,7 @@ import {ZOOM,FAR_ZOOM,LAYERS,tileSteps} from './sources.mjs';
 import {SECTOR} from './zone.mjs';
 export const REACH=2150,LEAVE=3300,LOOK=60,DRESSED=560;
 const KEEP_WIDE=52000;
-export function createEarthStream(zone,{loader=zone.raw.loader,reach=REACH,leave=LEAVE,parallel=4,now=()=>performance.now()}={}){
+export function createEarthStream(zone,{loader=zone.raw.loader,reach=REACH,leave=LEAVE,parallel=4}={}){
  const {raw,jobs,spot}=zone,p=raw.projection,state=new Map(),stats={asked:0,failed:0,built:0,dropped:0};let busy=0,silent=false,wait=0,clock=0,px=null,pz=0,vx=0,vz=0,closed=false,sinceTrim=0;
  raw.decoded.clear();for(const t of zone.tiles)state.set('m'+t.key,{phase:'done'});for(const k of raw.broad.keys())state.set('w'+k,{phase:'done'});
  const wrap=(x,z)=>{const n=2**z;return (x%n+n)%n;},tileAt=(x,z,zoom)=>{const [la,lo]=p.degrees(spot.x-x,spot.y-z);return [column(lo,zoom),row(la,zoom)];};
