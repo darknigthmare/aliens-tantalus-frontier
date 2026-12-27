@@ -7,7 +7,7 @@ const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export function createWalker(site,{people=[],absent=[],fixtures=null}={}){
  const nav=createNav(site),r=rng('walk'+site.id),player={x:site.spawn.x,z:site.spawn.z,y:0,yaw:0,pitch:0,vx:0,vz:0,moving:0,crouch:false};let time=0;
  const spots=[...(site.stations??[]).filter(s=>s.id!=='lift'),...(site.lamps??[]).map(l=>({x:l.x,z:l.z}))];
- const npcs=[...(site.crew??[]).filter(c=>!absent.includes(c.id)),...people].map((c,i)=>({...c,home:{x:c.x,z:c.z},y:0,yaw:r()*6.28,moving:0,wait:6+r()*16,goal:null,field:null,i,talking:0}));
+ const npcs=[...(site.crew??[]).filter(c=>!absent.includes(c.id)),...people].map((c,i)=>({...c,home:{x:c.x,z:c.z},y:0,yaw:(a=>c.bed?c.yaw:a)(r()*6.28),moving:0,wait:6+r()*16,goal:null,field:null,i,talking:0}));
  const near=(x,z)=>site.boxes.filter(b=>x>b.min[0]-2.5&&x<b.max[0]+2.5&&z>b.min[2]-2.5&&z<b.max[2]+2.5);
  const slide=(o,dx,dz)=>{const shut=o===player?site.doors.filter(d=>doorShut(d)&&Math.abs(d.x-o.x)<4&&Math.abs(d.z-o.z)<4).map(d=>{const [a,c]=d.axis==='x'?[.15,d.width/2]:[d.width/2,.15];return {min:[d.x-a,0,d.z-c],max:[d.x+a,2.5,d.z+c]};}):[],q=moveBody([o.x,.05,o.z],[dx,0,dz],[...near(o.x,o.z),...shut],{radius:.34,height:1.75});o.x=q.position[0];o.z=q.position[2];};
  const hold=createHold();
@@ -17,6 +17,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null}={}){
    const f=input.forward||0,s=input.side||0,n=Math.max(1,Math.hypot(f,s)),sp=input.sprint?5.2:3,wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n*sp,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n*sp,k=Math.min(1,dt*10);
    player.vx+=(wx-player.vx)*k;player.vz+=(wz-player.vz)*k;const bx=player.x,bz=player.z;slide(player,player.vx*dt,player.vz*dt);player.moving=Math.hypot(player.x-bx,player.z-bz)/dt;
    for(const p of npcs){
+    if(p.bed){p.moving=0;continue;}
     p.talking=Math.max(0,p.talking-dt);const d=Math.hypot(player.x-p.x,player.z-p.z);
     if(p.talking>0||(d<2.1&&!p.goal)){p.moving=0;p.yaw+=wrap(Math.atan2(player.x-p.x,player.z-p.z)-p.yaw)*Math.min(1,dt*4);continue;}
     if(!p.goal){p.moving=0;p.wait-=dt;if(p.wait<=0){const away=Math.hypot(p.x-p.home.x,p.z-p.home.z)>1.5,g=away?p.home:spots[Math.floor(r()*spots.length)]??p.home,c=nav.center(nav.snap(g.x+(r()-.5)*1.6,g.z+(r()-.5)*1.6));p.goal=c;p.field=nav.field(c.x,c.z);p.limit=40;}continue;}

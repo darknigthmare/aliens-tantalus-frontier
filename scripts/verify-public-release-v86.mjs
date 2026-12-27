@@ -2844,6 +2844,12 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/vehicles.mjs",
   "src/spee/rendering/ride-bay.mjs",
   "src/spee/rendering/vehicle-view.mjs",
+  "docs/spee/SPEE_USCM_V218_SURVIE.md",
+  "scripts/verify-spee-survival-v218.mjs",
+  "src/spee/game/infirmary.mjs",
+  "src/spee/game/survival.mjs",
+  "src/spee/rendering/infirmary-view.mjs",
+  "src/spee/rendering/survival-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

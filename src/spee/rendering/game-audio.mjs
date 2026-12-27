@@ -66,6 +66,11 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'done_case':hiss(1800,.08,.24,{at:arg});tone(300,170,.08,.16,{type:'square',at:arg});break;
    case'done_terminal':case'done_keypad':case'done_probe':for(let i=0;i<3;i++)tone(880+i*330,880+i*330,.06,.08,{type:'square',at:arg,delay:i*.08});break;
    case'done_seam':hiss(3400,.7,.16,{type:'highpass',at:arg});break;
+   case'pant':hiss(900,.3,.03+.05*(arg??.5),{q:1.1,to:1500});hiss(700,.36,.03+.045*(arg??.5),{q:1.1,to:360,delay:.36});break;
+   case'kit':hiss(2600,.16,.13,{to:900});tone(420,260,.04,.08,{type:'square',delay:.1});break;
+   case'care_bandage':once('care',.42,()=>hiss(1700,.3,.07,{q:.8,to:900}));break;case'care_splint':once('care',.6,()=>{hiss(2100,.05,.14);tone(300,190,.05,.07,{type:'square',delay:.12});});break;case'care_gel':once('care',.2,()=>hiss(4200,.24,.08,{type:'highpass'}));break;case'care_injector':once('care',.5,()=>tone(1500,1500,.04,.04,{type:'square'}));break;
+   case'jab':hiss(3400,.22,.2,{type:'highpass'});tone(210,90,.09,.18);tone(1320,1320,.08,.06,{delay:.3,type:'square'});break;case'buckle':hiss(2400,.03,.2);tone(620,300,.05,.1,{type:'square'});hiss(1800,.12,.1,{delay:.07});break;
+   case'drag':once('drag',.55,()=>hiss(340,.5,.12,{type:'lowpass',to:190}));break;case'shower':hiss(2600,3,.16,{to:2100});hiss(700,3.2,.1,{type:'lowpass',to:400});break;
    case'ok':tone(660,660,.06,.09,{type:'triangle'});tone(990,990,.1,.09,{type:'triangle',delay:.07});break;
    case'ui':tone(540,520,.03,.06,{type:'triangle'});break;
    case'alarm':for(let i=0;i<3;i++){tone(520,520,.22,.09,{type:'square',delay:i*.5});tone(390,390,.22,.09,{type:'square',delay:i*.5+.24});}break;
