@@ -1,0 +1,68 @@
+// V203 — Life aboard done by hand. Every service of VESTA-6 is an object in its room: a weapon on its hook, a plate on the duty board,
+// a breaker by the reactor, a pod to lie in, a star on the map table. Pure rules: where things are, what a hand does to them, and why not.
+import {ARMORY_OFFERS,TURRET_COST,FUEL_COST} from './career.mjs';
+import {SHIP_SYSTEMS,repairCost} from './service.mjs';
+import {WORLDS} from './catalog.mjs';
+import {FITTED} from './aboard-plan.mjs';
+export {FITTED,fittedBoxes} from './aboard-plan.mjs';
+const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
+// Stations whose window these objects replace.
+export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar']);
+export const starAt=id=>{const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
+const on=(kind,deck,n=0)=>FITTED[deck].filter(q=>q.kind===kind)[n];
+const front=(q,dx,y,out)=>({x:q.x+Math.cos(q.yaw)*dx+Math.sin(q.yaw)*out,y,z:q.z-Math.sin(q.yaw)*dx+Math.cos(q.yaw)*out,yaw:q.yaw});
+export function fixtures(deck,career){
+ const s=career.state,list=[],put=(id,kind,at,r,hold,act,more={})=>list.push({id,kind,...at,r,hold,act,...more});
+ if(deck==='A')for(const id of Object.keys(WORLDS))put('star:'+id,'star',{...starAt(id),yaw:0},.07,1.1,['course',id],{reach:3.4});
+ if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
+ if(deck==='C'){
+  GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
+  put('ammo','ammo',{x:-7.7,y:.75,z:-2.6,yaw:0},.36,1,['ammo']);put('turret','kitcase',{x:-7.7,y:.7,z:2.6,yaw:Math.PI},.34,.7,['turret']);
+  career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
+  put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
+  const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
+ }
+ if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
+ return list;
+}
+// What the plate beside the object must say, as facts: the words belong to the language in use.
+export function factsOf(career,fx){
+ const s=career.state,[what,id]=fx.act,a=career.arsenal.state;
+ switch(what){
+  case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
+  case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
+  case'turret':return {state:s.turretKit?'owned':'offer',cost:TURRET_COST,can:!s.turretKit&&s.wallet.req>=TURRET_COST,why:s.turretKit?null:s.wallet.req<TURRET_COST?'funds':null};
+  case'crew':{const hurt=s.injured[id];return {state:hurt?'hurt':s.squad.includes(id)?'on':'off',can:!hurt,days:hurt?Math.ceil(hurt-s.day):0};}
+  case'repair':{const v=s.ship[id],cost=repairCost(v),parts=s.cargo.parts>=2;return {state:v>=100?'sound':'worn',value:Math.round(v),cost,can:v<100&&(parts||s.wallet.req>=cost),why:v<100&&!parts&&s.wallet.req<cost?'funds':null};}
+  case'fuel':return {state:s.fuel>=100?'full':'open',value:Math.floor(s.fuel),can:s.fuel<100&&s.wallet.req>=FUEL_COST,why:s.fuel<100&&s.wallet.req<FUEL_COST?'funds':null};
+  case'sleep':return {state:career.nextTask()==='ftl_hypersleep_jump'?'first':'sleep',days:id,can:!career.nextTask()||career.nextTask()==='ftl_hypersleep_jump'};
+  case'lie':return {state:'body',can:true};
+  case'course':{const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
+  case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
+  case'post':return {state:'post',can:career.canVisitPost(id)};
+ }throw Error('Unknown fixture');
+}
+// Things the hand settles at once. Journeys (course, sleep, launch, post, lie) are handed back to the scene.
+export function workFixture(career,fx){
+ const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};
+ switch(what){
+  case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
+  case'ammo':return {...career.resupply(),did:'supplied'};
+  case'turret':return {...career.buyTurret(),did:'taken'};
+  case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
+  case'repair':return {...career.repairShip(id),did:'repaired'};
+  case'fuel':return {...career.refuel(),did:'fuelled'};
+  default:return {ok:true,journey:what,id};
+ }
+}
+// The eyes choose: the object nearest to the line of sight, measured against its own size.
+export function aimedFixture(list,p,eye=1.66){
+ let best=null,bs=1.6;const y0=(p.y??0)+eye,c=Math.cos(p.pitch??0),d=[Math.sin(p.yaw)*c,Math.sin(p.pitch??0),Math.cos(p.yaw)*c];
+ for(const q of list){const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
+  if(q.yaw!==undefined&&!['star','pod','ammo','kitcase'].includes(q.kind)&&Math.abs(wrap(Math.atan2(-v[0],-v[2])-q.yaw))>1.45)continue;
+  const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs){bs=s;best=q;}}return best;
+}
+// A hand kept on one object until it gives; it must let go before it works again.
+export function createHold(){let on=null,time=0,spent=false;return {get use(){return on?.hold?Math.min(1,time/on.hold):0;},
+ step(fx,{held=false,pressed=false,dt=0}={}){if(fx?.id!==on?.id){on=fx;time=0;spent=held&&!pressed;}if(!held){time=Math.max(0,time-dt*2);spent=false;if(!pressed)return null;}if(!fx||spent)return null;if(!fx.hold){if(!pressed)return null;spent=true;return fx;}time+=dt;if(time<fx.hold)return null;time=0;spent=true;return fx;}};}

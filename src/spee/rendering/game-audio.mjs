@@ -49,6 +49,9 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'panel':tone(1240,1240,.05,.09,{type:'square',at:arg});tone(1660,1660,.07,.08,{type:'square',at:arg,delay:.08});hiss(320,.12,.2,{type:'lowpass',to:120,at:arg,delay:.12});break;
    case'crank':once('crank',.16,()=>{hiss(2100,.03,.2,{at:arg});tone(210,150,.05,.12,{type:'square',at:arg});});break;
    case'jacked':tone(96,48,.4,.4,{at:arg});hiss(700,.4,.3,{to:160,at:arg});break;
+   case'plate':hiss(1900,.03,.22,{at:arg});tone(330,210,.05,.12,{type:'square',at:arg,delay:.05});break;
+   case'refuse':tone(190,170,.14,.12,{type:'square',at:arg});tone(150,140,.18,.12,{type:'square',at:arg,delay:.16});break;
+   case'pod':tone(70,52,1.4,.16,{type:'sawtooth',at:arg});hiss(900,1.2,.16,{to:260,at:arg});for(let i=0;i<4;i++)tone(980,980,.06,.05,{at:arg,delay:1.3+i*.42});break;
    case'work_terminal':case'work_keypad':once('keys',.11,()=>{hiss(2700,.02,.12);tone(e==='work_keypad'?1480:900,e==='work_keypad'?1480:700,.03,.04,{type:'square'});});break;
    case'work_breaker':case'work_lever':once('pull',.3,()=>{tone(120,150,.26,.07,{type:'sawtooth'});hiss(1500,.05,.05);});break;
    case'work_wheel':once('turn',.42,()=>{tone(420,560,.36,.05,{type:'sawtooth'});hiss(2600,.4,.07,{to:1700});});break;

@@ -2,14 +2,16 @@
 import {moveBody} from '../core/collision.mjs';
 import {createNav,rng} from './site.mjs';
 import {aimedPanel,workPanel,doorShut,doorWanted,aimedDeck} from './devices.mjs';
+import {aimedFixture,createHold,REPLACED} from './aboard.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export function createWalker(site,{people=[],absent=[]}={}){
+export function createWalker(site,{people=[],absent=[],fixtures=null}={}){
  const nav=createNav(site),r=rng('walk'+site.id),player={x:site.spawn.x,z:site.spawn.z,y:0,yaw:0,pitch:0,vx:0,vz:0,moving:0,crouch:false};let time=0;
  const spots=[...(site.stations??[]).filter(s=>s.id!=='lift'),...(site.lamps??[]).map(l=>({x:l.x,z:l.z}))];
  const npcs=[...(site.crew??[]).filter(c=>!absent.includes(c.id)),...people].map((c,i)=>({...c,home:{x:c.x,z:c.z},y:0,yaw:r()*6.28,moving:0,wait:6+r()*16,goal:null,field:null,i,talking:0}));
  const near=(x,z)=>site.boxes.filter(b=>x>b.min[0]-2.5&&x<b.max[0]+2.5&&z>b.min[2]-2.5&&z<b.max[2]+2.5);
  const slide=(o,dx,dz)=>{const shut=o===player?site.doors.filter(d=>doorShut(d)&&Math.abs(d.x-o.x)<4&&Math.abs(d.z-o.z)<4).map(d=>{const [a,c]=d.axis==='x'?[.15,d.width/2]:[d.width/2,.15];return {min:[d.x-a,0,d.z-c],max:[d.x+a,2.5,d.z+c]};}):[],q=moveBody([o.x,.05,o.z],[dx,0,dz],[...near(o.x,o.z),...shut],{radius:.34,height:1.75});o.x=q.position[0];o.z=q.position[2];};
- return {site,nav,player,npcs,get time(){return time;},
+ const hold=createHold();
+ return {site,nav,player,npcs,fixtures,get time(){return time;},
   step(dt,input={}){
    time+=dt;player.yaw=input.yaw??player.yaw;player.pitch=Math.max(-1.4,Math.min(1.4,input.pitch??player.pitch));
    const f=input.forward||0,s=input.side||0,n=Math.max(1,Math.hypot(f,s)),sp=input.sprint?5.2:3,wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n*sp,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n*sp,k=Math.min(1,dt*10);
@@ -25,9 +27,12 @@ export function createWalker(site,{people=[],absent=[]}={}){
   },
   // A switch by a sealed door: true when the hand found one.
   press(){const h=aimedPanel(site.doors,player);return h?workPanel(h,{pressed:true}):null;},
-  focus(){const lift=site.stations?.find(s=>s.panel),deck=lift&&aimedDeck(lift.panel,player);if(deck)return {type:'lift',deck,panel:lift.panel};const h=aimedPanel(site.doors,player);if(h)return {type:'door',door:h.door,panel:h.panel};
+  // The hand on whatever the eyes hold: returns the object once it has given.
+  work(dt,input={}){const fx=fixtures&&!(player.still>0)?aimedFixture(fixtures,player):null,done=hold.step(fx,{held:Boolean(input.use),pressed:Boolean(input.usePressed),dt});player.device=fx;player.useNeed=1;player.use=hold.use;if(fx&&(hold.use>0&&input.use||done))player.reach=.3;return done;},
+  focus(){if(fixtures){const fx=aimedFixture(fixtures,player);if(fx)return {type:'fixture',fx,panel:fx};}
+   const lift=site.stations?.find(s=>s.panel),deck=lift&&aimedDeck(lift.panel,player);if(deck)return {type:'lift',deck,panel:lift.panel};const h=aimedPanel(site.doors,player);if(h)return {type:'door',door:h.door,panel:h.panel};
    let best=null,bd=2.5;const look=o=>{const d=Math.hypot(o.x-player.x,o.z-player.z);return d+Math.abs(wrap(Math.atan2(o.x-player.x,o.z-player.z)-player.yaw))*.5;};
-   for(const s of site.stations??[]){const d=look(s);if(Math.hypot(s.x-player.x,s.z-player.z)<2.4&&d<bd){bd=d;best={type:'station',id:s.id};}}
+   for(const s of site.stations??[]){if(fixtures&&REPLACED.includes(s.id))continue;const d=look(s);if(Math.hypot(s.x-player.x,s.z-player.z)<2.4&&d<bd){bd=d;best={type:'station',id:s.id};}}
    for(const p of npcs){const d=look(p);if(Math.hypot(p.x-player.x,p.z-player.z)<2.2&&d<bd){bd=d;best={type:'npc',id:p.id,npc:p};}}return best;}
  };
 }

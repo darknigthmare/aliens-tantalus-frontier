@@ -20,6 +20,7 @@ import {SEATS} from '../../src/spee/rendering/vehicle-interior.mjs';
 import {GARRISON_MAX,GARRISON_COST,outpostMission} from '../../src/spee/game/outposts.mjs';
 import {DEVICE_HEIGHT} from '../../src/spee/rendering/devices-view.mjs';
 import {LIFT_TOP,LIFT_STEP} from '../../src/spee/game/devices.mjs';
+import {fixtures,factsOf,workFixture,starAt} from '../../src/spee/game/aboard.mjs';
 import {nextControl,createRepeat} from '../../src/spee/game/menu-pad.mjs';
 import {createImageChain} from '../../src/spee/rendering/post.mjs';
 import {installSoftShadows,shared} from '../../src/spee/rendering/surface-maps.mjs';
@@ -58,7 +59,8 @@ function applyOptions(){document.documentElement.lang=opt.lang;document.document
 const models=loadModels(T,GLTFLoader,MeshoptDecoder,FIG).catch(()=>null).then(()=>{G.ready=true;}),furniture=models.then(()=>extras(T,GLTFLoader,MeshoptDecoder,FIG));
 const G={mode:'title',career:null,slot:null,view:null,walker:null,op:null,approach:null,panel:null,deck:'B',time:0,say:null,talk:null,mark:null,hitAt:-9,pingAt:0,stepAt:0,auto:null,fadeBusy:false};
 const S=()=>G.career.state;
-const persist=()=>{if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{/* storage full: the session goes on */}};
+const known=new Map(),facts=fx=>{if(!known.has(fx.id))known.set(fx.id,factsOf(G.career,fx));return known.get(fx.id);};
+const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{/* storage full: the session goes on */}};
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
@@ -70,7 +72,7 @@ async function cut(fn){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').classList.
 // --- Panels -----------------------------------------------------------------------------------------------------------
 function show(kind,...kids){if(kind!=='dock')closeStudio();ui.replaceChildren(...kids);ui.className='on '+kind;hud.classList.toggle('on',false);$('touch').classList.remove('on');G.panel=kind;release();queueMicrotask(()=>ui.querySelector('button.main:not(:disabled),button:not(:disabled)')?.focus());}
 function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;const play=['hub','field','colony','approach'].includes(G.mode);hud.classList.toggle('on',play);$('touch').classList.toggle('on',play&&touchDevice);clearKeys();if(['hub','field','colony'].includes(G.mode))capture();}
-const sheet=(title,body,foot=[],w=820,onClose=hide)=>show('panel',h('section',{cls:'sheet',style:`--w:${w}px`,role:'dialog'},h('header',{},h('h2',{},title),onClose?btn(L('close'),onClose):null),h('div',{cls:'body'},body),foot.length?h('footer',{},foot):null));
+const sheet=(title,body,foot=[],w=820,onClose=hide)=>show('panel',h('section',{cls:'sheet',style:`--w:${w}px`,role:'dialog'},h('header',{},h('i',{cls:'leds','aria-hidden':'true'}),h('h2',{},title),onClose?btn(L('close'),onClose):null),h('div',{cls:'body'},body),foot.length?h('footer',{},foot):null));
 let backTo=null;
 
 function title(){
@@ -181,9 +183,56 @@ const DECKS=['A','B','C','D'];
 function enterHub(deck){
  clearView();G.mode='hub';G.deck=deck;const s=S(),site=createHubSite(deck),absent=Object.keys(CREW).filter(id=>s.injured[id]&&id!=='marceau');if(s.completed<2)absent.push('morales');
  const extra=deck==='B'?Object.keys(s.injured).slice(0,2).map((id,i)=>({id,x:site.rooms[2].x-1+i*2,z:site.rooms[2].z-1.4})):[];
- G.walker=createWalker(site,{absent,people:extra});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L('deck'+deck),3);
+ known.clear();const things=fixtures(deck,G.career).map((q,i)=>({...q,index:'f'+i,free:true}));G.walker=createWalker(site,{absent,people:extra,fixtures:things});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L('deck'+deck),3);
 }
-function hubGoal(){const s=S(),n=G.career.nextTask();if(n)return {briefing_koury:['A','bridge-map',L('firstOrder')],armory_prep:['C','armory-m41a',L('firstArmory')],ftl_hypersleep_jump:['B','cryo-bay',L('firstCryo')]}[n];if(s.active){const m=G.career.mission(s.active);return m.worldId===s.location||m.homageSite||m.archiveIsolated?['C','ud4l-hangar',L('goHangar')]:['A','bridge-map',L('setCourse')+' : '+tr(WORLDS[m.worldId])];}return s.completed<12?['A','bridge-map',L('nextChapter')]:null;}
+// The words of each plate, from the facts of the thing.
+const WHY={rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
+function plateOf(fx){
+ const [what,id]=fx.act,s=S(),en=opt.lang==='en';
+ if(what==='heading')return {tone:'ask',top:.12,lines:[[`${L('crewOf')}   ${s.squad.length} / 3`,.62,'b']]};
+ if(what==='body'){const m=G.career.medical.state,bad=Object.values(m.zones).some(z=>z.bleeding||z.integrity<55);return {tone:bad?'no':'go',top:.03,lines:[[L('medpod-marceau'),.075,'b'],...Object.entries(m.zones).map(([z,v])=>[`${L(z)}  ${Math.round(v.integrity)} %${v.bleeding?' ●':''}`,.058]),[`${L('decon')} : ${['clean','cleared'].includes(m.quarantineStatus)?L('clean'):'…'}`,.06,'dim']]};}
+ if(what==='brief'){if(!s.active&&G.report){const q=G.report;return {tone:q.ok?'go':'no',top:.03,lines:[[L(q.ok?'success':'failure'),.08,'b'],[q.title,.05],...q.rows.map(([a,b])=>[`${a} : ${b}`,.048]),...q.notes.map(n=>[n,.045,'b'])]};}if(!s.active)return {tone:'dim',top:.3,lines:[[L('noMission'),.07,'b']]};const m=G.career.mission(s.active);return {tone:'ask',top:.02,lines:[[tr(m),.075,'b'],[placeName(m),.045,'dim'],[brief(m),.043],...m.objectives.slice(0,6).map((o,i)=>[`${i+1}. ${tr(o)}`,.04]),[`${L('threat')} : ${threatText(m)}`,.04,'dim']]};}
+ const q=facts(fx),why=q.why?L(WHY[q.why]):null;
+ switch(what){
+  case'gun':{const n=WEAPON_NAMES[id];return q.state==='carried'?{tone:'go',lines:[[n,.36,'b'],[`${L('worn')}  ${q.loaded} / ${q.reserve}`,.28]]}:q.state==='racked'?{tone:'ask',lines:[[n,.36,'b'],[`${weaponSpec(id).weightKg} kg`,.28,'dim']]}:q.state==='absent'?{tone:'dim',lines:[[n,.36,'b'],['—',.28]]}:{tone:q.can?'ask':'no',lines:[[n,.36,'b'],[q.why==='rank'?tr({fr:RANKS[q.rank][1],en:RANKS[q.rank][2]}):`${q.cost} ${L('req')}  ${weaponSpec(id).weightKg} kg`,.28]]};}
+  case'ammo':return {tone:'ask',lines:[[L('resupply'),.3,'b'],[`${L('kGrenade')} ${q.grenades}  ${L('kFlare')} ${q.flares}`,.24]]};
+  case'turret':return {tone:q.state==='owned'?'go':q.can?'ask':'no',lines:[[L('turretKit'),.3,'b'],[q.state==='owned'?L('owned'):`${q.cost} ${L('req')}`,.26]]};
+  case'crew':{const m=G.career.mate(id);return {photo:true,back:q.state==='on'?'#d9d3b4':'#a9a797',back2:q.state==='hurt'?'#8c2f1e':q.state==='on'?'#5d6b43':'#5f625c',lines:[[m.recruit?m.name:CREW[id].name,.3,'b'],[q.state==='hurt'?`${L('injured')} — ${q.days} ${L('days')}`:`${tr(SPECIALTIES[m.cls])} · ${L('fatigue')} ${Math.round(m.fatigue)}`,.2,'dim']]};}
+  case'repair':return {tone:q.state==='sound'?'go':q.can?'ask':'no',bar:q.value/100,lines:[[pair(SHIP_SYSTEMS[id]),.2,'b'],[`${q.value} %`,.2],[q.state==='sound'?'':why??`${q.cost} ${L('req')}`,.14,'dim']]};
+  case'fuel':return {tone:q.state==='full'?'go':q.can?'ask':'no',bar:q.value/100,lines:[[L('fuel'),.2,'b'],[`${q.value} / 100`,.2],[q.state==='full'?'':why??`${FUEL_COST} ${L('req')} / 1`,.14,'dim']]};
+  case'sleep':return {tone:q.can?'ask':'dim',lines:[[L('cryo-bay'),.17,'dim'],[q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep'),.22,'b']]};
+  case'lie':return {tone:'ask',lines:[[L('quarantine-hold'),.18,'b'],[L('decon'),.16,'dim']]};
+  case'course':return {name:tr(WORLDS[id]).split(',')[0]};
+  case'launch':return q.state==='none'?{tone:'dim',lines:[[L('ud4l-hangar'),.17,'b'],[L('noMission'),.14]]}:{tone:q.can?'go':'no',lines:[[tr(q.mission),.18,'b'],[q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel'),.16]]};
+  case'post':return {tone:'go',lines:[[tr(G.career.outposts().find(p=>p.id===id)),.2,'b'],[L('visitPost'),.16]]};
+ }return null;
+}
+// The verb by the key, when the eyes hold the thing.
+function verbOf(fx){
+ const q=facts(fx),[what,id]=fx.act;if(q.why)return `${what==='gun'?WEAPON_NAMES[id]+' — ':''}${L(WHY[q.why])}`;
+ switch(what){
+  case'gun':return `${L(q.state==='carried'?(q.can?'v_hang':'v_last'):q.state==='absent'?'whyRank':q.state==='offer'?'v_draw':'v_take')} ${WEAPON_NAMES[id]}${q.state==='offer'?` (${q.cost} ${L('req')})`:''}`;
+  case'ammo':return L('resupply');case'turret':return q.state==='owned'?L('owned'):`${L('v_take')} ${L('turretKit')} (${q.cost} ${L('req')})`;
+  case'crew':{const m=G.career.mate(id),n=m.recruit?m.name:CREW[id].name;return q.state==='hurt'?`${n} — ${L('injured')}`:`${L(q.state==='on'?'v_off':'v_on')} ${n}`;}
+  case'repair':return q.state==='sound'?`${pair(SHIP_SYSTEMS[id])} — 100 %`:`${L('v_fix')} ${pair(SHIP_SYSTEMS[id])}`;case'fuel':return q.state==='full'?`${L('fuel')} — 100`:L('v_fuel');
+  case'sleep':return q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep');case'lie':return L(G.deck==='B'?'v_lie':'v_decon');
+  case'course':return `${tr(WORLDS[id]).split(',')[0]} — ${q.state==='here'?L('here'):`${q.light.toFixed(1)} ${opt.lang==='en'?'ly':'al'}, ${q.days} ${L('days')}, ${L('fuel').toLowerCase()} ${q.fuel}`}`;
+  case'launch':return q.state==='none'?L('noMission'):q.can?L(q.state==='resume'?'resumeOp':'launch'):L('needTravel');case'post':return L('visitPost');
+ }return '';
+}
+const DID={taken:'reload',stowed:'thud',supplied:'reload',plate:'plate',repaired:'done_breaker',fuelled:'done_wheel'};
+function handOn(fx){
+ const r=workFixture(G.career,fx),[what,id]=fx.act;
+ if(!r.ok){audio.play('refuse',fx);if(WHY[r.reason])say(null,L(WHY[r.reason]),2);return;}
+ if(!r.journey){audio.play(DID[r.did]??'ok',fx);if(['gun','ammo'].includes(what)&&G.career.nextTask()==='armory_prep')hubTask('armory_prep');persist();return;}
+ const p=G.walker.player,busy=()=>G.fadeBusy||p.still>0;if(busy())return;
+ if(what==='lie'){audio.play('pod',fx);const back={x:p.x,z:p.z,yaw:look.yaw},bed=G.deck==='B';p.still=bed?4.2:.01;if(bed){p.lying=true;p.x=fx.x-.78;p.z=fx.z;look.yaw=Math.PI/2;look.pitch=.95;}G.after=()=>{if(bed){p.lying=false;p.x=back.x;p.z=back.z;look.yaw=back.yaw;look.pitch=0;}G.career.heal();persist();audio.play('ok');say('Marceau',L('healed'),4);};return;}
+ if(what==='sleep'){audio.play('pod',fx);p.still=1.6;const first=facts(fx).state==='first';G.after=async()=>{if(first)hubTask('ftl_hypersleep_jump');else G.career.rest(id);persist();await cut(async()=>{});G.mode='cards';await cards(first?opt.lang==='en'?['The lid closes. The cold comes from the feet.','You do not dream.',`Day ${Math.floor(S().day)}. VESTA-6 holds its guard orbit.`]:['Le couvercle descend. Le froid monte par les pieds.','On ne rêve pas.',`Jour ${Math.floor(S().day)}. Le VESTA-6 tient son orbite de garde.`]:[L('asleep'),`${L('day')} ${Math.floor(S().day)}.`],{seconds:first?3:2.2});await cut(()=>enterHub('B'));};return;}
+ if(what==='course'){audio.play('done_lever',fx);travelTo(id);return;}
+ if(what==='launch'){const s=S(),m=G.career.mission(s.active);audio.play('done_lever',fx);cut(()=>s.op?.missionId===m.id||m.archiveIsolated?startField():startApproach());return;}
+ if(what==='post'){audio.play('done_lever',fx);cut(()=>enterPost(id));}
+}
+function hubGoal(){const s=S(),n=G.career.nextTask();if(n)return {briefing_koury:['A','bridge-map',L('firstOrder')],armory_prep:['C','armory-m41a',L('firstArmory')],ftl_hypersleep_jump:['B','cryo-bay',L('firstCryo')]}[n];if(s.active){const m=G.career.mission(s.active);return m.worldId===s.location||m.homageSite||m.archiveIsolated?['C','ud4l-hangar',L('goHangar')]:['A','bridge-map',L('setCourse')+' : '+tr(WORLDS[m.worldId]),m.worldId];}return s.completed<12?['A','bridge-map',L('nextChapter')]:null;}
 function hubTask(stage){const r=G.career.hubTask(stage);if(r.ok){audio.play('ok');persist();}return r;}
 function talkTo(npc){
  const s=S(),id=npc.id;npc.talking=5.5;G.talk={id,until:G.time+5.5};
@@ -194,8 +243,8 @@ function talkTo(npc){
  const loyal=[...G.career.campaign.state.loyalMembers],line=crewLine(id,{completed:s.completed,loyal,alden:G.career.campaign.state.choices.aldenProtocol??s.flags.resolve_alden_protocol},opt.lang);
  say(CREW[id].name,line,Math.max(4,line.length/15));const m=G.career.missions().find(q=>q.mission.member===id&&q.available&&!q.done);if(m)setTimeout(()=>{if(G.mode==='hub'&&!G.panel)missionSheet(m.mission);},Math.min(5200,line.length*46));
 }
-const STATIONS={'bridge-map':()=>{if(G.career.nextTask()==='briefing_koury')hubTask('briefing_koury');mapScreen('main');},'briefing-room':()=>mapScreen('training'),'archive-terminal':()=>mapScreen('archive'),'ops-board':opsScreen,'vesta6-core':recordScreen,'quarters-locker':()=>wardrobeScreen(),'rts-console':cityScreen,'armory-m41a':armoryScreen,'mensah-workshop':armoryScreen,'medpod-marceau':medScreen,'quarantine-hold':medScreen,'cryo-bay':cryoScreen,'mess-hall':()=>{G.career.rest(.25);persist();say(null,opt.lang==='en'?'Hot food, bad coffee, familiar faces.':'Repas chaud, mauvais café, visages connus.',4);},
- 'ud4l-hangar':launchScreen,'fusion-reactor':reactorScreen,'power-loader-bay':()=>startTraining('training-drill'),'eva-airlock':()=>startTraining('training-eva'),'colony-post':()=>colonyPost(),'leave-colony':()=>cut(()=>enterHub('A')),'leave-post':()=>cut(()=>enterHub('C')),'post-desk':()=>{const p=G.career.outposts().find(q=>q.id===G.post);if(p)say(tr(p),`${L('garrison')} ${p.garrison} / ${GARRISON_MAX}. ${opt.lang==='en'?p.bEn:p.bFr}`,6);},
+const STATIONS={'bridge-map':()=>{if(G.career.nextTask()==='briefing_koury')hubTask('briefing_koury');mapScreen('main');},'briefing-room':()=>mapScreen('training'),'archive-terminal':()=>mapScreen('archive'),'ops-board':opsScreen,'vesta6-core':recordScreen,'quarters-locker':()=>wardrobeScreen(),'rts-console':cityScreen,'mensah-workshop':()=>wardrobeScreen('finish'),'mess-hall':()=>{G.career.rest(.25);persist();say(null,opt.lang==='en'?'Hot food, bad coffee, familiar faces.':'Repas chaud, mauvais café, visages connus.',4);},
+ 'power-loader-bay':()=>startTraining('training-drill'),'eva-airlock':()=>startTraining('training-eva'),'colony-post':()=>colonyPost(),'leave-colony':()=>cut(()=>enterHub('A')),'leave-post':()=>cut(()=>enterHub('C')),'post-desk':()=>{const p=G.career.outposts().find(q=>q.id===G.post);if(p)say(tr(p),`${L('garrison')} ${p.garrison} / ${GARRISON_MAX}. ${opt.lang==='en'?p.bEn:p.bFr}`,6);},
  lift:()=>say(null,L('lift'),2)};
 function startTraining(id){const m=G.career.mission(id);sheet(tr(m),h('p',{},brief(m)),[btn(L('train'),()=>{G.career.accept(id);hide();cut(()=>startField());},{cls:'main'})],460);}
 
@@ -210,11 +259,12 @@ function mapScreen(kind='main',sel=null){
  for(const [a,b] of ROUTES){const A=WORLDS[a],B=WORLDS[b],q=on.has(a)&&on.has(b);svg.append(sv('line',{x1:px(A),y1:py(A),x2:px(B),y2:py(B),stroke:q?'#e2a53c':'#39433d','stroke-width':q?2:1}));}
  for(const [id,w] of Object.entries(WORLDS)){const c='#'+w.color.toString(16).padStart(6,'0'),g=sv('g',{class:'w'},sv('circle',{cx:px(w),cy:py(w),r:7,fill:c,stroke:id===s.location?'#e4e1d3':m?.worldId===id&&route?'#e2a53c':'none','stroke-width':2.5}));const lab=sv('text',{x:px(w),y:py(w)+(w.y>1?20:-13),'text-anchor':w.x>13?'end':w.x<1?'start':'middle','font-size':11.5,fill:id===s.location?'#e4e1d3':'#9aa198'});lab.textContent=tr(w).split(',')[0];g.append(lab);if(all.some(e=>e.mission.kind==='crisis'&&e.mission.worldId===id))g.append(sv('circle',{cx:px(w)+8,cy:py(w)-8,r:3.5,fill:'#d9553d'}));g.addEventListener('click',()=>{const e=all.find(q=>q.mission.worldId===id&&q.available&&!q.done&&!q.mission.homageSite&&!q.mission.archiveIsolated)??all.find(q=>q.mission.worldId===id&&!q.mission.homageSite);if(e)mapScreen(e.mission.kind,e.mission.id);});svg.append(g);}
  const detail=m?h('div',{},h('h2',{style:'font-size:1.25em'},tr(m)),h('p',{},brief(m)),h('dl',{},h('dt',{},L('here')),h('dd',{},tr(WORLDS[s.location])),h('dt',{},L('travel')),h('dd',{},placeName(m)+(m.year?` (${m.year})`:'')),h('dt',{},L('threat')),h('dd',{},threatText(m)),h('dt',{},L('level')),h('dd',{},String(m.level)),h('dt',{},L('reward')),h('dd',{},rewardText(m)),route?.days?[h('dt',{},L('jump')),h('dd',{},`${route.lightYears.toFixed(1)} — ${route.days} ${L('days')}, ${route.fuel} / ${Math.floor(s.fuel)} ${L('fuel').toLowerCase()}`)]:null)):null;
- const foot=[];if(m){const busy=s.active===m.id;foot.push(btn(busy?L('accepted'):pick.available?L('accept'):`${L('after')} ${m.after}`,()=>{const r=G.career.accept(m.id);if(r.ok){audio.play('ok');persist();mapScreen(kind,m.id);}},{cls:busy||!pick.available?'':'main',disabled:busy||!pick.available||Boolean(m.hub)}));
-  if(route?.days)foot.push(btn(`${L('setCourse')} (${route.days} ${L('days')})`,()=>travelTo(m.worldId),{cls:busy?'main':'',disabled:route.fuel>s.fuel}));if(busy&&!route?.days)foot.push(h('span',{},L('goHangar')));if(route?.fuel>s.fuel)foot.push(h('span',{},L('noFuel')),btn(L('refuel'),()=>{G.career.refuel();persist();mapScreen(kind,m.id);}),btn(L('tow'),()=>{G.career.tow();persist();mapScreen(kind,m.id);}));}
+ const foot=[];if(m){const busy=s.active===m.id;foot.push(btn(busy?L('accepted'):pick.available?L('accept'):`${L('after')} ${m.after}`,()=>{const r=G.career.accept(m.id);if(r.ok){G.report=null;audio.play('ok');persist();mapScreen(kind,m.id);}},{cls:busy||!pick.available?'':'main',disabled:busy||!pick.available||Boolean(m.hub)}));
+  if(route?.days)foot.push(h('span',{},L('goTable')));if(busy&&!route?.days)foot.push(h('span',{},L('goHangar')));if(route?.fuel>s.fuel)foot.push(h('span',{},L('noFuel')),btn(L('tow'),()=>{G.career.tow();persist();mapScreen(kind,m.id);}));}
  sheet(L('bridge-map'),[h('div',{cls:'tabs'},kinds.map(k=>btn(L(k),()=>mapScreen(k),{cls:k===kind?'sel':''}))),h('div',{cls:'cols'},h('div',{cls:'list',style:'align-content:start'},list.map(e=>btn([h('span',{},tr(e.mission)),h('small',{},e.done?L('done'):e.available?`${L('level')} ${e.mission.level}`:L('locked'))],()=>mapScreen(kind,e.mission.id),{cls:'item'+(e===pick?' sel':'')+(e.done?' done':'')}))),h('div',{},svg,detail))],foot,1080);
 }
 function missionSheet(m){sheet(tr(m),[h('p',{},brief(m)),h('dl',{},h('dt',{},L('travel')),h('dd',{},placeName(m)),h('dt',{},L('threat')),h('dd',{},threatText(m)))],[btn(L('accept'),()=>{G.career.accept(m.id);audio.play('ok');persist();hide();},{cls:'main'}),btn(L('back'),hide)],520);}
+const lanes=new Map(),routeOf=id=>{const k=S().location+id;if(!lanes.has(k))lanes.set(k,G.career.routeTo(id).systems);return lanes.get(k);};
 async function travelTo(worldId){
  const from=S().location,r=G.career.travel(worldId);if(!r.ok){mapScreen();return;}hide();persist();
  await cut(async()=>{});G.mode='cards';await cards([`${tr(WORLDS[from])} → ${tr(WORLDS[worldId])}. ${r.days} ${L('days')}.`,L('asleep'),`${L('day')} ${Math.floor(S().day)}. ${tr(WORLDS[worldId])}.`],{seconds:2.6});await cut(()=>enterHub(r.encounter?'A':'B'));if(r.encounter)encounterScreen();
@@ -235,7 +285,7 @@ function outpostScreen(){
  return [h('p',{},`${L('postsHeld')} ${held} / ${G.career.outposts().length} · ${s.wallet.req} ${L('req')}`),h('p',{style:'color:var(--amber);min-height:1.4em;margin:0'},opsMsg),h('div',{cls:'list'},G.career.outposts().map(p=>{const ours=p.owner==='uscm',e=G.career.missions().find(q=>q.mission.base===p.id);
   return h('div',{style:'border-top:1px solid var(--line);padding-top:8px'},h('div',{cls:'row sp'},h('b',{style:ours?'color:var(--amber)':''},`${tr(p)} — ${tr(WORLDS[p.worldId]).split(',')[0]}`),h('span',{style:p.attack!==null?'color:var(--red)':''},p.attack!==null?`${L('underAttack')} (${Math.max(0,p.attack-Math.floor(s.day))} ${L('days')})`:L(ours?'postOurs':'postTheirs'))),
    h('p',{style:'margin:4px 0'},opt.lang==='en'?p.bEn:p.bFr),ours?h('p',{style:'margin:4px 0'},`${L('garrison')} ${p.garrison} / ${GARRISON_MAX} · +${p.pay} ${L('req')} ${L('perDay')}`):null,
-   h('div',{cls:'row'},e?btn(e.available?tr(e.mission).split(' — ')[0]:`${L('after')} ${e.mission.after}`,()=>mapScreen('outpost',e.mission.id),{cls:e.available?'main':'',disabled:!e.available}):null,G.career.canVisitPost(p.id)?btn(L('visitPost'),()=>{hide();cut(()=>enterPost(p.id));},{cls:'main'}):null,ours?btn(`${L('reinforce')} (${GARRISON_COST})`,()=>{const r=G.career.reinforceOutpost(p.id);opsMsg=r.ok?L('sent'):L('refused');if(r.ok)audio.play('ok');persist();opsScreen('posts');},{disabled:p.garrison>=GARRISON_MAX||s.wallet.req<GARRISON_COST}):null));}))];
+   h('div',{cls:'row'},e?btn(e.available?tr(e.mission).split(' — ')[0]:`${L('after')} ${e.mission.after}`,()=>mapScreen('outpost',e.mission.id),{cls:e.available?'main':'',disabled:!e.available}):null,G.career.canVisitPost(p.id)?h('span',{style:'color:var(--amber)'},L('postLever')):null,ours?btn(`${L('reinforce')} (${GARRISON_COST})`,()=>{const r=G.career.reinforceOutpost(p.id);opsMsg=r.ok?L('sent'):L('refused');if(r.ok)audio.play('ok');persist();opsScreen('posts');},{disabled:p.garrison>=GARRISON_MAX||s.wallet.req<GARRISON_COST}):null));}))];
 }
 function tradeScreen(){
  const s=S(),m=G.career.market(),deal=(g,n)=>{const r=G.career.trade(g,n);opsMsg=r.ok?'':r.reason==='funds'?L('refused'):r.reason==='hold'?L('full'):'';if(r.ok)audio.play('ok');persist();opsScreen('trade');};
@@ -258,11 +308,6 @@ function recordScreen(tab='record'){
   h('div',{},h('h3',{style:'margin-top:0'},L('journal')),s.log.slice(0,14).map(l=>h('p',{},`${L('day')} ${l.day} — ${tr(l)}`))))],[],820);
 }
 function squadPicker(){const box=h('div',{cls:'list'}),draw=()=>{const s=S();box.replaceChildren(...G.career.crewIds().map(id=>{const on=s.squad.includes(id),hurt=s.injured[id],q=G.career.mate(id);return btn([h('span',{},`${q.recruit?q.name:CREW[id].name} · ${tr(SPECIALTIES[q.cls])}`,h('small',{style:'display:block'},`${q.recruit?L('recruit')+' · ':''}${L('fatigue')} ${Math.round(q.fatigue)} · ${L('stress')} ${Math.round(q.stress)}`)),h('small',{},hurt?`${L('injured')} (${Math.ceil(hurt-s.day)} ${L('days')})`:on?L('on'):'')],()=>{G.career.setSquad(on?s.squad.filter(q=>q!==id):[...s.squad,id].slice(-3));persist();draw();},{cls:'item'+(on?' sel':''),disabled:Boolean(hurt)});}));};draw();return box;}
-function armoryScreen(){
- if(G.career.nextTask()==='armory_prep')hubTask('armory_prep');const s=S(),a=G.career.arsenal.state;
- sheet(L(G.deck==='D'?'mensah-workshop':'armory-m41a'),h('div',{cls:'cols'},h('div',{},h('h3',{style:'margin-top:0'},L('weapons')),h('div',{cls:'list'},a.carriedWeapons.map(id=>h('div',{cls:'row sp'},h('b',{},WEAPON_NAMES[id]),h('span',{},`${a.loaded[id]} / ${a.reserve[id]??0} · ${weaponSpec(id).weightKg} kg`),btn(L('stow'),()=>{G.career.stow(id);persist();armoryScreen();},{disabled:a.carriedWeapons.length<2}))),G.career.rack.length?h('h3',{},L('rackL')):null,G.career.rack.map(id=>h('div',{cls:'row sp'},h('b',{},WEAPON_NAMES[id]),h('span',{},`${weaponSpec(id).weightKg} kg`),btn(L('takeW'),()=>{G.career.take(id);persist();armoryScreen();}))),Object.entries(ARMORY_OFFERS).filter(([id])=>!a.carriedWeapons.includes(id)&&!G.career.rack.includes(id)).map(([id,[cost,rank]])=>btn([h('span',{},`${L('buy')} ${WEAPON_NAMES[id]}`),h('small',{},s.rank<rank?`${L('rankNeeded')} : ${tr({fr:RANKS[rank][1],en:RANKS[rank][2]})}`:`${cost} ${L('req')}`)],()=>{if(G.career.buyWeapon(id).ok)audio.play('ok');persist();armoryScreen();},{cls:'item',disabled:s.rank<rank||s.wallet.req<cost})),btn([h('span',{},L('turretKit')),h('small',{},s.turretKit?L('owned'):`${TURRET_COST} ${L('req')}`)],()=>{G.career.buyTurret();persist();armoryScreen();},{cls:'item',disabled:s.turretKit||s.wallet.req<TURRET_COST}))),
-  h('div',{},h('dl',{},[[L('kGrenade'),a.grenades30mm],[L('kFlare'),a.flares],[L('weight'),`${a.weightKg} / ${a.maxCarryKg} kg`],[L('req'),s.wallet.req]].map(([x,y])=>[h('dt',{},x),h('dd',{},String(y))])),h('h3',{},L('crewOf')),squadPicker())),[btn(L('resupply'),()=>{const r=G.career.resupply();if(r.ok)audio.play('reload');persist();armoryScreen();},{cls:'main'}),btn(L('finishTab'),()=>wardrobeScreen('finish',armoryScreen))]);
-}
 // Locker room: the figure turns beside the list, dressed as the choice under the pointer.
 function closeStudio(){G.studio?.close();G.studio=null;}
 function openStudio(){
@@ -284,18 +329,6 @@ function wardrobeScreen(tab='outfit',back=hide,part='role'){
  look(worn);let at=worn;const peek=id=>{if(at!==id){at=id;look(id);}};
  const note=o=>worn===o.id?L('worn'):open(o)?'':kit&&isUnlocked(o,ctx)?L('clash'):unlockText(o,{ranks:RANKS,missionName:id=>tr(c.mission(id)),lang:opt.lang});
  show('dock',h('section',{cls:'sheet',role:'dialog'},h('header',{},h('h2',{},L('wardrobe')),btn(L('close'),back)),h('div',{cls:'body'},h('div',{cls:'tabs'},[['outfit','outfitTab'],['kit','kitTab'],['squad','squadTab'],['finish','finishTab']].map(([k,l])=>btn(L(l),()=>wardrobeScreen(k,back),{cls:k===tab?'sel':''}))),kit?h('div',{cls:'tabs'},[['role',L('role')],...KIT_SLOTS.map(q=>[q.id,tr(q)])].map(([k,t])=>btn(t,()=>wardrobeScreen('kit',back,k),{cls:k===part?'sel':''}))):null,h('div',{cls:'list'},list.map(o=>{const ok=open(o),b=btn([h('span',{},tr(o),o.dFr?h('small',{style:'display:block'},opt.lang==='en'?o.dEn:o.dFr):null),h('small',{},note(o))],()=>{if(!ok){peek(o.id);return;}if(!kit)c.wear(tab,o.id);else if(slot)c.wearPart(part,o.id);else c.wearRole(o.id);persist();audio.play('ok');wardrobeScreen(tab,back,part);},{cls:'item'+(worn===o.id?' sel':ok?'':' done')});b.addEventListener('pointerenter',()=>peek(o.id));b.addEventListener('focus',()=>peek(o.id));return b;})))));document.querySelector('#ui .list .sel')?.scrollIntoView({block:'nearest'});
-}
-function medScreen(){const m=G.career.medical.state;sheet(L(G.deck==='D'?'quarantine-hold':'medpod-marceau'),h('dl',{},Object.entries(m.zones).map(([z,v])=>[h('dt',{},L(z)),h('dd',{},`${Math.round(v.integrity)} %${v.bleeding?' — '+L('bleeding'):''}`)]),h('dt',{},L('decon')),h('dd',{},m.quarantineStatus==='clean'||m.quarantineStatus==='cleared'?L('clean'):'…')),[btn(L('treat'),()=>{G.career.heal();audio.play('ok');persist();medScreen();},{cls:'main'})],480);}
-function cryoScreen(){
- if(G.career.nextTask()==='ftl_hypersleep_jump'){sheet(L('cryo-bay'),h('p',{},L('firstCryo')),[btn(L('enterCryo'),async()=>{hubTask('ftl_hypersleep_jump');hide();await cut(async()=>{});G.mode='cards';await cards(opt.lang==='en'?['The lid closes. The cold comes from the feet.','You do not dream.',`Day ${Math.floor(S().day)}. VESTA-6 holds its guard orbit.`]:['Le couvercle descend. Le froid monte par les pieds.','On ne rêve pas.',`Jour ${Math.floor(S().day)}. Le VESTA-6 tient son orbite de garde.`],{seconds:3});await cut(()=>enterHub('B'));},{cls:'main'})],460);return;}
- sheet(L('cryo-bay'),h('p',{},`${L('day')} ${Math.floor(S().day)}`),G.career.nextTask()?[]:[[1,'sleep'],[5,'sleep5']].map(([d,k])=>btn(L(k),()=>{G.career.rest(d);persist();hide();cut(()=>enterHub('B'));},{cls:d===1?'main':''})),460);
-}
-function reactorScreen(){const s=S();sheet(L('fusion-reactor'),[h('h3',{style:'margin-top:0'},L('shipState')),h('div',{cls:'list'},Object.entries(SHIP_SYSTEMS).map(([k,n])=>h('div',{},h('div',{cls:'row sp'},h('b',{style:'width:9em'},pair(n)),h('span',{style:'width:4em'},`${Math.round(s.ship[k])} %`),btn(`${L('repairSys')} (${repairCost(s.ship[k])})`,()=>{const r=G.career.repairShip(k);if(r.ok)audio.play('ok');persist();reactorScreen();},{disabled:s.ship[k]>=100||s.wallet.req<repairCost(s.ship[k])&&s.cargo.parts<2})),bar(s.ship[k])))),h('p',{},L('shipHint')),h('dl',{},h('dt',{},L('power')),h('dd',{},L('stable')),h('dt',{},L('fuel')),h('dd',{},`${Math.floor(s.fuel)} / 100`)),bar(s.fuel)],[btn(`${L('refuel')} (${FUEL_COST} ${L('req')} / 1)`,()=>{G.career.refuel();persist();reactorScreen();},{cls:'main',disabled:s.fuel>=100||s.wallet.req<FUEL_COST})],560);}
-function launchScreen(){
- const s=S();if(!s.active){sheet(L('ud4l-hangar'),h('p',{},L('noMission')),[btn(L('bridge-map'),()=>{hide();cut(()=>enterHub('A'));})],460);return;}
- const m=G.career.mission(s.active),there=m.worldId===s.location||m.homageSite||m.archiveIsolated||['crisis','incident','training','avp'].includes(m.kind)&&m.worldId===s.location;
- sheet(tr(m),h('div',{cls:'cols'},h('div',{},h('p',{},brief(m)),h('h3',{},placeName(m)),m.objectives.map(o=>h('p',{},'— '+tr(o)))),m.solo||m.unarmed?null:h('div',{},h('h3',{style:'margin-top:0'},L('crewOf')),squadPicker())),
-  [btn(s.op?.missionId===m.id?L('resumeOp'):L('launch'),()=>{hide();cut(()=>s.op?.missionId===m.id||m.archiveIsolated?startField():startApproach());},{cls:'main',disabled:!there}),there?null:h('span',{},L('needTravel'))].filter(Boolean),760);
 }
 
 // --- Colony -----------------------------------------------------------------------------------------------------------------
@@ -387,7 +420,9 @@ function debrief(r){
 function closeOp(r){
  const out=G.career.finish(r);persist();if(out.promoted)audio.play('ok');
  const rows=[[L('time'),`${Math.floor(r.seconds/60)} min ${r.seconds%60} s`],[L('kills'),r.kills],[L('accuracy'),r.shots?Math.round(r.hits/r.shots*100)+' %':'—'],r.civiliansSaved||r.civiliansLost?[L('savedC'),`${r.civiliansSaved} / ${r.civiliansSaved+r.civiliansLost}`]:null,out.reward?[L('reward'),`${out.reward} ${L(out.currency==='uscm_req'?'req':'credits_')}`]:null].filter(Boolean);
- show('panel',h('section',{cls:'sheet',style:'--w:520px'},h('header',{},h('h2',{},L(r.ok?'success':'failure'))),h('div',{cls:'body'},h('h3',{style:'margin-top:0'},tr(out.mission)),r.ok?null:h('p',{},L(r.reason==='latched'?'latched':'killed')),h('dl',{},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},String(b))])),out.find?h('p',{style:'color:var(--amber);font-size:1.1em'},tr(out.find)):null,out.medals?.map(d=>h('h3',{style:'color:var(--amber)'},`${L('awarded')} : ${tr(d)}`)),out.lost?.map(n=>h('p',{style:'color:var(--red)'},`${n} — ${L('lostRec')}`)),out.promoted?h('h2',{style:'color:var(--amber);margin-top:18px'},`${L('promoted')} : ${tr({fr:S().rankFr,en:S().rankEn})}`):null),h('footer',{},btn(L('backShip'),()=>out.ending?ending(out.ending):(hide(),cut(()=>enterHub(r.squadHurt.length||!r.ok?'B':'C'))),{cls:'main'}))));
+ // The report waits on the briefing glass and passes once before the eyes; nothing has to be closed.
+ const notes=[out.find?tr(out.find):null,...(out.medals??[]).map(d=>`${L('awarded')} : ${tr(d)}`),...(out.lost??[]).map(n=>`${n} — ${L('lostRec')}`),out.promoted?`${L('promoted')} : ${tr({fr:S().rankFr,en:S().rankEn})}`:null].filter(Boolean);
+ if(out.ending){ending(out.ending);return;}hide();cut(()=>{enterHub(r.squadHurt.length||!r.ok?'B':'C');G.say=null;G.report={ok:r.ok,title:tr(out.mission),why:r.ok?null:L(r.reason==='latched'?'latched':'killed'),rows,notes,until:G.time+16};setTimeout(()=>{if(G.mode==='hub')say(CREW.lindholm.name,L(r.ok?'reportOk':'reportKo'),5);},1400);});
 }
 async function ending(e){ui.className='';G.mode='cards';const x=ENDINGS[e.branch]??ENDINGS.frontier_free;await cards([L('endingTitle'),pair(x[0]),...pair(x[1]).split(/(?<=\.) /)],{seconds:5});await cut(()=>enterHub('A'));}
 
@@ -419,9 +454,10 @@ function updateHud(){
   if(p.health<35)audio.play('heart');if(p.use>0&&['weld','weldDoor','cut'].includes(p.prompt))audio.play('weld');
  }else if(G.mode==='approach'){const s2=G.approach?.sim.state;if(s2)put('obj',[s2.range|0,s2.speed|0,s2.x|0,opt.lang].join(),()=>[h('b',{},tr(G.approach.mission)),h('dl',{style:'max-width:240px'},[[L(s2.mode==='dock'?'range':'altitude'),`${Math.round(s2.range)} m`],[L('speed'),`${s2.speed.toFixed(s2.mode==='dock'?1:0)} m/s`],[L('drift'),`${s2.x>0?'◀':'▶'} ${Math.abs(s2.x).toFixed(0)} m${s2.mode==='dock'?`  ${s2.y>0?'▼':'▲'} ${Math.abs(s2.y).toFixed(0)} m`:''}`]].map(([x,y])=>[h('dt',{},x),h('dd',{},y)]))]);
   for(const k of ['vit','gun','sqd'])put(k,'',()=>null);prompt=`${keyName('Space')} · ${keyName('KeyA')} / ${keyName('KeyD')}`;}
- else{const goal=G.mode==='hub'?hubGoal():null;put('obj',(goal?.[2]??'')+G.deck+G.mode+(G.post??'')+opt.lang,()=>[h('b',{},goal?.[2]??(G.mode==='colony'?G.post?tr(G.career.outposts().find(q=>q.id===G.post)):tr(WORLDS['OR-41']):L('deck'+G.deck)))]);for(const k of ['vit','gun','sqd'])put(k,'',()=>null);
-  const fo=G.focus;if(fo?.panel)spot=fo.type==='lift'?{...fo.panel,y:LIFT_TOP-LIFT_STEP*DECKS.indexOf(fo.deck)}:fo.panel;if(fo)prompt=fo.type==='lift'?L('deck'+fo.deck):fo.type==='door'?L(fo.door.held>0?'p_shutDoor':'p_openDoor'):fo.type==='npc'?fo.npc.job?`${L('talk')} ${fo.npc.name}`:(fo.npc.look!==undefined?L('talk')+'…':`${L('talk')} ${CREW[fo.id].name.split(' ')[0]}`).replace('à…','un colon').replace('to…','a settler'):L(fo.id);
-  if(goal&&goal[0]===G.deck){mark=G.walker.site.stations.find(q=>q.id===goal[1]);}else if(goal)mark=G.walker.site.stations.find(q=>q.id==='lift');if(fo)mark=null;}
+ else{const goal=G.mode==='hub'?hubGoal():null;G.goal=goal;put('obj',(goal?.[2]??'')+G.deck+G.mode+(G.post??'')+opt.lang,()=>[h('b',{},goal?.[2]??(G.mode==='colony'?G.post?tr(G.career.outposts().find(q=>q.id===G.post)):tr(WORLDS['OR-41']):L('deck'+G.deck)))]);for(const k of ['vit','gun','sqd'])put(k,'',()=>null);
+  const fo=G.focus;if(fo?.type==='fixture')prog=G.walker.player.use;if(fo?.panel)spot=fo.type==='lift'?{...fo.panel,y:LIFT_TOP-LIFT_STEP*DECKS.indexOf(fo.deck)}:fo.panel;if(fo)prompt=fo.type==='fixture'?verbOf(fo.fx):fo.type==='lift'?L('deck'+fo.deck):fo.type==='door'?L(fo.door.held>0?'p_shutDoor':'p_openDoor'):fo.type==='npc'?fo.npc.job?`${L('talk')} ${fo.npc.name}`:(fo.npc.look!==undefined?L('talk')+'…':`${L('talk')} ${CREW[fo.id].name.split(' ')[0]}`).replace('à…','un colon').replace('to…','a settler'):L(fo.id);
+  if(goal&&goal[0]===G.deck){mark=goal[3]?starAt(goal[3]):G.walker.site.stations.find(q=>q.id===goal[1]);}else if(goal)mark=G.walker.site.stations.find(q=>q.id==='lift');if(fo)mark=null;}
+ const rp=G.report,show3=G.mode==='hub'&&rp&&rp.until>G.time;put('rep',show3?rp.title+rp.until:'',()=>show3?[h('b',{cls:rp.ok?'':'bad'},L(rp.ok?'success':'failure')),h('strong',{},rp.title),rp.why?h('p',{},rp.why):null,h('dl',{},rp.rows.map(([a,b])=>[h('dt',{},a),h('dd',{},String(b))])),rp.notes.map(n=>h('p',{cls:'note'},n))]:null);
  // The words sit on the thing itself; the ring round the key fills as the hand works.
  G.mark=mark;const pr=$('pr');let on=false;if(spot&&prompt){v3.set(spot.x,spot.y,spot.z).project(camera);if(v3.z<1&&Math.abs(v3.x)<.96&&Math.abs(v3.y)<.96){on=true;pr.style.left=Math.max(14,Math.min(86,v3.x*50+50))+'%';pr.style.top=Math.max(12,Math.min(70,50-v3.y*50))+'%';}}
  pr.classList.toggle('on3d',on);if(!on){pr.style.left='';pr.style.top='';}pr.style.setProperty('--k',prog);
@@ -455,9 +491,11 @@ function frame(now){
   }else if(G.mode==='approach')stepApproach(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
-   const w=G.walker;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,i);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub');}
-   if(i.usePressed&&G.focus){if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}
-   audio.tension(.02);G.view?.update(dt,{third:opt.third,shakeOn:opt.shake,fov:opt.fov,time:G.time,talking:G.talk&&G.talk.until>G.time?G.talk.id:null,marker:G.mark,deck:G.focus?.type==='lift'?G.focus.deck:null,goalDeck:G.mode==='hub'?hubGoal()?.[0]:null});
+   const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);
+   if(lie){w.player.still=Math.max(0,w.player.still-dt);if(!w.player.still){const next=G.after;G.after=null;next?.();}}
+   const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play('work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub');}
+   if(i.usePressed&&G.focus){if(G.focus.type==='fixture');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}
+   audio.tension(.02);G.view?.update(dt,{third:opt.third,shakeOn:opt.shake,fov:opt.fov,time:G.time,talking:G.talk&&G.talk.until>G.time?G.talk.id:null,marker:G.mark,deck:G.focus?.type==='lift'?G.focus.deck:null,goalDeck:G.goal?.[0]??null,goalStar:G.goal?.[3]??null,route:G.focus?.fx?.act[0]==='course'?routeOf(G.focus.fx.act[1]):null});
   }
   updateHud();
  }else if(G.mode==='title'&&G.view){G.walker.step(dt,{});const c=Math.sin(G.time*.05);G.view.update(dt,{time:G.time,fov:56});const q=G.walker.site.ship;camera.position.set(q.x+8.3,1.2+c*.12,q.z+1.9+c*.3);camera.lookAt(q.x+1,1.85,q.z+1.9);}
@@ -468,4 +506,4 @@ function frame(now){
 addEventListener('pagehide',()=>{if(G.mode==='field'&&G.op?.status==='active'&&S().op)persist();});
 applyOptions();G.relabelTouch();title();requestAnimationFrame(frame);
 if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,reactorScreen,encounterScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,mapScreen,cityScreen,armoryScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,launchScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa'))window.__SPEE_QA={colonyPost,opsScreen,encounterScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,mapScreen,cityScreen,wardrobeScreen,enterColony,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

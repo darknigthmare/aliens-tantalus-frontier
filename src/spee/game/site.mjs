@@ -1,6 +1,7 @@
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
 import {setDoorModes} from './devices.mjs';
+import {fittedBoxes} from './aboard-plan.mjs';
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 
@@ -244,7 +245,7 @@ const DECKS={
  C:{rooms:[['lift',0,0,'corridor',[]],['armory',-1,0,'storage',['rack','rack','kiosk','crate']],['briefing',1,0,'control',['table','crt','locker','table']],['hangar',0,1,'hangar',['cratebay','powercart','flood','loader']],['hangar2',1,1,'hangar',['missilecart',null,'cratebay','powercart']],['hangar3',0,2,'hangar',[null,'cratebay','flood',null]],['hangar4',1,2,'hangar',['barrel','crate',null,'crate']]],
   links:[['lift','armory'],['lift','briefing'],['lift','hangar'],['briefing','hangar2'],['hangar','hangar2',1],['hangar','hangar3',1],['hangar2','hangar4',1],['hangar3','hangar4',1]],
   stations:[['armory-m41a','armory',-2.4,0],['ud4l-hangar','hangar',1.6,3],['power-loader-bay','hangar',-2.8,1.6],['briefing-room','briefing',2.4,0]],
-  crew:[['lindholm','armory',.8,1.8],['zielinski','hangar',2.6,1.2]]},
+  crew:[['lindholm','armory',3.9,1.4],['zielinski','hangar',2.6,1.2]]},
  D:{rooms:[['lift',0,0,'corridor',[]],['reactor',0,1,'engine',['generator','generator','pipes','breaker']],['workshop',1,0,'services',['breaker','crate','locker','table']],['eva',-1,0,'services',['locker','locker','pipes','crate']],['quarantine',-1,1,'lab',['tank','medbed','tank','crt']]],
   links:[['lift','reactor'],['lift','workshop'],['lift','eva'],['eva','quarantine'],['reactor','quarantine']],
   stations:[['fusion-reactor','reactor',0,2.6],['mensah-workshop','workshop',2.4,0],['eva-airlock','eva',-2.4,0],['quarantine-hold','quarantine',0,2.6]],
@@ -261,7 +262,7 @@ export function createHubSite(deck){
  // Sleepers lie side by side, heads to the machinery; officers sit at their consoles.
  const seats={A:[['conseat',-.75,12.6,0],['conseat',.75,12.6,0],['conseat',-2.6,9.35,-Math.PI/2],['conseat',-2.6,10.7,-Math.PI/2]],B:[-3.7,-1.85,0,1.85,3.7].map(x=>['cryopod',x,12.15,Math.PI])}[deck]??[];
  for(const [kind,x,z,yaw] of seats){const [w,h,l]=propSize(kind),t=Math.abs(Math.sin(yaw))>.5,a=t?l:w,b=t?w:l;site.props.push({kind,x,y:0,z,yaw,room:deck==='A'?'bridge':'cryo'});site.boxes.push({id:'s'+site.boxes.length,min:[x-a/2,0,z-b/2],max:[x+a/2,h,z+b/2],mat:'prop'});}
- site.deck=deck;for(const l of site.lamps)l.flicker=false;
+ site.boxes.push(...fittedBoxes(deck));site.deck=deck;for(const l of site.lamps)l.flicker=false;
  if(deck==='C')site.decor=[[14.78,7.5],[14.78,12.5],[14.78,17.5],[14.78,22.5]].map(([x,z])=>({id:'sulaco_catwalk',x,z,yaw:-Math.PI/2}));
  // The dropship rests across the two rear bays; its hull is solid, its wings are walked under.
  if(deck==='C'){const h=site.rooms.find(q=>q.id==='hangar4');site.ship={x:h.x-5,z:h.z};site.boxes.push({id:'ship',min:[site.ship.x-7,0,h.z-1.1],max:[site.ship.x+5.1,3.4,h.z+1.1],mat:'prop'});}

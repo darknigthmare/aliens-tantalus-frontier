@@ -2766,6 +2766,11 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-hands-v202.mjs",
   "src/spee/game/devices.mjs",
   "src/spee/rendering/devices-view.mjs",
+  "docs/spee/SPEE_USCM_V203_VIE_A_BORD.md",
+  "scripts/verify-spee-aboard-v203.mjs",
+  "src/spee/game/aboard-plan.mjs",
+  "src/spee/game/aboard.mjs",
+  "src/spee/rendering/aboard-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
