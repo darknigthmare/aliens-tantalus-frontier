@@ -2850,6 +2850,10 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/survival.mjs",
   "src/spee/rendering/infirmary-view.mjs",
   "src/spee/rendering/survival-view.mjs",
+  "tools/spee-preview/colony-mode.mjs",
+  "tools/spee-preview/survival-mode.mjs",
+  "tools/spee-preview/vehicles-mode.mjs",
+  "tools/spee-preview/war-mode.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
@@ -2857,9 +2861,11 @@ const SPEE_SOURCE_DIRS_V150 = new Set([
   "src/spee",
   "src/spee/core",
   "src/spee/game",
+  "src/spee/earth",
   "src/spee/rendering",
   "tools/spee-preview",
   "tools/spee-assets",
+  "tools/spee-assets/earth",
   "tools/spee-assets/models"
 ]);
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {

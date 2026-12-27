@@ -71,5 +71,5 @@ export function createCareView(T,camera,{look=null,skin=1,sex='male'}={}){
 // Dressings already in place, worn by a whole figure: bands on the limbs of its skeleton.
 export function wearDressings(T,parts,h,dressed={}){
  const sig=JSON.stringify(dressed);if(h.bands===sig)return;h.bands=sig;for(const o of h.bandList??[])o.parent?.remove(o);h.bandList=[];
- for(const [zone,kind] of Object.entries(dressed)){const left=zone[0]==='l',i=left?1:0,limb=/arm/.test(zone)?h.arms?.[i]?.b:/leg/.test(zone)?h.legs?.[i]?.a:null;if(!limb||kind==='injector')continue;const leg=/leg/.test(zone),d=parts.dressing(kind,leg?.101:.05,leg?.13:.11,false);d.g.position.y=leg?-.31:-.15;limb.add(d.g);h.bandList.push(d.g);}
+ for(const [zone,kind] of Object.entries(dressed)){const left=zone[0]==='l',i=left?1:0,limb=/arm/.test(zone)?h.arms?.[i]?.b: /leg/.test(zone)?h.legs?.[i]?.a:null;if(!limb||kind==='injector')continue;const leg=/leg/.test(zone),d=parts.dressing(kind,leg?.101:.05,leg?.13:.11,false);d.g.position.y=leg?-.31:-.15;limb.add(d.g);h.bandList.push(d.g);}
 }

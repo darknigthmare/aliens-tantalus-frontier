@@ -96,3 +96,7 @@ test('words exist in both languages, and none of them belongs to the workshop',(
  const src=['src/spee/game/vehicles.mjs','tools/spee-preview/vehicles-mode.mjs'].map(f=>readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n'),used=new Set([...src.matchAll(/'(vh_[a-z0-9_]*[a-zA-Z0-9])'/g)].map(q=>q[1]));for(const k of ['drive','gun','bay','sensor'])for(const a of ['vh_in_','vh_how_','vh_seat_'])used.add(a+k);for(const k of ['wheel','engine','hull'])used.add('vh_fix_'+k);for(const id of RIDE_IDS){used.add('vh_role_'+id);used.add('vh_role2_'+id);}for(const k of ['vh_down','vh_sound'])used.delete(k);
  for(const k of used){const pair=[t(k,'fr'),t(k,'en')];assert.ok(pair.every(q=>q&&q!==k),k);assert.ok(!/TODO|debug|prototype|1TO1|placeholder|fixture/i.test(pair.join(' ')),k);}
 });
+test('V218 with V217: a full hand grabs nobody, and nobody is towed behind a machine',()=>{
+ const op=launch('cairn'),p=op.player,m=op.mates[0],near=()=>Object.assign(m,{hp:0,down:1,x:p.x,z:p.z-1});op.command('hold');near();
+ p.carry='can';op.step(.05,{yaw:0,pitch:0,drag:true});assert.equal(op.body.s.drag,null);p.carry=null;near();op.step(.05,{yaw:0,pitch:0,drag:true});assert.equal(op.body.s.drag,m.id);
+ p.vehicle=true;p.seat='drive';op.step(.05,{yaw:0,pitch:0,care:true});assert.equal(op.body.s.drag,null);assert.equal(op.body.s.care??null,null);});
