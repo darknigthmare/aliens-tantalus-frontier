@@ -332,6 +332,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // --- The motor pool: one machine goes down with the team, the two others stay on their chocks.
   motorPool(){return {pick:park.pick,units:Object.fromEntries(Object.entries(park.units).map(([id,u])=>[id,{...structuredClone(u),state:rideState(u),fit:fit(u),fix:rideState(u)>=99?0:Math.max(4,Math.ceil((100-rideState(u))*.9)),fill:Math.ceil((RIDES[id].tank-u.fuel)*.2)}]))};},
   pickRide(id){if(!RIDES[id]||op)return {ok:false,reason:op?'vh_down':'unknown'};park.pick=id;return {ok:true};},
+  // A machine used outside an operation comes back in the state it is in.
+  parkRide(u){if(op||!u||!park.units[u.id])return false;park.units[u.id]=readUnit(u.id,u);return true;},
   serviceRide(what){const q=career.motorPool().units[park.pick],cost=what==='fuel'?q.fill:q.fix;if(op)return {ok:false,reason:'vh_down'};if(!cost)return {ok:false,reason:'vh_sound'};if(!pay(cost))return {ok:false,reason:'funds'};const u=park.units[park.pick];if(what==='fuel')u.fuel=RIDES[park.pick].tank;else park.units[park.pick]={...readUnit(park.pick),fuel:u.fuel};return {ok:true,cost};},
   recordCheckpoint(cp){op=structuredClone(cp);},
   finish(result){

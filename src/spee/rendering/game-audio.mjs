@@ -8,7 +8,9 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
  const hiss=(freq,dur,g,{type='bandpass',q=1,to=freq,at=null,delay=0}={})=>{if(!ready())return;const n=c.currentTime+delay,s=c.createBufferSource(),f=c.createBiquadFilter(),k=c.createGain();s.buffer=noise;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(freq,n);f.frequency.exponentialRampToValueAtTime(Math.max(30,to),n+dur);k.gain.setValueAtTime(g,n);k.gain.exponentialRampToValueAtTime(.0001,n+dur);s.connect(f);f.connect(k);k.connect(route(at));s.start(n,(n*7.3)%1.5);s.stop(n+dur+.02);};
  const once=(id,gap,fn)=>{if(!ready())return;const n=c.currentTime;if(n-(last[id]??-9)<gap)return;last[id]=n;fn();};
  return {
-  unlock,get running(){return ready();},setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
+  unlock,get running(){return ready();},
+  // For a place that makes its own sounds: the context, the two volumes of the player and the head.
+  bench:()=>ready()?{c,fx:busF,amb:busA,noise,get pos(){return pos;}}:null,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
   // Score: a low bed that tightens with danger, and rare notes a semitone apart. Nothing is recorded; it is played as you play.
   tension(level){if(!ready()||mix.music<=0)return;const n=c.currentTime;if(!score){const g=c.createGain(),l=c.createBiquadFilter();g.gain.value=0;l.type='lowpass';l.frequency.value=160;l.connect(g);g.connect(busM);for(const [f,d] of [[36.7,0],[55,3],[55.4,-4],[73.4,2]]){const o=c.createOscillator(),k=c.createGain();o.type=f<40?'sine':'sawtooth';o.frequency.value=f;o.detune.value=d;k.gain.value=f<40?.5:.16;o.connect(k);k.connect(l);o.start();}score={g,l,next:n+2,level:0};}
    score.level+=(level-score.level)*.04;const v=score.level;score.g.gain.setTargetAtTime(level<0?0:.05+v*.13,n,.8);score.l.frequency.setTargetAtTime(120+v*v*760,n,.6);
