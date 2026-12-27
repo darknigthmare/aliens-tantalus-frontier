@@ -39,10 +39,10 @@ export function createEarthWalk(zone,{people=14,guards=4,label=()=>'',life:aroun
  const site={id:zone.id,seed:Math.round(Math.abs(zone.lat*1000)),env:'surface',indoor:false,rooms:[],boxes:[],doors:[],vents:[],lamps:zone.lamps,props:[],stations:[],links:[],spawn:start,ground:(x,z)=>ground(x,z,player.y),ray:(o,d,max)=>solids.ray(o,d,max),height:0,bounds:{minX:-PLAY,maxX:PLAY,minZ:-PLAY,maxZ:PLAY}};
  const paths=strolls(zone,people+2),npcs=[];
  const add=(n,at)=>{const o={...n,...at,y:0,yaw:luck(at.x,at.z)*6.28,moving:0,wait:1+luck(at.x,at.z,3)*7,talking:0,i:npcs.length};solids.settle(o);if(zone.wetAt(o.x,o.z)||zone.blocked(o.x,o.z,.2))return;o.y=ground(o.x,o.z);npcs.push(o);};
- if(paths.length)Array.from({length:people},(_,i)=>paths[i%paths.length]).forEach((path,i)=>{const n=Math.floor(luck(i,path.length,5)*path.length);add({id:'earth'+i,look:i*3+Math.floor(luck(i,i)*9),child:i%9===7,sex:i%2?'female':'male',civil:true,path,at:n,way:1,pace:1.05+luck(i,3)*.45},{x:path[n].x,z:path[n].z});});
+ if(paths.length&&!around)Array.from({length:people},(_,i)=>paths[i%paths.length]).forEach((path,i)=>{const n=Math.floor(luck(i,path.length,5)*path.length);add({id:'earth'+i,look:i*3+Math.floor(luck(i,i)*9),child:i%9===7,sex:i%2?'female':'male',civil:true,path,at:n,way:1,pace:1.05+luck(i,3)*.45},{x:path[n].x,z:path[n].z});});
  // The zone's own guards: two by the craft, the others on the nearest streets.
  for(let i=0;i<guards;i++){const post=i<2,p=post?craftAt(i?-7.2:7.6,i?-9:-10.5):paths[(i*3)%Math.max(1,paths.length)]?.[0];if(p)add({id:'eguard'+i,outfit:'merc',post,path:post?null:paths[(i*3)%paths.length],at:0,way:1,pace:1.2},{x:p.x,z:p.z});}
- const hold=createHold(),life=around&&createLife(zone,around);let time=0,edge=0;
+ const hold=createHold(),life=around&&createLife(zone,{...around,slots:people,ground});if(life)npcs.push(...life.crowd.figures);let time=0,edge=0;
  const go=(o,dx,dz,r=BODY)=>{const x=o.x,z=o.z,try1=(a,b)=>{o.x=x+a;o.z=z+b;solids.settle(o,r);const g=ground(o.x,o.z,o.y),run=Math.hypot(o.x-x,o.z-z);const inside=zone.blocked(o.x,o.z),wet=zone.wetAt(o.x,o.z)&&(deckAt(o.x,o.z)===null||g<zone.land(o.x,o.z)+.05&&deckAt(o.x,o.z)>o.y+.9);if(inside||wet||o.y-g>1.7||Math.hypot(o.x,o.z)>PLAY||run>1e-4&&(g-o.y)/run>1.15&&g-o.y>.12){o.x=x;o.z=z;return false;}return true;};return try1(dx,dz)||try1(dx,0)||try1(0,dz);};
  return {site,zone,player,npcs,yaw,lever,life,solids,fixtures:[lever],get time(){return time;},get edge(){return edge;},
   step(dt,input={}){
@@ -51,7 +51,7 @@ export function createEarthWalk(zone,{people=14,guards=4,label=()=>'',life:aroun
    if(player.reel>0){player.reel-=dt;k*=.12;}player.vx+=(wx-player.vx)*k;player.vz+=(wz-player.vz)*k;const bx=player.x,bz=player.z,rim=Math.hypot(player.x,player.z);let left=dt;while(left>1e-4){const q=Math.min(left,.05);go(player,player.vx*q,player.vz*q);left-=q;}
    player.moving=Math.hypot(player.x-bx,player.z-bz)/dt;const g=ground(player.x,player.z,player.y);player.y+=(g-player.y)*Math.min(1,dt*14);edge=rim>PLAY-6&&Math.hypot(wx,wz)>.5&&player.x*wx+player.z*wz>0?edge+dt:0;
    if(life){life.step(dt,player,npcs);if(zone.blocked(player.x,player.z)||zone.wetAt(player.x,player.z)&&deckAt(player.x,player.z)===null){player.x=bx;player.z=bz;}else solids.settle(player);}
-   for(const p of npcs){const d=Math.hypot(player.x-p.x,player.z-p.z);p.talking=Math.max(0,p.talking-dt);const face=(x,z,q)=>{p.yaw+=wrap(Math.atan2(x-p.x,z-p.z)-p.yaw)*Math.min(1,dt*q);};
+   for(const p of npcs){if(p.crowd)continue;const d=Math.hypot(player.x-p.x,player.z-p.z);p.talking=Math.max(0,p.talking-dt);const face=(x,z,q)=>{p.yaw+=wrap(Math.atan2(x-p.x,z-p.z)-p.yaw)*Math.min(1,dt*q);};
     if(p.talking>0||d<1.7){p.moving=0;face(player.x,player.z,4);continue;}if(!p.path){p.moving=0;if(d<9)face(player.x,player.z,1.5);continue;}
     if(p.wait>0){p.wait-=dt;p.moving=0;continue;}const t=p.path[p.at],L=Math.hypot(t.x-p.x,t.z-p.z);if(L<.6||p.stuck>1.5){p.stuck=0;p.at+=p.way;if(p.at<0||p.at>=p.path.length){p.way*=-1;p.at+=2*p.way;p.wait=3+luck(p.x,p.z,7)*8;}p.at=Math.max(0,Math.min(p.path.length-1,p.at));continue;}
     const ox=p.x,oz=p.z;go(p,(t.x-p.x)/L*p.pace*dt,(t.z-p.z)/L*p.pace*dt,.3);const m=Math.hypot(p.x-ox,p.z-oz)/dt;p.stuck=m<p.pace*.3?(p.stuck??0)+dt:0;p.moving=m<.1?0:p.pace;p.y=ground(p.x,p.z,p.y);face(t.x,t.z,6);}
@@ -60,6 +60,6 @@ export function createEarthWalk(zone,{people=14,guards=4,label=()=>'',life:aroun
   revive(){Object.assign(player,{x:start.x,z:start.z,vx:0,vz:0,reel:0,yaw:yaw+Math.PI/2});solids.settle(player);player.y=ground(player.x,player.z);if(life){life.body.health=55;life.body.calm=0;}},
   press:()=>null,
   work(dt,input={}){const eye=player.crouch?1.05:1.66,fx=aimedFixture([lever],player,eye),done=hold.step(fx,{held:Boolean(input.use),pressed:Boolean(input.usePressed),dt});player.device=fx;player.useNeed=1;player.use=hold.use;if(fx&&(hold.use>0&&input.use||done))player.reach=.3;return done;},
-  focus(){const fx=aimedFixture([lever],player);if(fx)return {type:'fixture',fx,panel:fx};let best=null,bd=2.5;for(const p of npcs){const d=Math.hypot(p.x-player.x,p.z-player.z),k=d+Math.abs(wrap(Math.atan2(p.x-player.x,p.z-player.z)-player.yaw))*.5;if(d<2.3&&k<bd){bd=k;best={type:'npc',id:p.id,npc:p};}}return best;}
+  focus(){const fx=aimedFixture([lever],player);if(fx)return {type:'fixture',fx,panel:fx};let best=null,bd=2.5;for(const p of npcs){if(p.hidden)continue;const d=Math.hypot(p.x-player.x,p.z-player.z),k=d+Math.abs(wrap(Math.atan2(p.x-player.x,p.z-player.z)-player.yaw))*.5;if(d<2.3&&k<bd){bd=k;best={type:'npc',id:p.id,npc:p};}}return best;}
  };
 }
