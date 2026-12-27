@@ -38,6 +38,7 @@ import * as FIG from '../../src/spee/rendering/figures.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {loadModels,extras} from './models.mjs';
+import {createWarMode} from './war-mode.mjs';
 import {createGameAudio} from '../../src/spee/rendering/game-audio.mjs';
 
 const $=id=>document.getElementById(id),canvas=$('view'),ui=$('ui'),hud=$('hud'),query=new URLSearchParams(location.search);
@@ -200,7 +201,9 @@ function enterHub(deck){
 }
 // The words of each plate, from the facts of the thing.
 const WHY={busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',s_busy:'s_busy',s_sound:'s_sound',c_none:'m_none',c_funds:'m_funds',c_far:'m_far',c_clash:'m_clash',c_rank:'m_rank',s_flare:'s_flare',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
+const warMode=createWarMode({G,L,tr,pair,say,audio,persist,facts,brief,rewardText:m=>rewardText(m),lang:()=>opt.lang});
 function plateOf(fx){
+ if(warMode.owns(fx))return warMode.plate(fx);
  const [what,id]=fx.act,s=S(),en=opt.lang==='en';
  if(what==='heading')return {tone:'ask',top:.12,lines:[[`${L('crewOf')}   ${s.squad.length} / 3`,.62,'b']]};
  if(what==='body'){const m=G.career.medical.state,bad=Object.values(m.zones).some(z=>z.bleeding||z.integrity<55);return {tone:bad?'no':'go',top:.03,lines:[[L('medpod-marceau'),.075,'b'],...Object.entries(m.zones).map(([z,v])=>[`${L(z)}  ${Math.round(v.integrity)} %${v.bleeding?' ●':''}`,.058]),[`${L('decon')} : ${['clean','cleared'].includes(m.quarantineStatus)?L('clean'):'…'}`,.06,'dim']]};}
@@ -244,6 +247,7 @@ function plateOf(fx){
 }
 // The verb by the key, when the eyes hold the thing.
 function verbOf(fx){
+ if(warMode.owns(fx))return warMode.verb(fx);
  const q=facts(fx),[what,id]=fx.act;if(q.why)return `${what==='gun'?WEAPON_NAMES[id]+' — ':''}${L(WHY[q.why])}`;
  switch(what){
   case'gun':return `${L(q.state==='carried'?(q.can?'v_hang':'v_last'):q.state==='absent'?'whyRank':q.state==='offer'?'v_draw':'v_take')} ${WEAPON_NAMES[id]}${q.state==='offer'?` (${q.cost} ${L('req')})`:''}`;
@@ -262,6 +266,7 @@ function verbOf(fx){
 }
 const DID={pulled:'done_lever',taken:'reload',stowed:'thud',supplied:'reload',plate:'plate',repaired:'done_breaker',fuelled:'done_wheel'};
 function handOn(fx){
+ if(warMode.hand(fx))return;
  if(G.token&&fx.act[0]==='course'){const id=G.token,r=G.career.fleetSend(id,fx.act[1]);if(!r.ok){audio.play('refuse',fx);return;}G.token=null;audio.play('done_lever',fx);persist();say(null,`${tr(FLEET[id])} ${L('f_sent')} — ${tr(WORLDS[fx.act[1]]).split(',')[0]}, ${r.days} ${L('days')}`,4);return;}
  const r=workFixture(G.career,fx),[what,id]=fx.act;
  if(!r.ok){audio.play('refuse',fx);if(WHY[r.reason])say(null,L(WHY[r.reason]),2);return;}
@@ -285,11 +290,13 @@ function talkTo(npc){
  const s=S(),id=npc.id;npc.talking=5.5;G.talk={id,until:G.time+5.5};
  if(G.mode==='colony'&&G.post){const list=POST_LINES[npc.job?'hand':'guard'];say(null,pair(list[(npc.i+(npc.said=(npc.said??-1)+1))%list.length]),5);return;}
  if(G.epi&&CREW[id]){const st=G.career.campaign.state,l=pair(epilogueLine(id,st));npc.talking=Math.max(5.5,l.length/14);G.talk={id,until:G.time+npc.talking};G.epi.add(id);say(CREW[id].name,l,npc.talking);return;}
+ {const l=PORT_LINES[npc.job]&&warMode.talk(npc);if(l){say(npc.name,l,Math.max(5,l.length/15));return;}}
  if(PORT_LINES[npc.job]){const l=PORT_LINES[npc.job];say(npc.name,pair(l[(npc.said=(npc.said??-1)+1)%l.length]),5);return;}
  if(npc.job){const p=G.career.colonyLife();say(npc.name,pair(RESIDENT_LINES[npc.job][npc.routine==='work_shift'||npc.routine==='infirmary'||p.hour>6&&p.hour<20&&npc.child?0:1]),5);return;}
  if(npc.look!==undefined){say(null,pair(COLONIST_LINES[npc.look%COLONIST_LINES.length]),5);return;}
  if(G.offer?.id===id&&G.mode==='hub'){takeOrder(G.offer.mission);G.offer=null;say(CREW[id].name,L('o_ok'),4);return;}
  if(id==='koury'&&G.career.nextTask()==='briefing_koury')hubTask('briefing_koury');
+ {const l=(npc.said=(npc.said??-1)+1)>0?warMode.talk(npc,id):null;if(l&&CREW[id]){say(CREW[id].name,l,Math.max(5,l.length/15));return;}}
  const loyal=[...G.career.campaign.state.loyalMembers],line=crewLine(id,{completed:s.completed,loyal,alden:G.career.campaign.state.choices.aldenProtocol??s.flags.resolve_alden_protocol},opt.lang);
  say(CREW[id].name,line,Math.max(4,line.length/15));const m=G.career.missions().find(q=>q.mission.member===id&&q.available&&!q.done);if(m)G.offer={id,mission:m.mission};
 }
@@ -302,7 +309,7 @@ const threatText=m=>Object.entries(m.threat).filter(([,n])=>n).map(([k,n])=>`${n
 const rewardText=m=>m.reward?`${m.reward} ${L(m.currency==='uscm_req'?'req':'credits_')}`:'—';
 const placeName=m=>m.place?(typeof m.place==='string'?m.place:pair(m.place)):tr(WORLDS[m.worldId]);
 function mapScreen(kind='main',sel=null){
- const s=S(),all=G.career.missions(),kinds=['main','encounter','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp'].filter(k=>all.some(e=>e.mission.kind===k));if(!kinds.includes(kind))kind='main';
+ const s=S(),all=G.career.missions(),kinds=['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp'].filter(k=>all.some(e=>e.mission.kind===k));if(!kinds.includes(kind))kind='main';
  const list=all.filter(e=>e.mission.kind===kind),pick=list.find(e=>e.mission.id===sel)??list.find(e=>e.available&&!e.done)??list[0],m=pick?.mission,ns='http://www.w3.org/2000/svg',sv=(n,a,...c)=>{const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);e.append(...c);return e;};
  const px=w=>w.x*34+30,py=w=>w.y*30+92,route=m&&!m.homageSite&&!m.archiveIsolated?G.career.routeTo(m.worldId):null,on=new Set(route?.systems??[]);
  const svg=sv('svg',{viewBox:'0 0 590 262',style:'width:100%;background:#090d0b;border:1px solid var(--line)',role:'img','aria-label':L('bridge-map')});

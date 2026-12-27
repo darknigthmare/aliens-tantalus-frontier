@@ -238,8 +238,8 @@ export function createMissionSite(mission,seed=2179){
 
 // VESTA-6: four decks, every room a real function of the ship.
 const DECKS={
- A:{rooms:[['lift',0,0,'corridor',[]],['bridge',0,1,'bridge',['crt',null,'locker','crt']],['ops',1,0,'control',['holo','crt','locker','crt']],['core',-1,0,'control',['breaker','crt','locker','pipes']],['colony',1,1,'control',['desk','crt','crt','locker']]],
-  links:[['lift','bridge'],['lift','ops'],['lift','core'],['ops','colony'],['bridge','colony']],
+ A:{rooms:[['lift',0,0,'corridor',[]],['bridge',0,1,'bridge',['crt',null,'locker','crt']],['ops',1,0,'control',['holo','crt','locker','crt']],['core',-1,0,'control',['breaker','crt','locker','pipes']],['colony',1,1,'control',['desk','crt','crt','locker']],['war',-1,1,'control',['crt',null,null,'locker']]],
+  links:[['lift','bridge'],['lift','ops'],['lift','core'],['ops','colony'],['bridge','colony'],['core','war'],['bridge','war']],
   stations:[['bridge-map','bridge',0,2.6],['vesta6-core','core',-2.4,0],['rts-console','colony',0,2.6],['archive-terminal','core',0,2.6],['ops-board','ops',2.4,0]],
   crew:[['koury','bridge',-2,.6],['deshmukh','ops',.4,1.6]]},
  B:{rooms:[['lift',0,0,'corridor',[]],['cryo',0,1,'cryo',['wake',null,'wake',null]],['infirmary',1,0,'ward',['medbed','crt','locker','medbed']],['mess',-1,0,'mess',['table','table','messcounter','table']],['quarters',-1,1,'quarters',['bunk','bunk','locker','bunk']]],

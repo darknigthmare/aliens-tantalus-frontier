@@ -72,9 +72,9 @@ export const GOODS=f({ore:['Minerai','Ore',12],alloy:['Alliages','Alloys',26],pa
 export const HOLD_UNITS=40;
 const SCALE=f({'OR-11':{parts:.95,food:1.1,ore:1.15},'OR-12':{food:1.35,water:1.2,medical:1.25},'OR-14':{ore:.6,water:1.4,food:1.3},'OR-17':{ore:.65,alloy:.75,water:1.5,medical:1.2},'OR-22':{parts:.8,food:1.25,alloy:1.1},'OR-27':{medical:.7,parts:1.2,water:1.1},'OR-29':{water:.5,food:.65,parts:1.35},'OR-31':{medical:1.4,alloy:1.3,parts:1.25},'OR-36':{food:1.4,medical:1.3,alloy:1.2},'OR-38':{water:.8,alloy:.9,food:1.45},'OR-41':{food:.8,parts:1.4,medical:1.35,alloy:1.25}});
 // On the quay nobody pays the lighter: a little less to buy, a little more to sell. Never a profit on the spot.
-export function market(worldId,day,standing,seed=0,quay=false){
- const owner=WORLD_OWNER[worldId],v=standing[owner]??0,embargo=v<=EMBARGO,week=Math.floor(day/4);
- return {owner,embargo,goods:Object.fromEntries(Object.entries(GOODS).map(([id,[, ,base]])=>{const k=(SCALE[worldId]?.[id]??1)*(.88+rng(`price:${seed}:${worldId}:${id}:${week}`)()*.24);const buy=Math.max(2,Math.round(base*k*(1.08-v*.0012)*(quay?.94:1)));return [id,{buy,sell:Math.max(1,Math.min(buy-1,Math.round(base*k*(.9+v*.0012)*(quay?1.05:1))))}];}))};
+export function market(worldId,day,standing,seed=0,quay=false,front=null){
+ const owner=front?.owner??WORLD_OWNER[worldId],v=standing[owner]??0,embargo=v<=EMBARGO,week=Math.floor(day/4);
+ return {owner,embargo,goods:Object.fromEntries(Object.entries(GOODS).map(([id,[, ,base]])=>{const k=(SCALE[worldId]?.[id]??1)*(.88+rng(`price:${seed}:${worldId}:${id}:${week}`)()*.24)*(front?.k?.[id]??1);const buy=Math.max(2,Math.round(base*k*(1.08-v*.0012)*(quay?.94:1)));return [id,{buy,sell:Math.max(1,Math.min(buy-1,Math.round(base*k*(.9+v*.0012)*(quay?1.05:1))))}];}))};
 }
 
 // --- Contracts: a board of generated work that changes every five days. ---
