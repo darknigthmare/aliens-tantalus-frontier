@@ -5,24 +5,32 @@ import {SHIP_SYSTEMS,repairCost,GOODS,HOLD_UNITS} from './service.mjs';
 import {GARRISON_MAX,GARRISON_COST} from './outposts.mjs';
 import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
+import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
 export {FITTED,fittedBoxes} from './aboard-plan.mjs';
 const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
 // Stations whose window these objects replace.
-export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar']);
+export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar','rts-console']);
 export const starAt=id=>{const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
 // V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
 export const ORDER_KINDS=f(['main','encounter','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
 // V209 — The operations wall: five handles for the colony on the screen, three for an incident, one for an outpost. The hold: a bin per good.
 export const COLONY_ORDERS=f(['industry','terraform','convoy','freight','fleet']),INCIDENT_ANSWERS=f(['intervene','report','bypass']),PALLET=5;
+// V213 — The town of Solstice on its table: one cell of the model is five metres of ground.
+export const PLOT=f({cell:.062,x:22,z:17,y:.965}),CITY_PULLS=f(['family','piece','kit','tool','day','visit']),FAMILIES=f([...new Set(CITYBUILDER_STRUCTURES_V167.map(p=>p.category))]);
+const covers=(b,x,z)=>{const p=getStructureProfile(b.profileId);return x>=b.gx&&x<b.gx+p.cellsW&&z>=b.gz&&z<b.gz+p.cellsD;};
 export function createDesk(){
- let kind='main',page=0,world=0,base=0;const all=c=>c.missions().filter(e=>e.available&&!e.mission.hub),of=(c,k)=>all(c).filter(e=>e.mission.kind===k).sort((a,b)=>a.done-b.done);
+ let kind='main',page=0,world=0,base=0,family=1,piece=0,kit=Object.keys(COLONY_KITS).length-1,crane=true;const all=c=>c.missions().filter(e=>e.available&&!e.mission.hub),of=(c,k)=>all(c).filter(e=>e.mission.kind===k).sort((a,b)=>a.done-b.done);
  return {kinds:c=>{const s=new Set(all(c).map(e=>e.mission.kind));return ORDER_KINDS.filter(k=>s.has(k));},
   view(c){const ks=this.kinds(c);if(!ks.includes(kind)){kind=ks[0]??'main';page=0;}const l=of(c,kind),pages=Math.max(1,Math.ceil(l.length/FOLDERS));page%=pages;return {kind,page,pages,kinds:ks.length,folders:l.slice(page*FOLDERS,(page+1)*FOLDERS)};},
   turn(c,what){const v=this.view(c),ks=this.kinds(c);if(what==='kind'){kind=ks[(ks.indexOf(v.kind)+1)%ks.length]??kind;page=0;}else page=(page+1)%v.pages;return this.view(c);},
   colony(c){const l=c.war.state.colonies;return l[world%l.length];},nextColony(c){world=(world+1)%c.war.state.colonies.length;},showColony(c,id){world=Math.max(0,c.war.state.colonies.findIndex(q=>q.worldId===id));},
   base(c){const l=c.outposts();return l[base%l.length];},nextBase(c){base=(base+1)%c.outposts().length;},
+  // The crane holds one model at a time, among those the town has the rank to build.
+  town(c){const v=c.cityView(),l=CITYBUILDER_STRUCTURES_V167.filter(p=>p.category===FAMILIES[family]),ok=l.filter(p=>p.tier<=(v?.grid.tier??1)),all=ok.length?ok:l;return {view:v,family:FAMILIES[family],piece:all[piece%all.length],pieces:all.length,kit:Object.keys(COLONY_KITS)[kit],crane};},
+  turnTown(c,what){if(what==='family'){family=(family+1)%FAMILIES.length;piece=0;}else if(what==='piece')piece=(piece+1)%this.town(c).pieces;else if(what==='kit')kit=(kit+1)%Object.keys(COLONY_KITS).length;else crane=!crane;},
+  plot(c,at){const t=this.town(c),p=t.piece,b=t.view?.grid.structures.find(q=>covers(q,at.x,at.z))??null;return {...t,on:b,gx:at.x-Math.floor(p.cellsW/2),gz:at.z-Math.floor(p.cellsD/2)};},
   show(k){kind=k;page=0;}};
 }
 const on=(kind,deck,n=0)=>FITTED[deck].filter(q=>q.kind===kind)[n];
@@ -35,6 +43,7 @@ export function fixtures(deck,career,desk=null){
  if(deck==='A'&&desk){for(let i=0;i<FOLDERS;i++)put('order:'+i,'folder',front(on('orders','A'),(i%2-.5)*.94,1.66-Math.floor(i/2)*.3,.2),.2,.6,['order',i],{desk});['kind','page'].forEach((k,i)=>put('desk:'+k,'button',front(on('orders','A'),(i-.5)*.94,.74,.2),.14,0,['desk',k],{desk}));}
  if(deck==='A'&&desk){const t=on('theatre','A'),n=on('incident','A'),p=on('posts','A');COLONY_ORDERS.forEach((k,i)=>put('colony:'+k,'pull',front(t,(i-2)*.57,1.06,.2),.17,.9,['colony',k],{desk}));put('colony:next','button',front(t,0,.62,.2),.15,0,['nextColony'],{desk});
   INCIDENT_ANSWERS.forEach((k,i)=>put('incident:'+k,'pull',front(n,(i-1)*.57,1.06,.2),.17,.9,['incident',k]));put('garrison','pull',front(p,0,1.06,.2),.17,.9,['garrison'],{desk});put('garrison:next','button',front(p,0,.62,.2),.15,0,['nextBase'],{desk});}
+ if(deck==='A'&&desk){const t=on('citytable','A'),n=on('citydesk','A');list.push({id:'plot:0:0',kind:'plot',x:t.x,y:PLOT.y,z:t.z,yaw:0,ox:t.x,oz:t.z,at:{x:0,z:0},r:.3,hold:.8,act:['plot'],reach:3.4,desk});CITY_PULLS.forEach((k,i)=>put('town:'+k,'pull',front(n,(i-2.5)*.54,1.06,.2),.17,k==='day'||k==='visit'?.9:.25,['town',k],{desk,reach:3.9}));}
  if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
@@ -70,6 +79,11 @@ export function factsOf(career,fx){
   case'incident':{const i=career.incidents.state.active;return {state:i?'call':'quiet',incident:i,can:Boolean(i),why:i?null:'quiet'};}
   case'garrison':{const p=fx.desk.base(career),why=p.owner!=='uscm'?'theirs':p.garrison>=GARRISON_MAX?'full':s.wallet.req<GARRISON_COST?'funds':null;return {state:why??'ready',base:p,cost:GARRISON_COST,can:!why,why};}
   case'load':case'unload':{const m=career.market(),g=m.goods[id],have=s.cargo[id]??0,n=what==='load'?Math.min(PALLET,HOLD_UNITS-s.hold,Math.floor(s.wallet.credits/g.buy)):Math.min(PALLET,have),why=m.embargo?'embargo':n>0?null:what==='unload'?'none':s.hold>=HOLD_UNITS?'full':'funds';return {state:why??'ready',have,units:Math.max(0,n),price:what==='load'?g.buy:g.sell,can:!why,why};}
+  case'plot':{const q=fx.desk.plot(career,fx.at),v=q.view,why0=v?null:'c_none';if(!v)return {state:'none',can:false,why:why0};
+   if(q.on){const cost=Math.round(getStructureProfile(q.on.profileId).costCredits*.25),hurt=v.damaged.includes(q.on.instanceId);if(q.crane&&hurt){const ok=s.wallet.credits>=cost;return {...q,state:'mend',cost,can:ok,why:ok?null:'c_funds'};}return q.crane?{...q,state:'built',done:v.progress[q.on.instanceId],can:false}:{...q,state:'raze',can:true};}
+   if(!q.crane)return {...q,state:'bare',can:false};
+   const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),why=p.tier>v.grid.tier?'c_rank':clash?'c_clash':s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
+  case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
   case'sortie':{const why=career.sortieWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
   case'post':return {state:'post',can:career.canVisitPost(id)};
@@ -89,6 +103,8 @@ export function workFixture(career,fx){
   case'order':return {...career.accept(q.mission.id),did:'order',mission:q.mission};
   case'desk':fx.desk.turn(career,id);return {ok:true,did:'plate'};
   case'colony':return {...career.orderColony(q.world,id),did:'pulled'};
+  case'plot':{if(q.state==='site')return {...career.build(q.piece.id,q.kit,q.gx,q.gz),did:'repaired',town:'site'};if(q.state==='mend')return {...career.repair(q.on.instanceId),did:'repaired',town:'mend'};return {...career.demolish(q.on.instanceId),did:'stowed',town:'raze'};}
+  case'town':if(id==='visit')return {ok:true,journey:'town',id};if(id==='day'){career.advance(1);return {ok:true,did:'pulled',town:'day'};}fx.desk.turnTown(career,id);return {ok:true,did:'plate'};
   case'nextColony':fx.desk.nextColony(career);return {ok:true,did:'plate'};
   case'nextBase':fx.desk.nextBase(career);return {ok:true,did:'plate'};
   case'incident':{const r=career.answerIncident(id);return {...r,did:r.mission?'order':'pulled',...(r.mission?{ok:career.accept(r.mission.id).ok}:{})};}
@@ -100,10 +116,13 @@ export function workFixture(career,fx){
 // The eyes choose: the object nearest to the line of sight, measured against its own size.
 export function aimedFixture(list,p,eye=1.66){
  let best=null,bs=1.6;const y0=(p.y??0)+eye,c=Math.cos(p.pitch??0),d=[Math.sin(p.yaw)*c,Math.sin(p.pitch??0),Math.cos(p.yaw)*c];
- for(const q of list){const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
+ for(const q of list){
+  // The table is read where the eyes land on it: the object moves with them, one cell at a time.
+  if(q.kind==='plot'){if(d[1]>=-.05)continue;const t=(PLOT.y-y0)/d[1],x=p.x+d[0]*t-q.ox,z=p.z+d[2]*t-q.oz,cx=Math.floor(x/PLOT.cell),cz=Math.floor(z/PLOT.cell);if(t>q.reach||cx<-PLOT.x||cx>=PLOT.x||cz<-PLOT.z||cz>=PLOT.z)continue;q.at={x:cx,z:cz};q.x=q.ox+(cx+.5)*PLOT.cell;q.z=q.oz+(cz+.5)*PLOT.cell;q.id=`plot:${cx}:${cz}`;if(.9<bs){bs=.9;best=q;}continue;}
+  const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
   if(q.yaw!==undefined&&!['star','pod','ammo','kitcase'].includes(q.kind)&&Math.abs(wrap(Math.atan2(-v[0],-v[2])-q.yaw))>1.45)continue;
   const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs){bs=s;best=q;}}return best;
 }
 // A hand kept on one object until it gives; it must let go before it works again.
-export function createHold(){let on=null,time=0,spent=false;return {get use(){return on?.hold?Math.min(1,time/on.hold):0;},
- step(fx,{held=false,pressed=false,dt=0}={}){if(fx?.id!==on?.id){on=fx;time=0;spent=held&&!pressed;}if(!held){time=Math.max(0,time-dt*2);spent=false;if(!pressed)return null;}if(!fx||spent)return null;if(!fx.hold){if(!pressed)return null;spent=true;return fx;}time+=dt;if(time<fx.hold)return null;time=0;spent=true;return fx;}};}
+export function createHold(){let on=null,key=null,time=0,spent=false;return {get use(){return on?.hold?Math.min(1,time/on.hold):0;},
+ step(fx,{held=false,pressed=false,dt=0}={}){if(fx?.id!==key){on=fx;key=fx?.id;time=0;spent=held&&!pressed;}if(!held){time=Math.max(0,time-dt*2);spent=false;if(!pressed)return null;}if(!fx||spent)return null;if(!fx.hold){if(!pressed)return null;spent=true;return fx;}time+=dt;if(time<fx.hold)return null;time=0;spent=true;return fx;}};}

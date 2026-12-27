@@ -2799,6 +2799,8 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-orbit-v211.mjs",
   "src/spee/game/orbit.mjs",
   "src/spee/rendering/orbit-view.mjs",
+  "docs/spee/SPEE_USCM_V213_TABLE_SOLSTICE.md",
+  "scripts/verify-spee-town-v213.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

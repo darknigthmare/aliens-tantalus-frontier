@@ -35,6 +35,6 @@ test('V203 a hand must stay, and must let go before it works again',()=>{
 test('V203 walking aboard: the rack answers to the eyes, the old windows are gone',()=>{
  const c=settled(),s=createHubSite('C'),list=fixtures('C',c),w=createWalker(s,{fixtures:list}),g=list.find(q=>q.id==='gun:m41a_pulse_rifle');Object.assign(w.player,{x:g.x,z:g.z-1.4});w.player.yaw=Math.atan2(g.x-w.player.x,g.z-w.player.z);w.player.pitch=Math.atan2(g.y-1.66,1.4);
  assert.equal(w.focus().fx.id,g.id);let done=null;for(let i=0;i<20;i++)done??=w.work(.05,{use:true,usePressed:!i});assert.equal(done?.id,g.id);
- const src=readFileSync(new URL('../tools/spee-preview/game-main.mjs',import.meta.url),'utf8');for(const k of ['armoryScreen','medScreen','reactorScreen','cryoScreen','launchScreen'])assert.ok(!src.includes('function '+k),k);assert.equal(REPLACED.length,6);
+ const src=readFileSync(new URL('../tools/spee-preview/game-main.mjs',import.meta.url),'utf8');for(const k of ['armoryScreen','medScreen','reactorScreen','cryoScreen','launchScreen'])assert.ok(!src.includes('function '+k),k);assert.equal(REPLACED.length,7);
  for(const k of ['goTable','postLever','reportOk','reportKo','healed','worn','whyRank','whyFunds','v_take','v_draw','v_hang','v_last','v_on','v_off','v_fix','v_fuel','v_lie','v_decon'])assert.notEqual(t(k,'fr'),k);
 });
