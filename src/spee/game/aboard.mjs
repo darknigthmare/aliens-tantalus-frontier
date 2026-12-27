@@ -8,6 +8,7 @@ import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
+import {warFixtures,warFacts,workWar} from './war-table.mjs';
 export {FITTED,fittedBoxes} from './aboard-plan.mjs';
 const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
@@ -15,7 +16,7 @@ export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol'
 export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar','rts-console']);
 export const starAt=id=>{if(id===SOL){const t=FITTED.A[0];return {x:t.x-.74,y:1.52,z:t.z-.36};}const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
 // V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
-export const ORDER_KINDS=f(['main','encounter','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
+export const ORDER_KINDS=f(['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
 // V209 — The operations wall: five handles for the colony on the screen, three for an incident, one for an outpost. The hold: a bin per good.
 export const COLONY_ORDERS=f(['industry','terraform','convoy','freight','fleet']),INCIDENT_ANSWERS=f(['intervene','report','bypass']),PALLET=5;
 // V213 — The town of Solstice on its table: one cell of the model is five metres of ground.
@@ -45,6 +46,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  if(deck==='A'&&desk){const t=on('theatre','A'),n=on('incident','A'),p=on('posts','A');COLONY_ORDERS.forEach((k,i)=>put('colony:'+k,'pull',front(t,(i-2)*.57,1.06,.2),.17,.9,['colony',k],{desk}));put('colony:next','button',front(t,0,.62,.2),.15,0,['nextColony'],{desk});
   INCIDENT_ANSWERS.forEach((k,i)=>put('incident:'+k,'pull',front(n,(i-1)*.57,1.06,.2),.17,.9,['incident',k]));put('garrison','pull',front(p,0,1.06,.2),.17,.9,['garrison'],{desk});put('garrison:next','button',front(p,0,.62,.2),.15,0,['nextBase'],{desk});}
  if(deck==='A'&&desk){const t=on('citytable','A'),n=on('citydesk','A');list.push({id:'plot:0:0',kind:'plot',x:t.x,y:PLOT.y,z:t.z,yaw:0,ox:t.x,oz:t.z,at:{x:0,z:0},r:.3,hold:.8,act:['plot'],reach:3.4,desk});CITY_PULLS.forEach((k,i)=>put('town:'+k,'pull',front(n,(i-2.5)*.54,1.06,.2),.17,k==='day'||k==='visit'?.9:.25,['town',k],{desk,reach:3.9}));}
+ if(deck==='A'&&desk)list.push(...warFixtures(career,desk));
  if(deck==='P'){
   // The berth works on the craft itself: what the hand opens fills the tank that will fly.
   put('undock','lever',front(on('console','P'),0,1.38,0),.3,1.2,['undock']);put('traffic','pull',front(on('traffic','P'),0,1.06,.2),.17,.9,['traffic'],{contacts:craft?.contacts});
@@ -68,7 +70,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload']);
+const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -104,6 +106,7 @@ export function factsOf(career,fx){
   case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
   case'undock':case'bed':return {state:'ready',can:true};
   case'watch':return {state:fx.watch.done?'done':'open',can:!fx.watch.done};
+  case'front':case'piece':case'warnews':return warFacts(career,fx);
   case'tank':case'patch':{const v=fx.craft?.[what==='tank'?'fuel':'hull']??100;return {state:v>99.5?what==='tank'?'full':'sound':'open',value:Math.floor(v),can:v<=99.5};}
   case'traffic':{const n=(fx.contacts??[]).filter(c=>!c.known).length;return {state:n?'ready':'known',count:n,can:n>0};}
   case'eva':{const why=career.evaWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
@@ -122,6 +125,7 @@ export function workFixture(career,fx){
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
   case'landing':{const r=career.setLanding(q.place.lat,q.place.lon);return {...r,did:'plate',landing:q.place};}
   case'watch':fx.watch.done=true;return {ok:true,did:'repaired',watch:true};
+  case'front':case'piece':case'warnews':return workWar(career,fx);
   case'tank':fx.craft.fuel=100;fx.craft.heat=0;fx.craft.hot=false;return {ok:true,did:'fuelled'};
   case'patch':fx.craft.hull=100;return {ok:true,did:'repaired'};
   case'traffic':for(const c of fx.contacts)c.known=true;return {ok:true,did:'pulled',traffic:q.count};

@@ -2828,6 +2828,12 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/watch.mjs",
   "src/spee/game/wells.mjs",
   "src/spee/rendering/wells-view.mjs",
+  "docs/spee/SPEE_USCM_V219_GUERRE.md",
+  "scripts/verify-spee-war-v219.mjs",
+  "src/spee/game/front-text.mjs",
+  "src/spee/game/front.mjs",
+  "src/spee/game/war-table.mjs",
+  "src/spee/rendering/war-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

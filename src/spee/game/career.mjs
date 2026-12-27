@@ -5,6 +5,8 @@ import {createExpeditionBoardSession} from '../core/expeditions.mjs';
 import {createFrontierWarSession,CRISIS_TYPES} from '../core/frontier-war.mjs';
 import {TRACE_REWARD} from './traces.mjs';
 import {createNests} from './nests.mjs';
+import {createFront,frontOrder,FRONT_AFTER} from './front.mjs';
+import {headline} from './front-text.mjs';
 import {createDynamicIncidentEngine} from '../core/dynamic-incidents.mjs';
 import {createColonyPopulationSession} from '../core/colony-population.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
@@ -56,6 +58,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  let day=s?.day??1,location=s?.location??'OR-11',fuel=s?.fuel??100,xp=s?.xp??0,armor=s?.armor??100,turretKit=s?.turretKit??false,op=s?.op??null,active=s?.active??null;
  const spent={req:0,credits:0,...s?.spent},stats={kills:0,shots:0,hits:0,missions:0,failed:0,civiliansSaved:0,civiliansLost:0,closeCall:0,clean:0,hives:0,surveys:0,contracts:0,intel:0,...s?.stats},injured={...s?.injured},tasks=[...(s?.tasks??[])],done=[...(s?.done??[])],flags={...s?.flags},log=[...(s?.log??[])];
  const posts=createOutposts(s?.outposts??null),fleet=createFleet(s?.fleet??null),nests=createNests(s?.nests);
+ const front=createFront(s?.front??null,{seed:profile.seed}),frontOn=()=>completed()>=FRONT_AFTER,frontDeal=()=>frontOn()&&!sol?{owner:front.owner(location),k:front.price(location)}:null;
+ // Only what changes the table reaches the ship's log.
+ const tellFront=l=>{for(const e of l)if(['war','truce','pact','broken','fell','retaken','revolt','charter','seized'].includes(e.k)||e.k==='closed'&&e.b==='uscm')note(...headline(e));};
  let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
  let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
  let sol=s?.sol?{site:s.sol.site?placeAt(s.sol.site.lat,s.sol.site.lon):null}:null;
@@ -81,15 +86,18 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   if(n>=1)for(const m of contracts())list.push({mission:m,done:false,available:true});
   for(const m of posts.missions())list.push({mission:m,done:false,available:n>=m.after});
   for(const m of surveyMissions())list.push({mission:m,done:done.includes(m.id),available:n>=m.after&&!done.includes(m.id)});
+  if(n>=FRONT_AFTER)for(const m of front.missions(standing))list.push({mission:m,done:false,available:true});
   if(meeting?.accepted)list.push({mission:encounterMission(meeting.id,location,meeting.seed),done:false,available:true});
   return list;
  }
- const contracts=()=>{const list=contractBoard({seed:profile.seed,day,chapters:completed(),standing,location}).filter(m=>!(s2.paid??[]).includes(m.id));if(job&&!list.some(m=>m.id===contractMission(job).id))list.unshift(contractMission(job));return list;};
+ const contracts=()=>{const list=contractBoard({seed:profile.seed,day,chapters:completed(),standing,location}).filter(m=>!(s2.paid??[]).includes(m.id));if(job&&!list.some(m=>m.id===contractMission(job).id))list.unshift(contractMission(job));return list.map(m=>rated(job&&contractMission(job).id===m.id?contractMission(job):m));};
+ // Work done under a blockade is paid for what it is. The rate is fixed the day the paper is signed.
+ const rated=m=>{const k=m.spec.premium??(frontOn()?front.premium(m.worldId):1);return k===1?m:{...m,reward:Math.round(m.reward*k),spec:{...m.spec,premium:k}};};
  const s2={paid:[...(s?.paid??[])]};
  const context=()=>({...stats,day,conduct,chapters:completed(),homage:done.filter(d=>d.startsWith('homage-')).length,seen,done});
  const settleOrbit=id=>{orbits[location]=[...new Set([...(orbits[location]??[]),id])];};
  const give=(amount,currency)=>{if(currency==='civil_credits')spent.credits-=amount;else spent.req-=amount;};
- const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):groundOf(id)?surveyMission(id):missionById(id));
+ const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):/^front:/.test(id)?frontOrder(id):groundOf(id)?surveyMission(id):missionById(id));
  // --- Colony on Solstice -------------------------------------------------------------------------------------------
  function cityTier(){const n=completed(),p=city?.settlers??0;return n>=12?5:p>=80?4:n>=11||p>=40?3:n>=10||p>=16?2:1;}
  function cityView(){
@@ -140,7 +148,11 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    cityDay();
    {const t=posts.day(profile.seed,d,active);spent.req-=t.income;for(const e of t.events){const p=e.post;note(...{attacked:[`${p.fr} est attaqué. Sept jours pour intervenir.`,`${p.en} is under attack. Seven days to step in.`],repelled:[`${p.fr} a tenu sans nous`,`${p.en} held without us`],lost:[`${p.fr} est tombé`,`${p.en} has fallen`]}[e.kind]);}}
    for(const g of nests.day([...war.state.colonies.filter(c=>c.crisis?.kind==='hive_incursion').map(c=>c.worldId),...(city?.crisis?.kind==='hive_incursion'?['OR-41']:[])])){const w=WORLDS[g.world];note(...(g.stage>1?[`${w.fr} : le nid tient tout le niveau technique`,`${w.en}: the nest holds the whole service level`]:[`${w.fr} : le nid grandit`,`${w.en}: the nest is growing`]));}
-   for(const e of fleet.day(port))tellFleet(e);
+   if(frontOn()){tellFront(front.day(d,{standing,frozen:op&&frontOrder(active)?.worldId||null,held:posts.view().filter(p=>p.owner==='uscm').map(p=>p.worldId)}));
+    if(!op&&frontOrder(active)&&!front.live(active,standing)){active=null;note('L\'ordre au front n\'a plus d\'objet','The order at the front no longer stands');}
+    // A grudge fades where nobody is shooting.
+    for(const p of ['weyland_yutani','seegson','upp','colonists'])if(standing[p]<-20&&front.tie('uscm',p).state!=='war')standing={...standing,[p]:Math.min(-20,standing[p]+.25)};}
+   for(const e of fleet.day(port)){tellFleet(e);if(frontOn()&&e.kind==='arrived'){if(e.work==='relief'||e.work==='freight')front.feed(e.to,e.units);else if(FLEET[e.id].role==='escort')front.effort(e.to,'uscm',3);}}
    armor=Math.min(100,armor+20);
    for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-5);c.fatigue=Math.max(0,c.fatigue-16);}
    if(roster.length<RECRUIT_PLACES&&nextRecruit!==null&&d>=nextRecruit){const q=makeRecruit(profile.seed,serial++);roster.push(q);nextRecruit=roster.length<RECRUIT_PLACES?d+REPLACEMENT_DAYS:null;note(`${q.name} rejoint le bord`,`${q.name} reports aboard`);}
@@ -269,9 +281,13 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(!city||(flags.council??-9)+3>day)return {ok:false,reason:'busy'};if(action==='fair_shares'&&!pay(60,'credits'))return {ok:false,reason:'funds'};
    if(action==='enforce_quota')spent.credits-=150;const r=population.mediateLaborGrievance(action);flags.council=day;city.morale=Math.max(0,Math.min(100,city.morale+(action==='enforce_quota'?-8:action==='fair_shares'?5:2)));conduct=Math.max(0,Math.min(100,conduct+(action==='enforce_quota'?-3:1)));return {ok:true,...r};
   },
-  market({quay=false}={}){return market(sol?SOL:location,day,standing,profile.seed,quay);},
-  trade(good,units,{quay=false}={}){const m=market(sol?SOL:location,day,standing,profile.seed,quay),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
-   if(units>0){if(Object.values(cargo).reduce((a,b)=>a+b,0)+units>HOLD_UNITS)return {ok:false,reason:'hold'};if(!pay(g.buy*units,'credits'))return {ok:false,reason:'funds'};cargo[good]+=units;}else{if(cargo[good]<-units)return {ok:false,reason:'none'};cargo[good]+=units;spent.credits+=g.sell*units;}return {ok:true};},
+  // --- The front (V219): read it, and lay a piece on it.
+  front,frontOpen:()=>frontOn(),
+  frontQuote(piece,worldId){return sol?{ok:false,reason:'early'}:frontOn()?front.quote(piece,worldId,{standing,wallet:wallet()}):{ok:false,reason:'early'};},
+  frontOrder(piece,worldId){const r=career.frontQuote(piece,worldId);if(!r.ok)return r;const out=front.order(piece,worldId,Math.floor(day),{standing,wallet:wallet()});if(!out.ok)return out;pay(out.cost.req??0);pay(out.cost.credits??0,'credits');if(piece==='flag')for(const p of out.pair)if(p!=='uscm')standing={...standing,[p]:Math.min(100,standing[p]+3)};tellFront(out.events);return out;},
+  market({quay=false}={}){return market(sol?SOL:location,day,standing,profile.seed,quay,frontDeal());},
+  trade(good,units,{quay=false}={}){const m=market(sol?SOL:location,day,standing,profile.seed,quay,frontDeal()),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
+   if(units>0){if(Object.values(cargo).reduce((a,b)=>a+b,0)+units>HOLD_UNITS)return {ok:false,reason:'hold'};if(!pay(g.buy*units,'credits'))return {ok:false,reason:'funds'};cargo[good]+=units;}else{if(cargo[good]<-units)return {ok:false,reason:'none'};cargo[good]+=units;spent.credits+=g.sell*units;if(frontOn()&&!sol&&['food','medical','water','parts'].includes(good))front.feed(location,-units);}return {ok:true};},
   answerEncounter(k){
    if(!meeting||meeting.accepted)return {ok:false};const e=encounterById(meeting.id),key=profile.seed+':'+day;if(!e.options.some(q=>q[0]===k))return {ok:false};
    if(k==='board'||k==='repel'){meeting.accepted=true;const m=encounterMission(meeting.id,location,meeting.seed);active=m.id;return {ok:true,mission:m};}
@@ -312,6 +328,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
 if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    if(m.kind==='outpost'){const out=posts.settle(m.id,result.ok,Math.floor(day)),p=OUTPOSTS.find(q=>q.id===m.base);if(out==='taken')note(`${p.fr} est à nous. Une garnison s'installe.`,`${p.en} is ours. A garrison moves in.`);if(out==='lost')note(`${p.fr} est tombé`,`${p.en} has fallen`);}
    if(result.solved){spent.req-=TRACE_REWARD;stats.solved=(stats.solved??0)+1;report.solved=TRACE_REWARD;note('Enquête bouclée sur place','Inquiry closed on site');}
+   if(m.kind==='front'){const e=front.settle(m.id,result.ok,Math.floor(day));if(e)tellFront([e]);}
+   else if(frontOn()&&result.ok&&!isolated&&m.faction){front.effort(m.worldId,m.faction,5);if(m.against&&front.breach(m.against,Math.floor(day)))tellFront([front.news.at(-1)]);}
    if(m.id.startsWith('crisis:')&&m.id.endsWith(':hive_incursion')){const w=m.id.split(':')[1];if(result.ok)nests.clear(w);else if(nests.mauled(w,result.kills))note('Le nid a perdu des adultes','The nest has lost adults');}
    if(!result.ok){if(m.kind==='encounter'){meeting=null;ship=wearShip(ship,{hit:18},'lost'+day);}if(m.kind==='contract')job=null;xp+=15;if(!isolated)advance(2);note(`Échec : ${m.fr}`,`Failed: ${m.en}`);return {ok:false,mission:m,xp:15,...report};}
    if(boarded)settleOrbit(boarded);
@@ -326,14 +344,15 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    else if(m.kind==='incident'){if(incidents.state.active)incidents.resolveActiveIncident('intervene');spent.req-=m.reward;gain+=30;}
    else if(m.kind==='contract'){give(pay2,m.currency);stats.contracts++;s2.paid.push(m.id);if(s2.paid.length>40)s2.paid.shift();if(m.spec.type==='patrol'&&share===1)stats.surveys++;job=null;gain+=Math.round(35*share);if(result.choices.ct_open==='burn')give(-pay2,m.currency);}
    else if(m.kind==='outpost'){give(pay2,m.currency);gain+=70;}
+   else if(m.kind==='front'){give(pay2,m.currency);stats.front=(stats.front??0)+1;gain+=75;}
    else if(m.kind==='survey'&&first){const g=groundOf(m.id);give(pay2,m.currency);stats.surveys++;gain+=25;note(g.findFr,g.findEn);report.find={fr:g.findFr,en:g.findEn};}
    else if(m.kind==='encounter'){give(pay2,m.currency);if(m.fuel)fuel=Math.min(100,fuel+m.fuel);meeting=null;gain+=40;}
-   if(!['main','loyalty','faction','expedition','contract','encounter','outpost'].includes(m.kind)&&first)done.push(m.id);
+   if(!['main','loyalty','faction','expedition','contract','encounter','outpost','front'].includes(m.kind)&&first)done.push(m.id);
    for(const [k,v] of Object.entries(result.choices))flags[k]=v;
    if(isolated)gain=first?30:0;const before=rankIndex();xp+=gain;const promoted=rankIndex()>before;
    for(const d of DECORATIONS)if(!medals.some(q=>q.id===d.id)&&d.test(context())){medals.push({id:d.id,day:Math.floor(day)});report.medals.push(d);note(`Décoration : ${d.fr}`,`Decoration: ${d.en}`);}
    if(!isolated)advance(1);note(`Terminé : ${m.fr}`,`Completed: ${m.en}`);if(promoted)note(`Promotion : ${RANKS[rankIndex()][1]}`,`Promotion: ${RANKS[rankIndex()][2]}`);
-   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter','outpost'].includes(m.kind)||m.kind==='survey'&&first?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
+   return {ok:true,mission:m,xp:gain,first,promoted,...report,reward:['contract','encounter','outpost','front'].includes(m.kind)||m.kind==='survey'&&first?(result.choices.ct_open==='burn'?0:pay2):first||['crisis','incident'].includes(m.kind)?m.reward:0,currency:m.currency,ending:m.chapter===12?campaign.state.epilogue:null};
   },
   outposts:()=>posts.view(),
   // A held post can be walked when the ship is over its world.
@@ -353,7 +372,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],paid:[...s2.paid],city:structuredClone(city),
-   sol:sol?structuredClone(sol):null,nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   sol:sol?structuredClone(sol):null,front:front.checkpoint(),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
 }
