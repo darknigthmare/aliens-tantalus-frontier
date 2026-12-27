@@ -53,6 +53,12 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'panel':tone(1240,1240,.05,.09,{type:'square',at:arg});tone(1660,1660,.07,.08,{type:'square',at:arg,delay:.08});hiss(320,.12,.2,{type:'lowpass',to:120,at:arg,delay:.12});break;
    case'crank':once('crank',.16,()=>{hiss(2100,.03,.2,{at:arg});tone(210,150,.05,.12,{type:'square',at:arg});});break;
    case'jacked':tone(96,48,.4,.4,{at:arg});hiss(700,.4,.3,{to:160,at:arg});break;
+   // Houses of the Earth: latch and hinge, leaf meeting its frame, rocker switch, door release, a handle that will not turn.
+   case'eh_open':hiss(2300,.03,.18,{at:arg});tone(420,250,.05,.07,{type:'square',at:arg});tone(212,330,.42,.02,{type:'sawtooth',at:arg,delay:.12});tone(318,262,.34,.012,{type:'sawtooth',at:arg,delay:.3});hiss(480,.5,.05,{type:'lowpass',to:260,at:arg,delay:.1});break;
+   case'eh_shut':tone(262,205,.36,.016,{type:'sawtooth',at:arg});tone(96,52,.16,.34,{at:arg,delay:.62});hiss(700,.12,.26,{type:'lowpass',to:160,at:arg,delay:.62});hiss(2500,.025,.18,{at:arg,delay:.7});break;
+   case'eh_click':hiss(3100,.018,.2,{at:arg});tone(980,520,.025,.07,{type:'square',at:arg,delay:.008});break;
+   case'eh_buzz':for(let i=0;i<3;i++)tone(1480,1480,.04,.05,{type:'square',at:arg,delay:i*.09});tone(118,116,.75,.09,{type:'sawtooth',at:arg,delay:.34});tone(236,232,.75,.035,{type:'square',at:arg,delay:.34});hiss(2100,.03,.2,{at:arg,delay:.36});break;
+   case'eh_stuck':for(const q of [0,.13]){hiss(1900,.03,.16,{at:arg,delay:q});tone(180,120,.05,.12,{type:'square',at:arg,delay:q});}break;
    case'plate':hiss(1900,.03,.22,{at:arg});tone(330,210,.05,.12,{type:'square',at:arg,delay:.05});break;
    case'refuse':tone(190,170,.14,.12,{type:'square',at:arg});tone(150,140,.18,.12,{type:'square',at:arg,delay:.16});break;
    case'pod':tone(70,52,1.4,.16,{type:'sawtooth',at:arg});hiss(900,1.2,.16,{to:260,at:arg});for(let i=0;i<4;i++)tone(980,980,.06,.05,{at:arg,delay:1.3+i*.42});break;

@@ -2872,6 +2872,18 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/earth/shore.mjs",
   "src/spee/rendering/earth-century.mjs",
   "src/spee/rendering/earth-decks.mjs",
+  "docs/spee/SPEE_USCM_V225_HOUSE.md",
+  "scripts/verify-spee-earth-house-v225.mjs",
+  "src/spee/earth/archive.mjs",
+  "src/spee/earth/heights-fit.mjs",
+  "src/spee/earth/house-plan.mjs",
+  "src/spee/earth/houses.mjs",
+  "src/spee/earth/measured.mjs",
+  "src/spee/earth/roofs.mjs",
+  "src/spee/earth/street.mjs",
+  "src/spee/rendering/earth-house.mjs",
+  "src/spee/rendering/earth-interior.mjs",
+  "src/spee/rendering/earth-street.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

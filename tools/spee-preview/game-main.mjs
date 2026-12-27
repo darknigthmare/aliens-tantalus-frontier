@@ -268,7 +268,7 @@ for(const k of ['blind','none','seen','clean','wash','said','bare'])WHY['sv_'+k]
 function verbOf(fx){
  if(warMode.owns(fx))return warMode.verb(fx);
  if(G.yard)return G.yard.verb(fx);
- if(fx.act[0]==='earthBoard')return L('eg_board');
+ if(fx.act[0]==='earthBoard')return L('eg_board');if(fx.act[0]==='ehouse')return L(G.walker.houses.word(fx));
  const q=facts(fx),[what,id]=fx.act;if(q.why)return `${what==='gun'?WEAPON_NAMES[id]+' — ':''}${L(WHY[q.why])}`;
  if(what.startsWith('ride'))return rides.verb(fx,q);
  switch(what){
@@ -291,6 +291,7 @@ function verbOf(fx){
 const mateOf=id=>{const m=G.career.mate(id);return m.recruit?m.name:CREW[id].name;};
 const DID={scanned:'done_probe',treated:'buckle',tended:'done_case',washed:'done_wheel',assayed:'done_keypad',saluted:'plate',pulled:'done_lever',taken:'reload',stowed:'thud',supplied:'reload',plate:'plate',repaired:'done_breaker',fuelled:'done_wheel'};
 function handOn(fx){
+ if(fx.act[0]==='ehouse'){const r=G.walker.houses.use(fx);if(r){audio.play(r.sound,r.at);if(r.say)say(null,L(r.say),2.4);}return;}
  if(fx.act[0]==='earthBoard'){if(G.fadeBusy)return;audio.play('done_lever',fx);const back=G.earth?.back??(()=>enterHub('C'));say(null,L('eg_leave'),3);cut(back);return;}
  if(G.yard){G.yard.work(fx);return;}
  if(warMode.hand(fx))return;
@@ -484,8 +485,8 @@ function prepareEarth({lat,lon,name='',bloc=null,date=new Date(),weather=null}){
  const run=async g=>{for(let t=performance.now();;){const r=g.next();if(r.done||q.dead)return r.value;if(performance.now()-t>slice()){await wait(q.hurry?0:8);t=performance.now();}}};
  q.done=(async()=>{const [{loadEarth},{zoneSteps,BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView,earthModelSteps},{createEarthStream},{prepareSurfaces}]=await earthParts(),level=opt.quality,drawn=prepareSurfaces(T,QUALITY[level]),raw=await loadEarth({lat,lon},{radius:1200,onStep:k=>{q.share=k;q.step?.(k);}});
   const zone=await run(zoneSteps(raw));if(q.dead||!zone.ok)return zone;zone.name=name;zone.hold(bloc);await furniture;await run(earthModelSteps(T));await drawn;if(q.dead)return zone;
-  const sun=sunAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever')});await wait(0);if(q.dead)return zone;zone.stream=createEarthStream(zone);
-  const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw});q.made={w,stage,sun,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
+  const sun=sunAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever'),dark:sun.elevation<11,jobs:zone.jobs});await wait(0);if(q.dead)return zone;zone.stream=createEarthStream(zone);
+  const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:weather??weatherAt(lat,lon,date),craftYaw:w.yaw,houses:w.houses});q.made={w,stage,sun,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
  q.done.catch(()=>{if(G.survey===q)q.drop();});return q;}
 async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date(),weather=null}={}){
  if(G.landing||G.fadeBusy)return {ok:false,reason:'busy'};G.landing=true;const from=G.mode;say(null,L('eg_scan'),60);let q=null;
@@ -660,9 +661,9 @@ function frame(now){
   }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);else if(G.mode==='entry')stepEntry(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
-   const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);G.yard?.step(dt,i);
+   const w=G.walker,lie=w.player.still>0;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);
    if(lie){w.player.still=Math.max(0,w.player.still-dt);if(!w.player.still){const next=G.after;G.after=null;next?.();}}
-   const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play(w.player.device.act?.[0]==='salve'?'care_'+w.player.device.act[1]:'work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub');}
+   const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play(w.player.device.act?.[0]==='salve'?'care_'+w.player.device.act[1]:'work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub'||Boolean(w.houses?.inside(w.player.x,w.player.z)));}
    if(i.usePressed&&G.focus){if(G.focus.type==='fixture');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else if(G.deck==='D'&&sealed(G.career)&&!G.career.nextTask()){audio.play('refuse');say(null,L('sv_sealed'),4);}else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}
    if(G.mode==='hub')rides.hub(dt,G.time,w,G.career);
    if(G.mode==='earth'&&w.edge>.35&&G.earth.limit<G.time){G.earth.limit=G.time+9;say(null,L(w.zone.stream?.silent?'es_silent':'es_slow'),4);}

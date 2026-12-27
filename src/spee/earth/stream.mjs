@@ -4,6 +4,7 @@
 //  stream.ahead(x,z,dx,dz)  metres of loaded ground in that direction, 60 at most: whoever moves slows down before it runs out
 //  stream.silent            true while the tiles wanted do not arrive (no link); it tries again by itself
 import {vectorSteps,terrarium,column,row} from './tiles.mjs';
+import {measure,heightSteps} from './measured.mjs';
 import {ZOOM,FAR_ZOOM,LAYERS,tileSteps} from './sources.mjs';
 import {SECTOR} from './zone.mjs';
 export const REACH=2150,LEAVE=3300,LOOK=60,DRESSED=560;
@@ -13,12 +14,12 @@ export function createEarthStream(zone,{loader=zone.raw.loader,reach=REACH,leave
  raw.decoded.clear();for(const t of zone.tiles)state.set('m'+t.key,{phase:'done'});for(const k of raw.broad.keys())state.set('w'+k,{phase:'done'});
  const wrap=(x,z)=>{const n=2**z;return (x%n+n)%n;},tileAt=(x,z,zoom)=>{const [la,lo]=p.degrees(spot.x-x,spot.y-z);return [column(lo,zoom),row(la,zoom)];};
  const around=(x,z,r,zoom)=>{const a=tileAt(x+r,z+r,zoom),b=tileAt(x-r,z-r,zoom),out=[];for(let j=Math.max(0,Math.floor(a[1]));j<=Math.min(2**zoom-1,Math.floor(b[1]));j++)for(let i=Math.floor(a[0]);i<=Math.floor(b[0]);i++)out.push([i,j]);return out;};
- function* build(key,at,bytes){const layers=bytes.length?yield* vectorSteps(bytes,LAYERS):{};yield;const parts=yield* tileSteps(layers,at,p);yield;yield* zone.take(key,zone.boxOfTile(at),parts);}
+ function* build(key,at,bytes,rows){const layers=bytes.length?yield* vectorSteps(bytes,LAYERS):{};yield;const parts=yield* tileSteps(layers,at,p);yield;yield* heightSteps(parts.building,key,rows,p);yield* zone.take(key,zone.boxOfTile(at),parts);}
  async function pull(kind,at){const key=at.join(),id=(kind==='map'?'m':'w')+key,s={phase:'asked',at};state.set(id,s);busy++;stats.asked++;
   try{
    if(kind==='wide'){const b=await loader.tile('relief',FAR_ZOOM,wrap(at[0],FAR_ZOOM),at[1]);if(closed)return;if(b.length)raw.broad.set(key,await terrarium(b));s.phase='done';zone.horizon=(zone.horizon??0)+1;return;}
-   const x=wrap(at[0],ZOOM),[m,r]=await Promise.all([loader.tile('map',ZOOM,x,at[1]),loader.tile('relief',ZOOM,x,at[1])]);if(closed)return;if(r.length)raw.fine.set(key,await terrarium(r));if(closed)return;silent=false;s.phase='building';
-   const g=build(key,at,m);jobs.add(g,{key:'tile'+key,rank:()=>{const b=s.box??=zone.boxOfTile(at);return Math.hypot(Math.max(b.x0-px,px-b.x1,0),Math.max(b.z0-pz,pz-b.z1,0))/1e3-1;},then:()=>{s.phase='done';stats.built++;}});
+   const x=wrap(at[0],ZOOM),tall=measure.start(loader.tall,[[...at,x]],{patience:2500}),[m,r]=await Promise.all([loader.tile('map',ZOOM,x,at[1]),loader.tile('relief',ZOOM,x,at[1])]);if(closed)return;if(r.length)raw.fine.set(key,await terrarium(r));if(closed)return;silent=false;const rows=await tall.rows();if(closed)return;s.phase='building';
+   const g=build(key,at,m,rows);jobs.add(g,{key:'tile'+key,rank:()=>{const b=s.box??=zone.boxOfTile(at);return Math.hypot(Math.max(b.x0-px,px-b.x1,0),Math.max(b.z0-pz,pz-b.z1,0))/1e3-1;},then:()=>{s.phase='done';stats.built++;}});
   }catch{stats.failed++;s.phase='failed';s.again=clock+(s.tries=(s.tries??0)+1)*4+3;if(kind==='map')silent=true;}finally{busy--;if(++sinceTrim>40){sinceTrim=0;loader.trim?.();}}
  }
  function look(){

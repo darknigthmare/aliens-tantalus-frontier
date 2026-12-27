@@ -14,6 +14,7 @@
 //  zone.jobs               work spread over frames: zone.jobs.add(generator,{rank,key}), a few milliseconds a frame
 import {area,bounds,centroid,contains,grid,insider,liveGrid,segmentDistance} from './shapes.mjs';
 import {tileSteps,tileBox} from './sources.mjs';
+import {heightSteps} from './measured.mjs';
 import {createJobs} from './jobs.mjs';
 import {heightGuess} from './heights.mjs';
 import {centuryOf,towersOf} from './century.mjs';
@@ -27,6 +28,7 @@ export const BLOCS=Object.freeze({
  threshold:{fr:'Zone Threshold',en:'Threshold zone',colour:0x7f8fe0,light:0xa9b6ff,glyph:2},lynch:{fr:'Zone Lynch',en:'Lynch zone',colour:0xd0603f,light:0xff9a72,glyph:3},
  dynamic:{fr:'Zone Dynamic',en:'Dynamic zone',colour:0xb873c4,light:0xe6a8f0,glyph:4},none:{fr:'Hors zone',en:'Outside the zones',colour:0x8d8f88,light:0xd8dccf,glyph:5}});
 export const ROAD_WIDTH=Object.freeze({motorway:11,trunk:10,primary:9.5,secondary:8.5,tertiary:7.5,minor:5.8,service:3.8,busway:7,track:3,raceway:9,path:2,pedestrian:6,footway:2,cycleway:2.2,steps:2.4,pier:3,rail:3.2,transit:3.2});
+const LAND_USE={industrial:'industrial',commercial:'commercial',education:'school',medical:'hospital',military:'military'};// Use written on the building itself, in the words of the plan.
 const KINDS=Object.freeze({stone:{storey:3.2,bay:2.6},plaster:{storey:3.1,bay:2.9},brick:{storey:3.3,bay:2.6},slab:{storey:3,bay:3.2},glass:{storey:3.8,bay:3},chalet:{storey:2.8,bay:3.2},shed:{storey:4.5,bay:5}});
 export const FACADES=KINDS;
 // What stands in the streets, [width, height, length]: working vehicles left along the kerb, goods against the walls. Ours, not the map's.
@@ -86,7 +88,7 @@ const COVER={wood:'wood',grass:'grass',farmland:'field',sand:'sand',rock:'rock',
 export const buildZone=(raw,opts)=>{const g=zoneSteps(raw,opts);for(;;){const r=g.next();if(r.done)return r.value;}};
 export function* zoneSteps(raw,{name='',bloc=null}={}){
  const {lat,lon,projection}=raw,parts=[],flat=l=>(l??[]).filter(q=>q.type===3&&q.lines[0]?.length>2);
- for(const [key,l] of raw.decoded){const at=key.split(',').map(Number),b=tileBox(at,projection);parts.push({key,b,d:Math.hypot(Math.max(b.x0,-b.x1,0),Math.max(b.y0,-b.y1,0)),layers:yield* tileSteps(l,at,projection)});}
+ for(const [key,l] of raw.decoded){const at=key.split(',').map(Number),b=tileBox(at,projection);parts.push({key,b,d:Math.hypot(Math.max(b.x0,-b.x1,0),Math.max(b.y0,-b.y1,0)),layers:yield* tileSteps(l,at,projection)});yield* heightSteps(parts.at(-1).layers.building,key,raw.measured,projection);}
  parts.sort((a,b)=>a.d-b.d);const round=n=>parts.filter(q=>q.d<340).flatMap(q=>q.layers[n]),dryland=q=>q.properties.brunnel!=='tunnel',standing=q=>!q.properties.hide_3d;
  const spot=landingSpot(flat(round('building')).filter(standing),flat(round('water')).filter(dryland),raw.relief,{tracks:round('transportation').filter(q=>['rail','transit'].includes(q.properties.class)&&dryland(q)).flatMap(q=>q.lines)});if(!spot.ok)return {ok:false,reason:spot.reason};yield;
  const sea=raw.relief(spot.x,spot.y),alt=Number.isFinite(sea)?sea:0,read=(f,x,z)=>{const h=f(spot.x-x,spot.y-z);return Number.isFinite(h)?h-alt:0;},seaY=-alt,region=regionOf(lat,lon,alt),luckAt=luck,cold=region==='alpine'||Math.abs(lat)>58;
@@ -145,9 +147,10 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
   for(const [src,table] of [[layers.landcover,COVER],[layers.landuse,USE]])for(const q of flat(src)){const cover=table[q.properties.class];if(!cover)continue;const c={...shape(q),cover,t:mine};c.size=Math.abs(area(c.rings[0]));batch.covers.push(c);if(due(c.rings[0].length/3))yield;}
   for(const q of flat(layers.landuse))if(['industrial','commercial','retail','school','hospital','railway','military'].includes(q.properties.class))uses.push({...shape(q),use:q.properties.class,t:mine});for(const u of uses)useIx.add(u);
   // Buildings: each belongs to the tile its middle stands in, so none comes twice.
-  const list=batch.buildings;for(const q of flat(layers.building)){if(!standing(q))continue;const rings=q.lines.map(turn),[x,z]=centroid(rings[0]);if(due(rings[0].length/3))yield;if(!inBox(box,x,z))continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({id:`b${Math.round(x*2)}_${Math.round(z*2)}_${Math.round(size)}`,rings,box:bounds(rings[0]),size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0,colour:q.properties.colour??null,near:true,t:mine});}
-  yield;const cells=new Map();for(const b of list)if(!b.low){const k=Math.floor(b.x/200)+','+Math.floor(b.z/200);cells.set(k,(cells.get(k)??0)+b.size);}const urban=Math.min(1,[...cells.values()].reduce((a,v)=>a+v,0)/((cells.size||1)*4e4)/.28),guess=heightGuess(list,{region,urban,luck:luckAt});yield;
-  for(const b of list){if(due(2+b.rings[0].length/2+(b.known?0:4)))yield;const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??null;b.seed=k;b.use=use;
+  const list=batch.buildings;for(const q of flat(layers.building)){if(!standing(q))continue;const rings=q.lines.map(turn),[x,z]=centroid(rings[0]);if(due(rings[0].length/3))yield;if(!inBox(box,x,z))continue;const size=Math.abs(area(rings[0]))-rings.slice(1).reduce((a,r)=>a+Math.abs(area(r)),0);if(size<6)continue;const h=q.properties.render_height??UNKNOWN_HEIGHT;list.push({id:`b${Math.round(x*2)}_${Math.round(z*2)}_${Math.round(size)}`,rings,box:bounds(rings[0]),size,x,z,d:Math.hypot(x,z),h,low:q.properties.render_min_height??0,known:h!==UNKNOWN_HEIGHT&&h>0&&q.properties.height_from!=='image',tags:q.properties,colour:q.properties.colour??null,near:true,t:mine});}
+  // How dense the place around its typical roof is, 0 to 1.
+  yield;const cells=new Map();for(const b of list)if(!b.low){const k=Math.floor(b.x/200)+','+Math.floor(b.z/200);cells.set(k,(cells.get(k)??0)+b.size);}const built=[...cells.values()],urban=Math.min(1,built.reduce((a,v)=>a+v*v,0)/(built.reduce((a,v)=>a+v,0)||1)/4e4/.28),guess=heightGuess(list,{region,urban,luck:luckAt});yield;
+  for(const b of list){if(due(2+b.rings[0].length/2+(b.known?0:4)))yield;const k=luckAt(b.x,b.z),use=useIx.at(b.x,b.z).find(u=>insideOf(u,b.x,b.z))?.use??LAND_USE[b.tags.use]??null;b.seed=k;b.use=use;
    if(!b.known)b.h=guess(b,k);
    const [main,other]=FAMILY[region],tall=region!=='alpine'&&(b.h>45||b.h>30&&k>.45);b.kind=tall?(k>.3||b.h>90?'glass':'slab'):(use==='industrial'||use==='railway'||b.size>1500&&b.h<13)?'shed':b.h>24&&region!=='west'&&region!=='med'?'slab':b.size<26&&b.h<4?'shed':luckAt(b.x,b.z,1)<.74?main:other;if(b.kind==='chalet'&&b.h>15)b.kind='plaster';
    const T=TINTS[b.kind];b.tint=/^#[0-9a-f]{6}$/i.test(b.colour??'')?parseInt(b.colour.slice(1),16):T[Math.floor(luckAt(b.x,b.z,2)*T.length)];
@@ -156,13 +159,13 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
   // The indexes are filled before anything is announced.
   for(const b of list){homeIx.add(b);if(due(.5))yield;}for(const r of batch.roads){roadIx.add(r);if(due(r.pts.length))yield;}for(const c of batch.covers){coverIx.add(c);if(due(3))yield;}for(const q of names){nameIx.add(q);if(due(q.pts.length))yield;}
   if(spent.size){for(const r of spent){r.gone=true;roadIx.remove(r);loose.delete(r);}for(const a of [roads,rails])sift(a,r=>!spent.has(r));}for(const r of [...batch.roads,...batch.rails])if(r.bridge&&(edge(r.pts[0])||edge(r.pts.at(-1))))loose.add(r);
-  batch.covers.sort((a,b)=>b.size-a.size);for(const k of ['roads','rails','squares','covers','buildings','piers','brooks'])for(const o of batch[k])held[k].push(o);density=new Map();if(zone.century)skyline(key,list,urban);tiles.push({key,...box,uses,names});zone.version++;
+  batch.covers.sort((a,b)=>b.size-a.size);for(const k of ['roads','rails','squares','covers','buildings','piers','brooks'])for(const o of batch[k])held[k].push(o);density=new Map();if(zone.century)zone.century.towers.push(...skyline(key,list,urban));tiles.push({key,...box,uses,names});zone.version++;
  }
  const sift=(a,keep)=>{let n=0;for(const o of a)if(keep(o))a[n++]=o;a.length=n;};
  // Leaving: the plan of the tile is gone at once, its things are taken out a few at a time.
  function* dropSteps(key){const i=tiles.findIndex(t=>t.key===key);if(i<0)return;const [t]=tiles.splice(i,1),mine=o=>o.t===key;let work=0;density=new Map();
   for(const [ix,a] of [[waterIx,water],[homeIx,buildings],[roadIx,roads],[coverIx,covers],[useIx,t.uses],[nameIx,t.names]])for(const o of a.filter(mine)){ix.remove(o);if((work+=(o.pts?.length??4))>400){work=0;yield;}}
-  for(const a of [roads,rails,piers,brooks])for(const o of a)if(mine(o))o.gone=true;for(const a of [...Object.values(held),salts,tides])sift(a,o=>!mine(o));centuries.delete(key);for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
+  for(const a of [roads,rails,piers,brooks])for(const o of a)if(mine(o))o.gone=true;for(const a of [...Object.values(held),salts,tides])sift(a,o=>!mine(o));centuries.delete(key);if(zone.century)sift(zone.century.towers,t=>!mine(t.b));for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
  function drop(key){const g=dropSteps(key);while(!g.next().done);}
  // Trees and lamps: the tiles do not carry them one by one. Each sector is always planted the same way, whoever walks in first.
  const dressed=new Map(),free=(x,z,r)=>!blocked(x,z,r)&&!wetAt(x,z)&&Math.hypot(x,z)>15,tree=(x,z,conifer,wild)=>{const k=luckAt(x,z,5),poor=.5+.5*Math.sin(x*.011+lat*9)*Math.cos(z*.013+lon*7);return {x,z,y:land(x,z),yaw:k*6.28,scale:(conifer?.7:.62)+luckAt(x,z,6)*.6,kind:!wild&&k<.16+poor*.34?'dead':conifer?'conifer':'leaf'};};

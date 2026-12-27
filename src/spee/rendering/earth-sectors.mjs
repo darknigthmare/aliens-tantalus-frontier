@@ -10,6 +10,7 @@ import {enhance} from './surface-maps.mjs';
 import {facadeMaps,frontMaps,roofMaps,groundMaps} from './earth-maps.mjs';
 import {FACADES} from '../earth/zone.mjs';
 import {buildMany} from './machine-models.mjs';
+import {ROOMS} from './earth-house.mjs';
 
 export class Sheet{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];}
  vert(x,y,z,nx,ny,nz,u,v,c){this.p.push(x,y,z);this.n.push(nx,ny,nz);this.u.push(u,v);this.c.push(c[0],c[1],c[2]);this.l?.push(this.layer);return this.p.length/3-1;}
@@ -22,7 +23,7 @@ export class Sheet{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=
  mesh(T,m,keep){if(!this.i.length)return null;const g=keep(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));g.setIndex(this.i);this.p=this.n=this.u=this.c=this.i=null;const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o;}}
 
 // --- One skin -------------------------------------------------------------------------------------------------------------
-const LIGHT=1.25,DEPTH=20;
+const LIGHT=1.25,DEPTH=20,WALLS=Object.keys(FACADES).length;
 export const SURFACES=Object.freeze([...Object.keys(FACADES).map(k=>'wall:'+k),'front:shop','front:plain','roof:tile','roof:zinc','roof:slate','roof:felt','paving','plain','metal']);
 export const skinSize=quality=>quality>.8?768:quality>.5?512:384,groundSize=quality=>quality<.5?512:1024;
 // Colour and window mask in one layer; slope, roughness and metal in the other. A drawing's rows run downwards, a layer's upwards.
@@ -61,14 +62,18 @@ export function createSkin(T,{size=512,lit={value:0}}={}){
 if(wall>.5){vec3 p=vO;float d=length(vViewPosition),k=1.-smoothstep(500.,1100.,d);float run=smoothstep(.46,.8,fb(vec3((p.x+p.z)*1.9,p.y*.16,(p.x-p.z)*1.9))),big=fb(p*.23+5.),patchy=smoothstep(.63,.66,fb(p*vec3(.55,.4,.55)+11.));float gl=step(roughnessFactor,.2);
 diffuseColor.rgb*=mix(1.,(.68+.56*big)*(1.-.42*run),k*(1.-gl*.6));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.86,.8,.74)+.018,patchy*.6*k*(1.-gl));diffuseColor.rgb*=1.-.3*uWet*(1.-gl);roughnessFactor=mix(roughnessFactor,.45,uWet*.5*(1.-gl));}`)
     .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 a=dFdx(vS),b=dFdy(vS);vec3 N=normal,u=cross(q1,N),v=cross(N,q0),X=u*a.x+v*b.x,Y=u*a.y+v*b.y;float det=max(dot(X,X),dot(Y,Y)),g=det==0.?0.:inversesqrt(det);vec2 e=(sB.xy*255.-128.)/127.;normal=normalize(X*g*e.x+Y*g*e.y+N*sqrt(max(.05,1.-dot(e,e))));}`)
-    .replace('#include <emissivemap_fragment>',`if(wall>.5&&uLit>.01){vec2 c=floor(vS*4.);float h=h31(vec3(c,3.)+floor(vO/37.)),on=step(1.-.34*uLit,h);totalEmissiveRadiance=vec3(1.,.82,.58)*sA.a*on*mix(vec3(1.,.72,.42),vec3(.72,.86,1.),step(.72,fract(h*17.)))*(.35+.9*fract(h*7.))*mix(.3,.42,uLit)*(.3+.8*smoothstep(.05,.85,fract(vS.y*4.)))*(.55+.6*fb(vec3(vS*26.,h*9.)));}`);};
+    .replace('#include <emissivemap_fragment>',`if(wall>.5){float L=floor(vTint.a*255.+.5),shop=1.-step(.5,abs(L-${WALLS}.));vec2 w=vS*vec2(4.,L<${WALLS}.-.5?4.:3.),c=floor(w),f=fract(w);vec3 px=dFdx(vO),py=dFdy(vO);vec2 wx=dFdx(w),wy=dFdy(w);if(sA.a>.02){float h=h31(vec3(c,3.)+floor(vO/37.)),on=step(1.-mix(.42,.66,shop)*uLit,h)*step(.01,uLit),far=smoothstep(55.,95.,length(vViewPosition)),pw=fract(h*7.);
+vec3 seen=on*mix(vec3(1.,.72,.42),vec3(.72,.86,1.),step(.78,fract(h*17.)))*(.35+.9*pw)*mix(.3,.42,uLit)*(.3+.8*smoothstep(.05,.85,f.y))*(.55+.6*fb(vec3(w*6.5,h*9.)));
+if(far<1.){vec3 N=normalize(cross(px,py));N*=-sign(dot(N,vO-cameraPosition));vec3 X=normalize(cross(vec3(0.,1.,0.),N));if(dot(px,X)*wx.x+dot(py,X)*wy.x<0.)X=-X;seen=mix(roomBehind(vO,N,X,f,fract(h*113.7),on*(.4+.5*pw),(1.-uLit)*.5+.05,1.-shop),seen,far);}totalEmissiveRadiance=seen*sA.a;}}`).replace('void main() {',ROOMS+'\nvoid main() {');};
   m.customProgramCacheKey=()=>'earthskin';return m;}
  return {layer,material,textures:[tA,tB],
   // Everything of one sector goes into one sheet; into(key) gives the pen for one surface of it.
   sheet(){const s=new Sheet();s.l=[];const pens=new Map();return {s,into(k){let p=pens.get(k);if(!p){p=Object.create(s);p.layer=layer(k);pens.set(k,p);}return p;}};},
   *packSteps(s){if(!s.i.length)return null;const n=s.p.length/3,g=new T.BufferGeometry(),N=new Int8Array(n*4),C=new Uint8Array(n*4);for(let i=0;i<n;i++){if(i%9000===8999)yield;for(let k=0;k<3;k++){N[i*4+k]=Math.round(Math.max(-1,Math.min(1,s.n[i*3+k]))*127);C[i*4+k]=Math.round(Math.sqrt(Math.min(1,Math.max(0,s.c[i*3+k])/LIGHT))*255);}C[i*4+3]=s.l[i];}
-   yield;g.setAttribute('position',new T.BufferAttribute(new Float32Array(s.p),3));yield;g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('uvs',new T.BufferAttribute(new Float32Array(s.u),2));g.setAttribute('tint',new T.BufferAttribute(C,4,true));g.setIndex(new T.BufferAttribute(n>65535?new Uint32Array(s.i):new Uint16Array(s.i),1));yield;g.computeBoundingSphere();return g;},
-  dispose(){tA.dispose();tB.dispose();}};
+   yield;g.setAttribute('position',new T.BufferAttribute(new Float32Array(s.p),3));yield;g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('uvs',new T.BufferAttribute(new Float32Array(s.u),2));g.setAttribute('tint',new T.BufferAttribute(C,4,true));g.setIndex(new T.BufferAttribute(n>65535?new Uint32Array(s.i):new Uint16Array(s.i),1));yield;g.computeBoundingSphere();g.userData.houses=s.i.houses;return g;},
+  // One building at a time, drawn in the same skin: the trim round the eye, the street wall of a house that opens. One mesh for all its surfaces.
+  book(own=o=>o){const q=this.sheet(),one=this.common??=material(),skin=this;return {into:q.into,*steps(){const g=yield* skin.packSteps(q.s);if(!g)return [];const o=new T.Mesh(own(g),one);o.castShadow=o.receiveShadow=true;o.userData.cat='house';return [o];},meshes(){const g=this.steps();for(;;){const r=g.next();if(r.done)return r.value;}}};},
+  dispose(){tA.dispose();tB.dispose();this.common?.dispose();}};
 }
 
 // --- Instances by distance ----------------------------------------------------------------------------------------------------

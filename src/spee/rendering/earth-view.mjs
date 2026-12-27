@@ -2,21 +2,24 @@
 // Footprints, widths of streets and heights come from the map; facades, roofs and wear are ours, as if a century had gone by.
 // The city is drawn in two sizes of square around the eye: sectors of 160 m with everything in them, cells of 800 m with outlines only,
 // then relief to the horizon. Squares open and close as jobs of zone.jobs, a few milliseconds a frame; what they hold is given back.
-//  openSector / openCell   build one square; building(b,pens,near,...) draws one building into the pens of its square, near or far
+//  openSector / openCell   build one square; raiseHouse (earth-house.mjs) draws one building into the pens of its square, near or far
 //  stage.ready()           resolves when the surroundings stand, before the first picture; stage.stats counts what is open
 import {mat,buildDropship} from './figures.mjs';
 import {machineReady} from './machine-models.mjs';
-import {enhance,shared} from './surface-maps.mjs';
+import {shared} from './surface-maps.mjs';
 import {opticalDepth} from './atmosphere.mjs';
 import {buildSky,environmentFor} from './site-view.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
 import {createSkin,createPools,groundOf,groundSize,machineLods,machineSteps,poses,Sheet,skinSize} from './earth-sectors.mjs';
+import {raiseHouse,createVeil,createTrim} from './earth-house.mjs';
+import {createInteriorView} from './earth-interior.mjs';
+import {createStreetView} from './earth-street.mjs';
 import {createDecksView} from './earth-decks.mjs';
 import {createCentury} from './earth-century.mjs';
 import {createBeacon} from './earth-beacon.mjs';
 import {insider,simplifyRing} from '../earth/shapes.mjs';
 import {markMap} from './earth-maps.mjs';
-import {FACADES,BLOCS,SECTOR,luck} from '../earth/zone.mjs';
+import {BLOCS,SECTOR} from '../earth/zone.mjs';
 import {rng} from '../game/site.mjs';
 
 const SKY={day:{top:0x3a6496,low:0xc3ccca,sun:0xfff0d8,power:2.5,stars:0,ground:0x7c7868},low:{top:0x33476a,low:0xdba27c,sun:0xffbd86,power:1.9,stars:.15,ground:0x74685a},night:{top:0x04070e,low:0x1d2836,sun:0x8ea9d0,power:.4,stars:1,ground:0x3c3e40},
@@ -24,17 +27,12 @@ const SKY={day:{top:0x3a6496,low:0xc3ccca,sun:0xfff0d8,power:2.5,stars:0,ground:
 export function skyFor(sun,weather){const night=sun.elevation<-5,low=!night&&sun.elevation<11,wet=weather==='rain',s=night?{...SKY.night,...(wet?{rain:.8,stars:0}:weather==='grey'?{stars:0}:{})}:wet?SKY.rain:weather==='grey'?SKY.grey:low?SKY.low:SKY.day,up=night?.75:Math.max(.13,Math.sin(Math.max(sun.elevation,7)*Math.PI/180)),h=Math.hypot(sun.dir[0],sun.dir[2])||1,k=Math.sqrt(1-up*up)/h;
  return {...s,night,dusk:night||low||wet,dir:[sun.dir[0]*k*(night?-1:1),up,sun.dir[2]*k*(night?-1:1)]};}
 
-const areaOf=r=>{let s=0;for(let i=0,j=r.length-1;i<r.length;j=i++)s+=r[j][0]*r[i][1]-r[i][0]*r[j][1];return s/2;};
-// A ring pulled inwards; null when the shape is too thin for it.
-function inset(r,d){const n=r.length,out=r.map((p,i)=>{const a=r[(i+n-1)%n],b=r[(i+1)%n],e=[p[0]-a[0],p[1]-a[1]],f=[b[0]-p[0],b[1]-p[1]],E=Math.hypot(...e)||1,F=Math.hypot(...f)||1,u=[-e[1]/E,e[0]/E],v=[-f[1]/F,f[0]/F],k=1+u[0]*v[0]+u[1]*v[1];if(k<.25)return null;return [p[0]+(u[0]+v[0])/k*d,p[1]+(u[1]+v[1])/k*d];});if(out.includes(null))return null;const A=areaOf(r),B=areaOf(out);return B>A*.3&&B<A&&out.every((p,i)=>{const q=out[(i+1)%n],s=r[i],t=r[(i+1)%n];return (q[0]-p[0])*(t[0]-s[0])+(q[1]-p[1])*(t[1]-s[1])>0;})?out:null;}
-const corners=r=>r.filter((p,i)=>{const a=r[(i+r.length-1)%r.length],b=r[(i+1)%r.length],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return Math.abs((p[0]-a[0])*(b[1]-a[1])-(p[1]-a[1])*(b[0]-a[0]))/L>.45;});
 const CELL=800,LATTICE=SECTOR/5+1,SUBS=(CELL/SECTOR)**2;
 
-export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3}={}){
+export function createEarthView(T,scene,camera,zone,{quality=1,renderer=null,sun:sunNow,weather='clear',craftYaw=0,budget=3,houses=null}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},S=skyFor(sunNow,weather),bloc=BLOCS[zone.bloc??'none'],small=quality<.5,size=skinSize(quality),lens={near:camera.near,far:camera.far},hall=new T.Scene();
  // Built in a hall of its own; enter() opens it to the player's scene.
  hall.add(root);
- const col=(hex,k=1)=>{const c=new T.Color(hex);return [c.r*k,c.g*k,c.b*k];},put=(o,cast=true)=>{if(o){o.castShadow=cast;root.add(o);}return o;};
  // --- Ground -------------------------------------------------------------------------------------------------------------
  const G=groundOf(T,groundSize(quality));
  const jobs=zone.jobs,RING=quality>.8?300:quality>.5?250:200,LEAVE=RING+50,near={px:small?256:512,span:SECTOR,margin:5},wide={px:small?384:512,span:CELL,margin:12};
@@ -110,42 +108,11 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
   const geo=(count,normals,hemmed)=>{const g=keep(new T.BufferGeometry());g.setAttribute('position',new T.BufferAttribute(new Float32Array(count*3),3).setUsage(T.DynamicDrawUsage));if(normals)g.setAttribute('normal',new T.BufferAttribute(new Float32Array(count*3),3));else{const u=new Float32Array(count*3);for(let i=1;i<u.length;i+=3)u[i]=1;g.setAttribute('normal',new T.BufferAttribute(u,3));}g.setIndex(new T.BufferAttribute(new Uint16Array(((n-1)**2+(hemmed?4*(n-1):0))*6),1));return g;};
   s.floor=new T.Mesh(geo(n*n+4*n,true,true),ground(s,{fine:kind==='near'?1:0}));s.pool=new T.Mesh(geo(n*n,false,false),waterMat(s));s.floor.receiveShadow=s.pool.receiveShadow=true;s.floor.userData.cat='ground';s.pool.userData.cat='water';s.skin=keep(skin.material(s.fade));s.paint=keep(skin.material(s.fade,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));
   s.group.add(s.floor,s.pool);s.group.visible=false;root.add(s.group);slots.push(s);if(kind==='near')weave(s.floor.geometry,n,null,1,null,true);return s;}
- const strip2=(s,o)=>{if(!o)return;s.group.remove(o);o.geometry.dispose();};
+ const strip2=(s,o)=>{if(!o)return;veil.drop(o.geometry);s.group.remove(o);o.geometry.dispose();};
  function release(s){for(const k of ['body','marks','wires']){strip2(s,s[k]);s[k]=null;}s.group.visible=false;s.pool.visible=false;spare[s.kind].push(s);}
  const solid=(s,g,m,cast,cat)=>{if(!g)return null;const o=new T.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;o.userData.cat=cat;s.group.add(o);return o;};
  // --- Buildings ----------------------------------------------------------------------------------------------------------
- const SIGNS=8;
- const ROOF={stone:'zinc',plaster:'tile',brick:'slate',chalet:zone.region==='alpine'?'slate':'tile',shed:'zinc',slab:'tile',glass:'felt'},RT={tile:[.95,.86,.8],zinc:[.8,.82,.84],slate:[.9,.9,.95],felt:[.62,.61,.58]};
- // One building into the pens of its square. `near`: street front, ledges, coping and a century of additions; otherwise walls and roof on the same grid of windows.
- function building(b,into,near,town,{clutter,signs}={}){
-  const F=FACADES[b.kind],k=.82+b.seed*.3,tint=col(b.tint,k),x=b.x,z=b.z,wall=into('wall:'+b.kind),H=b.y1-b.yb,base=b.low?b.floor:b.yb,shops=near&&town>.35&&b.seed>.3&&!['chalet','shed'].includes(b.kind),street=!b.low&&b.h>5.4&&b.kind!=='shed'&&(b.kind!=='glass'||b.seed>.55),front=near&&street,fh=street?3.6:0,rings=(near?b.rings:[simplifyRing(b.rings[0],1.3)]).map((r,i)=>(areaOf(r)>0)===(i===0)?r:[...r].reverse());
-  const offU=Math.floor(b.seed*64),offV=Math.floor(luck(x,z,13)*64),levels=Math.max(1,Math.round((b.y1-base-fh)/F.storey)),cap=b.roof==='flat'&&near&&b.h>5?.55:0,white=[.92,.9,.86];
-  for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[j],c=r[i],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz);if(L<.05)continue;const n=[dz/L,0,-dx/L],bays=Math.round(L/F.bay),u0=offU/4,u1=bays?u0+bays/4:u0+.012,q=(s,y0,y1,uv,t)=>s.quad([c[0],y0,c[1]],[a[0],y0,a[1]],[a[0],y1,a[1]],[c[0],y1,c[1]],n,uv,t);
-   if(front){const fs=into('front:'+(shops?'shop':'plain')),fb=Math.round(L/3),row=offV%3;q(fs,b.yb,b.yb+fh,[u0,row/3,fb?u0+fb/4:u0+.012,(row+1)/3],shops?white.map((v,i)=>v*.75+tint[i]*.25):tint);}
-   if(!near){const y=b.low?base:b.y0;q(wall,y,b.y1,[u0,(offV-levels*(base+fh-y)/(b.y1-base-fh))/4,u1,(offV+levels)/4],tint);continue;}
-   if(!b.low&&b.y0<b.yb)q(wall,b.y0,b.yb,[0,0,.01,.01],tint.map(v=>v*.42));q(wall,base+fh,b.y1,[u0,offV/4,u1,(offV+levels)/4],tint);
-   if(cap){q(wall,b.y1,b.y1+cap,[0,0,.012,.02],tint);wall.quad([a[0],b.y1,a[1]],[c[0],b.y1,c[1]],[c[0],b.y1+cap,c[1]],[a[0],b.y1+cap,a[1]],[-n[0],0,-n[2]],[0,0,.012,.02],tint.map(v=>v*.8));}
-   const out=(d,y)=>[[c[0]+n[0]*d,y,c[1]+n[2]*d],[a[0]+n[0]*d,y,a[1]+n[2]*d]],band=(y,h,d,t)=>{const [c0,a0]=out(d,y),[c1,a1]=out(d,y+h),[c2,a2]=out(0,y),[c3,a3]=out(0,y+h);wall.quad(c0,a0,a1,c1,n,[0,0,.012,.03],t);wall.quad(c1,a1,a3,c3,[0,1,0],[0,0,.012,.03],t);wall.quad(c2,a2,a0,c0,[0,-1,0],[0,0,.012,.03],t.map(v=>v*.6));};
-   if(L>2&&!b.low){if(front)band(b.yb+fh-.12,.2,.14,tint.map(v=>v*.92));if(['stone','plaster','brick'].includes(b.kind)&&b.h>6)band(b.y1-.32+(cap?cap:0),.32,b.kind==='stone'?.42:.3,tint.map(v=>v*1.02));}
-   // A century of additions on the walls that can be seen from the street.
-   if(L>3.4&&!b.low&&i<40){const s=luck(a[0],a[1],21),yaw=Math.atan2(n[0],n[2]),at=(t,d)=>[a[0]+dx*t+n[0]*d,a[1]+dz*t+n[2]*d];
-    if(s<.42&&H>5){const [px,pz]=at(.02+.05*s,.13);clutter.pipe.push([px,(b.yb+b.y1)/2,pz,0,1,b.y1-b.yb,1]);}for(let e=0;e<Math.min(5,H/4)&&b.kind!=='glass';e++){const g=luck(a[0]+e,a[1],22+e);if(g<.45){const [px,pz]=at(.12+g*1.7,.24);clutter.ac.push([px,b.yb+fh+.9+Math.floor(g*2.2*levels)%Math.max(1,levels)*F.storey,pz,yaw,1,1,1]);}else if(g>.86){const [px,pz]=at(.2+(g-.86)*4,.05);clutter.plate.push([px,b.yb+fh+1.4+(e*F.storey)%Math.max(2,H-fh-2),pz,yaw,1+s,1.1,1]);}}
-    if(['stone','plaster'].includes(b.kind)&&H>7)for(let l=1;l<=Math.min(levels,6);l++)for(let e=0;e<bays&&clutter.balcony.length<700;e++)if(luck(a[0]+e*3,a[1]+l*5,31)<.3){const [px,pz]=at((bays-e-.5)/bays,.34);clutter.balcony.push([px,b.yb+fh+(l-1)*((b.y1-b.yb-fh)/levels)+.12,pz,yaw,1,1,1]);}
-    if(H>6&&luck(a[0],a[1],41)<(zone.bloc?.3:.13)&&town>.25&&signs.length<SIGNS){const t=.2+s*.6,[px,pz]=at(t,.62),tall=1.5+luck(px,pz)*2.2;if(zone.onRoad(px+n[0]*3.4,pz+n[2]*3.4,2.5))signs.push({x:px,y:b.yb+3.9+tall/2+luck(px,pz,2)*Math.max(0,Math.min(6,H-tall-5)),z:pz,yaw:yaw+Math.PI/2,h:tall});}
-    if(b.h>26&&L>9&&luck(a[0],a[1],43)<.2)signs.push({x:(a[0]+c[0])/2+n[0]*.35,y:b.y1-6.5,z:(a[1]+c[1])/2+n[2]*.35,yaw,h:8.5,big:true});}}
-  // Roof.
-  const rk=b.roof==='flat'?'felt':ROOF[b.kind],R=into('roof:'+rk),rc=RT[rk].map(v=>v*(.78+b.seed*.4)),y=b.y1,sc=rk==='felt'?8:rk==='zinc'?5:3.6,lid=(rs,h)=>{const V=rs.map(r=>r.map(p=>new T.Vector2(...p))),all=V.flat();for(const t of T.ShapeUtils.triangulateShape(V[0],V.slice(1)))R.tri(...t.map(i=>[all[i].x,h,all[i].y]),sc,rc);};
-  const quad=b.roof!=='flat'&&rings.length===1?corners(rings[0]):[];let done=false;
-  if(quad.length===4&&areaOf(quad)>0&&quad.every((p,i)=>{const q=quad[(i+1)%4],r=quad[(i+2)%4];return (q[0]-p[0])*(r[1]-q[1])-(q[1]-p[1])*(r[0]-q[0])>0;})&&b.roof!=='mansard'){
-   const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);let q=quad;if(D(q[0],q[1])>D(q[1],q[2]))q=[q[1],q[2],q[3],q[0]];const w=(D(q[0],q[1])+D(q[2],q[3]))/2,len=D(q[1],q[2]),hip=b.roof==='pitch'&&b.seed>.62&&len>w*1.15,over=b.kind==='chalet'?.95:.35,rise=Math.min(6,w*.5*(b.kind==='chalet'?.62:rk==='tile'?.36:.8)),mid=[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4],e=q.map(p=>{const l=D(p,mid)||1;return [p[0]+(p[0]-mid[0])/l*over*1.3,p[1]+(p[1]-mid[1])/l*over*1.3];}),drop=y-rise*over/(w/2),M=(a,c,t=.5)=>[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t];
-   let r0=M(e[0],e[1]),r1=M(e[2],e[3]);if(hip){const s=w/2/len;[r0,r1]=[M(r0,r1,s),M(r1,r0,s)];}const P=(p,h)=>[p[0],h,p[1]],top=y+rise;for(const u of [0,.16]){const k2=u?rc:rc.map(v=>v*.45),t=(a,c,d)=>R.tri(a,c,d,sc,k2),E=e.map(p=>P(p,drop+u)),A=P(r0,top+u),B=P(r1,top+u);t(E[1],E[2],B);t(E[1],B,A);t(E[3],E[0],A);t(E[3],A,B);if(hip){t(E[0],E[1],A);t(E[2],E[3],B);}if(!near)break;}
-   if(!hip)for(const [a,c,r] of [[q[0],q[1],M(q[0],q[1])],[q[2],q[3],M(q[2],q[3])]]){const n=[c[1]-a[1],0,-(c[0]-a[0])],L=Math.hypot(...n)||1,m=n.map(v=>v/L),o=wall.vert(c[0],y,c[1],...m,0,0,tint);wall.vert(a[0],y,a[1],...m,.01,0,tint);wall.vert(r[0],top-.05,r[1],...m,.005,.02,tint);wall.i.push(o,o+1,o+2);}
-   if(near&&b.kind!=='shed'){const p=M(r0,r1,.25+b.seed*.4);clutter.hut.push([p[0],top+.35,p[1],Math.atan2(q[1][0]-q[0][0],q[1][1]-q[0][1]),.32,.62,.42]);}done=true;}
-  if(!done&&b.roof!=='flat'&&rings.length===1){const c=[b.x,b.z],r=corners(rings[0]);if(b.roof==='mansard'||b.size>240||r.length<4){const s=near?inset(r,1.25):null;if(s){for(let i=0,j=r.length-1;i<r.length;j=i++){const A=[r[j][0],y,r[j][1]],B=[r[i][0],y,r[i][1]],C=[s[i][0],y+2.5,s[i][1]],D=[s[j][0],y+2.5,s[j][1]];R.tri(A,B,C,sc,rc);R.tri(A,C,D,sc,rc);}lid([s],y+2.5);done=true;}}
-   else if(r.every((p,i)=>{const q=r[(i+1)%r.length];return (p[0]-c[0])*(q[1]-c[1])-(p[1]-c[1])*(q[0]-c[0])>.2;})){const h=y+Math.min(3.4,Math.sqrt(b.size)*.17);for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];R.tri([p[0],y,p[1]],[q[0],y,q[1]],[c[0],h,c[1]],sc,rc);}done=true;}}
-  if(!done){lid(rings,y);if(near&&b.size>60){const n=Math.min(6,2+b.size/140|0);for(let i=0;i<n;i++){const t=luck(x+i*3,z,51),p=rings[0][Math.floor(t*rings[0].length)],s=.35+luck(x,z+i*5,52)*.5,u=b.x+(p[0]-b.x)*s*.8,v=b.z+(p[1]-b.z)*s*.8;if(!zone.blocked(u,v,.9))continue;const k3=luck(u,v,53);(k3<.4?clutter.tank:k3<.7?clutter.hut:clutter.panel).push([u,y+(k3<.4?.9:.55),v,b.seed*3,1,1,1]);}}}
-  if(near&&b.h>7&&b.seed<.5)clutter.mast.push([b.x,y+(done?2.4:1.9),b.z,b.seed*6,1,.7+b.seed*1.6,1]);
- }
+ const SIGNS=8,veil=createVeil(),topped=()=>new Set([...zone.centuries?.values()??[]].flatMap(c=>c.towers.map(t=>t.b)));
  // --- Street furniture: kerbs, markings, rails -----------------------------------------------------------------------------------
  function* street(x0,z0,town,kerb,line,metal){
   const stone=[.23,.225,.21],paint=[.5,.49,.45],lift=(p,h)=>[p[0],zone.land(p[0],p[1])+h,p[1]],here=(x,z)=>x>=x0&&x<x0+SECTOR&&z>=z0&&z<z0+SECTOR,off=(a,b)=>Math.max(a[0],b[0])<x0-9||Math.min(a[0],b[0])>x0+SECTOR+9||Math.max(a[1],b[1])<z0-9||Math.min(a[1],b[1])>z0+SECTOR+9;let n=0,ties=0;
@@ -164,16 +131,16 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  function* openSector(ix,iz){
   const key=keyOf(ix,iz),x0=ix*SECTOR,z0=iz*SECTOR,cx=x0+SECTOR/2,cz=z0+SECTOR/2,d=yield* zone.dressSteps(ix,iz),town=zone.urbanAt(cx,cz),s=slotFor('near');
   yield* splat(s,x0,z0,near);yield;yield* relief(s.floor.geometry,x0,z0,LATTICE,5,1.6);yield;yield* pond(s,x0,z0,LATTICE,5,SECTOR);yield;
-  const sheet=skin.sheet(),marks=skin.sheet(),clutter={ac:[],tank:[],hut:[],mast:[],pipe:[],panel:[],plate:[],balcony:[]},signs=[];let cost=0;
-  for(const b of zone.buildingsNear(cx,cz,SECTOR/2)){if(b.x<x0||b.x>=x0+SECTOR||b.z<z0||b.z>=z0+SECTOR)continue;building(b,sheet.into,true,town,{clutter,signs});cost+=b.rings[0].length+4;if(cost>22){cost=0;yield;}}
+  const sheet=skin.sheet(),marks=skin.sheet(),clutter={ac:[],tank:[],hut:[],mast:[],pipe:[],panel:[],plate:[],balcony:[]},signs=[],tall=topped();let cost=0;
+  for(const b of zone.buildingsNear(cx,cz,SECTOR/2)){if(b.x<x0||b.x>=x0+SECTOR||b.z<z0||b.z>=z0+SECTOR)continue;raiseHouse(T,zone,b,sheet.into,{near:true,town,clutter,signs:signs.length<SIGNS?signs:null,tower:tall.has(b),part:'shell'});cost+=b.rings[0].length+4;if(cost>12){cost=0;yield;}}
   yield* street(x0,z0,town,sheet.into('plain'),marks.into('plain'),sheet.into('metal'));const bank=sheet.into('paving');yield* banks(x0,z0,SECTOR,()=>bank);yield;
-  const body=yield* skin.packSteps(sheet.s);yield;const lines=yield* skin.packSteps(marks.s);s.body=solid(s,body,s.skin,true,'walls');s.marks=solid(s,lines,s.paint,false,'marks');s.pool.visible=s.wet;yield;
+  const body=yield* skin.packSteps(sheet.s);yield;const lines=yield* skin.packSteps(marks.s);s.body=solid(s,veil.add(body),s.skin,true,'walls');s.marks=solid(s,lines,s.paint,false,'marks');s.pool.visible=s.wet;yield;
   {const P=[],lamps=d.lamps;for(const a of lamps){const b=lamps.filter(q=>q!==a&&(q.x>a.x||q.x===a.x&&q.z>a.z)).map(q=>({q,d:Math.hypot(q.x-a.x,q.z-a.z)})).sort((p,q)=>p.d-q.d)[0];if(!b||b.d>42)continue;for(const o of [0,.35])for(let i=0;i<8;i++)for(const t of [i/8,(i+1)/8])P.push(a.x+(b.q.x-a.x)*t,a.y+(b.q.y-a.y)*t-Math.sin(t*Math.PI)*(.5+o)*b.d/30+.05-o*.5,a.z+(b.q.z-a.z)*t);}if(P.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));s.wires=new T.LineSegments(g,wire);s.group.add(s.wires);}}
   for(const [k,l] of Object.entries(clutter))pools.put(k,key,poses(l));yield;pools.put('sign',key,poses(signs.map(q=>[q.x,q.y,q.z,q.yaw,q.h,q.h,1])));pools.put('lamp',key,poses(d.lamps.map(l=>[l.x,l.y,l.z,l.yaw])));plant(key,d.trees);yield;for(const k of Object.keys(PARK))pools.put(k,key,poses(d.parked.filter(p=>p.kind===k).map(p=>[p.x,p.y,p.z,p.yaw])));
   s.group.visible=true;sectors.set(key,{key,ix,iz,s,state:'in'});stats.opened++;
  }
  const wire=keep(new T.LineBasicMaterial({color:0x121314}));
- function closeSector(q){if(q.state==='out')return;q.state='out';const c=cells.get(keyOf(Math.floor(q.ix/5),Math.floor(q.iz/5)));if(c?.s.hidden.delete(subOf(q.ix,q.iz)))veil(c);}
+ function closeSector(q){if(q.state==='out')return;q.state='out';const c=cells.get(keyOf(Math.floor(q.ix/5),Math.floor(q.iz/5)));if(c?.s.hidden.delete(subOf(q.ix,q.iz)))cutCell(c);}
  // --- Cells: the rest of the city, outlines and roofs ----------------------------------------------------------------------------------
  const subOf=(ix,iz)=>(((iz%5)+5)%5)*5+((ix%5)+5)%5,most=(quality>.8?[2200,650]:quality>.5?[1500,450]:[950,260]);
  function* openCell(ci,cj,tier){
@@ -181,12 +148,12 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
   // The big ones first when there are too many: what is left out is sheds and lean-tos.
   let list=zone.buildingsNear(x0+CELL/2,z0+CELL/2,CELL/2).filter(b=>b.x>=x0&&b.x<x0+CELL&&b.z>=z0&&b.z<z0+CELL);yield;if(list.length>most[tier])list=list.sort((a,b)=>b.size*Math.max(b.h,6)-a.size*Math.max(a.h,6)).slice(0,most[tier]);const by=Array.from({length:SUBS},()=>[]),shore=Array.from({length:SUBS},()=>[]);for(const b of list)by[subOf(Math.floor(b.x/SECTOR),Math.floor(b.z/SECTOR))].push(b);yield;
   yield* banks(x0,z0,CELL,(x,z)=>{const l=shore[subOf(Math.floor(x/SECTOR),Math.floor(z/SECTOR))];return {face:(...a)=>l.push(a)};},24);
-  const sheet=skin.sheet(),ranges=[];let cost=0;for(let n=0;n<SUBS;n++){const from=sheet.s.i.length;for(const b of by[n]){building(b,sheet.into,false,0);cost+=b.rings[0].length+3;if(cost>70){cost=0;yield;}}const pen=sheet.into('paving');for(const a of shore[n])pen.face(...a);ranges.push([from,sheet.s.i.length-from]);}
+  const sheet=skin.sheet(),ranges=[],tall=topped();let cost=0;for(let n=0;n<SUBS;n++){const from=sheet.s.i.length;for(const b of by[n]){raiseHouse(T,zone,{...b,near:false,rings:b.rings.map(r=>simplifyRing(r,1.3))},sheet.into,{near:false,town:0,tower:tall.has(b),part:'shell'});cost+=b.rings[0].length+3;if(cost>70){cost=0;yield;}}const pen=sheet.into('paving');for(const a of shore[n])pen.face(...a);ranges.push([from,sheet.s.i.length-from]);}
   const g=yield* skin.packSteps(sheet.s);yield;s.ranges=ranges;s.all=g?.index.array.slice()??null;s.body=solid(s,g,s.skin,false,'far walls');pools.put('red','c'+key,poses(list.filter(b=>b.h>60&&!b.low).map(b=>[b.x,b.y1,b.z])));
-  const was=cells.get(key),c={key,ci,cj,tier,s,state:'in',was:null};if(was){c.was=was.s;}cells.set(key,c);for(const q of sectors.values())if(q.state==='on'&&Math.floor(q.ix/5)===ci&&Math.floor(q.iz/5)===cj)s.hidden.add(subOf(q.ix,q.iz));veil(c);s.group.visible=true;horizonDirty=true;
+  const was=cells.get(key),c={key,ci,cj,tier,s,state:'in',was:null};if(was){c.was=was.s;}cells.set(key,c);for(const q of sectors.values())if(q.state==='on'&&Math.floor(q.ix/5)===ci&&Math.floor(q.iz/5)===cj)s.hidden.add(subOf(q.ix,q.iz));cutCell(c);s.group.visible=true;horizonDirty=true;
  }
  // Takes out of a cell what its open sectors already show.
- function veil(c){const s=c.s;weave(s.floor.geometry,41,s.hidden,8,null,true);s.floor.visible=s.hidden.size<SUBS;s.pool.visible=s.wet;if(s.wet)weave(s.pool.geometry,41,s.hidden,8,s.h);if(s.body){const a=s.body.geometry.index.array;let n=0;for(let i=0;i<SUBS;i++){if(s.hidden.has(i))continue;const [f,l]=s.ranges[i];a.set(s.all.subarray(f,f+l),n);n+=l;}s.body.geometry.setDrawRange(0,n);s.body.geometry.index.needsUpdate=true;s.body.visible=n>0;}}
+ function cutCell(c){const s=c.s;weave(s.floor.geometry,41,s.hidden,8,null,true);s.floor.visible=s.hidden.size<SUBS;s.pool.visible=s.wet;if(s.wet)weave(s.pool.geometry,41,s.hidden,8,s.h);if(s.body){const a=s.body.geometry.index.array;let n=0;for(let i=0;i<SUBS;i++){if(s.hidden.has(i))continue;const [f,l]=s.ranges[i];a.set(s.all.subarray(f,f+l),n);n+=l;}s.body.geometry.setDrawRange(0,n);s.body.geometry.index.needsUpdate=true;s.body.visible=n>0;}}
  // --- The country beyond, out to the mountains that really stand there: squares inside squares, always on the same lattice, so nothing swims. ----
  const horizon={mesh:null,cx:NaN,cz:NaN,quads:null},hs=small?160:80;let horizonDirty=false;
  function* openHorizon(cx,cz){const P=[],I=[],rims=[3840,7680,15360,23040],quads=[];for(let k=0;k<4;k++){const st=hs*2**k,R=rims[k],r=k?rims[k-1]:0,n=R*2/st+1,ids=new Map(),hgt=(x,z)=>{const d=Math.max(Math.abs(x-cx),Math.abs(z-cz)),t=Math.max(0,Math.min(1,(d-2300)/1300));let y=t<1?zone.rough(x,z)*(1-t):0;if(t>0)y+=zone.far(x,z)*t;return Math.max(y,-zone.altitude)-((x-cx)**2+(z-cz)**2)/12742000;},
@@ -205,7 +172,7 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  // Marks of the bloc, lit from inside.
  const sign=keep(new T.MeshStandardMaterial({map:markMap(T,bloc.glyph,bloc.colour,bloc.light),emissiveMap:markMap(T,bloc.glyph,bloc.colour,bloc.light),emissive:0xffffff,emissiveIntensity:S.night?1.1:S.dusk?.9:.45,roughness:.4}));
  pool('sign',LEAVE+120,new T.BoxGeometry(.5,1,.12),sign,{cap:260,extra:[{geo:keep(box(.62*.93,1.06*.98,.09)),mat:dark,cast:true}]});
- const many=(geo,m,list,{cast=true}={})=>{if(!list.length)return null;const o=new T.InstancedMesh(keep(geo),m,list.length);o.instanceMatrix.array.set(poses(list));o.castShadow=cast;o.receiveShadow=true;o.frustumCulled=false;root.add(o);return o;},deck=new Sheet();
+ const many=(geo,m,list,{cast=true}={})=>{if(!list.length)return null;const o=new T.InstancedMesh(keep(geo),m,list.length);o.instanceMatrix.array.set(poses(list));o.castShadow=cast;o.receiveShadow=true;o.frustumCulled=false;root.add(o);return o;};
  // Bridges, jetties and brooks have their own module; the century comes tile by tile.
  const decksView=createDecksView(T,root,zone,{asphalt:G.asphalt,paving:G.paving,small}),centuries=new Map();let decksSeen=-1;
  function centurySurvey(){for(const [k,v] of centuries)if(zone.centuries.get(k)!==v.plan){v.view.dispose();centuries.delete(k);}for(const [k,plan] of zone.centuries??[]){if(centuries.has(k)||jobs.has('y'+k))continue;jobs.add((function*(){yield;if(zone.centuries.get(k)===plan)centuries.set(k,{plan,view:createCentury(T,root,zone,plan,{sky:S,bloc,small})});})(),{key:'y'+k,rank:k==='home'?-.7:.5});}}
@@ -252,8 +219,10 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
   stats.sectors=sectors.size;stats.cells=cells.size;stats.slots=slots.length;
  }
  // Fine squares come and go in half a second, dot by dot; the coarse one underneath is only cut once they are whole.
- function blend(dt){for(const q of sectors.values()){const f=q.s.fade;if(q.state==='in'){f.value=Math.min(1,f.value+dt*2);if(f.value>=1){q.state='on';const c=cells.get(keyOf(Math.floor(q.ix/5),Math.floor(q.iz/5)));if(c){c.s.hidden.add(subOf(q.ix,q.iz));veil(c);}}}else if(q.state==='out'){f.value-=dt*2;if(f.value<=0){sectors.delete(q.key);pools.clear(q.key);woods.delete(q.key);release(q.s);stats.closed++;}}}
+ function blend(dt){for(const q of sectors.values()){const f=q.s.fade;if(q.state==='in'){f.value=Math.min(1,f.value+dt*2);if(f.value>=1){q.state='on';const c=cells.get(keyOf(Math.floor(q.ix/5),Math.floor(q.iz/5)));if(c){c.s.hidden.add(subOf(q.ix,q.iz));cutCell(c);}}}else if(q.state==='out'){f.value-=dt*2;if(f.value<=0){sectors.delete(q.key);pools.clear(q.key);woods.delete(q.key);release(q.s);stats.closed++;}}}
   for(const c of cells.values())if(c.s.fade.value<1){c.s.fade.value=Math.min(1,c.s.fade.value+dt*2);if(c.s.fade.value>=1){if(c.was){release(c.was);c.was=null;}horizonDirty=true;}}if(horizonDirty)cutHorizon();}
+ // --- What the eye meets at arm's length: trim of the nearest fronts, benches and posts, houses that open ------------------------------------
+ const trim=createTrim(T,root,zone,skin),things=createStreetView(T,root,zone,{night:S.dusk?1:0}),rooms=houses?createInteriorView(T,root,zone,houses,{surfaces:skin,veil,trim,sky:S,shadows:!small,jobs}):null;
  // --- The craft that waits, sky, light ----------------------------------------------------------------------------------------
  const craft=buildDropship();craft.position.set(0,zone.land(0,0)+.02,0);craft.rotation.y=craftYaw;root.add(craft);const beacon=createBeacon(T,root,{x:0,y:zone.land(0,0)+3.2,z:0,night:S.dusk,colour:bloc.light});const floods=[-1,1].map(s=>{const l=new T.PointLight(0xffe2b8,S.dusk?22:0,15,1.7);l.position.set(Math.cos(craftYaw)*s*3.4-Math.sin(craftYaw)*5.6,zone.land(0,0)+2.7,-Math.sin(craftYaw)*s*3.4-Math.cos(craftYaw)*5.6);root.add(l);return l;});
  const sky=buildSky(T,S,1);sky.material.uniforms.dir.value.set(...S.dir).normalize();root.add(sky);const sun=new T.DirectionalLight(S.sun,S.power*1.35);sun.castShadow=!small;const half=quality>.8?95:70;sun.shadow.mapSize.set(quality>.5?2048:1024,quality>.5?2048:1024);Object.assign(sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:700});sun.shadow.bias=-.0004;sun.shadow.normalBias=.09;sun.shadow.radius=1.4;root.add(sun,sun.target);
@@ -265,7 +234,7 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  const missing=()=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(!cells.has(keyOf(home[0]+i,home[1]+j))&&zone.covered(square((home[0]+i)*CELL,(home[1]+j)*CELL,CELL)))return true;const n=Math.ceil(RING/SECTOR),ex=Math.floor(eyeAt.x/SECTOR),ez=Math.floor(eyeAt.z/SECTOR);for(let j=ez-n;j<=ez+n;j++)for(let i=ex-n;i<=ex+n;i++)if(gap(i*SECTOR,j*SECTOR,SECTOR)<=RING&&!sectors.has(keyOf(i,j))&&zone.covered(square(i*SECTOR,j*SECTOR,SECTOR)))return true;return !horizon.mesh;};
  // `slice` is the time spent at once, in milliseconds: small while something else is being played.
  async function ready(at,slice=()=>40){Object.assign(eyeAt,{x:at.x,z:at.z});for(let n=0;n<9000;n++){survey();centurySurvey();jobs.run(slice());blend(1);if(!missing())break;await new Promise(ok=>setTimeout(ok,slice()<20?8:0));}
-  blend(1);decksSurvey();decksView.update(1,eyeAt,true);pools.update(eyeAt,true);lawn.update(eyeAt,true);}
+  blend(1);decksSurvey();decksView.update(1,eyeAt,true);pools.update(eyeAt,true);lawn.update(eyeAt,true);for(let n=0;n<40;n++){trim.update(eyeAt);things.update(0,eyeAt);if(slice()<20)await new Promise(ok=>setTimeout(ok,8));}}
  // Shaders are made ready under the lamps the game adds: the torch, the muzzle flash and two flares; `chained` when the picture goes through the lens effects.
  let inside=false;const lampsOfGame=[new T.SpotLight(0xffffff,0),...[0,1,2].map(()=>new T.PointLight(0xffffff,0))];
  function compile(eye=camera,chained=quality>=.5){if(!renderer||inside)return Promise.resolve();hall.add(...lampsOfGame);const rt=chained?new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}):null,old=renderer.getRenderTarget();if(rt)renderer.setRenderTarget(rt);const p=renderer.compileAsync(hall,eye);renderer.setRenderTarget(old);rt?.dispose();hall.remove(...lampsOfGame);return p;}
@@ -273,10 +242,10 @@ float wv(vec2 p){float s=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){
  return {root,stats,skin,pools,sectors,cells,ready,enter,compile,beacon,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
   air:{colour:low.clone().multiplyScalar(.32),density:S.rain?.012:S.night?.0035:.0014,maxD:60,lights,sun,sunPower:S.night?.45:.22,floorY:0,sky:{open:true,dir:new T.Vector3(...S.dir).normalize(),colour:new T.Color(S.sun).multiplyScalar(sunNow.elevation<25&&!S.night?.8:2.6),far:low.clone().multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(top.toArray(),low.toArray())).multiplyScalar(thin),power:S.power*.1}},
   reflect(){},
-  update(dt,eye){time+=dt;eyeAt.x=eye.x;eyeAt.y=eye.y;eyeAt.z=eye.z;think-=dt;if(think<=0||version!==zone.version){think=.25;version=zone.version;survey();centurySurvey();decksSurvey();}jobs.run(budget);decksView.update(dt,eye);for(const c of centuries.values())c.view.update(dt,eye);blend(dt);pools.update(eyeAt);lawn.update(eyeAt);beacon.update(time,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
+  update(dt,eye){time+=dt;eyeAt.x=eye.x;eyeAt.y=eye.y;eyeAt.z=eye.z;think-=dt;if(think<=0||version!==zone.version){think=.25;version=zone.version;survey();centurySurvey();decksSurvey();}rooms?.update(dt);trim.update(eye);things.update(dt,eye);jobs.run(budget);decksView.update(dt,eye);for(const c of centuries.values())c.view.update(dt,eye);blend(dt);pools.update(eyeAt);lawn.update(eyeAt);beacon.update(time,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
    if(lights.length){if(!((lit++)%12))nearest=zone.lamps.map(l=>({l,d:0})).filter(q=>(q.d=(q.l.x-eye.x)**2+(q.l.z-eye.z)**2)<4900).sort((a,b)=>a.d-b.d).slice(0,lights.length);const near=nearest;lights.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x+Math.sin(q.l.yaw)*1.1,q.l.y-.3,q.l.z+Math.cos(q.l.yaw)*1.1);p.intensity=62*Math.max(0,1-Math.sqrt(q.d)/60)*(q.l.flicker&&Math.sin(time*21+i)+Math.sin(time*7.1)<.2?.15:1);});}
    if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);},
-  dispose(){decksView.dispose();for(const c of centuries.values())c.view.dispose();jobs.clear();zone.stream?.close();for(const s of slots)for(const k of ['body','marks','wires'])s[k]?.geometry.dispose();horizon.mesh?.geometry.dispose();pools.dispose();lawn.dispose();beacon.dispose();root.removeFromParent();for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();if(!inside)return;scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
+  dispose(){rooms?.dispose();trim.dispose();things.dispose();decksView.dispose();for(const c of centuries.values())c.view.dispose();jobs.clear();zone.stream?.close();for(const s of slots)for(const k of ['body','marks','wires'])s[k]?.geometry.dispose();horizon.mesh?.geometry.dispose();pools.dispose();lawn.dispose();beacon.dispose();root.removeFromParent();for(const o of own)o.dispose?.();sky.geometry.dispose();sky.material.dispose();for(const o of floods)o.dispose();sun.dispose();if(!inside)return;scene.fog=null;scene.environment=null;shared.wet.value=0;Object.assign(camera,lens);camera.updateProjectionMatrix();}
  };
 }
 // The parked models, made lighter ahead of time.
