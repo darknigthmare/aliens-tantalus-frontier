@@ -65,6 +65,8 @@ const KIND={
  ground:{relief:'0.',gain:0,colour:'vec3 gp=vW*.09;diffuseColor.rgb*=.66+.7*fb(gp)+.18*(fb(gp*7.)-.5);',surf:'float puddle=uWet*smoothstep(.52,.66,fb(vec3(vW.xz*.16,1.)))*smoothstep(.86,.98,vUpW);roughnessFactor=mix(roughnessFactor,.045,puddle);diffuseColor.rgb*=1.-.5*puddle;',flat:'puddle'},
  resin:{relief:'0.',gain:0,colour:'',surf:'',sss:'vec3(.55,.26,.1)',sheen:'vec3(.42,.36,.28)*.35'}
 };
+// Measured surfaces reflect between about 1 % (soot, black resin) and 85 % (fresh snow) of the light: wear and stains stay inside.
+export const ALBEDO=Object.freeze(['.010','.850']);
 export function enhance(m,kind){
  const k=KIND[kind];if(!k||m.userData.kind)return m;m.userData.kind=kind;
  m.onBeforeCompile=s=>{const near=shared.detail>0&&k.gain>0;
@@ -73,7 +75,8 @@ export function enhance(m,kind){
   let f=s.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vO,vW;varying float vUpW;varying vec4 vP;uniform float uTime,uCaustic,uWet,uPlanarOn;uniform sampler2D uPlanar;uniform mat3 normalMatrix;${NOISE}${k.decl??''}
 float relief(vec3 p){return ${near?k.relief:'0.'};}`)
-   .replace('#include <color_fragment>',`#include <color_fragment>\nvec3 p=vO;${shared.detail>0||k.decl?k.colour:''}`)
+   .replace('#include <color_fragment>',`#include <color_fragment>\nvec3 p=vO;${shared.detail>0||k.decl?k.colour:''}
+{float al=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));diffuseColor.rgb*=al>${ALBEDO[1]}?${ALBEDO[1]}/al:1.;diffuseColor.rgb=max(diffuseColor.rgb,vec3(${ALBEDO[0]}));}`)
    .replace('#include <map_fragment>',k.noMap?'':'#include <map_fragment>')
    .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\n${shared.detail>0||k.flat?k.surf:''}`);
   f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>

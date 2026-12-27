@@ -1,5 +1,6 @@
 // V193 — Image chain: linear HDR scene, ambient occlusion from depth, volumetric fog lit by lamps, torch and sun (with their shadows),
 // emissive bloom, ACES filmic curve, grain and vignette. Each stage can be switched off by the quality setting.
+import {SCATTER,AIR_SCALE} from './atmosphere.mjs';
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const DEPTH=`varying vec2 vUv;uniform sampler2D tDepth;uniform mat4 invP;uniform vec2 px;
 vec3 viewAt(vec2 u){float d=texture2D(tDepth,u).r;vec4 p=invP*vec4(vec3(u,d)*2.-1.,1.);return p.xyz/p.w;}
@@ -26,9 +27,18 @@ for(int i=0;i<STEPS;i++){vec3 p=eye+dir*st*(float(i)+j);float n=vn(p*vec3(.55,.9
  if(dot(sc,sc)>0.)L+=sc*ph*(sShadow>0.?vis(sMap,sMat,p):1.);
  float a=1.-exp(-de*st);acc+=T*a*L;T*=1.-a;}
 gl_FragColor=vec4(acc,T);}`;
-const MIX=`varying vec2 vUv;uniform sampler2D tScene,tAo,tFog,tDepth;uniform vec2 hp;uniform float useAo,useFog;
+// Shafts of light: only open sky near the sun feeds them, so clouds, roofs and figures cut dark lanes through the glow.
+const RAYS=`varying vec2 vUv;uniform sampler2D tScene,tDepth;uniform vec2 at;uniform float aspect,time;
+float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+void main(){vec2 st=(at-vUv)/28.;vec2 u=vUv+st*ign(gl_FragCoord.xy+mod(time*60.,8.)*5.6);vec3 a=vec3(0.);float w=1.,n=0.;
+for(int i=0;i<28;i++){if(u.x>=0.&&u.x<=1.&&u.y>=0.&&u.y<=1.){float r=length((u-at)*vec2(aspect,1.));a+=step(.9999,texture2D(tDepth,u).r)*min(texture2D(tScene,u).rgb,vec3(2.5))*exp(-r*r*14.)*w;}n+=w;w*=.955;u+=st;}
+gl_FragColor=vec4(a/n,1.);}`;
+const MIX=`varying vec2 vUv;uniform sampler2D tScene,tAo,tFog,tDepth,tRays;uniform vec2 hp;uniform float useAo,useFog,useSky,rays;uniform mat4 invP,camW;uniform vec3 skyDir,skySun,skyFar,skyTau;${SCATTER}
 void main(){vec4 c=texture2D(tScene,vUv);float d=texture2D(tDepth,vUv).r;
 if(useAo>0.){float a=0.;for(int x=0;x<4;x++)for(int y=0;y<4;y++)a+=texture2D(tAo,vUv+(vec2(float(x),float(y))-1.5)*hp).r;a/=16.;float l=dot(c.rgb,vec3(.2126,.7152,.0722));c.rgb*=mix(mix(vec3(a),pow(vec3(a),vec3(.82,1.,1.08)),.5),vec3(1.),smoothstep(.6,3.,l)*.8);}
+if(useSky>0.&&d<.9999){vec4 p=invP*vec4(vec3(vUv,d)*2.-1.,1.);vec3 v=p.xyz/p.w;vec3 t=skyTau*length(v)/${AIR_SCALE}.;c.rgb=c.rgb*exp(-t)+inscatter(skyFar,t,skySun,dot(normalize(mat3(camW)*v),skyDir))*useSky;}
+if(rays>0.){vec3 g=vec3(0.);for(int x=0;x<2;x++)for(int y=0;y<2;y++)g+=texture2D(tRays,vUv+(vec2(float(x),float(y))-.5)*hp*1.6).rgb;// The lit air is in front of what is far, not of the weapon in hand.
+vec4 p=invP*vec4(vec3(vUv,d)*2.-1.,1.);c.rgb+=g*.25*rays*(.12+.88*smoothstep(1.,30.,length(p.xyz/p.w)));}
 if(useFog>0.){vec4 f=vec4(0.);for(int x=0;x<2;x++)for(int y=0;y<2;y++)f+=texture2D(tFog,vUv+(vec2(float(x),float(y))-.5)*hp*1.6);f*=.25;c.rgb=c.rgb*f.a+f.rgb;}
 gl_FragColor=vec4(c.rgb,1.);}`;
 const DOWN=`varying vec2 vUv;uniform sampler2D tSrc;uniform vec2 px;uniform float first;vec3 s(vec2 o){vec3 c=texture2D(tSrc,vUv+o*px).rgb;if(first>0.){float l=max(c.r,max(c.g,c.b));c*=smoothstep(.85,1.7,l);c=min(c,vec3(9.))/(1.+max(c.r,max(c.g,c.b))*.05);}return c;}
@@ -45,13 +55,13 @@ export function createImageChain(T,renderer,{ao=true,fog=true,bloom=true,samples
  const u=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{value:v}])),pass=(fs,un,extra={})=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:u(un),depthTest:false,depthWrite:false,toneMapped:false,...extra});
  const M4=()=>new T.Matrix4(),V=()=>new T.Vector3(),black=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);black.needsUpdate=true;
  const mAo=pass(AO,{tDepth:null,invP:M4(),px:new T.Vector2(),scale:1}),mFog=pass(FOG,{tDepth:null,invP:M4(),px:new T.Vector2(),camW:M4(),eye:V(),fogCol:new T.Color(),density:.03,floorY:0,time:0,maxD:40,lp:Array.from({length:8},V),lc:Array.from({length:8},()=>new T.Color(0)),tp:V(),td:V(),tc:new T.Color(0),tcone:new T.Vector2(.8,.95),tMap:black,tMat:M4(),tShadow:0,sd:V(),sc:new T.Color(0),sMap:black,sMat:M4(),sShadow:0},{defines:{STEPS:steps}});
- const mMix=pass(MIX,{tScene:null,tAo:black,tFog:black,tDepth:null,hp:new T.Vector2(),useAo:0,useFog:0}),mDown=pass(DOWN,{tSrc:null,px:new T.Vector2(),first:0}),mUp=pass(UP,{tSrc:null,tAdd:null,px:new T.Vector2(),k:1}),mOut=pass(OUT,{tScene:null,tBloom:black,bloom:0,exposure:1,time:0,hurt:0,px:new T.Vector2()});
+ const mMix=pass(MIX,{tScene:null,tAo:black,tFog:black,tDepth:null,hp:new T.Vector2(),useAo:0,useFog:0,useSky:0,rays:0,tRays:black,invP:M4(),camW:M4(),skyDir:V(),skySun:new T.Color(0),skyFar:new T.Color(0),skyTau:V()}),mRays=pass(RAYS,{tScene:null,tDepth:null,at:new T.Vector2(),aspect:1,time:0}),sunAt=V(),ahead=V(),mDown=pass(DOWN,{tSrc:null,px:new T.Vector2(),first:0}),mUp=pass(UP,{tSrc:null,tAdd:null,px:new T.Vector2(),k:1}),mOut=pass(OUT,{tScene:null,tBloom:black,bloom:0,exposure:1,time:0,hurt:0,px:new T.Vector2()});
  const rt=(o={})=>new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,depthBuffer:false,...o});
- const main=rt({depthBuffer:true,samples});main.depthTexture=new T.DepthTexture(2,2,T.UnsignedIntType);const tAo=rt({type:T.UnsignedByteType}),tFog=rt(),tMix=rt(),down=Array.from({length:5},()=>rt()),up=Array.from({length:4},()=>rt());
+ const main=rt({depthBuffer:true,samples});main.depthTexture=new T.DepthTexture(2,2,T.UnsignedIntType);const tAo=rt({type:T.UnsignedByteType}),tFog=rt(),tRays=rt(),tMix=rt(),down=Array.from({length:5},()=>rt()),up=Array.from({length:4},()=>rt());
  let W=2,H=2;const go=(m,t)=>{tri.material=m;renderer.setRenderTarget(t);renderer.render(sc,cam);};
  return {
   target:main,
-  setSize(w,h){w=Math.max(2,Math.floor(w));h=Math.max(2,Math.floor(h));if(w===W&&h===H)return;W=w;H=h;main.setSize(w,h);tMix.setSize(w,h);const a=w>>1,b=h>>1;tAo.setSize(a,b);tFog.setSize(a,b);down.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));up.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));},
+  setSize(w,h){w=Math.max(2,Math.floor(w));h=Math.max(2,Math.floor(h));if(w===W&&h===H)return;W=w;H=h;main.setSize(w,h);tMix.setSize(w,h);const a=w>>1,b=h>>1;tAo.setSize(a,b);tFog.setSize(a,b);tRays.setSize(a,b);down.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));up.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));},
   // air: {colour, density, floorY, maxD, lights:[PointLight], torch, sun, sunPower}
   render(scene,camera,{exposure=1,time=0,air=null}={}){
    const old=renderer.toneMapping;renderer.toneMapping=T.NoToneMapping;renderer.setRenderTarget(main);renderer.clear();renderer.render(scene,camera);const auto=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
@@ -62,10 +72,14 @@ export function createImageChain(T,renderer,{ao=true,fog=true,bloom=true,samples
     for(let i=0;i<8;i++){const l=air.lights[i];if(l){q.lp.value[i].copy(l.position);q.lc.value[i].copy(l.color).multiplyScalar(l.intensity*.055);}else q.lc.value[i].setRGB(0,0,0);}
     const t=air.torch;if(t&&t.intensity>0){q.tp.value.copy(t.position);q.td.value.copy(t.target.position).sub(t.position).normalize();q.tc.value.copy(t.color).multiplyScalar(t.intensity*.011);q.tcone.value.set(Math.cos(t.angle),Math.cos(t.angle*(1-t.penumbra)));const on=t.castShadow&&t.shadow.map;q.tShadow.value=on?1:0;if(on){q.tMap.value=t.shadow.map.texture;q.tMat.value.copy(t.shadow.matrix);}}else q.tc.value.setRGB(0,0,0);
     const s=air.sun;if(s){q.sd.value.copy(s.position).sub(s.target.position).normalize();q.sc.value.copy(s.color).multiplyScalar(s.intensity*(air.sunPower??.5));const on=s.castShadow&&s.shadow.map;q.sShadow.value=on?1:0;if(on){q.sMap.value=s.shadow.map.texture;q.sMat.value.copy(s.shadow.matrix);}}else q.sc.value.setRGB(0,0,0);go(mFog,tFog);}
-   if(ao||f){const q=mMix.uniforms;q.tScene.value=src;q.tDepth.value=d;q.tAo.value=ao?tAo.texture:black;q.tFog.value=f?tFog.texture:black;q.useAo.value=ao?1:0;q.useFog.value=f?1:0;q.hp.value.set(2/W,2/H);go(mMix,tMix);src=tMix.texture;}
+   // Sun shafts fade out before the sun leaves the frame, so nothing pops.
+   const sky=fog&&air?.sky?.open?air.sky:null;let shafts=0;
+   if(sky){camera.getWorldDirection(ahead);const face=ahead.dot(sky.dir);if(face>.05){sunAt.setFromMatrixPosition(camera.matrixWorld).addScaledVector(sky.dir,300).project(camera);const x=sunAt.x*.5+.5,y=sunAt.y*.5+.5,off=Math.max(0,-x,x-1,-y,y-1);shafts=Math.max(0,1-off/.35)*Math.min(1,(face-.05)*4)*sky.power*.55;
+     if(shafts>.01){const q=mRays.uniforms;q.tScene.value=main.texture;q.tDepth.value=d;q.at.value.set(x,y);q.aspect.value=W/H;q.time.value=time;go(mRays,tRays);}else shafts=0;}}
+   if(ao||f||sky){const q=mMix.uniforms;q.useSky.value=sky?1:0;q.rays.value=shafts;q.tRays.value=shafts?tRays.texture:black;if(sky){q.invP.value.copy(camera.projectionMatrixInverse);q.camW.value.copy(camera.matrixWorld);q.skyDir.value.copy(sky.dir);q.skySun.value.copy(sky.colour).multiplyScalar(sky.power);q.skyFar.value.copy(sky.far);q.skyTau.value.copy(sky.tau);}q.tScene.value=src;q.tDepth.value=d;q.tAo.value=ao?tAo.texture:black;q.tFog.value=f?tFog.texture:black;q.useAo.value=ao?1:0;q.useFog.value=f?1:0;q.hp.value.set(2/W,2/H);go(mMix,tMix);src=tMix.texture;}
    if(bloom){let s=src,w=W,h=H;down.forEach((t,i)=>{const q=mDown.uniforms;q.tSrc.value=s;q.px.value.set(1/w,1/h);q.first.value=i?0:1;go(mDown,t);s=t.texture;w=t.width;h=t.height;});for(let i=3;i>=0;i--){const q=mUp.uniforms;q.tSrc.value=i===3?down[4].texture:up[i+1].texture;q.tAdd.value=down[i].texture;q.px.value.set(1/down[i+1].width,1/down[i+1].height);q.k.value=1.05;go(mUp,up[i]);}}
    const q=mOut.uniforms;q.tScene.value=src;q.tBloom.value=bloom?up[0].texture:black;q.bloom.value=bloom?.16:0;q.exposure.value=exposure;q.time.value=time;go(mOut,null);renderer.toneMapping=old;renderer.shadowMap.autoUpdate=auto;
   },
-  dispose(){for(const t of [main,tAo,tFog,tMix,...down,...up])t.dispose();main.depthTexture.dispose();for(const m of [mAo,mFog,mMix,mDown,mUp,mOut])m.dispose();tri.geometry.dispose();black.dispose();}
+  dispose(){for(const t of [main,tAo,tFog,tRays,tMix,...down,...up])t.dispose();main.depthTexture.dispose();for(const m of [mAo,mFog,mRays,mMix,mDown,mUp,mOut])m.dispose();tri.geometry.dispose();black.dispose();}
  };
 }

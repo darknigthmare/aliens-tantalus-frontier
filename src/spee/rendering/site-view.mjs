@@ -4,6 +4,7 @@ import {propSize,rng,CELL} from '../game/site.mjs';
 import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehugger,animateFacehugger,buildWeapon} from './figures.mjs';
 import {machineReady,buildMany} from './machine-models.mjs';
 import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
+import {opticalDepth,SCATTER} from './atmosphere.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -142,16 +143,18 @@ const rocks=[];function rockGeo(T,i){if(!rocks[i]){const g=new T.SphereGeometry(
  // Fracture planes first, weathering after.
  for(const [a,b,c,d] of w){const q=x*a+y*b+z*c;if(q*s>d)s=d/q;}for(const [a,b,c,q] of k)s+=.03*Math.sin(x*a+y*b+z*c+q)+.012*Math.sin(x*a*4+z*c*4+y*b*3+q);p.setXYZ(n,x*s,y*s*.85,z*s);u.setXY(n,u.getX(n)*3,u.getY(n)*2);}g.computeVertexNormals();rocks[i]=g;}return rocks[i];}
 
+// Same bearing for the painted sun, the light that casts shadows and the glow in the air.
+const SUN=[-36,38,48];
 function buildSky(T,s,seed){
- const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color(s.top)},low:{value:new T.Color(s.low)},sun:{value:new T.Color(s.sun)},dir:{value:new T.Vector3(-.45,.42,.6).normalize()},stars:{value:s.stars},time:{value:0},cover:{value:s.stars>=1?.0:.62}},
+ const top=new T.Color(s.top),low=new T.Color(s.low),tau=new T.Vector3(...opticalDepth(top.toArray(),low.toArray())),m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color(s.top)},low:{value:new T.Color(s.low)},sun:{value:new T.Color(s.sun)},dir:{value:new T.Vector3(...SUN).normalize()},tau:{value:tau},stars:{value:s.stars},time:{value:0},cover:{value:s.stars>=1?.0:.62}},
   vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 d;uniform vec3 top,low,sun,dir;uniform float stars,time,cover;
+  fragmentShader:`varying vec3 d;uniform vec3 top,low,sun,dir,tau;uniform float stars,time,cover;${SCATTER}
   float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
   float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-  void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(low,top,pow(smoothstep(0.,.62,y),.7));float s=max(dot(v,dir),0.);
+  void main(){vec3 v=normalize(d);float y=max(v.y,0.);float mu=dot(v,dir),s=max(mu,0.);vec3 c=inscatter(low,tau*airMass(y),sun,mu);
    vec2 q=v.xz/(y+.16);float k=fbm(q*1.3+time*.008),k2=fbm(q*1.3+dir.xz*.35+time*.008);float cl=smoothstep(.42,.78,k)*cover*smoothstep(0.,.14,y);vec3 cc=mix(low*.75,mix(low,sun,.55)*1.25,clamp(.5+(k2-k)*2.4,0.,1.));c=mix(c,cc,cl);
-   c+=sun*(smoothstep(.99986,.99994,s)*${(s.disc??4).toFixed(1)}+pow(s,700.)*.35+pow(s,18.)*.09)*(1.-cl);vec3 g=floor(v*190.);float st=step(.9972,h(g))*stars*smoothstep(.02,.3,y)*(1.-cl);c+=vec3(st)*(.4+.6*h(g+3.));gl_FragColor=vec4(c,1.);
+   c+=sun*(smoothstep(.99986,.99994,s)*${(s.disc??4).toFixed(1)}+pow(s,700.)*.35)*(1.-cl);vec3 g=floor(v*190.);float st=step(.9972,h(g))*stars*smoothstep(.02,.3,y)*(1.-cl);c+=vec3(st)*(.4+.6*h(g+3.));gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`});
@@ -286,7 +289,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  let time=0;const sm=new T.Matrix4(),sp=new T.Matrix4();
  return {root,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
   // Air for the volumetric pass.
-  air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(site.env==='vesta6'?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0},
+  air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(site.env==='vesta6'?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
+  rainy:Boolean(S.rain)&&!site.underwater,
   reflect(camera,hidden=[]){
    if(!mirror)return;camera.updateMatrixWorld();mcam.projectionMatrix.copy(camera.projectionMatrix);mcam.far=camera.far;vt.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(vd);mcam.position.set(vt.x,-vt.y,vt.z);mcam.up.set(0,1,0).applyQuaternion(camera.getWorldQuaternion(new T.Quaternion()));mcam.up.y*=-1;mcam.lookAt(vt.x+vd.x,-(vt.y+vd.y),vt.z+vd.z);mcam.updateMatrixWorld();mcam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
    mm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
@@ -301,7 +305,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    const near=site.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);
    pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x,q.l.y-.35,q.l.z);const f=q.l.flicker?(Math.sin(time*23+i)+Math.sin(time*7.3+q.l.x)>.35?1:.12):1,fade=Math.max(0,1-Math.sqrt(q.d)/34);p.intensity=(q.l.outdoor?26:site.env==='vesta6'?34:21)*f*fade*(dark?.05:1)*(height>4?1.7:1);p.color.set(alarm>0&&i%2?0xff3b22:pal.lamp);});
    if(skyMesh){skyMesh.position.set(eye.x,0,eye.z);skyMesh.material.uniforms.time.value=time;}
-   if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x-36,38,eye.z+48);}
+   if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x+SUN[0],SUN[1],eye.z+SUN[2]);}
+   if(this.air.sky&&site.indoor)this.air.sky.open=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
    if(weather){const inside=site.indoor&&!site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2);weather.visible=!inside;const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
   },
   dispose(){scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}

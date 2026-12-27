@@ -2754,6 +2754,10 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "tools/spee-assets/models/nostromo_muthur.glb",
   "tools/spee-assets/models/nostromo_seat.glb",
   "tools/spee-assets/models/nostromo_wall_ribbed.glb",
+  "docs/spee/SPEE_USCM_V200_LUMIERE_ATMOSPHERE.md",
+  "scripts/verify-spee-light-v200.mjs",
+  "src/spee/rendering/atmosphere.mjs",
+  "src/spee/rendering/spray.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
