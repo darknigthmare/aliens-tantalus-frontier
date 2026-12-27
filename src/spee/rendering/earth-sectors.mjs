@@ -1,6 +1,6 @@
 // V225 — What keeps a whole city light: one skin for every wall, roof and kerb, instances shared by distance, simplified machines.
 //  createSkin(T,{size,lit,glow})     one pair of layered textures and one shader for all fixed geometry; skin.sheet() collects faces by surface key
-//                                    ('wall:stone', 'front:shop', 'roof:tile', 'paving', 'plain', 'metal'), skin.pack(sheet) makes its geometry
+//                                    ('wall:stone', 'front:shop', 'roof:tile', 'paving', 'plain', 'metal'), skin.packSteps(sheet) makes its geometry
 //  createPools(T,root)               pools.add(name,{levels:[{to,parts:[{geo,mat,cast}],cap}]}); pools.put(name,key,matrices) / pools.clear(key)
 //                                    every instance is drawn by the first level whose distance `to` it stands within, and not at all past the last
 //  poses(list)                       [[x,y,z,yaw,sx,sy,sz]] to matrices
@@ -66,8 +66,8 @@ diffuseColor.rgb*=mix(1.,(.68+.56*big)*(1.-.42*run),k*(1.-gl*.6));diffuseColor.r
  return {layer,material,textures:[tA,tB],
   // Everything of one sector goes into one sheet; into(key) gives the pen for one surface of it.
   sheet(){const s=new Sheet();s.l=[];const pens=new Map();return {s,into(k){let p=pens.get(k);if(!p){p=Object.create(s);p.layer=layer(k);pens.set(k,p);}return p;}};},
-  pack(s){if(!s.i.length)return null;const n=s.p.length/3,g=new T.BufferGeometry(),N=new Int8Array(n*4),C=new Uint8Array(n*4);for(let i=0;i<n;i++){for(let k=0;k<3;k++){N[i*4+k]=Math.round(Math.max(-1,Math.min(1,s.n[i*3+k]))*127);C[i*4+k]=Math.round(Math.sqrt(Math.min(1,Math.max(0,s.c[i*3+k])/LIGHT))*255);}C[i*4+3]=s.l[i];}
-   g.setAttribute('position',new T.BufferAttribute(new Float32Array(s.p),3));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('uvs',new T.BufferAttribute(new Float32Array(s.u),2));g.setAttribute('tint',new T.BufferAttribute(C,4,true));g.setIndex(new T.BufferAttribute(n>65535?new Uint32Array(s.i):new Uint16Array(s.i),1));g.computeBoundingSphere();return g;},
+  *packSteps(s){if(!s.i.length)return null;const n=s.p.length/3,g=new T.BufferGeometry(),N=new Int8Array(n*4),C=new Uint8Array(n*4);for(let i=0;i<n;i++){if(i%9000===8999)yield;for(let k=0;k<3;k++){N[i*4+k]=Math.round(Math.max(-1,Math.min(1,s.n[i*3+k]))*127);C[i*4+k]=Math.round(Math.sqrt(Math.min(1,Math.max(0,s.c[i*3+k])/LIGHT))*255);}C[i*4+3]=s.l[i];}
+   yield;g.setAttribute('position',new T.BufferAttribute(new Float32Array(s.p),3));yield;g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('uvs',new T.BufferAttribute(new Float32Array(s.u),2));g.setAttribute('tint',new T.BufferAttribute(C,4,true));g.setIndex(new T.BufferAttribute(n>65535?new Uint32Array(s.i):new Uint16Array(s.i),1));yield;g.computeBoundingSphere();return g;},
   dispose(){tA.dispose();tB.dispose();}};
 }
 

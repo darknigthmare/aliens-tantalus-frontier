@@ -107,7 +107,7 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
  const zone={ok:true,version:0,name,bloc:BLOCS[bloc]?bloc:null,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,lat,lon,altitude:alt,region,urban:0,spot,seaY,raw,jobs:createJobs(),tiles,ground,land,far:(x,z)=>read(raw.far,x,z),rough:(x,z)=>read(raw.relief,x,z),hasFar:raw.wide,water,roads,rails,squares,covers,buildings,trees,lamps,parked,posts,piers,brooks,moved,centuries,century:null,hold,wetAt,blocked,onRoad,streetAt,coverAt,urbanAt,homeIx,
   roadsNear:(x,z,d)=>[...roadIx.near(x,z,d)],buildingsNear:(x,z,d)=>[...homeIx.near(x,z,d)],coversNear:(x,z,d)=>[...coverIx.near(x,z,d)],watersNear:(x,z,d)=>[...waterIx.near(x,z,d)],
   ready:(x,z)=>tiles.some(b=>inBox(b,x,z)),covered:b=>{for(const x of [b.x0,b.x1])for(const z of [b.z0,b.z1])if(!tiles.some(t=>x>=t.x0-1&&x<=t.x1+1&&z>=t.z0-1&&z<=t.z1+1))return false;return true;},
-  boxOfTile:at=>{const b=tileBox(at,projection);return {x0:spot.x-b.x1,x1:spot.x-b.x0,z0:spot.y-b.y1,z1:spot.y-b.y0};},take,drop,dress,dressSteps,undress,woodSteps};
+  boxOfTile:at=>{const b=tileBox(at,projection);return {x0:spot.x-b.x1,x1:spot.x-b.x0,z0:spot.y-b.y1,z1:spot.y-b.y0};},take,drop,dropSteps,dress,dressSteps,undress,woodSteps};
  // One more tile of the map, in steps; nothing of it shows before the last one.
  // Water first, for one tile or several at once: the relief next to it depends on it.
  const flooded=new Map();
@@ -125,7 +125,9 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
  // Where a building stands on the ground, and how high that takes it.
  const seat=b=>{const hs=b.rings[0].map(([x,z])=>land(x,z));b.y0=Math.min(...hs)-.4;b.yb=hs.reduce((a,c)=>a+c,0)/hs.length;b.y1=Math.max(b.yb+b.h,Math.max(...hs)+.8);b.floor=b.low>0?b.yb+b.low:b.y0;};
  function* take(key,box,layers){
-  if(tiles.some(t=>t.key===key))return;if(!flooded.has(key))yield* flood([{key,box,layers}]);const mine=key,batch={water:flooded.get(key),roads:[],rails:[],squares:[],covers:[],buildings:[],piers:[],brooks:[]},uses=[],names=[];flooded.delete(key);let work=0;const due=c=>(work+=c)>LOAD?(work=0,true):false,edge=([x,z])=>Math.min(Math.abs(x-box.x0),Math.abs(x-box.x1),Math.abs(z-box.z0),Math.abs(z-box.z1))<.4;
+  if(tiles.some(t=>t.key===key))return;if(!flooded.has(key))yield* flood([{key,box,layers}]);
+  for(let j=Math.floor(box.z0/SECTOR);j*SECTOR<box.z1;j++)for(let i=Math.floor(box.x0/SECTOR);i*SECTOR<box.x1;i++){ground.chunk(i,j);yield;}
+ const mine=key,batch={water:flooded.get(key),roads:[],rails:[],squares:[],covers:[],buildings:[],piers:[],brooks:[]},uses=[],names=[];flooded.delete(key);let work=0;const due=c=>(work+=c)>LOAD?(work=0,true):false,edge=([x,z])=>Math.min(Math.abs(x-box.x0),Math.abs(x-box.x1),Math.abs(z-box.z0),Math.abs(z-box.z1))<.4;
   for(const p of batch.water){waterIx.add(p);water.push(p);if(due(10))yield;}settled=new Map();yield;
   // Streets. A bridge sliced by the border is put back together with its other half.
   const spent=new Set();
@@ -157,7 +159,11 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
   batch.covers.sort((a,b)=>b.size-a.size);for(const k of ['roads','rails','squares','covers','buildings','piers','brooks'])for(const o of batch[k])held[k].push(o);density=new Map();if(zone.century)skyline(key,list,urban);tiles.push({key,...box,uses,names});zone.version++;
  }
  const sift=(a,keep)=>{let n=0;for(const o of a)if(keep(o))a[n++]=o;a.length=n;};
- function drop(key){const i=tiles.findIndex(t=>t.key===key);if(i<0)return;const [t]=tiles.splice(i,1),mine=o=>o.t===key;for(const [ix,a] of [[waterIx,water],[homeIx,buildings],[roadIx,roads],[coverIx,covers],[useIx,t.uses],[nameIx,t.names]])for(const o of a)if(mine(o))ix.remove(o);for(const a of [roads,rails,piers,brooks])for(const o of a)if(mine(o))o.gone=true;for(const a of [...Object.values(held),salts,tides])sift(a,o=>!mine(o));centuries.delete(key);for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
+ // Leaving: the plan of the tile is gone at once, its things are taken out a few at a time.
+ function* dropSteps(key){const i=tiles.findIndex(t=>t.key===key);if(i<0)return;const [t]=tiles.splice(i,1),mine=o=>o.t===key;let work=0;density=new Map();
+  for(const [ix,a] of [[waterIx,water],[homeIx,buildings],[roadIx,roads],[coverIx,covers],[useIx,t.uses],[nameIx,t.names]])for(const o of a.filter(mine)){ix.remove(o);if((work+=(o.pts?.length??4))>400){work=0;yield;}}
+  for(const a of [roads,rails,piers,brooks])for(const o of a)if(mine(o))o.gone=true;for(const a of [...Object.values(held),salts,tides])sift(a,o=>!mine(o));centuries.delete(key);for(const r of loose)if(mine(r))loose.delete(r);settled=new Map();density=new Map();ground.forget(t);zone.version++;}
+ function drop(key){const g=dropSteps(key);while(!g.next().done);}
  // Trees and lamps: the tiles do not carry them one by one. Each sector is always planted the same way, whoever walks in first.
  const dressed=new Map(),free=(x,z,r)=>!blocked(x,z,r)&&!wetAt(x,z)&&Math.hypot(x,z)>15,tree=(x,z,conifer,wild)=>{const k=luckAt(x,z,5),poor=.5+.5*Math.sin(x*.011+lat*9)*Math.cos(z*.013+lon*7);return {x,z,y:land(x,z),yaw:k*6.28,scale:(conifer?.7:.62)+luckAt(x,z,6)*.6,kind:!wild&&k<.16+poor*.34?'dead':conifer?'conifer':'leaf'};};
  // `thin` keeps two trees in five: enough for a wood seen from afar.

@@ -28,7 +28,7 @@ export function createEarthStream(zone,{loader=zone.raw.loader,reach=REACH,leave
   const list=[...want.values()].map(t=>{const b=zone.boxOfTile(t);return {t,d:Math.hypot(Math.max(b.x0-px,px-b.x1,0),Math.max(b.z0-pz,pz-b.z1,0))+.3*Math.hypot((b.x0+b.x1)/2-ax,(b.z0+b.z1)/2-az)};}).sort((a,b)=>a.d-b.d);
   for(const {t} of list){if(busy>=parallel)break;const s=state.get('m'+t);if(!s||s.phase==='failed'&&s.again<clock){const tries=s?.tries;pull('map',t);state.get('m'+t).tries=tries;}}
   if(zone.hasFar)for(const t of around(px,pz,21000,FAR_ZOOM)){if(busy>=parallel)break;const s=state.get('w'+t);if(!s||s.phase==='failed'&&s.again<clock)pull('wide',t);}
-  for(const t of [...zone.tiles])if(Math.max(t.x0-px,px-t.x1,t.z0-pz,pz-t.z1)>leave){zone.drop(t.key);raw.fine.delete(t.key);state.delete('m'+t.key);stats.dropped++;}
+  for(const t of [...zone.tiles])if(Math.max(t.x0-px,px-t.x1,t.z0-pz,pz-t.z1)>leave){const s=state.get('m'+t.key);if(s)s.phase='leaving';jobs.add(zone.dropSteps(t.key),{key:'tile'+t.key,rank:2,then:()=>{raw.fine.delete(t.key);state.delete('m'+t.key);stats.dropped++;}});}
   for(const k of raw.broad.keys()){const n=2**FAR_ZOOM,[la,lo]=p.degrees(spot.x-px,spot.y-pz),[i,j]=k.split(',').map(Number),size=4.0075e7/n*Math.cos(la*Math.PI/180);if(Math.hypot(i+.5-column(lo,FAR_ZOOM),j+.5-row(la,FAR_ZOOM))*size>KEEP_WIDE){raw.broad.delete(k);state.delete('w'+k);}}
   zone.undress(px,pz,DRESSED);
  }

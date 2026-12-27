@@ -1,16 +1,17 @@
 // V225 — Shores. The open relief measures roofs and trees as if they were ground, so a flat harbour town stands metres too high and
 // each canal gets its own level. Waters joined to the sea share its level, and the built shore comes down to meet them.
 const QUAY=1.7,RISE=.11,REACH=140;
-function edge(ring,step,fn,v=null){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[j],b=ring[i];if(v&&(Math.max(a[0],b[0])<v[0]||Math.min(a[0],b[0])>v[2]||Math.max(a[1],b[1])<v[1]||Math.min(a[1],b[1])>v[3]))continue;const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)fn(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n);}}
+const edge=(ring,step,fn,v)=>side(ring,0,ring.length,step,fn,v);
+function side(ring,from,to,step,fn,v=null){for(let i=from;i<to;i++){const a=ring[(i||ring.length)-1],b=ring[i];if(v&&(Math.max(a[0],b[0])<v[0]||Math.min(a[0],b[0])>v[2]||Math.max(a[1],b[1])<v[1]||Math.min(a[1],b[1])>v[3]))continue;const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)fn(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n);}}
 export function settleShore({water,fields,seaY}){const joined=joinSea(water,seaY);for(const f of fields)lowerShore(f,joined,seaY);return joined.size;}
 // `reached` remembers the banks of the sea from one batch of waters to the next, by cell.
 export const joinSea=(water,seaY,reached)=>{const g=joinSteps(water,seaY,reached);for(;;){const r=g.next();if(r.done)return r.value;}};
 export function* joinSteps(water,seaY,reached=new Set()){
  const pools=water.filter(w=>w.kind!=='swimming_pool'),sea=pools.filter(w=>w.kind==='ocean'||w.level<=seaY+.01);if(!sea.length&&!reached.size)return new Set();
  // Which waters touch which, by the four-metre cells their banks cross.
- const cells=new Map(),C=4;for(const w of pools){w.cells=new Set();yield;for(const r of w.rings)edge(r,3,(x,z)=>w.cells.add(Math.floor(x/C)+','+Math.floor(z/C)));for(const k of w.cells)if(cells.has(k))cells.get(k).push(w);else cells.set(k,[w]);}
+ const cells=new Map(),C=4;for(const w of pools){w.cells=new Set();yield;const add=(x,z)=>w.cells.add(Math.floor(x/C)+','+Math.floor(z/C));for(const r of w.rings)for(let i=0;i<r.length;i+=90){side(r,i,Math.min(r.length,i+90),3,add);if(r.length>60)yield;}let n=0;for(const k of w.cells){if(cells.has(k))cells.get(k).push(w);else cells.set(k,[w]);if(++n%1500===0)yield;}}
  if(reached.size)for(const w of pools)if(!sea.includes(w)&&w.level-seaY<9&&[...w.cells].some(k=>reached.has(k)))sea.push(w);
- const joined=new Set(sea),todo=[...sea];while(todo.length){const w=todo.pop();yield;for(const k of w.cells){const [i,j]=k.split(',').map(Number);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)for(const o of cells.get((i+u)+','+(j+v))??[])if(!joined.has(o)&&o.level-seaY<9){joined.add(o);todo.push(o);}}}
+ const joined=new Set(sea),todo=[...sea];while(todo.length){const w=todo.pop();let n=0;for(const k of w.cells){if(n++%600===0)yield;const [i,j]=k.split(',').map(Number);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)for(const o of cells.get((i+u)+','+(j+v))??[])if(!joined.has(o)&&o.level-seaY<9){joined.add(o);todo.push(o);}}}
  for(const w of joined)for(const k of w.cells)reached.add(k);for(const w of pools)delete w.cells;for(const w of joined){w.level=seaY;w.flows=false;w.tidal=true;}return joined;}
 // Distance from that water to every point of the ground, then the ground is held under a gentle rise. Real cliffs keep their height.
 // A field is a square of heights: centred on the craft (`half`), or starting at `x0`,`z0`.

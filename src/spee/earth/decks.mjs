@@ -1,7 +1,7 @@
 // V225 — Bridges, ramps and piers: how high each deck runs, and what is underfoot on it.
 // The map gives the line, the kind and the stacking order of a bridge, never its height. Heights here come from what it must
 // clear (water, streets, tracks, lower decks), then from a slope a wheel or a foot can take.
-import {bounds,contains,grid} from './shapes.mjs';
+import {bounds,contains,grid,liveGrid} from './shapes.mjs';
 const GRADE={motorway:.06,trunk:.065,primary:.075,secondary:.08,tertiary:.09,minor:.11,service:.13,busway:.08,rail:.03,transit:.04},STEEP={rail:.05,transit:.06};
 export const onFoot=r=>!(r.kind in GRADE);
 const grade=r=>GRADE[r.kind]??.42,steep=r=>STEEP[r.kind]??(onFoot(r)?.6:.15),level=r=>r.level||(r.bridge?1:0),clear=o=>['rail','transit'].includes(o.kind)?5.8:onFoot(o)?2.9:4.9;
@@ -21,11 +21,11 @@ export function* raiseSteps(ways,{land,wetAt}){let work=0;const due=n=>(work+=n)
   // The wider the water, the taller the boats: a canal bridge clears two metres, a river bridge nine.
   const wet=r.pts.map(p=>wetAt(...p));r.floor=r.pts.map((p,i)=>{if(!wet[i])return land(...p)+.2;let a=i,b=i;while(a>0&&wet[a-1])a--;while(b<wet.length-1&&wet[b+1])b++;const bank=Math.min(a?r.at[i]-r.at[a]:1e9,b<wet.length-1?r.at[b]-r.at[i]:1e9),low=onFoot(r)?2.2:2.6;return wet[i].level+Math.min(9,low+(r.at[b]-r.at[a])*.032,low+bank*grade(r));});}
  // Which streets touch which bridge ends, and where those streets meet others.
- yield;const meets=new Map();for(const r of ways)if(!r.bridge)for(const p of r.pts){const k=key(p);meets.set(k,(meets.get(k)??0)+1);}
+ yield;const meets=new Map();for(const r of ways)if(!r.bridge){if(due(r.pts.length/9))yield;for(const p of r.pts){const k=key(p);meets.set(k,(meets.get(k)??0)+1);}}
  for(const r of ways)if(!r.bridge&&r.pts.length>1)for(const e of [0,1]){const n=nodes.get(key(e?r.pts.at(-1):r.pts[0]));if(n)n.ways.push({r,e});}
  // What passes under, found once.
  yield;
- const pieces=[];for(const r of ways)for(let i=1;i<r.pts.length;i++)pieces.push({r,i,a:r.pts[i-1],b:r.pts[i]});const ix=grid(pieces,q=>bounds([q.a,q.b]),30);yield;
+ const ix=liveGrid(q=>bounds([q.a,q.b]),30);for(const r of ways){if(due(r.pts.length/6))yield;for(let i=1;i<r.pts.length;i++)ix.add({r,i,a:r.pts[i-1],b:r.pts[i]});}yield;
  for(const r of spans){if(due(r.pts.length*2))yield;r.under=[];for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],B=bounds([a,b]);for(const q of ix.near((a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(B.x1-B.x0,B.y1-B.y0)/2+1)){if(q.r===r||level(q.r)>=level(r)||q.r.kind==='pier')continue;const c=cross(a,b,q.a,q.b);if(c)r.under.push({d:r.at[i-1]+(r.at[i]-r.at[i-1])*c[0],o:q.r,i:q.i,t:c[1],p:[a[0]+(b[0]-a[0])*c[0],a[1]+(b[1]-a[1])*c[0]]});}}}
  // A pavement mapped beside its roadway belongs to the same bridge: it takes the height of the roadway.
  yield;const beside=[],main=grid(spans.filter(r=>!onFoot(r)&&!['rail','transit'].includes(r.kind)).flatMap(r=>r.pts.slice(1).map((b,i)=>({r,i,a:r.pts[i],b}))),q=>bounds([q.a,q.b]),20);
@@ -65,9 +65,11 @@ export function layPiers(ways,squares,{land,wetAt,seaY=0}){
 // What is underfoot at a point: the highest deck not above `y`. `over` gives the lowest one above it, for heads.
 // One way gives one height: that of its nearest stretch, so nobody trips where two stretches overlap.
 export function createDecks(zone){
- let seen=-1,ix=null,flat=null;
- const index=()=>{seen=zone.version??0;const pieces=[];for(const r of [...zone.roads,...zone.rails])if(r.bridge&&r.ys)for(let i=1;i<r.pts.length;i++)pieces.push({r,a:r.pts[i-1],b:r.pts[i],ya:r.ys[i-1],yb:r.ys[i],w:r.w/2+.45});ix=pieces.length?grid(pieces,q=>{const b=bounds([q.a,q.b]);return {x0:b.x0-q.w,x1:b.x1+q.w,y0:b.y0-q.w,y1:b.y1+q.w};},16):null;flat=zone.piers?.length?grid(zone.piers,p=>p.box,40):null;};
- const each=(x,z,fn)=>{if(seen!==(zone.version??0))index();const hit=new Map();if(ix)for(const q of ix.at(x,z)){const dx=q.b[0]-q.a[0],dz=q.b[1]-q.a[1],L=dx*dx+dz*dz||1e-9,t=((x-q.a[0])*dx+(z-q.a[1])*dz)/L,c=Math.max(0,Math.min(1,t));const d=Math.hypot(x-q.a[0]-dx*c,z-q.a[1]-dz*c);if(d<=q.w&&d<(hit.get(q.r)?.d??1e9))hit.set(q.r,{d,y:q.ya+(q.yb-q.ya)*c});}for(const h of hit.values())fn(h.y);if(flat)for(const p of flat.at(x,z))if(x>=p.box.x0&&x<=p.box.x1&&z>=p.box.y0&&z<=p.box.y1&&contains(p.rings[0],x,z)&&!p.rings.slice(1).some(h=>contains(h,x,z)))fn(p.y);};
+ let seen=-1;const known=new Map(),boxed=q=>{const b=bounds([q.a,q.b]);return {x0:b.x0-q.w,x1:b.x1+q.w,y0:b.y0-q.w,y1:b.y1+q.w};},ix=liveGrid(boxed,16),flat=liveGrid(p=>p.box,40);
+ // Only what came or went since the last time is filed again.
+ const index=()=>{seen=zone.version??0;for(const [o,l] of known)if(o.gone){for(const q of l??[])ix.remove(q);if(!l)flat.remove(o);known.delete(o);}
+  for(const l of [zone.roads,zone.rails])for(const r of l)if(r.bridge&&r.ys&&!known.has(r)){const pieces=[];for(let i=1;i<r.pts.length;i++)pieces.push({r,a:r.pts[i-1],b:r.pts[i],ya:r.ys[i-1],yb:r.ys[i],w:r.w/2+.45});for(const q of pieces)ix.add(q);known.set(r,pieces);}for(const p of zone.piers??[])if(!known.has(p)){flat.add(p);known.set(p,null);}};
+ const each=(x,z,fn)=>{if(seen!==(zone.version??0))index();const hit=new Map();for(const q of ix.at(x,z)){const dx=q.b[0]-q.a[0],dz=q.b[1]-q.a[1],L=dx*dx+dz*dz||1e-9,t=((x-q.a[0])*dx+(z-q.a[1])*dz)/L,c=Math.max(0,Math.min(1,t));const d=Math.hypot(x-q.a[0]-dx*c,z-q.a[1]-dz*c);if(d<=q.w&&d<(hit.get(q.r)?.d??1e9))hit.set(q.r,{d,y:q.ya+(q.yb-q.ya)*c});}for(const h of hit.values())fn(h.y);for(const p of flat.at(x,z))if(x>=p.box.x0&&x<=p.box.x1&&z>=p.box.y0&&z<=p.box.y1&&contains(p.rings[0],x,z)&&!p.rings.slice(1).some(h=>contains(h,x,z)))fn(p.y);};
  const deckAt=(x,z,y=Infinity)=>{let best=null;each(x,z,h=>{if(h<=y&&(best===null||h>best))best=h;});return best;};
  deckAt.over=(x,z,y)=>{let best=null;each(x,z,h=>{if(h>y&&(best===null||h<best))best=h;});return best;};return deckAt;
 }
