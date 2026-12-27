@@ -1,4 +1,4 @@
-import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';
+import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, isXenoTrialsOperationContactV251, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';
 import { getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
 import { drawXenoTrialsExtractionV203 } from './xeno-trials-extraction-presentation-v203.js';
 import { drawXenoTrialsPurgeV204, getXenoTrialsPurgeTelemetryV204 } from './xeno-trials-purge-presentation-v204.js';
@@ -58,8 +58,8 @@ export function getXenoTrialsOperationHudV188(match) {
   let extractionWorkV203 = null;
   const purgeV204 = getXenoTrialsPurgeTelemetryV204(match, view, XENO_TRIALS_ARENA_V105);
   if (target && body) {
-    const contact = player.y === 0 && (target.guardZone ? Math.abs(player.x - target.x) <= target.radius
-      : body.left <= target.x + target.radius && body.right >= target.x - target.radius);
+    const contact = target.guardZone ? player.y === 0 && Math.abs(player.x - target.x) <= target.radius
+      : isXenoTrialsOperationContactV251(player, target);
     const label = contact ? target.label : target.x < body.center ? `← ${target.label}` : `${target.label} →`;
     if (view.kind === 'beacon') {
       const open = target.windowOpen;

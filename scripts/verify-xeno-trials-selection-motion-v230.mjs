@@ -20,7 +20,7 @@ function context() {
 }
 
 test('every selectable identity resolves its admitted art or actual atlas crop', () => {
-  assert.equal(roster.length, 202);
+  assert.equal(roster.length, 224);
   assert.equal(research.length, 15);
   for (const model of [...roster, ...research]) {
     for (const variant of model.variants.length ? model.variants : [null]) {

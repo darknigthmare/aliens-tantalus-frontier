@@ -10,6 +10,8 @@ import { clearXenoTrialsGroundRecoveryV211 } from './xeno-trials-defense-v211.js
 import { clearXenoTrialsParryV208, isXenoTrialsParryingV208 } from './xeno-trials-defense-v208.js';
 import { getXenoTrialsAssistProfileV233, getXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { XENO_TRIALS_ASSIST_COUNTERPLAY_V239 } from './xeno-trials-assist-counterplay-v239.js';
+import { hasXenoTrialsFlightV251, validXenoTrialsFlightV251, initializeXenoTrialsFlightV251,
+  getXenoTrialsFlightLimitsV251, confineXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 
 /** A MIRE exhibition rule, not a canonical ability or an additional fighter.
  * A reserve member enters once, performs its existing grounded light (or its
@@ -39,6 +41,8 @@ const actorOf = (match, side) => {
 const profileOf = (match, side, actor) => getXenoTrialsAssistProfileV233(match, side,
   actor ? getXenoTrialsFighterV96(actor.id) : null);
 const limitsOf = (match, side, actor) => ({ ...XENO_TRIALS_ASSISTS_V232, ...profileOf(match, side, actor) });
+const atRest = actor => actor.vy === 0 && (hasXenoTrialsFlightV251(actor)
+  ? validXenoTrialsFlightV251(actor, XENO_TRIALS_ARENA_V105) : actor.y === 0);
 const isExhibition = match => match?.config?.exhibitionV232?.mode === 'tag'
   && match.config.exhibitionV232.assists === true && Boolean(match.tagV232)
   && !match.config.activityV119 && !match.hordeV180 && !match.operationV188
@@ -105,11 +109,11 @@ export function getXenoTrialsAssistReadinessV232(match, side) {
   if (profile && !profile.eligible) return answer('profile-unavailable');
   if (state.deployment || team.transition || team.cooldown > 0) return answer('team-busy');
   if (state.cooldown > 0) return answer('cooldown');
-  if (owner.attack || owner.guard || owner.stun > 0 || owner.y !== 0 || owner.vy !== 0
+  if (owner.attack || owner.guard || owner.stun > 0 || !atRest(owner)
     || owner.movesetV207?.evade || owner.movesetV207?.low || owner.movementV210
     || owner.groundRecoveryV211 || isXenoTrialsParryingV208(match, owner)
     || match.grappleV153) return answer('busy');
-  if (reserve.stun > 0 || reserve.attack || reserve.y !== 0 || reserve.vy !== 0) return answer('reserve-busy');
+  if (reserve.stun > 0 || reserve.attack || !atRest(reserve)) return answer('reserve-busy');
   if (meter < limits.meterCost) return answer('meter');
   const attack = getXenoTrialsAttackV147(getXenoTrialsFighterV96(reserve.id), limits.attackKind, XENO_TRIALS_ATTACKS_V96[limits.attackKind]);
   if (!attack || reserve.stamina < attack.cost) return answer('stamina');
@@ -189,11 +193,14 @@ function start(match, side, native, duo = null) {
   const profile = duo?.profile || profileOf(match, side, actor), limits = { ...XENO_TRIALS_ASSISTS_V232,
     ...(duo?.profile || profileOf(match, side, actor)) };
   const arena = native?.arena || XENO_TRIALS_ARENA_V105;
-  const origin = clamp(owner.x - direction * limits.retreatDistance, arena.left, arena.right);
-  const destination = clamp(owner.x + direction * limits.entryAdvance, arena.left, arena.right);
-  const travel = clamp((destination - origin) * direction, 0, limits.maximumEntryTravel);
   const instanceId = `assist-${side}-${++match.assistsV232.serial}`;
-  clearPose(actor); actor.x = origin; actor.y = 0; actor.vy = 0; actor.facing = direction;
+  clearPose(actor); actor.x = clamp(owner.x - direction * limits.retreatDistance, arena.left, arena.right);
+  actor.y = 0; actor.vy = 0; actor.facing = direction;
+  initializeXenoTrialsFlightV251(actor, arena);
+  const flight = getXenoTrialsFlightLimitsV251(actor, arena), origin = actor.x;
+  const destination = clamp(owner.x + direction * limits.entryAdvance,
+    flight?.minimumX ?? arena.left, flight?.maximumX ?? arena.right);
+  const travel = clamp((destination - origin) * direction, 0, limits.maximumEntryTravel);
   const meterOwner = duo ? actor : owner;
   const meterBefore = getXenoTrialsSuperMeterV148(meterOwner);
   meterOwner.superMeterV148 = Math.round((meterBefore - limits.meterCost) * 100) / 100;
@@ -292,11 +299,13 @@ export function stepXenoTrialsAssistsV232(match, inputsBySide = {}, native = {})
         beginExit(match, side, deployment.attackId ? 'complete' : 'action-rejected', native);
     } else if (deployment.stage === 'exit') {
       if (actor.stun <= 0) actor.x = clamp(actor.x - deployment.direction * limits.exitDistance / limits.exitTicks, arena.left, arena.right);
+      confineXenoTrialsFlightV251(actor, arena);
       if (deployment.stageTicks >= limits.exitTicks) { finish(match, side, deployment.exitReason || 'complete', native); continue; }
     } else if (deployment.stage === 'parried-v239'
       && match.tick - deployment.counterplayV239.tick >= XENO_TRIALS_ASSIST_COUNTERPLAY_V239.recoveryTicks) {
       beginExit(match, side, 'parried', native);
     }
+    confineXenoTrialsFlightV251(actor, arena);
     if (deployment.ticks >= limits.maximumTicks) { finish(match, side, 'timeout', native); continue; }
     Object.assign(actor.assistV232, { stage: deployment.stage, stageTicks: deployment.stageTicks, ticks: deployment.ticks });
   }

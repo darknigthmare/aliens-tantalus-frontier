@@ -721,10 +721,13 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
       if (!session || !entry || index < 0) return null;
       const provisional = this.createBioforgeActorV87(entry);
       if (!provisional) return null;
+      const aerialReference = getEnemyUserCasteV87(provisional.profileId)?.visualRevision === 251 && provisional.locomotionV95 === 'flying';
       let placed = null;
       if (restored && physical) {
         if (physical.maxHealth !== provisional.maxHealth || !restoreBioforgeEnemyPhysicalV87(provisional, physical) || !isInsideBioforgeArenaV80(provisional, this.bioforgeLevelV80)) return null;
-        if (provisional.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(provisional, getUserPoseHabitatV95(this, provisional))) return null;
+        if ((provisional.locomotionV95 === 'aquatic' || aerialReference)
+          && !confineUserPoseToHabitatV95(provisional, getUserPoseHabitatV95(this, provisional))) return null;
+        if (aerialReference && [...this.walls, ...this.platforms].some(surface => overlap(provisional, surface))) return null;
         placed = provisional;
       } else {
         for (let offset = 0; offset < BIOFORGE_MAX_SPAWNS_V80; offset += 1) {
@@ -734,7 +737,8 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
           const support = this.platforms.find((surface) => surface.y === test.groundY && test.x + test.w / 2 >= surface.x && test.x + test.w / 2 <= surface.x + surface.w);
           if (!support || support.w < test.w) continue;
           test.x = Math.max(support.x, Math.min(support.x + support.w - test.w, test.x));
-          if (test.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(test, getUserPoseHabitatV95(this, test))) continue;
+          if ((test.locomotionV95 === 'aquatic' || aerialReference)
+            && !confineUserPoseToHabitatV95(test, getUserPoseHabitatV95(this, test))) continue;
           if (!isInsideBioforgeArenaV80(test, this.bioforgeLevelV80) || this.walls.some((wall) => overlap(test, wall))) continue;
           if (['flying', 'aquatic'].includes(test.locomotionV95) && this.platforms.some(surface => overlap(test, surface))) continue;
           // A legacy save has no physical snapshot. Preserve its valid authored
@@ -1434,24 +1438,30 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
       if (!ctx || this.bioforgePresentationActiveV126 === false) return;
       const scaleX = Number(this.canvas?.width || 1280) / BIOFORGE_VIEWPORT_V80.width;
       const scaleY = Number(this.canvas?.height || 720) / BIOFORGE_VIEWPORT_V80.height;
+      const view = this.getBioforgeCanvasViewV251?.();
+      const cameraX = view?.x ?? Number(this.camera?.x || 0);
       ctx.save();
       ctx.scale(scaleX, scaleY);
       ctx.clearRect(0, 0, BIOFORGE_VIEWPORT_V80.width, BIOFORGE_VIEWPORT_V80.height);
-      this.drawBioforgeBackdropV80(ctx);
       ctx.save();
-      ctx.translate(-Number(this.camera?.x || 0), 0);
+      ctx.scale(view?.zoom || 1, view?.zoom || 1);
+      ctx.translate(0, -Number(view?.y || 0));
+      this.drawBioforgeBackdropV80(ctx, view);
+      ctx.save();
+      ctx.translate(-cameraX, 0);
       this.drawBioforgeWorldV80(ctx, { includeActors: false });
       ctx.restore();
-      this.drawBioforgeForegroundV80(ctx);
+      this.drawBioforgeForegroundV80(ctx, view);
       ctx.save();
-      ctx.translate(-Number(this.camera?.x || 0), 0);
+      ctx.translate(-cameraX, 0);
       this.drawBioforgeActorsV80(ctx);
       this.drawBioforgePurgeV80(ctx);
       this.drawSceneWeaponCasingsV124?.(ctx);
       this.drawSceneWeaponLightsV124?.(ctx);
       ctx.restore();
+      ctx.restore();
       this.drawBioforgeHudV80(ctx);
-      if (this.bioforgeUserPoseIssueV87) {
+      if (this.bioforgeUserPoseIssueV87 && !view?.mobile) {
         ctx.fillStyle = 'rgba(4, 10, 12, .94)';
         ctx.fillRect(24, 96, 920, 38);
         ctx.fillStyle = '#f4d394';
@@ -1463,13 +1473,13 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
       ctx.restore();
     }
 
-    drawBioforgeBackdropV80(ctx) {
+    drawBioforgeBackdropV80(ctx, view) {
       const far = this.images?.get(assetImageKey('far'));
       if (imageReady(far)) {
         const height = BIOFORGE_VIEWPORT_V80.height;
         const width = Number(far.naturalWidth || far.width) * (height / Number(far.naturalHeight || far.height));
-        const offset = -((Number(this.camera?.x || 0) * 0.08) % width);
-        for (let x = offset - width; x < BIOFORGE_VIEWPORT_V80.width + width; x += width) ctx.drawImage(far, x, 0, width, height);
+        const offset = -(((view?.x ?? Number(this.camera?.x || 0)) * 0.08) % width);
+        for (let x = offset - width; x < (view?.width || BIOFORGE_VIEWPORT_V80.width) + width; x += width) ctx.drawImage(far, x, 0, width, height);
         return;
       }
       if (this.bioforgeTestModeV80) {

@@ -39,7 +39,7 @@ function finish(f, other = {}) {
 }
 
 test('opt-in tag exhibition only, with all 202 source identities and statistics preserved', () => {
-  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);
+  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 224);
   const before = JSON.stringify(XENO_TRIALS_FIGHTERS_V96);
   for (const config of [{}, { exhibitionV232: { mode: 'duel', assists: true } },
     { exhibitionV232: { mode: 'tag', assists: false,

@@ -15,6 +15,7 @@ import { XENO_TRIALS_RECONSTRUCTIONS_V113 } from './enemy-user-reconstructions-v
 import { XENO_TRIALS_AUTOMATONS_V116 } from './enemy-automaton-adaptations-v116.js';
 import { XENO_TRIALS_SOURCE_ADAPTATIONS_V118 } from './enemy-source-adaptations-v118.js';
 import { createXenoTrialsDriveImportsV123 } from './enemy-drive-imports-v123.js';
+import { XENO_TRIALS_REFERENCE_VARIANTS_V251 } from './enemy-reference-variants-v251.js';
 import { XENO_TRIALS_BOSS_STAGES_V179 } from './xeno-trials-boss-stages-v179.js';
 import { XENO_TRIALS_CORPORATE_STAGES_V190 } from './xeno-trials-stage-scenes-v190.js';
 import { XENO_TRIALS_FRANCHISE_STAGES_V192 } from './xeno-trials-franchise-stages-v192.js';
@@ -238,7 +239,18 @@ export const XENO_TRIALS_FIGHTERS_V96 = Object.freeze([
       // Explicit biology for these imports only; historical family values stay stable.
       family: art.biology });
   }),
-  ...XENO_TRIALS_RECRUITS_V230
+  ...XENO_TRIALS_RECRUITS_V230,
+  ...XENO_TRIALS_REFERENCE_VARIANTS_V251.map(entry => {
+    const art = getEnemyStaticPoseV95(entry.profileId), flying = art?.locomotion === 'flying';
+    if (!art || art.visualRevision !== 251 || art.reviewStatus !== 'reconstructed-static-adaptation'
+      || art.arenaEligible !== true || art.bioforgeEligible !== true
+      || !['ground', 'flying'].includes(art.locomotion) || art.groundContact !== !flying
+      || art.combatRole !== 'melee' || art.rangedBehavior !== 'melee' || art.acid !== 0
+      || art.automaticEncounter !== false || Boolean(entry.flightV251) !== flying)
+      throw new Error(`Unreviewed reference fighter: ${entry.profileId}`);
+    return Object.freeze({ ...fighter(entry.id, entry.profileId, entry.label, entry.role,
+      entry.hp, entry.speed, entry.power, entry.reach, entry.special), ...entry });
+  })
 ]);
 const FIGHTERS = new Map(XENO_TRIALS_FIGHTERS_V96.map(entry => [entry.id, entry]));
 export function getXenoTrialsFighterV96(id) { return FIGHTERS.get(id) || getXenoTrialsResearchFighterV210(id); }
@@ -281,7 +293,8 @@ export const XENO_TRIALS_FACTIONS_V96 = Object.freeze([
       ...XENO_TRIALS_AUTOMATONS_V116.map(entry => entry.id),
       ...XENO_TRIALS_SOURCE_ADAPTATIONS_V118.filter(entry => entry.factionId === 'rival-lab').map(entry => entry.id),
       ...XENO_TRIALS_DRIVE_IMPORTS_V123.filter(entry => entry.factionId === 'rival-lab').map(entry => entry.id),
-      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'rival-lab').map(entry => entry.id)]), projectOriginal: true }),
+      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'rival-lab').map(entry => entry.id),
+      ...XENO_TRIALS_REFERENCE_VARIANTS_V251.filter(entry => entry.factionId === 'rival-lab').map(entry => entry.id)]), projectOriginal: true }),
   Object.freeze({ id: 'hive', label: 'Ruche / simulation hostile', description: 'Modèle de pression de ruche ; aucun dressage canonique revendiqué.', doctrine: 'balanced', color: '#ed717d',
     roster: Object.freeze(['warrior', 'grid', 'predalien', 'queen', 'ravager', 'boiler', 'burster', 'gorilla', 'ultramorph', 'albino-ravager', 'albino-burster', 'armored-red', 'acid-lurker', 'acid-ravager',
       'user-carrier', 'user-warrior-red', 'user-trex-king', 'user-trex-queen', 'user-big-xeno', 'user-pale-spined', 'user-raised-crest', 'user-blue-violet-biped', 'user-red-horned', 'cryo-lurker', 'cryo-ravager', 'cryo-ripper-queen', 'cryo-pale-hunter', 'cryo-salvage-brute', 'cryo-caravan-stalker', 'armored-caravan-stalker', 'acid-queen', 'acid-k-series', 'acid-ripper-queen',
@@ -291,7 +304,8 @@ export const XENO_TRIALS_FACTIONS_V96 = Object.freeze([
       ...ADAPTATIONS_V112.filter(entry => entry.factionId === 'hive').map(entry => entry.id),
       ...ADAPTATIONS_V113.filter(entry => entry.factionId === 'hive').map(entry => entry.id),
       ...XENO_TRIALS_DRIVE_IMPORTS_V123.filter(entry => entry.factionId === 'hive').map(entry => entry.id),
-      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'hive').map(entry => entry.id)]), projectOriginal: true })
+      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'hive').map(entry => entry.id),
+      ...XENO_TRIALS_REFERENCE_VARIANTS_V251.filter(entry => entry.factionId === 'hive').map(entry => entry.id)]), projectOriginal: true })
 ]);
 export const XENO_TRIALS_STAGES_V96 = Object.freeze([
   Object.freeze({ id: 'containment-deck', label: 'Banc de confinement', background: '#101d24', accent: '#48aab1', floor: '#23343c', backdrop: XENO_TRIALS_STAGE_BACKDROPS_V205['containment-deck'] }),

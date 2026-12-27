@@ -55,7 +55,7 @@ test('V233 choices validate strictly and admit special only from each exact nati
   assert.equal(getXenoTrialsAssistProfilesV233({ ...getXenoTrialsFighterV96('warrior'), id: 'foreign', special: 'pulse' }).length, 0);
   assert.equal(getXenoTrialsAssistProfilesV233({ ...getXenoTrialsFighterV96('warrior'), special: 'pulse' }).some(option => option.id === 'special'), false);
   assert.equal(JSON.stringify(XENO_TRIALS_FIGHTERS_V96), before);
-  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);
+  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 224);
 });
 
 test('absent V233 opt-in retains the exact baseline 9ce0c411 V232 JSON snapshot', () => {

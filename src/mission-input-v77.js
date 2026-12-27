@@ -158,9 +158,11 @@ export function bindCombatPointerAimV83(canvas, engine, onStart) {
     const rect = canvas.getBoundingClientRect?.();
     if (!rect || !(rect.width > 0) || !(rect.height > 0)
       || !Number.isFinite(rect.left) || !Number.isFinite(rect.top)) { if (commit) clear(); return null; }
-    // The renderer scales a 1280x720 logical viewport, independent of backing-store DPR.
-    const worldX = (Number(engine.camera?.x) || 0) + (pointer.clientX - rect.left) / rect.width * 1280;
-    const worldY = (Number(engine.camera?.y) || 0) + (pointer.clientY - rect.top) / rect.height * 720;
+    // Scene framing may crop the native viewport; backing-store DPR never changes aiming.
+    const projected = engine.projectCombatPointerV251?.(pointer.clientX, pointer.clientY, rect);
+    const hasProjection = Number.isFinite(projected?.x) && Number.isFinite(projected?.y);
+    const worldX = hasProjection ? projected.x : (Number(engine.camera?.x) || 0) + (pointer.clientX - rect.left) / rect.width * 1280;
+    const worldY = hasProjection ? projected.y : (Number(engine.camera?.y) || 0) + (pointer.clientY - rect.top) / rect.height * 720;
     const vehicle = actor.inVehicle && engine.vehicle;
     const options = vehicle ? { barrelLength: 0, pivotX: vehicle.x + vehicle.w / 2, pivotY: vehicle.y + 28 } : { barrelLength: 0 };
     const shoulder = resolveCombatMuzzleV83(actor, { facing: actor.facing }, options);

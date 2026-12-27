@@ -15,7 +15,8 @@ import { createXenoTrialsVictoryClockV230, drawXenoTrialsPresentationMarksV230, 
   getXenoTrialsPresentationPlateLayoutV230, getXenoTrialsPresentationProfileV230,
   getXenoTrialsPresentationViewV230 } from '../src/xeno-trials-presentation-v230.js';
 
-const roster = [...new Map([...XENO_TRIALS_FIGHTERS_V96, ...XENO_TRIALS_RESEARCH_FIGHTERS_V210].map(fighter => [fighter.id, fighter])).values()];
+// V230 inventories its reviewed202 bodies; V251 references keep their generic fixed presentation.
+const roster = [...new Map([...XENO_TRIALS_FIGHTERS_V96.slice(0,202), ...XENO_TRIALS_RESEARCH_FIGHTERS_V210].map(fighter => [fighter.id, fighter])).values()];
 const appearances = roster.flatMap(fighter => (fighter.variants.length ? fighter.variants : [null]).map(variant => ({ id: fighter.id, variant })));
 const trial = options => createXenoTrialsMatchV96({ playerId: 'royal-guard', opponentId: 'razor-claws', introSeconds: 0,
   roundsToWin: 1, matchId: 'presentations-v230', ...options });
@@ -58,7 +59,7 @@ function timePoint(match, slot = 0) {
 }
 
 test('each admitted exact identity and costume enters and wins using its real source and the signed engine result', () => {
-  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);
+  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 224);
   assert.equal(roster.length, 204);
   assert.equal(appearances.length, 205);
   const sequenceIds = new Set(), bodyTracks = new Set();

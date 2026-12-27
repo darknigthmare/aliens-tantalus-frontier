@@ -1814,3 +1814,161 @@ recovery.push([CONTROL_ARCH_SUCCESSORS_20270102, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY CONTROL_ARCH_SUCCESSORS_20270102
+// BEGIN POST-PASSE-12 RECOVERY XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+import { XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227, {
+  "package.json": {
+    "f0b184f2ce8b9c1d7db34ce13137aef8557f973c3e5bf2ece37a7b25373775ba": [[0, 46011], "    \"test:trials:v250\": \"node --test scripts/verify-xeno-trials-painted-xeno-v250.mjs scripts/verify-xeno-trials-painted-synth-v250.mjs scripts/verify-xeno-trials-painted-humanoid-v250.mjs scripts/verify-xeno-trials-painted-retries-v250.mjs scripts/verify-xeno-trials-painted-atlas-v250.mjs scripts/verify-xeno-trials-runtime-v250.mjs scripts/verify-xeno-trials-ai-v250.mjs\"\n", [46970, 47079]]
+  },
+  "scripts/build-asset-filter.mjs": {
+    "4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb": [[133, 23604], [23837, 39586]]
+  },
+  "scripts/verify-audit-continuation-roster-v250.mjs": {
+    "4a11942b42cbd670bea059eb47bcbe7a4ecf4c33257a2cebc3b94caa3ba360c3": [[0, 549], "// link stripped (exact inverse edits, both digests checked). Every other\n// import stays live. The tests below tie the two views together: the live\n", [790, 1468], [2284, 2590], "assert.equal(sha(live), receipt.currentSha256, 'Unreviewed live roster bytes: ' + path);\n", [2766, 3225], [3374, 3553], [3681, 3776], "  { data: { dataUrl, query, historical, source: reviewed.toString('utf8') } });\n", [3897, 4085], [4190, 4762], "test('the live roster keeps the 189 reviewed fighters unchanged and appends only the 13 V230 recruits', () => {\n", [4905, 5008], "  assert.equal(after.length, 202);\n", [5043, 5202], "  assert.deepEqual(after.slice(189).map(f => f.id), XENO_TRIALS_RECRUITS_V230.map(f => f.id));\n", [5406, 5675]]
+  },
+  "scripts/verify-bioforge-admissions-v132.mjs": {
+    "c1cb005ae5b3e8fdedaa35837b818cd8cd7222a7e37bf9a344e1c52c230abb2e": [[0, 8634], "    admittedImports:192,totalSelectable:362,remainingCatalogue:402,newAnimatedAdmissions:38,canonExact:false,label:undefined});\n", [8762, 9918], "  assert.equal(model.coverageV132.totalSelectable,362);\n", [9974, 19351]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b": [[135, 122199], [122368, 149306], [149355, 149608]]
+  },
+  "scripts/verify-xeno-arbiter-protocols-v191.mjs": {
+    "385eae022b8d4d872180655bc0d8fcb5013144cfd9f49c602969ce21def9e017": [[0, 17154], "  assert.equal(fighters.length, 202);\n", [17192, 19196]]
+  },
+  "scripts/verify-xeno-trials-assist-counterplay-v239.mjs": {
+    "c6a8e26f4e2dd957e50608b57281701d7cfbb9c46371d2a763cacd57359f3e26": [[0, 10732], "  assert.equal(counterplay.canonExact, false); assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [10831, 14529]]
+  },
+  "scripts/verify-xeno-trials-assist-profiles-v233.mjs": {
+    "0d4d28c101d9f22461df2e052eb59afdbd4e000d9be9175dcf6ae5c68f330e5f": [[0, 4515], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [4569, 16160]]
+  },
+  "scripts/verify-xeno-trials-assists-v232.mjs": {
+    "de0d71a4b9f0ec5434240c678b95c9c238c5fd0bdf97e45a86ef73c3775d9dcf": [[0, 2662], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [2716, 15823]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v232.mjs": {
+    "b93d6c2ab00a04465ecdf5def2f05cfde304ead0d3d70f194e39291e51905616": [[0, 4043], "  assert.equal(fighters.length, 202);\n", [4081, 19624]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v233.mjs": {
+    "0efe773ad883e7ec74e23b79943610e3d7db7ec7b659de8e92a86da0da70bca0": [[0, 4249], "  assert.equal(fighters.length, 202);\n", [4287, 21623]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v234.mjs": {
+    "b159a0581b55e72a5f54ccf1f0a5df0fae30ccbd93fcbbd14e41cae3ce7670eb": [[0, 4266], "  assert.equal(fighters.length, 202);\n", [4304, 23151]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v235.mjs": {
+    "fb5d8195a9c7c2cdb7b84cf4995035d31372e78b3667f1d961fe33e0b8b7ba56": [[0, 4693], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4765, 22998]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v236.mjs": {
+    "54821afccfde1b87a9944b7f7a6aa4bfdcb13b6d88e3f0f8ff78aa4121200aa6": [[0, 4804], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4876, 24530]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v238.mjs": {
+    "b9826c0326f52a035061e24f63196f45de273c58afa3f65bcd8e4be62085f5c7": [[0, 3701], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [3773, 18428]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v244.mjs": {
+    "40a8b3832a28510bd90669b205bbcd715a211fb01dae14b545642161bf0b7e02": [[0, 5833], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [5905, 23857]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v245.mjs": {
+    "40e4e1885d7123188f2c5e4b64d47192acf24b55ae26be43d939ef66569b20fc": [[0, 6968], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [7040, 26783]]
+  },
+  "scripts/verify-xeno-trials-controls-v150.mjs": {
+    "d43e3f7544d88fb02fe063ded60ca1e9b3f8bf2e0b901ad13dfd08d0c44ef756": [[0, 12677], "  assert.equal(roster.length, 202);\n", [12713, 15638]]
+  },
+  "scripts/verify-xeno-trials-duo-v236.mjs": {
+    "7387aea62f9895f57f2a95296aacb1fd03443be3fb11c02d4542d77eae405c05": [[0, 3637], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [3691, 24968]]
+  },
+  "scripts/verify-xeno-trials-presentation-v230.mjs": {
+    "aec3161d790dd112b22d0aafcc45a6713bf3058410e9558c996dbec7301e99ff": [[0, 1354], "const roster = [...new Map([...XENO_TRIALS_FIGHTERS_V96, ...XENO_TRIALS_RESEARCH_FIGHTERS_V210].map(fighter => [fighter.id, fighter])).values()];\n", [1612, 3878], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [3932, 16504]]
+  },
+  "scripts/verify-xeno-trials-recruit-kits-v231.mjs": {
+    "43342b75d9f2b8e95c2d6b08c6c110b3c5ab5ea9bf2f048cf001caf67a94de37": [[0, 6694], "  assert.equal(roster.length, 202);\n  const resolved = roster.flatMap(fighter => [...signatures.map(kind => signature(fighter, kind)), superOne(fighter), superTwo(fighter)]);\n", [6970, 19112]]
+  },
+  "scripts/verify-xeno-trials-recruits-v230.mjs": {
+    "9811a0866e453454ad482a979b4d1cd6de17fda90c4379d1a2d8810476068a02": [[0, 2421], "  assert.equal(roster.length, 202);\n", [2457, 2695], "  assert.deepEqual(roster.slice(189), XENO_TRIALS_RECRUITS_V230);\n  assert.equal(new Set(roster.map(fighter => fighter.id)).size, 202);\n", [2835, 8477]]
+  },
+  "scripts/verify-xeno-trials-rig-v154.mjs": {
+    "35c033281db5440483b62d29799ba60daccaf164a3e5944f5084e903a5a32863": [[0, 2077], " assert.equal(roster.length,202);for(const f of roster)assert.equal(Boolean(rigFor(f,art(f.id))),[...rigs,...XENO_TRIALS_RIG_DATA_V163,...XENO_TRIALS_RIG_DATA_V165].some(r=>r.fighterId===f.id),f.id);\n", [2277, 13978]]
+  },
+  "scripts/verify-xeno-trials-selection-motion-v230.mjs": {
+    "8fa60e7ef490b6d2db6f79cf2e3315a0702beb5dde716d6588f044ef3021b5bf": [[0, 1186], "  assert.equal(roster.length, 202);\n", [1222, 7840]]
+  },
+  "scripts/verify-xeno-trials-signatures-v147.mjs": {
+    "0d2d750f68f9dc24d766d4a2136f3e71a94af42cec4fb85066e7a26a7d60f69e": [[0, 4077], "  const other = fighters.filter(f => !signature(f)); assert.equal(other.length, 192);\n", [4163, 18677]]
+  },
+  "scripts/verify-xeno-trials-stage-hazards-v188.mjs": {
+    "cc57b848831be9d048808bceb45fcada6cb03cca1cf8de054d3e720cc60d967d": [[0, 5804], "  assert.equal(fighters.length, 202);\n", [5842, 13978]]
+  },
+  "specs/013-bioforge/tasks.md": {
+    "cfc35b7d521f4a0bd34746d252f914c6414bf08bd071bed93c10273e873e36e7": [[0, 3631], "- [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.\n", [3888, 4153]]
+  },
+  "src/bioforge-lab-render-v188.js": {
+    "cb329c16fd1ac52b3f85b6df9f140bfaafc4435a92129796f83363cb7749401e": [[0, 1653], "  : x + w >= view.cameraX - margin && x <= view.cameraX + VIEW_W + margin;\n", [1752, 2817], "  const left = view.span ? 0 : Math.max(0, cameraX - 40), right = view.span ? width : Math.min(width, cameraX + VIEW_W + 40);\n", [2967, 25174], "  if (view.vfx) drawVfxParticlesV188(ctx, view.vfx, { x: view.cameraX, y: 0, w: VIEW_W, h: 720 }, { reducedMotion: view.reducedMotion });\n", [25497, 29188]]
+  },
+  "src/bioforge-lab-runtime-v188.js": {
+    "5b79dd3ec9b1397113cbea25e71a3f63bfee481ea170ec67c0decfbb7a23bcbb": [[0, 1803], [1938, 3217], [3627, 19517], [19901, 20482], [20536, 20551], "        level: this.bioforgeLevelV80, cameraX: Number(this.camera?.x || 0), doors: this.doors || [], platforms: this.platforms || [],\n", [20771, 21707], "    drawBioforgeForegroundV80(ctx) {\n", [21750, 22089], "      const offset = -((Number(this.camera?.x || 0) * 1.08) % width);\n", [22172, 22250], "      for (let x = offset - width; x < VIEW_W + width; x += width) ctx.drawImage(foreground, x, 0, width, height);\n", [22382, 25500], [27493, 28261], "      const profileCount = new Set((snapshot.composition || []).map(line => line.profileId)).size;\n      const board = this.bioforgeLabDisplayCacheV188.board || [];\n      const single = profileCount === 1 ? board.find(row => row.profileId === snapshot.composition[0].profileId)?.name : null;\n      const profileLabel = single ? String(single).toUpperCase() : profileCount > 1 ? `MIXTE (${profileCount} PROFILS)` : 'AUCUN PROFIL';\n", [28261, 28739]]
+  },
+  "src/bioforge-runtime-v80.js": {
+    "89a5ff2a257f5f3c3364917c88804d2ff42793e5716b537304ca59b1c4e65f7a": [[0, 34769], [34910, 35164], "        if (provisional.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(provisional, getUserPoseHabitatV95(this, provisional))) return null;\n", [35475, 36174], "          if (test.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(test, getUserPoseHabitatV95(this, test))) continue;\n", [36338, 73080], [73197, 73334], "      this.drawBioforgeBackdropV80(ctx);\n", [73334, 73352], "      ctx.translate(-Number(this.camera?.x || 0), 0);\n", [73549, 73634], "      this.drawBioforgeForegroundV80(ctx);\n", [73683, 73701], "      ctx.translate(-Number(this.camera?.x || 0), 0);\n", [73735, 73924], [73945, 73981], "      if (this.bioforgeUserPoseIssueV87) {\n", [74041, 74482], "    drawBioforgeBackdropV80(ctx) {\n", [74523, 74777], "        const offset = -((Number(this.camera?.x || 0) * 0.08) % width);\n        for (let x = offset - width; x < BIOFORGE_VIEWPORT_V80.width + width; x += width) ctx.drawImage(far, x, 0, width, height);\n", [75010, 84584]]
+  },
+  "src/catalog-ui-v62.js": {
+    "53beeb30c08bb72eda6b623da54e7733e6551dfd7fa52afc00f94a9509d90cfc": [[0, 5337], [5739, 84193]]
+  },
+  "src/enemy-behavior-registry-v119.js": {
+    "7a604aea5952450586e9884cf414dd63b2a25c45a68a9a26b57bde6562cb87fe": [[0, 12708], [13745, 13780], [14008, 19200]]
+  },
+  "src/enemy-static-poses-v96.js": {
+    "c09afcf3af5c207be3583042e66953967536f7161c057dfd2046560f7031f032": [[0, 1498], [1582, 2279], "  ...ENEMY_STATIC_POSES_V95, ...ADDITIONS\n", [2355, 2359], "const EXTRA = new Map(ADDITIONS.map(d => [d.id, d]));\n", [2452, 2743], "  ...new Set([...ENEMY_STATIC_POSE_PATHS_V95, ...ADDITIONS.map(d => d.path)])\n", [2872, 4224], "  if ([106, 110, 111, 112, 113, 116, 118, 123].includes(admitted?.visualRevision)) return admitted.rangedBehavior;\n", [4344, 4627]]
+  },
+  "src/enemy-user-campaign-v88.js": {
+    "59fc83299d6a241ec46357e43aeb0a3ea317230ba99b01a031c1a1343d805cfc": [[0, 2514], "const caste = (d) => [103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? d.caste : d.combatRole === 'idle' ? 'egg' : /chestburster|juvenile/.test(d.basename) ? 'juvenile'\n", [2718, 5953], "  return Object.freeze({ ...d, name: [116, 118, 123].includes(d.visualRevision) ? d.name : `${d.name} — ${d.work}`, source: d.work, caste: caste(d),\n", [6109, 11623]]
+  },
+  "src/enemy-user-pose-runtime-v87.js": {
+    "05dd0f55bec798515815170c10e7d5b147981b517ee6a49e2d089f2312d73b28": [[0, 4413], "/** Aquatic silhouettes, including either facing, must fit without clipping at a turn. */\n", [4498, 4647], "  if (getEnemyUserCasteV87(enemy?.profileId)?.locomotion === 'aquatic') {\n", [4830, 11036], "    id: entry.id, profileId: d.id, name: d.visualRevision === 123 ? d.name : d.name + ' — ' + d.work, biology: d.biology,\n", [11264, 11358], "    ...(d.id.startsWith('pose-v95-') || [103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { locomotionV95: d.locomotion || 'ground' } : {}),\n    ...([103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { acid: d.visualRevision === 123 ? d.acid : 0, caste: d.caste } : {}),\n", [11698, 16278]]
+  },
+  "src/mission-input-v77.js": {
+    "7b468dbdf833435e751c6f9f369c6d15d1f2edfe72dd013e451b5bb38ee1a7ba": [[0, 9082], "    // The renderer scales a 1280x720 logical viewport, independent of backing-store DPR.\n    const worldX = (Number(engine.camera?.x) || 0) + (pointer.clientX - rect.left) / rect.width * 1280;\n    const worldY = (Number(engine.camera?.y) || 0) + (pointer.clientY - rect.top) / rect.height * 720;\n", [9627, 15151]]
+  },
+  "src/next-gen-render-v188.js": {
+    "22587999ebb8dc08d06ad6ffb00dcc2d1dc42a44e81164546520a6e26097ecf1": [[0, 9418], [9569, 19402]]
+  },
+  "src/xeno-trials-ai-v119.js": {
+    "77876e1a269fa8ac64b7e1c161fd98f5230265172e462fdbcaa737d0ea3bf2e8": [[0, 648], [720, 8645], "  const acidEscape = getXenoTrialsAcidEscapeV152(match, cpu, floorBody, XENO_TRIALS_ARENA_V105);\n", [8802, 9378], "    if (!acidEscape && getXenoTrialsAcidEscapeV152(match, cpu, swept, XENO_TRIALS_ARENA_V105)) {\n", [9486, 16608]]
+  },
+  "src/xeno-trials-assists-v232.js": {
+    "02a9c8dd3696d829d8b78993fc93cc4570fcd051d132c97c3343858450668c69": [[0, 1019], [1212, 2940], [3093, 6909], "  if (owner.attack || owner.guard || owner.stun > 0 || owner.y !== 0 || owner.vy !== 0\n", [6979, 7182], "  if (reserve.stun > 0 || reserve.attack || reserve.y !== 0 || reserve.vy !== 0) return answer('reserve-busy');\n", [7275, 11839], "  const origin = clamp(owner.x - direction * limits.retreatDistance, arena.left, arena.right);\n  const destination = clamp(owner.x + direction * limits.entryAdvance, arena.left, arena.right);\n", [12340, 12430], "  const instanceId = `assist-${side}-${++match.assistsV232.serial}`;\n  clearPose(actor); actor.x = origin; actor.y = 0; actor.vy = 0; actor.facing = direction;\n", [12430, 19122], [19171, 19520], [19567, 25935]]
+  },
+  "src/xeno-trials-data-v96.js": {
+    "75afd4a57805704c9ee0f523c9bb19cbe37a7ac8e96fd52e8ca493e0ed5bb401": [[0, 1454], [1544, 24113], "  ...XENO_TRIALS_RECRUITS_V230\n", [24980, 29912], "      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'rival-lab').map(entry => entry.id)]), projectOriginal: true }),\n", [30195, 31583], "      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'hive').map(entry => entry.id)]), projectOriginal: true })\n", [31855, 33730]]
+  },
+  "src/xeno-trials-duel-checkpoint-v197.js": {
+    "c8863d269e03dd16144962cdee70b2e9d0ed0a0ae49ebe094c3e9ba418129e75": [[0, 2612], [2718, 9902], "    || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stamina, 0, definition.stamina)\n", [10074, 27954], [28034, 28192], "    return fighter.x === spawns[i].x && fighter.facing === spawns[i].facing && fighter.y === 0 && fighter.vy === 0\n", [28317, 35814]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff": [[0, 2098], [2317, 8076], "  return { side, id, variant: definition.variants.includes(variant) ? variant : definition.variants[0] || null,\n", [8197, 8599], [8683, 27951], "  if (!canEngage) return controls;\n  const tactics = chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,\n    XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);\n  return tactics === controls ? controls : input(tactics);\n", [28944, 31615], [31666, 33225], "  if (wasAirborne || fighter.vy > 0) {\n", [33452, 34240], "  const onGround = fighter.y === 0 && fighter.stun <= 0;\n", [34308, 39257], "      if (jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) { fighter.vy = definition.jump; fighter.y = .001; }\n", [39399, 44140], [44215, 87626], [87773, 92359], "      || fighter.y < 0 || fighter.stamina < 0 || fighter.stamina > getXenoTrialsFighterV96(fighter.id).stamina\n", [92538, 94463]]
+  },
+  "src/xeno-trials-geometry-v105.js": {
+    "eb3ecae6a58f604a798f4ad8b7233971fca829058c3d7d4e7ea7fa38e6290076": [[0, 2292], "  const front = visibleFront;\n  const rear = Math.min(visibleRear, Math.max(bodyWidth - front, bodyWidth * .15));\n", [2510, 2715], "  const geometry = Object.freeze({ render: Object.freeze(render), front, rear, height,\n", [2976, 3682], "  return { left, right, bottom: fighter.y, top: fighter.y + body.height,\n    pushTop: fighter.y + body.pushHeight, center: (left + right) / 2, width: body.width, height: body.height };\n", [3905, 5513]]
+  },
+  "src/xeno-trials-horde-checkpoint-v186.js": {
+    "e0801c903c011bc405bb25f0bcb5444d48ea4d295d9350f381ede4a43e7f15b1": [[0, 69], [143, 19793], "      || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stun, 0, 5)\n", [19949, 26868]]
+  },
+  "src/xeno-trials-operation-presentation-v188.js": {
+    "0daced2fd050c936f2976179d9d6bad24915e4745c61f70332797b2c709d2eb8": ["import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';\n", [180, 4189], "    const contact = player.y === 0 && (target.guardZone ? Math.abs(player.x - target.x) <= target.radius\n      : body.left <= target.x + target.radius && body.right >= target.x - target.radius);\n", [4351, 15790]]
+  },
+  "src/xeno-trials-operations-v188.js": {
+    "e2006ea6b3824f144b0d4a75cef230445352e858207cb759b06b5e350aa2169e": [[0, 90], "import {getXenoTrialsBodyBoundsV105} from './xeno-trials-geometry-v105.js';\n", [289, 17022], "function nearby(player,target){\n if(!player||player.hp<=0||player.y!==0||!Number.isFinite(player.x))return false;\n", [17394, 17832], " return match.fighters?.some(fighter=>fighter.side==='opponent'&&nearby(fighter,perimeter))===true;\n", [17958, 28823], " const charging=index=>interact&&nearby(player,entry.objectives[index]);\n", [28922, 29485], "  advanceXenoTrialsDeflectorCalibrationV226(state,match,target=>interact&&nearby(player,target),complete);\n", [29618, 29656], "  advanceXenoTrialsArchiveTransferV225(state,match,target=>interact&&nearby(player,target),complete);\n", [29784, 29963], "  if(interact&&nearby(player,station?entry.objectives[station]:cargo)){\n", [30061, 30417], "  if(state.elapsedTicks%120===0){const pressure=(match.fighters||[]).slice(1).filter(enemy=>enemy.hp>0&&enemy.y===0&&nearby(enemy,{x:state.cargoX,radius:65})).length;\n", [30610, 33350], "   state.depotTicks=interact&&nearby(player,entry.depot)?state.depotTicks+1:0;\n", [33455, 33697], "  if(state.delivered.every(Boolean))state.exitTicks=interact&&nearby(player,entry.exit)?Math.min(entry.exit.requiredTicks,state.exitTicks+1):0;\n", [33867, 44811], "  const touching=remaining.filter(entity=>entity.active&&nearby(player,entity));\n", [44918, 46375], "   target=entities.find(entity=>entity.kind==='supply'&&!entity.completed&&nearby(match.fighters?.[0],entity))||target;\n", [46521, 49704]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1": [[0, 5629], [5701, 36990], "  canvas.tabIndex = 0; canvas.setAttribute?.('aria-label', 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');\n", [37430, 94193], "      const family = { synthetic: 'SYNTHÉTIQUE', pathogen: 'PATHOGÈNE', xenomorph: 'XÉNOMORPHE', engineer: 'INGÉNIEUR', human: 'HUMAIN', hybrid: 'HYBRIDE' }[def.family];\n", [94415, 96088], "        text(assetFailure ? 'Rechargez le module pour réessayer.' : isPaused() ? 'P / Échap ou bouton Reprendre' : match.phase === 'match-over' ? 'Résultat transmis au terminal.' : 'J frappe • K lourd • L spécial • I super • S garde', 500, 290, 15, '#b6cbd2', 'center');\n", [96503, 134043]]
+  },
+  "src/xeno-trials-stage-links-v239.js": {
+    "eb0434d9fc9134d271158f5ad57227adec4b6dd805bfc30255afe89757416b6f": ["import { getXenoTrialsBodyBoundsV105, getXenoTrialsGeometryV105 } from './xeno-trials-geometry-v105.js';\n", [376, 2499], [2703, 3786], "    if (fighter.hp <= 0 || fighter.stun > 0 || fighter.y !== 0 || fighter.vy !== 0) return 'ground';\n", [4125, 4992], [5151, 9450]]
+  },
+  "src/xeno-trials-tag-v232.js": {
+    "45a192c55c9aeb5624a496ed889ea3bdfd753f685333fe87626ab3f2f41551b3": [[0, 95], "import { getXenoTrialsBodyBoundsV105 } from './xeno-trials-geometry-v105.js';\n", [301, 4674], "  if (actor.y !== 0 || actor.vy !== 0) return 'air';\n", [4764, 4957], [5165, 5387], "  const own = getXenoTrialsBodyBoundsV105({ ...reserve, x: actor.x, y: 0, facing: actor.facing });\n", [5530, 5583], "  return enemy.y >= own.pushTop || (actor.x <= enemy.x ? own.right + 4 <= target.left : own.left >= target.right + 4);\n", [5744, 7286], "  // A manual change keeps the exact floor pivot and cannot push the opponent\n", [7369, 7732], "  incoming.x = outgoing.x; incoming.y = 0; incoming.vy = 0; incoming.facing = outgoing.facing;\n", [7874, 8715], "    fromMemberV232: outgoing.instanceIdV232, toMemberV232: incoming.instanceIdV232, x: incoming.x, y: 0 });\n", [8832, 14806]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "e942089d1b30c462e85ce4364719f5710c9226ea5acce24f06197d6b13037d87": [[0, 220], [292, 184300], "    if (snapshot.stageLinksViewV239) this.el('stage-links-help').textContent = 'LIAISON DES SECTEURS · Rejoignez la baie ensemble, au sol et sans attaquer. Chaque opérateur confirme avec sa commande Interagir, indiquée dans Commandes. Chaque accord expire après 1,5 seconde. Les PV et les ressources restent engagés pendant le transit.';\n", [184733, 190716], [190794, 190867], "    if (this.touchModeV233 !== touchModeV233) {\n", [191008, 191050], [191494, 191660], "        .map(action => `<span>${controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');\n", [191888, 194830], [195294, 200734], "        if (this.groundTraversalV208 !== crossing) {\n", [200837, 200884], [200940, 201081], "          jumpLabel.textContent = crossing ? 'Franchir au sol' : controlLabel.jump;\n", [201464, 228263]]
+  },
+  "sw.js": {
+    "d94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes';\n", [718, 748], [2534, 78818]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227

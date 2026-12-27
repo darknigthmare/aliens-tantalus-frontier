@@ -6,6 +6,7 @@ import { getXenoTrialsActiveStrikeV210 } from './xeno-trials-super-kits-v210.js'
 import { getXenoTrialsHurtBoundsV207, getXenoTrialsStrikeBandV207 } from './xeno-trials-moveset-v207.js';
 import { resolveEnemyBehaviorV119 } from './enemy-behavior-registry-v119.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
+import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsAttackV147, getXenoTrialsSpecialStyleV147, xenoTrialsSegmentContactV147 } from './xeno-trials-signatures-v147.js';
 
@@ -102,7 +103,8 @@ export function stepXenoTrialsBrainV119(match, dt, specs, random) {
   }
   const body = getXenoTrialsBodyBoundsV105(cpu);
   const floorBody = { ...body, bottom: 0, top: body.height };
-  const acidEscape = getXenoTrialsAcidEscapeV152(match, cpu, floorBody, XENO_TRIALS_ARENA_V105);
+  const flying = hasXenoTrialsFlightV251(cpu);
+  const acidEscape = flying ? 0 : getXenoTrialsAcidEscapeV152(match, cpu, floorBody, XENO_TRIALS_ARENA_V105);
   let acidBlocked = false;
   const move = toward => {
     const direction = toward ? view.direction : -view.direction;
@@ -112,7 +114,7 @@ export function stepXenoTrialsBrainV119(match, dt, specs, random) {
     const distance = direction * definition.speed * (brain.decisionIn + 1 / 120);
     const swept = { ...floorBody, left: Math.min(body.left, body.left + distance),
       right: Math.max(body.right, body.right + distance) };
-    if (!acidEscape && getXenoTrialsAcidEscapeV152(match, cpu, swept, XENO_TRIALS_ARENA_V105)) {
+    if (!flying && !acidEscape && getXenoTrialsAcidEscapeV152(match, cpu, swept, XENO_TRIALS_ARENA_V105)) {
       acidBlocked = true; transition(brain, 'REPOSITION'); return;
     }
     next[direction > 0 ? 'right' : 'left'] = true;

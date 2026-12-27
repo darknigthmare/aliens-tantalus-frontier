@@ -32,12 +32,12 @@ test('every displayed recruit name finds its exact card and its static preview c
 
 test('the permanent MIRE roster appends the thirteen exact adult research definitions', () => {
   const roster = XENO_TRIALS_FIGHTERS_V96;
-  assert.equal(roster.length, 202);
+  assert.equal(roster.length, 224);
   assert.equal(createHash('sha256').update(JSON.stringify(roster.slice(0, 189))).digest('hex'), historicalRosterDigest);
   assert.equal(XENO_TRIALS_RESEARCH_FIGHTERS_V210.length, 15);
   assert.equal(XENO_TRIALS_RECRUITS_V230.length, 13);
-  assert.deepEqual(roster.slice(189), XENO_TRIALS_RECRUITS_V230);
-  assert.equal(new Set(roster.map(fighter => fighter.id)).size, 202);
+  assert.deepEqual(roster.slice(189,202), XENO_TRIALS_RECRUITS_V230);
+  assert.equal(new Set(roster.map(fighter => fighter.id)).size, 224);
 
   for (const fighter of XENO_TRIALS_RECRUITS_V230) {
     const recruit = getXenoTrialsRecruitV230(fighter.id);

@@ -1,4 +1,5 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246, completeXenoTrialsProjectileDefenseTrainingV247 } from './xeno-trials-progress-v96.js';
+import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -2079,7 +2080,7 @@ export class XenoTrialsUiV96 {
     const interactControl = this.root.querySelector('[data-xeno-action="interact"]');
     if (interactControl) interactControl.hidden = !operation && !snapshot.stageLinksViewV239;
     this.el('stage-links-help').hidden = !snapshot.stageLinksViewV239;
-    if (snapshot.stageLinksViewV239) this.el('stage-links-help').textContent = 'LIAISON DES SECTEURS · Rejoignez la baie ensemble, au sol et sans attaquer. Chaque opérateur confirme avec sa commande Interagir, indiquée dans Commandes. Chaque accord expire après 1,5 seconde. Les PV et les ressources restent engagés pendant le transit.';
+    if (snapshot.stageLinksViewV239) this.el('stage-links-help').textContent = `LIAISON DES SECTEURS · Rejoignez la baie ensemble, ${snapshot.fighters.some(hasXenoTrialsFlightV251) ? 'au sol ou en vol bas et stable' : 'au sol'} et sans attaquer. Chaque opérateur confirme avec sa commande Interagir, indiquée dans Commandes. Chaque accord expire après 1,5 seconde. Les PV et les ressources restent engagés pendant le transit.`;
     if (operation) {
       this.el('operation-title').textContent = operation.title;
       this.el('operation-phase').textContent = snapshot.paused ? 'PAUSE' : operation.phase;
@@ -2147,12 +2148,18 @@ export class XenoTrialsUiV96 {
       const key = this.root.querySelector(`[data-xeno-action="${action}"] kbd`);
       if (key) key.textContent = localKeysV232 ? local : regular;
     }
+    const flyingControlsV251 = hasXenoTrialsFlightV251(snapshot.fighters[0]);
     const touchModeV233 = exhibition?.format === 'tag' ? 'tag' : 'duel';
-    if (this.touchModeV233 !== touchModeV233) {
+    if (this.touchModeV233 !== touchModeV233 || this.touchFlightV251 !== flyingControlsV251) {
+      const wasFlying = this.touchFlightV251;
       this.touchModeV233 = touchModeV233;
+      this.touchFlightV251 = flyingControlsV251;
+      if (flyingControlsV251 || wasFlying) this.el('canvas')?.setAttribute('aria-label', flyingControlsV251
+        ? 'Xeno Trials : vol. Commande Saut pour monter, Garde pour descendre ; relâchez pour stabiliser.'
+        : 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');
       const map = this.root.querySelector('.xt-touch-map');
       if (map) map.innerHTML = getXenoTrialsTouchZonesV233(snapshot.config, XENO_TRIALS_TOUCH_ZONES_V217)
-        .map(action => `<span>${controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');
+        .map(action => `<span>${flyingControlsV251 && action === 'jump' ? 'Monter' : flyingControlsV251 && action === 'guard' ? 'Descendre' : controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');
     }
     const labelKeysV234 = this.bindingsV234 || getXenoTrialsDefaultBindingsV234();
     for (const [action, code] of Object.entries(labelKeysV234.player)) {
@@ -2179,6 +2186,11 @@ export class XenoTrialsUiV96 {
         : 'Chaque opérateur conserve sa manette ; consultez sa colonne dans les affectations.';
       if (operation) this.el('operation-input-hint').textContent = `E / ${formatXenoTrialsPadControlV235(profile.player.actions.interact)} / INTERAGIR : maintenez au sol près de la cible. Quittez les zones annoncées avant leur activation.`;
     } else this.el('operation-input-hint').textContent = 'E / L3 / INTERAGIR : maintenez au sol près de la cible indiquée. Évitez les zones de danger annoncées avant leur activation.';
+    if (flyingControlsV251) {
+      this.el('input-hint').textContent += ' VOL · Saut : monter · Garde : descendre · Neutre : altitude stable.';
+      this.el('operation-input-hint').textContent = this.el('operation-input-hint').textContent.replace('au sol', 'en vol bas et stable');
+    }
+    if (exhibition) this.el('local-input-hint').textContent = this.el('local-input-hint').textContent.replace('Repos au sol requis', 'Repos au sol ou vol stable requis');
     this.el('exhibition-leave').hidden = !exhibition;
     this.el('exhibition-leave').textContent = coop ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? 'RETOUR AU TABLEAU' : 'RETOUR AUX EXHIBITIONS';
     this.el('replay-controls').hidden = !replay;
@@ -2250,11 +2262,15 @@ export class XenoTrialsUiV96 {
         const parry = getXenoTrialsParryViewV208(snapshot, fighter);
         const riposte = getXenoTrialsRiposteReadinessV208(snapshot, fighter, definition);
         const crossing = hasXenoTrialsGroundTraversalV208(definition);
-        if (this.groundTraversalV208 !== crossing) {
+        if (this.groundTraversalV208 !== crossing || this.flightControlsV251 !== flyingControlsV251) {
           this.groundTraversalV208 = crossing;
+          this.flightControlsV251 = flyingControlsV251;
           const jump = this.root.querySelector('[data-xeno-action="jump"]');
           const jumpLabel = jump.querySelector?.('dt') || jump;
-          jumpLabel.textContent = crossing ? 'Franchir au sol' : controlLabel.jump;
+          jumpLabel.textContent = flyingControlsV251 ? 'Monter en vol' : crossing ? 'Franchir au sol' : controlLabel.jump;
+          const guard = this.root.querySelector('[data-xeno-action="guard"]');
+          const guardLabel = guard?.querySelector?.('dt') || guard;
+          if (guardLabel) guardLabel.textContent = flyingControlsV251 ? 'Descendre en vol' : controlLabel.guard;
         }
         const hint = this.el('parry-status');
         const grapple = snapshot.grappleViewV153;

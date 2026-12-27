@@ -46,6 +46,7 @@ import { getXenoTrialsAttackV147, getXenoTrialsAttackStyleV147, getXenoTrialsSig
 import { getXenoTrialsActiveStrikeV210 } from './xeno-trials-super-kits-v210.js';
 import { getXenoTrialsStageMotionV147, drawXenoTrialsStageMotionV147, getXenoTrialsStageCueV149 } from './xeno-trials-stage-motion-v147.js';
 import { getXenoTrialsFighterV96, getXenoTrialsArtV96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
+import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, setXenoTrialsPausedV96,
   getXenoTrialsSnapshotV96, nextXenoTrialsRoundV96, releaseXenoTrialsControlsV150, restoreXenoTrialsHordeMatchV180, XENO_TRIALS_ARENA_V96, XENO_TRIALS_ATTACKS_V96, XENO_TRIALS_STEP_V96 } from './xeno-trials-engine-v96.js';
 import { createXenoPresentationV97, getXenoPresentationViewV97, advanceXenoPresentationV97 } from './xeno-trials-presentation-v97.js';
@@ -423,7 +424,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let observeStageV211 = createXenoTrialsStageEventsV211(stage.id, match, XENO_TRIALS_ARENA_V96);
   canvas.width = XENO_TRIALS_ARENA_V96.width; canvas.height = XENO_TRIALS_ARENA_V96.height;
   canvas.setAttribute?.('data-xeno-display-scale-v110', String(displayScale));
-  canvas.tabIndex = 0; canvas.setAttribute?.('aria-label', 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');
+  canvas.tabIndex = 0; canvas.setAttribute?.('aria-label', hasXenoTrialsFlightV251(match.fighters[0])
+    ? 'Xeno Trials : duel aérien. Gauche et droite pour se déplacer, Haut ou Espace pour monter, Bas ou S pour descendre, J K L pour attaquer, P pour la pause.'
+    : 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');
 
   if ((coopV234 || exhibitionV232 && (exhibitionV232.controls === 'local' || exhibitionV232.mode === 'tag')) && !replayPlayerV232) localInputV232 = createXenoTrialsLocalInputV232({
     window: host, document: doc, canvas, readGamepads, acceptsControls,
@@ -1180,7 +1183,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       // remain visible at their native scale throughout their presentation.
       context.fillStyle = '#061019df'; context.fillRect(200, 472, 600, 72);
       text(`${intro.fighterSlot === 0 ? 'VOTRE SPÉCIMEN' : coopV234 ? 'PARTENAIRE' : 'ADVERSAIRE'} / ${def.label.toUpperCase()}`, 500, 500, 24, stage.accent, 'center', 570);
-      const family = { synthetic: 'SYNTHÉTIQUE', pathogen: 'PATHOGÈNE', xenomorph: 'XÉNOMORPHE', engineer: 'INGÉNIEUR', human: 'HUMAIN', hybrid: 'HYBRIDE' }[def.family];
+      const family = def.mechanical === true ? 'AUTOMATON'
+        : { synthetic: 'SYNTHÉTIQUE', pathogen: 'PATHOGÈNE', xenomorph: 'XÉNOMORPHE', engineer: 'INGÉNIEUR', human: 'HUMAIN', hybrid: 'HYBRIDE' }[def.family];
       const role = { balanced: 'POLYVALENT', agile: 'MOBILE', tank: 'DÉFENSIF', ranged: 'DISTANCE' }[def.role];
       text(`${def.hp} PV  •  ${family}  •  ${role}`, 500, 528, 15, '#d4e1e7', 'center', 570);
     } else if (showPresentation && ['countdown', 'fight'].includes(intro.phase)) {
@@ -1199,7 +1203,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const heading = !loaded ? 'CHARGEMENT DES SPÉCIMENS' : assetFailure ? 'VISUEL INDISPONIBLE' : isPaused() ? 'SIMULATION EN PAUSE' : match.phase === 'intro' ? `MANCHE ${match.round}` : match.phase === 'round-over' ? match.roundWinner === 'draw' ? 'ÉGALITÉ' : match.roundWinner === 'player' ? 'MANCHE REMPORTÉE' : 'MANCHE PERDUE' : resultHeading;
       text(heading, 500, 255, 25, '#efe8cb', 'center');
       if (!options.htmlHud || assetFailure || match.phase === 'match-over') {
-        text(assetFailure ? 'Rechargez le module pour réessayer.' : isPaused() ? 'P / Échap ou bouton Reprendre' : match.phase === 'match-over' ? 'Résultat transmis au terminal.' : 'J frappe • K lourd • L spécial • I super • S garde', 500, 290, 15, '#b6cbd2', 'center');
+        text(assetFailure ? 'Rechargez le module pour réessayer.' : isPaused() ? 'P / Échap ou bouton Reprendre' : match.phase === 'match-over' ? 'Résultat transmis au terminal.'
+          : hasXenoTrialsFlightV251(match.fighters[0]) ? 'Haut : monter • Bas : descendre • Neutre : altitude stable'
+          : 'J frappe • K lourd • L spécial • I super • S garde', 500, 290, 15, '#b6cbd2', 'center');
       }
     }
   }

@@ -56,11 +56,12 @@ export function getUserPoseVisibleBoundsV95(enemy, facing = enemy?.facing) {
     w: Math.abs(x2 - x1), h: (bottom - top) / d.sourceHeight * d.renderHeight };
 }
 
-/** Aquatic silhouettes, including either facing, must fit without clipping at a turn. */
+/** Water specimens and the reviewed reference flyers fit both facing directions. */
 export function getUserPoseHabitatLimitsV95(enemy, volume) {
   if (!volume) return null;
   let left = 0, top = 0, right = enemy.w, bottom = enemy.h;
-  if (getEnemyUserCasteV87(enemy?.profileId)?.locomotion === 'aquatic') {
+  const definition = getEnemyUserCasteV87(enemy?.profileId);
+  if (definition?.locomotion === 'aquatic' || definition?.visualRevision === 251 && definition.locomotion === 'flying') {
     for (const facing of [-1, 1]) {
       const visible = getUserPoseVisibleBoundsV95({ ...enemy, x: 0, y: 0 }, facing);
       left = Math.min(left, visible.x); top = Math.min(top, visible.y);
@@ -170,10 +171,11 @@ export function createUserCasteActorV87(entry, groundY) {
   const d = getEnemyUserCasteV87(entry?.profileId, entry?.visualStateV95);
   if (!d) return null;
   return {
-    id: entry.id, profileId: d.id, name: d.visualRevision === 123 ? d.name : d.name + ' — ' + d.work, biology: d.biology,
+    id: entry.id, profileId: d.id, name: [123, 251].includes(d.visualRevision) ? d.name : d.name + ' — ' + d.work, biology: d.biology,
+    ...(d.visualRevision === 251 ? { mechanical: d.mechanical, lineage: d.lineage } : {}),
     visualMode: d.visualMode, animationStatus: d.animationStatus, visualImageKey: d.imageKey,
-    ...(d.id.startsWith('pose-v95-') || [103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { locomotionV95: d.locomotion || 'ground' } : {}),
-    ...([103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { acid: d.visualRevision === 123 ? d.acid : 0, caste: d.caste } : {}),
+    ...(d.id.startsWith('pose-v95-') || [103, 105, 106, 110, 111, 112, 113, 116, 118, 123, 251].includes(d.visualRevision) ? { locomotionV95: d.locomotion || 'ground' } : {}),
+    ...([103, 105, 106, 110, 111, 112, 113, 116, 118, 123, 251].includes(d.visualRevision) ? { acid: d.visualRevision === 123 ? d.acid : 0, caste: d.caste } : {}),
     ...(sanitizeEnemyStaticPoseStateV95(d.id, entry?.visualStateV95)
       ? { visualStateV95: sanitizeEnemyStaticPoseStateV95(d.id, entry.visualStateV95) } : {}),
     visualSheetId: null, visualArchetype: d.name, visualIdentityStatus: d.identityStatus,

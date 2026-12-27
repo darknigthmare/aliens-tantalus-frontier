@@ -53,7 +53,7 @@ function finish(f, other = {}) {
 
 test('duo is an absent-by-default local tag-assist extension, without changing the 202 identities', () => {
   const registry = JSON.stringify(XENO_TRIALS_FIGHTERS_V96);
-  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);
+  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 224);
   const base = fixture().match.config.exhibitionV232;
   for (const config of [
     {}, { exhibitionV232: { ...base, duoV236: false } },

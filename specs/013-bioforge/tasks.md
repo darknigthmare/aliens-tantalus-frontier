@@ -23,6 +23,6 @@
 - [x] T108 Inez et BISHOP-9 visibles dans la galerie d'observation, portraits du débat tirés de leur planche (2026-12-26). Voix : non faites (enregistrement humain).
 - [ ] T109 Effet de jeu du protocole sur les règles de session, s'il est souhaité (question B7) : aujourd'hui texte, loyauté, stress et recherche seulement.
 - [x] T104 Reprise exacte pendant la sortie (PASS3) : rechargement réel `SaveSystem` de la position, des ressources et de la décontamination partielle ou terminée ; franchissement et retour au hub persistés une seule fois (`scripts/verify-bioforge-lab-v188.mjs`, QA `scripts/qa-bioforge-lab-v188.mjs`). Le checkpoint reste additif à `runtimeV81` et ne crédite aucun temps hors ligne ; une fermeture brutale sans événement de cycle de vie peut perdre les dernières 0,5 s. Preuve : `docs/development/BIBLES_CONTINUATION_PASS3_20261202.json`, lot `bioforge-egress` (198 tests Node, 40 contrôles sur le build statique de cette passe).
-- [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.
+- [x] T105 Lisibilité mobile du canvas V251 : cadrage dédié à 390 px (marine ≈ 55 px CSS), HUD 12 px, visée inverse et rotation sans recouvrement. QA Chromium à 390×844/DPR 2 et 1366×768, pause, sas et rechargement ; appareil physique non testé.
 - [x] T106 Son des cycles : sas, douche de sortie, incinérateur (`src/bioforge-lab-sound-v188.js`, synthèse du projet, 2026-12-26). Écoute humaine à faire.
 - [ ] T107 Escalade des échelles par l'opérateur (les passerelles restent réservées aux spécimens).

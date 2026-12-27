@@ -24,7 +24,7 @@ export function createBioforgeLabVfxV188() { return createVfxPoolV188({ cap: BIO
 
 // view.span (whole world) is used when the static layers are rendered once into a cache.
 const visible = (x, w, view, margin = 40) => view.span ? x + w >= view.span.left && x <= view.span.right
-  : x + w >= view.cameraX - margin && x <= view.cameraX + VIEW_W + margin;
+  : x + w >= view.cameraX - margin && x <= view.cameraX + (view.viewportWidth || VIEW_W) + margin;
 
 function rect(ctx, fill, x, y, w, h) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
 function frame(ctx, stroke, x, y, w, h, width = 2) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.strokeRect(x + .5, y + .5, w - 1, h - 1); }
@@ -42,7 +42,7 @@ function label(ctx, text, x, y, { size = 11, color = '#cfe2d4', align = 'left', 
 function drawShells(ctx, view) {
   const { level, cameraX } = view;
   const { ceilingY, floorY, width } = level.world;
-  const left = view.span ? 0 : Math.max(0, cameraX - 40), right = view.span ? width : Math.min(width, cameraX + VIEW_W + 40);
+  const left = view.span ? 0 : Math.max(0, cameraX - 40), right = view.span ? width : Math.min(width, cameraX + (view.viewportWidth || VIEW_W) + 40);
   rect(ctx, STEEL_DARK, left, 0, right - left, ceilingY);
   rect(ctx, STEEL_EDGE, left, ceilingY - 4, right - left, 4);
   rect(ctx, '#121917', left, floorY, right - left, 720 - floorY);
@@ -378,7 +378,9 @@ export function drawBioforgeLabPartitionsV188(ctx, view) {
 /** World-space front layer: VFX particles and the interaction prompt. */
 export function drawBioforgeLabFrontV188(ctx, view) {
   if (!ctx || !view?.level) return;
-  if (view.vfx) drawVfxParticlesV188(ctx, view.vfx, { x: view.cameraX, y: 0, w: VIEW_W, h: 720 }, { reducedMotion: view.reducedMotion });
+  const viewportWidth = view.viewportWidth || VIEW_W;
+  if (view.vfx) drawVfxParticlesV188(ctx, view.vfx, { x: view.cameraX, y: view.cameraY || 0, w: viewportWidth, h: view.viewportHeight || 720 }, { reducedMotion: view.reducedMotion });
+  if (view.mobile) return; // The mobile HUD carries this prompt at a readable size.
   const prompt = view.prompt;
   if (prompt) {
     ctx.save();

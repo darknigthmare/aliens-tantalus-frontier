@@ -22,6 +22,7 @@ import { getXenoTrialsAlternateProjectileV211, validXenoTrialsAlternateProjectil
 import { validXenoTrialsParryEventV208, validXenoTrialsParryStateV208, xenoTrialsParryStateV208 } from './xeno-trials-defense-v208.js';
 import { validXenoTrialsMovementEventV210, validXenoTrialsMovementV210 } from './xeno-trials-movement-v210.js';
 import { XENO_TRIALS_AIR_HIT_V211, validXenoTrialsAirAttackV211, validXenoTrialsGetUpEventV211, validXenoTrialsGroundRecoveryV211 } from './xeno-trials-defense-v211.js';
+import { initializeXenoTrialsFlightV251, validXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 
 const sides = ['player', 'opponent'];
 const actions = ['left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super'];
@@ -122,7 +123,8 @@ function validFighter(fighter, side, definition, variant, hpLimit, otherLimit, m
   if (!record(fighter) || fighter.side !== side || fighter.id !== definition.id || fighter.variant !== variant
     || !Object.keys(fighter).every(key => fighterKeys.has(key))
     || !integer(fighter.hp, match.phase === 'active' ? 1 : 0, hpLimit) || !face(fighter.facing) || !inArena(fighter.x)
-    || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stamina, 0, definition.stamina)
+    || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !validXenoTrialsFlightV251(fighter, ARENA)
+    || !number(fighter.stamina, 0, definition.stamina)
     || !number(fighter.stun, 0, 5) || !number(fighter.hitFlash, 0, 1) || !number(fighter.specialCooldown, 0, 60)
     || typeof fighter.guard !== 'boolean' || !controls(fighter.previousInput) || !controls(fighter.rearmControls)
     || !validXenoTrialsMovesetV207(fighter, match) || match.phase !== 'active' && xenoTrialsMovePoseV207(fighter)
@@ -358,10 +360,11 @@ function selfDetonated(match, fighter, definition) {
 function fromRoundSpawn(fighters, hpLimits) {
   const spawns = fighters.map((fighter, i) => ({ id: fighter.id, variant: fighter.variant,
     x: i ? 690 : 310, y: 0, facing: i ? -1 : 1 }));
+  for (const fighter of spawns) initializeXenoTrialsFlightV251(fighter, ARENA);
   resolveXenoTrialsBodiesV105(spawns[0], spawns[1], 1);
   return fighters.every((fighter, i) => {
     const definition = getXenoTrialsFighterV96(fighter.id);
-    return fighter.x === spawns[i].x && fighter.facing === spawns[i].facing && fighter.y === 0 && fighter.vy === 0
+    return fighter.x === spawns[i].x && fighter.facing === spawns[i].facing && fighter.y === spawns[i].y && fighter.vy === 0
       && fighter.hp === hpLimits[i] && fighter.stamina === definition.stamina && fighter.stun === 0 && fighter.hitFlash === 0
       && !fighter.guard && fighter.specialCooldown === 0 && fighter.attack === null;
   });

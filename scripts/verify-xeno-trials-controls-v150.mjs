@@ -187,7 +187,7 @@ test('modified Enter on a combat button is not consumed or converted into an att
 });
 test('all roster identities retain legal fresh light input after a held intermission is released', async () => {
   const { XENO_TRIALS_FIGHTERS_V96: roster } = await import('../src/xeno-trials-data-v96.js');
-  assert.equal(roster.length, 202);
+  assert.equal(roster.length, 224);
   for (const fighter of roster) {
     const m = create({ playerId: fighter.id, introSeconds: 0, holdRoundTransition: true });
     m.timeRemaining = DT; step(m, DT, { light: true }, {}); next(m);

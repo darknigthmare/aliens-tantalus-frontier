@@ -1,5 +1,6 @@
 import {XENO_TRIALS_BOSS_STAGES_V179 as STAGES} from './xeno-trials-boss-stages-v179.js';
-import {getXenoTrialsBodyBoundsV105} from './xeno-trials-geometry-v105.js';
+import {getXenoTrialsBodyBoundsV105,XENO_TRIALS_ARENA_V105} from './xeno-trials-geometry-v105.js';
+import {hasXenoTrialsFlightV251,getXenoTrialsFlightLimitsV251} from './xeno-trials-flight-v251.js';
 import {getArbiterOperationV191} from './xeno-arbiter-protocols-v191.js';
 import {getXenoTrialsIsolationOperationV212,XENO_TRIALS_ISOLATION_OPERATIONS_V212} from './xeno-trials-stage-isolation-v212.js';
 import {XENO_TRIALS_CARGO_OPERATION_V213} from './xeno-trials-cargo-interlock-v213.js';
@@ -177,8 +178,12 @@ export function createXenoTrialsOperationStateV188(id,config){
   ...(entry.archiveTransferV225?{archiveTransferV225:createXenoTrialsArchiveTransferV225()}:{}),
   ...(entry.deflectorCalibrationV226?{deflectorCalibrationV226:[null,null]}:{})};
 }
-function nearby(player,target){
- if(!player||player.hp<=0||player.y!==0||!Number.isFinite(player.x))return false;
+export function isXenoTrialsOperationContactV251(player,target){
+ if(!player||player.hp<=0||!Number.isFinite(player.x))return false;
+ if(player.y!==0){
+  const flight=hasXenoTrialsFlightV251(player)&&getXenoTrialsFlightLimitsV251(player,XENO_TRIALS_ARENA_V105);
+  if(!flight||player.vy!==0||player.y<flight.minimumAltitude||player.y>flight.cruiseAltitude)return false;
+ }
  const body=getXenoTrialsBodyBoundsV105(player);
  return Number.isFinite(body?.left)&&Number.isFinite(body?.right)&&body.left<=target.x+target.radius&&body.right>=target.x-target.radius;
 }
@@ -186,7 +191,7 @@ function nearby(player,target){
 // need no extra timers, event replay, or saved pressure flags.
 function relayContested(match,objective){
  const perimeter={x:objective.x,radius:objective.pressureRadius};
- return match.fighters?.some(fighter=>fighter.side==='opponent'&&nearby(fighter,perimeter))===true;
+ return match.fighters?.some(fighter=>fighter.side==='opponent'&&isXenoTrialsOperationContactV251(fighter,perimeter))===true;
 }
 function reliefWindow(match){
  const horde=match.hordeV180;
@@ -360,20 +365,20 @@ export function stepXenoTrialsOperationV188(state,match,dt,input={},emit=null){
  if(!player||player.hp<=0){finish(state,'failed','player-ko',emit);return state;}
  if(state.elapsedTicks>=entry.roundSeconds*120||match.timeRemaining<=0){finish(state,'failed','time',emit);return state;}
  if(entry.batteryTicksV219&&state.integrity===0){finish(state,'failed','structure-destroyed',emit);return state;}
- const charging=index=>interact&&nearby(player,entry.objectives[index]);
+ const charging=index=>interact&&isXenoTrialsOperationContactV251(player,entry.objectives[index]);
  const complete=index=>{state.completed[index]=true;state.progress[index]=entry.objectives[index].requiredTicks;
   if(entry.batteryTicksV219&&state.batteryStartedTickV219===null)state.batteryStartedTickV219=state.lastTick;
   if(entry.bypassOpeningTicksV221&&index===0)state.bypassStartedTickV221=state.lastTick;
   if(entry.decompressionOpeningTicksV224&&index<2)state.decompressionSealTicksV224[index]=state.lastTick;
   emit?.('operation-objective-v188',{operationId:entry.id,objectiveId:entry.objectives[index].id,index});};
  if(entry.deflectorCalibrationV226){
-  advanceXenoTrialsDeflectorCalibrationV226(state,match,target=>interact&&nearby(player,target),complete);
+  advanceXenoTrialsDeflectorCalibrationV226(state,match,target=>interact&&isXenoTrialsOperationContactV251(player,target),complete);
  }else if(entry.archiveTransferV225){
-  advanceXenoTrialsArchiveTransferV225(state,match,target=>interact&&nearby(player,target),complete);
+  advanceXenoTrialsArchiveTransferV225(state,match,target=>interact&&isXenoTrialsOperationContactV251(player,target),complete);
  }else if(entry.kind==='escort'){
   const cargo={x:state.cargoX,radius:entry.objectives[0].radius};
   const leg=gantryLeg(entry,state.cargoTravelTicks),station=leg?.stationIndex;
-  if(interact&&nearby(player,station?entry.objectives[station]:cargo)){
+  if(interact&&isXenoTrialsOperationContactV251(player,station?entry.objectives[station]:cargo)){
    state.cargoTravelTicks=Math.min(entry.objectives[0].requiredTicks,state.cargoTravelTicks+1);
    state.progress[0]=state.cargoTravelTicks;
    if(station){
@@ -382,7 +387,7 @@ export function stepXenoTrialsOperationV188(state,match,dt,input={},emit=null){
    }
   }
   state.cargoX=escortPosition(entry,state.cargoTravelTicks);
-  if(state.elapsedTicks%120===0){const pressure=(match.fighters||[]).slice(1).filter(enemy=>enemy.hp>0&&enemy.y===0&&nearby(enemy,{x:state.cargoX,radius:65})).length;
+  if(state.elapsedTicks%120===0){const pressure=(match.fighters||[]).slice(1).filter(enemy=>enemy.hp>0&&enemy.y===0&&isXenoTrialsOperationContactV251(enemy,{x:state.cargoX,radius:65})).length;
    state.integrity=Math.max(0,state.integrity-Math.min(3,pressure)*3);}
   if(state.cargoTravelTicks===entry.objectives[0].requiredTicks)complete(0);
  }else if(entry.kind==='relay'){
@@ -427,11 +432,11 @@ export function stepXenoTrialsOperationV188(state,match,dt,input={},emit=null){
    }
    state.depotTicks=0;
   }else{
-   state.depotTicks=interact&&nearby(player,entry.depot)?state.depotTicks+1:0;
+   state.depotTicks=interact&&isXenoTrialsOperationContactV251(player,entry.depot)?state.depotTicks+1:0;
    if(state.depotTicks>=entry.depot.requiredTicks){state.delivered[state.carrying]=true;state.carrying=-1;state.depotTicks=0;
     emit?.('operation-delivery-v188',{operationId:entry.id,delivered:state.delivered.filter(Boolean).length});}
   }
-  if(state.delivered.every(Boolean))state.exitTicks=interact&&nearby(player,entry.exit)?Math.min(entry.exit.requiredTicks,state.exitTicks+1):0;
+  if(state.delivered.every(Boolean))state.exitTicks=interact&&isXenoTrialsOperationContactV251(player,entry.exit)?Math.min(entry.exit.requiredTicks,state.exitTicks+1):0;
  }
  if(state.integrity<=0){finish(state,'failed','structure-destroyed',emit);return state;}
  const objectivesDone=entry.kind==='extraction'?state.delivered.every(Boolean)&&state.exitTicks===entry.exit.requiredTicks:state.completed.every(Boolean);
@@ -572,7 +577,7 @@ export function getXenoTrialsOperationViewV188(match){
  if(deflectors)({entities,target}=getXenoTrialsDeflectorTargetsV226(match,deflectors));
  if(['beacon','purge'].includes(entry.kind)&&state.status==='active'){
   const player=match.fighters?.[0],remaining=entities.filter(entity=>!entity.completed);
-  const touching=remaining.filter(entity=>entity.active&&nearby(player,entity));
+  const touching=remaining.filter(entity=>entity.active&&isXenoTrialsOperationContactV251(player,entity));
   // When the order is free, point toward the closest unfinished objective.
   if((entry.batteryTicksV219||collector)&&target&&Number.isFinite(player?.x))target=remaining.filter(entity=>entity.active).reduce((nearest,entity)=>
    Math.abs(entity.x-player.x)<Math.abs(nearest.x-player.x)?entity:nearest,target);
@@ -592,7 +597,7 @@ export function getXenoTrialsOperationViewV188(match){
    {...entry.exit,active:state.delivered.every(Boolean),completed:state.status==='completed',progress:state.exitTicks});
   target=state.carrying>=0?entities.find(entity=>entity.kind==='depot'):state.delivered.every(Boolean)?entities.find(entity=>entity.kind==='exit'):entities.find(entity=>entity.kind==='supply'&&!entity.completed);
   if(target?.kind==='supply'){
-   target=entities.find(entity=>entity.kind==='supply'&&!entity.completed&&nearby(match.fighters?.[0],entity))||target;
+   target=entities.find(entity=>entity.kind==='supply'&&!entity.completed&&isXenoTrialsOperationContactV251(match.fighters?.[0],entity))||target;
   }
  }
  const done=entry.kind==='extraction'?state.delivered.filter(Boolean).length:doneCount(state);
