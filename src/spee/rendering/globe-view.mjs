@@ -3,7 +3,7 @@ import {NOISE} from './approach-view.mjs';
 import {BLOCS,GLOBE,toVector} from '../game/sol.mjs';
 let maps=null;
 export const earthReady=()=>Boolean(maps);
-export async function loadEarth(T,load,urls){if(maps)return true;const [day,night,data]=await Promise.all([urls.day,urls.night,urls.data].map(load));for(const t of [day,night,data]){t.wrapS=T.RepeatWrapping;t.anisotropy=8;}day.colorSpace=T.SRGBColorSpace;maps={day,night,data};return true;}
+export async function loadEarth(T,load,urls){if(maps)return true;const [day,night,data]=await Promise.all([urls.day,urls.night,urls.data].map(load));for(const t of [day,night,data]){t.wrapS=T.RepeatWrapping;t.anisotropy=4;}day.colorSpace=T.SRGBColorSpace;maps={day,night,data};return true;}
 // One reading of the ground under a unit vector, shared by the globe, the planet and the bay window.
 const GROUND=`uniform sampler2D day,night,data;uniform vec3 sun,tint[6];uniform float t,zones,rise;${NOISE}
 vec2 at(vec3 p){return vec2(atan(p.x,p.z)*.15915494+.5,asin(clamp(p.y,-1.,1.))*.31830989+.5);}
@@ -36,7 +36,7 @@ export function buildEarth(T,{radius=1500,site={lat:44,lon:5},face=null,sun,zone
 }
 // The globe over the map table, with the point in the hand and the landing place already chosen.
 export function buildTableGlobe(T,{pin}){
- const g=new T.Group(),e=buildEarth(T,{radius:GLOBE.r,zones:1,rise:.075,sun:[-.3,.7,-.5],detail:[320,200]});g.rotation.y=Math.PI;g.add(e);const mark=(c,r)=>{const m=new T.Group(),k=new T.MeshBasicMaterial({color:c,fog:false}),ring=new T.Mesh(new T.TorusGeometry(r,.0022,8,40),k),post=new T.Mesh(new T.CylinderGeometry(.0014,.0014,.09,8).rotateX(Math.PI/2).translate(0,0,.045),k),dot=new T.Mesh(new T.SphereGeometry(.007,14,10),k);dot.position.z=.09;m.add(ring,post,dot);m.visible=false;g.add(m);return m;},hand=mark(new T.Color(2.4,1.5,.4),.022),chosen=mark(new T.Color(.6,2.4,1.2),.03);
+ const g=new T.Group(),e=buildEarth(T,{radius:GLOBE.r,zones:1,rise:.075,sun:[-.3,.7,-.5],detail:[320,200]});g.rotation.set(GLOBE.tilt,Math.PI,0,'YXZ');g.add(e);const mark=(c,r)=>{const m=new T.Group(),k=new T.MeshBasicMaterial({color:c,fog:false}),ring=new T.Mesh(new T.TorusGeometry(r,.0022,8,40),k),post=new T.Mesh(new T.CylinderGeometry(.0014,.0014,.09,8).rotateX(Math.PI/2).translate(0,0,.045),k),dot=new T.Mesh(new T.SphereGeometry(.007,14,10),k);dot.position.z=.09;m.add(ring,post,dot);m.visible=false;g.add(m);return m;},hand=mark(new T.Color(2.4,1.5,.4),.022),chosen=mark(new T.Color(.6,2.4,1.2),.03);
  const put=(m,q)=>{m.visible=Boolean(q);if(!q)return;const v=new T.Vector3(...toVector(q.lat,q.lon));m.position.copy(v).multiplyScalar(GLOBE.r*1.012);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v);};
  return {g,update(dt,time,{aim=null,use=0}={}){e.userData.u.t.value=time;put(hand,aim);hand.scale.setScalar(1+use*.7);put(chosen,pin());}};
 }
