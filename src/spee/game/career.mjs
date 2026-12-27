@@ -8,6 +8,7 @@ import {createNests} from './nests.mjs';
 import {createDynamicIncidentEngine} from '../core/dynamic-incidents.mjs';
 import {createColonyPopulationSession} from '../core/colony-population.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
+import {readCare,TEND_DAYS,settleContact} from './infirmary.mjs';
 import {createUscmArsenalLoadout,weaponSpec} from '../core/arsenal-1to1.mjs';
 import {KIT_SLOTS,kitOption,usable,archetypeById} from './marine-kit.mjs';
 import {readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
@@ -43,7 +44,7 @@ const dist=([a,b])=>Math.round(Math.hypot(WORLDS[a].x-WORLDS[b].x,WORLDS[a].y-WO
 export const OPHIR_ATLAS=createAtlas(Object.keys(WORLDS).map(id=>({id,provenance:'original'})),ROUTES.map(([a,b],i)=>({id:'r'+i,a,b,lightYears:dist([a,b])})));
 const SPEED_LY_PER_DAY=.7,FUEL_PER_LY=4;
 
-export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman'}={},saved=null){
+export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman',permadeath=false}={},saved=null){
  if(saved!==null&&(saved?.version!==1||!saved.profile||!Number.isFinite(saved.day)||!WORLDS[saved.location]))throw Error('Invalid career save');
  const s=saved?structuredClone(saved):null;
  const profile=s?.profile??{name:String(name).slice(0,24)||'Petrel',callsign:String(callsign).slice(0,16),body:body==='f'?'f':'m',tone,hair,difficulty,seed,specialty};
@@ -62,6 +63,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  let squad=(s?.squad??['lindholm','zielinski']).filter(known);
  let city=s?.city??null;
  if(!s)medical.triggerCryoWake({durationYears:.8});
+ const care=readCare(s?.care);if(!s&&permadeath===true)profile.permadeath=true;
  const note=(fr,en)=>{log.unshift({day:Math.floor(day),fr,en});if(log.length>40)log.pop();};
  const completed=()=>campaign.state.completedChapters.length;
  const wallet=()=>{const c=campaign.state,b=board.state,w=war.state;return{req:c.uscmRequisitions+b.uscmRequisitions+w.uscmRequisitions-spent.req,credits:c.civilCredits+b.civilCredits+w.civilCredits-spent.credits};};
@@ -224,6 +226,14 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // The epilogue is owed once the last chapter is closed, until it has been walked.
   epilogue(v){if(v)flags.epilogue=v;return flags.epilogue==='owed'?campaign.state.epilogue:null;},
   heal(){const r=career.medical.runMedPodTriage();career.medical.runQuarantineAirlockDecontamination();if(career.medical.state.quarantineStatus==='quarantined')career.medical.runQuarantineAirlockDecontamination();advance(.25);return r;},
+  care,
+  // A visit at the bedside, once a day: the drip, the dressing, a word.
+  tend(id){if(injured[id]){injured[id]-=TEND_DAYS;care.tended[id]=Math.floor(day);if(injured[id]<=day)delete injured[id];}},
+  salute(){care.salute=Math.floor(day);for(const c of Object.values(condition))c.stress=Math.max(0,c.stress-10);},
+  // Only a career that chose it ends with its marine. The file stays; nobody plays it again.
+  // Only a death counts, and only a real one: a drill or an archive kills nobody.
+  mortal(result){const m=find(result.missionId);return Boolean(profile.permadeath&&!care.ended&&!result.ok&&['killed','latched'].includes(result.reason)&&m&&m.kind!=='archive'&&m.kind!=='training'&&!m.avp);},
+  end(result){if(!this.mortal(result))return false;const m=find(result.missionId);care.ended={day:Math.floor(day),fr:m.fr,en:m.en,reason:result.reason};note(`${profile.name} est mort au combat`,`${profile.name} was killed in action`);op=null;active=null;return true;},
   rest(days=1){advance(days);for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-22*days);c.fatigue=Math.max(0,c.fatigue-30*days);}for(let i=0;i<20;i++)career.medical.stepVitals(5,{resting:true,bleedRate:0});return day;},
   // --- Service life
   setSpecialty(id){const p=SPECIALTIES[id];if(!p||p.fixed||SPECIALTIES[profile.specialty].fixed||id===profile.specialty)return {ok:false};profile.specialty=id;advance(1);return {ok:true};},
@@ -283,9 +293,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    stats.kills+=result.kills;stats.shots+=result.shots;stats.hits+=result.hits;stats.missions++;if(!result.ok)stats.failed++;
    if(!isolated){stats.civiliansSaved+=result.civiliansSaved;stats.civiliansLost+=result.civiliansLost;
     // Era records run on their own sealed kit: nothing they do reaches the ship's armoury or infirmary.
-    if(!m.weapons&&!m.unarmed)career.arsenal=createUscmArsenalLoadout(result.arsenal);career.medical=createMedicalSurvivalSession(result.medical);armor=Math.min(armor,60);
+    if(!m.weapons&&!m.unarmed)career.arsenal=createUscmArsenalLoadout(result.arsenal);career.medical=createMedicalSurvivalSession(result.medical);armor=Math.min(armor,60);settleContact(career,Boolean(result.contact));
     const fate=rng('fate'+profile.seed+Math.floor(day)+m.id);
-    for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<.45){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6);}
+    for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<(result.evacuated?.includes(id)?.08:.45)){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6)-(result.evacuated?.includes(id)?2:0);}
     for(const id of squad){const c=condition[id]??=freshCondition();if(report.lost.length)c.stress=Math.min(100,c.stress+25);c.fatigue=Math.min(100,c.fatigue+24);c.stress=Math.min(100,c.stress+Math.min(30,6+result.kills*.7));if(result.ok)c.xp=Math.min(12,c.xp+1);const q=recruit(id);if(q)q.missions++;}
     for(const id of Object.keys(condition))if(!known(id))delete condition[id];
     squad=squad.filter(id=>!injured[id]&&known(id));
@@ -337,7 +347,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   },
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
-  save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],paid:[...s2.paid],city:structuredClone(city),
+  save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
    nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
@@ -345,4 +355,4 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
 // Storage: three slots under the game's own prefix; the 2D game's keys are never opened.
 export const saveCareer=(storage,slot,career)=>{if(!SAVE_SLOTS.includes(slot))throw Error('Invalid slot');storage.setItem(CAREER_KEY+slot,JSON.stringify(career.save()));};
 export function loadCareer(storage,slot){if(!SAVE_SLOTS.includes(slot))throw Error('Invalid slot');const raw=storage.getItem(CAREER_KEY+slot);if(!raw)return null;return createCareer({},JSON.parse(raw));}
-export function listCareers(storage){return SAVE_SLOTS.map(slot=>{try{const c=loadCareer(storage,slot);if(!c)return {slot,empty:true};const s=c.state;return {slot,empty:false,name:c.profile.name,day:Math.floor(s.day),rankFr:s.rankFr,rankEn:s.rankEn,completed:s.completed};}catch{return {slot,empty:false,damaged:true};}});}
+export function listCareers(storage){return SAVE_SLOTS.map(slot=>{try{const c=loadCareer(storage,slot);if(!c)return {slot,empty:true};const s=c.state;return {slot,empty:false,name:c.profile.name,day:Math.floor(s.day),rankFr:s.rankFr,rankEn:s.rankEn,completed:s.completed,ended:c.care.ended,permadeath:Boolean(c.profile.permadeath)};}catch{return {slot,empty:false,damaged:true};}});}

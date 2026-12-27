@@ -4,6 +4,7 @@ import {mat,buildWeapon} from './figures.mjs';
 import {FITTED,starAt,PLOT} from '../game/aboard.mjs';
 import {getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {WORLDS,ROUTES} from '../game/catalog.mjs';
+import {createInfirmaryView} from './infirmary-view.mjs';
 export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({}),finish='issue',quality=1}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},geos=new Map(),G=(k,f)=>{if(!geos.has(k))geos.set(k,keep(f()));return geos.get(k);};
  const slab=(w,h,d,r=.015)=>G(`s${w},${h},${d},${r}`,()=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.moveTo(-x,-y);s.lineTo(x,-y);s.lineTo(x,y);s.lineTo(-x,y);s.lineTo(-x,-y);const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*r),bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:3});g.translate(0,0,-(d-2*r)/2);return g;}),cyl=(a,b,h,n=28)=>G(`c${a},${b},${h},${n}`,()=>new T.CylinderGeometry(a,b,h,n));
@@ -61,7 +62,8 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
   else if(k==='food')lay(24,(i,x,z)=>{const o=add(g,G('fruit',()=>new T.SphereGeometry(1,18,14)),mat('wfood'+i%3,[0x9a3d22,0x7f8f35,0xc08a34][i%3],{rough:.55}),x,.08+r(i,4)*.07,z);o.scale.setScalar(.05+r(i,3)*.022);});
   else for(let i=0;i<8;i++){const x=-.38+(i%4)*.25,z=i<4?-.12:.13;add(g,slab(.21,.13,.2,.015),mat('wmed',0xd6d8d2,{rough:.5}),x,.1,z);add(g,slab(.09,.026,.004,.001),red,x,.11,z+.102);add(g,slab(.026,.09,.004,.001),red,x,.11,z+.102);}};
  const local=(g,fx)=>{g.updateMatrixWorld(true);return g.worldToLocal(new T.Vector3(fx.x,fx.y,fx.z));};
- for(const q of FITTED[deck]??[]){const g=grp(root,q.x,0,q.z);g.rotation.y=q.yaw;
+ const ward=createInfirmaryView(T,{root,add,grp,slab,cyl,G,glow,keep,sign,mats:{paint,dark,steel,yellow,red,pad},mat,fixtures,plate,facts,local});ward.beds();
+ for(const q of FITTED[deck]??[]){const g=grp(root,q.x,0,q.z);g.rotation.y=q.yaw;if(ward.draw(q,g))continue;
   if(q.kind==='gunrack'){add(g,slab(q.hx*2,1.86,.06),paint,0,1.13,-.06);for(const x of [-q.hx+.05,q.hx-.05]){add(g,slab(.09,2.1,.14),dark,x,1.05,0);add(g,slab(.12,.06,.62),dark,x,.03,0);}add(g,slab(q.hx*2,.1,.2),dark,0,2.08,.02);add(g,slab(q.hx*2-.3,.03,.05),mat('rackl',0x1a1d1c,{emissive:0xfff0d0,glow:2.4}),0,2.02,.1);for(let i=0;i<9;i++)add(g,slab(q.hx*2-.24,.012,.012,.003),dark,0,.34+i*.2,-.024);
    for(const fx of fixtures.filter(k=>k.kind==='gun')){const p=local(g,fx);if(Math.abs(p.z)>.6||Math.abs(p.x)>q.hx)continue;const slot=grp(g,p.x,p.y,.04);for(const x of [-.17,.17]){add(slot,cyl(.012,.012,.14,10),steel,x,-.055,.05,Math.PI/2);add(slot,cyl(.017,.017,.03,10),pad,x,-.055,.12,Math.PI/2);}
     const gun=buildWeapon(fx.act[1],finish),b=new T.Box3().setFromObject(gun),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),hang=grp(slot,0,.05,.09),turned=new T.Group(),k=Math.min(1,.84/Math.max(z.z,.01));gun.position.sub(c);turned.add(gun);turned.rotation.y=-Math.PI/2;turned.scale.setScalar(k);hang.add(turned);gun.traverse(o=>{if(o.isMesh)o.castShadow=quality>.6;});guns.push({fx,hang});sign(slot,.78,.17,0,-.235,.0,()=>plate(fx));}}
@@ -110,8 +112,9 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
  }
  // Plates over the breakers, valves, levers and keypads drawn by the devices.
  for(const fx of fixtures.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind))){const g=grp(root,fx.x,0,fx.z);g.rotation.y=fx.yaw;const high=fx.kind==='breaker'||fx.kind==='wheel';if(fx.kind==='keypad'||fx.kind==='wheel')add(g,cyl(.014,.014,.6,10),steel,0,1.25,-.12);add(g,slab(.72,.4,.035,.01),dark,0,high?1.72:1.66,-.09);sign(g,.67,.35,0,high?1.72:1.66,-.069,()=>plate(fx));}
- return {root,
+ return {root,shower:s=>ward.shower(s),
   update(dt,time,{aimed=null,use=0,lying=0,route=null,goal=null,token=null}={}){
+   ward.update(dt,time,{aimed,use});
    for(const r of racked){const q=facts(r.fx),s=q.state,mine=token===r.fx.act[1];r.h.visible=s==='idle'||s==='dock'||s==='building';r.frame.visible=s==='building'||s==='planned'||s==='dock';const y=(mine?.12:aimed===r.fx?.05:0);r.lift=(r.lift??0)+(y-(r.lift??0))*Math.min(1,dt*9);r.o.position.y=r.lift;r.o.rotation.y=mine?time*.9:0;}
    if(fleetOn){const n={};for(const t of fleetOn.list){const q=facts(t.fx).ship;t.o.visible=Boolean(q);if(!q)continue;const a=fleetOn.at(q.place.a),b=fleetOn.at(q.place.b),k=q.place.a+q.place.b,i=n[k]=(n[k]??-1)+1;t.o.position.copy(a).lerp(b,q.place.t);t.o.position.y+=q.place.a===q.place.b?-.06-i*.028:.025;if(q.place.a!==q.place.b)t.o.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);}}
    for(const {fx,h,m} of files){const q=facts(fx),z=q.state==='active'?.2:aimed===fx&&q.can?.12+use*.1:.05;h.visible=q.state!=='empty';h.position.z+=(z-h.position.z)*Math.min(1,dt*9);h.rotation.x=(h.position.z-.05)*-.8;m.emissive.setHex(q.state==='active'?0x4dff9a:0xffa62a);m.emissiveIntensity=q.state==='active'?2.2:q.state==='ready'?1.3:.05;}
@@ -126,5 +129,5 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
    if(pod){const o=lying>0?0:1.25;pod.lid.rotation.z+=(o-pod.lid.rotation.z)*Math.min(1,dt*3.2);pod.beam.visible=lying>0;pod.beam.position.z=Math.sin(time*2.6)*.95;}
    if(table){const on=new Set(route??[]);for(const l of table.lanes)l.bar.visible=on.has(l.a)&&on.has(l.b);for(const s of stars){const a=aimed===s.fx,here=facts(s.fx).state==='here';s.ball.scale.setScalar(a?1.35+use*.5:1);s.halo.visible=a||here||s.id===goal;s.halo.material.color.setHex(here?0x4dff9a:s.id===goal?0xffa62a:0x9ff0d4);s.halo.scale.setScalar(here||a?1.2:1.2+Math.sin(time*4)*.2);s.s.material.opacity=a?1:.62;s.s.scale.set(a?.4:.3,a?.075:.056,1);}}
   },
-  dispose(){root.parent?.remove(root);for(const o of own)o.dispose?.();}};
+  dispose(){ward.dispose();root.parent?.remove(root);for(const o of own)o.dispose?.();}};
 }

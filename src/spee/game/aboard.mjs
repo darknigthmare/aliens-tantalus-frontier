@@ -7,6 +7,7 @@ import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
+import {CARE_FIXTURES,careFacts,careWork,bedsOf} from './infirmary.mjs';
 export {FITTED,fittedBoxes} from './aboard-plan.mjs';
 const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
@@ -62,12 +63,14 @@ export function fixtures(deck,career,desk=null,craft=null){
   put('eva','lever',front(on('console','C',3),0,1.38,0),.3,1.2,['eva']);
   const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
  }
- if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
+ if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['wash']);}
+ for(const [id,kind,n,dx,y,out,r,hold,act] of CARE_FIXTURES[deck]??[])put(id,kind==='carecart'?'drawer':kind,front(on(kind,deck,n),dx,y,out),r,hold,act);
+ if(deck==='B')for(const b of bedsOf(career))put('tend:'+b.id,'drip',{x:b.drip[0],y:1.35,z:b.drip[1],yaw:b.z>0?Math.PI:0},.3,1.6,['tend',b.id]);
  return list;
 }
 // What the plate beside the object must say, as facts: the words belong to the language in use.
 export function factsOf(career,fx){
- const s=career.state,[what,id]=fx.act,a=career.arsenal.state;
+ const s=career.state,[what,id]=fx.act,a=career.arsenal.state;{const q=careFacts(career,fx);if(q)return q;}
  switch(what){
   case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
   case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
@@ -103,7 +106,7 @@ export function factsOf(career,fx){
 }
 // Things the hand settles at once. Journeys (course, sleep, launch, post, lie) are handed back to the scene.
 export function workFixture(career,fx){
- const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};
+ const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};{const w=careWork(career,fx);if(w)return w;}
  switch(what){
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
   case'ammo':return {...career.resupply(),did:'supplied'};

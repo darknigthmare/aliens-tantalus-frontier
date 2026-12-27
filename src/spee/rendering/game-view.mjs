@@ -10,6 +10,7 @@ import {GRID_NAMES} from '../game/text.mjs';
 import {createDevicesView} from './devices-view.mjs';
 import {createAboardView} from './aboard-view.mjs';
 import {CREW} from '../game/crew.mjs';
+import {createCareView,careParts,wearDressings} from './survival-view.mjs';
 import {VACUUM_LOOK,readWardrobe,outfitById} from '../game/wardrobe.mjs';
 const UNITS={joe:'joe',merc:'merc',pirate:'pirate',yautja:'yautja'};
 const turn=(o,yaw,k)=>{o.rotation.y+=Math.atan2(Math.sin(yaw-o.rotation.y),Math.cos(yaw-o.rotation.y))*Math.min(1,k);};
@@ -41,6 +42,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  // The weapon in hand, with the marine's own forearms.
  const mySex=profile.body==='f'?'female':'male',held=new T.Group();camera.add(held);
  const reachArm=new T.Group();reachArm.rotation.y=Math.PI;reachArm.visible=false;camera.add(reachArm);let armReady=false,offHand=null;
+ const nurse=op?createCareView(T,camera,{look:myLook,skin:(profile.tone??1)%5,sex:mySex}):null,bands=op?careParts(T):null;let nursing=0;
  let heldId=null,gun=null,ledTex=null,ledCtx=null,ledText='';let reload=0,bob=0,aimK=0;
  function hold(id){
   if(heldId===id)return;heldId=id;held.clear();gun=null;ledTex?.dispose();ledTex=null;ledText='';if(!id)return;
@@ -73,7 +75,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
   const ring=new T.Mesh(keep(new T.RingGeometry(8.86,9,72)),beaconMat);ring.rotation.x=-Math.PI/2;ring.position.set(-2.2,.06,-1.2);g.add(ring);root.add(g);const base=geo.attributes.position.array.slice();
   return{update(dt,o,time){const k=o.objectiveIndex>q.index?1:o.objectiveIndex===q.index?o.seized/100:0,ours=k>=.5;m.map=tex[ours?1:0];f.position.y=1.2+Math.abs(k-.5)*2*5.4;ring.visible=o.objectiveIndex===q.index;const a=geo.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3];a.setZ(i,Math.sin(x*3.4-time*5.5+base[i*3+1])*.1*x);}a.needsUpdate=true;geo.computeVertexNormals();}};}
  let shake=0,gore=true,calm=false;
- return {root,site:view,air:{...view.air,lights:[flash,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
+ return {root,shower:s=>deckView?.shower(s),site:view,air:{...view.air,lights:[flash,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
   event(e){
    const p=op?.player;
    if(e.type==='shot'){const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);if(e.weapon==='m240_incinerator'){for(let i=0;i<2;i++){const o=new T.Mesh(ballG,i?fireCore:fireMat);const a=m.clone(),b=new T.Vector3(...e.end);later(o,.34,k=>{const q=1-k;o.position.copy(a).lerp(b,q);o.position.y+=Math.sin(q*3)*.15;o.scale.setScalar((.06+q*.62)*(i?.6:1));});}flash.color.set(0xff8a3a);}
@@ -122,13 +124,15 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    // One left hand: off the weapon while it works.
    if(offHand)offHand.visible=touch<.12;
    held.position.y-=touch*.09;held.position.x+=touch*.05;
+   // The hands leave the weapon for the wound, or for the harness of whoever is down.
+   if(nurse){const b=op.body.s;nursing=nurse.update(dt,time,{care:b.care,drag:Boolean(b.drag),hide:Boolean(p.vehicle||p.loader||p.latched||p.down>0),third:out,gore});held.position.y-=nursing*(b.drag?.05:.42);held.rotation.x+=nursing*(b.drag?.12:.5);if(offHand&&nursing>.1)offHand.visible=false;const sway=b.breath*.006+b.shaking*.004+b.chill*.003;held.position.x+=Math.sin(time*(1.6+b.breath*2.2))*sway+Math.sin(time*23)*b.shaking*.0016+Math.sin(time*17)*b.chill*.0016;held.position.y+=Math.sin(time*(3.2+b.breath*4.4))*sway;}
    handles.update(dt,time,{index:op?op.objectiveIndex:-1,aimed:p.device??null,use:p.device&&p.useNeed?Math.min(1,p.use/p.useNeed):0,deck,goal:goalDeck});deckView?.update(dt,time,{aimed:p.device??null,use:p.use??0,lying:p.lying?1:0,route,goal:goalStar,token});
    if(op&&p.device&&p.use>0&&(p.reach??0)>0){work+=dt*(p.device.kind==='seam'?55:p.device.kind==='wheel'?9:0);for(;work>=1;work--){const q=handles.source(p.device);if(q)burst(q.at,p.device.kind==='seam'?'spark':'dust',q.dir,p.device.kind==='seam'?.5:.6);}if(p.device.kind==='seam'){flash.position.set(p.device.x,p.y+.9,p.device.z);flash.color.set(0x9fc4ff);flash.intensity=calm?3:7+Math.sin(time*71)*4;}}
    // Lights
    const on=op?(p.torch&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}torch.intensity=on?(site.indoor?38:44)*glare:0;flash.intensity*=Math.exp(-dt*22);
    view.update(dt,camera.position,{alarm:op&&(op.holdLeft>0&&op.player.holding)?1:0,dark:op?.mission.hazard==='emp_storm'||op?.mission.id?.includes('emp_outage'),off:Boolean(site.dark)});
    for(const a of actors.values())a.seen=false;
-   if(out){const id=op?(op.armed?op.arsenal.state.activeWeapon:null):null,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish})),fw=Math.min(6,op?moving*3.5:moving);place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG});}
+   if(out){const id=op?(op.armed?op.arsenal.state.activeWeapon:null):null,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish})),fw=Math.min(6,op?moving*3.5:moving);place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG});if(op)wearDressings(T,bands,h,op.body.s.dressed);}
    if(op){
     for(const e of op.enemies){
      if(e.hidden&&!(p.latched&&p.latched.id===e.id))continue;if(e.hp<=0&&op.time-e.diedAt>16)continue;
@@ -153,11 +157,11 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     if(apc){const v=op.vehicle;apc.visible=!seat;apc.position.set(v.x,site.ground(v.x,v.z),v.z);apc.rotation.y=v.yaw;apc.userData.wheels.forEach(w=>w.rotation.x+=v.speed*dt/(apc.userData.radius??.62));apc.userData.turret.rotation.y=p.vehicle?(p.seat==='turret'?p.yaw:v.gun??v.yaw)-v.yaw:0;
      if(seat){cabin??=(()=>{const q=buildInterior(T,{renderer,scene,quality});root.add(q.group);return q;})();cabin.group.visible=true;cabin.update(dt,op,p.seat,[apc,held,beacon]);}else if(cabin)cabin.group.visible=false;}
     flags.forEach(f=>f.update(dt,op,time));
-   }else for(const n of walker.npcs){const h=actor('n'+n.id,()=>n.look!==undefined?buildHuman({outfit:n.job==='child_family'?'civil':n.job==='maintenance_synth'?'joe':n.job==='miner_tech'||n.look%5===0?'tech':'civil',sex:n.sex,child:n.child,seed:n.look,skin:n.look%5,hair:n.look%6,weapon:null,scale:n.child?.72:n.look%6===5?.93:1}):crewFigure(n.id,null,n.i));place(h,n,dt*7);animateHuman(h,dt,{speed:n.moving,talk:talking===n.id});}
+   }else for(const n of walker.npcs){const h=actor('n'+n.id,()=>n.look!==undefined?buildHuman({outfit:n.job==='child_family'?'civil':n.job==='maintenance_synth'?'joe':n.job==='miner_tech'||n.look%5===0?'tech':'civil',sex:n.sex,child:n.child,seed:n.look,skin:n.look%5,hair:n.look%6,weapon:null,scale:n.child?.72:n.look%6===5?.93:1}):crewFigure(n.id,null,n.i));place(h,n,dt*7);if(n.bed){h.root.position.set(n.x+Math.sin(n.yaw)*.62,n.bed,n.z+Math.cos(n.yaw)*.62);for(let i=h.laid?0:8;i>0;i--)animateHuman(h,.25,{dead:true});h.laid=true;animateHuman(h,dt,{dead:true});continue;}animateHuman(h,dt,{speed:n.moving,talk:talking===n.id});}
    beacon.visible=Boolean(marker);if(marker){beacon.position.set(marker.x,site.ground(marker.x,marker.z)+.03+Math.abs(Math.sin(time*1.6))*.06,marker.z);beaconMat.opacity=.25+.2*Math.sin(time*3.2);}
    for(const [k,a] of actors)if(!a.seen){root.remove(a.root);actors.delete(k);}
    for(let i=fx.length;i--;){const q=fx[i];q.life-=dt;if(q.life<=0){root.remove(q.o);fx.splice(i,1);}else q.step(q.life/q.max);}
   },
-  dispose(){shared.dry.value=0;spray.dispose();cabin?.dispose();camera.remove(held);camera.remove(reachArm);handles.dispose();deckView?.dispose();scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
+  dispose(){shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();camera.remove(held);camera.remove(reachArm);handles.dispose();deckView?.dispose();scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
  };
 }

@@ -1,9 +1,10 @@
 // V192 — Field simulation shared by every mission: movement, fire, creatures, soldiers, synthetics, squad, civilians,
 // objectives, vehicles, exposure and extraction. No renderer, no clock, no storage: step(dt,input) only.
+import {createSurvival,zoneOfHit,woundOf,stepNerve,steady,haul,HEAVY,LOW,KIT_HEALTH,DRAG_SPEED,DRAG_REACH,EXIT_SAFE} from './survival.mjs';
 import {moveBody} from '../core/collision.mjs';
 import {createAdaptiveXenomorph,stepAdaptiveXenomorph,createEnemyUnit,stepEnemyUnit} from '../core/xeno-ai.mjs';
 import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1,USCM_ALTERNATE_ARMS,weaponSpec} from '../core/arsenal-1to1.mjs';
-import {createMedicalSurvivalSession,ANATOMICAL_ZONES_6} from '../core/medical-survival.mjs';
+import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
 import {tracesFor,crisisOf,TRACE_SECONDS} from './traces.mjs';
 import {createDiegeticTerminalSession} from '../core/diegetic-terminal.mjs';
 import {placeDevices,deviceBoxes,aimedDevice,aimedPanel,workPanel,doorShut,doorWanted,CHOICE_SECONDS,GRAVITY_SECONDS,GRID_BUDGET,FORCE_SECONDS} from './devices.mjs';
@@ -48,6 +49,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(resume)seed=resume.seed;
  const site=createMissionSite(mission,seed),nav=createNav(site),devices=placeDevices(site,mission),r=rng('sim'+mission.id+seed+(resume?.objective??0));
  let gun=createUscmArsenalLoadout(resume?.arsenal??arsenal);const med=createMedicalSurvivalSession(resume?.medical??medical);
+ const body=createSurvival(resume?.survival??null,{synthetic:Boolean(perks.airless)}),bodyFactors=()=>body.factors(med.state);
  const armed=!mission.unarmed,allowed=mission.weapons??[...Object.keys(USCM_ARSENAL_1TO1),...Object.keys(USCM_ALTERNATE_ARMS)];
  if(mission.weapons)gun.equipWeapon(mission.weapons[0]);
  const grid=devices.some(d=>d.circuit)?createDiegeticTerminalSession({siteId:mission.id,powerBudget:GRID_BUDGET},resume?.grid??{version:1,siteId:mission.id,powerBudget:GRID_BUDGET,circuits:{lights:true,cameras:false,door_locks:false,air_purification:false}}):null;let fed=grid?.state.circuits??{lights:true};site.dark=grid?!fed.lights:false;
@@ -57,7 +59,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   torch:true,suit:100,oxygen:100,cooldown:0,reloading:0,latched:null,recoil:0,vehicle:false,loader:false,use:0,turrets:(turret?1:0)+(perks.turrets??0),kills:resume?.kills??0,shots:0,hits:0};
  let time=resume?.time??0,objective=resume?.objective??0,stage='active',status='active',nextId=1,order='follow',orderPoint=null,holdLeft=0,waveAt=0,seized=0,noise=null,ambient=0;
  const choices={...(resume?.choices??{})},enemies=[],pools=[],flares=[],turrets=[],civilians=[],eggs=[],cocoons=[],loot=[],seen={...(resume?.seen??{})};
- let lowest=resume?.lowest??100,intel=resume?.intel??0,infectedSaved=0,partial=null;const work=perks.work??1;
+ let contact=Boolean(resume?.contact),lowest=resume?.lowest??100,intel=resume?.intel??0,infectedSaved=0,partial=null;const work=perks.work??1;
  let civiliansSaved=resume?.civiliansSaved??0,civiliansLost=resume?.civiliansLost??0,fail=null,supply=1,joined=false;
  const mates=squad.filter(id=>(SQUAD_NAMES[id]||roster[id])&&!mission.solo&&!mission.unarmed).slice(0,3).map((id,i)=>({id,name:roster[id]?.name??SQUAD_NAMES[id],aim:roster[id]?.aim??(id==='alden3'?.72:.56),work:roster[id]?.work??(id==='mensah'?1.7:1),medic:roster[id]?.medic??id==='marceau',face:roster[id]?.recruit??null,x:site.spawn.x+(i-1)*1.3,z:site.spawn.z-1.2,y:0,yaw:0,hp:resume?.squad?.[id]??roster[id]?.hp??130,max:roster[id]?.hp??130,cool:0,down:0,moving:0,firing:0,synthetic:id==='alden3'}));
  if(resume)mates.forEach((m,i)=>{const c=nav.center(nav.snap(at.x+(i-1)*1.2,at.z-1.4));m.x=c.x;m.z=c.z;});
@@ -139,13 +141,14 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(player.vehicle){vehicle.hp-=amount*.5;if(vehicle.hp<=0){vehicle.hp=0;player.vehicle=false;emit('vehicleLost');}return;}
   let a=amount*(difficulty>1?1.25:difficulty<1?.7:1);if(player.loader)a*=.35;
   const absorbed=Math.min(player.armor,a*.4);player.armor-=absorbed;a-=absorbed;player.health-=a;lowest=Math.min(lowest,Math.max(0,player.health));
-  if(a>=5)med.applyZoneTrauma(ANATOMICAL_ZONES_6[Math.floor(r()*6)],kind,Math.min(30,a*.45));
-  emit('hurt',{amount:a,from:from?{x:from.x,z:from.z}:null});
+  let zone=null;if(a>=5){const v=from?[from.x-player.x,from.z-player.z]:[0,0],L=Math.hypot(...v)||1,side=(-v[0]*Math.cos(player.yaw)+v[1]*Math.sin(player.yaw))/L;if(HEAVY.includes(from?.kind)&&kind==='laceration')kind='blunt';
+   zone=zoneOfHit(r(),{low:LOW.includes(from?.kind)||from?.pool===true,side:Math.abs(side)>.35?Math.sign(side):0,crouch:player.crouch});kind=woundOf(kind,zone,a);med.applyZoneTrauma(zone,kind,Math.min(30,a*.45));body.hit(zone,a,{sealed:site.airless||site.underwater,kind});}
+  emit('hurt',{amount:a,...(zone?{zone,kind}:{}),from:from?{x:from.x,z:from.z}:null});
   if(player.health<=0){player.health=0;player.latched=null;
    if(mates.some(m=>m.hp>0&&!m.down)&&player.revives<2){player.down=mates.some(m=>m.medic&&!m.down)?4:6;player.revives++;emit('down');}
    else{status='failed';fail='killed';emit('failed',{reason:'killed'});}}
  }
- function hurtMate(m,amount){if(m.down||m.hp<=0)return;m.hp-=amount;if(m.hp<=0){m.hp=0;m.down=1;emit('mateDown',{id:m.id});}}
+ function hurtMate(m,amount){if(m.down||m.hp<=0)return;m.hp-=amount;if(m.hp<=0){m.hp=0;m.down=1;emit('mateDown',{id:m.id});if(dist(m,player)<20)body.shock(14);for(const q of mates)if(q!==m&&!q.down&&dist(q,m)<16)q.nerve=(q.nerve??0)+30;}}
  function hitEnemy(e,damage,by='player',kind='ballistic'){
   if(e.hp<=0||e.hidden)return;const p=ENEMIES[e.kind];e.awake=true;e.hurtAt=time;
   if(e.stalker){e.fled+=damage;if(kind==='fire')e.fled+=damage*2;if(e.fled>90){e.fled=0;e.hidden=true;e.vent=22+r()*16;emit('fled',{x:e.x,z:e.z});}return;}
@@ -160,7 +163,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  function fire(){
   const id=gun.state.activeWeapon,[delay,range,spread]=FIRE[id];player.cooldown=delay;
   const shot=gun.fireActiveWeapon(1);if(!shot.ok){emit('empty');player.cooldown=.3;reload();return;}
-  player.shots++;const aim=(player.crouch?.6:1)*(player.moving>.5?1.7:1)/Math.max(.4,med.state.penalties.aimFactor),s=spread*aim*(perks.spread??1)+player.recoil*.012;
+  player.shots++;const aim=(player.crouch?.6:1)*(player.moving>.5?1.7:1)/Math.max(.4,bodyFactors().aim)*(body.s.drag?1.9:1),s=spread*aim*(perks.spread??1)+player.recoil*.012;
   const yaw=player.yaw+(r()-.5)*2*s,pitch=player.pitch+(r()-.5)*2*s,cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp],o=[player.x,player.y+(player.crouch?1.05:1.6),player.z];
   const [,kick,loud]=handling(id);makeNoise(player.x,player.z,loud,true);player.recoil=Math.min(1.6,player.recoil+kick);
   const wall=rayDistance(site,o,dir,range);let end=wall,hit=null;
@@ -195,7 +198,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  const targets=()=>[...(player.down>0?[]:[player]),...mates.filter(m=>m.hp>0&&!m.down),...civilians.filter(c=>c.hp>0&&c.follow&&!c.safe)];
  function strike(e,t,p){
   e.attack=.45;e.cool=p.latch?2:p.ranged?.9+r()*.7:1.05;
-  if(p.latch){if(t===player&&!player.latched&&!player.vehicle&&!player.loader&&player.down<=0){player.latched={left:5,need:7,id:e.id};e.hidden=true;emit('latched');}else if(t!==player){hurtAny(t,30);}return;}
+  if(p.latch){if(t===player&&!player.latched&&!player.vehicle&&!player.loader&&player.down<=0){player.latched={left:5,need:7,id:e.id};contact=true;e.hidden=true;emit('latched');}else if(t!==player){hurtAny(t,30);}return;}
   if(p.ranged){const d=dist(e,t);emit('enemyShot',{from:[e.x,e.y+1.4,e.z],to:[t.x,(t.y??0)+1.1,t.z]});const chance=clamp(.72-d*.018-(t.crouch?.18:0)-(t.moving>.6?.12:0),.12,.8);if(r()<chance)hurtAny(t,p.damage*(1+r()*.4),e);return;}
   hurtAny(t,p.damage*(.85+r()*.3),e);
  }
@@ -249,14 +252,18 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  function stepMate(m,i,dt){
   m.cool-=dt;m.firing=Math.max(0,m.firing-dt);
   m.kit=Math.max(0,(m.kit??0)-dt);
+  if(m.down&&body.s.drag===m.id){m.moving=0;m.revive=0;return;}
+  if(!m.down&&!m.aboard&&stepNerve(m,dt,{foe:enemies.reduce((b,e)=>e.hp>0&&!e.hidden&&e.awake?Math.min(b,dist(e,m)):b,Infinity),down:mates.some(q=>q.down&&!q.safe),near:dist(m,player)<6}))emit('mateShaken',{id:m.id,x:m.x,z:m.z});
   if(m.down){m.moving=0;const aid=mates.some(q=>q.medic&&!q.down&&dist(q,m)<1.7);if(aid||dist(m,player)<1.8&&player.usingFree){m.revive=(m.revive??0)+dt*(aid?.8:perks.revive??1);if(m.revive>2.5){m.down=0;m.hp=55;m.revive=0;emit('mateUp',{id:m.id});}}else m.revive=0;return;}
-  if(m.cool<=0){const busy=order==='regroup'||order==='evacuate',hit=shootFrom(m,busy?7:26,m.id==='zielinski'?15:13,m.aim,m.id);if(hit){m.cool=.16;m.burst=(m.burst??0)+1;m.firing=.12;if(m.burst>4){m.burst=0;m.cool=.75;}makeNoise(m.x,m.z,30,true);}else m.cool=.3;}
+  if(m.cool<=0){const busy=order==='regroup'||order==='evacuate',hit=shootFrom(m,busy?7:26,m.id==='zielinski'?15:13,m.shaken>0?m.aim*.6:m.aim,m.id);if(hit){m.cool=.16;m.burst=(m.burst??0)+1;m.firing=.12;if(m.burst>4){m.burst=0;m.cool=.75;}makeNoise(m.x,m.z,30,true);}else m.cool=.3;}
   let g;if(player.vehicle&&player.seat!=='command'&&(m.aboard||dist(m,vehicle)<4)){m.x=vehicle.x;m.z=vehicle.z;m.moving=0;m.aboard=true;return;}m.aboard=false;
   if(m.medic){if(m.kit<=0&&player.health<45&&player.down<=0&&dist(m,player)<4){m.kit=45;player.health=Math.min(100,player.health+30);emit('patched',{id:m.id});}
    const hurt=mates.find(q=>q!==m&&q.down&&dist(q,m)<16);if(hurt){if(dist(hurt,m)>1.4)walk(m,'aid'+hurt.id,hurt.x,hurt.z,4.4,dt);else{m.moving=0;m.yaw=Math.atan2(hurt.x-m.x,hurt.z-m.z);}return;}}
   if(order==='task'){const o=current(),p=pointOf(objective);
    if(!o||!['use','take','scan','weld'].includes(o.type)){order='follow';}
    else if(i===tasked()){if(Math.hypot(p.x-m.x,p.z-m.z)>1.3){walk(m,'task',p.x,p.z,4,dt);m.busy=0;}else{m.moving=0;m.busy=(m.busy??0)+dt*m.work;if(o.type==='weld')makeNoise(m.x,m.z,14);if(m.busy>=USE_SECONDS[o.type]*1.5){m.busy=0;order='follow';emit('tasked',{id:m.id});finishObjective();}}return;}}
+  // On the order to leave, nobody goes past a comrade on the ground.
+  if(order==='evacuate'){const w=mates.find(q=>q.down&&!q.safe&&body.s.drag!==q.id&&(q.by===undefined||q.by===m.id||mates.find(k=>k.id===q.by)?.down)&&dist(q,m)<14);if(w){w.by=m.id;if(dist(w,m)>1.75){walk(m,'haul'+w.id,w.x,w.z,4.4,dt);return;}walk(m,'exit',site.exit.x,site.exit.z+.8,DRAG_SPEED,dt);const h=haul(m,w);slide(w,h.x,h.z,.3,.5);w.y=site.zeroG?m.y:floor(w.x,w.z);w.yaw=Math.atan2(m.x-w.x,m.z-w.z);if(dist(w,site.exit)<EXIT_SAFE-2){w.safe=true;w.by=undefined;emit('mateSafe',{id:w.id});}return;}}
   if(order==='evacuate'){if(dist(m,site.exit)>2.2+i)walk(m,'exit',site.exit.x+(i-1)*1.3,site.exit.z+.8,5.2,dt);else m.moving=0;return;}
   if(order==='follow'||order==='regroup'||order==='task'){const a=player.yaw+Math.PI+(i-1)*.75,k=2.4+(i%2)*.8;g={x:player.x+Math.sin(a)*k,z:player.z+Math.cos(a)*k,key:'player',slack:1.2};if(order==='regroup')g.slack=.6;else if(dist(m,player)<3.4&&player.moving<.2)g=null;}
   else if(orderPoint)g={x:orderPoint.x+(i-1)*1.4,z:orderPoint.z,key:'order',slack:.8};
@@ -273,7 +280,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   for(const c of cocoons)if(c.state==='held'){if(!c.near&&dist(c,player)<17)c.near=true;if(c.near&&c.infected){c.left-=dt;if(c.left<=0)birth(c,()=>{c.state='dead';});}}
   for(const c of civilians)if(c.infected&&c.hp>0&&!c.safe){c.left-=dt;if(c.left<=0)birth(c,()=>{c.hp=0;c.follow=false;civiliansLost++;});}
  }
- function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});emit('birth',{x:c.x,z:c.z});}
+ function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}
  function stepCivilian(c,i,dt){
   if(c.hp<=0||c.safe){c.moving=0;return;}
   if(!c.follow)return;
@@ -281,6 +288,9 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const toExit=dist(player,site.exit)<12||order==='evacuate',g=toExit?site.exit:{x:player.x-Math.sin(player.yaw)*(2.2+i*.8),z:player.z-Math.cos(player.yaw)*(2.2+i*.8)};
   if(Math.hypot(g.x-c.x,g.z-c.z)>1.1)walk(c,toExit?'exit':'player',g.x,g.z,player.vehicle?9:3.9,dt);else c.moving=0;
  }
+ // A downed mate is taken by the harness and let go with the same key.
+ function letGo(){if(!body.s.drag)return;body.s.drag=null;emit('drop_mate');}
+ function grab(){if(body.s.drag)return letGo();if(player.vehicle||player.loader||player.latched)return;const m=mates.filter(q=>q.down&&dist(q,player)<DRAG_REACH).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(m){body.s.drag=m.id;m.revive=0;emit('drag_mate',{id:m.id});}}
  function movePlayer(dt,input){
   player.yaw=Number.isFinite(input.yaw)?input.yaw:player.yaw;player.pitch=clamp(Number.isFinite(input.pitch)?input.pitch:player.pitch,-1.45,1.45);player.crouch=Boolean(input.crouch)&&!player.loader;
   const f=clamp(input.forward||0,-1,1),s=clamp(input.side||0,-1,1),n=Math.max(1,Math.hypot(f,s)),bx=player.x,bz=player.z;
@@ -288,8 +298,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(player.vehicle){vehicle.steer=s;vehicle.speed+=(f*11-vehicle.speed)*Math.min(1,dt*(f?1.1:2));vehicle.yaw+=s*dt*.95*clamp(vehicle.speed/4,-1,1);const o={x:vehicle.x,z:vehicle.z,y:0},hit=slide(o,Math.sin(vehicle.yaw)*vehicle.speed*dt,Math.cos(vehicle.yaw)*vehicle.speed*dt,1.7,2.4);
    if(hit[0]||hit[2])vehicle.speed*=.4;vehicle.x=o.x;vehicle.z=o.z;player.x=vehicle.x;player.z=vehicle.z;player.y=floor(player.x,player.z);player.moving=Math.abs(vehicle.speed)/6;if(Math.abs(vehicle.speed)>1)makeNoise(player.x,player.z,26);
    for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.abs(vehicle.speed)>5&&dist(e,vehicle)<2.4)hitEnemy(e,60*dt*8,'player','blast');return;}
-  const st=gun.state,factor=med.state.penalties.moveFactor*st.moveSpeedFactor;
-  let sp=(player.crouch?1.7:input.sprint&&f>0?5.9:3.5)*clamp(factor+(perks.carry??0),.5,1);if(player.loader)sp=2.6;if(site.underwater)sp*=.62;
+  const st=gun.state,bf=bodyFactors(),factor=bf.move*st.moveSpeedFactor;
+  let sp=(player.crouch?1.7:input.sprint&&f>0&&bf.run?5.9:3.5)*clamp(factor+(perks.carry??0),.5,1);if(body.s.care)sp=Math.min(sp,1.3);if(body.s.drag)sp=Math.min(sp,DRAG_SPEED);if(player.loader)sp=2.6;if(site.underwater)sp*=.62;
   const wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n;
   // Local frame of marine.mjs: x east, z north, yaw 0 looking north, side positive to the east.
   if(site.zeroG){const up=(input.jump?1:0)-(input.crouch?1:0);player.crouch=false;player.vx+=(wx*3.6-player.vx)*Math.min(1,dt*1.1);player.vz+=(wz*3.6-player.vz)*Math.min(1,dt*1.1);player.vy+=(up*2-player.vy)*Math.min(1,dt*1.4);player.y=clamp(player.y+player.vy*dt,0,site.height-1.9);const b=slide(player,player.vx*dt,player.vz*dt,.4,1.7);if(b[0])player.vx*=-.2;if(b[2])player.vz*=-.2;}
@@ -297,7 +307,9 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?.6:.36,player.crouch?1.1:1.75);const g=floor(player.x,player.z);
    if(input.jump&&player.grounded&&!player.loader&&!player.crouch){player.vy=4.3;player.grounded=false;}
    player.vy-=(site.underwater?3:9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
-  const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;
+  const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;player.running=v>4&&!site.zeroG;
+  // The one behind comes along by the harness, on the ground or adrift.
+  if(body.s.drag){const m=mates.find(q=>q.id===body.s.drag),h=m&&haul(player,m);if(!m||!m.down||h.d>2.6)letGo();else if(h.x||h.z){slide(m,h.x,h.z,.3,.5);m.y=site.zeroG?player.y:floor(m.x,m.z);m.yaw=Math.atan2(player.x-m.x,player.z-m.z);if(dist(m,site.exit)<EXIT_SAFE&&!m.safe){m.safe=true;emit('mateSafe',{id:m.id});}}}
   if(v>.4)makeNoise(player.x,player.z,player.crouch?1.8:v>4.4?15:6.5);
  }
  // Whoever rode inside steps out by the side door.
@@ -341,7 +353,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(tr){player.prompt='trace';player.useNeed=TRACE_SECONDS;if(want){player.use+=dt;player.reach=.35;if(player.use>=TRACE_SECONDS){player.use=0;tr.read=true;solved=traces.length===3&&traces.every(q=>q.read);emit('trace',{index:tr.index,solved,x:tr.x,z:tr.z});}}else player.use=Math.max(0,player.use-dt*2);return;}
   const it=loot.find(q=>!q.taken&&dist(q,player)<1.5);if(it&&!player.vehicle){player.prompt='loot_'+it.kind;if(input.usePressed){it.taken=true;if(it.kind==='ammo'){const s=gun.state,w=s.activeWeapon,cp=gun.checkpoint();if(armed){cp.reserve[w]=(cp.reserve[w]??0)+weaponSpec(w).magCapacity;gun=createUscmArsenalLoadout(cp);}}else if(it.kind==='med')player.medkits++;else intel++;emit('loot',{kind:it.kind,index:intel});}return;}
   if(mission.free&&o&&objective>0&&dist(player,site.exit)<(player.vehicle?6:3.4)){player.prompt='leaveNow';if(input.usePressed){partial=objective/mission.objectives.length;status='complete';emit('complete');}return;}
-  const m=mates.find(q=>q.down&&dist(q,player)<1.8);if(m){player.prompt='revive';if(want)player.usingFree=true;return;}
+  const m=mates.find(q=>q.down&&dist(q,player)<1.8);if(m){player.prompt='revive';player.useNeed=2.5;player.use=m.revive??0;if(want)player.reach=.35;if(body.s.drag&&input.usePressed)letGo();if(want)player.usingFree=true;return;}
   if(vehicle&&vehicle.hp>0&&(player.vehicle||dist(player,vehicle)<4)){player.prompt=player.vehicle?'leave':'board';if(input.usePressed){if(player.vehicle){player.vehicle=false;player.seat='turret';const c=dismount();player.x=c.x;player.z=c.z;vehicle.speed=0;}else{player.vehicle=true;player.seat='turret';player.x=vehicle.x;player.z=vehicle.z;mates.forEach(m=>{if(!m.down&&dist(m,vehicle)<14)m.aboard=true;});}emit('vehicle',{on:player.vehicle});}return;}
   if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});player.medkits=3;player.armor=100;emit('supply');}return;}}
   const door=site.doors.find(q=>Math.hypot(q.x-player.x,q.z-player.z)<1.9);
@@ -362,20 +374,20 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const sheltered=player.vehicle||(site.indoor&&!site.airless&&!site.underwater)||site.points.some(p=>Math.hypot(p.x-player.x,p.z-player.z)<8)||dist(player,site.exit)<9;
   const k=mission.hazardIntensity??0;
   if(perks.airless){player.oxygen=player.suit=100;return;}
-  if(site.airless||site.underwater){const refill=dist(player,site.exit)<6||site.points.some(p=>Math.hypot(p.x-player.x,p.z-player.z)<4);player.oxygen=clamp(player.oxygen+dt*(refill?9:-.42*(input_sprint?1.4:1)),0,100);if(player.oxygen<=0)hurtPlayer(dt*7,'blunt');}
-  else if(!site.indoor&&k>.2&&mission.hazard!=='clear'){player.suit=clamp(player.suit+dt*(sheltered?8:-k*1.1),0,100);if(player.suit<=0)hurtPlayer(dt*4,'blunt');}
+  if(site.airless||site.underwater){const refill=dist(player,site.exit)<6||site.points.some(p=>Math.hypot(p.x-player.x,p.z-player.z)<4);const leak=Object.keys(body.s.torn).length?.3:0;player.oxygen=clamp(player.oxygen+dt*(refill?9:-.42*(input_sprint?1.4:1)-leak),0,100);if(player.oxygen<=0)hurtPlayer(dt*7,'blunt');}
+  else if(!site.indoor&&k>.2&&mission.hazard!=='clear'){const warm=mission.hazard==='cryo_squall'&&flares.some(q=>q.until>time&&Math.hypot(q.x-player.x,q.z-player.z)<3.2);player.suit=clamp(player.suit+dt*(sheltered?8:warm?5:-k*1.1),0,100);if(player.suit<=0)hurtPlayer(dt*4,'blunt');}
  }
  let input_sprint=false;
  if(resume?.gravity&&site.airless)site.zeroG=false;
  beginObjective();
  return {
-  mission,site,nav,player,enemies,mates,civilians,pools,flares,turrets,eggs,cocoons,loot,traces,get solved(){return solved;},get pressure(){return pressure;},vehicle,get arsenal(){return gun;},medical:med,armed,allowed,
+  mission,site,nav,player,enemies,mates,civilians,pools,flares,turrets,eggs,cocoons,loot,traces,get solved(){return solved;},get pressure(){return pressure;},vehicle,get arsenal(){return gun;},medical:med,body,armed,allowed,
   get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},
   get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current();if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
   get holdLeft(){return holdLeft;},get seized(){return seized;},get joined(){return joined;},
   devices,get grid(){return grid?grid.state:null;},drain(){return events.splice(0);},
   choose(value){const o=current();if(o?.type!=='choice'||!o.options.some(q=>q[0]===value))return false;player.choosing=false;finishObjective(value);return true;},
-  command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;mates.forEach(m=>m.busy=0);orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
+  command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;mates.forEach(m=>{m.busy=0;if(dist(m,player)<12&&steady(m))emit('mateSteady',{id:m.id});});orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
   equip(id){if(!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;emit('equip',{id});return true;},
   step(dt,input={}){
    if(!Number.isFinite(dt)||dt<=0||dt>.05)throw Error('Invalid field step');
@@ -383,10 +395,15 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    player.reach=Math.max(0,(player.reach??0)-dt);time+=dt;input_sprint=Boolean(input.sprint);
    player.cooldown=Math.max(0,player.cooldown-dt);player.recoil=Math.max(0,player.recoil-dt*4);
    if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){gun.reloadActiveWeapon();emit('reloaded');}}
-   if(player.down>0){player.down-=dt;if(player.down<=0){player.health=40;player.down=0;emit('revived');}}
+   if(player.down>0){letGo();body.s.care=null;player.down-=dt;if(player.down<=0){player.health=40;player.down=0;emit('revived');}}
    else{
     if(input.seat&&player.vehicle)changeSeat();
-    movePlayer(dt,input);interact(dt,input);
+    if(input.drag)grab();
+    // Two hands on the wound: no weapon, no door, a slow step at most.
+    const care=Boolean(input.care||input.heal)&&!player.vehicle&&!player.loader&&!player.latched&&!body.s.drag&&!(player.reloading>0),done=body.mend(dt,care,{med:med.state,health:player.health,kits:player.medkits,rate:(perks.revive??1)>1?1.4:1}),caring=care&&Boolean(body.s.care)||Boolean(done);if(done){if(done.fresh){player.medkits--;player.health=Math.min(100,player.health+KIT_HEALTH+(perks.heal??0));}if(!done.jab)med.runFieldDressing(done.zone);emit('heal',done);}
+    if(caring)input={...input,fire:false,use:false,usePressed:false,sprint:false,grenade:false,reload:false};
+    // What was begun at a machine waits for the hands to come back.
+    movePlayer(dt,input);{const kept=player.use;interact(dt,input);if(caring)player.use=Math.max(player.use,kept);}
     player.firing=false;
     if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}
     else if(input.fire&&!player.latched){
@@ -397,7 +414,6 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
     if(input.reload)reload();
     if(input.grenade&&armed&&!player.vehicle&&player.cooldown<=0){const g=gun.fireUnderbarrelGrenade();if(g.ok){player.cooldown=.7;const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)],L=rayDistance(site,[player.x,player.y+1.5,player.z],dir,28)-.4;blast(player.x+dir[0]*L,player.z+dir[2]*L,5.5,g.blastDamage);}}
     if(input.flare){const g=gun.throwFlare();if(g.ok){const L=Math.min(9,rayDistance(site,[player.x,player.y+1.5,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],9)-.4);flares.push({x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,until:time+60});emit('flare');}}
-    if(input.heal&&player.medkits>0&&player.health<100){player.medkits--;player.health=Math.min(100,player.health+45+(perks.heal??0));for(const z of ANATOMICAL_ZONES_6)if(med.state.zones[z].bleeding){med.runFieldDressing(z);}emit('heal');}
     if(input.turret&&player.turrets>0&&armed){player.turrets--;const L=Math.min(2,rayDistance(site,[player.x,player.y+1,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],3)-.5);turrets.push({id:'t'+time,x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,y:player.y,yaw:player.yaw,rounds:500,cool:0,firing:0});emit('turret');}
     if(input.torch)player.torch=!player.torch;
    }
@@ -409,18 +425,20 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    for(const e of enemies)e.mid=e.y+ENEMIES[e.kind].height*.55*(1-1.5*e.climb);
    mates.forEach((m,i)=>stepMate(m,i,dt));civilians.forEach((c,i)=>stepCivilian(c,i,dt));spread();stepNest(dt);
    for(const t of turrets){t.cool-=dt;t.firing=Math.max(0,t.firing-dt);if(t.rounds>0&&t.cool<=0){const e=shootFrom(t,22,16,.7,'turret');t.cool=e?.09:.3;if(e){t.rounds--;t.firing=.1;}}}
-   for(let i=pools.length;i--;){const p=pools[i];if(p.until<time)pools.splice(i,1);else if(p.float)stepBead(p,dt);else if(!player.vehicle&&Math.hypot(p.x-player.x,p.z-player.z)<p.r&&player.y-floor(player.x,player.z)<.3){p.tick=(p.tick??0)-dt;if(p.tick<=0&&!p.blood){p.tick=.6;hurtPlayer(4,'acid_burn');}}}
+   for(let i=pools.length;i--;){const p=pools[i];if(p.until<time)pools.splice(i,1);else if(p.float)stepBead(p,dt);else if(!player.vehicle&&Math.hypot(p.x-player.x,p.z-player.z)<p.r&&player.y-floor(player.x,player.z)<.3){p.tick=(p.tick??0)-dt;if(p.tick<=0&&!p.blood){p.tick=.6;hurtPlayer(4,'acid_burn',{x:player.x,z:player.z,pool:true});}}}
    for(let i=enemies.length;i--;)if(enemies[i].gone||enemies[i].hp<=0&&time-enemies[i].diedAt>40)enemies.splice(i,1);
    if(player.moving>1.1&&!site.zeroG)ambient+=dt;
    const threat=enemies.some(e=>e.visible)?.9:enemies.some(e=>e.awake&&!e.hidden)?.45:.1;
    med.stepVitals(dt,{threatStress:threat,bleedRate:.12});
+   {const st=med.state,open=Object.values(st.zones).filter(z=>z.bleeding).length;if(open&&player.down<=0&&player.health>45)player.health=Math.max(45,player.health-dt*Math.min(.24,open*.08));
+    body.step(dt,{running:player.running&&!player.vehicle,moving:player.moving>.2&&!player.vehicle,crouch:player.crouch,foe:enemies.reduce((b,e)=>e.hp>0&&e.visible?Math.min(b,dist(e,player)):b,Infinity),awake:threat>.3,down:mates.filter(m=>m.down&&!m.safe).length,near:mates.filter(m=>!m.down&&dist(m,player)<7).length,cold:mission.hazard==='cryo_squall'&&!site.indoor?(100-player.suit)/100:0,depth:site.underwater?(100-player.oxygen)/100:0});}
    exposure(dt);if(status==='active')stepObjective(dt);
   },
   // What an M314 reports: movement, not life.
   tracker(range=30+(perks.tracker??0)){return [...enemies.filter(e=>e.hp>0&&(e.moving>.08||(fed.cameras||solved)&&!e.hidden||e.hidden&&e.vent<6)),...mates.filter(m=>m.moving>.3),...civilians.filter(c=>c.moving>.3)].map(e=>({x:e.x-player.x,z:e.z-player.z,d:dist(e,player),friend:!e.ai})).filter(b=>b.d<range);},
   result(){return {missionId:mission.id,ok:status==='complete',reason:fail,seconds:Math.round(time),lowest:Math.round(lowest),intel,solved,infectedSaved,partial,seen:{...seen},hive:mission.env==='hive'||eggs.length>3,kills:player.kills,shots:player.shots,hits:player.hits,civiliansSaved,civiliansLost,choices:{...choices},
-   squadHurt:mates.filter(m=>m.down).map(m=>m.id),health:Math.round(player.health),arsenal:gun.checkpoint(),medical:med.checkpoint()};},
-  checkpoint(){return {version:1,...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,
+   squadHurt:mates.filter(m=>m.down).map(m=>m.id),contact,evacuated:mates.filter(m=>m.down&&dist(m,site.exit)<EXIT_SAFE).map(m=>m.id),health:Math.round(player.health),arsenal:gun.checkpoint(),medical:med.checkpoint()};},
+  checkpoint(){return {version:1,...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,
    squad:Object.fromEntries(mates.map(m=>[m.id,m.hp||40])),arsenal:gun.checkpoint(),medical:med.checkpoint()};}
  };
 }

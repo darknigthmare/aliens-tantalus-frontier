@@ -9,6 +9,8 @@ export function createAutopilot(op,{immortal=false}={}){
   for(const e of op.drain())if(e.type==='choice')op.choose(e.options[0][0]);
   if(p.latched){input.use=true;input.usePressed=true;return op.step(dt,input);}
   if(p.health<45&&p.medkits>0)input.heal=true;
+  // Between two fights the hands go to what bleeds, when there is something left in the bag.
+  if(op.body&&(op.body.s.pack>0||p.medkits>1)&&p.health<90&&!op.enemies.some(e=>e.hp>0&&e.visible&&!e.surrendered)&&(q=>q&&!q.jab)(op.body.need(op.medical.state,p.health,p.medkits)))input.care=true;
   const o=op.objective,t=op.target,d=Math.hypot(t.x-p.x,t.z-p.z);
   const foe=op.enemies.filter(e=>e.hp>0&&!e.hidden&&!e.surrendered&&e.visible).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
   const fight=foe&&op.armed&&Math.hypot(foe.x-p.x,foe.z-p.z)<26;
