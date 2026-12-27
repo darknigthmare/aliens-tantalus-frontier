@@ -1,6 +1,7 @@
 // V211 — Flying by hand round a world. The craft leaves the hangar of VESTA-6, drifts, burns fuel, shoots, tows and docks.
 // Pure rules in metres and seconds. Every contact is one entity: what the radar shows is what is boarded or towed home.
 import {rng} from './site.mjs';
+import {SOL} from './sol.mjs';
 import {WORLDS} from './catalog.mjs';
 import {encounterById} from './service.mjs';
 const f=Object.freeze,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -13,9 +14,13 @@ const line=(n,step,r,axis=2)=>f(Array.from({length:n},(_,i)=>{const c=[0,0,0,r];
 export const SHELLS=f({home:line(7,26,15),port:f([...line(5,20,17,1),...line(5,18,10,0)]),barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});
 export const POD_AIR=150;
 const COLLAR=53,DOWN=f([-.619,-.404,.673]);
-function lane(c,port,t){const a=c.lane*TAU/3+t*.045,R=205,w=.045*R;c.pos=[port.pos[0]+Math.sin(a)*R,port.pos[1]+Math.sin(a*2)*26,port.pos[2]+Math.cos(a)*R];c.vel=[Math.cos(a)*w,Math.cos(a*2)*52*.045,-Math.sin(a)*w];c.yaw=Math.atan2(c.vel[0],c.vel[2]);}
+function lane(c,port,t){const a=c.lane*TAU/3+t*.045,R=port.skin?265:205,w=.045*R;c.pos=[port.pos[0]+Math.sin(a)*R,port.pos[1]+Math.sin(a*2)*26,port.pos[2]+Math.cos(a)*R];c.vel=[Math.cos(a)*w,Math.cos(a*2)*52*.045,-Math.sin(a)*w];c.yaw=Math.atan2(c.vel[0],c.vel[2]);}
+// Over Earth: the great station, its lighters, the way down. The station is long: its shell follows the arc and the mast.
+const HAVEN=f([...line(5,20,17,0).map(s=>f([s[0],s[1],s[2],s[0]?10:17])),...line(7,42,13,1),...Array.from({length:15},(_,i)=>{const a=-1.95+i*3.9/14;return f([0,Math.sin(a)*150,-Math.cos(a)*150,16]);})]);
+export const shellsOf=c=>c.skin==='haven'?HAVEN:SHELLS[c.kind];
+function solContacts(){const port={id:'port',kind:'port',skin:'haven',pos:[430,70,640],vel:[0,0,0],yaw:-.9,known:true,done:false},list=[{id:'home',kind:'home',pos:[0,0,0],vel:[0,0,0],yaw:0,known:true,done:false},{id:'corridor',kind:'corridor',pos:DOWN.map(v=>v*1050),vel:[0,0,0],yaw:Math.atan2(DOWN[0],DOWN[2]),known:true,done:false},port];for(let i=0;i<3;i++){const c={id:'barge'+i,kind:'barge',pos:[0,0,0],vel:[0,0,0],yaw:0,known:true,done:false,lane:i};lane(c,port,0);list.push(c);}return list;}
 export function orbitContacts(worldId,{done=[],meeting=null,fleet=[],day=0,yard=null}={}){
- if(!WORLDS[worldId])throw Error('Unknown world');
+ if(worldId===SOL)return solContacts();if(!WORLDS[worldId])throw Error('Unknown world');
  const r=rng('orbit:'+worldId),list=[],at=(d,spread=.4)=>{const a=r()*TAU,y=(r()-.5)*spread*d,q=Math.sqrt(Math.max(1,d*d-y*y));return [Math.sin(a)*q,y,Math.cos(a)*q];},put=(id,kind,pos,more={})=>list.push({id,kind,pos,vel:[0,0,0],yaw:r()*TAU,known:false,done:done.includes(id),...more});
  put('home','home',[0,0,0],{known:true,yaw:0});
  // Two buoys mark where the air is entered, on the side of the world below.
@@ -37,7 +42,7 @@ export function orbitContacts(worldId,{done=[],meeting=null,fleet=[],day=0,yard=
  }
  return list;
 }
-export function orbitRocks(worldId){const r=rng('rocks:'+worldId),n=['OR-14','OR-31'].includes(worldId)?90:34,c=r()*TAU;return Array.from({length:n},()=>{const a=c+(r()-.5)*1.9,d=560+r()*900,s=4+Math.pow(r(),3)*34;return {pos:[Math.sin(a)*d,(r()-.5)*220,Math.cos(a)*d],r:s,spin:r()*TAU};});}
+export function orbitRocks(worldId){if(worldId===SOL)return [];const r=rng('rocks:'+worldId),n=['OR-14','OR-31'].includes(worldId)?90:34,c=r()*TAU;return Array.from({length:n},()=>{const a=c+(r()-.5)*1.9,d=560+r()*900,s=4+Math.pow(r(),3)*34;return {pos:[Math.sin(a)*d,(r()-.5)*220,Math.cos(a)*d],r:s,spin:r()*TAU};});}
 export const facing=(yaw,pitch)=>{const c=Math.cos(pitch);return [Math.sin(yaw)*c,Math.sin(pitch),Math.cos(yaw)*c];};
 export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={},ground=false,yard=null}={}){
  const contacts=orbitContacts(worldId,{done,meeting,fleet,day,yard}),rocks=orbitRocks(worldId).filter(q=>contacts.every(c=>len(sub(q.pos,c.pos))>q.r+130)),events=[],emit=(type,more={})=>events.push({type,...more}),home=contacts[0],tough=perks.vehicle??1;
@@ -52,7 +57,7 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
   if(!c)return null;if(p.pod)return c.kind==='home'?'land':c.kind==='port'?'dock':null;if(c.kind==='home')return p.tow?'deliver':'land';if(c.done)return null;if(!c.known)return 'identify';
   return {port:'dock',wreck:'board',derelict:'board',relay:'mend',yard:'weld',pod:p.tow?null:'hook',moon:'survey',distress:'rescue',corridor:'descend'}[c.kind]??null;};
  const need=c=>{const a=actionOf(c);return a==='identify'?{near:SCAN_RANGE,slow:999,hold:1.2}:ACTIONS[c.kind];};
- const gap=c=>{let d=1e9;for(const s of SHELLS[c.kind]){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};
+ const gap=c=>{let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};
  function place(c,s){const k=Math.cos(c.yaw),n=Math.sin(c.yaw);return [c.pos[0]+s[0]*k+s[2]*n,c.pos[1]+s[1],c.pos[2]-s[0]*n+s[2]*k];}
  // Why the hand cannot act yet: too far, or closing too fast.
  // The port takes a craft by one of its two collars, at the ends of the axle, nose on.
@@ -99,7 +104,7 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
    if(p.tow){const c=contacts.find(q=>q.id===p.tow),v=sub(c.pos,p.pos),d=len(v)||1;if(d>17)for(let n=0;n<3;n++)c.pos[n]=p.pos[n]+v[n]/d*(17+(d-17)*Math.exp(-dt*5));c.vel=[...p.vel];}
    // Contact with a hull or a rock: pushed out, and paid for by the speed of the blow.
    const bump=(o,r,vel)=>{const v=sub(p.pos,o),d=len(v)||1,q=r+3.2-d;if(q<=0)return;const nrm=v.map(x=>x/d),rel=dot(sub(p.vel,vel),nrm);for(let n=0;n<3;n++){p.pos[n]+=nrm[n]*q;if(rel<0)p.vel[n]-=nrm[n]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}};
-   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of SHELLS[c.kind])bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);
+   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);
    if(status!=='flying')return;
    // The nose gun: heat is the only magazine.
    p.cool-=dt;p.heat=Math.max(0,p.heat-dt*(p.hot?.42:.3));if(p.hot&&p.heat<.25)p.hot=false;
@@ -110,7 +115,7 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
     if(!gone)for(const q of rocks)if(near(q.pos,q.r)){gone=true;emit('spark',{pos:[...b.pos]});break;}
     if(gone)shots.splice(s,1);}
    // The eyes choose the contact; the hand holds until the work is done.
-   let best=null,bs=.3;for(const c of contacts){if(c.kind==='barge'||p.pod&&!actionOf(c)||c.stowed||c.id===p.tow||(c.done&&c.kind!=='home'))continue;const v=sub(aimAt(c),p.pos),d=len(v)||1,an=Math.max(0,Math.acos(clamp(dot(v,fw)/d,-1,1))-Math.atan2(SHELLS[c.kind][0][3]*1.6,d));if(an<bs-(c===p.target?.0:.02)){bs=an;best=c;}}
+   let best=null,bs=.3;for(const c of contacts){if(c.kind==='barge'||p.pod&&!actionOf(c)||c.stowed||c.id===p.tow||(c.done&&c.kind!=='home'))continue;const v=sub(aimAt(c),p.pos),d=len(v)||1,an=Math.max(0,Math.acos(clamp(dot(v,fw)/d,-1,1))-Math.atan2(shellsOf(c)[0][3]*1.6,d));if(an<bs-(c===p.target?.0:.02)){bs=an;best=c;}}
    if(!best&&gap(home)<ACTIONS.home.near)best=home;if(best!==p.target){p.target=best;p.use=0;}
    const q=best?check(best):null;p.useNeed=q?.need.hold??0;if(!i.use)used=false;if(q&&!q.why&&i.use&&!used){p.use+=dt;if(p.use>=p.useNeed){p.use=0;used=true;act(best,q.act);}}else p.use=Math.max(0,p.use-dt*2);
   }
@@ -121,7 +126,7 @@ export const contactCall=(c,meeting)=>c.kind==='distress'||c.kind==='derelict'?e
 export function orbitPilot(o,goal){let n=0;
  return dt=>{n++;const p=o.player,c=o.contacts.find(q=>q.id===goal);if(!c)return;const foe=c.kind==='raider',lead=foe?len(sub(c.pos,p.pos))/760:0,at=o.aimAt(c),out=c.kind==='port'?sub(at,c.pos).map(v=>v/COLLAR):null,wide=out&&len(sub(at,p.pos))>9&&dot(sub(p.pos,at),out)<len(sub(p.pos,at))*.93,to=[0,1,2].map(n=>at[n]+(out?out[n]*(wide?70:7):0)+(foe?(c.vel[n]-p.vel[n])*lead:0)-p.pos[n]);
   // Something large on the way: aim beside it.
-  let block=null,D=len(to)||1;const u=to.map(v=>v/D);for(const k of [...o.contacts.filter(k=>k!==c&&!k.stowed&&k.id!==p.tow&&k.kind!=='raider').flatMap(k=>SHELLS[k.kind].map(s=>({pos:o.place(k,s),r:s[3]}))),...o.rocks]){const v=sub(k.pos,p.pos),t=dot(v,u);if(t<0||t>Math.min(D-20,260))continue;const w=[0,1,2].map(n=>u[n]*t-v[n]),m=len(w);if(m<k.r+14&&(!block||t<block.t))block={t,k,w,m};}
+  let block=null,D=len(to)||1;const u=to.map(v=>v/D);for(const k of [...o.contacts.filter(k=>k!==c&&!k.stowed&&k.id!==p.tow&&k.kind!=='raider').flatMap(k=>shellsOf(k).map(s=>({pos:o.place(k,s),r:s[3]}))),...o.rocks]){const v=sub(k.pos,p.pos),t=dot(v,u);if(t<0||t>Math.min(D-20,260))continue;const w=[0,1,2].map(n=>u[n]*t-v[n]),m=len(w);if(m<k.r+14&&(!block||t<block.t))block={t,k,w,m};}
   if(block){const n=block.m>.5?block.w.map(v=>v/block.m):[0,1,0],q=block.k.r+30;for(let i=0;i<3;i++)to[i]=block.k.pos[i]+n[i]*q-p.pos[i];}
   const d=len(to)||1,q=o.check(c),yaw=Math.atan2(to[0],to[2]),pitch=Math.asin(clamp(to[1]/d,-1,1)),moor=out&&!wide&&len(sub(at,p.pos))<13,near=wide?d-8:block?120:foe?d-160:q?q.range-(q.need.near*.55):0,v=dot(p.vel,to)/d,want=near>0?Math.min(68,near*.35):0,on=dot(facing(p.yaw,p.pitch),to)/d;
   if(moor){const w=sub(c.pos,p.pos),L=len(w)||1;o.step(dt,{yaw:Math.atan2(w[0],w[2]),pitch:Math.asin(clamp(w[1]/L,-1,1)),forward:0,use:n%70>0&&!q?.why});return;}

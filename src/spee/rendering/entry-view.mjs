@@ -2,10 +2,10 @@
 import {sky,lens,clear} from './orbit-view.mjs';
 import {buildCockpit} from './approach-view.mjs';
 import {rng} from '../game/site.mjs';
-import {WORLDS} from '../game/catalog.mjs';
+import {SOL,worldOf} from '../game/sol.mjs';
 const ease=(k,a,b)=>{const t=Math.max(0,Math.min(1,(k-a)/(b-a)));return t*t*(3-2*t);};
-export function createEntryView(T,scene,camera,entry,{worldId,fov=75,haze=0x9fb0ba}={}){
- const restore=lens(scene,camera,fov),root=new T.Group();scene.add(root);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const w=WORLDS[worldId],R=1500,air=sky(T,root,w.color,(w.x*7+w.y*3)%23,{planet:[0,0,0],radius:R,gas:w.sky==='gas'}),own=[],keep=m=>{own.push(m);return m;};
+export function createEntryView(T,scene,camera,entry,{worldId,fov=75,haze=0x9fb0ba,site=null}={}){
+ const restore=lens(scene,camera,fov),root=new T.Group();scene.add(root);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const w=worldOf(worldId),R=1500,air=sky(T,root,w.color,(w.x*7+w.y*3)%23,{earth:worldId===SOL?{site,face:[0,Math.cos(.42),Math.sin(.42)]}:null,planet:[0,0,0],radius:R,gas:w.sky==='gas'}),own=[],keep=m=>{own.push(m);return m;};
  // Fire: three sleeves of streaked light sliding back along the hull, each at its own pace.
  const weave=seed=>{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),r=rng('plasma'+seed);x.fillStyle='#000';x.fillRect(0,0,512,256);x.globalCompositeOperation='lighter';for(let i=0;i<330;i++){const X=r()*512,L=50+r()*170,Y=r()*256,W=1+r()*r()*13,g=x.createLinearGradient(0,Y,0,Y+L);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,`rgba(255,${62+r()*88|0},${10+r()*34|0},${.06+r()*.2})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;for(const d of [0,-256])for(const e of [0,-512])x.fillRect(X+e,Y+d,W,L);}const t=keep(new T.CanvasTexture(c));t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,1);return t;};
  const seat=new T.Group();camera.add(seat);const fire=[[2.6,9,1.5],[3.6,13,1],[5.2,18,.6]].map(([rad,len,speed],i)=>{const m=keep(new T.MeshBasicMaterial({map:weave(i),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.BackSide,fog:false})),o=new T.Mesh(new T.CylinderGeometry(rad*.35,rad,len,48,1,true).rotateX(Math.PI/2).rotateZ(i),m);const pos=o.geometry.attributes.position,col=new Float32Array(pos.count*3);for(let n=0;n<pos.count;n++)col.fill(pos.getZ(n)>0?1:0,n*3,n*3+3);o.geometry.setAttribute('color',new T.BufferAttribute(col,3));m.vertexColors=true;o.position.z=-len*.42;seat.add(o);return {m,speed};});

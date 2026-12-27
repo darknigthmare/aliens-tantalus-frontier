@@ -1,5 +1,6 @@
 // V203 — Life aboard done by hand. Every service of VESTA-6 is an object in its room: a weapon on its hook, a plate on the duty board,
 // a breaker by the reactor, a pod to lie in, a star on the map table. Pure rules: where things are, what a hand does to them, and why not.
+import {SOL,SOL_DAYS,GLOBE,placeAt,aimGlobe} from './sol.mjs';
 import {ARMORY_OFFERS,TURRET_COST,FUEL_COST} from './career.mjs';
 import {SHIP_SYSTEMS,repairCost,GOODS,HOLD_UNITS} from './service.mjs';
 import {GARRISON_MAX,GARRISON_COST} from './outposts.mjs';
@@ -12,7 +13,7 @@ const f=Object.freeze,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol',...Object.keys(ARMORY_OFFERS)]);
 // Stations whose window these objects replace.
 export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar','rts-console']);
-export const starAt=id=>{const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
+export const starAt=id=>{if(id===SOL){const t=FITTED.A[0];return {x:t.x-.74,y:1.52,z:t.z-.36};}const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
 // V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
 export const ORDER_KINDS=f(['main','encounter','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
 // V209 — The operations wall: five handles for the colony on the screen, three for an incident, one for an outpost. The hold: a bin per good.
@@ -63,7 +64,14 @@ export function fixtures(deck,career,desk=null,craft=null){
   const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
- return list;
+ if(deck==='A'&&!career.sol&&!career.nextTask())put('star:'+SOL,'star',{...starAt(SOL),yaw:0},.08,1.4,['course',SOL],{reach:3.4});
+ return career.sol?solFixtures(deck,list,put):list;
+}
+// In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
+const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload']);
+function solFixtures(deck,list,put){
+ if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
+ return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
 }
 // What the plate beside the object must say, as facts: the words belong to the language in use.
 export function factsOf(career,fx){
@@ -77,7 +85,9 @@ export function factsOf(career,fx){
   case'fuel':return {state:s.fuel>=100?'full':'open',value:Math.floor(s.fuel),can:s.fuel<100&&s.wallet.req>=FUEL_COST,why:s.fuel<100&&s.wallet.req<FUEL_COST?'funds':null};
   case'sleep':return {state:career.nextTask()==='ftl_hypersleep_jump'?'first':'sleep',days:id,can:!career.nextTask()||career.nextTask()==='ftl_hypersleep_jump'};
   case'lie':return {state:'body',can:true};
-  case'course':{const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
+  case'landing':{const p=fx.at?placeAt(fx.at.lat,fx.at.lon,{snap:fx.snap??90}):null,was=career.sol?.site;return {state:p?.land?'land':'sea',was,place:p,here:Boolean(p&&was&&Math.abs(was.lat-p.lat)+Math.abs(was.lon-p.lon)<.01),can:Boolean(p?.land)};}
+  case'leave':return {state:'ready',can:true};
+  case'course':{if(id===SOL){const why=career.solWhy();return {state:'route',days:SOL_DAYS,fuel:0,light:null,can:!why,why:null};}const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
   case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
   case'ship':{const v=career.fleet(),q=v.ships.find(k=>k.id===id);if(q)return {state:q.status,ship:q,can:q.status==='idle'};const [credits,req]=FLEET[id].yard;if(v.yard)return {state:v.yard.id===id?'building':'planned',days:v.yard.left,credits,req,can:false};const ok=s.wallet.credits>=credits&&s.wallet.req>=req;return {state:'planned',credits,req,can:ok,why:ok?null:'funds'};}
   case'order':{const e=fx.desk.view(career).folders[id];return !e?{state:'empty',can:false}:s.active===e.mission.id?{state:'active',mission:e.mission,can:false}:{state:e.done?'done':'ready',mission:e.mission,can:true};}
@@ -110,6 +120,7 @@ export function workFixture(career,fx){
   case'ammo':return {...career.resupply(),did:'supplied'};
   case'turret':return {...career.buyTurret(),did:'taken'};
   case'crew':{const s=career.state;career.setSquad(q.state==='on'?s.squad.filter(k=>k!==id):[...s.squad,id].slice(-3));return {ok:true,did:'plate'};}
+  case'landing':{const r=career.setLanding(q.place.lat,q.place.lon);return {...r,did:'plate',landing:q.place};}
   case'watch':fx.watch.done=true;return {ok:true,did:'repaired',watch:true};
   case'tank':fx.craft.fuel=100;fx.craft.heat=0;fx.craft.hot=false;return {ok:true,did:'fuelled'};
   case'patch':fx.craft.hull=100;return {ok:true,did:'repaired'};
@@ -135,6 +146,8 @@ export function aimedFixture(list,p,eye=1.66){
  let best=null,bs=1.6;const y0=(p.y??0)+eye,c=Math.cos(p.pitch??0),d=[Math.sin(p.yaw)*c,Math.sin(p.pitch??0),Math.cos(p.yaw)*c];
  for(const q of list){
   // The table is read where the eyes land on it: the object moves with them, one cell at a time.
+  // The globe is read where the eyes meet its surface.
+  if(q.kind==='globe'){const h=aimGlobe([p.x,y0,p.z],d,[q.ox,GLOBE.y,q.oz]);if(!h||h.t>q.reach){q.at=null;continue;}q.at={lat:h.lat,lon:h.lon};if(.5<bs){bs=.5;best=q;}continue;}
   if(q.kind==='plot'){if(d[1]>=-.05)continue;const t=(PLOT.y-y0)/d[1],x=p.x+d[0]*t-q.ox,z=p.z+d[2]*t-q.oz,cx=Math.floor(x/PLOT.cell),cz=Math.floor(z/PLOT.cell);if(t>q.reach||cx<-PLOT.x||cx>=PLOT.x||cz<-PLOT.z||cz>=PLOT.z)continue;q.at={x:cx,z:cz};q.x=q.ox+(cx+.5)*PLOT.cell;q.z=q.oz+(cz+.5)*PLOT.cell;q.id=`plot:${cx}:${cz}`;if(.9<bs){bs=.9;best=q;}continue;}
   const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
   if(q.yaw!==undefined&&!['star','pod','ammo','kitcase'].includes(q.kind)&&Math.abs(wrap(Math.atan2(-v[0],-v[2])-q.yaw))>1.45)continue;

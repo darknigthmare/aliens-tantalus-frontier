@@ -18,6 +18,7 @@ import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureP
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
 import {SQUAD_NAMES} from './field-sim.mjs';
 import {createOutposts,outpostMission,OUTPOSTS,GARRISON_COST} from './outposts.mjs';
+import {SOL,SOL_DAYS,placeAt} from './sol.mjs';
 import {WATCHES,WATCH_GAIN} from './watch.mjs';
 import {createFleet,FLEET,HOME,YARD_DAYS} from './fleet.mjs';
 import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
@@ -57,6 +58,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const posts=createOutposts(s?.outposts??null),fleet=createFleet(s?.fleet??null),nests=createNests(s?.nests);
  let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
  let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
+ let sol=s?.sol?{site:s.sol.site?placeAt(s.sol.site.lat,s.sol.site.lon):null}:null;
  let serial=s?.serial??RECRUIT_PLACES,nextRecruit=s?.nextRecruit??null,ship=readShip(s?.ship),standing=readStanding(s?.standing),job=s?.job??null,meeting=s?.meeting??null,conduct=Number.isFinite(s?.conduct)?s.conduct:80;
  const roster=Array.isArray(s?.roster)?structuredClone(s.roster):Array.from({length:RECRUIT_PLACES},(_,i)=>makeRecruit(profile.seed,i)),fallen=structuredClone(s?.fallen??[]),condition=structuredClone(s?.condition??{}),medals=structuredClone(s?.medals??[]),cargo=Object.fromEntries(Object.keys(GOODS).map(k=>[k,Math.max(0,Math.floor(s?.cargo?.[k]??0))])),seen={...s?.seen},read=[...(s?.read??[])];
  const recruit=id=>roster.find(q=>q.id===id),known=id=>SQUAD_NAMES[id]||recruit(id);
@@ -162,9 +164,17 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    tasks.push(stage);const r=campaign.completeChapterStage(1,stage);if(r.settled){xp+=120;note('Brevet d\'escouade validé','Squad certificate granted');}return {ok:true,settled:r.settled};
   },
   nextTask(){return completed()>0?null:campaign.chapters[0].stages[tasks.length]??null;},
-  accept(id){const e=missionList().find(q=>q.mission.id===id);if(!e||!e.available)return {ok:false,reason:'locked'};if(e.mission.hub)return {ok:false,reason:'aboard'};if(e.mission.kind==='training'){if(active&&active!==id&&!op)shelved=active;}else shelved=null;active=id;if(e.mission.kind==='contract')job={...e.mission.spec};return {ok:true,mission:e.mission};},
+  accept(id){if(sol)return {ok:false,reason:'sol'};const e=missionList().find(q=>q.mission.id===id);if(!e||!e.available)return {ok:false,reason:'locked'};if(e.mission.hub)return {ok:false,reason:'aboard'};if(e.mission.kind==='training'){if(active&&active!==id&&!op)shelved=active;}else shelved=null;active=id;if(e.mission.kind==='contract')job={...e.mission.spec};return {ok:true,mission:e.mission};},
   abandon(){if(active&&op&&!/^training-/.test(active))conduct=Math.max(0,conduct-6);if((/^training-/.test(active??'')||meeting?.orbit)&&shelved){if(meeting?.orbit)meeting=null;active=shelved;shelved=null;op=null;return;}active=null;op=null;job=null;if(meeting?.accepted)meeting=null;},
+  // V223 — The long way home: a line convoy tows VESTA-6 to Earth and back. The March stays where it was left.
+  get sol(){return sol?{...sol}:null;},
+  solWhy(){return completed()<1||career.nextTask()?'locked':sol?'here':active||op||meeting?'busy':null;},
+  goSol(){const why=career.solWhy();if(why)return {ok:false,reason:why};sol={site:null};advance(SOL_DAYS);note('Arrivée en orbite de la Terre','Arrival in Earth orbit');return {ok:true,days:SOL_DAYS};},
+  leaveSol(){if(!sol)return {ok:false,reason:'none'};sol=null;advance(SOL_DAYS);meeting=null;note(`Retour dans la Marche : ${WORLDS[location].fr}`,`Back in the March: ${WORLDS[location].en}`);return {ok:true,days:SOL_DAYS};},
+  setLanding(lat,lon){if(!sol)return {ok:false,reason:'none'};const p=placeAt(lat,lon);if(!p.land)return {ok:false,reason:'sea'};sol={site:p};return {ok:true,site:p};},
+  settleSolSortie(r){if(!sol||r?.worldId!==SOL)return {ok:false,reason:'invalid'};if(r.how==='lost'||r.how==='pod')ship=wearShip(ship,{hit:r.how==='pod'?3:8},'sortie'+day);advance(r.how==='lost'?1:.25);return {ok:true,req:0,xp:0,goods:{},credits:0,mission:null,ended:null};},
   travel(worldId){
+   if(worldId===SOL)return career.goSol();if(sol)return {ok:false,reason:'sol'};
    const r=routeTo(worldId);if(!r.days)return {ok:true,days:0};if(fuel<r.fuel)return {ok:false,reason:'fuel',need:r.fuel};
    // The transit kernel owns distance and consumption; the calendar owns everything that happens meanwhile.
    const t=beginTransit({id:'vesta-6',systemId:location,fuel},{systems:r.systems,lightYears:r.lightYears},{speedLyPerDay:SPEED_LY_PER_DAY,fuelPerLy:FUEL_PER_LY,hypersleep:true});
@@ -183,8 +193,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    xp+=out.xp;if(Object.keys(out.mended).length)note('Coque réparée en scaphandre','Hull mended in a suit');if(r.how==='lost')note('Un scaphandre ramené au filin, sans connaissance','A suit reeled in on its line, unconscious');advance(r.how==='lost'?1:.25);return out;
   },
   // An order in force on the ground of this world: the craft may go down with it, straight from orbit.
-  sortieGround(){const m=active?find(active):null;return Boolean(m&&m.worldId===location&&!m.homageSite&&!m.archiveIsolated&&!['ship','station'].includes(m.env)&&(typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky)!=='space');},
-  sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,ground:career.sortieGround(),yard:location===HOME&&fleet.yard?{id:fleet.yard.id,built:1-fleet.yard.left/YARD_DAYS}:null,fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
+  sortieGround(){if(sol)return Boolean(sol.site);const m=active?find(active):null;return Boolean(m&&m.worldId===location&&!m.homageSite&&!m.archiveIsolated&&!['ship','station'].includes(m.env)&&(typeof m.sky==='string'?m.sky:WORLDS[m.worldId]?.sky)!=='space');},
+  sortieOptions(){if(sol)return {worldId:SOL,done:[],meeting:null,ground:Boolean(sol.site),yard:null,fleet:[],day,perks:perksOf(profile.specialty)};return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,ground:career.sortieGround(),yard:location===HOME&&fleet.yard?{id:fleet.yard.id,built:1-fleet.yard.left/YARD_DAYS}:null,fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
   settleSortie(r){
    if(career.sortieWhy()||r?.worldId!==location)return {ok:false,reason:'invalid'};
    const known=new Map(orbitContacts(location,career.sortieOptions()).map(c=>[c.id,c])),fresh=(l,kind)=>[...new Set(l??[])].filter(id=>{const c=known.get(id);return c?.kind===kind&&!c.done;}),out={ok:true,req:0,xp:0,goods:{},credits:0,mission:null,ended:null};
@@ -259,8 +269,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(!city||(flags.council??-9)+3>day)return {ok:false,reason:'busy'};if(action==='fair_shares'&&!pay(60,'credits'))return {ok:false,reason:'funds'};
    if(action==='enforce_quota')spent.credits-=150;const r=population.mediateLaborGrievance(action);flags.council=day;city.morale=Math.max(0,Math.min(100,city.morale+(action==='enforce_quota'?-8:action==='fair_shares'?5:2)));conduct=Math.max(0,Math.min(100,conduct+(action==='enforce_quota'?-3:1)));return {ok:true,...r};
   },
-  market({quay=false}={}){return market(location,day,standing,profile.seed,quay);},
-  trade(good,units,{quay=false}={}){const m=market(location,day,standing,profile.seed,quay),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
+  market({quay=false}={}){return market(sol?SOL:location,day,standing,profile.seed,quay);},
+  trade(good,units,{quay=false}={}){const m=market(sol?SOL:location,day,standing,profile.seed,quay),g=m.goods[good];if(!g||!Number.isSafeInteger(units)||!units)return {ok:false,reason:'invalid'};if(m.embargo)return {ok:false,reason:'embargo'};
    if(units>0){if(Object.values(cargo).reduce((a,b)=>a+b,0)+units>HOLD_UNITS)return {ok:false,reason:'hold'};if(!pay(g.buy*units,'credits'))return {ok:false,reason:'funds'};cargo[good]+=units;}else{if(cargo[good]<-units)return {ok:false,reason:'none'};cargo[good]+=units;spent.credits+=g.sell*units;}return {ok:true};},
   answerEncounter(k){
    if(!meeting||meeting.accepted)return {ok:false};const e=encounterById(meeting.id),key=profile.seed+':'+day;if(!e.options.some(q=>q[0]===k))return {ok:false};
@@ -343,7 +353,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],paid:[...s2.paid],city:structuredClone(city),
-   nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   sol:sol?structuredClone(sol):null,nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
 }

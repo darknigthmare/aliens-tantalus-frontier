@@ -1,5 +1,7 @@
 // V211–V212 — Space seen from the pilot's seat, and the crossing seen from outside. Original hulls, drawn here from simple solids:
 // VESTA-6, the ring port, the relay, the freighter wreck, the lifeboat, the raiders. Planet, stars and cockpit come from approach-view.
+import {buildEarth,earthReady} from './globe-view.mjs';
+import {SOL,worldOf} from '../game/sol.mjs';
 import {facing} from '../game/orbit.mjs';
 import {enhance} from './surface-maps.mjs';
 import {initFigures,mat} from './figures.mjs';
@@ -71,13 +73,33 @@ function buildSeat(T){
  const face=new T.RingGeometry(.44,1.7,64,6);add(g,face,lin2,0,0,-1.04);add(g,new T.TorusGeometry(.45,.035,14,64),M.pale,0,0,-1.03);for(let i=0;i<16;i++)add(g,cyl(.012,.012,.02,8),M.pale,Math.cos(i*.3927)*.54,Math.sin(i*.3927)*.54,-1.02,Math.PI/2);for(const s of [-1,1]){add(g,cyl(.018,.018,.9,12),M.orange,s*.5,-.1,-.75,1.2,0,s*.25);add(g,slab(.05,.5,.02),M.orange,s*.17,-.55,-.62,-.5);}
  add(g,cyl(.055,.055,.34,20),M.foil,.4,-.38,-.86,0,0,.5);add(g,slab(.24,.1,.05),M.black,0,-.5,-.95,-.4);const lamp=new T.PointLight(0xffb070,.5,2,1.6);lamp.position.set(0,.2,-.4);g.add(lamp);g.traverse(o=>{o.castShadow=false;});return g;
 }
-const MAKE={yard:buildYard,corridor:buildGate,barge:(T,c)=>buildBarge(T,c.lane),home:buildVesta,port:buildPort,wreck:T=>buildWreck(T),derelict:T=>buildWreck(T,2),relay:buildRelay,pod:buildPod,distress:buildBoat,raider:buildRaider};
+// High Roads, over Earth: a great open arc of housing towers looking inward, a mast through its heart, two collars on the axle.
+// Our own station: no part of it follows one that was filmed.
+function buildHaven(T){
+ const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('high-roads'),R=150,N=26,A=1.95;add(g,cyl(9,9,74,48),M.hull,0,0,0,0,0,Math.PI/2);add(g,cyl(17,17,24,64),M.pale,0,0,0,0,0,Math.PI/2);for(const s of [-1,1])add(g,cyl(13,17,5,64),M.deep,s*14.5,0,0,0,0,-s*Math.PI/2);
+ for(const s of [-1,1]){add(g,cyl(5,8,10,40),M.deep,s*42,0,0,0,0,-s*Math.PI/2);add(g,new T.TorusGeometry(4.6,.5,12,56),M.foil,s*47,0,0,0,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(g,ball(.45,10),M.green,s*47.4,Math.cos(a)*4.6,Math.sin(a)*4.6);}for(let i=0;i<5;i++)for(const q of [-1,1])add(g,ball(.38,10),M.amber,s*(56+i*8),-3.2-i*.5,q*(3.4+i*1.1));}
+ // Mast: stacked drums, tanks in clusters, a comb of radiators below, a crown of dishes above.
+ for(let i=0;i<13;i++){const y=-120+i*20;if(Math.abs(y)<14)continue;add(g,cyl(i%3?6.5:9.5,i%3?6.5:9.5,18,40),i%3?M.hull:M.pale,0,y,0);add(g,cyl(7.6,7.6,1.4,40),M.deep,0,y+9.6,0);if(i%2)for(let k=0;k<4;k++){const a=k*Math.PI/2+.4;add(g,new T.CapsuleGeometry(2.6,9,8,22),k%2?M.foil:M.olive,Math.cos(a)*11,y,Math.sin(a)*11);}}
+ for(let i=0;i<9;i++)for(const s of [-1,1]){add(g,slab(34,.5,5),M.pale,s*25,-62-i*7.4,0);add(g,slab(34,.2,.5),M.deep,s*25,-62-i*7.4,2.9);}add(g,cyl(.8,2.4,60,20),M.deep,0,158,0);for(let i=0;i<3;i++){const a=i*2.1,d=add(g,new T.SphereGeometry(8,40,16,0,6.3,0,.95),M.pale,Math.cos(a)*13,140+i*9,Math.sin(a)*13,.9,a,0);d.material=M.pale;add(g,cyl(.5,.5,13,10),M.deep,Math.cos(a)*7,138+i*9,Math.sin(a)*7,0,-a,Math.PI/2);}add(g,ball(1.3,14),M.red,0,189,0);
+ // Arc: a double keel, a tower at every step, streets of windows on the inner face, hangars on the back.
+ const p=a=>[0,Math.sin(a)*R,-Math.cos(a)*R];for(const [x,q,w] of [[-7,R+9,1.5],[7,R+9,1.5],[0,R-3,2.4]]){const c=new T.EllipseCurve(0,0,q,q,-A-.06,A+.06),pts=c.getPoints(90).map(v=>new T.Vector3(x,v.y,-v.x));add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,w,12),x?M.deep:M.hull);}
+ const lit=[],cold=[];for(let i=0;i<=N;i++){const a=-A+i*A*2/N,[,y,z]=p(a),h=13+r()*13,w=9+r()*5,t=new T.Group();t.position.set(0,y,z);t.rotation.x=-a+Math.PI/2;g.add(t);
+  // In the tower's own frame +y points away from the heart of the arc.
+  const m=[M.pale,M.hull,M.hull,M.olive,M.pale,M.rust][Math.floor(r()*6)];for(const s of [-1,1]){const H=h*(.7+r()*.5);add(t,slab(w,H,11.5),m,s*(w/2+3.4),-H/2+4,0);add(t,slab(w*.7,3,8),M.deep,s*(w/2+3.4),-H+3,0);if(r()<.4)add(t,cyl(.12,.12,9,8),M.deep,s*(w/2+3.4)+2,-H-2,2);
+   for(let k=0;k<26;k++){const f=Math.floor(r()*3),yy=2-Math.floor(r()*Math.floor(H/1.7))*1.7;t.updateMatrix();const v=new T.Vector3(...(f===0?[s*(w/2+3.4)+(r()-.5)*w*.8,yy,5.8]:f===1?[s*(w/2+3.4)+(r()-.5)*w*.8,yy,-5.8]:[s*(w+3.45),yy,(r()-.5)*9])).applyMatrix4(t.matrix);(r()<.8?lit:cold).push([v.x,v.y,v.z,1,1,1,-a+Math.PI/2]);}}
+  add(t,slab(7.6,6,10),M.deep,0,2,0);if(i%4===1){add(t,slab(20,8,13),M.hull,0,14,0);add(t,slab(14,.4,9),M.black,0,18.2,0);for(const s of [-1,1])add(t,slab(.4,.5,9),M.amber,s*7.4,18.3,0);}if(i%5===3){add(t,cyl(.4,.4,26,12),M.deep,0,24,0);for(const s of [-1,1]){add(t,slab(17,.25,9),M.solar,s*10,33,0);add(t,slab(17,.25,9),M.solar,s*10,22,0);}}}
+ many(g,new T.BoxGeometry(.75,.6,.75),M.lit,lit);many(g,new T.BoxGeometry(.75,.6,.75),M.cold,cold);
+ // Spokes carry the lifts from the mast to the arc.
+ for(const a of [-1.5,-.75,0,.75,1.5]){const [,y,z]=p(a),L=R-8,o=add(g,cyl(2.1,2.1,L,20),M.hull,0,y*.5,z*.5);o.rotation.x=Math.atan2(z,y);for(const s of [-1,1]){const q=add(g,cyl(.35,.35,L,8),M.orange,s*3.4,y*.5,z*.5);q.rotation.x=o.rotation.x;}for(let k=1;k<9;k++)add(g,slab(8.4,1,1.6),M.deep,0,y*k/9,z*k/9).rotation.x=o.rotation.x;}
+ for(const a of [-A-.1,A+.1]){const [,y,z]=p(a);add(g,ball(1.2,14),M.red,0,y,z);}g.userData={blink:add(g,ball(1,12),M.amber.clone(),0,-134,0)};return g;
+}
+const MAKE={haven:buildHaven,yard:buildYard,corridor:buildGate,barge:(T,c)=>buildBarge(T,c.lane),home:buildVesta,port:buildPort,wreck:T=>buildWreck(T),derelict:T=>buildWreck(T,2),relay:buildRelay,pod:buildPod,distress:buildBoat,raider:buildRaider};
 const sunDir=[-.5,.35,-.79];
-export function sky(T,scene,color,seed,{planet:at=[-2300,-1500,2500],radius=1500,gas=false}={}){
- const g=new T.Group();g.add(buildStars(T,2600,5200));const p=buildPlanet(T,{color,seed,radius,sun:sunDir,air:gas?1.2:.9});p.position.set(...at);g.add(p);
+export function sky(T,scene,color,seed,{planet:at=[-2300,-1500,2500],radius=1500,gas=false,earth=null}={}){
+ const g=new T.Group(),real=earth&&earthReady();g.add(buildStars(T,2600,5200));const p=real?buildEarth(T,{radius,sun:sunDir,site:earth.site??undefined,face:earth.face??at.map(v=>-v)}):buildPlanet(T,{color,seed,radius,sun:sunDir,air:gas?1.2:.9});p.position.set(...at);g.add(p);
  const sun=new T.DirectionalLight(0xfff2dc,4.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:900});sun.shadow.bias=-.0012;sun.shadow.normalBias=.35;g.add(sun,sun.target,new T.HemisphereLight(color,0x12181c,1.1));
  const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),k=q.createRadialGradient(64,64,0,64,64,64);k.addColorStop(0,'rgba(255,255,255,1)');k.addColorStop(.09,'rgba(255,246,226,1)');k.addColorStop(.2,'rgba(255,220,170,.28)');k.addColorStop(1,'rgba(255,190,120,0)');q.fillStyle=k;q.fillRect(0,0,128,128);const t=new T.CanvasTexture(c),disc=new T.Sprite(new T.SpriteMaterial({map:t,blending:T.AdditiveBlending,depthWrite:false,fog:false}));disc.position.set(...sunDir.map(v=>v*4800));disc.scale.setScalar(900);g.add(disc);scene.add(g);
- return {g,planet:p,follow(x,y,z){sun.target.position.set(x,y,z);sun.position.set(x+sunDir[0]*420,y+sunDir[1]*420,z+sunDir[2]*420);},time(v){p.userData.time.value=v;}};
+ return {g,planet:p,follow(x,y,z){sun.target.position.set(x,y,z);sun.position.set(x+sunDir[0]*420,y+sunDir[1]*420,z+sunDir[2]*420);},time(v){(real?p.userData.u.t:p.userData.time).value=v;}};
 }
 export const lens=(scene,camera,fov)=>{const was={near:camera.near,far:camera.far,fov:camera.fov,bg:scene.background,fog:scene.fog,env:scene.environmentIntensity};camera.near=.12;camera.far=11000;camera.fov=fov;camera.updateProjectionMatrix();scene.fog=null;scene.background=scene.background??null;return ()=>{Object.assign(camera,{near:was.near,far:was.far,fov:was.fov});camera.updateProjectionMatrix();scene.fog=was.fog;scene.background=was.bg;scene.environmentIntensity=was.env;};};
 export const clear=g=>{const seen=new Set();g.traverse(o=>{if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose();}if(o.isInstancedMesh)o.dispose();if(o.isSprite){o.material.map?.dispose();o.material.dispose();}if(o.shadow?.map)o.shadow.map.dispose();});};
@@ -90,11 +112,11 @@ function boulder(T,n,seed,count,swell){
  // The seam is two rows of the same points: give them one normal.
  const q=g.attributes.normal,row=n+1;for(let y=0;y<=Math.round(n*.62);y++){const a=y*row,b=a+n,m=[0,1,2].map(k=>q.array[a*3+k]+q.array[b*3+k]),L=Math.hypot(...m)||1;for(const k of [0,1,2])q.array[a*3+k]=q.array[b*3+k]=m[k]/L;}return g;
 }
-export function createOrbitView(T,scene,camera,orbit,{fov=75,quality=1}={}){
- const restore=lens(scene,camera,fov);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const root=new T.Group();scene.add(root);const w=WORLDS[orbit.worldId],air=sky(T,root,w.color,(w.x*7+w.y*3)%23,{gas:w.sky==='gas',radius:w.sky==='gas'?1900:1500}),models=new Map();
+export function createOrbitView(T,scene,camera,orbit,{fov=75,quality=1,site=null}={}){
+ const restore=lens(scene,camera,fov);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const root=new T.Group();scene.add(root);const w=worldOf(orbit.worldId),air=sky(T,root,w.color,(w.x*7+w.y*3)%23,{earth:orbit.worldId===SOL?{site}:null,gas:w.sky==='gas',radius:w.sky==='gas'?1900:1500}),models=new Map();
  const rockGeo=boulder(T,quality>.6?56:32,3,9,.3),moonGeo=boulder(T,quality>.6?220:120,11,90,.05);
  const stone=enhance(new T.MeshStandardMaterial({color:0x857b70,roughness:.95,vertexColors:true}),'rock'),rocks=new T.InstancedMesh(rockGeo,stone,orbit.rocks.length),q=new T.Object3D();orbit.rocks.forEach((k,i)=>{q.position.set(...k.pos);q.rotation.set(k.spin,k.spin*1.7,0);q.scale.setScalar(k.r);q.updateMatrix();rocks.setMatrixAt(i,q.matrix);});rocks.castShadow=rocks.receiveShadow=true;rocks.frustumCulled=false;root.add(rocks);
- orbit.contacts.forEach((c,i)=>{const g=c.kind==='moon'?new T.Group().add(new T.Mesh(moonGeo,stone)):c.kind==='fleet'?buildEscort(T,i):MAKE[c.kind](T,c);if(c.kind==='moon')g.children[0].scale.setScalar(93);if(c.kind==='raider')g.scale.setScalar(1.5);root.add(g);models.set(c.id,g);});
+ orbit.contacts.forEach((c,i)=>{const g=c.kind==='moon'?new T.Group().add(new T.Mesh(moonGeo,stone)):c.kind==='fleet'?buildEscort(T,i):MAKE[c.skin??c.kind](T,c);if(c.kind==='moon')g.children[0].scale.setScalar(93);if(c.kind==='raider')g.scale.setScalar(1.5);root.add(g);models.set(c.id,g);});
  // Tracers, sparks and blasts: one pool of points of light each.
  const glow=(n,color,geo)=>{const o=new T.InstancedMesh(geo,new T.MeshBasicMaterial({color,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),n);o.count=0;o.frustumCulled=false;root.add(o);return o;},bolt=new T.CylinderGeometry(.09,.09,9,6).rotateX(Math.PI/2),mine=glow(60,new T.Color(3,2.2,1),bolt),theirs=glow(80,new T.Color(3.4,.7,.3),bolt),puff=glow(260,new T.Color(2.6,1.3,.5),new T.IcosahedronGeometry(1,1)),bits=[];
  const cable=new T.Mesh(new T.CylinderGeometry(.05,.05,1,6).rotateX(Math.PI/2),mat('orcab',0x101214,{rough:.6,metal:.5}));root.add(cable);
@@ -115,7 +137,7 @@ export function createOrbitView(T,scene,camera,orbit,{fov=75,quality=1}={}){
 }
 // The crossing. The eye floats beside VESTA-6: a world falls behind, the stars draw out, the dark, another world.
 export function createVoyageView(T,scene,camera,{from,to}){
- const restore=lens(scene,camera,48);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const root=new T.Group();scene.add(root);const A=WORLDS[from],B=WORLDS[to],a=sky(T,root,A.color,(A.x*7+A.y*3)%23,{planet:[900,-700,-2600],radius:1300,gas:A.sky==='gas'}),b=sky(T,root,B.color,(B.x*7+B.y*3)%23,{planet:[2300,-500,2500],radius:1500,gas:B.sky==='gas'}),ship=buildVesta(T);root.add(ship);
+ const restore=lens(scene,camera,48);scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const root=new T.Group();scene.add(root);const A=worldOf(from),B=worldOf(to),a=sky(T,root,A.color,(A.x*7+A.y*3)%23,{earth:from===SOL?{}:null,planet:[900,-700,-2600],radius:1300,gas:A.sky==='gas'}),b=sky(T,root,B.color,(B.x*7+B.y*3)%23,{earth:to===SOL?{}:null,planet:[2300,-500,2500],radius:1500,gas:B.sky==='gas'}),ship=buildVesta(T);root.add(ship);
  const n=900,sp=new Float32Array(n*6),r=rng('streaks'),geo=new T.BufferGeometry(),seed=Array.from({length:n},()=>{const k=r()*6.283,d=40+r()*420;return [Math.cos(k)*d,Math.sin(k)*d,(r()-.5)*1600];});geo.setAttribute('position',new T.BufferAttribute(sp,3));const streak=new T.LineSegments(geo,new T.LineBasicMaterial({color:new T.Color(1.6,2,2.6),transparent:true,blending:T.AdditiveBlending,depthWrite:false}));streak.frustumCulled=false;root.add(streak);
  const flame=[];for(const e of ship.userData.eng){const f=new T.Mesh(new T.ConeGeometry(3.1,60,28,1,true).rotateX(-Math.PI/2).translate(0,0,-30),new T.MeshBasicMaterial({color:new T.Color(.5,1.1,2.2),transparent:true,opacity:.35,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));f.position.copy(e.position);ship.add(f);flame.push(f);}
  return {update(dt,time,at){
