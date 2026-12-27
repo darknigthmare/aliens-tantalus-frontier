@@ -2762,6 +2762,10 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "scripts/verify-spee-explore-v201.mjs",
   "src/spee/game/menu-pad.mjs",
   "src/spee/game/survey.mjs",
+  "docs/spee/SPEE_USCM_V202_GESTES_REELS.md",
+  "scripts/verify-spee-hands-v202.mjs",
+  "src/spee/game/devices.mjs",
+  "src/spee/rendering/devices-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

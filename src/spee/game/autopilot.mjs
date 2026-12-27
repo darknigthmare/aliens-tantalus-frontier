@@ -1,7 +1,8 @@
 // V192 — Reference player used by the tests: walks the real route, fights with the real weapons, holds the real keys.
+import {aimedPanel,panelsOf,doorShut} from './devices.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export function createAutopilot(op,{immortal=false}={}){
- let field=null,key='',at=-9;
+ let field=null,key='',at=-9,still=0,round=0;
  return dt=>{
   const {player:p,nav}=op,input={forward:0,side:0,yaw:p.yaw,pitch:0};
   if(immortal){p.health=100;p.latched&&(p.latched.left=5);p.oxygen=100;p.suit=100;}
@@ -19,8 +20,13 @@ export function createAutopilot(op,{immortal=false}={}){
     if(fight){const a=yaw-Math.atan2(foe.x-p.x,foe.z-p.z);input.forward=Math.cos(a);input.side=Math.sin(a);}else{input.yaw=yaw;input.forward=1;input.sprint=true;}}
   }
   if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((foe.climb>.05?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
-  if(work&&!fight)input.use=true;
+  // Eyes on the thing the hand works.
+  if(work&&!fight){const dev=op.devices.find(q=>q.index===op.objectiveIndex);if(dev)input.yaw=Math.atan2(dev.x-p.x,dev.z-p.z);input.use=true;}
+  const door=!fight&&!work&&op.site.doors.find(q=>doorShut(q)&&!q.welded&&!(q.held>0)&&!q.jacked&&Math.hypot(q.x-p.x,q.z-p.z)<1.7);
+  if(door){const s=Math.sign(door.axis==='x'?p.x-door.x:p.z-door.z)||1,k=panelsOf(door).find(q=>q.side===s);input.yaw=Math.atan2(k.x-p.x,k.z-p.z);input.forward=input.side=0;if(aimedPanel([door],{...p,yaw:input.yaw})){input.use=true;input.usePressed=true;}else input.forward=1;}
   if(o?.type==='escort'&&!op.joined&&d<4.4)input.use=true;
+  // Something solid that the map does not know, such as a device: walk round it.
+  still=input.forward&&!input.usePressed&&(p.moving??0)<.1?still+dt:0;if(still>.4){round=.5;still=0;}if(round>0){round-=dt;input.side=1;input.forward=.2;}
   return op.step(dt,input);
  };
 }

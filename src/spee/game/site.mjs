@@ -1,5 +1,6 @@
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
+import {setDoorModes} from './devices.mjs';
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 
@@ -226,7 +227,7 @@ export function createPostSite(mission,seed=2179){
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
- site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
+ setDoorModes(site,mission);site.seed=seed;site.zeroG=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
 
@@ -266,6 +267,7 @@ export function createHubSite(deck){
  if(deck==='C'){const h=site.rooms.find(q=>q.id==='hangar4');site.ship={x:h.x-5,z:h.z};site.boxes.push({id:'ship',min:[site.ship.x-7,0,h.z-1.1],max:[site.ship.x+5.1,3.4,h.z+1.1],mat:'prop'});}
  site.stations=[...d.stations.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)})),{id:'lift',...at('lift',0,-3)}];
  site.crew=d.crew.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)}));
+ site.stations.at(-1).panel={x:0,z:-4.72,yaw:0};setDoorModes(site);
  site.spawn={...at('lift',0,-1.4)};site.points=[];site.spots=[];return site;
 }
 

@@ -1,13 +1,14 @@
 // V192 — Walking aboard VESTA-6 and inside the player's own colony: one body, doors, crew routines, points of use.
 import {moveBody} from '../core/collision.mjs';
 import {createNav,rng} from './site.mjs';
+import {aimedPanel,workPanel,doorShut,doorWanted,aimedDeck} from './devices.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export function createWalker(site,{people=[],absent=[]}={}){
  const nav=createNav(site),r=rng('walk'+site.id),player={x:site.spawn.x,z:site.spawn.z,y:0,yaw:0,pitch:0,vx:0,vz:0,moving:0,crouch:false};let time=0;
  const spots=[...(site.stations??[]).filter(s=>s.id!=='lift'),...(site.lamps??[]).map(l=>({x:l.x,z:l.z}))];
  const npcs=[...(site.crew??[]).filter(c=>!absent.includes(c.id)),...people].map((c,i)=>({...c,home:{x:c.x,z:c.z},y:0,yaw:r()*6.28,moving:0,wait:6+r()*16,goal:null,field:null,i,talking:0}));
  const near=(x,z)=>site.boxes.filter(b=>x>b.min[0]-2.5&&x<b.max[0]+2.5&&z>b.min[2]-2.5&&z<b.max[2]+2.5);
- const slide=(o,dx,dz)=>{const q=moveBody([o.x,.05,o.z],[dx,0,dz],near(o.x,o.z),{radius:.34,height:1.75});o.x=q.position[0];o.z=q.position[2];};
+ const slide=(o,dx,dz)=>{const shut=o===player?site.doors.filter(d=>doorShut(d)&&Math.abs(d.x-o.x)<4&&Math.abs(d.z-o.z)<4).map(d=>{const [a,c]=d.axis==='x'?[.15,d.width/2]:[d.width/2,.15];return {min:[d.x-a,0,d.z-c],max:[d.x+a,2.5,d.z+c]};}):[],q=moveBody([o.x,.05,o.z],[dx,0,dz],[...near(o.x,o.z),...shut],{radius:.34,height:1.75});o.x=q.position[0];o.z=q.position[2];};
  return {site,nav,player,npcs,get time(){return time;},
   step(dt,input={}){
    time+=dt;player.yaw=input.yaw??player.yaw;player.pitch=Math.max(-1.4,Math.min(1.4,input.pitch??player.pitch));
@@ -20,9 +21,12 @@ export function createWalker(site,{people=[],absent=[]}={}){
     p.limit-=dt;const v=nav.toward(p.field,p.x,p.z);if(!v||(!v.x&&!v.z)||p.limit<=0){p.goal=null;p.wait=9+r()*22;p.moving=0;continue;}
     const block=d<1.1&&(v.x*(player.x-p.x)+v.z*(player.z-p.z))>0;if(block){p.moving=0;continue;}slide(p,v.x*1.35*dt,v.z*1.35*dt);p.moving=1.35;p.yaw+=wrap(Math.atan2(v.x,v.z)-p.yaw)*Math.min(1,dt*7);
    }
-   for(const d of site.doors){const want=Math.hypot(d.x-player.x,d.z-player.z)<2.8||npcs.some(p=>Math.hypot(d.x-p.x,d.z-p.z)<1.9);d.open=Math.max(0,Math.min(1,d.open+(want?dt*3:-dt*1.8)));}
+   for(const d of site.doors){const want=doorWanted(d,player,npcs,dt)??(Math.hypot(d.x-player.x,d.z-player.z)<2.8||npcs.some(p=>Math.hypot(d.x-p.x,d.z-p.z)<1.9));d.open=Math.max(0,Math.min(1,d.open+(want?dt*3:-dt*1.8)));}
   },
-  focus(){let best=null,bd=2.5;const look=o=>{const d=Math.hypot(o.x-player.x,o.z-player.z);return d+Math.abs(wrap(Math.atan2(o.x-player.x,o.z-player.z)-player.yaw))*.5;};
+  // A switch by a sealed door: true when the hand found one.
+  press(){const h=aimedPanel(site.doors,player);return h?workPanel(h,{pressed:true}):null;},
+  focus(){const lift=site.stations?.find(s=>s.panel),deck=lift&&aimedDeck(lift.panel,player);if(deck)return {type:'lift',deck,panel:lift.panel};const h=aimedPanel(site.doors,player);if(h)return {type:'door',door:h.door,panel:h.panel};
+   let best=null,bd=2.5;const look=o=>{const d=Math.hypot(o.x-player.x,o.z-player.z);return d+Math.abs(wrap(Math.atan2(o.x-player.x,o.z-player.z)-player.yaw))*.5;};
    for(const s of site.stations??[]){const d=look(s);if(Math.hypot(s.x-player.x,s.z-player.z)<2.4&&d<bd){bd=d;best={type:'station',id:s.id};}}
    for(const p of npcs){const d=look(p);if(Math.hypot(p.x-player.x,p.z-player.z)<2.2&&d<bd){bd=d;best={type:'npc',id:p.id,npc:p};}}return best;}
  };
