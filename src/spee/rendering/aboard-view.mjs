@@ -3,6 +3,7 @@
 import {mat,buildWeapon} from './figures.mjs';
 import {FITTED,starAt,PLOT} from '../game/aboard.mjs';
 import {getStructureProfile} from '../core/citybuilder-catalog.mjs';
+import {landAt,rocksLeft,flatsOf} from '../game/settlement.mjs';
 import {WORLDS,ROUTES} from '../game/catalog.mjs';
 export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({}),finish='issue',quality=1}={}){
  const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},geos=new Map(),G=(k,f)=>{if(!geos.has(k))geos.set(k,keep(f()));return geos.get(k);};
@@ -46,6 +47,12 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
   else if(p.category==='administration'){part(unit(),skin,0,.006,0,w*.92,h*.55,d*.92);part(unit(),trim,-w*.16,h*.55,0,w*.44,h*.8,d*.5);part(tub(),steel,-w*.16,h*1.3,0,.004,h*.9,.004);}
   else{const m=Math.max(1,Math.round(p.cellsW/2));for(let i=0;i<m;i++)part(unit(),i%2?trim:skin,(i+.5-m/2)*w/m,.006,0,w/m*.9,h*(.8+((n+i)%3)*.18),d*.9);}
   for(let i=0;i<Math.min(8,p.cellsW*2);i++)part(unit(),lit,(i+.5)/Math.min(8,p.cellsW*2)*w*.84-w*.42,h*.32,-d*.468,.008,.006,.003);if(hurt)part(unit(),keep(new T.MeshStandardMaterial({color:0x200000,emissive:0xff2a1a,emissiveIntensity:4})),0,h*1.5,0,.016,.016,.016);};
+ // V220 — What was laid on foot, the relief that refuses a plot and the lines out of order.
+ const yardOn=(root,v)=>{const C=PLOT.cell,f=flatsOf(v.grid.structures,v.yard),box=(m,x,y,z,sx,sy,sz)=>{const o=add(root,unit(),m,x,y,z);o.scale.set(sx,sy,sz);return o;},soil=mat('townhill',0x6a5a40,{rough:.98}),rock=mat('townrock',0x4a4138,{rough:.95});
+  const g=new T.PlaneGeometry(PLOT.x*2*C,PLOT.z*2*C,88,68);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,landAt(p.getX(i)/C*5,p.getZ(i)/C*5,f)*.022-.004);g.computeVertexNormals();keep(g);const hill=add(root,g,soil,0,0,0);hill.castShadow=false;
+  for(const q of rocksLeft(f)){const x=q.x/5*C,z=q.z/5*C;if(Math.abs(x)>PLOT.x*C||Math.abs(z)>PLOT.z*C)continue;const o=add(root,G('rock',()=>new T.DodecahedronGeometry(1,1)),rock,x,.006,z,q.x,q.z,0);o.scale.set(q.r/5*C*.8,q.r/5*C*.6,q.r/5*C*.8);}
+  for(const q of v.yard.rooms){const x=(q.x+.5)*C,z=(q.z+.5)*C;if(Math.abs(x)>PLOT.x*C||Math.abs(z)>PLOT.z*C)continue;if(q.k==='mast')box(steel,x,0,z,.008,.07,.008);else if(q.k==='wall')box(dark,x,0,z,C*.96,.012,.014);else{box(mat('townroom',0xc3bfae,{rough:.7}),x,0,z,C*.98,.026,C*.98);box(q.k==='lock'?yellow:q.k==='crop'?mat('towncrop',0x6aa04a,{rough:.8}):dark,x,.026,z,C*.4,.004,C*.4);}}
+  for(const l of v.yard.lines){if(v.yard.faults[l.id]===undefined&&!v.yard.shut.includes(l.id))continue;const b=v.grid.structures.find(q=>q.instanceId===l.b),q=getStructureProfile(b.profileId);box(v.yard.faults[l.id]!==undefined?mat('townfault',0x200000,{emissive:0xff2a1a,glow:4}):mat('townshut',0x201000,{emissive:0xffa62a,glow:3}),(b.gx+.3)*C,.02,b.gz*C-.006,.014,.014,.014);}};
  const racked=[],files=[],buttons=[],pulls=[],bins=[];
  const press=(g,w)=>{for(const fx of fixtures.filter(k=>k.kind==='button')){const p=local(g,fx);if(Math.abs(p.z)>.4||Math.abs(p.x)>w/2)continue;add(g,slab(.8,.16,.1,.012),dark,p.x,p.y,0);const b=add(g,cyl(.042,.046,.05,28),yellow,p.x-.31,p.y,.075,Math.PI/2);buttons.push({fx,b});sign(g,.56,.11,p.x+.08,p.y,.052,()=>plate(fx));}};
  // A panel of handles under one screen: the wall of the operations room is made of these.
@@ -118,7 +125,7 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
    for(const {fx,a,y,m} of pulls){const q=facts(fx),k=aimed===fx&&q.can?use:0;a.position.y+=(y-k*.11-a.position.y)*Math.min(1,dt*16);m.emissive.setHex(q.can?0xffa62a:0xff3a1a);m.emissiveIntensity=q.can?(aimed===fx?2.6:1.4):.12;}
    for(const {fx,crates} of bins){const n=Math.ceil(facts(fx).have/5);crates.forEach((o,i)=>o.visible=i<n);}
    for(const {fx,b,z=.075} of buttons)b.position.z+=((aimed===fx&&use>0?z-.02:z)-b.position.z)*Math.min(1,dt*14);
-   if(town){const fx=fixtures.find(k=>k.kind==='plot'),v=facts({id:'town:all',act:['town','kit'],desk:fx.desk}).view,sig=v?JSON.stringify([v.grid.structures.map(b=>[b.instanceId,b.profileId,b.gx,b.gz]),Object.values(v.progress).map(p=>Math.floor(p*12)),v.damaged]):'none';if(sig!==town.sig){town.sig=sig;town.root.clear();for(const b of v?.grid.structures??[])if(Math.abs(b.gx)<=PLOT.x&&Math.abs(b.gz)<=PLOT.z)house(town.root,b,v.progress[b.instanceId],v.damaged.includes(b.instanceId));}
+   if(town){const fx=fixtures.find(k=>k.kind==='plot'),v=facts({id:'town:all',act:['town','kit'],desk:fx.desk}).view,sig=v?JSON.stringify([v.grid.structures.map(b=>[b.instanceId,b.profileId,b.gx,b.gz]),Object.values(v.progress).map(p=>Math.floor(p*12)),v.damaged,v.yard.rooms,v.yard.graded.length,v.yard.faults,v.yard.shut]):'none';if(sig!==town.sig){town.sig=sig;town.root.clear();for(const b of v?.grid.structures??[])if(Math.abs(b.gx)<=PLOT.x&&Math.abs(b.gz)<=PLOT.z)house(town.root,b,v.progress[b.instanceId],v.damaged.includes(b.instanceId));if(v)yardOn(town.root,v);}
     town.ghost.visible=aimed===fx;if(aimed===fx){const q=facts(fx),p=q.on?getStructureProfile(q.on.profileId):q.crane&&q.piece?q.piece:null,w=p?p.cellsW:1,d=p?p.cellsD:1,x=q.on?q.on.gx:p?q.gx:fx.at.x,z=q.on?q.on.gz:p?q.gz:fx.at.z,h=q.state==='site'?.035+use*.03:.012;town.ghost.scale.set(w*PLOT.cell,h,d*PLOT.cell);town.ghost.position.set((x+w/2)*PLOT.cell,PLOT.y+h/2+.001,(z+d/2)*PLOT.cell);town.pad.color.setHex(q.state==='raze'?0xff7a3a:q.can?0x4dff9a:q.on?0x9fd8ff:0xff3a1a);town.pad.opacity=.3+.15*Math.sin(time*5)+use*.3;}}
    for(const s of signs)paintSign(s);
    for(const {fx,hang} of guns){const q=facts(fx),here=q.state==='racked'||q.state==='offer';hang.visible=here;const a=aimed===fx&&here;hang.position.z+=((a?.15:.09)-hang.position.z)*Math.min(1,dt*9);}
