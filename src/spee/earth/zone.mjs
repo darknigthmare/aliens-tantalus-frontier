@@ -1,9 +1,11 @@
 // V224 — A real place made walkable. Footprints, streets, water, greens and relief are the mapped ones; what the map does not say
 // (unknown heights, facade family, roof shape, single trees, street lamps) is estimated here and flagged as such.
 // Input: metres from the landing request, x east and y south. Output: game metres around the craft, +z north and +x west.
-import {area,bounds,centroid,contains,grid,segmentDistance,simplifyRing} from './shapes.mjs';
+import {area,bounds,centroid,contains,grid,insider,segmentDistance,simplifyRing} from './shapes.mjs';
 import {heightGuess} from './heights.mjs';
-import {raiseSpans} from './decks.mjs';
+import {centuryOf} from './century.mjs';
+import {settleShore} from './shore.mjs';
+import {brooksOf,layPiers,raiseSpans} from './decks.mjs';
 
 export const PLAY=320,NEAR=345,WIDE=1700;
 export const UNKNOWN_HEIGHT=5;// What the tiles write when nobody measured the building.
@@ -63,8 +65,9 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  const near=soften(heightField(NEAR,5,(x,z)=>read(raw.relief,x,z)),2),wide=soften(heightField(WIDE,25,(x,z)=>read(raw.relief,x,z)),1);
  for(const f of [near,wide])for(const p of salt){if(!reach(p,f.half))continue;const b=boxOf(p);for(let j=0;j<f.n;j++)for(let i=0;i<f.n;i++){const x=i*f.step-f.half,z=j*f.step-f.half,k=j*f.n+i;if(f.h[k]>=seaY+1.2||x<b.x0-50||x>b.x1+50||z<b.y0-50||z>b.y1+50)continue;f.h[k]=seaY+1.2;}}
  for(const p of water){if(p.kind==='ocean'){p.level=seaY;continue;}const hs=p.rings[0].map(([x,z])=>Math.abs(x)<NEAR&&Math.abs(z)<NEAR?near.at(x,z):wide.at(x,z)).sort((a,b)=>a-b),low=hs[Math.floor(hs.length*.05)];p.flows=p.kind==='river'&&hs.at(-1)-low>5;p.level=low<seaY+2.5?seaY:low-(p.kind==='river'?1:.45);}
- const surface=f=>{const h=new Float32Array(f.n*f.n).fill(NaN);let any=false;for(const p of water){if(!reach(p,f.half))continue;const b=boxOf(p),s=f.step,i0=Math.max(0,Math.floor((b.x0+f.half)/s)-1),i1=Math.min(f.n-1,Math.ceil((b.x1+f.half)/s)+1),j0=Math.max(0,Math.floor((b.y0+f.half)/s)-1),j1=Math.min(f.n-1,Math.ceil((b.y1+f.half)/s)+1);
-   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*f.n+i;let y=p.level;if(p.flows){y=f.h[k];for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const q=f.h[(j+v)*f.n+i+u];if(i+u>=0&&i+u<f.n&&q<y)y=q;}y-=.9;}h[k]=Number.isNaN(h[k])?y:Math.min(h[k],y);any=true;}}return any?{...f,h}:null;};
+ settleShore({water,fields:[near,wide],seaY});
+ const surface=f=>{const h=new Float32Array(f.n*f.n).fill(NaN),sure=new Uint8Array(f.n*f.n);let any=false;for(const p of water){if(!reach(p,f.half))continue;const b=boxOf(p),s=f.step,i0=Math.max(0,Math.floor((b.x0+f.half)/s)-1),i1=Math.min(f.n-1,Math.ceil((b.x1+f.half)/s)+1),j0=Math.max(0,Math.floor((b.y0+f.half)/s)-1),j1=Math.min(f.n-1,Math.ceil((b.y1+f.half)/s)+1);
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*f.n+i;let y=p.level;if(p.flows){y=f.h[k];for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const q=f.h[(j+v)*f.n+i+u];if(i+u>=0&&i+u<f.n&&q<y)y=q;}y-=.9;}if((p.test??=insider(p.rings))(i*s-f.half,j*s-f.half)){h[k]=y;sure[k]=1;}else if(!sure[k])h[k]=Number.isNaN(h[k])?y:Math.min(h[k],y);any=true;}}return any?{...f,h}:null;};
  const water2={near:surface(near),wide:surface(wide)};
  const waterIx=grid(water.filter(p=>reach(p,NEAR)),boxOf,40),wetNow=(x,z)=>waterIx.at(x,z).find(p=>insideOf(p,x,z))??null,settled=new Map(),
   // Far from any bank the answer is the same for the whole four-metre cell.
@@ -75,7 +78,10 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  for(const q of layers.transportation??[]){const p=q.properties,kind=p.class==='path'?(ROAD_WIDTH[p.subclass]?p.subclass:'path'):p.class?.replace('_construction','');if(p.brunnel==='tunnel'||['ferry','aerialway'].includes(p.class))continue;
   if(q.type===3){const s=shape(q);if(reach(s,WIDE)&&p.class!=='bridge')squares.push({...s,kind:p.class==='pier'?'pier':'square'});continue;}
   if(q.type!==2||!(kind in ROAD_WIDTH))continue;for(const l of q.lines){const pts=turn(l);if(!pts.some(([x,z])=>Math.abs(x)<WIDE&&Math.abs(z)<WIDE))continue;const r={pts,kind,w:ROAD_WIDTH[kind]*(p.ramp?.6:1),bridge:p.brunnel==='bridge',level:p.layer??0,oneway:Boolean(p.oneway),dirt:p.surface==='unpaved'};(['rail','transit'].includes(kind)?rails:roads).push(r);}}
- raiseSpans([...roads,...rails],{land,wetAt});
+ // Bridges are far apart and all over the map: ask every water body once per point, without the four-metre memory of wetAt.
+ const allWater=grid(water,boxOf,60),wetFar=(x,z)=>allWater.at(x,z).find(p=>(p.test??=insider(p.rings))(x,z))??null;
+ for(const r of raiseSpans([...roads,...rails],{land,wetAt:wetFar}))(['rail','transit'].includes(r.kind)?rails:roads).push(r);
+ const piers=layPiers(roads,squares,{land,wetAt:wetFar,seaY}),brooks=brooksOf(layers.waterway??[],{turn,land,wetAt:wetFar,half:WIDE});
  const names=(layers.transportation_name??[]).filter(q=>q.type===2&&q.properties.name).flatMap(q=>q.lines.map(l=>({name:q.properties.name,pts:turn(l)}))).filter(q=>q.pts.some(([x,z])=>Math.hypot(x,z)<NEAR+60)),nameIx=grid(names,q=>bounds(q.pts),40);
  const streetAt=(x,z,d=18)=>{let best=null,g=d;for(const q of nameIx.near(x,z,d))for(let i=1;i<q.pts.length;i++){const k=segmentDistance(x,z,q.pts[i-1],q.pts[i]);if(k<g){g=k;best=q.name;}}return best;};
  // Greens and bare ground.
@@ -112,6 +118,8 @@ export function buildZone(raw,{name='',bloc=null,most=7000}={}){
  for(let i=trees.length;i--;)if(Math.hypot(trees[i].x,trees[i].z)<215&&parked.some(p=>p.size[2]>2&&Math.hypot(p.x-trees[i].x,p.z-trees[i].z)<p.size[2]/2+.6))trees.splice(i,1);
  // Everything alive asks these two for what is around it; the answer may grow while the walker goes, `version` then rises.
  const roadsNear=(x,z,d)=>[...new Set(roadIx.near(x,z,d))],buildingsNear=(x,z,d)=>[...new Set(homeIx.near(x,z,d))];
- return {ok:true,version:0,roadsNear,buildingsNear,posts,parked,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,name,bloc:BLOCS[bloc]?bloc:null,lat,lon,altitude:alt,region,urban,spot,seaY,near,wide,water,water2,wetAt,land,far:(x,z)=>read(raw.far,x,z),hasFar:raw.wide,roads,rails,squares,covers,coverAt,buildings,homeIx,blocked,onRoad,streetAt,trees,lamps,
+ const zone={ok:true,version:0,piers,brooks,roadsNear,buildingsNear,posts,parked,id:`earth:${lat.toFixed(4)}:${lon.toFixed(4)}`,name,bloc:BLOCS[bloc]?bloc:null,lat,lon,altitude:alt,region,urban,spot,seaY,near,wide,water,water2,wetAt,land,far:(x,z)=>read(raw.far,x,z),hasFar:raw.wide,roads,rails,squares,covers,coverAt,buildings,homeIx,blocked,onRoad,streetAt,trees,lamps,
   stats:{buildings:list.length,known:list.filter(b=>b.known).length,roads:roads.length,water:water.length}};
+ // The century is laid last: it looks at everything else, and its pylons and walls are solid.
+ zone.century=centuryOf(zone);return zone;
 }
