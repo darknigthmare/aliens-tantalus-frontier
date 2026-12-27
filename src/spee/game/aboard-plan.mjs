@@ -2,7 +2,7 @@
 const f=Object.freeze;
 // Furniture that stands on the deck: kind, centre, half sizes, height, facing. Solid.
 export const FITTED=f({
- A:[{kind:'maptable',x:.7,z:9.2,hx:.95,hz:.95,h:.95,yaw:0},{kind:'shiprack',x:3.4,z:7.5,hx:.17,hz:1.2,h:1.9,yaw:-Math.PI/2}],
+ A:[{kind:'maptable',x:.7,z:9.2,hx:.95,hz:.95,h:.95,yaw:0},{kind:'shiprack',x:3.4,z:7.5,hx:.17,hz:1.2,h:1.9,yaw:-Math.PI/2},{kind:'hail',x:3.1,z:13.7,hx:1.02,hz:.24,h:1.9,yaw:Math.PI}],
  B:[{kind:'pod',x:11.5,z:-2.7,hx:1.15,hz:.55,h:.85,yaw:Math.PI/2},{kind:'console',x:-.95,z:10.05,hx:.2,hz:.18,h:1.1,yaw:Math.PI},{kind:'console',x:.95,z:10.05,hx:.2,hz:.18,h:1.1,yaw:Math.PI}],
  C:[{kind:'gunrack',x:-10.6,z:2.75,hx:2.05,hz:.16,h:2.1,yaw:Math.PI},{kind:'gunrack',x:-10.6,z:-2.75,hx:2.05,hz:.16,h:2.1,yaw:0},{kind:'ammo',x:-7.7,z:-2.6,hx:.45,hz:.35,h:.75,yaw:0},{kind:'kitcase',x:-7.7,z:2.6,hx:.4,hz:.3,h:.7,yaw:Math.PI},
   {kind:'board',x:2.3,z:7.1,hx:1.05,hz:.08,h:2.2,yaw:0},{kind:'brief',x:-2.3,z:7.1,hx:1,hz:.08,h:2.1,yaw:0},{kind:'console',x:1.6,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI},{kind:'console',x:3,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI}],

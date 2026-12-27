@@ -186,6 +186,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   fleetQuote(id,to){if(!FLEET[id]||!WORLDS[to])throw Error('Unknown ship or system');const c=fleet.canSend(id,to);if(!c.ok)return c;const p=planRoute(OPHIR_ATLAS,fleet.ships.find(q=>q.id===id).at,to),legs=p.systems.slice(1).map((w,i)=>[w,dist([p.systems[i],w])]);return {ok:true,legs,systems:p.systems,days:Math.max(1,Math.ceil(legs.reduce((n,l)=>n+l[1],0)/.9))};},
   fleetSend(id,to){const q=career.fleetQuote(id,to);return q.ok?fleet.send(id,to,q.legs):q;},
   fleetBuild(id){const r=fleet.canBuild(id);if(!r.ok)return r;const [credits,req]=r.cost;if(wallet().credits<credits||wallet().req<req)return {ok:false,reason:'funds'};pay(credits,'credits');pay(req);return fleet.build(id);},
+  // The epilogue is owed once the last chapter is closed, until it has been walked.
+  epilogue(v){if(v)flags.epilogue=v;return flags.epilogue==='owed'?campaign.state.epilogue:null;},
   heal(){const r=career.medical.runMedPodTriage();career.medical.runQuarantineAirlockDecontamination();if(career.medical.state.quarantineStatus==='quarantined')career.medical.runQuarantineAirlockDecontamination();advance(.25);return r;},
   rest(days=1){advance(days);for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-22*days);c.fatigue=Math.max(0,c.fatigue-30*days);}for(let i=0;i<20;i++)career.medical.stepVitals(5,{resting:true,bleedRate:0});return day;},
   // --- Service life
@@ -254,6 +256,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    if(m.kind==='outpost'){const out=posts.settle(m.id,result.ok,Math.floor(day)),p=OUTPOSTS.find(q=>q.id===m.base);if(out==='taken')note(`${p.fr} est à nous. Une garnison s'installe.`,`${p.en} is ours. A garrison moves in.`);if(out==='lost')note(`${p.fr} est tombé`,`${p.en} has fallen`);}
    if(!result.ok){if(m.kind==='encounter'){meeting=null;ship=wearShip(ship,{hit:18},'lost'+day);}if(m.kind==='contract')job=null;xp+=15;if(!isolated)advance(2);note(`Échec : ${m.fr}`,`Failed: ${m.en}`);return {ok:false,mission:m,xp:15,...report};}
    const share=result.partial??1,pay2=Math.round((m.reward??0)*share*(conduct<30?.5:1));
+   if(m.chapter===12&&!done.includes(m.id)&&flags.epilogue===undefined&&result.ok)flags.epilogue='owed';
    let gain=40+result.kills*3+result.civiliansSaved*12,ending=null;
    if(m.kind==='main'){for(const st of m.stages){const r=campaign.completeChapterStage(m.chapter,st,{choice:result.choices[st]??null});if(!r.ok)throw Error('Campaign stage refused: '+st+' '+r.reason);ending=r.endingBranch;}gain+=160;if(m.chapter===9&&!city)career.foundColony();}
    else if(m.kind==='loyalty'&&first){campaign.completeLoyaltyArc(m.id,{aldenChoice:result.choices.resolve_alden_protocol??null});gain+=110;}

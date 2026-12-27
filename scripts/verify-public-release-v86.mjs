@@ -2778,6 +2778,9 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/landmarks.mjs",
   "src/spee/rendering/landmarks-view.mjs",
   "src/spee/rendering/structures.mjs",
+  "docs/spee/SPEE_USCM_V205_FIN_A_PIED.md",
+  "scripts/verify-spee-epilogue-v205.mjs",
+  "src/spee/game/epilogue.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",
