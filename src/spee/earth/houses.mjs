@@ -16,17 +16,19 @@ export function createHouses(zone,{solids,dark=false,live:most=LIVE,reach=REACH,
  const inside=(x,z)=>live.find(h=>contains(h.plan.poly,x,z))??null;
  return {live,get version(){return version;},inside,planOf,get fixtures(){return live.flatMap(h=>h.fixtures??=h.plan.controls.map(f=>({...f,index:'house',free:true,house:h,state:()=>'next'})));},
   floor(x,z,y=Infinity){for(const h of live){const b=h.b.box;if(x<b.x0-3||x>b.x1+3||z<b.y0-3||z>b.y1+3)continue;const f=floorAt(h.plan,x,z,y);if(f!==null)return f;}return null;},
+  // The word by the key while the eyes hold the thing.
+  word(fx){const h=live.find(q=>q.id===fx.act[2]);switch(fx.act[1]){case'light':return h?.lights[fx.act[3]]?'eh_off':'eh_on';case'code':return 'eh_code';case'button':return 'eh_push';default:return h?.door.want?'eh_shut':'eh_open';}},
   // What the hand just did. Returns the sound and, when it fails, the word to say.
   use(fx){const h=live.find(q=>q.id===fx.act[2]);if(!h)return null;const d=h.door,at={x:fx.x,z:fx.z,y:fx.y};switch(fx.act[1]){
-   case'light':{const i=fx.act[3];h.lights[i]=!h.lights[i];return {sound:'panel',at};}
-   case'code':d.lock=false;d.free=9;return {sound:'done_keypad',at,say:'eh_buzz'};
-   case'button':d.want=1;d.shut=5;return {sound:'doorOpen',at};
-   default:if(d.lock&&fx.face==='o')return {sound:'refuse',at,say:'eh_locked'};if(d.want&&this.stuck(h))return {sound:'refuse',at};d.want=d.want?0:1;return {sound:d.want?'doorOpen':'doorShut',at};}},
+   case'light':{const i=fx.act[3];h.lights[i]=!h.lights[i];return {sound:'eh_click',at};}
+   case'code':d.lock=false;d.free=9;return {sound:'eh_buzz',at,say:'eh_buzz'};
+   case'button':d.want=1;d.shut=5;return {sound:'eh_open',at};
+   default:if(d.lock&&fx.face==='o')return {sound:'eh_stuck',at,say:'eh_locked'};if(d.want&&this.stuck(h))return {sound:'eh_stuck',at};d.want=d.want?0:1;return {sound:d.want?'eh_open':'eh_shut',at};}},
   bodies:[],stuck(h){return this.bodies.some(p=>away(h,p)<h.plan.door.half+.25);},
   step(dt,player,others=[]){
    this.bodies=[player,...others];heard=null;
    for(const h of live){const d=h.door,was=d.k>.5;if(d.free>0&&(d.free-=dt)<=0&&!d.want&&h.plan.swing.how==='code')d.lock=true;
-    if(d.shut>0&&d.want&&!this.stuck(h)&&(d.shut-=dt)<=0){d.want=0;heard={sound:'doorShut',at:{x:h.plan.world(0,0)[0],z:h.plan.world(0,0)[1],y:h.plan.base+1}};}
+    if(d.shut>0&&d.want&&!this.stuck(h)&&(d.shut-=dt)<=0){d.want=0;heard={sound:'eh_shut',at:{x:h.plan.world(0,0)[0],z:h.plan.world(0,0)[1],y:h.plan.base+1}};}
     if(d.want<d.k&&this.stuck(h))continue;d.k+=Math.sign(d.want-d.k)*Math.min(Math.abs(d.want-d.k),dt/.85);if(was!==d.k>.5)walls(h);if(d.k===0&&d.want===0&&h.plan.swing.how==='code'&&!(d.free>0))d.lock=true;}
    if((wait-=dt)>0)return heard;wait=.3;
    if(seen!==zone.version){seen=zone.version;for(const h of [...live])if(!zone.buildingsNear(h.b.x,h.b.z,2).includes(h.b))close(h);}

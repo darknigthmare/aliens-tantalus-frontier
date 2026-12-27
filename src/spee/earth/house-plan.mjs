@@ -103,13 +103,13 @@ function layHouse(zone,b,deep){
  split(0,use==='living'?['living','kitchen','living']:use==='lobby'?['lobby','store','lobby']:[use,'store',use],use==='lobby'?[.5,.42,.6]:[.62,.7,.5]);if(two)split(1,['living','bedroom','studio'],[.55,.48,.62]);
  // Real windows: the painted ones that open on these rooms.
  const openings=[];for(let i=0;i<ring.length;i++){const w=edgeOf(ring,i);if(w.L<1)continue;for(const o of openingsOf(f,w,b)){if(o.kind==='door'&&!(i===e.i&&o.bay===door.opening.bay&&o.t0===door.opening.t0)){if(!f.shops)continue;}if(o.storey>(two?1:0))continue;const Y0=f.base+o.y0,Y1=f.base+o.y1,fl=o.storey;if(o.kind!=='door'&&(Y0<base+(fl?rise:0)+.02||Y1>ceil[fl]-.02&&Y1-ceil[fl]>.6))continue;
-   const mine=o.t0===door.opening.t0&&i===e.i&&fl===0&&o.kind==='door',room=[o.t0-.06,o.t1+.06].every(t=>edges.some(g=>{const [x,z]=w.at(t,-WALL),s=(x-g.a[0])*g.u[0]+(z-g.a[1])*g.u[1];return s>.05&&s<g.L-.05&&Math.abs((x-g.a[0])*g.n[0]+(z-g.a[1])*g.n[1])<.06;}));if(!room&&!mine)continue;
+   const mine=o.t0===door.opening.t0&&i===e.i&&fl===0&&o.kind==='door',room=[o.t0-.06,o.t1+.06].every(t=>edges.some(g=>{const [x,z]=w.at(t,-WALL),s=(x-g.a[0])*g.u[0]+(z-g.a[1])*g.u[1];return s>.05&&s<g.L-.05&&Math.abs((x-g.a[0])*g.n[0]+(z-g.a[1])*g.n[1])<.06;}));if(!room&&!mine)continue;if(!mine&&!onlySelf(zone,b,...w.at((o.t0+o.t1)/2,1),.1))continue;
    openings.push({...o,edge:i,wall:w,y0:Math.max(Y0,base+(fl?rise:0)+.03),y1:Math.min(Y1,ceil[fl]-.04),door:mine,kind:mine?'door':o.kind==='door'?'shop':o.kind});}}
  if(!openings.some(o=>o.door)){const o=door.opening;openings.push({...o,edge:e.i,wall:e,door:true,kind:'door'});}
  for(let i=openings.length;i--;)if(!openings[i].door&&openings[i].y1-openings[i].y0<.4)openings.splice(i,1);
  const main=openings.find(o=>o.door);Object.assign(main,{y0:base,y1:base+DOOR_H});const mt=(main.t0+main.t1)/2,half=Math.max(.47,(main.t1-main.t0)/2);main.t0=mt-half;main.t1=mt+half;
  // Any painted window the door's own casing would bite into stays paint.
- for(let i=openings.length;i--;){const o=openings[i];if(o!==main&&o.edge===main.edge&&o.storey===0&&o.t1>main.t0-.03&&o.t0<main.t1+.03)openings.splice(i,1);}
+ for(let i=openings.length;i--;){const o=openings[i];if(o===main||o.edge!==main.edge||o.storey!==0||o.t1<main.t0-.05||o.t0>main.t1+.05)continue;if(o.t1<main.t0+.2)o.t1=main.t0-.05;else if(o.t0>main.t1-.2)o.t0=main.t1+.05;else openings.splice(i,1);}
  // Furniture: against the walls, never before a way through nor before a low window.
  const items=[];const put=(room,k,w,d,h)=>{const mid=k[0]==='*',name=k.replace('*','');if(mid){const c=middle(room.poly);for(let n=0;n<14;n++){const o={floor:room.floor,x:c[0]+(rnd()-.5)*n*.3,z:c[1]+(rnd()-.5)*n*.3,u:U,w,d};if(holds(room.poly,o,.62)&&free(o,.62)){items.push({...o,h,name,seed:rnd(),room});busy.push({...o,why:'item'});return true;}}return false;}
   const list=room.poly.map((p,i)=>{const q=room.poly[(i+1)%room.poly.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);return {p,l,u:[(q[0]-p[0])/(l||1),(q[1]-p[1])/(l||1)]};}).filter(g=>g.l>w+.1);if(!list.length)return false;
@@ -160,9 +160,9 @@ function controls(plan){
  // The panel is set on the wall, clear of the glass, on the handle's side.
  const side=rnd()<.5?1:-1,beside=s=>s>0?main.t1+.3:main.t0-.3,clash=t=>plan.openings.some(o=>o!==main&&o.edge===main.edge&&o.storey===0&&t>o.t0-.12&&t<o.t1+.12)||t<.12||t>m.L-.12,s=clash(beside(side))&&!clash(beside(-side))?-side:side;
  const swing={how,side:s};
- if(how!=='handle'){const [x,z]=m.at(beside(s),.05);out.push({id:id+':'+how,kind:how==='code'?'keypad':'panel',x,z,y:base+1.32,yaw:m.yaw,r:.13,reach:1.9,hold:how==='code'?1.4:.15,act:['ehouse',how,id]});}
- if(how==='button'){const [x,z]=m.at(beside(s),-WALL-.05);out.push({id:id+':in',kind:'panel',x,z,y:base+1.32,yaw:m.yaw+Math.PI,r:.13,reach:1.9,hold:.15,act:['ehouse','button',id]});}
- else for(const [face,d,yaw] of [['o',.02,m.yaw],['i',-.27,m.yaw+Math.PI]]){const [x,z]=m.at(s>0?main.t1-.14:main.t0+.14,d);out.push({id:id+':h'+face,kind:'handle',x,z,y:base+1.04,yaw,r:.15,reach:1.9,hold:.35,act:['ehouse','handle',id],face});}
+ if(how!=='handle'){const [x,z]=m.at(beside(s),.05);out.push({id:id+':'+how,kind:how==='code'?'keypad':'panel',x,z,y:base+1.32,yaw:m.yaw,r:.13,reach:1.9,hold:how==='code'?1.4:0,act:['ehouse',how,id]});}
+ if(how==='button'){const [x,z]=m.at(beside(s),-WALL-.05);out.push({id:id+':in',kind:'panel',x,z,y:base+1.32,yaw:m.yaw+Math.PI,r:.13,reach:1.9,hold:0,act:['ehouse','button',id]});}
+ else for(const [face,d,yaw] of [['o',.02,m.yaw],['i',-.27,m.yaw+Math.PI]]){const [x,z]=m.at(s>0?main.t1-.14:main.t0+.14,d);out.push({id:id+':h'+face,kind:'handle',x,z,y:base+1.04,yaw,r:.15,reach:1.9,hold:0,act:['ehouse','handle',id],face});}
  plan.rooms.forEach((q,i)=>{const p=plan.partitions.find(k=>k.floor===q.floor);let best=null;const inside=wallsOf(q);
   const near=q.floor===0&&contains(q.poly,...plan.world(0,.4))?plan.world(0,0):q.floor===1&&contains(q.poly,plan.stairs.high.x,plan.stairs.high.z)?[plan.stairs.high.x,plan.stairs.high.z]:p?p.at:plan.world(0,0);
   for(const g of inside)for(let t=.2;t<g.L-.15;t+=.15){const x=g.a[0]+g.u[0]*t+g.n[0]*.03,z=g.a[1]+g.u[1]*t+g.n[1]*.03,d=Math.hypot(x-near[0],z-near[1]);if(d<.62||best&&d>=best.d)continue;if(plan.openings.some(o=>{const w=o.wall,k=(x-w.from[0])*w.u[0]+(z-w.from[1])*w.u[1],h=(x-w.from[0])*w.n[0]+(z-w.from[1])*w.n[1];return o.storey===q.floor&&Math.abs(h)<WALL+.15&&k>o.t0-.15&&k<o.t1+.15;}))continue;
