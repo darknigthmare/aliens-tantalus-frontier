@@ -182,6 +182,7 @@ diffuseColor.rgb*=mix(1.,(.68+.56*big)*(1.-.42*run),k*(1.-gl*.6));diffuseColor.r
  return {root,sky:S,ambient:amb,sun,lamps:zone.lamps,rainy:Boolean(S.rain),
   air:{colour:low.clone().multiplyScalar(.32),density:S.rain?.012:S.night?.0035:.0014,maxD:60,lights:pool,sun,sunPower:S.night?.45:.22,floorY:0,sky:{open:true,dir:new T.Vector3(...S.dir).normalize(),colour:new T.Color(S.sun).multiplyScalar(sunNow.elevation<25&&!S.night?.8:2.6),far:low.clone().multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(top.toArray(),low.toArray())).multiplyScalar(thin),power:S.power*.1}},
   reflect(){},
+  line:century.cars??[],
   update(dt,eye){time+=dt;decksView.update(dt,eye);century.update(dt,eye);shared.time.value=time;sky.position.copy(eye);const g=8,x=Math.round(eye.x/g)*g,z=Math.round(eye.z/g)*g,y=Math.round(eye.y/g)*g;sun.target.position.set(x,y,z);sun.position.set(x+S.dir[0]*330,y+S.dir[1]*330,z+S.dir[2]*330);this.air.floorY=eye.y-1.7;
    if(pool.length){const near=zone.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x+Math.sin(q.l.yaw)*1.1,q.l.y-.3,q.l.z+Math.cos(q.l.yaw)*1.1);p.intensity=62*Math.max(0,1-Math.sqrt(q.d)/60)*(q.l.flicker&&Math.sin(time*21+i)+Math.sin(time*7.1)<.2?.15:1);});}
    if(rain)rain.position.set(eye.x,eye.y-4-(time*13%11),eye.z);alive?.update(dt,eye);},
