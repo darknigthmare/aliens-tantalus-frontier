@@ -41,8 +41,8 @@ export function buildTableGlobe(T,{pin}){
  return {g,update(dt,time,{aim=null,use=0}={}){e.userData.u.t.value=time;put(hand,aim);hand.scale.setScalar(1+use*.7);put(chosen,pin());}};
 }
 // A bay window: the glass itself works out the world behind it, so it holds its place when one walks past.
-export function buildBay(T,{width=6,height=2.6,site,sun=[-.6,.3,-.55]}={}){
- const u=uniforms(T,{sun}),e=buildEarth(T,{radius:1,site,face:[0,.25,-1]});e.updateMatrixWorld(true);u.turn={value:new T.Matrix3().setFromMatrix4(e.userData.spin.matrixWorld).transpose()};e.userData.ball.geometry.dispose();
+export function buildBay(T,{width=6,height=2.6,site,sun=[-.8,.42,.3]}={}){
+ const u=uniforms(T,{sun}),e=buildEarth(T,{radius:1,site,face:[-.12,.72,.68]});e.updateMatrixWorld(true);u.turn={value:new T.Matrix3().setFromMatrix4(e.userData.spin.matrixWorld).transpose()};e.userData.ball.geometry.dispose();
  const m=new T.ShaderMaterial({uniforms:u,vertexShader:'varying vec3 W;varying mat3 R;void main(){vec4 w=modelMatrix*vec4(position,1.);W=w.xyz;R=mat3(normalize(modelMatrix[0].xyz),normalize(modelMatrix[1].xyz),normalize(modelMatrix[2].xyz));gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 W;varying mat3 R;uniform mat3 turn;${GROUND.replaceAll('LP','normalize(turn*sun)')}
  void main(){vec3 D=normalize(W-cameraPosition)*R,O=(cameraPosition-W)*R*.004;vec3 C=vec3(1.1,-2.55,-6.2);const float RR=5.;vec3 q=O-C;float b=dot(q,D),k=dot(q,q)-RR*RR,h=b*b-k;vec3 L=normalize(sun),c=vec3(0.);float s=n(D*210.);c+=vec3(.9,.95,1.)*smoothstep(.93,1.,s)*1.6;
  vec3 P=O+D*max(0.,-b)-C;float rim=length(P)/RR;if(h>0.){vec3 N=normalize(O+D*(-b-sqrt(h))-C);c=earth(turn*N,N,-D,L);float f=pow(1.-max(0.,dot(N,-D)),2.8);c+=vec3(.32,.58,1.)*f*smoothstep(-.22,.4,dot(N,L))*1.15;}else c+=vec3(.3,.56,1.)*exp(-(rim-1.)*55.)*smoothstep(-.3,.4,dot(normalize(P),L))*.9;gl_FragColor=vec4(c,1.);
