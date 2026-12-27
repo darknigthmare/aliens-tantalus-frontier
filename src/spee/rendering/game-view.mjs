@@ -3,6 +3,7 @@ import {composeLook,crewLook} from '../game/marine-kit.mjs';
 import {initFigures,buildHuman,animateHuman,buildXeno,animateXeno,buildFacehugger,animateFacehugger,buildApc,buildSentry,buildWeapon,buildForearm,buildHeldArms,figuresReady,buildLoader,buildEgg,animateEgg,buildChestburster,animateChestburster,buildCocoon,animateCocoon,mat} from './figures.mjs';
 import {createSiteView} from './site-view.mjs';
 import {buildInterior,SEATS} from './vehicle-interior.mjs';
+import {createRideView} from './vehicle-view.mjs';
 import {shared} from './surface-maps.mjs';
 import {rayDistance} from '../game/site.mjs';
 import {createSpray} from './spray.mjs';
@@ -64,18 +65,20 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const lootBox=k=>{const g=new T.Group(),B=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(keep(new T.BoxGeometry(w,h,d)),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);},ol=mat('crate',0x4d5340,{rough:.7,metal:.3}),dk=mat('gund',0x1d2022,{rough:.5,metal:.6}),lamp=mat('lt'+k,0x05100c,{emissive:k==='ammo'?0xffb340:k==='med'?0xff5a4a:0x7fe0ff,glow:2.2});
   if(k==='intel'){B(.3,.02,.22,dk,0,.03,0);B(.25,.012,.17,lamp,0,.045,0);}else{B(.46,.24,.3,k==='med'?mat('white',0xb9bdb8,{rough:.6}):ol,0,.12,0);B(.48,.03,.32,dk,0,.25,0);B(.12,.05,.012,lamp,0,.17,.156);}return g;};
  const beacon=new T.Mesh(keep(new T.CylinderGeometry(.62,.62,.03,28,1,true)),beaconMat);root.add(beacon);
- const apc=op?.vehicle?buildApc():null;if(apc){root.add(apc);apc.userData.outside=true;}let cabin=null;
+ const apc=op?.vehicle&&!op.rig?buildApc():null;if(apc){root.add(apc);apc.userData.outside=true;}let cabin=null;
  const flags=(op?.site.flags??[]).map(q=>buildFlag(q));
- const crewFigure=(id,o,seed,face=null)=>{if(airless){const c=CREW[id]??{skin:face?.skin??1,hair:face?.hair??1};return buildHuman({outfit:'marine',sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,look:VACUUM_LOOK,finish:wear.finish});}const c=CREW[id]??{outfit:'marine',skin:face?.skin??1,hair:face?.hair??1,seed:Number(id.slice(3))+4};return buildHuman({outfit:o??c.outfit,sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,helmet:c.helmet,weapon:o?undefined:c.outfit==='marine'?null:undefined,look:(o??c.outfit)==='marine'?squadLook(id):null,finish:wear.finish});};
+ const crewFigure=(id,o,seed,face=null,bare=false)=>{if(airless){const c=CREW[id]??{skin:face?.skin??1,hair:face?.hair??1};return buildHuman({outfit:'marine',sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,look:VACUUM_LOOK,finish:wear.finish,...(bare?{weapon:null}:{})});}const c=CREW[id]??{outfit:'marine',skin:face?.skin??1,hair:face?.hair??1,seed:Number(id.slice(3))+4};return buildHuman({outfit:o??c.outfit,sex:c.sex,skin:c.skin,hair:c.hair,seed:c.seed??seed,helmet:c.helmet,weapon:bare?null:o?undefined:c.outfit==='marine'?null:undefined,look:(o??c.outfit)==='marine'?squadLook(id):null,finish:wear.finish});};
  // A zone's mast: the holder's colours come down, ours go up.
  function buildFlag(q){const g=new T.Group(),y=site.ground(q.x,q.z),steel=mat('steel',0x6c7375,{rough:.4,metal:.7});g.position.set(q.x+2.2,y,q.z+1.2);const add=(geo,m,yy)=>{const o=new T.Mesh(keep(geo),m);o.position.y=yy;o.castShadow=true;g.add(o);return o;};add(new T.CylinderGeometry(.05,.08,7.4,14),steel,3.7);add(new T.CylinderGeometry(.4,.55,.3,20),mat('conc',0x7a786f,{rough:.95}),.1);add(new T.SphereGeometry(.09,16,10),steel,7.42);
   const cloth=ours=>{const c=document.createElement('canvas');c.width=384;c.height=230;const x=c.getContext('2d');x.fillStyle=ours?'#38402c':'#5e2f1c';x.fillRect(0,0,384,230);x.textAlign='center';if(ours){x.strokeStyle=x.fillStyle='#c9c29a';x.lineWidth=7;x.strokeRect(14,14,356,202);x.font='bold 84px sans-serif';x.fillText('USCM',192,146);}else{x.fillStyle='#1c1512';for(let i=0;i<4;i++){x.beginPath();x.moveTo(i*110-60,230);x.lineTo(i*110+60,0);x.lineTo(i*110+100,0);x.lineTo(i*110-20,230);x.fill();}}const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;return t;},tex=[cloth(false),cloth(true)],geo=keep(new T.PlaneGeometry(1.9,1.15,18,6)),m=keep(new T.MeshStandardMaterial({map:tex[0],side:T.DoubleSide,roughness:.95})),f=new T.Mesh(geo,m);geo.translate(.98,0,0);f.castShadow=true;g.add(f);
   const ring=new T.Mesh(keep(new T.RingGeometry(8.86,9,72)),beaconMat);ring.rotation.x=-Math.PI/2;ring.position.set(-2.2,.06,-1.2);g.add(ring);root.add(g);const base=geo.attributes.position.array.slice();
   return{update(dt,o,time){const k=o.objectiveIndex>q.index?1:o.objectiveIndex===q.index?o.seized/100:0,ours=k>=.5;m.map=tex[ours?1:0];f.position.y=1.2+Math.abs(k-.5)*2*5.4;ring.visible=o.objectiveIndex===q.index;const a=geo.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3];a.setZ(i,Math.sin(x*3.4-time*5.5+base[i*3+1])*.1*x);}a.needsUpdate=true;geo.computeVertexNormals();}};}
+ const rideView=op?.rig?createRideView(T,{root,camera,rig:op.rig,site,quality,burst:(...a)=>burst(...a),wetGround:()=>view.rainy,person:()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:null,finish:wear.finish}),mate:m=>crewFigure(m.id,'marine',op.mates.indexOf(m),m.face,true)}):null;
  let shake=0,gore=true,calm=false;
  return {root,site:view,air:{...view.air,lights:[flash,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
   event(e){
    const p=op?.player;
+   if(rideView&&e.type.startsWith('ride')){rideView.event(e);if(e.type==='rideShot'){tracer(e.from,e.end,tracerMat);if(e.hit&&gore)burst(e.end,bloodOf(e.kind),[0,1,0]);else if(e.wall){burst(e.end,'grit',[0,1,0]);burst(e.end,'dust',[0,1,0],.6);}flash.color.set(0xffc98a);flash.position.set(...e.from);flash.intensity=calm?5:24;shake=Math.max(shake,.14);}else if(e.type==='rideCrash')shake=Math.min(1,e.speed*.09);else if(e.type==='rideHurt'||e.type==='rideHit')shake=Math.max(shake,.4);return p;}
    if(e.type==='shot'){const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);if(e.weapon==='m240_incinerator'){for(let i=0;i<2;i++){const o=new T.Mesh(ballG,i?fireCore:fireMat);const a=m.clone(),b=new T.Vector3(...e.end);later(o,.34,k=>{const q=1-k;o.position.copy(a).lerp(b,q);o.position.y+=Math.sin(q*3)*.15;o.scale.setScalar((.06+q*.62)*(i?.6:1));});}flash.color.set(0xff8a3a);}
      else{tracer([m.x,m.y,m.z],e.end,tracerMat);if(e.hit&&gore)burst(e.end,bloodOf(e.kind),back(m,e.end));else if(!e.hit&&e.wall!==false){const n=back(m,e.end);burst(e.end,'spark',n);burst(e.end,'grit',n);burst(e.end,'dust',n);}flash.color.set(0xffc98a);}
      flash.position.copy(m);flash.intensity=calm?5:26;shake=Math.max(shake,e.weapon==='m37a2_shotgun'?.5:.16);}
@@ -96,23 +99,24 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    gore=goreOn;calm=calmOn;sprayLight.copy(view.ambient.color).multiplyScalar(view.ambient.intensity*.8+(view.sun?.intensity??0)*.3+.1);spray.update(dt,sprayLight);
    // Rain that reaches the ground breaks on it; wheels throw up what they roll over.
    if(view.rainy&&view.air.sky?.open){drops+=dt*(quality>.8?70:quality>.5?40:14);for(;drops>=1;drops--){const a=Math.random()*6.283,q=1.2+Math.sqrt(Math.random())*9,x=camera.position.x+Math.sin(a)*q,z=camera.position.z+Math.cos(a)*q;spray.emit('splash',[x,site.ground(x,z)+.02,z]);}}
-   if(op?.vehicle&&Math.abs(op.vehicle.speed)>2){wheel+=dt*Math.abs(op.vehicle.speed)*1.4;for(;wheel>=1;wheel--){const v=op.vehicle,k=Math.random()<.5?-1:1,x=v.x+Math.cos(v.yaw)*k*1.2-Math.sin(v.yaw)*2.4,z=v.z-Math.sin(v.yaw)*k*1.2-Math.cos(v.yaw)*2.4;spray.emit(view.rainy?'splash':'dust',[x,site.ground(x,z)+.15,z],[-Math.sin(v.yaw)*Math.sign(v.speed),.5,-Math.cos(v.yaw)*Math.sign(v.speed)],view.rainy?3:.5);}}
+   if(apc&&Math.abs(op.vehicle.speed)>2){wheel+=dt*Math.abs(op.vehicle.speed)*1.4;for(;wheel>=1;wheel--){const v=op.vehicle,k=Math.random()<.5?-1:1,x=v.x+Math.cos(v.yaw)*k*1.2-Math.sin(v.yaw)*2.4,z=v.z-Math.sin(v.yaw)*k*1.2-Math.cos(v.yaw)*2.4;spray.emit(view.rainy?'splash':'dust',[x,site.ground(x,z)+.15,z],[-Math.sin(v.yaw)*Math.sign(v.speed),.5,-Math.cos(v.yaw)*Math.sign(v.speed)],view.rainy?3:.5);}}
    const p=op?op.player:walker.player;
    // Camera
-   const moving=p.moving||0;bob+=dt*(op?3.5*moving:moving)*2.1;const eyeH=p.lying?.82:p.vehicle?2.95:p.loader?2.5:p.down>0?.35:p.crouch?1.05:1.66,step=p.vehicle||site.zeroG?0:Math.min(1,op?moving:moving/3.5);
+   const moving=p.moving||0;bob+=dt*(op?3.5*moving:moving)*2.1;const eyeH=p.lying?.82:p.vehicle&&!op.rig?2.95:p.loader?2.5:p.down>0?.35:p.crouch?1.05:1.66,step=p.vehicle||site.zeroG?0:Math.min(1,op?moving:moving/3.5);
    camera.userData.h=(camera.userData.h??eyeH)+(eyeH-(camera.userData.h??eyeH))*Math.min(1,dt*9);shake=Math.max(0,shake-dt*3);const sh=shakeOn?shake:0;
    camera.position.set(p.x,(p.y??0)+camera.userData.h+Math.sin(bob*2)*.022*step,p.z);
-   const seat=p.vehicle?SEATS[p.seat]:null;shared.dry.value=seat?4.2:0;
+   const seat=p.vehicle&&!op.rig?SEATS[p.seat]:null;shared.dry.value=seat?4.2:0;
    if(seat){const v=op.vehicle,s=Math.sin(v.yaw),c=Math.cos(v.yaw),[x,y,z]=seat.eye,b=Math.sin(time*23)*.0025*Math.min(1,Math.abs(v.speed)/3);camera.position.set(v.x+x*c+z*s,site.ground(v.x,v.z)+y+b,v.z-x*s+z*c);}
-   else if(p.vehicle){const v=op.vehicle;camera.position.x-=Math.sin(p.yaw)*5.2;camera.position.z-=Math.cos(p.yaw)*5.2;camera.position.y+=1.6;}
+   else if(p.vehicle&&!op.rig){const v=op.vehicle;camera.position.x-=Math.sin(p.yaw)*5.2;camera.position.z-=Math.cos(p.yaw)*5.2;camera.position.y+=1.6;}
    camera.rotation.set(p.pitch+Math.sin(time*61)*.008*sh+(p.recoil??0)*.012,p.yaw+Math.PI+Math.sin(time*47)*.007*sh,Math.sin(bob)*.003*step+(p.down>0?.5:0)+(site.zeroG?Math.sin(time*.5)*.03:0),'YXZ');
+   if(rideView){rideView.eye(p,{calm,time});if(rideView.inside(p))shared.dry.value=3.4;}
    aimK+=((aim&&heldId&&heldId!=='loader'?1:0)-aimK)*Math.min(1,dt*10);const f=fov*(1-.28*aimK);if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
    // Over the shoulder: the camera backs off until something solid stops it, and still looks exactly where the shot will land.
-   const out=third&&!p.vehicle&&!p.loader&&!(p.down>0)&&!p.latched;held.visible=!out;
+   const out=third&&!p.vehicle&&!op?.rig?.climb&&!p.loader&&!(p.down>0)&&!p.latched;held.visible=!out;
    if(out){const cp=Math.cos(p.pitch),d=[Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp],e=[p.x,camera.position.y,p.z],side=-.48*(1-aimK*.25),back=1.95-aimK*.75,to=[-d[0]*back+Math.cos(p.yaw)*side,-d[1]*back+.16,-d[2]*back-Math.sin(p.yaw)*side],L=Math.hypot(...to),u=to.map(q=>q/L),free=Math.max(.35,Math.min(L,rayDistance(site,e,u,L+.35)-.3)),far=Math.max(3.5,rayDistance(site,e,d,40));
     camera.position.set(e[0]+u[0]*free,Math.max((p.y??0)+.25,e[1]+u[1]*free),e[2]+u[2]*free);camera.lookAt(e[0]+d[0]*far,e[1]+d[1]*far,e[2]+d[2]*far);camera.rotation.z+=0;}
    // Weapon
-   if(op){hold(p.vehicle||p.down>0||p.latched?null:p.loader?'loader':op.armed?op.arsenal.state.activeWeapon:null);led(op.arsenal.state.activeLed);}
+   if(op){hold(p.vehicle||op.rig&&(op.rig.climb||p.carry||p.fixing)||p.down>0||p.latched?null:p.loader?'loader':op.armed?op.arsenal.state.activeWeapon:null);led(op.arsenal.state.activeLed);}
    reload=op&&p.reloading>0?Math.min(1,reload+dt*5):Math.max(0,reload-dt*5);
    if(gun){const sg=heldId==='m56_smartgun',pi=Boolean(gun.userData.pistol),rec=(p.recoil??0)*.022,sp=op.player.moving>1.35?1:0;held.userData.s=(held.userData.s??0)+(sp-(held.userData.s??0))*Math.min(1,dt*7);const s=held.userData.s*(1-aimK);
     held.position.set((sg?.25:pi?.15:.17)*(1-aimK)+Math.cos(bob)*.008*step*(1-aimK),(sg?-.27:pi?-.17:-.2)*(1-aimK)+aimK*(sg?-.2:gun.userData.top?-gun.userData.top-.008:pi?-.115:-.137)+Math.sin(bob*2)*.007*step-reload*.13-s*.07,-(pi?.46:.4)+rec);held.rotation.set(rec*1.4+reload*.55+s*.32,Math.PI+(sg?.02:.035)*(1-aimK)+s*.62,reload*.35);}
@@ -125,7 +129,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    handles.update(dt,time,{index:op?op.objectiveIndex:-1,aimed:p.device??null,use:p.device&&p.useNeed?Math.min(1,p.use/p.useNeed):0,deck,goal:goalDeck});deckView?.update(dt,time,{aimed:p.device??null,use:p.use??0,lying:p.lying?1:0,route,goal:goalStar,token});
    if(op&&p.device&&p.use>0&&(p.reach??0)>0){work+=dt*(p.device.kind==='seam'?55:p.device.kind==='wheel'?9:0);for(;work>=1;work--){const q=handles.source(p.device);if(q)burst(q.at,p.device.kind==='seam'?'spark':'dust',q.dir,p.device.kind==='seam'?.5:.6);}if(p.device.kind==='seam'){flash.position.set(p.device.x,p.y+.9,p.device.z);flash.color.set(0x9fc4ff);flash.intensity=calm?3:7+Math.sin(time*71)*4;}}
    // Lights
-   const on=op?(p.torch&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}torch.intensity=on?(site.indoor?38:44)*glare:0;flash.intensity*=Math.exp(-dt*22);
+   const on=op?(p.torch&&!(rideView&&p.vehicle)&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}torch.intensity=on?(site.indoor?38:44)*glare:0;flash.intensity*=Math.exp(-dt*22);
    view.update(dt,camera.position,{alarm:op&&(op.holdLeft>0&&op.player.holding)?1:0,dark:op?.mission.hazard==='emp_storm'||op?.mission.id?.includes('emp_outage'),off:Boolean(site.dark)});
    for(const a of actors.values())a.seen=false;
    if(out){const id=op?(op.armed?op.arsenal.state.activeWeapon:null):null,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish})),fw=Math.min(6,op?moving*3.5:moving);place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG});}
@@ -152,12 +156,13 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     if(!op.flares.some(q=>q.until>op.time))flareLights.forEach(l=>l.intensity=0);
     if(apc){const v=op.vehicle;apc.visible=!seat;apc.position.set(v.x,site.ground(v.x,v.z),v.z);apc.rotation.y=v.yaw;apc.userData.wheels.forEach(w=>w.rotation.x+=v.speed*dt/(apc.userData.radius??.62));apc.userData.turret.rotation.y=p.vehicle?(p.seat==='turret'?p.yaw:v.gun??v.yaw)-v.yaw:0;
      if(seat){cabin??=(()=>{const q=buildInterior(T,{renderer,scene,quality});root.add(q.group);return q;})();cabin.group.visible=true;cabin.update(dt,op,p.seat,[apc,held,beacon]);}else if(cabin)cabin.group.visible=false;}
+    rideView?.update(dt,{op,time});
     flags.forEach(f=>f.update(dt,op,time));
    }else for(const n of walker.npcs){const h=actor('n'+n.id,()=>n.look!==undefined?buildHuman({outfit:n.job==='child_family'?'civil':n.job==='maintenance_synth'?'joe':n.job==='miner_tech'||n.look%5===0?'tech':'civil',sex:n.sex,child:n.child,seed:n.look,skin:n.look%5,hair:n.look%6,weapon:null,scale:n.child?.72:n.look%6===5?.93:1}):crewFigure(n.id,null,n.i));place(h,n,dt*7);animateHuman(h,dt,{speed:n.moving,talk:talking===n.id});}
    beacon.visible=Boolean(marker);if(marker){beacon.position.set(marker.x,site.ground(marker.x,marker.z)+.03+Math.abs(Math.sin(time*1.6))*.06,marker.z);beaconMat.opacity=.25+.2*Math.sin(time*3.2);}
    for(const [k,a] of actors)if(!a.seen){root.remove(a.root);actors.delete(k);}
    for(let i=fx.length;i--;){const q=fx[i];q.life-=dt;if(q.life<=0){root.remove(q.o);fx.splice(i,1);}else q.step(q.life/q.max);}
   },
-  dispose(){shared.dry.value=0;spray.dispose();cabin?.dispose();camera.remove(held);camera.remove(reachArm);handles.dispose();deckView?.dispose();scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
+  dispose(){rideView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();camera.remove(held);camera.remove(reachArm);handles.dispose();deckView?.dispose();scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
  };
 }

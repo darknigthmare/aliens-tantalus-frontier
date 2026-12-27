@@ -1,0 +1,34 @@
+// V217 — The motor pool of deck C: the machine that will go down stands on its chocks; three keys on a board choose it, a hose fills it, a torch mends it.
+import {mat} from './figures.mjs';
+import {FITTED} from '../game/aboard-plan.mjs';
+import {RIDES} from '../game/vehicles.mjs';
+import {buildRideModel,TONES} from './vehicle-view.mjs';
+export const BAY=Object.freeze({x:10.2,z:10.5,yaw:-Math.PI/2});
+// The floor the machine takes, turned across the hangar.
+export const bayBox=id=>{const [w,l]=RIDES[id].size;return {id:'ride-bay',min:[BAY.x-l/2+.25,0,BAY.z-w/2],max:[BAY.x+l/2-.25,3,BAY.z+w/2],mat:'prop'};};
+const FONT='"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif';
+export function createRideBay(T,{pool,plate,fixtures=[],quality=1}){
+ const root=new T.Group(),own=[],keep=o=>{own.push(o);return o;},signs=[];
+ const dark=mat('gund',0x1d2022,{rough:.5,metal:.6}),paint=mat('dvbody',0x59635f,{rough:.62,metal:.45}),steel=mat('steel',0x8b9294,{rough:.34,metal:.8}),yellow=mat('dvyel',0xc99a2a,{rough:.55,metal:.2}),red=mat('knobr',0xa8261a,{rough:.45,metal:.1}),rubber=mat('ridehose',0x17181a,{rough:.9});
+ const add=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(keep(geo),m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o;},box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,n=24)=>new T.CylinderGeometry(a,b,h,n);
+ const sign=(g,w,h,x,y,z,read,px=460)=>{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const o=add(g,new T.PlaneGeometry(w,h),keep(new T.MeshStandardMaterial({color:0x020403,roughness:.6,emissive:0xffffff,emissiveMap:t,emissiveIntensity:1.15})),x,y,z);o.castShadow=false;signs.push({c,t,read});};
+ const draw=s=>{const p=s.read();if(!p)return;const id=JSON.stringify(p);if(id===s.was)return;s.was=id;const q=s.c.getContext('2d'),W=s.c.width,H=s.c.height;q.fillStyle='#04100b';q.fillRect(0,0,W,H);let y=H*(p.top??.06);for(const [text,size,k] of p.lines){const fs=H*size;q.font=`${k==='b'?700:600} ${fs}px ${FONT}`;q.fillStyle=k==='dim'?'#6f8a7c':TONES[p.tone]??TONES.ask;y+=fs*1.14;q.fillText(String(text),W*.04,y,W*.92);}(p.bars??[]).forEach(([k,label],i)=>{const by=H*(p.barsAt??.6)+i*H*.13;q.fillStyle='#6f8a7c';q.font=`600 ${H*.1}px ${FONT}`;q.fillText(label,W*.04,by+H*.085,W*.3);q.fillStyle='#12211b';q.fillRect(W*.36,by,W*.6,H*.085);q.fillStyle=k>66?TONES.go:k>33?TONES.ask:TONES.no;q.fillRect(W*.36,by,W*.6*Math.max(0,Math.min(1,k/100)),H*.085);});s.t.needsUpdate=true;};
+ const keys=[],frame=k=>{const q=FITTED.C.find(e=>e.kind===k),g=new T.Group();g.position.set(q.x,0,q.z);g.rotation.y=q.yaw;root.add(g);return g;};
+ // The board: three hooks, three keys on their fobs, and what each machine is worth today.
+ {const g=frame('ridepost');add(g,box(1.72,1.5,.07),paint,0,1.32,0);for(const x of [-.8,.8]){add(g,box(.07,2.08,.12),dark,x,1.04,-.01);add(g,box(.12,.05,.44),dark,x,.03,0);}add(g,box(1.74,.06,.2),dark,0,2.1,.03);add(g,box(1.5,.025,.04),mat('rackl',0x1a1d1c,{emissive:0xfff0d0,glow:2.4}),0,2.05,.1);sign(g,1.5,.17,0,1.93,.042,()=>plate({act:['rides']}),760);
+  fixtures.filter(f=>f.kind==='ridekey').forEach((fx,i)=>{const x=(i-1)*.54,h=new T.Group();add(g,box(.48,.5,.02),dark,x,1.5,.045);add(g,cyl(.012,.012,.09,10),steel,x,1.56,.09,Math.PI/2);add(g,cyl(.02,.02,.012,12),steel,x,1.56,.135,Math.PI/2);h.position.set(x,1.55,.11);g.add(h);add(h,new T.TorusGeometry(.035,.006,8,24),steel,0,-.03,0);add(h,box(.085,.13,.02),i===0?yellow:i===1?paint:red,0,-.135,0);add(h,box(.018,.13,.006),steel,.035,-.17,.012,0,0,.5);add(h,cyl(.018,.018,.03,14),dark,0,-.1,.012,Math.PI/2);
+   const lamp=keep(new T.MeshStandardMaterial({color:0x080a08,emissive:0x4dff9a,emissiveIntensity:2}));add(g,new T.SphereGeometry(.018,14,10),lamp,x+.18,1.69,.06);sign(g,.48,.56,x,.95,.045,()=>plate(fx),420);keys.push({fx,h,lamp});});}
+ // Fuel post with its hose, welding post with its bottles.
+ let nozzle,torch;{const g=frame('ridepump'),fx=fixtures.find(f=>f.kind==='ridehose');add(g,box(.6,1.5,.42),red,0,.78,-.02);add(g,box(.62,.06,.46),dark,0,1.55,-.02);add(g,box(.62,.08,.46),dark,0,.04,-.02);for(let i=0;i<3;i++)add(g,new T.TorusGeometry(.17+i*.012,.022,10,36),rubber,0,.5,.21+i*.03);nozzle=new T.Group();nozzle.position.set(0,1.02,.26);g.add(nozzle);add(nozzle,cyl(.022,.026,.2,14),dark,0,0,0,.5);add(nozzle,cyl(.012,.012,.16,12),steel,0,-.12,.09,1.1);add(nozzle,box(.02,.1,.05),yellow,0,-.02,-.05);add(g,new T.TorusGeometry(.24,.02,10,28,2.6),rubber,.02,.78,.24,0,Math.PI/2,.4);sign(g,.52,.3,0,1.33,.196,()=>plate(fx),420);}
+ {const g=frame('ridetorch'),fx=fixtures.find(f=>f.kind==='ridearc');add(g,box(.66,.1,.46),dark,0,.14,0);for(const x of [-.26,.26])add(g,cyl(.09,.09,.05,24),rubber,x,.09,.16,0,0,Math.PI/2);add(g,cyl(.1,.1,.85),yellow,-.16,.62,-.06);add(g,cyl(.1,.1,.85),paint,.1,.62,-.06);for(const x of [-.16,.1]){add(g,new T.SphereGeometry(.1,20,12),dark,x,1.04,-.06);add(g,cyl(.02,.02,.1,10),steel,x,1.17,-.06);}add(g,box(.6,.04,.03),steel,0,1.22,-.2);torch=new T.Group();torch.position.set(0,.98,.2);g.add(torch);add(torch,cyl(.014,.018,.24,12),dark,0,0,0,1);add(torch,cyl(.005,.01,.08,10),steel,0,-.08,.12,1.6);sign(g,.6,.32,0,1.4,-.17,()=>plate(fx),420);}
+ const stage=new T.Group();stage.position.set(BAY.x,0,BAY.z);stage.rotation.y=BAY.yaw;root.add(stage);for(const s of [-1,1])for(let i=-2;i<=2;i++)add(stage,box(.09,.006,.7),yellow,s*1.85,.004,i*1.9);
+ let shown=null,M=null,lift=0;const arc=new T.PointLight(0x9fc4ff,0,5,1.6);root.add(arc);
+ function put(id){if(M){stage.remove(M.body);}shown=id;M=buildRideModel(T,id,keep);stage.add(M.body);for(const s of [-1,1])for(const z of [RIDES[id].wheels[0][1],RIDES[id].wheels.at(-1)[1]])if(M.body&&!M.plain){const w=RIDES[id];add(M.body,box(.3,.14,.16),yellow,s*Math.abs(w.wheels[0][0]),.07,z+w.wheel*.8);}lift=1;}
+ return {root,get shown(){return shown;},
+  update(dt,time,{aimed=null,use=0}={}){
+   const p=pool();if(p.pick!==shown)put(p.pick);lift=Math.max(0,lift-dt*1.1);M.body.position.y=lift*lift*.5;const u=p.units[shown];M.wheels.forEach((w,i)=>{if(w)w.o.position.y=w.y-(1-u.wheels[i]/100)*RIDES[shown].wheel*.2;});
+   for(const k of keys){const q=p.pick===k.fx.act[1],a=aimed===k.fx;k.h.visible=!q||lift>.6;k.h.position.z=.11+(a&&!q?.05+use*.12:0);k.h.rotation.z=Math.sin(time*2.4)*(a?.09:.02);k.lamp.emissive.setHex(q?0x4dff9a:p.units[k.fx.act[1]].fit?0xffa62a:0xff3a1a);k.lamp.emissiveIntensity=q?2.4:1;}
+   const f=aimed?.kind==='ridehose'?use:0,w=aimed?.kind==='ridearc'?use:0;nozzle.position.z=.26+f*.16;nozzle.rotation.x=f*.6;torch.position.z=.2+w*.16;arc.intensity=w>0?5+Math.sin(time*71)*4:0;arc.position.set(7.55,1,13.9);for(const s of signs)draw(s);
+  },
+  dispose(){root.parent?.remove(root);for(const o of own)o.dispose?.();}};
+}
