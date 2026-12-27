@@ -2783,6 +2783,9 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/epilogue.mjs",
   "docs/spee/SPEE_USCM_V206_GRAVITE.md",
   "scripts/verify-spee-gravity-v206.mjs",
+  "docs/spee/SPEE_USCM_V207_ORDRES_SCAPHANDRES_TABLEAU.md",
+  "scripts/verify-spee-grid-v207.mjs",
+  "scripts/verify-spee-orders-v207.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

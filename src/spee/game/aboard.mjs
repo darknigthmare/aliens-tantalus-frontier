@@ -11,13 +11,23 @@ export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol'
 // Stations whose window these objects replace.
 export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar']);
 export const starAt=id=>{const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
+// V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
+export const ORDER_KINDS=f(['main','encounter','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
+export function createDesk(){
+ let kind='main',page=0;const all=c=>c.missions().filter(e=>e.available&&!e.mission.hub),of=(c,k)=>all(c).filter(e=>e.mission.kind===k).sort((a,b)=>a.done-b.done);
+ return {kinds:c=>{const s=new Set(all(c).map(e=>e.mission.kind));return ORDER_KINDS.filter(k=>s.has(k));},
+  view(c){const ks=this.kinds(c);if(!ks.includes(kind)){kind=ks[0]??'main';page=0;}const l=of(c,kind),pages=Math.max(1,Math.ceil(l.length/FOLDERS));page%=pages;return {kind,page,pages,kinds:ks.length,folders:l.slice(page*FOLDERS,(page+1)*FOLDERS)};},
+  turn(c,what){const v=this.view(c),ks=this.kinds(c);if(what==='kind'){kind=ks[(ks.indexOf(v.kind)+1)%ks.length]??kind;page=0;}else page=(page+1)%v.pages;return this.view(c);},
+  show(k){kind=k;page=0;}};
+}
 const on=(kind,deck,n=0)=>FITTED[deck].filter(q=>q.kind===kind)[n];
 const front=(q,dx,y,out)=>({x:q.x+Math.cos(q.yaw)*dx+Math.sin(q.yaw)*out,y,z:q.z-Math.sin(q.yaw)*dx+Math.cos(q.yaw)*out,yaw:q.yaw});
-export function fixtures(deck,career){
+export function fixtures(deck,career,desk=null){
  const s=career.state,list=[],put=(id,kind,at,r,hold,act,more={})=>list.push({id,kind,...at,r,hold,act,...more});
  if(deck==='A')for(const id of Object.keys(WORLDS))put('star:'+id,'star',{...starAt(id),yaw:0},.07,1.1,['course',id],{reach:3.4});
  if(deck==='A')Object.keys(FLEET).forEach((id,i)=>put('ship:'+id,'ship',front(on('shiprack','A'),(i%3-1)*.74,i<3?1.5:.95,.2),.26,FLEET[id].yard&&!career.fleet().ships.some(q=>q.id===id)?1.4:0,['ship',id]));
  if(deck==='A')(s.encounter?.options??[]).forEach(([k,fr,en],i)=>put('answer:'+k,'lever',front(on('hail','A'),(i?1:-1)*.5,1.38,.12),.3,1.2,['answer',k],{fr,en}));
+ if(deck==='A'&&desk){for(let i=0;i<FOLDERS;i++)put('order:'+i,'folder',front(on('orders','A'),(i%2-.5)*.94,1.66-Math.floor(i/2)*.3,.2),.2,.6,['order',i],{desk});['kind','page'].forEach((k,i)=>put('desk:'+k,'button',front(on('orders','A'),(i-.5)*.94,.74,.2),.14,0,['desk',k],{desk}));}
  if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
@@ -44,6 +54,8 @@ export function factsOf(career,fx){
   case'course':{const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
   case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
   case'ship':{const v=career.fleet(),q=v.ships.find(k=>k.id===id);if(q)return {state:q.status,ship:q,can:q.status==='idle'};const [credits,req]=FLEET[id].yard;if(v.yard)return {state:v.yard.id===id?'building':'planned',days:v.yard.left,credits,req,can:false};const ok=s.wallet.credits>=credits&&s.wallet.req>=req;return {state:'planned',credits,req,can:ok,why:ok?null:'funds'};}
+  case'order':{const e=fx.desk.view(career).folders[id];return !e?{state:'empty',can:false}:s.active===e.mission.id?{state:'active',mission:e.mission,can:false}:{state:e.done?'done':'ready',mission:e.mission,can:true};}
+  case'desk':{const v=fx.desk.view(career),n=id==='kind'?v.kinds:v.pages;return {state:'turn',...v,can:n>1};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
   case'post':return {state:'post',can:career.canVisitPost(id)};
  }throw Error('Unknown fixture');
@@ -59,6 +71,8 @@ export function workFixture(career,fx){
   case'repair':return {...career.repairShip(id),did:'repaired'};
   case'fuel':return {...career.refuel(),did:'fuelled'};
   case'ship':return q.state==='planned'?{...career.fleetBuild(id),did:'repaired'}:{ok:true,journey:what,id};
+  case'order':return {...career.accept(q.mission.id),did:'order',mission:q.mission};
+  case'desk':fx.desk.turn(career,id);return {ok:true,did:'plate'};
   default:return {ok:true,journey:what,id};
  }
 }

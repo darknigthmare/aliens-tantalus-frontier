@@ -3,6 +3,8 @@
 // for the compression suit; Aliens: Colonial Marines (2013) for the company contractors. The rest is original to the March of Ophir.
 import {readParts} from './marine-kit.mjs';
 const f=Object.freeze,P=(...c)=>f(c);
+// V207 — What everybody puts on where there is no air: hard torso, clear dome, orange fittings. Not a choice of the locker room.
+export const VACUUM_LOOK=Object.freeze({top:0xaeb3ad,legs:0xaeb3ad,boots:0x3a3d3b,armor:0xa4562a,helmet:'sealed',sealed:true,harness:true});
 export const CAMO=f({olive:P('#6d6a4c','#4b5237','#3a3527','#8a8460'),desert:P('#b39a6c','#8d7447','#6b5536','#cbb88c'),snow:P('#c9cfd1','#9aa3a8','#6e7880','#e6eaec'),jungle:P('#3f4a2c','#26301c','#1c1d14','#5d6a3a'),urban:P('#6b7073','#43484b','#26292b','#93989a'),night:P('#22262a','#15181b','#0c0e10','#30363b'),ash:P('#5a463a','#33261f','#7d5a42','#1f1815'),pelagis:P('#3b5563','#243843','#17252d','#58788a'),ophir:P('#8c7a52','#5b6040','#9f5b36','#3b3b2c'),blood:P('#4a1f1c','#2a1412','#6c2c24','#1a1010')});
 // unlock: rank (index), chapter (settled chapters), kills, saved (civilians), mission, loyal (companions), avp.
 export const OUTFIT_CATALOG=f([

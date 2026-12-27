@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import {createHubSite,createNav} from '../src/spee/game/site.mjs';
 import {createCareer} from '../src/spee/game/career.mjs';
 import {createWalker} from '../src/spee/game/walker.mjs';
-import {FITTED,REPLACED,GUNS,fixtures,factsOf,workFixture,aimedFixture,createHold} from '../src/spee/game/aboard.mjs';
+import {createDesk,FITTED,REPLACED,GUNS,fixtures,factsOf,workFixture,aimedFixture,createHold} from '../src/spee/game/aboard.mjs';
 import {WORLDS} from '../src/spee/game/catalog.mjs';
 import {t} from '../src/spee/game/text.mjs';
 const settled=()=>{const c=createCareer({name:'Vega'});for(const k of ['briefing_koury','armory_prep','ftl_hypersleep_jump'])c.hubTask(k);return c;};
@@ -12,7 +12,7 @@ test('V203 furniture stands clear: rooms, crew, stations and doors stay within r
   const boxes=s.boxes.filter(b=>b.id[0]==='a'),rest=s.boxes.filter(b=>b.mat==='prop'&&b.id[0]!=='a');for(const a of boxes)for(const b of rest)assert.ok(a.min[0]>=b.max[0]||a.max[0]<=b.min[0]||a.min[2]>=b.max[2]||a.max[2]<=b.min[2],d+' '+a.id+' in '+b.id);assert.equal(boxes.length,FITTED[d].length);}
 });
 test('V203 every object can be aimed at by somebody standing on open floor',()=>{
- const c=settled();for(const d of 'ABCD'){const s=createHubSite(d),n=createNav(s),f=n.field(s.spawn.x,s.spawn.z),list=fixtures(d,c);assert.equal(new Set(list.map(q=>q.id)).size,list.length);
+ const c=settled();for(const d of 'ABCD'){const s=createHubSite(d),n=createNav(s),f=n.field(s.spawn.x,s.spawn.z),list=fixtures(d,c,createDesk());assert.equal(new Set(list.map(q=>q.id)).size,list.length);
   for(const q of list){let ok=false;for(let a=0;a<48&&!ok;a++)for(const r of [1,1.3,1.6,1.9,2.3]){const p={x:q.x+Math.sin(a/24*Math.PI)*r,z:q.z+Math.cos(a/24*Math.PI)*r},k=n.cell(p.x,p.z);if(k<0||f[k]<0)continue;const L=Math.hypot(q.x-p.x,q.z-p.z);p.yaw=Math.atan2(q.x-p.x,q.z-p.z);p.pitch=Math.atan2(q.y-1.66,L);if(aimedFixture(list,p)?.id===q.id){ok=true;break;}}assert.ok(ok,d+' '+q.id);}}
 });
 test('V203 the gun rack: hang up, take back, never the last one, ranks and requisitions hold',()=>{
