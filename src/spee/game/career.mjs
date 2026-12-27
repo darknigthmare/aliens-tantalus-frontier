@@ -22,6 +22,7 @@ import {createFleet,FLEET} from './fleet.mjs';
 import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
 import {rng} from './site.mjs';
 
+import {evaNeeds} from './eva.mjs';
 import {orbitContacts} from './orbit.mjs';
 import {SPECIALTIES,perksOf,makeRecruit,RECRUIT_PLACES,REPLACEMENT_DAYS,freshCondition,mateStats,DECORATIONS,readShip,repairCost,travelPenalty,wearShip,readStanding,standingAfter,GOODS,HOLD_UNITS,market,contractBoard,contractMission,encounterById,rollEncounter,encounterMission,codexOpen,CODEX} from './service.mjs';
 export const CAREER_KEY='uscm.spee.career.v1.';
@@ -34,6 +35,7 @@ export const ARMORY_OFFERS=Object.freeze({m37a2_shotgun:[180,1],m56_smartgun:[65
 export const RESERVE_MAGS=Object.freeze({m56_smartgun:2,m41ae2_heavy_rifle:2,dv303_bolt_gun:12,m83_sadar:3,m37a2_shotgun:4});
 export const TURRET_COST=90,FUEL_COST=2;
 export const BUILD_STATES=Object.freeze([[0,'Planifié','Planned'],[.05,'Fondations','Foundations'],[.3,'Structure','Frame'],[.6,'Réseaux','Utilities'],[.8,'Finitions','Fitting out'],[.95,'Inspection','Inspection'],[1,'Opérationnel','Operational']].map(Object.freeze));
+export const EVA_GAIN=30;
 export const buildState=p=>BUILD_STATES.filter(s=>p>=s[0]).at(-1);
 export const buildDays=profile=>Math.max(1,Math.round(profile.tier+profile.costCredits/350));
 
@@ -171,6 +173,14 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   },
   // V211: leaving the hangar by hand. One sortie is a quarter of a day; what was repaired, towed or boarded stays done.
   sortieWhy(){return completed()<1||career.nextTask()?'locked':op||meeting?.accepted?'busy':meeting?.id==='flare'?'flare':null;},
+  // V214 — The hatch behind the bridge: what a hand mends outside costs no requisitions, only air and hours.
+  evaWhy(){return career.sortieWhy()??(evaNeeds(ship).length?null:'sound');},
+  evaOptions(){return {ship:{...ship},seed:profile.seed+':'+day.toFixed(2),tough:perksOf(profile.specialty).vehicle??1,worldId:location};},
+  settleEva(r){
+   if(career.evaWhy()||!r)return {ok:false,reason:'invalid'};const can=evaNeeds(ship),out={ok:true,xp:0,mended:{}};
+   for(const id of new Set(r.fixed??[]))if(can.includes(id)){const was=ship[id];ship={...ship,[id]:Math.min(100,was+EVA_GAIN)};out.mended[id]=[Math.round(was),Math.round(ship[id])];out.xp+=15;}
+   xp+=out.xp;if(Object.keys(out.mended).length)note('Coque réparée en scaphandre','Hull mended in a suit');if(r.how==='lost')note('Un scaphandre ramené au filin, sans connaissance','A suit reeled in on its line, unconscious');advance(r.how==='lost'?1:.25);return out;
+  },
   sortieOptions(){return {worldId:location,done:[...(orbits[location]??[])],meeting:meeting?{...meeting}:null,fleet:fleet.ships.filter(q=>q.at===location&&q.status==='idle').map(q=>q.id),day,perks:perksOf(profile.specialty)};},
   settleSortie(r){
    if(career.sortieWhy()||r?.worldId!==location)return {ok:false,reason:'invalid'};

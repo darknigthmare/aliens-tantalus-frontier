@@ -65,6 +65,8 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'ok':tone(660,660,.06,.09,{type:'triangle'});tone(990,990,.1,.09,{type:'triangle',delay:.07});break;
    case'ui':tone(540,520,.03,.06,{type:'triangle'});break;
    case'alarm':for(let i=0;i<3;i++){tone(520,520,.22,.09,{type:'square',delay:i*.5});tone(390,390,.22,.09,{type:'square',delay:i*.5+.24});}break;
+   case'jet':once('jet',.16,()=>hiss(1900,.22,.05,{type:'highpass'}));break;
+   case'breath':once('breath',arg?1.7:3.1,()=>{hiss(620,.85,.045,{q:1.2,to:980});setTimeout(()=>hiss(760,1,.036,{q:1.1,to:380}),arg?800:1400);});break;
    case'heart':once('heart',.85,()=>{tone(62,40,.12,.3);tone(56,36,.12,.22,{delay:.2});});break;
    case'egg':hiss(900,.7,.22,{q:3,to:300,at:arg});tone(120,64,.6,.12,{type:'sawtooth',at:arg});break;
    case'jump':tone(46,190,1.5,.4,{type:'sawtooth'});hiss(180,1.7,.5,{type:'lowpass',to:2600});tone(60,24,1.4,.6,{delay:1.5});hiss(900,1.2,.5,{type:'lowpass',to:60,delay:1.5});break;

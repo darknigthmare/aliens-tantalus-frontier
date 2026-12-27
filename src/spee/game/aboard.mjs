@@ -52,6 +52,7 @@ export function fixtures(deck,career,desk=null){
   career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
   put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
   put('sortie','lever',front(on('console','C',2),0,1.38,0),.3,1.2,['sortie']);
+  put('eva','lever',front(on('console','C',3),0,1.38,0),.3,1.2,['eva']);
   const post=career.outposts().find(p=>career.canVisitPost(p.id));if(post)put('post:'+post.id,'lever',front(on('console','C',1),0,1.38,0),.3,1.2,['post',post.id]);
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['lie']);}
@@ -84,6 +85,7 @@ export function factsOf(career,fx){
    if(!q.crane)return {...q,state:'bare',can:false};
    const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),why=p.tier>v.grid.tier?'c_rank':clash?'c_clash':s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
   case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
+  case'eva':{const why=career.evaWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'sortie':{const why=career.sortieWhy();return {state:why??'ready',can:!why,why:why&&why!=='locked'?'s_'+why:null};}
   case'answer':return {state:'call',can:Boolean(s.encounter?.options.some(o=>o[0]===id))};
   case'post':return {state:'post',can:career.canVisitPost(id)};

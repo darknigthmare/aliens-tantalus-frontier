@@ -5,7 +5,7 @@ import {initFigures,mat} from './figures.mjs';
 import {buildPlanet,buildStars,buildCockpit} from './approach-view.mjs';
 import {rng} from '../game/site.mjs';
 import {WORLDS} from '../game/catalog.mjs';
-const kit=T=>{
+export const kit=T=>{
  initFigures(T);const std=(c,r,m,k='station')=>enhance(new T.MeshStandardMaterial({color:c,roughness:r,metalness:m}),k),M={hull:std(0x687276,.6,.45),deep:std(0x2b3134,.55,.55),pale:std(0x9a9c94,.62,.3),rust:std(0x6e4a34,.85,.25),olive:std(0x565f4c,.65,.35),foil:std(0xa8843a,.35,.75),solar:std(0x16243c,.25,.6),black:std(0x15181a,.8,.3),orange:std(0xb8642a,.6,.25),lit:mat('orwin',0x1a1206,{emissive:0xffd9a0,glow:2.4}),cold:mat('orcold',0x081018,{emissive:0x9fd8ff,glow:3.2}),red:mat('orred',0x200000,{emissive:0xff2a1a,glow:5}),green:mat('orgreen',0x001a08,{emissive:0x5dffa0,glow:5}),amber:mat('oramb',0x1a1000,{emissive:0xffa030,glow:4})};
  const add=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o;};
  // A plated box: bevelled edges catch the sun where a plain cube would look like a toy.
@@ -51,14 +51,14 @@ function buildRaider(T){const {M,add,slab,cyl}=kit(T),g=new T.Group(),eng=[];add
 function buildEscort(T,i){const {M,add,slab,cyl,many}=kit(T),g=new T.Group();add(g,slab(9,7,46),i%2?M.olive:M.hull);add(g,slab(14,9,12),M.deep,0,0,-24);add(g,slab(6,4,9),M.pale,0,5,12);for(const s of [-1,1]){add(g,slab(5,5,26),i%2?M.hull:M.orange,s*7,-.6,0);add(g,cyl(2,2.8,5,28),M.black,s*4,0,-32,Math.PI/2);add(g,cyl(1.9,1.9,.2,28),M.cold,s*4,0,-34.6,Math.PI/2);}many(g,new T.BoxGeometry(.2,.4,.9),M.lit,Array.from({length:24},(_,k)=>[(k%2?1:-1)*3.1,5+(k%4>1?.7:0),8+Math.floor(k/4)*1.5]));return g;}
 const MAKE={home:buildVesta,port:buildPort,wreck:buildWreck,derelict:T=>buildWreck(T,2),relay:buildRelay,pod:buildPod,distress:buildBoat,raider:buildRaider};
 const sunDir=[-.5,.35,-.79];
-function sky(T,scene,color,seed,{planet:at=[-2300,-1500,2500],radius=1500,gas=false}={}){
+export function sky(T,scene,color,seed,{planet:at=[-2300,-1500,2500],radius=1500,gas=false}={}){
  const g=new T.Group();g.add(buildStars(T,2600,5200));const p=buildPlanet(T,{color,seed,radius,sun:sunDir,air:gas?1.2:.9});p.position.set(...at);g.add(p);
  const sun=new T.DirectionalLight(0xfff2dc,4.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:900});sun.shadow.bias=-.0012;sun.shadow.normalBias=.35;g.add(sun,sun.target,new T.HemisphereLight(color,0x12181c,1.1));
  const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),k=q.createRadialGradient(64,64,0,64,64,64);k.addColorStop(0,'rgba(255,255,255,1)');k.addColorStop(.09,'rgba(255,246,226,1)');k.addColorStop(.2,'rgba(255,220,170,.28)');k.addColorStop(1,'rgba(255,190,120,0)');q.fillStyle=k;q.fillRect(0,0,128,128);const t=new T.CanvasTexture(c),disc=new T.Sprite(new T.SpriteMaterial({map:t,blending:T.AdditiveBlending,depthWrite:false,fog:false}));disc.position.set(...sunDir.map(v=>v*4800));disc.scale.setScalar(900);g.add(disc);scene.add(g);
  return {g,planet:p,follow(x,y,z){sun.target.position.set(x,y,z);sun.position.set(x+sunDir[0]*420,y+sunDir[1]*420,z+sunDir[2]*420);},time(v){p.userData.time.value=v;}};
 }
-const lens=(scene,camera,fov)=>{const was={near:camera.near,far:camera.far,fov:camera.fov,bg:scene.background,fog:scene.fog,env:scene.environmentIntensity};camera.near=.12;camera.far=11000;camera.fov=fov;camera.updateProjectionMatrix();scene.fog=null;scene.background=scene.background??null;return ()=>{Object.assign(camera,{near:was.near,far:was.far,fov:was.fov});camera.updateProjectionMatrix();scene.fog=was.fog;scene.background=was.bg;scene.environmentIntensity=was.env;};};
-const clear=g=>{const seen=new Set();g.traverse(o=>{if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose();}if(o.isInstancedMesh)o.dispose();if(o.isSprite){o.material.map?.dispose();o.material.dispose();}if(o.shadow?.map)o.shadow.map.dispose();});};
+export const lens=(scene,camera,fov)=>{const was={near:camera.near,far:camera.far,fov:camera.fov,bg:scene.background,fog:scene.fog,env:scene.environmentIntensity};camera.near=.12;camera.far=11000;camera.fov=fov;camera.updateProjectionMatrix();scene.fog=null;scene.background=scene.background??null;return ()=>{Object.assign(camera,{near:was.near,far:was.far,fov:was.fov});camera.updateProjectionMatrix();scene.fog=was.fog;scene.background=was.bg;scene.environmentIntensity=was.env;};};
+export const clear=g=>{const seen=new Set();g.traverse(o=>{if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose();}if(o.isInstancedMesh)o.dispose();if(o.isSprite){o.material.map?.dispose();o.material.dispose();}if(o.shadow?.map)o.shadow.map.dispose();});};
 // A worn body: broad swells, then craters with a raised lip, closed at the seam and the poles.
 function boulder(T,n,seed,count,swell){
  const g=new T.SphereGeometry(1,n,Math.round(n*.62)),p=g.attributes.position,v=new T.Vector3(),r=rng('boulder'+seed),pits=Array.from({length:count},()=>{const a=r()*6.283,y=r()*2-1,k=Math.sqrt(1-y*y);return [new T.Vector3(Math.cos(a)*k,y,Math.sin(a)*k),.05+Math.pow(r(),3)*.42];}),col=[];
