@@ -55,8 +55,10 @@ export function createStreets(zone){
    if(!job&&(Math.hypot(x-net.cx,z-net.cz)>SHIFT||net.version!==zone.version))job=weave(zone,x,z);return job?run(ms):false;},
   // Where signal posts stand, facing the traffic they hold: {x,z,yaw,box,u}.
   posts(){return net.posts??=net.boxes.flatMap(box=>box.nodes.flatMap(n=>n.cars.filter(e=>e.way<=0&&!box.nodes.includes(e.to)&&e.len>5).flatMap(e=>{const cr=Math.max(2.4,...n.cars.filter(q=>q!==e).map(q=>q.w/2)),u=e.back.u,k=right(u,net.side),d=Math.min(e.len*.8,cr+1.7),o=e.w/2+.55,x=n.x+e.u[0]*d+k[0]*o,z=n.z+e.u[1]*d+k[1]*o;return zone.blocked(x,z,.15)||zone.onRoad(x,z,.1)?[]:[{x,z,yaw:Math.atan2(-u[0],-u[1]),box,u}];})));},
+  // Another roadway drawn so close beside this one that both paintings overlap: each then keeps to its middle.
+  twin(e){if(e.pair!==undefined)return e.pair;const x=(e.from.x+e.to.x)/2,z=(e.from.z+e.to.z)/2;let pair=false;for(const q of net.index.near(x,z,8)){if(q===e||q===e.back||!q.drive||q.from===e.from||q.to===e.to||q.from===e.to||q.to===e.from||q.bridge!==e.bridge||Math.abs(q.u[0]*e.u[0]+q.u[1]*e.u[1])<.9)continue;if(segmentDistance(x,z,[q.from.x,q.from.z],[q.to.x,q.to.z])<(q.w+e.w)/2-.6){pair=true;break;}}return e.pair=pair;},
   // Offset of a driven lane from the centre line, to the right-hand side of travel when positive.
-  lane(e,n=0){if(e.way)return e.w>=7.5?(n?1:-1)*e.w*.23:0;return net.side*Math.min(2.4,e.w<6?1.32:e.w*.25);},
+  lane(e,n=0){if(e.way)return e.w>=7.5&&!api.twin(e)?(n?1:-1)*e.w*.23:0;return net.side*Math.min(2.4,e.w<6?1.32:e.w*.25);},
   // --- On foot: each junction has a corner between two neighbouring streets; pavements join corners, crossings join both sides of one street.
   // Pavement of one side of an edge (+1 right of travel): distance from the centre line, or null when nobody can pass.
   pavement(e,s){const k=s>0?'r':'l';if(e.walk[k]!==undefined)return e.walk[k];const o=s>0?e.back.walk.l:e.back.walk.r;if(o!==undefined)return e.walk[k]=o;

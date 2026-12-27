@@ -2,7 +2,7 @@
 // A fixed number lives around the eye. The nearest get a full figure each ("slots"); the others are drawn as a crowd.
 import {luck} from './zone.mjs';
 import {lightOf,right} from './lanes.mjs';
-const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),RANGE=125,KEEP=150;
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),RANGE=88,KEEP=112;
 export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1,rain=false,night=0,ground=(x,z)=>zone.land(x,z)}={}){
  let r=(seed*2246822519)>>>0||1,time=0,serial=0,scan=0;const rand=()=>((r=Math.imul(r^r>>>15,r|1),r^=r+Math.imul(r^r>>>7,r|61),(r^r>>>14)>>>0)/4294967296);
  const people=[],events=[],terraces=[],spots=[],stats={born:0,gone:0},alarms=[];let spotted=null;
@@ -15,10 +15,10 @@ export function createPeople(zone,streets,cars,{count=44,slots=12,seed=3,share=1
     const at=k=>({x:px+n[0]*k,z:pz+n[1]*k}),l=luck(Math.round(px),Math.round(pz),71),yaw=Math.atan2(-n[0],-n[1]);
     if(wall-d>2.4&&e.w<9&&l<.42&&terraces.length<7){const c=at(wall-1.15);if(Math.hypot(c.x,c.z)>16&&!zone.blocked(c.x,c.z,.85)&&!zone.wetAt(c.x,c.z)&&!zone.onRoad(c.x,c.z,.3))terraces.push({...c,y:ground(c.x,c.z),yaw,key:Math.round(c.x)+','+Math.round(c.z)});}
     else if(wall-d>.5){const c=at(wall-.42);if(!zone.blocked(c.x,c.z,.3)&&!zone.onRoad(c.x,c.z,.1)&&Math.hypot(c.x,c.z)>12)spots.push({...c,yaw,kind:'wall'});}}}}
-  for(const p of zone.parked??[])if(Math.hypot(p.x-x,p.z-z)<95){const a=luck(p.x,p.z,3)*6.28,d=Math.hypot(p.size[0],p.size[2])/2+.45,c={x:p.x+Math.sin(a)*d,z:p.z+Math.cos(a)*d};if(!zone.blocked(c.x,c.z,.35)&&!zone.onRoad(c.x,c.z,-.4))spots.push({...c,yaw:a+Math.PI,kind:'work'});}
+  for(const p of zone.parked??[])if(p.kind!=='pylon'&&p.kind!=='seawall'&&Math.hypot(p.x-x,p.z-z)<95){const a=luck(p.x,p.z,3)*6.28,d=Math.hypot(p.size[0],p.size[2])/2+.45,c={x:p.x+Math.sin(a)*d,z:p.z+Math.cos(a)*d};if(!zone.blocked(c.x,c.z,.35)&&!zone.onRoad(c.x,c.z,-.4))spots.push({...c,yaw:a+Math.PI,kind:'work'});}
   for(const t of terraces)t.seats=old.find(o=>o.key===t.key)?.seats??[null,null];spotted={x,z,version:zone.version,built:streets.built};}
  const hidden=(x,z,eye)=>{const dx=x-eye.x,dz=z-eye.z,L=Math.hypot(dx,dz);for(let t=4;t<L-2;t+=4)if(zone.blocked(eye.x+dx*t/L,eye.z+dz*t/L))return true;return false;};
- const usable=(eye,x,z,first)=>{const d=Math.hypot(x-eye.x,z-eye.z);return d<RANGE&&d>(first?3:8)&&(first||d>72||hidden(x,z,eye))&&Math.hypot(x,z)>9;};
+ const usable=(eye,x,z,first)=>{const d=Math.hypot(x-eye.x,z-eye.z);return d<RANGE&&d>(first?3:8)&&(first||d>60||hidden(x,z,eye))&&Math.hypot(x,z)>9;};
  const make=(o)=>{const p={id:++serial,tone:Math.floor(rand()*1e6),size:.94+rand()*.12,sex:rand()<.5?'male':'female',pace:1.05+rand()*.5,side:(rand()-.5)*.9,yaw:rand()*6.28,moving:0,wait:0,talking:0,fear:0,phase:rand()*6,mode:'walk',slot:null,vx:0,vz:0,t:0,...o};const e=p.link?.edge;p.y=e?.bridge&&e.y0!=null?ground(p.x,p.z,e.y0+(e.y1-e.y0)*Math.max(0,Math.min(1,(p.x-e.from.x)*e.u[0]/e.len+(p.z-e.from.z)*e.u[1]/e.len))+.6):ground(p.x,p.z,zone.land(p.x,p.z)+.6);people.push(p);stats.born++;return p;};
  function born(eye,first){const roll=rand(),dry=!rain&&night<.75;
   if(dry&&roll<.3){const t=terraces.find(t=>t.seats.some(s=>!s)&&usable(eye,t.x,t.z,first)&&(rand()<.6));if(t){const i=t.seats[0]?1:0,a=t.yaw+(i?Math.PI/2:-Math.PI/2),p=make({x:t.x+Math.sin(a)*.62,z:t.z+Math.cos(a)*.62,yaw:a+Math.PI,mode:'sit',terrace:t,until:time+40+rand()*160});p.y=t.y;t.seats[i]=p;return true;}}

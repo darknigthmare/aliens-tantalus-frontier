@@ -25,8 +25,8 @@ export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
  // --- Path: points {x,z,d,lim,b}, junction marks {node,d,key,stop,u}.
  const push=(c,x,z,lim,b,y=null)=>{const q=c.path.at(-1);const d=q?Math.hypot(x-q.x,z-q.z):0;if(q&&d<.05)return;c.path.push({x,z,d:(q?.d??0)+d,lim,b,y:b&&y!==null?y:zone.land(x,z)});};
  const lanePoint=(e,t,o)=>{const n=right(e.u);return[e.from.x+e.u[0]*t+n[0]*o,e.from.z+e.u[1]*t+n[1]*o];};
- function next(c,e){const all=e.to.cars.filter(f=>f!==e.back&&usable(f)&&Math.hypot(f.to.x-streets.net.cx,f.to.z-streets.net.cz)<425);if(!all.length)return e.w>=5.6&&!e.way?e.back:null;
-  const S=FLEET[c.type],fit=all.filter(f=>f.w>=S.road),from=fit.length?fit:all;let sum=0;const w=from.map(f=>{const k=f.u[0]*e.u[0]+f.u[1]*e.u[1];const q=k<-.75?.02:(.35+Math.max(0,k)*1.5)*(f.w/8)**1.4;sum+=q;return q;});let k=rand()*sum;for(let i=0;i<from.length;i++)if((k-=w[i])<=0)return from[i];return from.at(-1);}
+ function next(c,e){const all=e.to.cars.filter(f=>f!==e.back&&usable(f)&&Math.hypot(f.to.x-streets.net.cx,f.to.z-streets.net.cz)<425);if(!all.length)return e.way?null:e.back;
+  const S=FLEET[c.type],fit=all.filter(f=>f.w>=S.road),from=fit.length?fit:all;let sum=0;const w=from.map(f=>{const k=f.u[0]*e.u[0]+f.u[1]*e.u[1];const q=k<-.75?.02:(.35+Math.max(0,k)*1.5)*(f.w/8)**1.4;const v=f.way&&!f.to.cars.some(g=>g!==f.back&&usable(g))?q*.01:q;sum+=v;return v;});let k=rand()*sum;for(let i=0;i<from.length;i++)if((k-=w[i])<=0)return from[i];return from.at(-1);}
  // Appends the joint between the last edge and the one chosen, up to the start of its straight part.
  function extend(c){const e=c.edge,f=next(c,e);if(!f)return false;const n=e.to,k=e.u[0]*f.u[0]+e.u[1]*f.u[1],turn=Math.acos(Math.max(-1,Math.min(1,k))),S=FLEET[c.type],lane=f.way&&f.w>=7.5?(k>.7?c.lane:rand()<.5?0:1):0,oa=c.o,ob=streets.lane(f,lane),cr=Math.max(0,...n.cars.filter(q=>q!==e.back&&q!==f).map(q=>q.w/2));
   const want=turn<.12?.6:turn>2.6?.5:Math.min(9,2.2+S.base*.75+turn*1.6),ra=Math.min(want,Math.max(.1,e.len*.48)),rb=Math.min(want,f.len*.48),A=lanePoint(e,e.len-ra,oa),B=lanePoint(f,rb,ob);
@@ -55,10 +55,10 @@ export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
  // The slice of path inside a junction, for the question "do these two meet?".
  const slice=(c,m)=>{const out=[];for(let s=m.stop+1.5;s<=m.out;s+=1.6){pose(c,s,Q);out.push([Q.x,Q.z]);}return out;};
  const meet=(a,b,d)=>{for(const p of a)for(const q of b)if((p[0]-q[0])**2+(p[1]-q[1])**2<d*d)return true;return false;};
- function claim(c,m){let set=claims.get(m.key);if(set?.has(c))return true;const mine=slice(c,m),S=FLEET[c.type];if(set)for(const [o,q] of set){if(o===c)continue;if(q.from===m.from&&q.lane===c.lane)continue;if(meet(mine,q.pts,(S.wid+FLEET[o.type].wid)/2+.35))return false;}
+ function claim(c,m){let set=claims.get(m.key);if(set?.has(c))return true;const mine=slice(c,m),S=FLEET[c.type];if(set)for(const [o,q] of set){if(o===c)continue;if(q.from===m.from&&q.lane===c.lane)continue;if(!meet(mine,q.pts,(S.wid+FLEET[o.type].wid)/2+.35))continue;if(o.s+FLEET[o.type].nose<q.stop+.5&&o.wait>3){set.delete(o);continue;}if(c.wait>12+c.id%7&&mine.every(p=>!near(p[0],p[1],S.wid/2,c)))continue;return false;}
   // Never enter without room to leave.
   pose(c,Math.min(m.out+S.len*.6,c.path.at(-1).d),Q);const o=near(Q.x,Q.z,S.wid*.4,c);if(o&&o.car&&o.car.v<.6&&c.wait<14)return false;
-  if(!set)claims.set(m.key,set=new Map());set.set(c,{pts:mine,from:m.from,lane:c.lane});return true;}
+  if(!set)claims.set(m.key,set=new Map());set.set(c,{pts:mine,stop:m.stop,from:m.from,lane:c.lane});return true;}
  function drop(i){release(cars[i]);cars.splice(i,1);stats.freed++;}
  function relink(){const net=streets.net;claims.clear();for(let i=cars.length-1;i>=0;i--){const c=cars[i],a=net.find(c.edge.from.x,c.edge.from.z),b=net.find(c.edge.to.x,c.edge.to.z),e=a?.out.find(q=>q.to===b);for(const m of c.marks){const n=net.find(m.node.x,m.node.z);if(n){m.node=n;m.key=n.box??n;}}if(e?.drive)c.edge=e;else c.end=true;}}
 
@@ -76,11 +76,11 @@ export function createTraffic(zone,streets,{count=24,seed=7,statics=[]}={}){
   for(let s=c.s+S.nose;s<c.s+S.nose+reach;s+=step){pose(c,s,Q);const x=Q.x-Q.uz*c.side,z=Q.z+Q.ux*c.side,d=s-c.s-S.nose;if(d>gap)break;
    for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const k=key(x+j*CELL,z+i*CELL);
     for(const q of cells.get(k)??[]){if(q.car===c)continue;const h=Math.hypot(q.x-x,q.z-z);if(h>S.wid/2+q.r+.22)continue;const o=q.car,to=o.fx*Q.ux+o.fz*Q.uz;if((c.push>0||c.id<o.id&&o.wait>5&&c.wait>5)&&to<.6)continue;const g=Math.max(.02,d-q.r*.5);if(g<gap){gap=g;dv=c.v-Math.max(0,o.v*to);who=o;}}
-    for(const q of still.get(k)??[]){const lx=(q.x-Q.x)*-Q.uz+(q.z-Q.z)*Q.ux,h=Math.hypot(q.x-Q.x,q.z-Q.z),need=S.wid/2+q.r+.12;if(h>need+.4)continue;const w=lx>0?lx-need:lx+need;if(Math.abs(w)<1.5&&Math.abs(w)>Math.abs(c.want))c.want=w;if(!c.edge.way&&Math.abs(c.o)>.5){const g=Math.sign(c.o),m=Math.max(0,Math.abs(c.o)-S.wid/2-.12);if(c.want*g<-m)c.want=-m*g;}if(Math.hypot(q.x-x,q.z-z)<S.wid/2+q.r-.2){const g=Math.max(.3,d-.6);if(g<gap&&c.wait<6){gap=g;dv=c.v;who=q;}}}}
+    for(const q of still.get(k)??[]){const lx=(q.x-Q.x)*-Q.uz+(q.z-Q.z)*Q.ux,h=Math.hypot(q.x-Q.x,q.z-Q.z),need=S.wid/2+q.r+.12;if(h>need+.4)continue;const w=lx>0?lx-need:lx+need;if(Math.abs(w)<1.5&&Math.abs(w)>Math.abs(c.want))c.want=w;if(!c.edge.way&&Math.abs(c.o)>.5){const g=Math.sign(c.o),m=Math.max(0,Math.abs(c.o)-S.wid/2-.12);if(c.want*g<-m)c.want=-m*g;}if(Math.hypot(q.x-x,q.z-z)<S.wid/2+q.r-.2){const g=Math.max(.3,d-.6);if(g<gap&&!(c.brush>0)){gap=g;dv=c.v;who=q;if(c.wait>2)c.brush=9;}}}}
    for(const q of world.soft){const dx=q.x-x,dz=q.z-z,h=Math.hypot(dx,dz);if(h<S.wid/2+q.r+.45){const g=Math.max(.02,d-q.r-.9);if(g<gap){gap=g;dv=c.v-Math.max(0,(q.vx??0)*Q.ux+(q.vz??0)*Q.uz);who=q;}if(q.player)alert=q;}}}
   if(alert&&time-c.horn>3.5+c.wait*1.5&&(c.v>3||c.wait>2.5)){c.horn=time;stats.horns++;events.push({type:'horn',x:c.x,y:c.y+1,z:c.z,kind:c.type});}
   const B=who?.player?7:3.2,safe=who==='line'?.3+c.v*.25+c.v*dv/(2*Math.sqrt(S.pull*B)):1.5+Math.max(0,c.v*.95+c.v*dv/(2*Math.sqrt(S.pull*B)));let a=S.pull*(1-(c.v/Math.max(.5,v0))**4-(gap<900?(Math.max(.2,safe)/Math.max(.2,gap))**2:0));if(gap<.6&&c.v<.8)a=-6;a=Math.max(who?.player?-8.5:-6.5,Math.min(S.pull,a));c.v=Math.max(0,c.v+a*dt);if(c.v<.06&&a<.2)c.v=0;c.s=Math.min(c.s+c.v*dt,c.path.at(-1).d-.05);
-  c.spin+=c.v*dt;c.brake=a<-.7||c.v<.1;c.wait=c.v<.3?c.wait+dt:0;c.push=Math.max(0,c.push-dt);if(c.wait>11&&who&&who!=='line'&&who.car===undefined&&who.type)c.push=3,c.wait=0;
+  c.spin+=c.v*dt;c.brake=a<-.7||c.v<.1;c.wait=c.v<.3?c.wait+dt:0;c.push=Math.max(0,c.push-dt);c.brush=Math.max(0,(c.brush??0)-dt);if(c.wait>11&&who&&who!=='line'&&who.car===undefined&&who.type)c.push=3,c.wait=0;
   c.signal=c.turn&&c.turnAt>c.s-4&&c.turnAt<c.s+28?c.turn:0;settle(c,dt);}
 
  const api={cars,events,stats,get time(){return time;},
