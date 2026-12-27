@@ -2834,6 +2834,11 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/game/front.mjs",
   "src/spee/game/war-table.mjs",
   "src/spee/rendering/war-view.mjs",
+  "docs/spee/SPEE_USCM_V220_COLONIE.md",
+  "scripts/verify-spee-colony-v220.mjs",
+  "src/spee/game/colony-yard.mjs",
+  "src/spee/game/settlement.mjs",
+  "src/spee/rendering/settlement-view.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

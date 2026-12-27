@@ -102,7 +102,7 @@ export function factsOf(career,fx){
   case'plot':{const q=fx.desk.plot(career,fx.at),v=q.view,why0=v?null:'c_none';if(!v)return {state:'none',can:false,why:why0};
    if(q.on){const cost=Math.round(getStructureProfile(q.on.profileId).costCredits*.25),hurt=v.damaged.includes(q.on.instanceId);if(q.crane&&hurt){const ok=s.wallet.credits>=cost;return {...q,state:'mend',cost,can:ok,why:ok?null:'c_funds'};}return q.crane?{...q,state:'built',done:v.progress[q.on.instanceId],can:false}:{...q,state:'raze',can:true};}
    if(!q.crane)return {...q,state:'bare',can:false};
-   const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),why=p.tier>v.grid.tier?'c_rank':clash?'c_clash':s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
+   const p=q.piece,cost=Math.round(p.costCredits*COLONY_KITS[q.kit].costMult),clash=v.grid.structures.some(a=>{const o=getStructureProfile(a.profileId);return q.gx<a.gx+o.cellsW&&q.gx+p.cellsW>a.gx&&q.gz<a.gz+o.cellsD&&q.gz+p.cellsD>a.gz;}),land=career.yard?.why(p.cellsW,p.cellsD,q.gx,q.gz),why=p.tier>v.grid.tier?'c_rank':clash||land==='clash'?'c_clash':land?'c_'+land:s.wallet.credits<cost?'c_funds':null;return {...q,state:'site',cost,can:!why,why};}
   case'town':{const q=fx.desk.town(career),why=!q.view?'c_none':id==='visit'&&s.location!=='OR-41'?'c_far':null;return {...q,state:why??'ready',can:!why,why};}
   case'undock':case'bed':return {state:'ready',can:true};
   case'watch':return {state:fx.watch.done?'done':'open',can:!fx.watch.done};

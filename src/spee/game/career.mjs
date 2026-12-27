@@ -16,6 +16,7 @@ import {readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
 import {createVesta6HubSession} from '../core/hub-vesta6.mjs';
 import {createAvpOptInSession} from '../core/avp-optin.mjs';
 import {createAtlas,planRoute,beginTransit,advanceTransit} from '../core/atlas.mjs';
+import {createSettlement,yardView,cutOff,readYard} from './settlement.mjs';
 import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
 import {SQUAD_NAMES} from './field-sim.mjs';
@@ -99,20 +100,26 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const give=(amount,currency)=>{if(currency==='civil_credits')spent.credits-=amount;else spent.req-=amount;};
  const find=id=>missionList().find(e=>e.mission.id===id)?.mission??(/^outpost:/.test(id)?outpostMission(...id.split(':').slice(1)):/^front:/.test(id)?frontOrder(id):groundOf(id)?surveyMission(id):missionById(id));
  // --- Colony on Solstice -------------------------------------------------------------------------------------------
+ // V220 — The ground of the colony: one record, read by the table aboard and by whoever walks there.
+ if(city?.yard)city.yard=readYard(city.yard);
+ const yard=createSettlement({city:()=>city,view:()=>cityView(),day:()=>day,wallet:()=>wallet().credits,spend:n=>pay(n,'credits'),note:(fr,en)=>note(fr,en),hold:(good,n)=>{const k=location==='OR-41'?Math.min(n,cargo[good]??0):0;if(k>0)cargo[good]-=k;return k;}});
  function cityTier(){const n=completed(),p=city?.settlers??0;return n>=12?5:p>=80?4:n>=11||p>=40?3:n>=10||p>=16?2:1;}
  function cityView(){
   if(!city)return null;
   const progress={};for(const b of city.grid.structures){const w=city.works[b.instanceId];progress[b.instanceId]=w?Math.min(1,Math.max(0,(day-w.from)/w.days)):1;}
   const grid={...city.grid,tier:cityTier(),civilCredits:Math.max(0,wallet().credits),structures:city.grid.structures.map(b=>({...b,enabled:progress[b.instanceId]>=1&&!city.damaged.includes(b.instanceId)}))};
+  const lone=cutOff(grid.structures.filter(b=>progress[b.instanceId]>=1),yard.state);for(const b of grid.structures){b.done=progress[b.instanceId]>=1;if(lone.has(b.instanceId)||yard.state.off.includes(b.instanceId))b.enabled=false;}
+  const land={...yardView(grid.structures,yard.state),lone:Object.fromEntries(lone)};
   const budget=colonyResourceBudget(grid),count=c=>grid.structures.filter(b=>b.enabled&&getStructureProfile(b.profileId).category===c).length;
-  return {grid,progress,budget,settlers:city.settlers,food:count('agriculture')*18+12,morale:city.morale,crisis:city.crisis,damaged:[...city.damaged],defense:count('defense'),industry:count('industry'),care:count('science_medical'),income:Math.round(city.settlers*2.2+count('industry')*26+count('space_transport')*18-budget.maintenanceIndex*5)};
+  budget.housing+=land.housing;
+  return {yard:land,grid,progress,budget,settlers:city.settlers,food:count('agriculture')*18+12+land.food,morale:city.morale,crisis:city.crisis,damaged:[...city.damaged],defense:count('defense')+land.defense,industry:count('industry'),care:count('science_medical'),income:Math.round(city.settlers*2.2+count('industry')*26+count('space_transport')*18-budget.maintenanceIndex*5)};
  }
  function cityDay(){
   if(!city)return;const v=cityView(),r=rng('city'+profile.seed+Math.floor(day));
-  const good=v.budget.viable&&v.food>=v.settlers;
-  city.morale=Math.max(0,Math.min(100,city.morale+(good?1:-4)+(v.care?.3:0)-(v.crisis?3:0)+(v.settlers>v.budget.housing?-1:0)));
+  const broken=Object.keys(yard.state.faults).length>0,good=v.budget.viable&&yard.feed(v.settlers-v.food);yard.dayPassed(Math.floor(day),profile.seed);
+  city.morale=Math.max(0,Math.min(100,city.morale+(good?1:-4)+(v.care?.3:0)+Math.min(1,v.yard.linked*.15)-(v.crisis?3:0)+(v.settlers>v.budget.housing?-1:0)));
   if(good&&v.budget.housing>city.settlers&&city.morale>35)city.settlers=Math.min(v.budget.housing,city.settlers+1+Math.floor(r()*3));
-  else if(!good)city.settlers=Math.max(0,city.settlers-(v.budget.viable?1:2));
+  else if(!good&&!broken)city.settlers=Math.max(0,city.settlers-(v.budget.viable?1:2));
   if(v.income>0){if(!population.state.strikeActive)spent.credits-=v.income;}else pay(Math.min(wallet().credits,-v.income),'credits');
   if(city.crisis){if(day-city.crisis.from>=5){const t=v.grid.structures.filter(b=>b.enabled);if(t.length){const b=t[Math.floor(r()*t.length)];city.damaged.push(b.instanceId);note(`${getStructureProfile(b.profileId).name} : hors service`,`${getStructureProfile(b.profileId).name}: out of service`);}city.crisis=null;}}
   else if(completed()>=10&&city.settlers>12&&r()<.09/(1+v.defense*.6)){city.crisis={kind:CRISIS_TYPES[Math.floor(r()*CRISIS_TYPES.length)],severity:1+Math.floor(r()*3),from:day};note('Alerte à Solstice','Alert on Solstice');}
@@ -366,10 +373,12 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   build(profileId,kit,gx,gz){
    if(!city)return {ok:false,reason:'no_colony'};const v=cityView(),p=getStructureProfile(profileId);if(!p)return {ok:false,reason:'unknown'};
    if(Math.abs(gx)>30||Math.abs(gz)>30)return {ok:false,reason:'bounds'};
+   {const why=yard.why(p.cellsW,p.cellsD,gx,gz);if(why)return {ok:false,reason:why==='clash'?'occupied':why};}
    try{const id='s'+city.serial,g=placeColonyStructure(v.grid,{instanceId:id,profileId,kit,gx,gz}),cost=v.grid.civilCredits-g.civilCredits;spent.credits+=cost;city.grid={...g,structures:g.structures.map(b=>({...b,enabled:true}))};city.works[id]={from:day,days:buildDays(p)};city.serial++;return {ok:true,id,cost,days:buildDays(p)};}
    catch(e){const t=e.message;return {ok:false,reason:/tier/.test(t)?'tier':/credits/.test(t)?'funds':/occupied/.test(t)?'occupied':'invalid'};}
   },
-  demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;return {ok:true,refund};},
+  get yard(){return city?yard:null;},
+  demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],paid:[...s2.paid],city:structuredClone(city),
    sol:sol?structuredClone(sol):null,front:front.checkpoint(),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
