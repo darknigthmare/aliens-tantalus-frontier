@@ -12,21 +12,24 @@ const cross=(a,b,c,d)=>{const rx=b[0]-a[0],rz=b[1]-a[1],sx=d[0]-c[0],sz=d[1]-c[1
 
 // Gives every bridge of the batch its heights (`ys`, one for each point) and returns the ways it had to add: ramps cut out of the
 // streets that lead up. Call it once for a batch of new ways.
-export function raiseSpans(ways,{land,wetAt}){
+// `raiseSteps` is the same work handed over in small pieces.
+export const raiseSpans=(ways,tools)=>{const g=raiseSteps(ways,tools);for(;;){const r=g.next();if(r.done)return r.value;}};
+export function* raiseSteps(ways,{land,wetAt}){let work=0;const due=n=>(work+=n)>90?(work=0,true):false;
  let spans=ways.filter(r=>r.bridge&&!r.ys&&r.kind!=='pier'&&r.pts.length>1);const added=[];if(!spans.length)return added;
  const nodes=new Map(),node=p=>{const k=key(p);let n=nodes.get(k);if(!n)nodes.set(k,n={p,h:-1e9,spans:0,ways:[],busy:0});return n;};
- for(const r of spans){r.pts=resample(r.pts,onFoot(r)?3:8);r.at=along(r.pts);r.length=r.at.at(-1);r.a=node(r.pts[0]);r.b=node(r.pts.at(-1));r.a.spans++;r.b.spans++;
+ for(const r of spans){if(due(r.pts.length*4))yield;r.pts=resample(r.pts,onFoot(r)?3:8);r.at=along(r.pts);r.length=r.at.at(-1);r.a=node(r.pts[0]);r.b=node(r.pts.at(-1));r.a.spans++;r.b.spans++;
   // The wider the water, the taller the boats: a canal bridge clears two metres, a river bridge nine.
   const wet=r.pts.map(p=>wetAt(...p));r.floor=r.pts.map((p,i)=>{if(!wet[i])return land(...p)+.2;let a=i,b=i;while(a>0&&wet[a-1])a--;while(b<wet.length-1&&wet[b+1])b++;const bank=Math.min(a?r.at[i]-r.at[a]:1e9,b<wet.length-1?r.at[b]-r.at[i]:1e9),low=onFoot(r)?2.2:2.6;return wet[i].level+Math.min(9,low+(r.at[b]-r.at[a])*.032,low+bank*grade(r));});}
  // Which streets touch which bridge ends, and where those streets meet others.
- const meets=new Map();for(const r of ways)if(!r.bridge)for(const p of r.pts){const k=key(p);meets.set(k,(meets.get(k)??0)+1);}
+ yield;const meets=new Map();for(const r of ways)if(!r.bridge)for(const p of r.pts){const k=key(p);meets.set(k,(meets.get(k)??0)+1);}
  for(const r of ways)if(!r.bridge&&r.pts.length>1)for(const e of [0,1]){const n=nodes.get(key(e?r.pts.at(-1):r.pts[0]));if(n)n.ways.push({r,e});}
  // What passes under, found once.
- const pieces=[];for(const r of ways)for(let i=1;i<r.pts.length;i++)pieces.push({r,i,a:r.pts[i-1],b:r.pts[i]});const ix=grid(pieces,q=>bounds([q.a,q.b]),30);
- for(const r of spans){r.under=[];for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],B=bounds([a,b]);for(const q of ix.near((a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(B.x1-B.x0,B.y1-B.y0)/2+1)){if(q.r===r||level(q.r)>=level(r)||q.r.kind==='pier')continue;const c=cross(a,b,q.a,q.b);if(c)r.under.push({d:r.at[i-1]+(r.at[i]-r.at[i-1])*c[0],o:q.r,i:q.i,t:c[1],p:[a[0]+(b[0]-a[0])*c[0],a[1]+(b[1]-a[1])*c[0]]});}}}
+ yield;
+ const pieces=[];for(const r of ways)for(let i=1;i<r.pts.length;i++)pieces.push({r,i,a:r.pts[i-1],b:r.pts[i]});const ix=grid(pieces,q=>bounds([q.a,q.b]),30);yield;
+ for(const r of spans){if(due(r.pts.length*2))yield;r.under=[];for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],B=bounds([a,b]);for(const q of ix.near((a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(B.x1-B.x0,B.y1-B.y0)/2+1)){if(q.r===r||level(q.r)>=level(r)||q.r.kind==='pier')continue;const c=cross(a,b,q.a,q.b);if(c)r.under.push({d:r.at[i-1]+(r.at[i]-r.at[i-1])*c[0],o:q.r,i:q.i,t:c[1],p:[a[0]+(b[0]-a[0])*c[0],a[1]+(b[1]-a[1])*c[0]]});}}}
  // A pavement mapped beside its roadway belongs to the same bridge: it takes the height of the roadway.
- const beside=[],main=grid(spans.filter(r=>!onFoot(r)&&!['rail','transit'].includes(r.kind)).flatMap(r=>r.pts.slice(1).map((b,i)=>({r,i,a:r.pts[i],b}))),q=>bounds([q.a,q.b]),20);
- for(const r of spans){if(!onFoot(r)||r.length<6)continue;const hits=r.pts.map(([x,z])=>{let best=null,g=1e9;for(const q of main.near(x,z,14)){if(level(q.r)!==level(r))continue;const dx=q.b[0]-q.a[0],dz=q.b[1]-q.a[1],t=Math.max(0,Math.min(1,((x-q.a[0])*dx+(z-q.a[1])*dz)/(dx*dx+dz*dz||1))),d=Math.hypot(x-q.a[0]-dx*t,z-q.a[1]-dz*t)-q.r.w/2;if(d<4.2&&d<g){g=d;best={...q,t};}}return best;});if(hits.filter(Boolean).length>=r.pts.length*.7)beside.push({r,hits});}
+ yield;const beside=[],main=grid(spans.filter(r=>!onFoot(r)&&!['rail','transit'].includes(r.kind)).flatMap(r=>r.pts.slice(1).map((b,i)=>({r,i,a:r.pts[i],b}))),q=>bounds([q.a,q.b]),20);
+ for(const r of spans){if(!onFoot(r)||r.length<6)continue;if(due(r.pts.length))yield;const hits=r.pts.map(([x,z])=>{let best=null,g=1e9;for(const q of main.near(x,z,14)){if(level(q.r)!==level(r))continue;const dx=q.b[0]-q.a[0],dz=q.b[1]-q.a[1],t=Math.max(0,Math.min(1,((x-q.a[0])*dx+(z-q.a[1])*dz)/(dx*dx+dz*dz||1))),d=Math.hypot(x-q.a[0]-dx*t,z-q.a[1]-dz*t)-q.r.w/2;if(d<4.2&&d<g){g=d;best={...q,t};}}return best;});if(hits.filter(Boolean).length>=r.pts.length*.7)beside.push({r,hits});}
  {const set=new Set(beside.map(q=>q.r));spans=spans.filter(r=>!set.has(r));}
  const alongside=()=>{for(const {r,hits} of beside){const ys=hits.map(q=>q?q.r.ys[q.i]+(q.r.ys[q.i+1]-q.r.ys[q.i])*q.t+.14:null);for(let i=1;i<ys.length;i++)ys[i]??=ys[i-1];for(let i=ys.length-2;i>=0;i--)ys[i]??=ys[i+1];r.ys=ys.map((y,i)=>Math.max(y,r.floor[i]));r.a.h=Math.max(r.a.h,r.ys[0]);r.b.h=Math.max(r.b.h,r.ys.at(-1));}};
  spans.sort((a,b)=>level(a)-level(b));
@@ -36,15 +39,15 @@ export function raiseSpans(ways,{land,wetAt}){
   const most=steep(r)*1.15;for(let i=1;i<ys.length-1;i++)ys[i]=Math.max(r.floor[i],Math.min(ys[i],ya+most*r.at[i],yb+most*(L-r.at[i])));
   for(let k=0;k<2;k++)for(let i=1;i<ys.length-1;i++)ys[i]=Math.max(r.floor[i],(ys[i-1]+2*ys[i]+ys[i+1])/4);ys[0]=ya;ys[ys.length-1]=yb;r.ys=ys;};
  for(let turn=0;turn<2;turn++){
-  for(const r of spans){const need=[...r.floor.map((y,i)=>[r.at[i],y]),...needs(r)],g=grade(r);r.a.h=Math.max(r.a.h,...need.map(([d,y])=>y-g*d));r.b.h=Math.max(r.b.h,...need.map(([d,y])=>y-g*(r.length-d)));if(!r.ys||turn)shape(r);}
+  for(const r of spans){if(due(r.pts.length))yield;const need=[...r.floor.map((y,i)=>[r.at[i],y]),...needs(r)],g=grade(r);r.a.h=Math.max(r.a.h,...need.map(([d,y])=>y-g*d));r.b.h=Math.max(r.b.h,...need.map(([d,y])=>y-g*(r.length-d)));if(!r.ys||turn)shape(r);}
   // An end that touches the ground goes no higher than its ramps can reach.
-  for(const n of nodes.values()){const y=land(...n.p)+.12;if(!n.ways.length){if(n.spans<2&&!wetAt(...n.p))n.h=y;continue;}let fit=1e9;
+  for(const n of nodes.values()){if(due(2))yield;const y=land(...n.p)+.12;if(!n.ways.length){if(n.spans<2&&!wetAt(...n.p))n.h=y;continue;}let fit=1e9;
    for(const q of n.ways){const pts=q.e?[...q.r.pts].reverse():q.r.pts;let L=0,i=1;const most=onFoot(q.r)?26:['rail','transit'].includes(q.r.kind)?240:75;for(;i<pts.length&&L<most;i++){L+=gap(pts[i-1],pts[i]);if((meets.get(key(pts[i]))??0)>1&&!onFoot(q.r))break;}q.room=Math.min(most,L);fit=Math.min(fit,q.room*steep(q.r));}
    n.h=Math.min(Math.max(n.h,y),y+fit);}
-  for(let k=0;k<3;k++)for(const r of spans){const m=steep(r)*r.length,lift=(n,o)=>{const floor=wetAt(...n.p)?-1e9:land(...n.p)+.12;n.h=Math.max(floor,Math.min(n.h,o.h+m));};lift(r.a,r.b);lift(r.b,r.a);}
-  for(const r of spans)shape(r);alongside();
+  yield;for(let k=0;k<3;k++)for(const r of spans){const m=steep(r)*r.length,lift=(n,o)=>{const floor=wetAt(...n.p)?-1e9:land(...n.p)+.12;n.h=Math.max(floor,Math.min(n.h,o.h+m));};lift(r.a,r.b);lift(r.b,r.a);}
+  for(const r of spans){if(due(r.pts.length))yield;shape(r);}alongside();yield;
  }
- for(const n of nodes.values()){const base=land(...n.p)+.12,rise=n.h-base;if(rise<.35)continue;
+ for(const n of nodes.values()){if(due(3))yield;const base=land(...n.p)+.12,rise=n.h-base;if(rise<.35)continue;
   for(const {r,e,room} of n.ways){if(r.ramped===e||r.ys)continue;const L=Math.min(room,Math.max(rise/steep(r),Math.min(room,rise/grade(r)*.8))),pts=e?[...r.pts].reverse():r.pts,all=along(pts),total=all.at(-1);if(L<1)continue;
    const cut=[pts[0]],rest=[];let done=false;for(let i=1;i<pts.length;i++){if(done){rest.push(pts[i]);continue;}if(all[i]<L-.01){cut.push(pts[i]);continue;}const t=(L-all[i-1])/(all[i]-all[i-1]||1),m=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t];cut.push(m);rest.push(m,pts[i]);done=true;}
    const P=resample(cut,onFoot(r)?2:5),D=along(P),l=D.at(-1)||1,ys=P.map((p,i)=>{const y=land(...p)+.1;return Math.max(y,y+rise*(1-D[i]/l));}),span={...r,pts:P,ys,length:l,bridge:true,ramp:true,level:1};if(e){span.pts=[...P].reverse();span.ys=[...ys].reverse();}

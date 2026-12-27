@@ -17,8 +17,8 @@ import {tileSteps,tileBox} from './sources.mjs';
 import {createJobs} from './jobs.mjs';
 import {heightGuess} from './heights.mjs';
 import {centuryOf,towersOf} from './century.mjs';
-import {joinSea,lowerShore} from './shore.mjs';
-import {brooksOf,layPiers,raiseSpans} from './decks.mjs';
+import {joinSteps,lowerShore} from './shore.mjs';
+import {brooksOf,layPiers,raiseSteps} from './decks.mjs';
 
 export const PLAY=320,NEAR=345,WIDE=1700,SECTOR=160;
 export const UNKNOWN_HEIGHT=5;// What the tiles write when nobody measured the building.
@@ -118,9 +118,9 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
    // A lake cut by a tile border keeps the level it already has on the other side.
    const b=boxOf(p),twin=water.find(o=>{if(o.kind!==p.kind||o.t===p.t)return false;const c=boxOf(o);return c.x0<b.x1&&c.x1>b.x0&&c.y0<b.y1&&c.y1>b.y0&&(b.x0<box.x0||b.x1>box.x1||b.y0<box.z0||b.y1>box.z1)&&(p.rings[0].some(([x,z])=>insideOf(o,x,z))||o.rings[0].some(([x,z])=>insideOf(p,x,z)));});if(twin){p.level=twin.level;p.flows=twin.flows;continue;}
    const hs=p.rings[0].map(([x,z])=>land(x,z)).sort((a,b)=>a-b),low=hs[Math.floor(hs.length*.05)];p.flows=p.kind==='river'&&hs.at(-1)-low>5;p.level=low<seaY+2.5?seaY:low-(p.kind==='river'?1:.45);}
-  yield;const sea=joinSea(all,seaY,banks);yield;if(sea.size){tides.push(...sea);for(const {box} of list)ground.forget(box);
+  yield;const sea=yield* joinSteps(all,seaY,banks);yield;if(sea.size){tides.push(...sea);for(const {box} of list)ground.forget(box);
    // Houses already standing across the border follow the ground down, and what was drawn there is drawn again.
-   for(const {box} of list){const near=[...sea].filter(p=>p.tile===box).map(boxOf);for(const t of tiles){const b={x0:Math.max(t.x0,box.x0-150),x1:Math.min(t.x1,box.x1+150),z0:Math.max(t.z0,box.z0-150),z1:Math.min(t.z1,box.z1+150)};if(b.x0>=b.x1||b.z0>=b.z1||!near.some(q=>q.x0<b.x1+150&&q.x1>b.x0-150&&q.y0<b.z1+150&&q.y1>b.z0-150))continue;moved.push(b);for(const h of homeIx.near((b.x0+b.x1)/2,(b.z0+b.z1)/2,Math.max(b.x1-b.x0,b.z1-b.z0)/2))if(inBox(b,h.x,h.z)){seat(h);if(due(h.rings[0].length/2))yield;}}}}
+   for(const {box} of list){const near=[...sea].filter(p=>p.tile===box).map(boxOf);for(const t of tiles){const b={x0:Math.max(t.x0,box.x0-150),x1:Math.min(t.x1,box.x1+150),z0:Math.max(t.z0,box.z0-150),z1:Math.min(t.z1,box.z1+150)};if(b.x0>=b.x1||b.z0>=b.z1||!near.some(q=>q.x0<b.x1+150&&q.x1>b.x0-150&&q.y0<b.z1+150&&q.y1>b.z0-150))continue;moved.push(b);for(const h of homeIx.near((b.x0+b.x1)/2,(b.z0+b.z1)/2,Math.max(b.x1-b.x0,b.z1-b.z0)/2))if(inBox(b,h.x,h.z)){seat(h);if(due(h.rings[0].length*3))yield;}}}}
  }
  // Where a building stands on the ground, and how high that takes it.
  const seat=b=>{const hs=b.rings[0].map(([x,z])=>land(x,z));b.y0=Math.min(...hs)-.4;b.yb=hs.reduce((a,c)=>a+c,0)/hs.length;b.y1=Math.max(b.yb+b.h,Math.max(...hs)+.8);b.floor=b.low>0?b.yb+b.low:b.y0;};
@@ -134,10 +134,10 @@ export function* zoneSteps(raw,{name='',bloc=null}={}){
    if(q.type!==2||!(kind in ROAD_WIDTH))continue;for(const l of q.lines){const r={pts:turn(l),kind,w:ROAD_WIDTH[kind]*(p.ramp?.6:1),bridge:p.brunnel==='bridge',level:p.layer??0,oneway:Boolean(p.oneway),dirt:p.surface==='unpaved',t:mine};
      if(r.bridge)for(let again=true;again;){again=false;for(const o of loose){if(o.kind!==kind||o.t===mine||spent.has(o))continue;const m=[[0,0],[0,1],[1,0],[1,1]].find(([a,b])=>{const u=r.pts.at(a?-1:0),v=o.pts.at(b?-1:0);return Math.hypot(u[0]-v[0],u[1]-v[1])<1.5;});if(!m)continue;const was=o.pts;r.pts=m[0]?[...r.pts,...(m[1]?[...was].reverse():was).slice(1)]:[...(m[1]?was:[...was].reverse()).slice(0,-1),...r.pts];spent.add(o);if(o.ys)(r.held??=[]).push([m[1]?o.pts[0]:o.pts.at(-1),m[1]?o.ys[0]:o.ys.at(-1)]);again=true;break;}}
      (['rail','transit'].includes(kind)?batch.rails:batch.roads).push(r);if(due(r.pts.length+loose.size))yield;}}
-  yield;for(const r of raiseSpans([...batch.roads,...batch.rails],{land,wetAt:wetNow})){r.t=mine;(['rail','transit'].includes(r.kind)?batch.rails:batch.roads).push(r);}yield;
+  yield;for(const r of yield* raiseSteps([...batch.roads,...batch.rails],{land,wetAt:wetNow})){r.t=mine;(['rail','transit'].includes(r.kind)?batch.rails:batch.roads).push(r);}yield;
   // A bridge put back together arrives at the height its first half already had.
   for(const r of [...batch.roads,...batch.rails])if(r.held&&r.ys){for(const [p,y] of r.held)for(const e of [0,1]){const n=r.pts.length,q=e?r.pts[n-1]:r.pts[0];if(Math.hypot(q[0]-p[0],q[1]-p[1])>1.5)continue;const gap=y-(e?r.ys[n-1]:r.ys[0]),run=20+Math.abs(gap)*16;let d=0;for(let k=0;k<n&&d<run;k++){const i=e?n-1-k:k,j=e?i+1:i-1;if(k)d+=Math.hypot(r.pts[i][0]-r.pts[j][0],r.pts[i][1]-r.pts[j][1]);if(d<run)r.ys[i]+=gap*(1-d/run);}}delete r.held;}
-  for(const p of layPiers(batch.roads,batch.squares,{land,wetAt:wetNow,seaY})){p.t=mine;batch.piers.push(p);}yield;for(const b of brooksOf(layers.waterway??[],{turn,land,wetAt:wetNow,half:1e9})){b.t=mine;batch.brooks.push(b);}yield;
+  for(const l of [batch.roads.filter(r=>r.kind==='pier'),batch.squares.filter(q=>q.kind==='pier')])for(const o of l){for(const p of layPiers(o.pts?[o]:[],o.pts?[]:[o],{land,wetAt:wetNow,seaY})){p.t=mine;batch.piers.push(p);}if(due((o.pts??o.rings[0]).length*2))yield;}for(const q of layers.waterway??[]){for(const b of brooksOf([q],{turn,land,wetAt:wetNow,half:1e9})){b.t=mine;batch.brooks.push(b);if(due(b.pts.length))yield;}}yield;
   for(const q of layers.transportation_name??[])if(q.type===2&&q.properties.name)for(const l of q.lines)names.push({name:q.properties.name,pts:turn(l),t:mine});
   // Greens and bare ground.
   for(const [src,table] of [[layers.landcover,COVER],[layers.landuse,USE]])for(const q of flat(src)){const cover=table[q.properties.class];if(!cover)continue;const c={...shape(q),cover,t:mine};c.size=Math.abs(area(c.rings[0]));batch.covers.push(c);if(due(c.rings[0].length/3))yield;}
