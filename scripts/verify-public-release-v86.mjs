@@ -2789,6 +2789,11 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "docs/spee/SPEE_USCM_V208_NIDS_ENTRAINEMENT.md",
   "scripts/verify-spee-nests-v208.mjs",
   "src/spee/game/nests.mjs",
+  "docs/spee/SPEE_USCM_V209_SALLE_OPERATIONS.md",
+  "docs/spee/SPEE_USCM_V210_ENQUETE_EXTRACTION.md",
+  "scripts/verify-spee-operations-v209.mjs",
+  "scripts/verify-spee-traces-v210.mjs",
+  "src/spee/game/traces.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools",

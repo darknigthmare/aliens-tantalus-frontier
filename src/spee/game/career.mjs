@@ -3,6 +3,7 @@
 import {createOphirCompleteCampaignSession} from '../core/campaign-ophir.mjs';
 import {createExpeditionBoardSession} from '../core/expeditions.mjs';
 import {createFrontierWarSession,CRISIS_TYPES} from '../core/frontier-war.mjs';
+import {TRACE_REWARD} from './traces.mjs';
 import {createNests} from './nests.mjs';
 import {createDynamicIncidentEngine} from '../core/dynamic-incidents.mjs';
 import {createColonyPopulationSession} from '../core/colony-population.mjs';
@@ -199,6 +200,13 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   crewIds(){return [...Object.keys(SQUAD_NAMES),...roster.map(q=>q.id)];},
   repairShip(k){const cost=repairCost(ship[k]??100);if(!(k in ship)||ship[k]>=100)return {ok:false,reason:'full'};if(cargo.parts>=2&&wallet().req<cost){cargo.parts-=2;}else if(!pay(cost))return {ok:false,reason:'funds'};ship={...ship,[k]:100};advance(1);return {ok:true,cost};},
   roughLanding(q){if(q!=='clean')ship=wearShip(ship,{hit:q==='hard'?8:3,system:'hull'},'land'+day);},
+  // What stands in the way of an order, before the handle is pulled.
+  orderQuote(worldId,what){
+   const w=war.state,c=w.colonies.find(q=>q.worldId===worldId);if(!c)return {ok:false,reason:'none'};
+   const why={industry:()=>(flags['works:'+worldId]??-9)+3>day?'busy':null,terraform:()=>c.terraformingPct>=100?'done':c.industry.parts<4?'parts':null,convoy:()=>c.oxygenReserve>=100?'done':wallet().req<40||w.uscmRequisitions<40?'funds':null,
+    freight:()=>c.industry.alloy<10?'cargo':null,fleet:()=>!c.crisis?'calm':(w.fleets.find(f=>f.id==='ud4l-wing-alpha')?.fuel??0)<15?'fuel':null}[what]?.();
+   return why===undefined?{ok:false,reason:'none'}:why?{ok:false,reason:why}:{ok:true};
+  },
   orderColony(worldId,what){
    const col=war.state.colonies.find(c=>c.worldId===worldId),others=war.state.colonies.filter(c=>c.worldId!==worldId);if(!col)return {ok:false};
    if(what==='industry'){if((flags['works:'+worldId]??-9)+3>day)return {ok:false,reason:'busy'};flags['works:'+worldId]=day;return war.runIndustryCycle(worldId);}
@@ -257,6 +265,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
     if(result.infectedSaved){if(injured.marceau||ship.life<40){stats.civiliansLost+=result.infectedSaved;stats.civiliansSaved-=result.infectedSaved;seen.chestburster=(seen.chestburster??0)+1;note('Un rescapé est mort à l\'infirmerie. Le pont B a été condamné six heures.','A survivor died in the infirmary. Deck B was sealed for six hours.');ship=wearShip(ship,{hit:6,system:'life'},'birth'+day);}else{xp+=25*result.infectedSaved;note('Marceau a retiré un embryon à temps','Marceau removed an embryo in time');}}
 if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    if(m.kind==='outpost'){const out=posts.settle(m.id,result.ok,Math.floor(day)),p=OUTPOSTS.find(q=>q.id===m.base);if(out==='taken')note(`${p.fr} est à nous. Une garnison s'installe.`,`${p.en} is ours. A garrison moves in.`);if(out==='lost')note(`${p.fr} est tombé`,`${p.en} has fallen`);}
+   if(result.solved){spent.req-=TRACE_REWARD;stats.solved=(stats.solved??0)+1;report.solved=TRACE_REWARD;note('Enquête bouclée sur place','Inquiry closed on site');}
    if(m.id.startsWith('crisis:')&&m.id.endsWith(':hive_incursion')){const w=m.id.split(':')[1];if(result.ok)nests.clear(w);else if(nests.mauled(w,result.kills))note('Le nid a perdu des adultes','The nest has lost adults');}
    if(!result.ok){if(m.kind==='encounter'){meeting=null;ship=wearShip(ship,{hit:18},'lost'+day);}if(m.kind==='contract')job=null;xp+=15;if(!isolated)advance(2);note(`Échec : ${m.fr}`,`Failed: ${m.en}`);return {ok:false,mission:m,xp:15,...report};}
    const share=result.partial??1,pay2=Math.round((m.reward??0)*share*(conduct<30?.5:1));
