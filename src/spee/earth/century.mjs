@@ -21,9 +21,9 @@ export function skybridges(zone,{most=36,reach=420}={}){
  return out;
 }
 function faceTo(ring,o){let best=null,g=1e9;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[j],b=ring[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<5)continue;const t=Math.max(2/L,Math.min(1-2/L,((o.x-a[0])*(b[0]-a[0])+(o.z-a[1])*(b[1]-a[1]))/L/L)),x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t,d=Math.hypot(o.x-x,o.z-z);if(d<g){g=d;best={x,z,n:[(b[1]-a[1])/L,-(b[0]-a[0])/L]};}}return best;}
-// A guided line above the widest long street. Ways are followed end to end; it never turns sharply nor runs into a wall.
+// A guided line above the widest long street, never over the spot where the craft comes down. Ways are followed end to end; it never turns sharply nor runs into a wall.
 export function guidedLine(zone,{clear=8.6}={}){
- if(zone.urban<.34)return null;const ok=zone.roads.filter(r=>!r.bridge&&r.w>=8.4&&r.kind!=='motorway'&&r.pts.length>1),key=p=>Math.round(p[0])+','+Math.round(p[1]),ends=new Map();for(const r of ok)for(const e of [0,1]){const k=key(e?r.pts.at(-1):r.pts[0]);if(!ends.has(k))ends.set(k,[]);ends.get(k).push({r,e});}
+ if(zone.urban<.34)return null;const ok=zone.roads.filter(r=>!r.bridge&&r.w>=8.4&&r.kind!=='motorway'&&r.pts.length>1&&!r.pts.some((p,i)=>i&&segmentDistance(0,0,r.pts[i-1],p)<17)),key=p=>Math.round(p[0])+','+Math.round(p[1]),ends=new Map();for(const r of ok)for(const e of [0,1]){const k=key(e?r.pts.at(-1):r.pts[0]);if(!ends.has(k))ends.set(k,[]);ends.get(k).push({r,e});}
  const near=p=>Math.hypot(p[0],p[1]),dist=r=>Math.min(...r.pts.slice(1).map((p,i)=>segmentDistance(0,0,r.pts[i],p))),dir=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/L,(b[1]-a[1])/L];};let best=null;
  for(const first of ok.filter(r=>dist(r)<320).sort((a,b)=>dist(a)-dist(b)).slice(0,14)){const used=new Set([first]);let pts=[...first.pts];
   for(const back of [0,1]){for(let n=0;n<60;n++){if(back)pts.reverse();const tip=pts.at(-1),u=dir(pts.at(-2),tip);let next=null,turn=.82;for(const {r,e} of ends.get(key(tip))??[]){if(used.has(r))continue;const l=e?[...r.pts].reverse():r.pts,v=dir(l[0],l[1]),c=u[0]*v[0]+u[1]*v[1];if(c>turn){turn=c;next={r,l};}}if(next){used.add(next.r);pts.push(...next.l.slice(1));}if(back)pts.reverse();if(!next)break;}}
