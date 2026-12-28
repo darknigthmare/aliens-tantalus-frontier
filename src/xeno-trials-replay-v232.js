@@ -18,7 +18,14 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '9414b74efaf8746e447523d19bffa6a5a146bd6eef934770bc26e1653ca739db';
+// V251 and V252 shipped this same source identifier. Their input streams
+// remain readable, but the identifier alone cannot attest to identical flight.
+const legacySource = '5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7';
+export function getXenoTrialsReplayEngineV253(record) {
+  return record?.sourceHash === XENO_TRIALS_REPLAY_SOURCE_HASH_V232 ? '253'
+    : record?.sourceHash === legacySource ? '251–252' : null;
+}
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -135,7 +142,7 @@ function normalizedConfig(value) {
 export function normalizeXenoTrialsReplayV232(value) {
   try {
     if (!keys(value, TOP_KEYS) || value.format !== FORMAT || value.version !== 232
-      || value.sourceHash !== XENO_TRIALS_REPLAY_SOURCE_HASH_V232
+      || !getXenoTrialsReplayEngineV253(value)
       || typeof value.id !== 'string' || !/^xtr232-[a-f0-9]{24}$/.test(value.id)
       || !integer(value.operations, 1, LIMITS.operations) || !number(value.durationSeconds, Number.MIN_VALUE, LIMITS.seconds)
       || !integer(value.ticks, 0, LIMITS.seconds * 120) || typeof value.complete !== 'boolean' || !HEX.test(value.finalHash)
@@ -482,7 +489,7 @@ function readReplayArchiveV237(storage) {
       // An older engine is never executed or silently rewritten for listing.
       // Even plausible foreign metadata blocks writes until explicit erasure.
       if (keys(row, TOP_KEYS) && row.format === FORMAT && row.version === 232
-        && HEX.test(row.sourceHash) && row.sourceHash !== XENO_TRIALS_REPLAY_SOURCE_HASH_V232) {
+        && HEX.test(row.sourceHash) && !getXenoTrialsReplayEngineV253(row)) {
         incompatible++; continue;
       }
       const replay = normalizeXenoTrialsReplayV232(row);
@@ -525,7 +532,13 @@ export function appendXenoTrialsReplayV232(storage, value) {
   const replay = normalizeXenoTrialsReplayV232(value);
   if (!replay || !verifyXenoTrialsReplayV232(replay).valid) return { saved: false, issue: 'replay-invalid' };
   try {
-    const replays = [replay, ...archive.replays.filter(entry => entry.id !== replay.id)].slice(0, LIMITS.stored);
+    const replays = [replay, ...archive.replays.filter(entry => entry.id !== replay.id)];
+    if (replays.length > LIMITS.stored) {
+      // The first save after an upgrade must not silently erase legacy evidence.
+      const last = replays.findLastIndex(entry => entry.sourceHash === XENO_TRIALS_REPLAY_SOURCE_HASH_V232);
+      if (last < 1) return { saved:false,issue:'legacy-full' };
+      replays.splice(last,1);
+    }
     storage.setItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232, JSON.stringify({ version: 232, replays }));
     return { saved: true, id: replay.id, count: replays.length, issue: null };
   } catch { return { saved: false, issue: 'storage-unavailable' }; }
@@ -538,4 +551,58 @@ export function removeXenoTrialsReplayV232(storage, id) {
     storage.setItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232, JSON.stringify({ version: 232, replays }));
     return { removed: true, count: replays.length, issue: null };
   } catch { return { removed: false, issue: 'storage-unavailable' }; }
+}
+
+/** A small session cache holds verdicts only. The canonical ID covers source,
+ * inputs, config and every check. Timeline and end-state assertions are also
+ * included, and structural admission always runs before consulting this map. */
+const preflightCache = new Map();
+const preflightKey = r => [r.id,r.ticks,r.operations,r.durationSeconds,r.complete].join('/');
+function rememberPreflight(record,view) {
+  const report = Object.freeze({ valid:view.verified,issue:view.issue,position:view.position,
+    operations:record.operations,engine:getXenoTrialsReplayEngineV253(record),id:record.id });
+  if (preflightCache.size >= LIMITS.stored) preflightCache.delete(preflightCache.keys().next().value);
+  preflightCache.set(preflightKey(record),report);
+  return report;
+}
+export async function inspectXenoTrialsReplayV253(value, {
+  current = () => true, progress = () => {}, yieldFrame = () => new Promise(resolve => setTimeout(resolve,0))
+} = {}) {
+  const record = normalizeXenoTrialsReplayV232(value);
+  if (!record) return { valid:false,issue:'replay-format' };
+  const cancel = {valid:false,issue:'cancelled'};
+  if (!current()) return cancel;
+  const cached = preflightCache.get(preflightKey(record));
+  if (cached) return cached;
+  const reader = createXenoTrialsReplayPlayerV232(record);
+  let view = reader.getView();
+  while (!view.ended && !view.issue) {
+    const start = performance.now();
+    do {
+      reader.step(Math.min(12,record.operations - view.position));
+      view = reader.getView();
+    } while (!view.ended && !view.issue && performance.now() - start < 7);
+    if (!current()) return cancel;
+    progress(view.position,record.operations);
+    if (!view.ended && !view.issue) {
+      await yieldFrame();
+      if (!current()) return cancel;
+    }
+  }
+  return rememberPreflight(record,view);
+}
+
+/** Runtime callers outside the terminal must pass the same full check. */
+export function createCheckedXenoTrialsReplayPlayerV253(value) {
+  const record = normalizeXenoTrialsReplayV232(value);
+  if (!record) return null;
+  const cached = preflightCache.get(preflightKey(record));
+  if (cached && !cached.valid) return null;
+  const reader = createXenoTrialsReplayPlayerV232(record);
+  if (!cached) {
+    reader.step(record.operations);
+    if (!rememberPreflight(record,reader.getView()).valid) return null;
+    reader.restart();
+  }
+  return reader;
 }

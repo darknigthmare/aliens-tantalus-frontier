@@ -36,6 +36,10 @@ export function getXenoTrialsOperationHudV188(match) {
   if (bypass) phase = bypassPhases[bypass.phase];
   const gantry = view.status === 'active' ? view.gantryV222 : null;
   if (gantry) phase = gantry.stationIndex === null ? 'CONVOI EN TRANSIT' : 'CONTRÔLE DU PORTIQUE';
+  if (gantry && view.referenceV253) phase = gantry.stationIndex === null ? 'CAPSULE EN TRANSIT'
+    : gantry.stationIndex === 1 ? 'RÉANIMATION' : 'MISE EN SÉCURITÉ';
+  if (view.referenceV253 && view.kind === 'extraction' && view.status === 'active' && view.timeRemaining <= 15)
+    phase = 'FERMETURE DU SAS · ' + Math.ceil(view.timeRemaining) + ' s';
   const grounding = view.status === 'active' ? view.groundingV223 : null;
   if (grounding) phase = groundingPhases[grounding.phase];
   const collector = view.status === 'active' ? view.decompressionV224 : null;
@@ -181,11 +185,24 @@ export function drawXenoTrialsOperationV188(ctx, match, arena, { plane = 'rear',
     }
     if (entity.kind === 'beacon' && view.status === 'active') beacons.push(drawBeaconWindow(ctx, entity, floor, reducedMotion));
     ctx.globalAlpha = entity.completed ? .6 : 1;
-    const height = entity.kind === 'terminal' || entity.kind === 'beacon' ? 62 : 32;
+    const capsule = view.referenceV253 && entity.kind === 'cargo';
+    const height = entity.kind === 'terminal' || entity.kind === 'beacon' ? 62 : capsule ? 44 : 32;
     ctx.fillRect(x - width / 2, floor - height, width, height - 2);
     ctx.strokeRect(x - width / 2, floor - height, width, height - 2);
     ctx.fillStyle = color;
-    if (entity.kind === 'cargo' || entity.kind === 'supply') {
+    if (capsule) {
+      // The window, restraint bands and monitor follow the physical capsule.
+      ctx.fillStyle = '#081719'; ctx.fillRect(x-39,floor-41,78,32);
+      ctx.fillStyle = view.entities[1].completed ? '#95e3cb' : '#81a8b7';
+      ctx.fillRect(x-33,floor-30,11,11); ctx.fillRect(x-20,floor-29,46,10);
+      ctx.fillRect(x+24,floor-24,8,5);
+      ctx.fillStyle = '#43575b';
+      for (const offset of [-21,7,30]) ctx.fillRect(x+offset,floor-43,4,36);
+      ctx.fillStyle = '#ccdeda';
+      ctx.fillRect(x-9,floor-40,9,3); ctx.fillRect(x-6,floor-43,3,9);
+      ctx.fillStyle = entity.integrity <= 30 ? '#ff995e' : '#9cecc4';
+      ctx.fillRect(x-35,floor-14,70 * entity.integrity / 100,3);
+    } else if (entity.kind === 'cargo' || entity.kind === 'supply') {
       ctx.fillRect(x - width / 2 + 7, floor - height + 6, 5, height - 14);
       ctx.fillRect(x + width / 2 - 12, floor - height + 6, 5, height - 14);
     } else {

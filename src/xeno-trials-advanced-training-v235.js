@@ -37,6 +37,8 @@ const spec = (definition, kind) => getXenoTrialsAttackV147(definition, kind, XEN
 function capability(id, own, other) {
   if (!own || !other) return 'invalid-owned-selection';
   if (own.id !== other.id || own.profileId !== other.profileId) return 'matching-owned-mirror-required';
+  if (own.flightV251) return id === 'parry-punish' ? 'native-parry-punish-required'
+    : id === 'grab-escape' ? 'native-ground-grab-required' : 'native-jump-and-anti-air-required';
   if (id === 'grab-escape') return getXenoTrialsGroundGrabPairV212(other, own) ? null : 'native-ground-grab-required';
   if (id === 'anti-air-intercept') return spec(own, 'anti-air') && own.stamina >= spec(own, 'anti-air').cost
     && other.jump > 0 && !hasXenoTrialsGroundTraversalV208(other)
@@ -81,15 +83,18 @@ const actor = (match, side) => match.fighters?.find(fighter => fighter.side === 
 const active = match => !match.paused && match.phase === 'active' && !match.result && !match.presentation?.blocksSimulation;
 const releaseKeys = ['guard', 'parry', 'antiAir', 'light', 'heavy', 'special', 'super', 'evade', 'crouch', 'signature2', 'signature3', 'tag', 'assist'];
 const released = input => !releaseKeys.some(key => input?.[key] === true);
-function matches(entry, match) {
+export function isXenoTrialsTrainingMirrorV235(match) {
   const config = match?.config, exhibition = config?.exhibitionV232;
   if (!exhibition || exhibition.mode !== 'duel' || exhibition.assists || exhibition.clashV233 || match.tagV232
     || config.activityV119 || config.hordeV180 || config.operationV188 || config.coopV234 || config.rulesV119?.noSpecial
     || config.rulesV119?.initialHp != null || config.rulesV119?.specialLockSeconds
     || ['practice', 'practiceV164', 'practiceV207', 'practiceV208', 'practiceV232', 'training', 'trainingV164'].some(key => config[key])) return false;
   const player = actor(match, 'player'), other = actor(match, 'opponent');
-  return Boolean(player && other && player.id === other.id && player.variant === other.variant
-    && capability(entry.id, getXenoTrialsFighterV96(player.id), getXenoTrialsFighterV96(other.id)) === null);
+  return Boolean(player && other && player.id === other.id && player.variant === other.variant);
+}
+function matches(entry, match) {
+  return isXenoTrialsTrainingMirrorV235(match) && capability(entry.id, getXenoTrialsFighterV96(actor(match,'player').id),
+    getXenoTrialsFighterV96(actor(match,'opponent').id)) === null;
 }
 const cleanMelee = match => !['projectiles', 'acidDropsV152', 'acidPoolsV152']
   .some(key => match[key]?.some(effect => effect.owner === 'player'));

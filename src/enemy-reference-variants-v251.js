@@ -123,14 +123,14 @@ export function createEnemyReferenceVariantV251(asset) {
     locomotion: tuning.locomotion, groundContact: !flying, arenaEligible: true, bioforgeEligible: true,
     automaticEncounter: false, encounterGroup: null, encounterWorldIds: [], states: [], referenceUrls: [...(tuning.referenceUrls || [])],
     reviewStatus: 'reconstructed-static-adaptation', visualRevision: 251, visualMode: 'static-pose', animationStatus: 'four-pose-adaptation', frames: 1,
-    animationRevision: 252, animationFrames: 4,
+    animationRevision: 252, animationFrames: 4, actionRevision: 253, actionFrames: 12,
     identityStatus: 'visible-user-reference-reconstruction', identityVerified: false, canonExact: false,
     referenceStatus: 'visible-user-reference-reconstruction', physicalSize: null, provenance: 'reference-guided-generated-cutout',
     sourceProvenance: 'visible-user-reference-reconstruction', geometryStatus: 'generated-alpha-measured-project-tuning',
     assetVerificationStatus: 'generated-file-sha256-dimensions-alpha-measured',
     specializedBehaviorStatus: flying ? 'authored-contained-flight-contact-adaptation' : 'authored-ground-melee-adaptation',
     sizeBasis: 'project-display-and-collision-tuning-not-physical-measurement',
-    referenceNote: `Reconstruction générée d’après les références visibles. ${tuning.reconstruction || ''}${tuning.sourceCredit ? ` Crédit : ${tuning.sourceCredit}.` : ''} Source fixe conservée ; quatre poses adaptées pour le déplacement en jeu, avec repli sur la source si l’atlas est indisponible. Collisions et statistiques de simulation. ${flying ? 'Déplacement aérien dans un volume borné ; quatre poses alaires.' : 'Déplacement terrestre de contact.'} Animation complète et fidélité 1:1 non certifiées. Empreinte du dérivé généré ; aucun octet d’original joint revendiqué. Rencontres automatiques de campagne désactivées.`
+    referenceNote: `Reconstruction générée d’après les références visibles. ${tuning.reconstruction || ''}${tuning.sourceCredit ? ` Crédit à ${tuning.sourceCredit}.` : ''} Quatre poses de ${flying ? 'vol' : 'déplacement'} et douze poses d’action couvrent attaque, garde, impact et chute. La pose fixe reste disponible en secours. Collisions et statistiques de simulation. Fidélité 1:1 non certifiée. L’empreinte identifie le dérivé généré. Rencontres automatiques de campagne désactivées.`
   });
 }
 const assets = new Map(XENO_REFERENCE_ASSETS_V251.map(asset => [asset.slug, asset]));

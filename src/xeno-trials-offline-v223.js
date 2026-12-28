@@ -4,6 +4,9 @@ import { getXenoTrialsArtV96, getXenoTrialsFighterV96, XENO_TRIALS_STAGES_V96 } 
 import { normalizeXenoTrialsConfigV96 } from './xeno-trials-progress-v96.js';
 import { getEnemyImportAnimationV107 } from './enemy-import-animation-v107.js';
 import { getEnemyImportAttackV109 } from './enemy-import-attacks-v109.js';
+import { getXenoReferenceAnimationPathsV252 } from './xeno-reference-animation-v252.js';
+import { getXenoReferenceActionPathsV253 } from './xeno-reference-actions-v253.js';
+import { getXenoReferenceSoundPathsV253 } from './xeno-trials-reference-sound-v253.js';
 import { getXenoTrialsCaptureAssetsV163 } from './xeno-trials-capture-v163.js';
 import { getXenoTrialsSpriteAtlasV188 } from './xeno-trials-sprite-atlas-v188.js';
 import { getXenoTrialsSpriteAtlasV189 } from './xeno-trials-sprite-atlas-v189.js';
@@ -25,6 +28,7 @@ export function getXenoTrialsFighterAssetsV223(id, requestedVariant) {
   const variant = offlineVariantV225(id, requestedVariant);
   const art = getXenoTrialsArtV96(id, variant), fighter = { id, variant };
   return [art.path, getEnemyImportAnimationV107(art)?.path, getEnemyImportAttackV109(art)?.path,
+    ...getXenoReferenceAnimationPathsV252(art), ...getXenoReferenceActionPathsV253(art), ...getXenoReferenceSoundPathsV253(id),
     getXenoTrialsSpriteAtlasV188(fighter, art)?.texture.path, getXenoTrialsSpriteAtlasV189(fighter, art)?.texture.path,
     getXenoTrialsRuntimeSpriteAtlas(fighter, art)?.texture.path,
     ...getXenoTrialsRuntimeActionAtlases(fighter, art).map(atlas => atlas.texture.path),

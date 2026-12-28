@@ -508,7 +508,11 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     form.locator('[name="opponentId"]').select_option('prowler')
     form.locator('[name="requestedRules"]').select_option('one-hp')
     page.locator('[data-xt="confirm-target"]').click()
+    filters = page.locator('.xt-roster-filters')
+    if filters.get_attribute('open') is None:
+        filters.locator('summary').click()
     page.locator('[data-xt="family"]').select_option('all')
+    filters.locator('summary').click()
     page.locator('[data-xt="search"]').fill(next(f['label'] for f in roster if f['id'] == player_id))
     page.locator('[data-xt-fighter="' + player_id + '"]').click()
     form.locator('[name="difficulty"]').select_option('hard')
@@ -556,7 +560,21 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     frozen = page.evaluate(READ_TRIALS)
     camera = frozen['match']['cameraV119']
     views = frozen['match']['exitViewsV157']
-    check(slug + ': both admitted identities enter a measured native spatial exit without moving the completed engine', len(views) == 2 and {v['fighterId'] for v in views} == {player_id, 'prowler'} and physical_match(frozen['match']) == physical and frozen['progress'] == settled)
+    # V224 draws a solitary winner after a successful airborne landing.
+    # Require the actual landing, the knockout and its matching exit receipt.
+    expected = {player_id, 'prowler'}
+    landed = [v for v in frozen['match']['landingViewsV157'] if v.get('airAtlasPathV224') and v.get('settled')]
+    if landed:
+        winner = next(f for f in physical['fighters'] if f['side'] == physical['result']['winner'])
+        expected = {winner['id']}
+        participants = frozen['match']['exitV157']['participants']
+        check(slug + ': only the airborne winner exits after a V224 touchdown',
+              [v['fighterId'] for v in landed] == [winner['id']] and winner['hp'] > 0
+              and any(f['hp'] <= 0 for f in physical['fighters']) and len(participants) == 1
+              and participants[0]['fighterId'] == winner['id'] and participants[0].get('fromLandingV224'))
+    check(slug + ': admitted identities enter the measured native spatial exit without moving the completed engine',
+          len(views) == len(expected) and {v['fighterId'] for v in views} == expected
+          and physical_match(frozen['match']) == physical and frozen['progress'] == settled)
     check(slug + ': native render coordinates equal their measured direction and distance', all(abs(v['x'] - v['startX'] - v['direction'] * v['distance']) < 1e-6 and v['ground'] == 450 for v in views))
     capture(page, '06-' + slug + '-spatial-exit-paused.png', '[data-xt="canvas"]')
     page.wait_for_timeout(200)
@@ -568,9 +586,8 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     check(slug + ': CSS viewport changes preserve the exact paused world camera, exit travel and economic state', resized == frozen)
     box = page.locator('[data-xt="canvas"]').bounding_box()
     style = page.locator('[data-xt="canvas"]').evaluate('canvas=>({objectFit:getComputedStyle(canvas).objectFit,objectPosition:getComputedStyle(canvas).objectPosition,width:canvas.width,height:canvas.height})')
-    # Fullscreen canvas uses object-fit:contain. Its CSS element may be much
-    # taller than the actual1000x560 image; project through that letterboxed
-    # content rectangle, not an assumed stretched element rectangle.
+    # The current terminal letterboxes its 25:14 parent. Earlier terminals
+    # used object-fit: contain directly on the canvas. Check both geometries.
     scale = min(box['width'] / style['width'], box['height'] / style['height'])
     content = {'x': box['x'] + (box['width'] - style['width'] * scale) / 2,
         'y': box['y'] + (box['height'] - style['height'] * scale) / 2,
@@ -583,7 +600,9 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
         projected.append({'fighterId': view['fighterId'], 'direction': view['direction'], 'canvasEndX': endpoint,
             'cssEndX': css_endpoint, 'offscreenCanvasMargin': view['offscreenMargin'], 'fullNativePlateClearsCanvas': clears})
     check(slug + ': frozen world endpoints project beyond the resized native image with the full plate margin',
-        all(p['fullNativePlateClearsCanvas'] for p in projected) and style['objectFit'] == 'contain'
+        all(p['fullNativePlateClearsCanvas'] for p in projected)
+        and (style['objectFit'] == 'contain' or style['objectFit'] == 'fill'
+             and abs(box['height'] - box['width'] * 560 / 1000) < .1)
         and style['objectPosition'] == '50% 50%' and content['width'] > 0 and content['height'] > 0
         and content['width'] <= box['width'] + 1e-6 and content['height'] <= box['height'] + 1e-6
         and abs(content['width'] / content['height'] - 1000 / 560) < 1e-6)

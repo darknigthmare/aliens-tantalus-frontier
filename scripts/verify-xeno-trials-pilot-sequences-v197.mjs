@@ -213,6 +213,19 @@ test('native rig QA admits only exact served V197 terminal receipts and preserve
   assert.equal((await inspect({state:removed,fighterId:id,expected})).ok,false);
   const changedExpected = {...expected,sequenceId:id+'::forged::v197'};
   assert.equal((await inspect({state,fighterId:id,expected:changedExpected})).ok,false);
+  const runner = createXenoTrialsMatchV96({playerId:'runner',opponentId:'prowler',introSeconds:0});
+  runner.phase = 'match-over';
+  runner.fighters[0].hp = 0;
+  runner.result = {completed:true,winner:'opponent',reason:'ko',matchId:runner.config.matchId,durationTicks:runner.tick};
+  runner.outroV155 = {...createXenoTrialsOutroV155(runner),elapsedMs:500};
+  const receipt = runner.outroV155.participants.find(p=>p.fighterId==='runner');
+  assert.equal(receipt.revision,211);
+  assert.equal((await inspect({state:runner,fighterId:'runner',expected:receipt})).ok,true);
+  for(const patch of [{revision:197},{sequenceId:'runner::win-final'},{presentationKindV211:'win-final'},{rigId:'rig-v154-prowler'},{side:'opponent'}]) {
+    const altered = structuredClone(runner);
+    Object.assign(altered.outroV155.participants.find(p=>p.fighterId==='runner'),patch);
+    assert.equal((await inspect({state:altered,fighterId:'runner'})).ok,false);
+  }
 });
 
 test('the legacy fifteen-rig driver reads the exact shared predicate without executing a driver and admits the real Brute verdicts', async () => {

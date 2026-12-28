@@ -1,0 +1,714 @@
+{
+  "revision": 253,
+  "baseline": "51ee6c4abed480ec572b3682ee4b3423e3a36ef5",
+  "review": "Adaptation des visuels fournis, sans certification de conformité à l’original.",
+  "oneToOneCertified": false,
+  "method": [
+    "Les 22 silhouettes du jeu et les 88 poses de déplacement restent inchangées. Les 22 planches de combat ont été produites par génération d’images puis découpées et assemblées en WebP sans perte. Les pivots ont été ajustés par pose.",
+    "La reine à quatre ailes dispose aussi d’un fichier de référence contrôlé par empreinte. Les autres originaux sont consultables dans la conversation. Les empreintes des poses du jeu désignent leurs adaptations.",
+    "Les attaques partagent quatre poses par sujet et suivent les fenêtres de contact de chaque technique. Les trois volants utilisent la descente à la place du blocage en duel. Le comparateur permet aussi de voir leurs poses de protection.",
+    "Le mode Pixels natifs compare les RGBA des deux canevas à ceux des fichiers décodés dans Chromium. Ce contrôle vérifie la restitution des ressources de jeu, sans établir d’identité avec les dessins ou photos fournis."
+  ],
+  "entry": "Dossier de combat → Comparer les 16 poses → Pixels natifs",
+  "verify": "npm run qa:xeno:actions:v253",
+  "fixture": "Sauvegarde de test importée avec les 22 sujets déverrouillés.",
+  "poses": {
+    "neutral": 22,
+    "locomotion": 88,
+    "attack": 88,
+    "guard": 44,
+    "hurt": 44,
+    "ko": 88
+  },
+  "actionOrder": [
+    "windup",
+    "surge",
+    "contact",
+    "recovery",
+    "raise",
+    "brace",
+    "recoil",
+    "stagger",
+    "yield",
+    "buckle",
+    "fall",
+    "down"
+  ],
+  "padding": 4,
+  "nativeMatches": 374,
+  "subjects": [
+    {
+      "id": "pose-v194-xeno-serpentine",
+      "name": "Xéno serpentine",
+      "reference": "visible-reference-v194-xeno-serpentine",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Dôme noir lisse allongé",
+        "Torse costal et conduits dorsaux",
+        "Corps serpentiforme annelé sans jambes",
+        "Longue queue repliée en boucles"
+      ],
+      "adaptation": "Le dôme lisse distingue ce sujet de la crête du Prétorien. Les boucles du nid ont été dégagées du décor.",
+      "neutralSha256": "84929d28947a03d2af0bb0b8eb90a6d314e0f99623e258469e4589ab9f9a75a9",
+      "locomotion": "serpentine",
+      "motionSha256": "533a0f1ae41b7f700102e8051a2dd49562f944a89dc892be2ee0c273f0c56b1f",
+      "generatedSheetSha256": "59cdbf802ba7bd4ca0e3a841a7f86ff17e44e1906d81016234d04c9a4f9c9b83",
+      "webpSha256": "75630568c8fe0890a8f492c13a028742e4ed5daecec946261bd25fe28c435871",
+      "dimensions": [
+        1152,
+        747
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Détente des anneaux",
+        "Faux caudale"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v194-xeno-albino-serpentine",
+      "name": "Xéno albino serpentine",
+      "reference": "visible-reference-v194-xeno-albino-serpentine",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Carapace ivoire nacrée aux joints rosés",
+        "Crête recourbée nervurée",
+        "Buste costal et doigts griffus",
+        "Corps serpentin cuirassé en larges boucles"
+      ],
+      "adaptation": "Nacre claire et joints roses. Les reflets sont redistribués sur les spires qui se déroulent.",
+      "neutralSha256": "a1272a480d427edd0bddc634d5c194530185fab1aacbf1ddde829531516478aa",
+      "locomotion": "serpentine",
+      "motionSha256": "e432b8260a58810e951f677b892700a7c12f55808fbe9a4b561103421be754fc",
+      "generatedSheetSha256": "94e16af1cda3fe4694a53c120bbed76ac698fdc58a4f9716bde0d12ed84ca7d2",
+      "webpSha256": "4e44f8b10b4f787054a0698b5f4809ea94281ca35612e5487a6d78807208cf79",
+      "dimensions": [
+        1244,
+        825
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Croc nacré",
+        "Repli des spires"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v194-xeno-elephant",
+      "name": "Xéno éléphant",
+      "reference": "visible-reference-v194-xeno-elephant",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Quadrupède massif à quatre pieds larges",
+        "Dôme crânien noir bombé",
+        "Longue trompe annelée à extrémité buccale",
+        "Deux défenses ivoire et queue segmentée"
+      ],
+      "adaptation": "La trompe reste distincte des deux défenses. Le socle et le paysage ont été écartés.",
+      "neutralSha256": "683895d2d29e0b27453dee6b94c07ea3f135b86bee0f1ccd692366fb13cd36c0",
+      "locomotion": "quadruped",
+      "motionSha256": "f25106aef902502fc866a6c705b7733d855dc5d62a86692c06c9abf65f0dbb34",
+      "generatedSheetSha256": "b6e7e8b2594c058e6a3a38248c832d5d0a0b9e48fb6dd4312704edf493043eaa",
+      "webpSha256": "33d5c3ae9a1f927996260b2f5c3527c8f2bd32e6cd58489d7aad5b98e4d7fdef",
+      "dimensions": [
+        1233,
+        735
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Choc des défenses",
+        "Revers de trompe"
+      ],
+      "sounds": [
+        "charge"
+      ]
+    },
+    {
+      "id": "pose-v194-queen-xeno-serpentine",
+      "name": "Queen xéno serpentine",
+      "reference": "visible-reference-v194-queen-xeno-serpentine",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Large crête plate en éventail gris argenté",
+        "Dôme noir sous la couronne",
+        "Bras griffus et conduits dorsaux",
+        "Long corps serpentin bouclé et pointe caudale en lame"
+      ],
+      "adaptation": "Éventail argenté et pointe caudale. La largeur de la boucle dépend du geste.",
+      "neutralSha256": "4abdd219ce0f9b923121d51be1c9b52ca81480915d76aa4564a08cafd6bed056",
+      "locomotion": "serpentine",
+      "motionSha256": "b9861070e172f9759cc88e11f26024946fd8a7835e6ee31a6e1ed5c1ceb01083",
+      "generatedSheetSha256": "bdde3b129628ed2850ea08609170bc8e8a143006d7964025eb79a56920c91f69",
+      "webpSha256": "dc29bbe12a523bea0206c714feb54c8a9c181fd5772038a9fb7fa73b9c740f8b",
+      "dimensions": [
+        1252,
+        820
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Fouet de la reine",
+        "Anneau royal"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v194-mother-xeno",
+      "name": "Mother xéno",
+      "reference": "visible-reference-v194-mother-xeno",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Couronne symétrique à cornes recourbées",
+        "Visage étroit osseux",
+        "Silhouette féminine biomécanique à deux jambes",
+        "Longue queue annelée en crochet"
+      ],
+      "adaptation": "Tête cornue, deux jambes et queue en crochet. Déplacements au sol adaptés à l’arène.",
+      "neutralSha256": "84dd29659abce885f660584ed9005b61360585233dbfd89b6c75356d67dd9b34",
+      "locomotion": "biped",
+      "motionSha256": "39ac4a45d209c57f0206d88768cd22ff431477ce8cecaa7491426d88202ad168",
+      "generatedSheetSha256": "d236e79555651cf29b7d285ae346d3eae545722abbf45406a417e8ac0ac317d3",
+      "webpSha256": "1e8b4f155d89ab8950786ffec166390f8bd501860cd285a79b7ea00da4bfbb74",
+      "dimensions": [
+        1196,
+        952
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Griffes jumelles",
+        "Crochet annelé"
+      ],
+      "sounds": [
+        "royal"
+      ]
+    },
+    {
+      "id": "pose-v194-hatsune-born-xeno",
+      "name": "Hatsuné Born xéno",
+      "reference": "visible-reference-v194-hatsune-born-xeno",
+      "credit": "Rafael Flores — signature visible sur la référence",
+      "originalSha256": null,
+      "landmarks": [
+        "Carapace noire aux reflets turquoise",
+        "Deux très longs appendices crâniens latéraux",
+        "Yeux rouges et mâchoire claire",
+        "Griffes turquoise et queue dentelée"
+      ],
+      "adaptation": "La silhouette en pied sert de base. Les reflets turquoise des deux appendices changent durant la frappe.",
+      "neutralSha256": "929538ced528f099c4078b67e1fd8c543d5c0187b43a898810c61548130badb9",
+      "locomotion": "biped",
+      "motionSha256": "8f75ef330dd06fb686f991ec1a0433d8d5b20b11a69ebe88d7f7f4c09d5dd89d",
+      "generatedSheetSha256": "5e4efaf120ca17d7f1dff4078a71173bf7846a2c2fff97e592258179c92a83c4",
+      "webpSha256": "86c119f5ea21f3d0164f96e2be2fd3902a53a097436253e4728ca4d69278eb52",
+      "dimensions": [
+        1166,
+        832
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Griffe turquoise",
+        "Fente jumelle"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v194-xeno-praetorian-serpentine",
+      "name": "Xéno prétorien serpentine",
+      "reference": "visible-reference-v194-xeno-praetorian-serpentine",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Haute crête noire nervurée balayée en arrière",
+        "Carapace noire brillante et cage thoracique apparente",
+        "Bras fins griffus et tubes dorsaux",
+        "Puissant corps serpentin enroulé et dard en lame"
+      ],
+      "adaptation": "Haute crête noire nervurée et dard dressé. La pose en boucle se resserre pour la chute.",
+      "neutralSha256": "561e95ba401cc7a50595975618e1675e0a6483b197d124123eaa6abd9903fa52",
+      "locomotion": "serpentine",
+      "motionSha256": "c6c5b4393c92bc845f3001df36dd065eef577f8ecda19f7cfecb795de76734d9",
+      "generatedSheetSha256": "78796dd82306140cb524980b8a92c36766e1ae3a49e92c03b2d6596aa4a10c9c",
+      "webpSha256": "61f1adb9eed59446c40529dcf584f7809a89cdc41f98d41a2afa1cbae9717f27",
+      "dimensions": [
+        1258,
+        842
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Bélier de crête",
+        "Barrage des spires"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v194-dinho-variant",
+      "name": "Dinho — variante xéno",
+      "reference": "visible-reference-v194-dinho-variant",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Quadrupède au long cou arqué vers l’avant",
+        "Crâne xénomorphe étiré",
+        "Cage thoracique osseuse et longues épines dorsales",
+        "Quatre membres griffus et queue dentelée"
+      ],
+      "adaptation": "Quatre appuis, long cou et épines dorsales. La silhouette humaine sert uniquement d’échelle sur le dessin.",
+      "neutralSha256": "6a3bfbd999faf351ffd73cf24455064f6a49b0ca007079494e3261d8d285d3e6",
+      "locomotion": "quadruped",
+      "motionSha256": "e5b4fa02c140fe7331e97b975a6a0e0d271e8e319fa7e2626d5cb3f717eb0142",
+      "generatedSheetSha256": "13f3b0c98d71959508c85ade844e455092ae9f959f9c0b6303187e6385cbfdae",
+      "webpSha256": "e2ea4e3f318091805f751f9f9eced913973afb0113899aafc8b276513fdff162",
+      "dimensions": [
+        1236,
+        790
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Frappe du long cou",
+        "Piétinement"
+      ],
+      "sounds": [
+        "charge"
+      ]
+    },
+    {
+      "id": "pose-v194-xeno-hri",
+      "name": "Xéno HRI",
+      "reference": "visible-reference-v194-xeno-hri",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Carapace gris ivoire",
+        "Crâne humain jaunâtre sous le dôme translucide",
+        "Crête élargie et appendices dorsaux ramifiés",
+        "Silhouette bipède élancée et queue à lame"
+      ],
+      "adaptation": "Dôme osseux et tête de mort. Les bras secondaires sont peu lisibles dans certaines poses. Les autres vues et le chat de comparaison sont exclus.",
+      "neutralSha256": "64ccfcfe36db125c8ece7e63112d3658a768939cbd28b3a8eb420ee6503247cb",
+      "locomotion": "biped",
+      "motionSha256": "c9c4475cd6f6a62a1e9f2df74ecaabbd6fee45b2eddf2748e85bdb8face5b312",
+      "generatedSheetSha256": "6fc51828466a2cf8e52f65c2c70b6fc259a18828bc5e2a74ffe06ef6597a5978",
+      "webpSha256": "8bdd76ceff06d400b48c9d6ec5d08ee898514f1fa0b5dc19e8d5fbc83b8136d4",
+      "dimensions": [
+        1151,
+        791
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Griffe osseuse",
+        "Lame vertébrale"
+      ],
+      "sounds": [
+        "coil"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-obsidian",
+      "name": "Robot xéno — Obsidienne",
+      "reference": "visible-reference-v195-robot-xeno-obsidian",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Armure noire mate perforée",
+        "Voyant vert sur le côté gauche de la tête",
+        "Posture ramassée et griffes mécaniques"
+      ],
+      "adaptation": "Dôme gris perforé, armure sombre et point vert. Les pieds ont été détachés du rocher.",
+      "neutralSha256": "b03398e9e512732af565cffb53bf3d35d548993f53ad5dc2c1fd3e03f714f5a4",
+      "locomotion": "servo",
+      "motionSha256": "7163f9d961d1a7410d2fd0418de10db316d902864418ebacb9ccf019b059788f",
+      "generatedSheetSha256": "af32ca316390e6c3d7724d3fc6eed21f105a2ecf5d8d14c760f0de618d2a5bde",
+      "webpSha256": "06729a09a49558f75febed4cf815633bb14925a967f8c4b37e6893f85195da10",
+      "dimensions": [
+        1172,
+        746
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Détente hydraulique",
+        "Pince articulée"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-ivory",
+      "name": "Robot xéno — Ivoire",
+      "reference": "visible-reference-v195-robot-xeno-ivory",
+      "credit": "Jason Scarecrow Art — crédit visible sur la référence",
+      "originalSha256": null,
+      "landmarks": [
+        "Armure blanche ivoire usée",
+        "Corps mécanique quadrupède",
+        "Trois longues dérives dorsales aérodynamiques"
+      ],
+      "adaptation": "Plaques ivoire et double carénage dorsal. La queue coupée par le cadre a été prolongée.",
+      "neutralSha256": "1ada469af524b72ed6aead8142265714b09bb13eaf004b6e8d11eb0f9cbf556b",
+      "locomotion": "servo-quadruped",
+      "motionSha256": "eca1a94c13ff8ba243a836696a347fe8eaf0dc441bfea5c8afc87169260fc4e8",
+      "generatedSheetSha256": "3aad5dd83a5dc070344d13392320f79657b526e6f8c620cc2cd1badcc0b9e6f1",
+      "webpSha256": "3889710c01d5ee2130ca1d3bdab8fa120754e51aa836405161e242a6c9d4fea7",
+      "dimensions": [
+        1119,
+        625
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Épaule blindée",
+        "Fauchage quadrupède"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-crown",
+      "name": "Robot xéno — Couronne",
+      "reference": "visible-reference-v195-robot-xeno-crown",
+      "credit": "Jason Scarecrow Art — attribution de série fondée sur le logo, sans signature écrite visible",
+      "originalSha256": null,
+      "landmarks": [
+        "Armure noire et violette",
+        "Crête à deux grandes lames en V fourchu",
+        "Longue queue dessinant une arche"
+      ],
+      "adaptation": "Crête fendue en V et queue arquée. Les taches d’encre libres sont écartées du contour.",
+      "neutralSha256": "aa1c11fffbbb752541da5a10e82f7e7ade7f1844d60466cdb0d053a8ecf6d5a4",
+      "locomotion": "servo",
+      "motionSha256": "63a6d222f0dc8d27633a5689cb1c97d96ccfc998c650ec640d084add4186b2b0",
+      "generatedSheetSha256": "2d4d0941c93724d11ff32b5bb5eca17e0429e57777c574946cc15b7a71e43d2b",
+      "webpSha256": "90fe38d23458f043d2be51e5850e599dab5fd3876207df7930380026707397ed",
+      "dimensions": [
+        1156,
+        814
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Éperon bifide",
+        "Arc de queue"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-tactical",
+      "name": "Robot xéno — Tactique",
+      "reference": "visible-reference-v195-robot-xeno-tactical",
+      "credit": "Jason Scarecrow Art — crédit visible sur la référence",
+      "originalSha256": null,
+      "landmarks": [
+        "Armure gris métal et petits voyants rouges",
+        "Genoux largement cuirassés",
+        "Quatre antennes dorsales"
+      ],
+      "adaptation": "Les quatre appendices dorsaux et le bas des jambes se prolongent hors de la photo. Certains se superposent de profil.",
+      "neutralSha256": "1f822c2754896cab517f45dbd2bd635b3dd77aff44dab4411fca8f60bea6bb45",
+      "locomotion": "servo",
+      "motionSha256": "2ddab62827280be925c2c81d46baf467283068558a7992d9c200e56a17093589",
+      "generatedSheetSha256": "b69f8b6a770aeb312235c0f602664c5eb8a72a576905d365d3bb671486c5efad",
+      "webpSha256": "76d654a823f2784b677b74a4be881e7e15d4fbd7a29ed76bc9eb1d229f571700",
+      "dimensions": [
+        1164,
+        800
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Vérin de retrait",
+        "Griffe de choc"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-revenant",
+      "name": "Robot xéno — Revenant",
+      "reference": "visible-reference-v195-robot-xeno-revenant",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Armure noire de pièces disparates",
+        "Cape beige déchirée",
+        "Orbites rouges et quatre tubes dorsaux"
+      ],
+      "adaptation": "Tissu beige déchiré et conduits noirs. Jambes, pieds et queue complétés à partir du cadrage partiel.",
+      "neutralSha256": "e76295ef7808b643c1962e008504159420c801ac3e2362098218ecfa4808bd03",
+      "locomotion": "servo",
+      "motionSha256": "0aa5245780fdaffc6473fcac0eef08a0d9130a4eefd7a89dd6565e1ba2b57db8",
+      "generatedSheetSha256": "a3c11da463c3e4cfe257a5859cc3657269d24ae619230703a21c5446190ff27b",
+      "webpSha256": "48ea57912bb689574bbbd8ee699f34b5dd4a1731948b1da706daa8c645f5a0d0",
+      "dimensions": [
+        1150,
+        752
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Poing de récupération",
+        "Revers de blindage"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-amethyst",
+      "name": "Robot xéno — Améthyste",
+      "reference": "visible-reference-v195-robot-xeno-amethyst",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Dôme violet translucide",
+        "Voyants lumineux violets",
+        "Carapace mécanique articulée"
+      ],
+      "adaptation": "Le portrait donne le dôme mauve et les articulations. Tronc, membres et queue sont extrapolés.",
+      "neutralSha256": "1fb7725c12bb7b74fbce1d660741ac56f20d0705d34e935625b932c8b41517ad",
+      "locomotion": "servo",
+      "motionSha256": "8080dd4592c36342ac2235983cb908d642d93a3278c7cf4e0d71db53e611e2f7",
+      "generatedSheetSha256": "84f33763dce94292667567c772bef9ce75bc230aff2b71ddf1b1c164a8a56559",
+      "webpSha256": "918ad9d793ad3c22d85cc0a571dfb19fcca1e0badb25ad1565af209f51b02a6b",
+      "dimensions": [
+        1170,
+        812
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Mandibule violette",
+        "Rappel magnétique"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-crimson",
+      "name": "Robot xéno — Cramoisi",
+      "reference": "visible-reference-v195-robot-xeno-crimson",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Exosquelette féminin fin noir et rouge",
+        "Casque et épaulières rouges",
+        "Trois conduits dorsaux"
+      ],
+      "adaptation": "Le buste détermine les plaques rouges et le châssis sombre. Bassin, jambes et queue sont extrapolés.",
+      "neutralSha256": "c4b2cc27e01d6ba6a4d8ee6048b2f488a6057be8862a7f14740509186bad2691",
+      "locomotion": "servo",
+      "motionSha256": "fb3dc186713413d4b1354a8a07c33eedb00e30b8da683e8f0e7f07050b4b4afb",
+      "generatedSheetSha256": "50a25369ba41103cefd528a9628916c19ab3fdf694e7a925adfebda8938f814d",
+      "webpSha256": "402ee9c241dee0f4463ed8abddce671bdad1a6efd448a9f47822c6780b3728f9",
+      "dimensions": [
+        1210,
+        848
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Lame d’avant-bras",
+        "Taille écarlate"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-robot-xeno-sakura",
+      "name": "Robot xéno — Sakura",
+      "reference": "visible-reference-v195-robot-xeno-sakura",
+      "credit": "Jason Scarecrow Art — crédit visible sur la référence",
+      "originalSha256": null,
+      "landmarks": [
+        "Armure rose et blanche et articulations noires",
+        "Très long dôme crânien et mâchoire serpentiforme",
+        "Lueurs roses"
+      ],
+      "adaptation": "Mâchoire ouverte, plaques pâles et joints noirs. Corps prolongé sous le cou, sans les pétales du fond.",
+      "neutralSha256": "d0bac50ed3834c47e884fa16831e5ebd5be5bcf05752f4c4b4f93ef94a5cf8b9",
+      "locomotion": "servo",
+      "motionSha256": "9aca54793981a21393614792ae58409765110cb8819a17ce4ec2665e29622910",
+      "generatedSheetSha256": "391bfdfeac6adafcf8f9aee3c0aaaf46122de6ca6bd626b57300e0603d6db7c0",
+      "webpSha256": "1295925b90e1660a60e6d325e95caba97c2bf19f1c54056af84c98715489ee86",
+      "dimensions": [
+        1116,
+        752
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Morsure céramique",
+        "Frappe télescopique"
+      ],
+      "sounds": [
+        "servo"
+      ]
+    },
+    {
+      "id": "pose-v195-xeno-flying-azure",
+      "name": "Xéno volant — Azure",
+      "reference": "visible-reference-v195-xeno-flying-azure",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Dôme et armure bleu turquoise",
+        "Membranes alaires rouges",
+        "Corps xénomorphe suspendu sans appui au sol"
+      ],
+      "adaptation": "Le crâne bleu continu le distingue du second volant. Les extrémités des ailes rouges ont été complétées.",
+      "neutralSha256": "26fd52856827b4ce02f26967267be2d3534416ef08ad2fa1ad642c008117f062",
+      "locomotion": "flight",
+      "motionSha256": "1a23e62a5925149f5c2aafabd02ce30625bd6e8237c32d35834a5fe2741764a2",
+      "generatedSheetSha256": "bb44009c40a1381eeed4981a759ac70620cb822ded66475d9c1a31baec3fad91",
+      "webpSha256": "fd274ae27749691c3a9850eb57e6d7b07b339a8300060866ca21435d3b0cee33",
+      "dimensions": [
+        1209,
+        857
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Serres en vol",
+        "Repli d’aile"
+      ],
+      "sounds": [
+        "wing",
+        "dive"
+      ]
+    },
+    {
+      "id": "pose-v195-xeno-flying-crown",
+      "name": "Xéno volant — Couronne",
+      "reference": "visible-reference-v195-xeno-flying-crown",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Couronne crânienne étendue",
+        "Ailes membraneuses rouges",
+        "Silhouette xénomorphe en vol"
+      ],
+      "adaptation": "Crête bleue bifide et membranes rouges. La pose accroupie est adaptée à la suspension. Les ailes dépassent du cadre original.",
+      "neutralSha256": "f4e86a271af27fa50fdccb04af22972d065d5440ce1167699c3b446f99817ed4",
+      "locomotion": "flight",
+      "motionSha256": "04abf9dbc57c7f4e1d87b165b2b85bc766b13a399ed4357cac0519f48852c30b",
+      "generatedSheetSha256": "3848b2b5b732754f554b410e7e4c9c9db8b4dcd885c63be49e7bf01802c734f7",
+      "webpSha256": "cc481de137181c654425ade7936efbee50448acfebb32430537ce08a2e98b2bf",
+      "dimensions": [
+        1253,
+        873
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Tranchant de crête",
+        "Fouet en vol"
+      ],
+      "sounds": [
+        "wing",
+        "dive"
+      ]
+    },
+    {
+      "id": "pose-v195-red-devil-xeno",
+      "name": "Red Devil — xéno",
+      "reference": "visible-reference-v195-red-devil-xeno",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Carapace rouge et posture ramassée",
+        "Deux cornes et quatre mandibules jugales ivoire",
+        "Crâne accessoire comme élément visuel"
+      ],
+      "adaptation": "Cornes, mandibules ivoire et petit crâne. L’accessoire est secondaire dans les gestes et ne constitue pas un projectile.",
+      "neutralSha256": "3177fbed8507af1577f0bab0a21298dc7197a0b119e257785b6e395c073273e7",
+      "locomotion": "biped",
+      "motionSha256": "84df5157ec6fd71c09e1ab741904c176c69e6cf79df02b0a84b7567971948c78",
+      "generatedSheetSha256": "2c8ac815a5c7ed32b89130f7c0c1e2f4bb27f5c2194c98b89c74c6d45bd0f76c",
+      "webpSha256": "2c61b503e7a417df1df17702a67b207f7dee3666c4d81805b0e4c5eb8601117b",
+      "dimensions": [
+        1124,
+        803
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Cornes du diable",
+        "Mandibules d’ivoire"
+      ],
+      "sounds": [
+        "royal"
+      ]
+    },
+    {
+      "id": "pose-v195-king-red-xeno",
+      "name": "King Red — xéno",
+      "reference": "visible-reference-v195-king-red-xeno",
+      "credit": null,
+      "originalSha256": null,
+      "landmarks": [
+        "Immense couronne rouge et or à quatre lobes en papillon",
+        "Large collerette crânienne",
+        "Silhouette royale rouge"
+      ],
+      "adaptation": "Couronne rouge et or en papillon. La zone inférieure masquée et les revers sont extrapolés.",
+      "neutralSha256": "a0976fc7908099b4bb7e9d2f662502f12c96ad1e84ee0976460d5f7dc35a56bb",
+      "locomotion": "biped",
+      "motionSha256": "17c14cdff7bc133ebf69a3b93808a31b40e2674684260f8d9fda0e7aec2ef64c",
+      "generatedSheetSha256": "7194a6e53ebbfae137dc09b8a7cbb6a089c1323c74838bd4e64b67cf671a59f1",
+      "webpSha256": "dca3ddfc5503ae2b3e117c19023e9fa0e558c78e6606d4167b0c29cdcde2b21e",
+      "dimensions": [
+        1225,
+        872
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Marteau royal",
+        "Faux du roi"
+      ],
+      "sounds": [
+        "royal"
+      ]
+    },
+    {
+      "id": "pose-v195-queen-four-wings-flying",
+      "name": "Queen volante — quatre ailes",
+      "reference": "visible-reference-v195-queen-four-wings-flying",
+      "credit": "Vinz-el-Tabanas — attribution du pin",
+      "originalSha256": "8e0a3020bea960637a29a6b966dee9a128082c5f14f02f8ff5c469ef36421a9a",
+      "landmarks": [
+        "Haute crête noire verticale en bouclier",
+        "Quatre ailes rouges veinées de noir",
+        "Corps bronze et noir, grands bras et petits bras secondaires"
+      ],
+      "adaptation": "Deux paires d’ailes et haute couronne. Les ailes se chevauchent suivant l’angle du piqué. Les petits bras restent moins visibles que les grands.",
+      "neutralSha256": "73739920131a8e1022112c09fb4778589f24595aa73e30627afbefeb052c3efe",
+      "locomotion": "flight",
+      "motionSha256": "060041b4fde2e3a0f2508d9f3de4ece95c88b273a8725dd7aa846ee7c3d7ed3b",
+      "generatedSheetSha256": "f6371ca7ba4400252d5ac8f83cda1423e4f2e169cffa3054f85ef0227355b71a",
+      "webpSha256": "88760b1c688bda5be19a3963333312c671b263011fa536ef6970e6d4c97a4afb",
+      "dimensions": [
+        1235,
+        873
+      ],
+      "nativeMatches": 17,
+      "techniques": [
+        "Revers des quatre ailes",
+        "Serres royales"
+      ],
+      "sounds": [
+        "wing",
+        "dive",
+        "royal"
+      ]
+    }
+  ]
+}

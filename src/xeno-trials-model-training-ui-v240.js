@@ -28,7 +28,9 @@ export function renderXenoTrialsModelTrainingCardV240(profile, selection = {}) {
     <header><h3 id="xt-model-training-title-v240">${escape(course?.title || 'Maîtrise du modèle')}</h3><span>${cleared ? 'VALIDÉ' : answer.available ? 'DISPONIBLE' : 'INDISPONIBLE'}</span></header>
     <p>${escape(course?.briefing || reason)}</p>
     ${course ? `<ol>${course.exercises.map(exercise => `<li data-xt-model-exercise="${escape(exercise.id)}">${escape(exercise.objective)}</li>`).join('')}</ol>` : ''}
-    ${course ? `<p>Signature propre au modèle : ${escape(course.exercises.find(exercise => exercise.id === 'model-signature').title)}. ${answer.selection.modelDummy === 'local' ? 'Le second opérateur contrôle le miroir et prépare la lourde de défense.' : 'Le miroir reste une cible de contact puis approche et prépare sa lourde pendant l’exercice de défense.'}</p>` : ''}
+    ${course ? `<p>Signature propre au modèle : ${escape(course.exercises.find(exercise => exercise.id === 'model-signature').title)}. ${course.exercises.some(e=>e.id==='flight-dive')
+      ? answer.selection.modelDummy === 'local' ? 'Le second opérateur pilote le miroir en vol.' : 'Le miroir reste en vol stationnaire pendant le piqué.'
+      : answer.selection.modelDummy === 'local' ? 'Le second opérateur contrôle le miroir et prépare la lourde de défense.' : 'Le miroir reste une cible de contact puis approche et prépare sa lourde pendant l’exercice de défense.'}</p>` : ''}
     <p>La validation appartient à ce modèle et à sa palette. Aucune prime de combat n’est accordée.</p>
     <button type="button" class="button primary" data-xt-advanced-start="model-mastery"${answer.available ? '' : ' disabled'}>${cleared ? 'REPRENDRE CE MODÈLE' : 'COMMENCER CE MODÈLE'}</button>
   </article>`;

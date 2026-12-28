@@ -168,6 +168,8 @@ export function groupGlossaryRowsV188() {
 // values stay the content ids; only the displayed text changes. Families,
 // biology, castes, stages, grades and utilities reuse the group glossary above.
 // Most wording is project wording [PROPOSÉ], not franchise terminology.
+const generatedFromReference = entry('Référence fournie, illustration générée', 'Supplied reference, generated illustration');
+const verifiedImageFile = entry('Fichier, dimensions et transparence vérifiés ; fidélité canonique non certifiée', 'File, dimensions and transparency verified; canonical fidelity not certified');
 export const CATALOG_VALUE_GLOSSARY_V188 = Object.freeze({
   provenance: Object.freeze({
     'fan-made-user-import': entry('Création de fan importée', 'Imported fan creation'),
@@ -184,7 +186,8 @@ export const CATALOG_VALUE_GLOSSARY_V188 = Object.freeze({
     'reference-openai-integrated': entry('Illustration générée sur référence', 'Illustration generated from a reference'),
     'systemic-variant': entry('Variante systémique', 'Systemic variant'),
     'user-provided-imported-native-cutout': entry('Détourage fourni, importé tel quel', 'Supplied cutout, imported as is'),
-    'user-provided-reference-openai-integrated': entry('Référence fournie, illustration générée', 'Supplied reference, generated illustration')
+    'user-provided-reference-openai-integrated': generatedFromReference,
+    'reference-guided-generated-cutout': generatedFromReference
   }),
   referenceStatus: Object.freeze({
     CANON_REFERENCE: entry('Référence canon', 'Canon reference'),
@@ -212,7 +215,8 @@ export const CATALOG_VALUE_GLOSSARY_V188 = Object.freeze({
     PROJECT_ORIGINAL: entry('Création Tantalus', 'Tantalus original'),
     PROJECT_ORIGINAL_ADAPTATION: entry('Adaptation d’une création Tantalus', 'Adaptation of a Tantalus original'),
     'native-alpha-reviewed': entry('Transparence native relue', 'Native transparency reviewed'),
-    'sha256-dimensions-alpha-verified': entry('Fichier, dimensions et transparence vérifiés ; fidélité canonique non certifiée', 'File, dimensions and transparency verified; canonical fidelity not certified')
+    'sha256-dimensions-alpha-verified': verifiedImageFile,
+    'generated-file-sha256-dimensions-alpha-measured': verifiedImageFile
   }),
   rarity: Object.freeze({
     common: entry('Courante', 'Common'),

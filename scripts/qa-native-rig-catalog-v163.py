@@ -10,15 +10,18 @@ out=args.output.resolve();repo=Path(__file__).resolve().parents[1]
 if out==repo or repo in out.parents:raise SystemExit('Evidence must remain outside the repository')
 out.mkdir(parents=True,exist_ok=True)
 report={'schema':163,'status':'running','releaseEvidenceEligible':not bool(args.ids),'selectedIds':args.ids,'scope':'15 explicitly labelled source-pixel render fixtures and native controller introductions/results on the public one-HP rule; not a menu/unlock, gameplay-capture or complete locomotion certification.','limitations':['Native source pixels with small authored upper-body poses.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','One native terminal per identity is observed; deterministic Node fixtures separately cover both wins/losses and draws.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
-def read_terminal_admission(path):
+def read_terminal_admission(path,name='TERMINAL_ADMISSION_JS'):
  # Parse only the shared literal: importing the driver would start its browser.
  tree=ast.parse(Path(path).read_text())
- values=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TERMINAL_ADMISSION_JS' for t in n.targets)]
- if len(values)!=1:raise ValueError('Expected exactly one shared terminal admission literal')
+ values=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets)]
+ if len(values)!=1:raise ValueError('Expected exactly one shared QA literal')
  value=ast.literal_eval(values[0])
- if not isinstance(value,str):raise ValueError('Terminal admission must be a JavaScript string literal')
+ if not isinstance(value,str):raise ValueError('QA predicate must be a JavaScript string literal')
  return value
-TERMINAL_ADMISSION_JS=read_terminal_admission(Path(__file__).with_name('qa-native-rig-catalog-v165.py'))
+shared_driver=Path(__file__).with_name('qa-native-rig-catalog-v165.py')
+TERMINAL_ADMISSION_JS=read_terminal_admission(shared_driver)
+INTRO_BINDING_JS=read_terminal_admission(shared_driver,'INTRO_BINDING_JS')
+INTRO_CAPTURE_JS=read_terminal_admission(shared_driver,'INTRO_CAPTURE_JS')
 def check(label,ok,evidence=None):
  if not ok:raise AssertionError(label)
  report['checks'].append({'status':'passed','label':label,'evidence':evidence})
@@ -54,13 +57,7 @@ with sync_playwright() as pw:
     for(let i=0;i<after.length;i+=4)if(after[i]!==before[i]||after[i+1]!==before[i+1]||after[i+2]!==before[i+2]||after[i+3]!==before[i+3])changed++;
     return{receipt,changed,drawMs,baseline,png:canvas.toDataURL('image/png')};
    };
-   const D=await import('/src/xeno-trials-data-v96.js');
-   return C.XENO_TRIALS_RIG_DATA_V163.map(r=>{
-    const definition=D.getXenoTrialsFighterV96(r.fighterId),art=D.getXenoTrialsArtV96(r.fighterId);
-    const runtime=R.getXenoTrialsRuntimeArticulatedRig?.(definition,art)||R.getXenoTrialsRigV154(definition,art);
-    return{id:r.id,fighterId:r.fighterId,clips:Object.keys(r.poses),sourceSha256:r.sourceSha256,
-      runtimeRigId:runtime?.id,runtimeSourceSha256:runtime?.sourceSha256};
-   });
+   return (''' + INTRO_BINDING_JS + ''')();
   }''')
   check('15 newly measured native source bindings are present',len(inventory)==15)
   if args.ids:
@@ -85,8 +82,9 @@ with sync_playwright() as pw:
     document.querySelector('#pause').onclick=()=>rigRuntime.pause();document.querySelector('#resume').onclick=()=>rigRuntime.resume();document.querySelector('#next').onclick=()=>rigRuntime.nextRound();document.querySelector('#stop').onclick=()=>rigRuntime.stop();return await rigRuntime.start();
    }''',rig['fighterId']);check(profile+': actual native controller starts',ready)
    check(profile+': current intro owner retains the measured native source',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
-   page.wait_for_function("r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)",arg=rig,polling='raf')
-   frame=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})")
+   snapshot=page.wait_for_function(INTRO_CAPTURE_JS,arg=rig,polling='raf')
+   frame=snapshot.json_value();snapshot.dispose()
+   check(profile+': intro uses the expected rig or motion atlas',frame['observed']['drawn'] and frame['observed'] in frame['state']['rigViewsV154'])
    check(profile+': actual intro blocks engine ticks without injected actor/HP/clock',frame['state']['tick']==0 and frame['state']['presentation']['blocksSimulation'])
    capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; source image, ordinary rules and unmodified engine. Separate from render fixtures.')
    page.locator('#pause').click();frozen=page.evaluate('()=>rigRuntime.getState()');page.wait_for_timeout(80);check(profile+': native pause freezes snapshot',page.evaluate('()=>rigRuntime.getState()')==frozen)

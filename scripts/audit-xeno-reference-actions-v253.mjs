@@ -1,0 +1,81 @@
+/** V253 live evidence is independent of historical V251 and V252 approvals. */
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import * as hostAudit from './audit-dlc-avp-2004-20261125.mjs';
+import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
+
+export const XENO_REFERENCE_ACTIONS_BASELINE_V253 = '51ee6c4abed480ec572b3682ee4b3423e3a36ef5';
+export const XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253 = Object.freeze({
+  "assets/audio/sfx/xeno-charge-v253.wav": "6824aa4950834be474e4d3a70eede3cac8a99db172b94628cb0649895e7a70f6",
+  "assets/audio/sfx/xeno-coil-v253.wav": "23c1a47336c7e6a620aa0b9dd5d1f20d75bd5b6b87b274c466253ffda677e4e4",
+  "assets/audio/sfx/xeno-dive-v253.wav": "1b0cc53afccdc23e24231314c46b4d5fdf6c061b32e80612080deb9e5ec798c7",
+  "assets/audio/sfx/xeno-royal-v253.wav": "6a4f9180d0e181d053517e7ad964124cb5d0e85609e8f4ca59314b60a0b46d5d",
+  "assets/audio/sfx/xeno-servo-v253.wav": "49897ee888024d6394853a4d702c828ea63d391a0da2336851b7d11fe12c95ca",
+  "assets/audio/sfx/xeno-wing-v253.wav": "f2c75e9ae41ad8668de471b63f731431db061192a0c24697a555e7de941a4490",
+  "assets/openai/sprites/reference-actions-v253/dinho-variant.webp": "e2ea4e3f318091805f751f9f9eced913973afb0113899aafc8b276513fdff162",
+  "assets/openai/sprites/reference-actions-v253/hatsune-born-xeno.webp": "86c119f5ea21f3d0164f96e2be2fd3902a53a097436253e4728ca4d69278eb52",
+  "assets/openai/sprites/reference-actions-v253/king-red-xeno.webp": "dca3ddfc5503ae2b3e117c19023e9fa0e558c78e6606d4167b0c29cdcde2b21e",
+  "assets/openai/sprites/reference-actions-v253/mother-xeno.webp": "1e8b4f155d89ab8950786ffec166390f8bd501860cd285a79b7ea00da4bfbb74",
+  "assets/openai/sprites/reference-actions-v253/queen-four-wings-flying.webp": "88760b1c688bda5be19a3963333312c671b263011fa536ef6970e6d4c97a4afb",
+  "assets/openai/sprites/reference-actions-v253/queen-xeno-serpentine.webp": "dc29bbe12a523bea0206c714feb54c8a9c181fd5772038a9fb7fa73b9c740f8b",
+  "assets/openai/sprites/reference-actions-v253/red-devil-xeno.webp": "2c61b503e7a417df1df17702a67b207f7dee3666c4d81805b0e4c5eb8601117b",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-amethyst.webp": "918ad9d793ad3c22d85cc0a571dfb19fcca1e0badb25ad1565af209f51b02a6b",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-crimson.webp": "402ee9c241dee0f4463ed8abddce671bdad1a6efd448a9f47822c6780b3728f9",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-crown.webp": "90fe38d23458f043d2be51e5850e599dab5fd3876207df7930380026707397ed",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-ivory.webp": "3889710c01d5ee2130ca1d3bdab8fa120754e51aa836405161e242a6c9d4fea7",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-obsidian.webp": "06729a09a49558f75febed4cf815633bb14925a967f8c4b37e6893f85195da10",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-revenant.webp": "48ea57912bb689574bbbd8ee699f34b5dd4a1731948b1da706daa8c645f5a0d0",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-sakura.webp": "1295925b90e1660a60e6d325e95caba97c2bf19f1c54056af84c98715489ee86",
+  "assets/openai/sprites/reference-actions-v253/robot-xeno-tactical.webp": "76d654a823f2784b677b74a4be881e7e15d4fbd7a29ed76bc9eb1d229f571700",
+  "assets/openai/sprites/reference-actions-v253/xeno-albino-serpentine.webp": "4e44f8b10b4f787054a0698b5f4809ea94281ca35612e5487a6d78807208cf79",
+  "assets/openai/sprites/reference-actions-v253/xeno-elephant.webp": "33d5c3ae9a1f927996260b2f5c3527c8f2bd32e6cd58489d7aad5b98e4d7fdef",
+  "assets/openai/sprites/reference-actions-v253/xeno-flying-azure.webp": "fd274ae27749691c3a9850eb57e6d7b07b339a8300060866ca21435d3b0cee33",
+  "assets/openai/sprites/reference-actions-v253/xeno-flying-crown.webp": "cc481de137181c654425ade7936efbee50448acfebb32430537ce08a2e98b2bf",
+  "assets/openai/sprites/reference-actions-v253/xeno-hri.webp": "8bdd76ceff06d400b48c9d6ec5d08ee898514f1fa0b5dc19e8d5fbc83b8136d4",
+  "assets/openai/sprites/reference-actions-v253/xeno-praetorian-serpentine.webp": "61f1adb9eed59446c40529dcf584f7809a89cdc41f98d41a2afa1cbae9717f27",
+  "assets/openai/sprites/reference-actions-v253/xeno-serpentine.webp": "75630568c8fe0890a8f492c13a028742e4ed5daecec946261bd25fe28c435871",
+  "docs/forge/xeno-trials/reference-actions-v253.json": "f0940e29d819062d90560d68f394c92a51019938e045c1fd5b02bf1f037e8cc0",
+  "docs/forge/xeno-trials/reference-field-tests-v253.json": "780dbba1e1c6ec3874cac80d4915605f98a448f1154f26c9b4cd541154984c7f",
+  "scripts/fixtures/xeno-reference-legacy-v252.json": "b6572a52275caeb9d3e9b6cec1984d0bc48bee7b290f40af0f6d71026942d5e1",
+  "scripts/measure-xeno-reference-loading-v253.mjs": "4ef690a13832fa50e2b3ccb1b38088c84c3debca6232c3337d359d46059eed4a",
+  "scripts/public-xeno-reference-actions-v253.mjs": "74ff3f7bd33fce3b3ce45fde22d24925de9e63ca53f654902aad76fdf5dfc76d",
+  "scripts/qa-xeno-reference-actions-v253.mjs": "306bc9204f5fa00e1b1fb57e05d0ea8f447196687e99019ee191f98f91b90326",
+  "scripts/qa-xeno-reference-controls-v253.mjs": "f848ee3ac066d70eb3f38a0c24d3e563e5d689fa9e53756b1350d4e55d32b384",
+  "scripts/verify-xeno-reference-access-v253.mjs": "e95cc760c9ea864b60cb7f6d5a14a441acf46cc40f61ba707e304e84378da7a8",
+  "scripts/verify-xeno-reference-actions-v253.mjs": "2bda0656fa46d97cfb5eee24d112333779b8ceba36bdb5523404128c89731e5d",
+  "scripts/verify-xeno-reference-production-v253.mjs": "5af8b933a43d1f70fccb8660909d60c3f346adf0859b44252bcd445874c1babe",
+  "scripts/verify-xeno-reference-replays-v253.mjs": "3a431e78dc0b0c1123adf07218ef89f28ca9c2f12099a94c290c4b3f7e72c8bf",
+  "scripts/verify-xeno-reference-routes-v253.mjs": "6b9a02537620139fa877369c4c1365b3222211c612402196cc2b0c6e5d0a3856",
+  "scripts/verify-xeno-reference-stream-v253.mjs": "a9ac96665c2da471ed019d31af3d364c419d94a28d63d797c8015de9b8e4364f",
+  "scripts/verify-xeno-reference-tactics-v253.mjs": "c519e5c5f9de7cb2929b66c72c36eb0578c909e50ea5233f8cb31d4c1913a0da",
+  "scripts/xeno-reference-play-v253.mjs": "2c644955d79f53288de88acb0d22e758ef8badf62eec73d92523dba0a598f0c0",
+  "scripts/xeno-reference-runtime-host-v253.mjs": "5d5ffebb7172cccd63e14457626f9a63668b18df88bba25e2e85abc99240ca63",
+  "src/xeno-reference-action-data-v253.js": "3ae0ea62380758dffdc3ca7d4cc8e16582ffbdbcbba9b08abb85d4b0e2b1f03a",
+  "src/xeno-reference-actions-v253.js": "8bd1bc69f84e484a65c195ce9c3038c4da648d032f02f9322a6e4f147e05032c",
+  "src/xeno-trials-access-v253.js": "f5cb340fdc51e7b8ca0436df95b329bec78a56f75ea344e79d5c5598effc0fcb",
+  "src/xeno-trials-inspection-v253.js": "a1946c86b80a21cce3f8ee93bd4b519bb746ff6891f7f23802b8f69a57d38d17",
+  "src/xeno-trials-reference-routes-v253.js": "3c436a9e615c3a7a7af895686c00204edf73f10e592100f8624f219e8de3d594",
+  "src/xeno-trials-reference-signatures-v253.js": "eadc7b4f8e25744c0c7053cd0bcbfc29619f61b08bdadb55603756b222d1dc9a",
+  "src/xeno-trials-reference-sound-v253.js": "49531dc79789d66a9fe376fdb1f2512d8c0bfc9afb87bd5293d2820f2916f78c",
+  "src/xeno-trials-reference-tactics-v253.js": "0d1fac1391aa6841fcf14af5da65d9449bf17bc89ca5bfd69e89307fbf476176",
+  "src/xeno-trials-stream-v253.js": "549a461600b68b58b041f44bf0ad9bcfb0d256736efd50140a4a10c5e66b009e"
+});
+const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function verifyXenoReferenceActionsV253(readSource = read) {
+  const receipts = hostAudit.XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228;
+  assert.ok(receipts && Object.keys(receipts).length > 0, 'V253 production awaits its final source freeze.');
+  assert.equal(hostAudit.XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228, XENO_REFERENCE_ACTIONS_BASELINE_V253);
+  for (const [path, receipt] of Object.entries(receipts)) {
+    const bytes = readSource(path);
+    assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed V253 source: ' + path);
+    assert.equal(sha(stripPostPasse12Links20261205(path, bytes, receipt.previousSha256)), receipt.previousSha256, path);
+  }
+  assert.ok(Object.keys(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253).length > 0, 'V253 new production inputs await freeze.');
+  for (const [path, digest] of Object.entries(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253))
+    assert.equal(sha(readSource(path)), digest, 'Unreviewed V253 new input: ' + path);
+  return { baseline:XENO_REFERENCE_ACTIONS_BASELINE_V253, successors:Object.keys(receipts).length,
+    newInputs:Object.keys(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253).length, historicalApprovalsTransferred:false };
+}

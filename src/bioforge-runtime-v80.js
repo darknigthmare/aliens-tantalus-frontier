@@ -1,4 +1,5 @@
 import { GameEngine } from './game-production-runtime.js';
+import { createXenoLabSoundsV253 } from './xeno-trials-reference-sound-v253.js';
 import { ENEMIES } from './enemies-v188.js';
 import { getEnemyDedicatedPoseV99 as getEnemyDedicatedPoseV96 } from './enemy-dedicated-poses-v99.js';
 import { getEnemyStaticPoseV96 as getEnemyUserCasteV87 } from './enemy-static-poses-v96.js';
@@ -1102,8 +1103,15 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
         const support = !['flying', 'aquatic'].includes(enemy.locomotionV95) && this.platforms.find(surface => Math.abs(surface.y - enemy.groundY) < .01
           && enemy.x + enemy.w / 2 >= surface.x && enemy.x + enemy.w / 2 <= surface.x + surface.w);
         enemy.v52HurtClock = Math.max(0, Number(enemy.v52HurtClock || 0) - delta);
-        if (getEnemyUserCasteV87(enemy.profileId)) updateUserCasteActorV87(this, enemy, delta);
-        else super.updateEnemy(enemy, delta);
+        const profile = getEnemyUserCasteV87(enemy.profileId);
+        if (profile) {
+          const wasWinding = enemy.attackWindupClock > 0;
+          updateUserCasteActorV87(this, enemy, delta);
+          if (profile.visualRevision === 251 && this.audio && this.player.alive) {
+            this.referenceSoundsV253 ??= createXenoLabSoundsV253(this.audio);
+            this.referenceSoundsV253.observe(enemy,wasWinding,this.animationTime);
+          }
+        } else super.updateEnemy(enemy, delta);
         // This laboratory has no inter-floor navigation contract yet. Preserve
         // the authored support instead of allowing a walker to float over a gap.
         if (support && !isOvomorphCycleV66(enemy)) {
@@ -1141,6 +1149,10 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
       enemy.facehuggerAttackV65 = null;
       enemy.batchAttackV66 = null;
       enemy.deathClock = 2.8;
+      if (getEnemyUserCasteV87(enemy.profileId)?.visualRevision === 251) {
+        this.referenceFallsV253 ??= new WeakMap();
+        this.referenceFallsV253.set(enemy,this.animationTime);
+      }
       if (isOvomorphCycleV66(enemy)) {
         enemy.ovomorphCycleV66 = { ...(enemy.ovomorphCycleV66 || { spawned: false, childId: getOvomorphChildIdV66(enemy) }), phase: 'destroyed', elapsed: 0, releaseBlocked: false };
       }
@@ -1199,6 +1211,8 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
     }
 
     stopBioforgeEngineOnlyV80() {
+      this.referenceSoundsV253?.stop();
+      this.referenceSoundsV253 = null;
       this.bioforgePresentationActiveV126 = false;
       this.running = false;
       this.paused = false;
@@ -1262,6 +1276,7 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
     togglePause() {
       if (this.bioforgeLastErrorV80 === 'persistence-failed') return false;
       const result = super.togglePause();
+      if (this.paused) this.referenceSoundsV253?.pause();
       if (this.bioforgeRootV80?.activeSession) this.persistBioforgeV80({ type: 'bioforge-pause-changed', paused: this.paused });
       return result;
     }
@@ -1510,13 +1525,17 @@ export function withBioforgeRuntimeV80(BaseEngine = GameEngine) {
         }
       }
       for (const enemy of this.enemies) {
-        if (!enemy.alive) continue;
+        const fallenAt = !enemy.alive ? this.referenceFallsV253?.get(enemy) : undefined;
+        const elapsed = this.animationTime - fallenAt;
+        if (!enemy.alive && !(elapsed >= 0 && elapsed < .65)) continue;
         ctx.save();
+        if (!enemy.alive) ctx.globalAlpha *= Math.min(1,(.65-elapsed)/.2);
         ctx.shadowColor = 'rgba(166, 210, 116, .42)';
         ctx.shadowBlur = 7;
         const supplied = getEnemyUserCasteV87(enemy.profileId, enemy.visualStateV95);
         if (supplied) drawUserCastePoseV87(ctx, enemy, this.images.get(supplied.imageKey), {
           imageStore: this.images, timeSeconds: this.animationTime,
+          collapseV253:enemy.alive ? undefined : Math.min(1,elapsed/.45),
           movementEnabled: ['printing', 'combat'].includes(this.bioforgeRootV80.activeSession?.phase),
           reducedMotion: this.reducedMotion || this.accessibilityRuntime?.reducedMotion
         });

@@ -100,7 +100,11 @@ def setup(page, base, raw, name, player_id, opponent_id, roster):
     form.locator('[name="opponentId"]').select_option(opponent_id)
     form.locator('[name="requestedRules"]').select_option('standard')
     page.locator('[data-xt="confirm-target"]').click()
+    filters = page.locator('.xt-roster-filters')
+    if filters.get_attribute('open') is None:
+        filters.locator('summary').click()
     page.locator('[data-xt="family"]').select_option('all')
+    filters.locator('summary').click()
     page.locator('[data-xt="search"]').fill(next(f['label'] for f in roster if f['id'] == player_id))
     page.locator('[data-xt-fighter="' + player_id + '"]').click()
     form.locator('[name="difficulty"]').select_option('hard')

@@ -448,3 +448,309 @@
   padding: 12px 18px;
   max-width: 100%;
 }
+
+/* MIRE · dossier comparatif des spécimens */
+#xeno-trials-v96 .xt-inspection-v253 {
+  width: min(940px, 96vw);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #61888b;
+  color: #def1ed;
+  background: #0a161c;
+  box-shadow: 0 24px 80px #000b;
+  color-scheme: dark;
+}
+.xt-inspection-v253::backdrop { background: #01070de0; }
+.xt-inspection-v253 :is(header,.xt-compare-bar) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.xt-inspection-v253 header { color:#bfe7d2; letter-spacing:.12em; }
+.xt-inspection-v253 .xt-compare-bar { margin:12px 0; }
+.xt-inspection-v253 :is(select,label,button) { max-width:100%; min-height:44px; }
+.xt-inspection-v253 label { display:flex; align-items:center; gap:12px; }
+.xt-inspection-v253 input { width:128px; accent-color:#d6e88a; }
+.xt-inspection-v253 [data-pixels][aria-pressed=true] { color:#0a161c; background:#d6e88a; }
+.xt-inspection-v253 .xt-compare-views { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.xt-inspection-v253 .xt-compare-views section { min-width:0; border:1px solid #3c6063; }
+.xt-inspection-v253 .xt-compare-views h3 {
+  font:600 clamp(13px,1.8vw,16px)/1.4 monospace; color:#d5e7ea; margin:0; padding:8px 10px;
+}
+.xt-inspection-v253 .xt-compare-views section > div {
+  aspect-ratio:820/680; overflow:auto; background:radial-gradient(ellipse at 50% 40%,#314248,#0d181b);
+  overscroll-behavior:contain;
+}
+#xeno-trials-v96 .xt-inspection-v253 canvas {
+  display:block; width:100%; height:auto; max-width:none; max-height:none; margin-inline:auto; touch-action:pan-x pan-y;
+}
+.xt-inspection-v253 output { font:600 16px monospace; color:#dbe897; }
+.xt-inspection-v253 p { line-height:1.55; margin:8px 0 0; color:#b2cbcf; }
+@media(max-width:520px) {
+  .xt-inspection-v253 .xt-compare-bar { gap:4px; }
+  .xt-inspection-v253 :is(select,.button) { padding:7px; font-size:13px; }
+  .xt-inspection-v253 .xt-compare-bar select:first-child { width:100%; }
+  .xt-inspection-v253 .xt-compare-bar label { gap:4px; }
+  .xt-inspection-v253 input { width:92px; }
+  .xt-inspection-v253 output { font-size:13px; }
+}
+
+/* Keep the warning lane at a stable height from approach to recovery. */
+#xeno-trials-v96 .xt-threat-v253:not([hidden]) {
+  grid-column: 1 / -1;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 1.8em;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  padding: .2em .45em;
+  color: #ffedc7;
+  background: #28170af5;
+  border-inline: 3px solid #ffbc64;
+  font: 700 clamp(10px,1.35cqw,16px)/1.2 monospace;
+  text-align: center;
+}
+#xeno-trials-v96 .xt-threat-v253[data-state="quiet"] { visibility: hidden; }
+#xeno-trials-v96 .xt-threat-v253[data-state="approach"],
+#xeno-trials-v96 .xt-threat-v253[data-state="recovery"] {
+  color: #c6fff0;
+  background: #08231ef2;
+  border-color: #83e3c2;
+}
+#xeno-trials-v96 .xt-threat-v253 strong { font: inherit; white-space: nowrap; color: inherit; }
+#xeno-trials-v96 .xt-threat-v253 strong:empty { display: none; }
+
+#xeno-trials-v96 .xt-access-v253 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr));
+  min-width: 0;
+  align-items: end;
+  gap: 8px 14px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #53675c;
+  background: #101a1d;
+}
+#xeno-trials-v96 .xt-access-v253 legend { padding-inline: 8px; color: #ffdd94; font: bold 13px monospace; }
+#xeno-trials-v96 .xt-access-v253 label { display: grid; gap: 5px; font-size: 13px; }
+#xeno-trials-v96 .xt-access-v253 select { min-width: 0; min-height: 44px; width: 100%; }
+#xeno-trials-v96 .xt-access-v253 label:has(input) { display: flex; align-items: center; min-height: 44px; }
+#xeno-trials-v96 .xt-access-v253 input { width: 22px; height: 22px; flex: none; }
+#xeno-trials-v96 .xt-access-v253 [role="status"] { grid-column: 1 / -1; color: #b6e0d1; }
+#xeno-trials-v96 [data-xt="device-test"] { grid-column:1 / -1; min-width:0; }
+#xeno-trials-v96 [data-xt="device-test"] output { display:block; font:600 14px/1.5 monospace; color:#d5ee90; }
+#xeno-trials-v96 [data-pad-grid] {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:540px;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#xeno-trials-v96 [data-pad-grid] span {
+  display:grid; min-height:44px; place-items:center; background:#142429;
+  border:1px solid #42605f; color:#deeaed; font-size:clamp(11px,3vw,15px);
+}
+#xeno-trials-v96 [data-pad-grid] [data-held] { background:#daf092; color:#0e1618; font-weight:800; }
+#xeno-trials-v96 .xt-touch-map button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid #526962;
+  background: #18272a;
+  color: #eff7ee;
+  overflow-wrap: anywhere;
+  font: 11px/1.2 monospace;
+}
+#xeno-trials-v96 .xt-touch-map button[aria-pressed="true"] { background: #f9d595; color: #142021; }
+#xeno-trials-v96 .xt-touch-map button:focus-visible { outline: 2px solid #a3ffe2; outline-offset: -3px; }
+#xeno-trials-v96[data-xt-warnings="contrast"] .xt-threat-v253:not([hidden]) {
+  color: #080e0f; background: #ffe893; border-color: #fff; font-size: clamp(11px,1.65cqw,19px);
+}
+#xeno-trials-v96[data-xt-calm="true"] [data-xt="combat-panel"] * {
+  animation: none !important;
+  transition: none !important;
+}
+#xeno-trials-v96 [data-xt="pad-return"] { margin: 0; color: #ffda98; line-height: 1.5; }
+#xeno-trials-v96 [data-xt-replay-verification] { color: #daeddb; }
+#xeno-trials-v96 [data-compatible="false"] [data-xt-replay-verification] { color: #ffd297; }
+
+/* Two thumb clusters stay outside the canvas. Reserve their own rows
+   in portrait and a rail on each side on a landscape screen. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena {
+  container-name: xt-fight;
+  --xt-key: clamp(44px,min(22cqh,8cqw),50px);
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253[data-layout="large"]) {
+  --xt-key: clamp(46px,min(22cqh,10cqw),64px);
+}
+#xeno-trials-v96 .xt-touch-dock-v253:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  box-sizing: border-box;
+  padding-inline: 4px;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#xeno-trials-v96 .xt-touch-dock-v253 > div {
+  display: grid;
+  grid-template-columns: repeat(2,var(--xt-key));
+  gap: 4px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#xeno-trials-v96 .xt-touch-dock-v253 button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  width: var(--xt-key);
+  height: var(--xt-key);
+  border: 1px solid #607c79;
+  border-bottom-width: 3px;
+  padding: 0;
+  margin: 0;
+  border-radius: 9px;
+  background: linear-gradient(145deg,#293638,#142024);
+  color: #f2f6ed;
+  touch-action: none;
+  font: bold clamp(10px,1.3cqw,13px)/1.1 system-ui,sans-serif;
+}
+#xeno-trials-v96 .xt-touch-dock-v253 button:is([data-xt-touch-action="left"],[data-xt-touch-action="right"]) { font-size: 22px; }
+#xeno-trials-v96 .xt-touch-dock-v253 button:is([data-xt-touch-action="interact"],[data-xt-touch-action="special"]) { border-color: #d3aa5b; color: #ffe095; }
+#xeno-trials-v96 .xt-touch-dock-v253 button:is(:active,:focus-visible) { background: #ffe4a0; color: #09161a; }
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253:not([hidden])) > .xt-arena-screen {
+  width: min(calc(100cqw - 4 * var(--xt-key) - 24px),calc(100cqh * 25 / 14));
+}
+@container xt-fight (max-aspect-ratio: 1 / 1) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253:not([hidden])) > .xt-arena-screen {
+    width: min(100cqw,calc((100cqh - 4 * var(--xt-key) - 28px) * 25 / 14));
+    align-self: start;
+    margin-top: max(0px,calc((100cqh - 56cqw - 4 * var(--xt-key) - 28px) / 2));
+  }
+  #xeno-trials-v96 .xt-touch-dock-v253:not([hidden]) {
+    top: auto;
+    bottom: max(5px,calc((100cqh - 56cqw - 4 * var(--xt-key) - 28px) / 2));
+    padding-inline: 5%;
+  }
+  #xeno-trials-v96 .xt-arena .xt-touch-dock-v253 > div { grid-template-columns: repeat(2,min(19cqw,82px)); }
+  #xeno-trials-v96 .xt-arena .xt-touch-dock-v253 button { width: min(19cqw,82px); font-size: 12px; }
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena .xt-touch-dock-v253[data-layout="large"],
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253[data-layout="large"]) > .xt-arena-screen {
+    --xt-key: clamp(46px,min(10cqh,15cqw),64px);
+  }
+}
+
+/* A BIOFORGE objective, attack callout and major target must all fit above
+   both silhouettes. The boss replaces the population panel on the last wave. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-access-v253 label { min-width: 0; }
+#xeno-trials-v96[data-xt-step="combat"] .xt-access-v253 input[type="checkbox"] {
+  margin: 0;
+  width: 23px;
+  min-width: 23px;
+  height: 23px;
+  padding: 0;
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud[data-reference-op="true"] {
+  grid-template-columns: minmax(0,1fr) clamp(36px,10cqw,100px) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(2px,.4cqw,5px) 1.15cqw;
+  padding: clamp(3px,.6cqw,10px) 1.25cqw;
+  background: linear-gradient(#060d10f5,#060f12ce 90%,#0612150d);
+}
+#xeno-trials-v96 [data-reference-op="true"] .xt-match-clock {
+  grid-area: 1 / 2;
+  gap: 1px;
+  padding: 0;
+}
+#xeno-trials-v96 [data-reference-op="true"] :is(.xt-horde-telemetry,.xt-boss-hud-v186) {
+  grid-area: 1 / 3;
+  min-width: 0;
+  margin: 0;
+  gap: 2px 6px;
+  border: none;
+  padding: 0;
+  text-align: right;
+}
+#xeno-trials-v96 [data-reference-op="true"] .xt-boss-hud-v186:not([hidden]) {
+  grid-template-columns: 1fr auto;
+  font: bold clamp(9px,1.35cqw,17px)/1.1 monospace;
+}
+#xeno-trials-v96 [data-reference-op="true"] :is([data-xt="boss-name"],[data-xt="boss-hp"]) {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#xeno-trials-v96 [data-reference-op="true"] [data-xt="boss-phase"] { grid-column: 1; text-align: left; }
+#xeno-trials-v96 [data-reference-op="true"] [data-xt="boss-hp-value"] { grid-area: 2 / 2; white-space: nowrap; }
+#xeno-trials-v96 [data-reference-op="true"] :is(.xt-side,.xt-clock-unit,.xt-horde-link,[data-xt="round"],
+    .xt-boss-hud-v186 > span:first-child, .xt-horde-phase[data-reinforcement="false"],
+    [data-xt="operation-hint"],[data-xt="operation-progress-value"],.xt-operation-hud-v188 > div),
+#xeno-trials-v96 [data-reference-op="true"]:has(.xt-boss-hud-v186:not([hidden])) .xt-horde-telemetry { display: none; }
+#xeno-trials-v96 [data-reference-op="true"] .xt-operation-hud-v188:not([hidden]) {
+  grid-row: 2;
+  padding: 0;
+  border: 0;
+  gap: 2px 8px;
+  align-items: center;
+  font: clamp(10px,1.1cqw,15px)/1.25 monospace;
+}
+#xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-instruction"] { grid-column: 1; }
+#xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-integrity"] { grid-area: 1 / 2; }
+#xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-progress"] { grid-column: 1 / -1; height: 3px; min-height: 3px; }
+#xeno-trials-v96 [data-reference-op="true"] .xt-threat-v253:not([hidden]) { grid-row: 3; }
+#xeno-trials-v96 [data-reference-op="true"] .xt-hud-meta-v186:not(:has([data-xt="retry-checkpoint"]:not([hidden]))) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@container (max-width: 850px) {
+  #xeno-trials-v96 [data-reference-op="true"] .xt-vitals { gap: 1px 3px; }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-vitals > strong { font-size: clamp(10px,1.7cqw,15px); }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-vitals :is(.xt-stamina-meter, .xt-super-meter-v148) { grid-column: 1 / -1; }
+  #xeno-trials-v96 [data-reference-op="true"] :is(.xt-stamina-value,.xt-super-value-v148,[data-xt="operation-hazard"],
+    [data-xt="operation-integrity"],[data-xt="operation-progress"],.xt-horde-counter-row,.xt-horde-phase) { display: none; }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-match-clock [data-xt="clock"] { font-size: clamp(15px,3cqw,24px); }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-match-clock [data-xt="score"] { font-size: 9px; }
+  #xeno-trials-v96[data-xt-step="combat"] [data-reference-op="true"] .xt-horde-total { font: bold clamp(10px,1.8cqw,14px)/1.5 monospace; }
+  #xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-instruction"] { grid-column: 1/-1; text-align: center; }
+  #xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-instruction"]::before { content: attr(data-short); }
+  #xeno-trials-v96 [data-reference-op="true"] [data-danger="true"] { color: #ffcd8e; }
+  #xeno-trials-v96 [data-reference-op="true"] [data-xt="operation-instruction"] > span,
+  #xeno-trials-v96 .xt-match-hud [data-xt="threat-caption"] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #xeno-trials-v96 .xt-match-hud .xt-threat-v253::before { content: attr(data-short); }
+  #xeno-trials-v96 .xt-match-hud .xt-threat-v253:not([hidden]) {
+    padding: 1px 3px;
+    line-height: 1.12;
+    min-height: 1.5em;
+    gap: 4px;
+  }
+}
+@container (max-width: 460px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud[data-reference-op="true"] { row-gap: 1px; padding-block: 1px; }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-boss-hud-v186 [data-xt="boss-hp-value"] { display: none; }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-boss-hud-v186 [data-xt="boss-phase"] { grid-column: 1/-1; text-align: right; }
+  #xeno-trials-v96 [data-reference-op="true"] .xt-boss-hud-v186 [data-xt="boss-hp"] { height: 5px; min-height: 5px; }
+}
+@container xt-fight (max-aspect-ratio: 1/1) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253:not([hidden])) > .xt-arena-screen:has([data-reference-op="true"]) {
+    overflow: visible;
+  }
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena:has(.xt-touch-dock-v253:not([hidden])) [data-reference-op="true"] {
+    /* Use the spare top margin before shrinking a creature, including on
+       a 320 × 568 phone. The container height excludes the terminal bezel. */
+    transform: translateY(clamp(-100%,calc((56cqw + 4 * var(--xt-key) + 32px - 100cqh) / 2),0px));
+  }
+}

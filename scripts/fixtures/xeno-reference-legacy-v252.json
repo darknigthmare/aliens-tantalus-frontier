@@ -1,0 +1,100 @@
+{
+  "producerCommit": "51ee6c4abed480ec572b3682ee4b3423e3a36ef5",
+  "replay": {
+    "format": "atf-xeno-trials-match-replay",
+    "version": 232,
+    "sourceHash": "5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7",
+    "id": "xtr232-be0050b766bd78c8988c9b01",
+    "config": {
+      "playerId": "reference-v194-xeno-serpentine",
+      "opponentId": "runner",
+      "playerVariant": null,
+      "opponentVariant": null,
+      "factionId": "hive",
+      "stageId": "containment-deck",
+      "difficulty": "normal",
+      "roundsToWin": 2,
+      "roundSeconds": 90,
+      "seed": 25322,
+      "rulesV119": {
+        "noSpecial": false,
+        "specialLockSeconds": 0,
+        "initialHp": null,
+        "goal": "eliminate",
+        "timeLimitSeconds": null
+      },
+      "introSeconds": 0,
+      "holdRoundTransition": false,
+      "matchId": "trial-25322"
+    },
+    "runs": [
+      [
+        147,
+        0.008333333333333333,
+        2,
+        null
+      ],
+      [
+        1,
+        0.008333333333333333,
+        18,
+        null
+      ],
+      [
+        32,
+        0.008333333333333333,
+        2,
+        null
+      ],
+      [
+        65,
+        0.008333333333333333,
+        0,
+        null
+      ],
+      [
+        1,
+        0.008333333333333333,
+        64,
+        null
+      ],
+      [
+        190,
+        0.008333333333333333,
+        0,
+        null
+      ],
+      [
+        1,
+        0.008333333333333333,
+        32,
+        null
+      ],
+      [
+        123,
+        0.008333333333333333,
+        0,
+        null
+      ]
+    ],
+    "checks": [
+      [
+        240,
+        "672dfdb1e951a4245c5cd6afa1f817fab2a736dbf595f8583a318fccd9d67037"
+      ],
+      [
+        480,
+        "a87d5fce0b17ed76eb4b3a0ab7663b8aa4afcb5e4f898358a08ba309839f608d"
+      ],
+      [
+        560,
+        "8d02e82df2addf57a73bc90b1840c655d442718e6205a7a9539875d7207386bc"
+      ]
+    ],
+    "operations": 560,
+    "durationSeconds": 4.666666666666688,
+    "ticks": 560,
+    "complete": false,
+    "finalHash": "8d02e82df2addf57a73bc90b1840c655d442718e6205a7a9539875d7207386bc"
+  }
+}

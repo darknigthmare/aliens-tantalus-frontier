@@ -4,7 +4,10 @@ import { requestEnemyImportAnimationV107, drawEnemyImportAnimationV107 } from '.
 import { resolveHumanPoseGeometryV133 } from './human-visual-contract-v133.js';
 import { createEnemyDistanceGaitTrackerV141 } from './enemy-distance-gait-v141.js';
 import { getXenoReferenceAnimationV252, requestXenoReferenceAnimationV252, createXenoReferenceMotionTrackerV252,
-  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252, getXenoReferenceAnimationEnvelopeV252 } from './xeno-reference-animation-v252.js';
+  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252, getXenoReferenceAnimationEnvelopeV252,
+  requestXenoReferenceSheetV253 } from './xeno-reference-animation-v252.js';
+import { getXenoReferenceActionsV253, sampleXenoLabActionV253, sampleXenoReferenceActionV253,
+  drawXenoReferenceActionV253 } from './xeno-reference-actions-v253.js';
 
 const observeEnemyGaitV141 = createEnemyDistanceGaitTrackerV141();
 const observeReferenceMotionV252 = createXenoReferenceMotionTrackerV252();
@@ -60,8 +63,10 @@ export function getUserPoseVisibleBoundsV95(enemy, facing = enemy?.facing) {
   const motion = getXenoReferenceAnimationEnvelopeV252(d,{x:enemy.x + enemy.w / 2,
     y:enemy.y + enemy.h * (d.groundContact === false ? .5 : 1),facing});
   if (!motion) return source;
-  const x = Math.min(source.x,motion.left), y = Math.min(source.y,motion.top);
-  return {x,y,w:Math.max(source.x + source.w,motion.right) - x,h:Math.max(source.y + source.h,motion.bottom) - y};
+  const radius = (getXenoReferenceActionsV253(d)?.extent || 0) * d.targetOpaqueHeight;
+  const center = enemy.x + enemy.w/2;
+  const x = Math.min(source.x,motion.left,center-radius), y = Math.min(source.y,motion.top);
+  return {x,y,w:Math.max(source.x + source.w,motion.right,center+radius) - x,h:Math.max(source.y + source.h,motion.bottom) - y};
 }
 
 /** Water specimens and the reviewed reference flyers fit both facing directions. */
@@ -143,12 +148,22 @@ export function isUserCasteImageReadyV87(image, definition) {
 /** Exact identity only: reviewed walk atlas when ready, otherwise the original PNG. */
 export function drawUserCastePoseV87(ctx, enemy, image, options = {}) {
   const definition = getEnemyUserCasteV87(enemy?.profileId, enemy?.visualStateV95);
+  if (definition && !enemy.alive && Number.isFinite(options.collapseV253)) {
+    const cue = { state:'ko',progress:options.collapseV253 };
+    const pose = sampleXenoReferenceActionV253(enemy,{cue,reducedMotion:options.reducedMotion});
+    return Boolean(drawXenoReferenceActionV253(ctx,definition,options.imageStore,pose,{ x:enemy.x + enemy.w / 2,
+      y:enemy.y + enemy.h * (definition.groundContact === false ? .5 : 1),floor:enemy.groundY,facing:enemy.facing }));
+  }
   if (!definition || !enemy.alive || !isUserCasteImageReadyV87(image, definition)) return false;
   const human = resolveHumanPoseGeometryV133({ actor: enemy, definition });
   enemy.humanVisualV133 = human;
   const reference = getXenoReferenceAnimationV252(definition);
   if (reference) {
     requestXenoReferenceAnimationV252(options.imageStore,definition);
+    requestXenoReferenceSheetV253(options.imageStore,getXenoReferenceActionsV253(definition));
+    const action = !enemy.dormant && !enemy.ventTransit && sampleXenoLabActionV253(enemy,options.reducedMotion);
+    if (drawXenoReferenceActionV253(ctx,definition,options.imageStore,action,{ x:enemy.x + enemy.w / 2,
+      y:enemy.y + enemy.h * (definition.groundContact === false ? .5 : 1),facing:enemy.facing })) return true;
     const enabled = options.movementEnabled !== false && !enemy.dormant && !enemy.ventTransit
       && !['staggerClock','hurtClock','v52HurtClock'].some(key => Number(enemy[key]) > 0);
     const motion = observeReferenceMotionV252(enemy,options.timeSeconds,{ context:definition.id,enabled,
@@ -221,6 +236,11 @@ export function updateUserCasteActorV87(engine, enemy, delta) {
   if (!d || !enemy.alive) return false;
   if (enemy.dormant || enemy.ventTransit) { enemy.vx = 0; enemy.vy = 0; enemy.attacking = false; return true; }
   const dt = Math.max(0, Math.min(.1, Number(delta) || 0));
+  const winding = d.visualRevision === 251 && enemy.attackWindupClock > 0;
+  if (d.visualRevision === 251) {
+    enemy.attackWindupClock = 0;
+    enemy.attackAnimationClock = Math.max(0,(enemy.attackAnimationClock || 0) - dt);
+  }
   for (const key of ['attackClock', 'rangedClock', 'staggerClock', 'hurtClock'])
     enemy[key] = Math.max(0, (Number(enemy[key]) || 0) - dt);
   enemy.attacking = false;
@@ -265,8 +285,15 @@ export function updateUserCasteActorV87(engine, enemy, delta) {
     for (const shot of engine.hostileProjectiles.slice(count)) shot.damage = enemy.damage;
     enemy.rangedClock = 1.55;
     enemy.attacking = true;
+  } else if (gap <= reach && d.visualRevision === 251 && enemy.attackClock <= .22 && pathClear && verticalReach
+    && (!winding || enemy.attackClock > 0)) {
+    // Let the target escape or interrupt a fresh lunge. Re-check distance,
+    // obstruction and stagger before the single existing damage event.
+    if (!winding) enemy.attackClock = .22;
+    enemy.attackWindupClock = enemy.attackClock;
   } else if (gap <= reach && enemy.attackClock === 0 && pathClear && verticalReach) {
     engine.damagePlayer(target, enemy.damage, { source: enemy.name });
+    if (d.visualRevision === 251) enemy.attackAnimationClock = .28;
     enemy.attackClock = .9;
     enemy.attacking = true;
   }

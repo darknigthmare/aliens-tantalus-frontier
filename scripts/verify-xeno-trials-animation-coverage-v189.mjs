@@ -11,8 +11,8 @@ import {getEnemyImportAnimationV107} from '../src/enemy-import-animation-v107.js
 import {getEnemyImportAttackV109} from '../src/enemy-import-attacks-v109.js';
 import {getXenoTrialsRigV154} from '../src/xeno-trials-rig-v154.js';
 
-test('the coverage view resolves all 202 selectable identities once without changing the admitted roster or media',()=>{
- const before=JSON.stringify(FIGHTERS),rows=list();assert.equal(rows.length,202);assert.equal(new Set(rows.map(row=>row.id)).size,202);
+test('the coverage view resolves all 224 selectable identities once without changing the admitted roster or media',()=>{
+ const before=JSON.stringify(FIGHTERS),rows=list();assert.equal(rows.length,224);assert.equal(new Set(rows.map(row=>row.id)).size,224);
  assert.deepEqual(rows.map(row=>row.id),FIGHTERS.map(f=>f.id));assert.equal(JSON.stringify(FIGHTERS),before);
  assert.equal(get('not-a-fighter'),null);assert.equal(get({id:'warrior',profileId:'another-identity'}),null);
  assert.equal(Object.isFrozen(rows),true);assert.equal(Object.isFrozen(rows[0].states),true);

@@ -7,15 +7,18 @@ import { join } from 'node:path';
 import { createDefaultSave } from '../src/save.js';
 import { XENO_TRIALS_REFERENCE_VARIANTS_V251 as variants } from '../src/enemy-reference-variants-v251.js';
 import { XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252 as operations } from '../src/xeno-trials-reference-escape-v252.js';
+import { XENO_TRIALS_REFERENCE_ROUTES_V253 as routes, getXenoTrialsReferencePatrolV253 } from '../src/xeno-trials-reference-routes-v253.js';
+import { getXenoTrialsOperationViewV188 } from '../src/xeno-trials-operations-v188.js';
 import { getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105 } from '../src/xeno-trials-geometry-v105.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/node-tools/node_modules/playwright');
 const base=process.env.BASE_URL||'http://127.0.0.1:4724/';
-const out=process.argv[2]||'/workspace/tantalus-inventory/continuation-v252/qa/mission';
+const allRoutes=process.argv[2]==='--routes';
+const out=allRoutes?(process.argv[3]||'/tmp/atf-bioforge-routes-v253'):(process.argv[2]||'/workspace/tantalus-inventory/continuation-v252/qa/mission');
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
 const report={checks:[],errors:[],httpErrors:[],fixture:'Default save imported via Options, with its ordinary three starters. The reference mission lends its specimen; no unlock or engine actor is injected.',
- limitations:['Automated Chromium journey with a real King escape victory and three native dive controls; the Queen complete victory is additionally exercised by native-engine input tests.','No physical controller or phone.']};
+ victories:[],limitations:[allRoutes?'Chromium keyboard play on the eight BIOFORGE operations. One loaned specimen per mission.':'Chromium keyboard play through King Red, a Queen checkpoint and three native dive controls.','No physical controller or phone.']};
 const check=(name,condition,evidence)=>{report.checks.push({name,passed:Boolean(condition),evidence});assert.ok(condition,name);};
 let activePage=null;
 async function heldDirection(page,held,wanted){
@@ -24,12 +27,13 @@ async function heldDirection(page,held,wanted){
  if(wanted)await page.keyboard.down(wanted);
  return wanted;
 }
-async function completeEscape(page,entry){
+async function completeMission(page,entry,finale){
+ const targets=[];
  const state=()=>page.evaluate(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot());
- let s=await state(),held='',interacting=false,attack=0,lastAttack=0;
+ let s=await state(),held='',interacting=false,attack=0,lastAttack=-1000;
  await page.locator('[data-xt="canvas"]').focus();
  if(s.match.paused){await page.keyboard.press('KeyP');await page.waitForTimeout(100);}
- const deadline=Date.now()+180000;
+ const deadline=Date.now()+Math.max(180000,entry.roundSeconds*2000);
  while(Date.now()<deadline){
   s=await state();const m=s.match;
   if(m?.result)break;
@@ -41,29 +45,36 @@ async function completeEscape(page,entry){
    const target=living[0],enemy=getXenoTrialsBodyBoundsV105(target),direction=enemy.center>=body.center?1:-1;
    const gap=Math.max(0,getXenoTrialsBodyGapV105(own,target,direction));
    held=await heldDirection(page,held,gap>12?(direction>0?'ArrowRight':'ArrowLeft'):'');
-   if(!own.attack&&own.stun<=0&&own.stamina>16&&gap<145&&Date.now()-lastAttack>180){
+   if(!own.attack&&own.stun<=0&&own.stamina>16&&gap<145&&m.tick-lastAttack>=22){
     const key=target.y>0?'KeyU':['KeyK','KeyJ','KeyL','KeyJ'][attack++%4];
-    await page.keyboard.press(key==='KeyL'&&own.specialCooldown>0?'KeyJ':key,{delay:30});lastAttack=Date.now();
+    await page.keyboard.press(key==='KeyL'&&own.specialCooldown>0?'KeyJ':key,{delay:36});lastAttack=m.tick;
    }
   }else{
-   const objective=entry.objectives[m.operationV188.completed.findIndex(done=>!done)];
-   held=await heldDirection(page,held,objective&&Math.abs(body.center-objective.x)>45?(objective.x>body.center?'ArrowRight':'ArrowLeft'):'');
-   if(!interacting){await page.keyboard.down('KeyE');interacting=true;}
+   // Follow moving capsules and the current delivery point as well as fixed terminals.
+   const objective=getXenoTrialsOperationViewV188(m)?.target;
+   if(objective&&targets.at(-1)?.label!==objective.label)targets.push({tick:m.tick,label:objective.label});
+   held=await heldDirection(page,held,objective&&Math.abs(body.center-objective.x)>Math.min(38,objective.radius/2)?(objective.x>body.center?'ArrowRight':'ArrowLeft'):'');
+   if(Boolean(objective)!==interacting){interacting=Boolean(objective);await page.keyboard[interacting?'down':'up']('KeyE');}
   }
-  await page.waitForTimeout(35);
+  await page.waitForTimeout(27);
  }
  if(held)await page.keyboard.up(held);if(interacting)await page.keyboard.up('KeyE');
- s=await state();check('king: native keyboard combat and physical terminals complete the escape',s.match?.result?.winner==='player'&&s.match.result.reason==='operation-complete',s.match?.result);
+ s=await state();check(`${finale}: keyboard combat and physical objectives complete the mission`,s.match?.result?.winner==='player'
+  &&s.match.result.reason==='operation-complete'&&s.match.operationV188.completed.every(Boolean),s.match?.result);
+ const victory={id:entry.id,tick:s.match.tick,hp:s.match.fighters[0].hp,targets,reward:entry.reward};
  await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().progress.pending===null);
- s=await state();check('king: native settlement records the mission and its one reward',s.progress.modesV119.operationsCleared.includes(entry.id)
+ s=await state();check(`${finale}: native settlement records the mission and its one reward`,s.progress.modesV119.operationsCleared.includes(entry.id)
   &&s.progress.ledger.length===1&&s.progress.ledger[0].modeReward.bonus===entry.reward&&s.progress.unlocked.length===3,s.progress.ledger[0]);
- await page.screenshot({path:join(out,'king-completed.png')});
+ await page.screenshot({path:join(out,`${finale}-completed.png`)});
  const credits=s.progress.credits;
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();await page.locator('#nav [data-view="xenotrials"]').click();
- s=await state();check('king: a real reload preserves the paid result without paying twice',s.progress.credits===credits&&s.progress.ledger.length===1&&s.progress.pending===null);
+ s=await state();check(`${finale}: a real reload preserves the paid result without paying twice`,s.progress.credits===credits&&s.progress.ledger.length===1&&s.progress.pending===null);
+ report.victories.push(victory);
+ console.log(entry.id,victory.tick,'ticks,',victory.hp,'HP');
 }
 try{
- for(const finale of ['king','queen']){
+ for(const entry of allRoutes?[...routes,...operations]:operations){
+  const finale=entry.id.replace(/^xto25[23]-bioforge-(?:escape-)?/,'');
   const context=await browser.newContext({viewport:{width:1366,height:900},serviceWorkers:'block'}),page=await context.newPage();activePage=page;
   page.setDefaultTimeout(45000);page.on('pageerror',error=>report.errors.push(error.message));
   page.on('response',response=>{if(response.status()>=400)report.httpErrors.push({url:response.url(),status:response.status()});});
@@ -74,8 +85,12 @@ try{
   await page.getByText('Sauvegarde importée et migrée.',{exact:true}).last().waitFor();
   await page.locator('#nav [data-view="xenotrials"]').click();
   await page.locator('[data-xt-branch="operations"]').click();
+  if(allRoutes){
+   await page.locator('[data-xt="bioforge-filter"]').click();
+   check(`${finale}: BIOFORGE menu contains exactly eight operations`,await page.locator('[data-xt-activity^="xto"]').count()===8);
+  }
   check(`${finale}: both mission cards are native operations`,await page.locator('[data-xt-activity^="xto252-bioforge-escape-"]').count()===2);
-  await page.locator(`[data-xt-activity="xto252-bioforge-escape-${finale}"]`).click();
+  await page.locator(`[data-xt-activity="${entry.id}"]`).click();
   if(finale==='king')for(const variant of variants){
    await page.locator('[data-xt="search"]').fill(variant.label);
    const loan=page.locator('article.xt-fighter').filter({has:page.locator(`[data-xt-fighter="${variant.id}"]`)});
@@ -88,10 +103,13 @@ try{
   await page.locator('[data-xt="confirm-fighters"]').click();await page.locator('[data-xt="start"]').click();
   await page.waitForFunction(()=>{const s=globalThis.__ATF_XENO_TRIALS_V96__?.snapshot();return s?.match&&!s.match.presentation.blocksSimulation&&s.match.tick>=120;},null,{timeout:45000});
   let s=await state();
+  const patrol=getXenoTrialsReferencePatrolV253(entry.hordeProtocolId);
   check(`${finale}: correct specimen, physical operation and enemies entered the real simulation`,s.match.fighters[0].id==='reference-v195-robot-xeno-obsidian'
-   &&s.match.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.match.fighters.slice(1).every(f=>f.id.includes('robot-xeno-')),s.match.fighters.map(f=>({id:f.id,x:f.x,hp:f.hp})));
+   &&s.match.operationV188.operationId===entry.id&&s.match.fighters.length>1
+   &&s.match.fighters.slice(1).every(f=>patrol?patrol.waves[0].opponentIds.includes(f.id):f.id.includes('robot-xeno-')),s.match.fighters.map(f=>({id:f.id,x:f.x,hp:f.hp})));
   check(`${finale}: the save still owns only its normal starters`,s.progress.unlocked.length===3&&s.progress.credits===150);
-  check(`${finale}: locked terminal explains its combat prerequisite`,(await page.locator('[data-xt="operation-instruction"]').innerText()).includes('NEUTRALISEZ LES CONTACTS'));
+  const orders=await page.locator('[data-xt="operation-instruction"]').innerText();
+  check(`${finale}: mission HUD displays its orders`,patrol?orders.trim().length>0:orders.includes('NEUTRALISEZ LES CONTACTS'),orders);
   await page.screenshot({path:join(out,`${finale}-native-mission.png`)});
   await page.locator('[data-xt="canvas"]').focus();await page.keyboard.press('KeyP');
   await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.paused);
@@ -101,15 +119,16 @@ try{
   check(`${finale}: the native session produced a real persisted checkpoint`,Boolean(checkpoint&&checkpoint.tick>0),checkpoint&&{tick:checkpoint.tick,operation:checkpoint.snapshot.operationV188.operationId});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();await page.locator('#nav [data-view="xenotrials"]').click();
   s=await state();check(`${finale}: reload preserves loan ticket and mission checkpoint`,s.progress.pending?.config.playerId==='reference-v195-robot-xeno-obsidian'
-   &&s.progress.pending.checkpointV186.snapshot.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.progress.unlocked.length===3);
+   &&s.progress.pending.checkpointV186.snapshot.operationV188.operationId===entry.id&&s.progress.unlocked.length===3);
   await page.locator('[data-xt="restart"]').click();
   await page.waitForFunction(()=>Boolean(globalThis.__ATF_XENO_TRIALS_V96__?.snapshot().match));
-  s=await state();check(`${finale}: native resume restores the same authored operation`,s.match.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.match.tick>=checkpoint.tick);
+  s=await state();check(`${finale}: native resume restores the same authored operation`,s.match.operationV188.operationId===entry.id&&s.match.tick>=checkpoint.tick);
   await page.screenshot({path:join(out,`${finale}-resumed-mission.png`)});
-  if(finale==='king')await completeEscape(page,operations.find(entry=>entry.id.endsWith('-king')));
+  if(allRoutes||finale==='king')await completeMission(page,entry,finale);
   await context.close();
  }
- for(const variant of variants.filter(entry=>entry.locomotion==='flying')){
+ if(allRoutes)check('one keyboard victory per route',report.victories.length===8&&new Set(report.victories.map(v=>v.id)).size===8);
+ else for(const variant of variants.filter(entry=>entry.locomotion==='flying')){
   const context=await browser.newContext({viewport:{width:1366,height:900},serviceWorkers:'block'}),page=await context.newPage();activePage=page;page.setDefaultTimeout(45000);
   page.on('pageerror',error=>report.errors.push(error.message));page.on('response',response=>{if(response.status()>=400)report.httpErrors.push({url:response.url(),status:response.status()});});
   const state=()=>page.evaluate(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot());
@@ -126,17 +145,19 @@ try{
   while(Date.now()<deadline){
    s=await state();const own=s.match.fighters[0],target=s.match.fighters.slice(1).filter(f=>f.hp>0).sort((a,b)=>Math.abs(a.x-own.x)-Math.abs(b.x-own.x))[0];
    assert.ok(target);const direction=target.x>=own.x?1:-1,gap=Math.max(0,getXenoTrialsBodyGapV105(own,target,direction));
-   if(gap<85)break;
+   // Start the pause trial outside the coordinated robots' strike range.
+   // Their actual blows interrupt dives, including between two browser reads.
+   if(gap<220)break;
    held=await heldDirection(page,held,direction>0?'ArrowRight':'ArrowLeft');await page.waitForTimeout(45);
   }
   held=await heldDirection(page,held,'');await page.keyboard.press('Space',{delay:200});await page.waitForTimeout(40);
   await page.waitForFunction(()=>{const f=globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0];return f.stun===0&&!f.attack;});
   const before=await state();await page.keyboard.press('KeyL',{delay:30});
   await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0].attack?.kind==='air-dive-v252',null,{timeout:3000});
+  await page.keyboard.press('KeyP');await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.paused);
   s=await state();const dive=s.match.fighters[0].attack;
   check(`${variant.id}: native L starts its authored dive`,s.match.fighters[0].stats.specials===before.match.fighters[0].stats.specials+1,{attack:dive,stamina:s.match.fighters[0].stamina,cooldown:s.match.fighters[0].specialCooldown});
-  await page.keyboard.press('KeyP');await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.paused);
-  const paused=await state();await page.waitForTimeout(180);s=await state();check(`${variant.id}: pause freezes a real dive`,paused.match.fighters[0].attack?.kind==='air-dive-v252'
+  const paused=s;await page.waitForTimeout(180);s=await state();check(`${variant.id}: pause freezes a real dive`,paused.match.fighters[0].attack?.kind==='air-dive-v252'
    &&s.match.tick===paused.match.tick&&s.match.fighters[0].attack?.age===paused.match.fighters[0].attack?.age,{kind:paused.match.fighters[0].attack?.kind,age:paused.match.fighters[0].attack?.age,tick:paused.match.tick});
   await page.locator('[data-xt="resume-overlay"]').click();await page.screenshot({path:join(out,`${variant.id}-dive.png`)});await page.waitForTimeout(2100);s=await state();
   check(`${variant.id}: dive recovers and leaves the ordinary unlocks intact`,s.match.fighters[0].attack?.kind!=='air-dive-v252'&&s.progress.unlocked.length===3);

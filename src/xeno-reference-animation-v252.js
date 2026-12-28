@@ -109,7 +109,9 @@ const browserLoad = path => new Promise((resolve,reject) => {
 });
 /** An optional atlas failure leaves the admitted original pose available. */
 export function requestXenoReferenceAnimationV252(images,definition,loadImage = browserLoad,isActive = () => true) {
-  const animation = getXenoReferenceAnimationV252(definition);
+  return requestXenoReferenceSheetV253(images,getXenoReferenceAnimationV252(definition),loadImage,isActive);
+}
+export function requestXenoReferenceSheetV253(images,animation,loadImage = browserLoad,isActive = () => true) {
   if (!animation || !images?.get || !images?.set || images.has(animation.path)) return Promise.resolve(false);
   let paths = attempts.get(images); if (!paths) { paths = new Map(); attempts.set(images,paths); }
   if (paths.has(animation.path)) return paths.get(animation.path);

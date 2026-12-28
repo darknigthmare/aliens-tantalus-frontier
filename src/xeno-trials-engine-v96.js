@@ -21,6 +21,7 @@ import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
 import { hasXenoTrialsFlightV251, initializeXenoTrialsFlightV251, stepXenoTrialsFlightV251,
   confineXenoTrialsFlightV251, getXenoTrialsFlightLimitsV251, validXenoTrialsFlightSnapshotV252 } from './xeno-trials-flight-v251.js';
 import { XENO_TRIALS_AIR_DIVE_V252, getXenoTrialsAirCombatV252, stepXenoTrialsAirAttackV252 } from './xeno-trials-air-combat-v252.js';
+import { chooseXenoReferenceTacticsV253, validXenoRoyalIntentV253, getXenoSerpentVaultV253 } from './xeno-trials-reference-tactics-v253.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,
   createXenoTrialsHordeStateV180, advanceXenoTrialsHordeDirectorV180 } from './xeno-trials-horde-v180.js';
@@ -409,7 +410,8 @@ function aiInput(pair, dt, match = pair, canEngage = true) {
       for (const action of ['left','right','jump','guard','light','heavy','super']) result[action] = false;
     }
   }
-  return result;
+  const choice = chooseXenoReferenceTacticsV253(match,cpu,target,result,pair.ai.decisions !== before,canEngage);
+  return choice === result ? result : input(choice);
 }
 function reactToLowStrikeV207(match, fighter, target, controls) {
   const attack = target.attack;
@@ -453,7 +455,7 @@ function launchGroundGrabV212(match, fighter, definition) {
   clearXenoTrialsMovementV210(fighter);
   event(match, 'attack', { side: fighter.side, kind: XENO_TRIALS_GROUND_GRAB_KIND_V212, grabIdV212: grab.id });
 }
-function fighterStep(match, fighter, enemy, controls, dt) {
+function fighterStep(match, fighter, enemy, controls, dt, vault = null) {
   const definition = getXenoTrialsFighterV96(fighter.id);
   const flying = hasXenoTrialsFlightV251(fighter);
   if (hasLegacyXenoTrialsSuperMeterV209(fighter, definition)) fighter.superMeterV148 = 0;
@@ -566,8 +568,11 @@ function fighterStep(match, fighter, enemy, controls, dt) {
         if (short) moveset.low = moves.low;
       }
     } else {
-      fighter.x += axis * definition.speed * (moveset?.low ? .55 : 1) * dt;
-      if (!flying && jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) { fighter.vy = definition.jump; fighter.y = .001; }
+      fighter.x += axis * (vault && fighter.y > 0 ? vault.speed : definition.speed) * (moveset?.low ? .55 : 1) * dt;
+      if (!flying && jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) {
+        fighter.vy = vault?.jump ?? definition.jump;
+        fighter.y = .001;
+      }
     }
     const freshLight = controls.light && !fighter.previousInput.light;
     const airHit = freshLight && fighter.y > 0 && fighter.vy < 0 && getXenoTrialsAirHitV211(definition);
@@ -971,12 +976,12 @@ function fixedHordeStepV180(match, playerControls, opponentControls, dt) {
       controls = aiInput(pair, dt, match, canEngage);
       enemy.aiV180 = pair.ai;
       controls = reactToLowStrikeV207(match, enemy, player, controls);
-    }
+    } else delete enemy.aiV180.intentV253;
     if (!canEngage)
       controls = { ...controls, light: false, heavy: false, special: false, super: false, antiAir: false,
         signature2: false, signature3: false };
     const previousAttackId = enemy.attack?.id;
-    fighterStep(match, enemy, player, controls, dt);
+    fighterStep(match, enemy, player, controls, dt, opponentControls ? null : getXenoSerpentVaultV253(match,enemy,controls));
     if (enemy.enemyRankV186 === 'boss' && enemy.attack && enemy.attack.id !== previousAttackId) {
       const definition = getXenoTrialsFighterV96(enemy.id), spec = getXenoTrialsAttackV147(definition, enemy.attack.kind, XENO_TRIALS_ATTACKS_V96[enemy.attack.kind]);
       event(match, 'horde-boss-telegraph-v186', { fighterId: enemy.id, instanceId: enemy.instanceIdV180,
@@ -1349,6 +1354,7 @@ export function restoreXenoTrialsHordeMatchV180(snapshot) {
       || ![fighter.x, fighter.y, fighter.vy, fighter.stamina, fighter.stun, fighter.specialCooldown].every(Number.isFinite)
       || fighter.x < XENO_TRIALS_ARENA_V96.left || fighter.x > XENO_TRIALS_ARENA_V96.right
       || fighter.y < 0 || !validXenoTrialsFlightSnapshotV252(fighter, XENO_TRIALS_ARENA_V96)
+      || !validXenoRoyalIntentV253(value, fighter)
       || fighter.stamina < 0 || fighter.stamina > getXenoTrialsFighterV96(fighter.id).stamina
       || fighter.attack?.kind === XENO_TRIALS_GROUND_GRAB_KIND_V212
       || !fighter.previousInput || !fighter.rearmControls || !fighter.stats || !validXenoTrialsMovesetV207(fighter, value)

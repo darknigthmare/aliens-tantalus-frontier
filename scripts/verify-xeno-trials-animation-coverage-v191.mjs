@@ -58,9 +58,9 @@ test('the new ledger is source-bound, reproducible and keeps its V189 predecesso
   assert.equal(historical.trialsDrawnFrames, 120); assert.equal(historical.byAction.special.drawn, 0);
 });
 
-test('all 202 selectable identities retain the ten action capabilities alongside the V191 sources', () => {
-  assert.equal(list().length, 202); assert.deepEqual(list().map(entry => entry.id), fighters.map(fighter => fighter.id));
-  assert.equal(new Set(list().map(entry => entry.profileId)).size, 202);
+test('all 224 selectable identities retain the ten action capabilities alongside the V191 sources', () => {
+  assert.equal(list().length, 224); assert.deepEqual(list().map(entry => entry.id), fighters.map(fighter => fighter.id));
+  assert.equal(new Set(list().map(entry => entry.profileId)).size, 224);
   assert.deepEqual(actions, ['idle', 'walk', 'air', 'light', 'heavy', 'guard', 'hurt', 'ko', 'special', 'presentation']);
   assert.equal(coverage('unknown'), null); assert.equal(coverage({ id: 'warrior', profileId: 'another-caste' }), null);
 });

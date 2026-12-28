@@ -3,6 +3,8 @@ import { getXenoTrialsArtV96, getXenoTrialsFighterV96 } from './xeno-trials-data
 import { getXenoTrialsRigV199, getXenoTrialsRuntimeArticulatedRig, getXenoTrialsRuntimeDefenseRig } from './xeno-trials-rig-v154.js';
 import { getXenoTrialsActionAtlasV199, getXenoTrialsRuntimeActionAtlases } from './xeno-trials-action-atlas-v199.js';
 import { getXenoTrialsGroundedPaintedActionsV223 } from './xeno-trials-poses-v209.js';
+import { getXenoReferenceAnimationV252 } from './xeno-reference-animation-v252.js';
+import { getXenoReferenceActionsV253 } from './xeno-reference-actions-v253.js';
 
 const historicalCache = new Map(), runtimeCache = new Map();
 
@@ -26,7 +28,8 @@ function getCoverage(value, cache, runtime) {
   const rig = sourceRig?.presentationRevision >= 199 ? sourceRig : null;
   const defense = runtime && getXenoTrialsRuntimeDefenseRig(fighter, art);
   const paintedActions = runtime ? getXenoTrialsGroundedPaintedActionsV223({ ...fighter, variant }, art) : [];
-  if (!atlases.length && !rig && !defense && !paintedActions.length) return base;
+  const reference = runtime && getXenoReferenceActionsV253(art);
+  if (!atlases.length && !rig && !defense && !paintedActions.length && !reference) return base;
   const states = { ...base.states };
 
   function admit(action, id, path, renderKind, frameIds, limitations, revision = 199, paths = null) {
@@ -66,10 +69,24 @@ function getCoverage(value, cache, runtime) {
     admit('guard', defense.id, defense.path, 'mesh', ['guard', 'guard-break', 'recover'], limitations, defense.defenseRevision);
     admit('hurt', defense.id, defense.path, 'mesh', ['hurt'], limitations, defense.defenseRevision);
   }
+  if (reference) {
+    const gait = getXenoReferenceAnimationV252(art);
+    const flight = gait.kind === 'flight';
+    admit(flight ? 'air' : 'walk',gait.slug,gait.path,'drawn',gait.frames.map(frame=>frame.id),
+      [flight ? 'flight-only' : 'grounded-only'],252);
+    // Sharing a four-beat lunge between attacks does not give them different
+    // art. A flyer's down input changes altitude and cannot claim a block.
+    for (const [action,start,end] of [['light',0,4],['heavy',0,4],['special',0,4],
+      ['guard',4,6],['hurt',6,8],['ko',8,12]]) {
+      if (flight && action === 'guard') continue;
+      admit(action,reference.slug,reference.path,'drawn',reference.frames.slice(start,end).map(frame=>frame.id),
+        start===0 ? ['shared-attack-poses','native-attack-windows'] : ['native-defense-events'],253);
+    }
+  }
   const drawnStates = Object.freeze(Object.keys(states).filter(action => states[action].renderKind === 'drawn'));
   const meshStates = Object.freeze(Object.keys(states).filter(action => states[action].renderKind === 'mesh'));
   const hasDrawnGestures = drawnStates.some(action => action !== 'idle');
-  const revision = Math.max(199, rig?.presentationRevision ?? 0, defense?.defenseRevision ?? 0,
+  const revision = Math.max(reference ? 253 : 199, rig?.presentationRevision ?? 0, defense?.defenseRevision ?? 0,
     ...paintedActions.map(action => action.revision),
     ...atlases.filter(atlas => atlas.revision >= 201).map(atlas => atlas.revision));
   const result = Object.freeze({ ...base, states: Object.freeze(states), drawnStates, meshStates, hasDrawnGestures,

@@ -1,3 +1,4 @@
+import { getXenoTrialsReferenceRouteV253 } from './xeno-trials-reference-routes-v253.js';
 import { XENO_REFERENCE_ASSETS_V251 } from './xeno-reference-assets-v251.js';
 
 const freeze = value => {
@@ -46,7 +47,7 @@ export const XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252 = freeze(XENO_TRIALS_R
 export const getXenoTrialsReferenceEscapeProtocolV252 = id => XENO_TRIALS_REFERENCE_ESCAPE_PROTOCOLS_V252.find(entry => entry.id === id) || null;
 export const getXenoTrialsReferenceEscapeOperationV252 = id => XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252.find(entry => entry.id === id) || null;
 export function isXenoTrialsReferenceLoanV252(activity, fighterId) {
-  return activity?.branch === 'operations' && Boolean(getXenoTrialsReferenceEscapeOperationV252(activity.id))
+  return activity?.branch === 'operations' && Boolean(getXenoTrialsReferenceEscapeOperationV252(activity.id) || getXenoTrialsReferenceRouteV253(activity.id))
     && XENO_TRIALS_REFERENCE_LOANS_V252.includes(fighterId);
 }
 export function isXenoTrialsReferenceObjectiveReadyV252(match, index) {

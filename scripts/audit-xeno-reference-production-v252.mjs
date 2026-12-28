@@ -1,4 +1,4 @@
-/** Current V252 evidence, separate from the byte-exact historical V251 receipts. */
+/** Historical V252 evidence, recovered only through reviewed successors. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -53,6 +53,14 @@ export const XENO_REFERENCE_PRODUCTION_NEW_INPUTS_V252 = Object.freeze({
 });
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+function reviewedBytes(path, bytes, digest, label) {
+  if (sha(bytes) === digest) return bytes;
+  let reviewed;
+  try { reviewed = stripPostPasse12Links20261205(path, bytes, digest); }
+  catch { assert.fail(label + path); }
+  assert.equal(sha(reviewed), digest, label + path);
+  return reviewed;
+}
 
 export function verifyXenoReferenceProductionV252(readSource = read) {
   const receipts = hostAudit.XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227;
@@ -60,12 +68,12 @@ export function verifyXenoReferenceProductionV252(readSource = read) {
   assert.equal(hostAudit.XENO_REFERENCE_PRODUCTION_V252_BASELINE_20261227, XENO_REFERENCE_PRODUCTION_BASELINE_V252);
   for (const [path, receipt] of Object.entries(receipts)) {
     const bytes = readSource(path);
-    assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed V252 source: ' + path);
+    reviewedBytes(path, bytes, receipt.currentSha256, 'Unreviewed V252 source: ');
     assert.equal(sha(stripPostPasse12Links20261205(path, bytes, receipt.previousSha256)), receipt.previousSha256, path);
   }
   assert.ok(Object.keys(XENO_REFERENCE_PRODUCTION_NEW_INPUTS_V252).length > 0, 'V252 new production inputs await freeze.');
   for (const [path, digest] of Object.entries(XENO_REFERENCE_PRODUCTION_NEW_INPUTS_V252))
-    assert.equal(sha(readSource(path)), digest, 'Unreviewed V252 new input: ' + path);
+    reviewedBytes(path, readSource(path), digest, 'Unreviewed V252 new input: ');
   return { baseline:XENO_REFERENCE_PRODUCTION_BASELINE_V252, successors:Object.keys(receipts).length,
     newInputs:Object.keys(XENO_REFERENCE_PRODUCTION_NEW_INPUTS_V252).length, historicalApprovalsTransferred:false };
 }

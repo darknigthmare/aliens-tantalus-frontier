@@ -1,6 +1,8 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246, completeXenoTrialsProjectileDefenseTrainingV247 } from './xeno-trials-progress-v96.js';
 import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { getXenoTrialsAirCombatV252 } from './xeno-trials-air-combat-v252.js';
+import { getXenoReferenceActionsV253 } from './xeno-reference-actions-v253.js';
+import { openXenoTrialsInspectionV253 } from './xeno-trials-inspection-v253.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -20,7 +22,8 @@ import { XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V234,
 import { resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v245.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
-import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
+import { DEFAULT_XENO_ACCESS_V253, loadXenoAccessV253, saveXenoAccessV253, renderXenoTouchV253,
+  testXenoDevicesV253, xenoTouchMapV253, xenoAccessEditorV253 } from './xeno-trials-access-v253.js';
 import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
 import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
 import { renderXenoTrialsArchiveWalkV237, createXenoTrialsArchiveWalkRuntimeV237 } from './xeno-trials-archive-walk-ui-v237.js';
@@ -32,7 +35,8 @@ import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV23
   deleteXenoTrialsTournamentSessionV233, abandonXenoTrialsTournamentSessionV233,
   renderXenoTrialsTournamentSetupV233, renderXenoTrialsTournamentV233 } from './xeno-trials-tournament-v233.js';
 import { listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232,
-  getXenoTrialsReplayArchiveStatusV237, clearXenoTrialsReplayArchiveV237 } from './xeno-trials-replay-v232.js';
+  getXenoTrialsReplayArchiveStatusV237, clearXenoTrialsReplayArchiveV237,
+  inspectXenoTrialsReplayV253, getXenoTrialsReplayEngineV253 } from './xeno-trials-replay-v232.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 as CHARACTER_ROUTES, getXenoTrialsCharacterRouteViewV231 } from './xeno-trials-character-routes-v231.js';
 import { canUseXenoTrialsCharacterRouteFighterV231 as canUseRouteFighter, renderXenoTrialsCharacterRouteStoryV231, routeTextV231, displayXenoTrialsRouteEntryV231, routeRuleTextV231 } from './xeno-trials-character-route-ui-v231.js';
 import { getXenoTrialsRecruitV230 } from './xeno-trials-recruits-v230.js';
@@ -83,7 +87,7 @@ import { getXenoTrialsRosterPageV179, getXenoTrialsRosterProfileV179, groupXenoT
 import { getXenoTrialsSimulationPowerV227 } from './xeno-trials-power-v227.js';
 import { XENO_TRIALS_HORDE_BOARD_V213 as HORDE_PROTOCOLS } from './xeno-trials-horde-v180.js';
 import { XENO_TRIALS_OPERATION_BOARD_V213 as OPERATIONS } from './xeno-trials-operations-v188.js';
-import { isXenoTrialsReferenceLoanV252 } from './xeno-trials-reference-escape-v252.js';
+import { isXenoTrialsReferenceLoanV252, XENO_TRIALS_REFERENCE_LOANS_V252 } from './xeno-trials-reference-escape-v252.js';
 import { getXenoTrialsOperationBriefingV188, getXenoTrialsOperationHudV188 } from './xeno-trials-operation-presentation-v188.js';
 import { getXenoTrialsProgramPageV186 } from './xeno-trials-programs-v186.js';
 import { getXenoTrialsHordeBriefingV180, getXenoTrialsHordeViewV180, isXenoTrialsHordeActivityV180 } from './xeno-trials-horde-ui-v180.js';
@@ -218,6 +222,7 @@ export class XenoTrialsUiV96 {
     this.rosterDrawerV227 = undefined; this.rosterDrawerPagesV227 = new Map();
     this.programPageV186 = 0;
     this.activeTournamentRunV233 = null; this.unsavedTournamentV233 = null;
+    this.accessV253 = loadXenoAccessV253(this.replayStorageV232());
     this.bindingsV234 = loadXenoTrialsBindingsV234(this.replayStorageV232()).profile;
     this.padBindingsV235 = loadXenoTrialsPadBindingsV235(this.replayStorageV232()).profile;
     this.investigationSelectedV235 = null; this.investigationOwnerV235 = null;
@@ -236,7 +241,7 @@ export class XenoTrialsUiV96 {
         <ul data-xt="offline-library-list"></ul>
       </details>
       <section class="xt-home-v119" data-xt="home"><details class="xt-arbiter-dossier-v190"><summary>DOSSIER ARBITER / AB-40</summary><div data-xt="arbiter-dossier"></div></details><div class="xt-terminal-hero"><div class="xt-terminal-intro"><p class="eyebrow">SYSTÈME MIRE / PROGRAMME D’ÉVALUATION</p><h1>XENO<br><span>TRIALS</span><small>ÉTUDE COMPARATIVE DES ESPÈCES</small></h1><p>Observez. Engagez. Survivez.<br>Chaque contact enrichit le dossier.</p><dl class="xt-terminal-spec"><div><dt>SPÉCIMENS ADMIS</dt><dd>${FIGHTERS.length}</dd></div><div><dt>ENVIRONNEMENTS</dt><dd>${STAGES.length}</dd></div><div><dt>PROTOCOLES HORDE</dt><dd>${HORDE_PROTOCOLS.length + ARBITER_HORDE_PROTOCOLS_V191.length}</dd></div></dl></div><div class="xt-containment-monitor"><div class="xt-monitor-heading"><span>OBSERVATION / 001</span><span>CONFINEMENT MIRE</span></div><div class="xt-monitor-specimen">${renderEnemyImportPreviewV103(getXenoTrialsArtV96('warrior'), 'Warrior — observation MIRE', 'clamp(210px, 34vh, 360px)') || `<img src="${getXenoTrialsArtV96('warrior').path}" alt="Warrior — observation MIRE">`}<span class="xt-monitor-reticle" aria-hidden="true"></span></div><div class="xt-monitor-caption"><span>WARRIOR<br><strong>XX121 / SUJET D’ÉTUDE</strong></span><span>OBSERVATION<br><strong>CONTACT VISUEL</strong></span></div></div></div><div data-xt="series-resume" class="xt-series-recovery" hidden><button type="button" class="button primary" data-xt="resume-series">POURSUIVRE LA SÉRIE EN COURS</button><button type="button" class="button danger-outline" data-xt="abandon-series">ABANDONNER LA SÉRIE · SANS PRIME</button></div><div class="xt-program-heading"><span>RÉPERTOIRE DES PROGRAMMES</span><span>SÉLECTIONNEZ UNE LIGNE POUR CONTINUER</span></div><div class="xt-branches-v119" data-xt="branches"></div><div class="xt-terminal-foot"><span>MIRE / INTERFACE D’ÉVALUATION</span><span>WEYLAND-YUTANI · BUILDING BETTER WORLDS</span></div></section>
-      <section data-xt="activities" class="xt-activities-v119" hidden><div class="xt-activity-heading"><button type="button" class="button" data-xt="home-return">← PROGRAMME</button><h2><span data-xt="branch-title"></span></h2><button type="button" class="button" data-xt="renew-contracts" hidden>RENOUVELER LES CONTRATS</button></div><div class="xt-program-tools-v186" data-xt="program-tools"><label data-xt="program-filter-label">Type de protocole<select data-xt="program-filter"><option value="all">Tous les protocoles</option><option value="standard">Vagues standards</option><option value="boss">Finales avec boss</option></select></label><nav aria-label="Pages des programmes"><button type="button" class="button" data-xt="program-previous">← PAGE PRÉCÉDENTE</button><span data-xt="program-page" role="status" aria-live="polite"></span><button type="button" class="button" data-xt="program-next">PAGE SUIVANTE →</button></nav></div><p class="xt-activity-index" data-xt="activity-count" role="status"></p><details data-xt="practice-sandbox" class="xt-practice-sandbox-v208" hidden><summary>BANC LIBRE</summary>
+      <section data-xt="activities" class="xt-activities-v119" hidden><div class="xt-activity-heading"><button type="button" class="button" data-xt="home-return">← PROGRAMME</button><h2><span data-xt="branch-title"></span></h2><button type="button" class="button" data-xt="renew-contracts" hidden>RENOUVELER LES CONTRATS</button></div><div class="xt-program-tools-v186" data-xt="program-tools"><button type="button" class="button" data-xt="bioforge-filter" aria-pressed="false" hidden>BIOFORGE</button><label data-xt="program-filter-label">Type de protocole<select data-xt="program-filter"><option value="all">Tous les protocoles</option><option value="standard">Vagues standards</option><option value="boss">Finales avec boss</option></select></label><nav aria-label="Pages des programmes"><button type="button" class="button" data-xt="program-previous">← PAGE PRÉCÉDENTE</button><span data-xt="program-page" role="status" aria-live="polite"></span><button type="button" class="button" data-xt="program-next">PAGE SUIVANTE →</button></nav></div><p class="xt-activity-index" data-xt="activity-count" role="status"></p><details data-xt="practice-sandbox" class="xt-practice-sandbox-v208" hidden><summary>BANC LIBRE</summary>
       <form data-xt="practice-sandbox-form">
         <p>Choisissez vos spécimens, l’arène et le comportement de la cible. Tous les spécimens sont prêtés pour la séance.</p>
         <div class="xt-practice-sandbox-fields-v208">
@@ -339,6 +344,7 @@ export class XenoTrialsUiV96 {
         <span class="xt-vital-value xt-super-value-v148" data-xt="${side}-super-value" hidden></span><progress class="xt-super-meter-v148" data-xt="${side}-super" max="100" value="0" aria-label="Jauge de super ${i ? 'adversaire' : 'joueur'}" hidden></progress></div>`).join('')}
         <div class="xt-match-clock"><span data-xt="round">MANCHE 1</span><strong data-xt="clock" role="timer" aria-live="off" aria-label="Secondes restantes">99</strong><span class="xt-clock-unit">SECONDES</span><strong data-xt="score" aria-label="Manches gagnées : joueur — adversaire">0 — 0</strong></div>
         <div class="xt-horde-telemetry" data-xt="horde-hud" hidden><span class="xt-horde-link">MIRE / TÉLÉMÉTRIE TACTIQUE</span><div class="xt-horde-counter-row"><div><span>CONTACTS ACTIFS</span><strong data-xt="horde-alive">0</strong></div><div><span>RENFORTS EN ATTENTE</span><strong data-xt="horde-remaining">0</strong></div></div><span data-xt="horde-phase" class="xt-horde-phase"></span><span class="xt-horde-total" data-xt="horde-kills"></span><progress data-xt="horde-progress" class="xt-horde-progress" max="1" value="0" aria-label="Contacts neutralisés sur la population totale"></progress></div>
+      <div class="xt-threat-v253" data-xt="threat" hidden><span data-xt="threat-caption" role="status" aria-atomic="true"></span><strong data-xt="threat-clock" aria-hidden="true"></strong></div>
       <section data-xt="boss-hud" class="xt-boss-hud-v186" hidden><span>CONTACT MAJEUR</span><strong data-xt="boss-name"></strong><span data-xt="boss-phase"></span><progress data-xt="boss-hp" max="1" value="1" aria-label="Santé du contact majeur"></progress><span data-xt="boss-hp-value"></span></section><section data-xt="operation-hud" class="xt-operation-hud-v188" hidden><div><span data-xt="operation-phase"></span><strong data-xt="operation-title"></strong></div><p data-xt="operation-instruction"><span data-xt="operation-task-text"></span><span data-xt="operation-work-value"></span></p><progress data-xt="operation-progress" max="1" value="0" aria-label="Progression de l’objectif"></progress><span data-xt="operation-progress-value"></span><span data-xt="operation-integrity"></span><p data-xt="operation-pressure" hidden><span>PRESSION DU CONFINEMENT</span><span data-xt="operation-pressure-value"></span></p><p data-xt="operation-hint"></p><p data-xt="operation-hazard"></p></section><div class="xt-hud-meta-v186"><p class="xt-input-device-v186" data-xt="input-device" role="status">CLAVIER / TACTILE</p><p data-xt="checkpoint-status" class="xt-checkpoint-v186" role="status" aria-live="polite"></p><button type="button" class="button" data-xt="retry-checkpoint" hidden>RÉESSAYER LA SAUVEGARDE DE REPRISE</button></div></div><p data-xt="horde-announcement" class="xt-sr-only" role="status" aria-live="polite"></p>
       <section data-xt="practice-hud" class="xt-practice-hud-v207" hidden aria-label="Atelier de simulation">
         <div><h3 data-xt="practice-title"></h3><progress data-xt="practice-progress" max="1" value="0" aria-label="Objectifs de l’atelier"></progress></div>
@@ -361,12 +367,13 @@ export class XenoTrialsUiV96 {
         </div>
       </section>
       <section data-xt="advanced-hud" class="xt-practice-hud-v207" hidden><h3 data-xt="advanced-title"></h3><progress data-xt="advanced-progress" max="1" value="0" aria-label="Objectifs de l’atelier"></progress><p data-xt="advanced-tip"></p><p data-xt="advanced-cue" role="status"></p><div class="xt-actions" data-xt="advanced-actions" hidden><button type="button" class="button primary" data-xt="advanced-save" hidden>CONSERVER LA CERTIFICATION</button><button type="button" class="button" data-xt="advanced-repeat">REJOUER L’ATELIER</button><button type="button" class="button" data-xt="advanced-leave">RETOUR AUX ATELIERS</button></div></section><p data-xt="health" class="xt-sr-only" aria-label="Santé et endurance des combattants"></p>
-      </div></div>
+      </div><div class="xt-touch-dock-v253" data-xt="touch-dock" role="group" aria-label="Commandes de combat" hidden></div></div>
       <p data-xt="finisher-status" class="xt-sr-only" role="status"></p>
       <div class="xt-actions"><button class="button" data-xt="pause" disabled>PAUSE</button><button type="button" class="button" data-xt="taunt" hidden disabled>T · DÉFI</button><button type="button" class="button" data-xt="finisher" aria-keyshortcuts="F" hidden disabled>F · VERROU FINAL</button><button type="button" class="button" data-xt="finisher-alternative" hidden disabled>VERROU FINAL</button><button type="button" class="button" data-xt="skip-sequence" hidden>PASSER LA PRÉSENTATION</button><button class="button" data-xt="next" hidden>MANCHE SUIVANTE</button><button class="button" data-xt="retry-save" hidden>RÉESSAYER LA SAUVEGARDE DU RÉSULTAT</button></div>
       <section data-xt="pause-overlay" class="xt-pause-overlay-v119" role="dialog" aria-modal="true" aria-labelledby="xeno-trials-pause-title-v119" hidden>
         <div data-xt="pause-main" class="xt-pause-main">
           <h2 id="xeno-trials-pause-title-v119">ÉVALUATION SUSPENDUE</h2>
+          <p data-xt="pad-return" role="status" hidden></p>
           <button type="button" class="button primary" data-xt="resume-overlay">REPRENDRE</button>
           <div data-xt="replay-controls" class="xt-replay-controls-v232" hidden><p>ARCHIVE MIRE · LECTURE</p><label>Position<input data-xt="replay-position" type="range" min="0" max="1" value="0" step="1"></label><button type="button" class="button" data-xt="replay-restart">REPRENDRE DEPUIS LE DÉBUT</button><button type="button" class="button" data-xt="replay-takeover" hidden>REPRENDRE LE CONTRÔLE AU LABORATOIRE</button><p data-xt="replay-takeover-status" role="status"></p></div><button type="button" class="button" data-xt="exhibition-leave" hidden>RETOUR AUX EXHIBITIONS</button><button type="button" class="button" data-xt="pause-commands" aria-controls="xeno-trials-commands-v217">COMMANDES</button>
           <button type="button" class="button" data-xt="lab-open" aria-controls="xt-lab-v236" hidden>RÉGLAGES DU LABORATOIRE</button><button type="button" class="button" data-xt="coop-save" hidden>CONSERVER LA LIAISON</button><p data-xt="coop-save-status" role="status" hidden></p>
@@ -380,6 +387,7 @@ export class XenoTrialsUiV96 {
             <h2 id="xeno-trials-commands-title-v217">COMMANDES</h2>
             <button type="button" class="button" data-xt="commands-back">← RETOUR À LA PAUSE</button>
           </div>
+          ${xenoAccessEditorV253}
           <div id="xeno-trials-help-v96" class="xt-command-columns">
             <section aria-label="Clavier">
               <h3 data-xt="keyboard-title">Clavier</h3>
@@ -399,8 +407,8 @@ export class XenoTrialsUiV96 {
             </section>
             <section aria-label="Tactile">
               <h3>Tactile</h3>
-              <p>Touchez ou maintenez une zone directement dans l’arène. Cette carte reprend la position des zones à l’écran.</p>
-              <div class="xt-touch-map" aria-label="Carte des zones tactiles">
+              <p>Choisissez deux cases pour échanger leurs commandes. En mode boutons, les deux colonnes de gauche et de droite entourent l’arène.</p>
+              <div class="xt-touch-map" data-xt="touch-map" aria-label="Carte des zones tactiles">
                 ${XENO_TRIALS_TOUCH_ZONES_V217.map(action => `<span>${controlLabel[action]}</span>`).join('')}
               </div>
               <p>Les attaques et interactions dépendent du spécimen et de l’épreuve.</p>
@@ -467,6 +475,11 @@ export class XenoTrialsUiV96 {
       if (this.updateRequestedRulesV119()) this.renderPreviews();
     });
     root.addEventListener('click', event => {
+      const inspection = event.target.closest('[data-xt-compare]');
+      if (inspection && this.active && !this.isRunning()) {
+        openXenoTrialsInspectionV253(root,inspection.dataset.xtCompare,currentLanguageV185() === 'en');
+        return;
+      }
       const branch = event.target.closest('[data-xt-branch]'); if (branch) this.chooseBranchV119(branch.dataset.xtBranch);
       const activity = event.target.closest('[data-xt-activity]'); if (activity) this.chooseActivityV119(activity.dataset.xtActivity);
       const practice = event.target.closest('[data-xt-practice]'); if (practice) void this.startPracticeV207(practice.dataset.xtPractice, event);
@@ -562,7 +575,9 @@ export class XenoTrialsUiV96 {
       const play = event.target.closest('[data-xt-replay-play]');
       if (play) {
         const record = listXenoTrialsReplaysV232(this.replayStorageV232()).find(entry => entry.id === play.dataset.xtReplayPlay);
-        if (record) void this.launch(record.config, event, null, undefined, undefined, record); return;
+        if (record && !play.disabled && play.closest('[data-compatible="true"]'))
+          void this.launch(record.config, event, null, undefined, undefined, record);
+        return;
       }
       const remove = event.target.closest('[data-xt-replay-delete]');
       if (remove && this.selectionStep === 'exhibition' && !this.isRunning()) {
@@ -676,6 +691,37 @@ export class XenoTrialsUiV96 {
       this.root.querySelector('#xt-roster-heading').focus({ preventScroll: true });
     };
     this.el('resume-overlay').onclick = event => { this.runtime?.unlockAudio?.(event); this.runtime?.resume(); };
+    this.el('touch-layout').onchange = event => this.changeAccessV253({layout:event.target.value});
+    this.el('threat-style').onchange = event => this.changeAccessV253({warnings:event.target.value});
+    this.el('calm').onchange = event => this.changeAccessV253({calm:event.target.checked});
+    this.el('access-reset').onclick = () => this.changeAccessV253(DEFAULT_XENO_ACCESS_V253);
+    this.el('device-start').onclick = () => {
+      if (this.stopDeviceCheckV253) return this.closeDeviceCheckV253();
+      const state = this.runtime?.getState();
+      if (!state?.paused || this.el('controls').hidden) return;
+      const panel = this.el('device-test');
+      const actions = xenoTouchMapV253(state.config,XENO_TRIALS_TOUCH_ZONES_V217,this.accessV253);
+      this.stopDeviceCheckV253 = testXenoDevicesV253(panel,actions,hasXenoTrialsFlightV251(state.fighters[0]),
+        () => this.padBindingsV235,Boolean(state.operationV188));
+      this.el('device-start').setAttribute('aria-expanded','true');
+      this.el('device-start').textContent = 'Terminer le test';
+      panel.scrollIntoView({block:'nearest'});
+    };
+    this.el('touch-map').onclick = event => {
+      const cell = event.target.closest('[data-xt-slot]');
+      if (!cell || !this.runtime?.getState().paused) return;
+      const slot = Number(cell.dataset.xtSlot);
+      if (this.selectedSlotV253 == null) {
+        this.selectedSlotV253 = slot;
+        cell.setAttribute('aria-pressed','true');
+        this.el('access-status').textContent = 'Sélectionnez une deuxième case pour échanger les commandes.';
+        return;
+      }
+      const slots = [...this.accessV253.slots], first = this.selectedSlotV253;
+      [slots[first],slots[slot]] = [slots[slot],slots[first]];
+      this.changeAccessV253({slots});
+      this.root.querySelector(`[data-xt-slot="${slot}"]`)?.focus({preventScroll:true});
+    };
     this.el('pause-commands').onclick = () => {
       this.setPauseCommands(true);
       this.el('commands-back').focus({ preventScroll: true });
@@ -793,6 +839,11 @@ export class XenoTrialsUiV96 {
       if (!this.active || this.isRunning() || this.unsavedResult) return;
       const clear = this.state().pending?.duelCheckpointV197 ? clearXenoTrialsDuelCheckpointV197 : clearXenoTrialsCheckpointV186;
       if (this.commit(clear(this.getProgress()))) void this.launch(this.state().pending?.config, event);
+    };
+    this.el('bioforge-filter').onclick = () => {
+      this.bioforgeOnlyV253 = !this.bioforgeOnlyV253;
+      this.programPageV186 = 0;
+      this.renderActivitiesV119(this.state());
     };
     this.el('program-filter').addEventListener('change', () => { this.programPageV186 = 0; this.renderActivitiesV119(this.state()); });
     for (const [key, delta] of [['program-previous', -1], ['program-next', 1]]) this.el(key).onclick = () => {
@@ -1168,10 +1219,32 @@ export class XenoTrialsUiV96 {
   renderExhibitionsV232() {
     const storage = this.replayStorageV232(), archive = getXenoTrialsReplayArchiveStatusV237(storage);
     const blocked = archive.status === 'blocked';
+    const records = blocked ? [] : listXenoTrialsReplaysV232(storage);
     this.el('exhibition-panel').innerHTML = `<div class="xt-activity-heading"><button type="button" class="button" data-xt-exhibition-home>← PROGRAMME</button><h2>EXHIBITIONS MIRE</h2></div>`
       + renderXenoTrialsExhibitionFormV233(this.state(), this.exhibitionSelectionV232)
       + (blocked ? `<section class="xt-replay-archive-v232" data-xt-replay-archive><h3>MÉMOIRE D’OBSERVATION CONSERVÉE</h3><p data-xt-replay-blocked-status role="status">${archive.issue === 'archive-source' ? 'Des relectures appartiennent à une autre version de MIRE.' : 'Les relectures locales ne peuvent pas être ouvertes.'} Elles restent conservées et bloquent les nouveaux enregistrements. L’effacement ci-dessous retire toutes les relectures locales de ce poste, y compris les éventuelles relectures compatibles.</p><button type="button" class="button danger-outline" data-xt-replay-clear-blocked>EFFACER TOUTES LES RELECTURES LOCALES</button></section>`
-        : renderReplayArchiveV232(listXenoTrialsReplaysV232(storage)));
+        : renderReplayArchiveV232(records));
+    void this.checkReplaysV253(records);
+  }
+  async checkReplaysV253(records) {
+    const owner = this.getOwnerIdV233(), panel = this.el('exhibition-panel');
+    for (const record of records) {
+      const row = panel.querySelector(`[data-xt-replay-id="${record.id}"]`);
+      const current = () => this.active && this.selectionStep === 'exhibition'
+        && owner === this.getOwnerIdV233() && row?.isConnected && panel.contains(row);
+      if (!current()) return;
+      const button = row.querySelector('[data-xt-replay-play]');
+      const status = row.querySelector('[data-xt-replay-verification]');
+      const engine = 'Moteur ' + getXenoTrialsReplayEngineV253(record) + ' · ';
+      const report = await inspectXenoTrialsReplayV253(record,{current,progress:(done,total) => {
+        status.textContent = engine + 'Contrôle ' + Math.floor(100 * done / total) + ' %';
+      }});
+      if (!current()) return;
+      button.disabled = !report.valid;
+      status.textContent = engine + (report.valid ? 'Compatible · déroulement vérifié'
+        : 'Lecture bloquée · divergence à l’étape ' + report.position + ' sur ' + record.operations + '. Archive conservée.');
+      row.dataset.compatible = String(report.valid);
+    }
   }
   clearBlockedReplaysV237() {
     if (!this.active || !this.canCommit() || this.selectionStep !== 'exhibition' || this.isRunning() || this.state().pending) return false;
@@ -1312,7 +1385,11 @@ export class XenoTrialsUiV96 {
         <p>${escapeHtml(entry.briefing)}</p><button type="button" class="button primary" data-xt-practice="${entry.id}">${cleared.includes(entry.id) ? 'VALIDÉ · REJOUER' : 'LANCER L’ATELIER'}</button></article>`).join('');
       return;
     }
-    const entries = route ? route.chapters.map(chapter => displayXenoTrialsRouteEntryV231(chapter, currentLanguageV185())) : this.branchV119 === ARCHIVE_BRANCH_V191 ? ARBITER_PROGRAMS_V191 : this.branchV119 === 'operations' ? OPERATIONS : this.branchV119 === 'horde' ? HORDE_PROTOCOLS : this.branchV119 === 'campaign' ? CAMPAIGN : this.branchV119 === 'contracts' ? getXenoTrialsContractsV119(state.modesV119.contractCycle) : ['challenges', 'events'].includes(this.branchV119) ? CHALLENGES.filter(entry => Boolean(entry.eventV179) === (this.branchV119 === 'events')) : [];
+    const bioforge = this.branchV119 === 'operations' && Boolean(this.bioforgeOnlyV253);
+    this.el('bioforge-filter').hidden = this.branchV119 !== 'operations';
+    this.el('bioforge-filter').setAttribute('aria-pressed',String(bioforge));
+    this.el('bioforge-filter').textContent = bioforge ? 'TOUTES LES OPÉRATIONS' : 'BIOFORGE';
+    const entries = bioforge ? OPERATIONS.filter(entry => entry.escapeV252 || entry.referenceV253) : route ? route.chapters.map(chapter => displayXenoTrialsRouteEntryV231(chapter, currentLanguageV185())) : this.branchV119 === ARCHIVE_BRANCH_V191 ? ARBITER_PROGRAMS_V191 : this.branchV119 === 'operations' ? OPERATIONS : this.branchV119 === 'horde' ? HORDE_PROTOCOLS : this.branchV119 === 'campaign' ? CAMPAIGN : this.branchV119 === 'contracts' ? getXenoTrialsContractsV119(state.modesV119.contractCycle) : ['challenges', 'events'].includes(this.branchV119) ? CHALLENGES.filter(entry => Boolean(entry.eventV179) === (this.branchV119 === 'events')) : [];
     this.el('activity-count').textContent = this.branchV119 === ARCHIVE_BRANCH_V191 ? `40 DOSSIERS / 20 HORDES / 20 OPÉRATIONS · ${archiveAccess.notice}` : this.branchV119 === 'operations' ? `${entries.length} OPÉRATIONS / OBJECTIFS PHYSIQUES / DANGERS DE TERRAIN` : this.branchV119 === 'horde' ? `${entries.length} PROTOCOLES / CONTACTS SIMULTANÉS / SURVIE CONTINUE` : `${entries.length} DOSSIERS / ${this.branchV119 === 'events' ? 'DUELS SUCCESSIFS' : 'ÉVALUATION COMPARATIVE'}`;
     const page = getXenoTrialsProgramPageV186(entries, { page: this.programPageV186, kind: this.branchV119 === 'horde' ? this.el('program-filter').value : 'all' });
     this.programPageV186 = page.page;
@@ -1454,6 +1531,7 @@ export class XenoTrialsUiV96 {
         <details class="xt-specimen-dossier" data-profile="${dossier}" ${openDossiers.has(dossier) ? 'open' : ''}>
           <summary>Dossier de combat</summary>
           <div><strong>${escapeHtml(getXenoTrialsFighterSpecialLabelV147(f))}</strong>
+          ${getXenoReferenceActionsV253(art) ? `<button class="button" type="button" data-xt-compare="${escapeHtml(art.profileId)}">${currentLanguageV185() === 'en' ? 'Compare 16 poses' : 'Comparer les 16 poses'}</button>` : ''}
           ${profile ? `<p class="xt-help">${escapeHtml(profile.tactic)}</p>` : ''}
           ${signature ? `<small data-xt-signature="${signature.id}">${escapeHtml(signature.description.replace('La prise au sol complète reste à produire.', '').trim())}</small>` : ''}
           ${hasXenoTrialsGrappleV153(f) ? '<small>Saisie rapprochée sur Commando WY, Guardian et Cultiste Darwin Era. Maintenir GARDE pour se dégager. Contre les autres spécimens, le bond reste une attaque de contact.</small>' : ''}
@@ -1632,7 +1710,37 @@ export class XenoTrialsUiV96 {
     this.generation++; this.activeTournamentRunV233 = null; this.activeAdvancedV234 = null; this.activeAdvancedOwnerV234 = null; this.bindingCaptureV234 = null; this.el('advanced-hud').hidden = true; this.runtime = null; this.loading = false; this.lastStatus = null;
     this.lastResumedTickV186 = null; this.lastGamepadHintV186 = null;
   }
+  closeDeviceCheckV253() {
+    if (!this.stopDeviceCheckV253) return;
+    this.stopDeviceCheckV253(); this.stopDeviceCheckV253 = null;
+    this.el('device-start').setAttribute('aria-expanded','false');
+    this.el('device-start').textContent = 'Tester le tactile et la manette';
+  }
+  renderAccessV253(snapshot) {
+    this.closeDeviceCheckV253();
+    this.selectedSlotV253 = null;
+    this.el('touch-layout').value = this.accessV253.layout;
+    this.el('threat-style').value = this.accessV253.warnings;
+    this.el('calm').checked = this.accessV253.calm;
+    renderXenoTouchV253(this.root,snapshot.config,hasXenoTrialsFlightV251(snapshot.fighters[0]),
+      XENO_TRIALS_TOUCH_ZONES_V217,this.accessV253,controlLabel,Boolean(snapshot.replayV232));
+  }
+  changeAccessV253(patch) {
+    if (!this.active || this.el('controls').hidden || !this.runtime?.getState().paused) return;
+    const value = {...this.accessV253,...patch};
+    if (!this.runtime.setAccessV253(value)) return;
+    const receipt = saveXenoAccessV253(this.replayStorageV232(),value);
+    this.accessV253 = receipt.profile;
+    this.renderAccessV253(this.runtime.getState());
+    this.el('access-status').textContent = receipt.saved ? 'Réglages enregistrés sur cet appareil.'
+      : 'Stockage indisponible. Réglages appliqués à cette session.';
+  }
   setPauseCommands(show) {
+    this.closeDeviceCheckV253();
+    if (show && this.runtime) {
+      this.renderAccessV253(this.runtime.getState());
+      this.el('access-status').textContent = '';
+    }
     if (!show) this.bindingCaptureV234 = null;
     this.renderBindingsV234();
     this.renderPadBindingsV235();
@@ -1716,6 +1824,7 @@ export class XenoTrialsUiV96 {
     if (doc?.fullscreenElement === this.root) void doc.exitFullscreen().catch(() => {});
   }
   close() {
+    this.root.querySelector?.('.xt-inspection-v253')?.close?.();
     if (this.unsavedResult) this.finish(this.unsavedResult);
     this.closeRuntime(); this.active = false; this.unsavedResult = null; this.lastStatus = null;
     this.exitTabletFullscreen();
@@ -1841,11 +1950,13 @@ export class XenoTrialsUiV96 {
       getBindingsV234: () => this.bindingsV234, getPadBindingsV235: () => this.padBindingsV235, recordReplayV232: !advancedTrainingV234 && (tournamentRunV233 ? tournamentRunV233.run.session.record : this.exhibitionSelectionV232.record !== false),
       onReplayV232: record => {
         const receipt = appendXenoTrialsReplayV232(this.replayStorageV232(), record);
-        if (!receipt.saved && this.active) this.message(['archive-source', 'archive-invalid'].includes(receipt.issue)
+        if (!receipt.saved && this.active) this.message(receipt.issue === 'legacy-full'
+          ? 'Les quatre archives antérieures sont conservées. Libérez un emplacement dans les exhibitions pour enregistrer.'
+          : ['archive-source', 'archive-invalid'].includes(receipt.issue)
           ? 'Les anciennes relectures restent conservées. Gérez leur mémoire dans les exhibitions avant d’enregistrer une nouvelle partie.'
           : 'Archive non conservée : stockage local indisponible.');
       }, practiceV207, practiceSandboxV208, practiceRecordingV209, canvas: this.el('canvas'), config,
-      touchZonesV217: true, statusElement: null, htmlHud: true,
+      touchZonesV217: true, controlsRoot:this.el('touch-dock'), accessV253:this.accessV253, statusElement: null, htmlHud: true,
       audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, reducedMotion: this.getReducedMotion(),
       canActivateFinisher: () => this.active && generation === this.generation && this.canCommit()
         && !this.unsavedResult && !this.getProgress()?.pending,
@@ -2001,6 +2112,7 @@ export class XenoTrialsUiV96 {
     if (practice.state === 'complete') this.persistPracticeV207(practice);
   }
   updateMatch(snapshot) {
+    this.accessV253 ??= DEFAULT_XENO_ACCESS_V253;
     const relationPhase = snapshot.paused ? null : ['intro-player', 'intro-opponent'].includes(snapshot.presentation?.phase) ? 'intro'
       : snapshot.phase === 'match-over' && !isOutroPlaying(snapshot) ? ({ player: 'victory', opponent: 'defeat', draw: 'draw' }[snapshot.result?.winner]) : null;
     const freeRelationVerdict = Boolean(snapshot.config?.exhibitionV232
@@ -2061,6 +2173,16 @@ export class XenoTrialsUiV96 {
     this.el('audio-toggle').disabled = !audio?.supported || Boolean(this.unsavedResult);
     this.el('audio-toggle').setAttribute('aria-pressed', String(audio?.enabled ?? this.audioEnabledV189));
     this.el('audio-toggle').textContent = audio?.enabled === false ? 'ACTIVER LES SONS DE TRIALS' : 'COUPER LES SONS DE TRIALS';
+    const padReturn = this.el('pad-return');
+    if (!snapshot.paused) this.padLostV253 = false;
+    if (snapshot.paused && snapshot.gamepadV186?.disconnected) this.padLostV253 = true;
+    padReturn.hidden = !this.padLostV253;
+    if (!padReturn.hidden) {
+      const hint = !snapshot.gamepadV186?.connected ? 'Manette déconnectée. Rebranchez-la ou reprenez au clavier ou au tactile.'
+        : snapshot.gamepadV186.needsNeutral ? 'Manette retrouvée. Relâchez tous les boutons et recentrez les sticks.'
+          : 'Manette prête. Appuyez sur Start pour reprendre.';
+      if (padReturn.textContent !== hint) padReturn.textContent = hint;
+    }
     const deviceHint = snapshot.gamepadV186?.connected ? snapshot.gamepadV186.needsNeutral
       ? 'MANETTE CONNECTÉE · Relâchez les commandes pour reprendre.' : 'MANETTE CONNECTÉE' : 'CLAVIER / TACTILE';
     if (deviceHint !== this.lastGamepadHintV186) {
@@ -2117,6 +2239,12 @@ export class XenoTrialsUiV96 {
       const cargoLabel = cargoInterlock ? cargoInterlock.armed ? `RAMPE ARMÉE · ${cargoInterlock.armed}` : 'RAMPES HORS TENSION' : '';
       this.el('operation-hazard').textContent = hazardLabel || isolationLabel || cargoLabel;
       this.el('operation-hazard').setAttribute('data-active', String(hazard?.phase === 'active'));
+      const task = operation.instruction.replace(/^(.*) · NEUTRALISEZ LES CONTACTS DE LA VAGUE (\d+)$/, 'Vague $2 · Éliminez les contacts')
+        .replace('MAINTENEZ INTERAGIR','Maintenez Action').replace('FENÊTRE VERTE','Ouvert').replace('FENÊTRE FERMÉE','Fermé');
+      const danger = hazardLabel ? (hazard.phase === 'warning' ? '⚠ ' : 'Danger · ') + hazard.label : '';
+      const condition = Number.isFinite(operation.integrity) ? ' · ' + Math.ceil(operation.integrity) + '%' : '';
+      operationInstruction.setAttribute('data-short',danger || task + this.el('operation-work-value').textContent + condition);
+      operationInstruction.setAttribute('data-danger',String(Boolean(danger)));
     }
     if (!horde || snapshot.phase === 'match-over')
       this.el('retry-checkpoint').hidden = this.el('retry-checkpoint-overlay').hidden = true;
@@ -2152,7 +2280,7 @@ export class XenoTrialsUiV96 {
       if (key) key.textContent = localKeysV232 ? local : regular;
     }
     const flyingControlsV251 = hasXenoTrialsFlightV251(snapshot.fighters[0]);
-    const touchModeV233 = exhibition?.format === 'tag' ? 'tag' : 'duel';
+    const touchModeV233 = snapshot.replayV232 ? 'replay' : exhibition?.format === 'tag' ? 'tag' : 'duel';
     if (this.touchModeV233 !== touchModeV233 || this.touchFlightV251 !== flyingControlsV251) {
       const wasFlying = this.touchFlightV251;
       this.touchModeV233 = touchModeV233;
@@ -2160,9 +2288,7 @@ export class XenoTrialsUiV96 {
       if (flyingControlsV251 || wasFlying) this.el('canvas')?.setAttribute('aria-label', flyingControlsV251
         ? 'Xeno Trials : vol. Commande Saut pour monter, Garde pour descendre ; relâchez pour stabiliser.'
         : 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');
-      const map = this.root.querySelector('.xt-touch-map');
-      if (map) map.innerHTML = getXenoTrialsTouchZonesV233(snapshot.config, XENO_TRIALS_TOUCH_ZONES_V217)
-        .map(action => `<span>${flyingControlsV251 && action === 'jump' ? 'Monter' : flyingControlsV251 && action === 'guard' ? 'Descendre' : controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');
+      this.renderAccessV253(snapshot);
     }
     const labelKeysV234 = this.bindingsV234 || getXenoTrialsDefaultBindingsV234();
     for (const [action, code] of Object.entries(labelKeysV234.player)) {
@@ -2211,18 +2337,38 @@ export class XenoTrialsUiV96 {
     }
     const hudFighters = coop ? snapshot.fighters.slice(0, 2) : horde ? snapshot.fighters.slice(0, 1) : snapshot.fighters.slice(0, 2);
     this.root.setAttribute('data-xt-mode', horde ? 'horde' : 'duel');
+    const referenceOps = /^xto25[23]-bioforge-/.test(operation?.id);
+    this.el('combat-hud').setAttribute('data-reference-op', String(referenceOps));
     this.el('combat-hud').setAttribute('data-horde', String(Boolean(horde)));
     this.el('combat-hud').setAttribute('data-coop', String(Boolean(coop)));
     const sideLabel = this.el('opponent-vitals').querySelector?.('.xt-side'); if (sideLabel) sideLabel.textContent = coop ? 'PARTENAIRE' : 'ADVERSAIRE';
     this.el('opponent-vitals').hidden = Boolean(horde) && !coop;
     this.el('horde-hud').hidden = !horde;
-    this.el('boss-hud').hidden = !horde?.boss;
+    this.el('boss-hud').hidden = !horde?.boss || referenceOps && horde.boss.phase === 'pending';
     if (horde?.boss) {
       this.el('boss-name').textContent = FIGHTERS.find(fighter => fighter.id === horde.boss.fighterId)?.label || 'Contact majeur';
-      this.el('boss-phase').textContent = horde.bossPhase;
+      this.el('boss-phase').textContent = snapshot.threatV253?.stage
+        ? `Phase ${snapshot.threatV253.stage}/3 · ${snapshot.threatV253.phaseName}` : horde.bossPhase;
       this.el('boss-hp').max = horde.boss.maxHp;
       this.el('boss-hp').value = horde.boss.hp;
       this.el('boss-hp-value').textContent = `${Math.ceil(horde.boss.hp)} / ${horde.boss.maxHp} PV`;
+    }
+    const threat = snapshot.threatV253, warning = this.el('threat');
+    warning.hidden = this.accessV253.warnings === 'off' || (!referenceOps &&
+      !snapshot.fighters.some(f => f.side === 'opponent' && XENO_TRIALS_REFERENCE_LOANS_V252.includes(f.id)));
+    if (!warning.hidden) {
+      const state = threat?.state || 'quiet';
+      warning.setAttribute('data-state',state);
+      const heading = { warning:'!', startup:'!', strike:'Impact', recovery:'Riposte', approach:'' }[state];
+      const advice = flyingControlsV251 && ['warning','startup','strike'].includes(state) ? 'Reculez ou montez' : threat?.counter;
+      const caption = threat ? [heading,threat.where,threat.label,advice].filter(Boolean).join(' · ') : '';
+      const compactAdvice = { 'Reculez ou utilisez l’anti-air':'Anti-air ou recul', 'Bloquez ou reculez':'Garde ou recul',
+        'Reculez ou bloquez':'Garde ou recul', 'Bloquez puis ripostez':'Garde puis riposte', 'Gardez vos distances':'À distance' };
+      const short = threat ? [threat.where === 'Gauche' ? '←' : '→',threat.label === 'Attaque spéciale' ? 'Spéciale' : threat.label,
+        compactAdvice[advice] || advice].filter(Boolean).join(' · ') : '';
+      warning.setAttribute('data-short',short);
+      if (this.el('threat-caption').textContent !== caption) this.el('threat-caption').textContent = caption;
+      this.el('threat-clock').textContent = threat?.ticks > 0 ? (Math.ceil(threat.ticks / 12) / 10).toFixed(1).replace('.',',') + ' s' : '';
     }
     if (horde) {
       this.el('horde-alive').textContent = String(horde.alive);

@@ -34,3 +34,17 @@
 - [x] T112 Trois piqués aériens distincts : anticipation, contact, garde et récupération vulnérable, coûts et horloges propres ; sauvegardes V251 admises.
 - [x] T113 Évasion BIOFORGE dans Trials > Opérations : trois vagues, terminaux physiques, finales King Red / Queen quatre ailes, prêt des 22 sujets limité à ces parcours, reprise et prime unique.
 - [x] T114 Équilibrage des 22 sujets sur 264 manches avant et après : puissance/vitesse/portée retouchées pour 14 profils, PV maximums, prix et géométries conservés. Bilan : `docs/forge/xeno-trials/reference-production-v252.json`.
+
+## Variantes de référence en combat et opérations BIOFORGE V253
+
+- [x] T115 Relier 22 planches de combat aux attaques, parades, blessures et chutes. Les 264 poses complètent les 88 poses de déplacement. Les volants descendent au lieu de bloquer en duel.
+- [x] T116 Ajouter la comparaison synchronisée des 16 poses à la silhouette au repos, le zoom et les pixels natifs. Inventaire des repères anatomiques, empreintes et parties extrapolées dans `docs/forge/xeno-trials/reference-actions-v253.json`. Fidélité aux originaux non certifiée.
+- [x] T117 Distinguer les trois phases du King Red et de la Queen à quatre ailes. Conserver l’attaque annoncée, le délai de réaction et la fenêtre de riposte à la reprise.
+- [x] T118 Animer les contournements serpentins, charges quadrupèdes, relais des robots et piqués. Ajouter 44 techniques de contact et permettre l’entraînement des 22 modèles, y compris les trois volants.
+- [x] T119 Proposer deux itinéraires de sabotage, deux sauvetages de capsule et deux extractions chronométrées. Vérifier les objectifs physiques, la reprise et la prime unique.
+- [x] T120 Vérifier les enregistrements avant lecture et conserver les anciens duels divergents dans les archives. Tester trois vols V251 et une lecture compatible V252.
+- [x] T121 Gérer deux doigts et la manette simultanément. Vérifier la déconnexion et le retour au neutre sous Chromium avec entrées simulées. Ajouter un diagnostic local accessible en pause.
+- [x] T122 Proposer trois dispositions, la permutation des touches, les alertes contrastées et les effets réduits. Contrôler 21 vues sur sept formats.
+- [x] T123 Charger les images à la vague, préserver les chutes et les ressources des duels hors ligne, comparer le premier groupe à froid à la V252.
+- [x] T124 Relier six bruitages aux familles et au piqué dans Trials. Dans le laboratoire, déclencher un signal par amorce d’attaque sur le canal des effets. Mesures, conditions et procédure de vérification dans `docs/forge/xeno-trials/reference-field-tests-v253.json`.
+- [ ] T125 Reproduire T121 et T122 sur téléphone et manette physiques. Aucun matériel de ce type n’était accessible dans l’environnement de validation.

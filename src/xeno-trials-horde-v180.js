@@ -3,6 +3,7 @@ import { XENO_TRIALS_BOSS_STAGES_V179 } from './xeno-trials-boss-stages-v179.js'
 import { createXenoTrialsBossProtocolsV186, getXenoTrialsHordeSlotV186 } from './xeno-trials-horde-bosses-v186.js';
 import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
+import { getXenoTrialsReferencePatrolV253 } from './xeno-trials-reference-routes-v253.js';
 import { getXenoTrialsReferenceEscapeProtocolV252 } from './xeno-trials-reference-escape-v252.js';
 
 /** Original simulation tuning, not canonical biology or animation evidence.
@@ -57,7 +58,7 @@ export const XENO_TRIALS_HORDE_BOARD_V213 = Object.freeze([
 ]);
 
 export function getXenoTrialsHordeProtocolV180(id) {
-  return getXenoTrialsReferenceEscapeProtocolV252(id) || getXenoTrialsHordeMinigameV213(id)
+  return getXenoTrialsReferenceEscapeProtocolV252(id) || getXenoTrialsReferencePatrolV253(id) || getXenoTrialsHordeMinigameV213(id)
     || XENO_TRIALS_HORDE_PROTOCOLS_V186.find(protocol => protocol.id === id) || getArbiterHordeProtocolV191(id);
 }
 

@@ -1,6 +1,7 @@
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { validXenoTrialsFlightSnapshotV252, confineXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { XENO_TRIALS_AIR_DIVE_V252, validXenoTrialsAirActionV252 } from './xeno-trials-air-combat-v252.js';
+import { validXenoRoyalIntentV253 } from './xeno-trials-reference-tactics-v253.js';
 import { getXenoTrialsHordeProtocolV180, XENO_TRIALS_HORDE_LIMITS_V180 as LIMITS } from './xeno-trials-horde-v180.js';
 import { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 import { getXenoTrialsAttackV147, getXenoTrialsSignatureV147, getXenoTrialsSpecialStyleV147 } from './xeno-trials-signatures-v147.js';
@@ -230,7 +231,7 @@ function admitSnapshot(snapshot, ticket) {
       || !number(fighter.hp, .00000001, index ? slot?.hp || 0 : definition.hp)
       || !number(fighter.stamina, 0, definition.stamina) || !number(fighter.x, ARENA.left, ARENA.right)
       || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !validXenoTrialsFlightSnapshotV252(fighter, ARENA)
-      || !number(fighter.stun, 0, 5)
+      || !number(fighter.stun, 0, 5) || !validXenoRoyalIntentV253(raw, fighter)
       || !number(fighter.specialCooldown, 0, 60) || !number(fighter.hitFlash, 0, 1)
       || typeof fighter.guard !== 'boolean' || !controls(fighter.previousInput) || !controls(fighter.rearmControls)
       || !validXenoTrialsMovesetV207(fighter, raw) || raw.phase !== 'active' && xenoTrialsMovePoseV207(fighter)

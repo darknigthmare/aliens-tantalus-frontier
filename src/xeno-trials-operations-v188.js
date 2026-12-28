@@ -1,6 +1,7 @@
 import {XENO_TRIALS_BOSS_STAGES_V179 as STAGES} from './xeno-trials-boss-stages-v179.js';
 import {getXenoTrialsBodyBoundsV105,XENO_TRIALS_ARENA_V105} from './xeno-trials-geometry-v105.js';
 import {hasXenoTrialsFlightV251,getXenoTrialsFlightLimitsV251} from './xeno-trials-flight-v251.js';
+import {XENO_TRIALS_REFERENCE_ROUTES_V253,getXenoTrialsReferenceRouteV253} from './xeno-trials-reference-routes-v253.js';
 import {XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,getXenoTrialsReferenceEscapeOperationV252,
  isXenoTrialsReferenceObjectiveReadyV252} from './xeno-trials-reference-escape-v252.js';
 import {getArbiterOperationV191} from './xeno-arbiter-protocols-v191.js';
@@ -136,10 +137,11 @@ export const XENO_TRIALS_DECOMPRESSION_OPERATION_V224=freeze({
  ],canonExact:false,canonStatus:'original-tantalus-simulation',revision:224
 });
 export const XENO_TRIALS_OPERATION_BOARD_V212=Object.freeze([...XENO_TRIALS_ISOLATION_OPERATIONS_V212,...XENO_TRIALS_OPERATIONS_V188]);
-export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([...XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,XENO_TRIALS_RELAY_OPERATION_V218,XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,
+export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([XENO_TRIALS_RELAY_OPERATION_V218,...XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,
+ XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,
  XENO_TRIALS_GANTRY_OPERATION_V222,XENO_TRIALS_GROUNDING_OPERATION_V223,XENO_TRIALS_DECOMPRESSION_OPERATION_V224,
- XENO_TRIALS_ARCHIVE_OPERATION_V225,XENO_TRIALS_DEFLECTOR_OPERATION_V226,XENO_TRIALS_CARGO_OPERATION_V213,...XENO_TRIALS_OPERATION_BOARD_V212]);
-export const getXenoTrialsOperationV188=id=>getXenoTrialsReferenceEscapeOperationV252(id)|| (id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226
+ XENO_TRIALS_ARCHIVE_OPERATION_V225,XENO_TRIALS_DEFLECTOR_OPERATION_V226,XENO_TRIALS_CARGO_OPERATION_V213,...XENO_TRIALS_REFERENCE_ROUTES_V253,...XENO_TRIALS_OPERATION_BOARD_V212]);
+export const getXenoTrialsOperationV188=id=>getXenoTrialsReferenceRouteV253(id)||getXenoTrialsReferenceEscapeOperationV252(id)|| (id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226
  :id===XENO_TRIALS_ARCHIVE_OPERATION_V225.id ? XENO_TRIALS_ARCHIVE_OPERATION_V225
  :id===XENO_TRIALS_DECOMPRESSION_OPERATION_V224.id ? XENO_TRIALS_DECOMPRESSION_OPERATION_V224
  :id===XENO_TRIALS_GROUNDING_OPERATION_V223.id ? XENO_TRIALS_GROUNDING_OPERATION_V223
@@ -232,8 +234,8 @@ function escortPosition(entry,ticks){
  return leg?leg.fromX+(leg.toX-leg.fromX)*(ticks-leg.startTick)/(leg.endTick-leg.startTick):entry.cargoEndX;
 }
 export function getXenoTrialsGantryConvoyV222(match){
- const state=match?.operationV188,entry=XENO_TRIALS_GANTRY_OPERATION_V222;
- if(state?.operationId!==entry.id)return null;
+ const state=match?.operationV188,entry=getXenoTrialsOperationV188(state?.operationId);
+ if(!entry?.gantryRouteV222)return null;
  const ticks=state.cargoTravelTicks,stationIndex=gantryLeg(entry,ticks)?.stationIndex??null;
  // The portcullis is driven by the departure rail after its terminal has
  // authorized it. Both ends of the motion derive from the saved work cursor.
@@ -612,6 +614,7 @@ export function getXenoTrialsOperationViewV188(match){
  return{id:entry.id,title:entry.title,kind:entry.kind,status:state.status,phase:state.status==='active'?(state.carrying>=0?'carrying':'objective'):state.status,
   ...(entry.isolationV212?{isolationV212:true}:{}),
   ...(entry.relayPressureV218?{relayPressureV218:true}:{}),
+  ...(entry.referenceV253?{referenceV253:true}:{}),
   ...(entry.escapeV252?{escapeV252:{wave:match.hordeV180?.wave,wavesCleared:match.hordeV180?.wavesCleared,
    remaining:match.hordeV180?.totalRemaining,phase:match.hordeV180?.phase}}:{}),
   ...(relief?{reliefV220:relief}:{}),

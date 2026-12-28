@@ -35,7 +35,9 @@ registerCatalogPairsV188(CORE_WEAPON_SHEETS_V188.map(({ fr, en }) => [fr, en]));
 
 const importWalkV107 = id => {
   const art = getEnemyStaticPoseV96(id), walk = getEnemyImportAnimationV107(art), attack = getEnemyImportAttackV109(art);
-  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk || getXenoReferenceAnimationV252(art);
+  const adapted = getXenoReferenceAnimationV252(art);
+  if (adapted) return { ...adapted, label: adapted.label + ' · 12 poses de combat et de chute' };
+  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk;
 };
 
 const VALID_CATALOGS = new Set(CATALOG_TREE_V62.map((root) => root.catalog));

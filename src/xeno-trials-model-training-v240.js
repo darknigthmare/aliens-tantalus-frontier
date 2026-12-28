@@ -2,11 +2,12 @@ import { XENO_TRIALS_FIGHTERS_V96, getXenoTrialsFighterV96 } from './xeno-trials
 import { getXenoTrialsAlternateSignatureV208 } from './xeno-trials-signature-kit-v208.js';
 import { getXenoTrialsAttackV147 } from './xeno-trials-signatures-v147.js';
 import { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
+import { getXenoTrialsAirCombatV252, XENO_TRIALS_AIR_DIVE_V252 } from './xeno-trials-air-combat-v252.js';
 import { getXenoTrialsBodyGapV105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsExhibitionCatalogV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { buildExhibitionConfigV233 } from './xeno-trials-exhibition-ui-v233.js';
 import { getXenoTrialsAdvancedTrainingSelectionV235, getXenoTrialsAdvancedTrainingConfigV235,
-  createXenoTrialsAdvancedTrainingObserverV235 } from './xeno-trials-advanced-training-v235.js';
+  createXenoTrialsAdvancedTrainingObserverV235, isXenoTrialsTrainingMirrorV235 } from './xeno-trials-advanced-training-v235.js';
 
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -34,7 +35,7 @@ function signatureFor(definition) {
     && entry.spec.contactBandV207 !== 'anti-air') || signatures.find(entry => entry.spec.detonationV210) || null;
 }
 
-/** A capability projection, not 202 authored or completed courses. The chosen
+/** A capability projection, independent of course completion. The chosen
  * signature is admitted by the native exact fighter/profile pair. Generic low
  * and anti-air fallback attacks never count as anatomical capability evidence. */
 export function getXenoTrialsModelCurriculumV240(value) {
@@ -43,6 +44,7 @@ export function getXenoTrialsModelCurriculumV240(value) {
   const signature = signatureFor(definition);
   if (!signature) return null;
   const sacrificial = signature.spec.detonationV210 === true;
+  const air = getXenoTrialsAirCombatV252(definition);
   const contact = { id: 'light-contact', title: 'Mesurer l’approche',
     objective: 'Approcher depuis le point de départ et toucher avec une légère native.', kind: 'light', input: 'light' };
   const signatureExercise = { id: 'model-signature', title: signature.label,
@@ -52,13 +54,16 @@ export function getXenoTrialsModelCurriculumV240(value) {
   const defense = { id: 'parry-punish', title: 'Défendre et répondre',
     objective: 'Parer la lourde du miroir, relâcher puis toucher en légère pendant son ouverture native.',
     observerId: 'parry-punish' };
-  const neutral = { id: 'neutral-return', title: 'Récupérer les appuis',
+  const neutral = { id: 'neutral-return', title: air ? 'Stabiliser le vol' : 'Récupérer les appuis',
     objective: 'Relâcher toutes les commandes et rester au neutre après la récupération.' };
-  const exercises = sacrificial ? [contact, defense, signatureExercise] : [contact, signatureExercise, defense, neutral];
+  const technique = air ? { id:'flight-dive',title:air.label,kind:XENO_TRIALS_AIR_DIVE_V252,input:'special',
+    objective:'Après la recharge, touchez le miroir en piqué avec la spéciale.' } : defense;
+  const exercises = sacrificial ? [contact, defense, signatureExercise] : [contact, signatureExercise, technique, neutral];
   return freeze({ id: XENO_TRIALS_MODEL_TRAINING_ID_V240, modelId: definition.id, profileId: definition.profileId,
     label: definition.label, family: definition.family, sacrificial, signatureId: signature.id,
     title: `Maîtrise du modèle · ${definition.label}`, timeoutTicks: 14400,
-    briefing: `Le miroir conserve les capacités et les ressources ordinaires de ${definition.label}. Approchez par vos déplacements, pratiquez sa propre signature et répondez à une lourde réelle.${sacrificial
+    briefing: air ? `Approchez du miroir en vol. Touchez en légère, en signature et en piqué avec ${definition.label}. Relâchez pour stabiliser le vol.` :
+      `Le miroir conserve les capacités et les ressources ordinaires de ${definition.label}. Approchez par vos déplacements, pratiquez sa propre signature et répondez à une lourde réelle.${sacrificial
       ? ' La signature finale consomme réellement le modèle, même sur un raté. La réussite de cet exercice ne change pas le résultat du combat.'
       : ' Relâchez entre les exercices puis retrouvez le neutre après la récupération.'}`,
     exercises, objectives: exercises.map(entry => entry.objective), credits: 0, xp: 0, canonExact: false,
@@ -109,7 +114,7 @@ export function getXenoTrialsModelTrainingSelectionV240(state, supplied = {}) {
     player0: selected.value, opponent0: selected.value, assists: false, clash: 'off', roundsToWin: 1,
     roundSeconds: 180, seed: 240, record: false, stageId: 'containment-deck', difficulty: 'easy' };
   if (!buildExhibitionConfigV233(selection, state)) return answer('invalid-owned-selection');
-  if (!getXenoTrialsAdvancedTrainingSelectionV235('parry-punish', state, selection).available)
+  if (!curriculum.exercises.some(e=>e.id==='flight-dive') && !getXenoTrialsAdvancedTrainingSelectionV235('parry-punish', state, selection).available)
     return answer('native-parry-punish-required');
   return answer(null, selection, curriculum);
 }
@@ -132,10 +137,11 @@ export function getXenoTrialsAdvancedTrainingConfigV240(id, state, supplied = {}
 export function createXenoTrialsModelTrainingObserverV240(match, { coach = true, isCurrentOwner = () => true } = {}) {
   const player = actor(match, 'player'), other = actor(match, 'opponent');
   const curriculum = getXenoTrialsModelCurriculumV240(player?.id);
-  // Reuse V235's strict ordinary exhibition admission, including HP, resources,
-  // mirror, forbidden practice/operation fields and genuine parry capability.
-  if (!curriculum || !player || !other || player.variant !== other.variant
-    || !createXenoTrialsAdvancedTrainingObserverV235('parry-punish', match, { coach: false })) return null;
+  // Flyers use the same strict ordinary exhibition admission, without a
+  // ground-parry requirement that a permanently airborne body cannot meet.
+  const flying = curriculum?.exercises.some(e=>e.id==='flight-dive');
+  if (!curriculum || !isXenoTrialsTrainingMirrorV235(match)
+    || !flying && !createXenoTrialsAdvancedTrainingObserverV235('parry-punish', match, { coach: false })) return null;
   const modelId = player.id, profileId = curriculum.profileId, variant = player.variant ?? null;
   const marker = getModelTrainingMarkerV240(modelId, variant);
   const teaching = coach && match.config.exhibitionV232.controls !== 'local';
@@ -192,7 +198,8 @@ export function createXenoTrialsModelTrainingObserverV240(match, { coach = true,
       if (witness.view().state === 'retry') fail(witness.view().retryCue);
       else if (witness.view().state === 'complete') advance();
     } else if (exercise.id === 'neutral-return') {
-      const neutral = released(input) && !player.attack && !player.guard && player.stun <= 0 && player.y === 0
+      const neutral = released(input) && !player.attack && !player.guard && player.stun <= 0
+        && (flying ? player.y > 0 && player.vy === 0 : player.y === 0)
         && !player.movesetV207?.evade && !match.grappleV153;
       neutralTicks = neutral ? neutralTicks + tick - beforeTick : 0;
       if (neutralTicks >= 24) advance();
@@ -212,7 +219,8 @@ export function createXenoTrialsModelTrainingObserverV240(match, { coach = true,
           && row.kind === exercise.kind && row.signatureIdV208 === exercise.signatureId);
       if (hit && cleanMelee(match) && (ordinaryContact || detonation)) advance();
       else if (candidate && !attack && state === 'active') {
-        fail(exercise.id === 'light-contact' ? 'Légère sans contact : rapprochez le modèle puis recommencez.'
+        fail(exercise.id === 'flight-dive' ? 'Piqué manqué. Alignez-vous sur le miroir et recommencez.'
+          : exercise.id === 'light-contact' ? 'Légère sans contact : rapprochez le modèle puis recommencez.'
           : 'Signature sans contact : respectez son allonge et recommencez après récupération.');
       }
     }
@@ -232,6 +240,7 @@ export function createXenoTrialsModelTrainingObserverV240(match, { coach = true,
     const gap = Math.max(0, getXenoTrialsBodyGapV105(player, other, player.facing));
     const cue = releaseRequired ? 'RELÂCHEZ LES COMMANDES' : exercise?.observerId ? defenseView?.cue || 'ATTENDEZ LA LOURDE DU MIROIR'
       : exercise?.id === 'neutral-return' ? 'RELÂCHEZ ET ATTENDEZ LA FIN DE RÉCUPÉRATION'
+        : exercise?.id === 'flight-dive' ? player.specialCooldown > 0 ? 'ATTENDEZ LA RECHARGE DU PIQUÉ' : 'PIQUÉ · SPÉCIALE'
         : spec && gap > spec.reach * getXenoTrialsFighterV96(modelId).reach ? 'APPROCHEZ PAR VOS DÉPLACEMENTS'
           : exercise?.id === 'model-signature' ? `${exercise.title.toLocaleUpperCase('fr')} · SIGNATURE ${exercise.kind === 'signature-2' ? '2' : '3'}` : 'CONTACT · FRAPPE LÉGÈRE';
     return freeze({ id: XENO_TRIALS_MODEL_TRAINING_ID_V240, title: curriculum.title, briefing: curriculum.briefing,
