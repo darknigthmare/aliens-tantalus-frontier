@@ -3,6 +3,7 @@ import { XENO_TRIALS_BOSS_STAGES_V179 } from './xeno-trials-boss-stages-v179.js'
 import { createXenoTrialsBossProtocolsV186, getXenoTrialsHordeSlotV186 } from './xeno-trials-horde-bosses-v186.js';
 import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
+import { getXenoTrialsReferenceEscapeProtocolV252 } from './xeno-trials-reference-escape-v252.js';
 
 /** Original simulation tuning, not canonical biology or animation evidence.
  * The director shares the native fighter, attacks and CPU with ordinary duels.
@@ -56,7 +57,7 @@ export const XENO_TRIALS_HORDE_BOARD_V213 = Object.freeze([
 ]);
 
 export function getXenoTrialsHordeProtocolV180(id) {
-  return getXenoTrialsHordeMinigameV213(id)
+  return getXenoTrialsReferenceEscapeProtocolV252(id) || getXenoTrialsHordeMinigameV213(id)
     || XENO_TRIALS_HORDE_PROTOCOLS_V186.find(protocol => protocol.id === id) || getArbiterHordeProtocolV191(id);
 }
 
@@ -90,6 +91,11 @@ export function advanceXenoTrialsHordeDirectorV180(match, spawn, notify = () => 
   const owners = new Set(living.map(fighter => fighter.instanceIdV180));
   match.projectiles = match.projectiles.filter(projectile => projectile.owner === 'player' || owners.has(projectile.ownerInstanceV180));
   if (state.phase === 'intermission') {
+    // The next encounter opens only after the actual physical terminal charge.
+    if (protocol.escapeV252 && !match.operationV188?.completed?.[state.wave - 1]) {
+      state.alive = 0; state.remaining = 0;
+      state.nextWaveTick = Math.max(state.nextWaveTick, match.tick + 1); return false;
+    }
     if (match.tick < state.nextWaveTick) { state.alive = 0; state.remaining = 0; return false; }
     state.wave++; state.waveSpawned = 0; state.waveKills = 0; state.phase = 'active'; state.nextSpawnTick = match.tick;
   }

@@ -1,0 +1,2700 @@
+{
+  "producerCommit": "a2b3e25541a5a9af57d04689c4d8eede71288b43",
+  "fixture": "Exact committedV251 engine, native movement from spawn to the old left boundary, followed by a native special. No actor, resource, action clock or result was injected.",
+  "fixtures": [
+    {
+      "id": "reference-v195-xeno-flying-azure",
+      "ticket": {
+        "playerId": "reference-v195-xeno-flying-azure",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "containment",
+        "stageId": "containment-deck",
+        "difficulty": "easy",
+        "roundsToWin": 2,
+        "roundSeconds": 99,
+        "activityV119": {
+          "branch": "on-demand",
+          "id": "on-demand",
+          "rules": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          }
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "limits": {
+        "minimumX": -713.8009733753221,
+        "maximumX": 1713.800973375322,
+        "minimumAltitude": 24,
+        "maximumAltitude": 312.57142857142856,
+        "cruiseAltitude": 44,
+        "verticalSpeed": 170
+      },
+      "checkpoint": {
+        "schema": 197,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "tick": 513,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-xeno-flying-azure",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "containment",
+            "stageId": "containment-deck",
+            "difficulty": "easy",
+            "roundsToWin": 2,
+            "roundSeconds": 99,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "activityV119": {
+              "branch": "on-demand",
+              "id": "on-demand",
+              "rules": {
+                "noSpecial": false,
+                "specialLockSeconds": 0,
+                "initialHp": null,
+                "goal": "eliminate",
+                "timeLimitSeconds": null
+              }
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 1327668487,
+          "accumulator": 0,
+          "tick": 513,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 94.7249999999966,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-xeno-flying-azure",
+              "variant": null,
+              "x": -713.8009733753221,
+              "y": 312.57142857142856,
+              "vy": 0,
+              "facing": 1,
+              "hp": 220,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": 1,
+                "id": 1
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -571.1250000000005,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 180,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 2,
+              "tick": 513,
+              "type": "attack",
+              "side": "player",
+              "kind": "special"
+            }
+          ],
+          "serial": 2,
+          "ai": {
+            "schema": 119,
+            "state": "APPROACH",
+            "stateTime": 4.266666666666668,
+            "decisionIn": 0.27833333333333327,
+            "input": {
+              "left": true,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": {
+              "gap": 56.576802656143286,
+              "direction": -1,
+              "overlap": false,
+              "lane": false,
+              "attack": null,
+              "projectileThreat": false,
+              "targetAirborne": true,
+              "frontOffset": 73.20748735244513,
+              "detonationVerticalGap": 310.5971386762926,
+              "heightRatio": 2.8576783037052915,
+              "selfHeight": 64.78785834738615,
+              "roomBehind": 2356.375,
+              "own": {
+                "id": "runner",
+                "profileId": "castes-film_runner_alien3_1992",
+                "label": "Runner",
+                "role": "agile",
+                "hp": 180,
+                "speed": 295,
+                "power": 0.9,
+                "reach": 0.9,
+                "special": "pounce",
+                "stamina": 100,
+                "jump": 620,
+                "width": 66,
+                "height": 92,
+                "artStatus": "dedicated-static-pose",
+                "canonExact": false,
+                "family": "xenomorph",
+                "variants": []
+              },
+              "targetHp": 220,
+              "ownHp": 180,
+              "ownStamina": 100,
+              "grounded": true,
+              "targetRecovering": false,
+              "tick": 508
+            },
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 14,
+            "stateVisits": {
+              "OBSERVE": 1,
+              "APPROACH": 1
+            }
+          }
+        }
+      },
+      "replay": {
+        "format": "atf-xeno-trials-match-replay",
+        "version": 232,
+        "sourceHash": "5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7",
+        "id": "xtr232-22dc50321724038255890145",
+        "config": {
+          "playerId": "reference-v195-xeno-flying-azure",
+          "opponentId": "runner",
+          "playerVariant": null,
+          "opponentVariant": null,
+          "factionId": "hive",
+          "stageId": "containment-deck",
+          "difficulty": "normal",
+          "roundsToWin": 2,
+          "roundSeconds": 90,
+          "seed": 252,
+          "rulesV119": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          },
+          "exhibitionV232": {
+            "mode": "duel",
+            "assists": false,
+            "controls": "local",
+            "playerTeam": [
+              {
+                "id": "reference-v195-xeno-flying-azure",
+                "variant": null
+              }
+            ],
+            "opponentTeam": [
+              {
+                "id": "runner",
+                "variant": null
+              }
+            ]
+          },
+          "introSeconds": 0,
+          "holdRoundTransition": false,
+          "matchId": "trial-252"
+        },
+        "runs": [
+          [
+            900,
+            0.008333333333333333,
+            5,
+            0
+          ]
+        ],
+        "checks": [
+          [
+            240,
+            "b6743331964f133c74e0c21a053daf6991287daa87d314496cb42c760bbd3b38"
+          ],
+          [
+            480,
+            "c5e56c5e656278d14e558a489c298339dce9480fe2299e812fc47e6103cac533"
+          ],
+          [
+            720,
+            "b4775e671d1d92913b7b83782607e2bdeed9c63f98cbd3e1eeb54f08e6f85b72"
+          ],
+          [
+            900,
+            "ebba69e276297a0381b40fe4a503d16e07f0bf273147fc9fbf5e7c54612dbad2"
+          ]
+        ],
+        "operations": 900,
+        "durationSeconds": 7.5000000000001625,
+        "ticks": 900,
+        "complete": false,
+        "finalHash": "ebba69e276297a0381b40fe4a503d16e07f0bf273147fc9fbf5e7c54612dbad2"
+      },
+      "hordeTicket": {
+        "playerId": "reference-v195-xeno-flying-azure",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "hive",
+        "stageId": "xt179-ship-habitation",
+        "difficulty": "easy",
+        "roundsToWin": 1,
+        "roundSeconds": 240,
+        "hordeV180": {
+          "protocolId": "xth180-incoming-1"
+        },
+        "activityV119": {
+          "branch": "horde",
+          "id": "xth180-incoming-1"
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "hordeCheckpoint": {
+        "schema": 186,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "protocolId": "xth180-incoming-1",
+        "tick": 608,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-xeno-flying-azure",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "hive",
+            "stageId": "xt179-ship-habitation",
+            "difficulty": "easy",
+            "roundsToWin": 1,
+            "roundSeconds": 240,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "hordeV180": {
+              "protocolId": "xth180-incoming-1"
+            },
+            "activityV119": {
+              "branch": "horde",
+              "id": "xth180-incoming-1"
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 483037828,
+          "accumulator": 0,
+          "tick": 608,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 234.93333333333794,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-xeno-flying-azure",
+              "variant": null,
+              "x": -713.8009733753221,
+              "y": 312.57142857142856,
+              "vy": 0,
+              "facing": 1,
+              "hp": 220,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": 1,
+                "id": 4
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -182.53067650987802,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-1",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 1.8083333333333294,
+                "decisionIn": 0.13666666666666655,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 452.9627928129323,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 73.20748735244517,
+                  "detonationVerticalGap": 310.5971386762926,
+                  "heightRatio": 2.8576783037052915,
+                  "selfHeight": 64.78785834738615,
+                  "roomBehind": 1925.989009843211,
+                  "own": {
+                    "id": "runner",
+                    "profileId": "castes-film_runner_alien3_1992",
+                    "label": "Runner",
+                    "role": "agile",
+                    "hp": 180,
+                    "speed": 295,
+                    "power": 0.9,
+                    "reach": 0.9,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 220,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 586
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 16,
+                "stateVisits": {
+                  "OBSERVE": 2,
+                  "APPROACH": 2
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "warrior",
+              "variant": null,
+              "x": -528.4201541946577,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-2",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 0.05833333333333333,
+                "decisionIn": 0.3576666666666665,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 94.12373378426628,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 76.9487353629977,
+                  "detonationVerticalGap": 270.8417202420901,
+                  "heightRatio": 1.2830528846153848,
+                  "selfHeight": 144.29869521579124,
+                  "roomBehind": 2311.0868208613247,
+                  "own": {
+                    "id": "warrior",
+                    "profileId": "castes-film_warrior_aliens_1986",
+                    "label": "Warrior",
+                    "role": "balanced",
+                    "hp": 220,
+                    "speed": 225,
+                    "power": 1,
+                    "reach": 1,
+                    "special": "tail",
+                    "stamina": 100,
+                    "jump": 550,
+                    "width": 66,
+                    "height": 118,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 220,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 601
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 13,
+                "stateVisits": {
+                  "OBSERVE": 2,
+                  "APPROACH": 2
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "prowler",
+              "variant": null,
+              "x": -486.7534875279912,
+              "y": 33.34822222222222,
+              "vy": 535.4166666666664,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": true,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-3",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 0.05833333333333333,
+                "decisionIn": 0.3576666666666665,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": true,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 155.1333796653173,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 57.93908948194667,
+                  "detonationVerticalGap": 319.0158267645405,
+                  "heightRatio": 3.8611260775862077,
+                  "selfHeight": 47.95048217089033,
+                  "roomBehind": 2269.0868208613247,
+                  "own": {
+                    "id": "prowler",
+                    "profileId": "castes-game_afe_prowler",
+                    "label": "Prowler",
+                    "role": "agile",
+                    "hp": 185,
+                    "speed": 300,
+                    "power": 0.95,
+                    "reach": 0.85,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 220,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 601
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 13,
+                "stateVisits": {
+                  "OBSERVE": 2,
+                  "APPROACH": 2
+                }
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 1,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-1",
+              "fighterId": "runner",
+              "x": 1120.385990156792,
+              "hp": 15
+            },
+            {
+              "id": 2,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-2",
+              "fighterId": "warrior",
+              "x": -38.1549196690321,
+              "hp": 15
+            },
+            {
+              "id": 3,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-3",
+              "fighterId": "prowler",
+              "x": 901.7312779463828,
+              "hp": 15
+            },
+            {
+              "id": 5,
+              "tick": 608,
+              "type": "attack",
+              "side": "player",
+              "kind": "special",
+              "attackerInstanceV180": "player"
+            }
+          ],
+          "serial": 5,
+          "ai": {
+            "schema": 119,
+            "state": "OBSERVE",
+            "stateTime": 0,
+            "decisionIn": 0,
+            "input": {
+              "left": false,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": null,
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 0,
+            "stateVisits": {
+              "OBSERVE": 1
+            }
+          },
+          "hordeV180": {
+            "schema": 180,
+            "protocolId": "xth180-incoming-1",
+            "wave": 1,
+            "waveCount": 2,
+            "phase": "active",
+            "waveSpawned": 3,
+            "waveKills": 0,
+            "wavesCleared": 0,
+            "totalKills": 0,
+            "totalEnemies": 12,
+            "totalRemaining": 12,
+            "alive": 3,
+            "remaining": 2,
+            "concurrent": 3,
+            "maxConcurrent": 8,
+            "serial": 3,
+            "nextSpawnTick": 72,
+            "nextWaveTick": 0,
+            "opponentStats": {
+              "hits": 0,
+              "damage": 0,
+              "blocks": 0,
+              "specials": 0
+            }
+          },
+          "synthEffectsV110": []
+        }
+      }
+    },
+    {
+      "id": "reference-v195-xeno-flying-crown",
+      "ticket": {
+        "playerId": "reference-v195-xeno-flying-crown",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "containment",
+        "stageId": "containment-deck",
+        "difficulty": "easy",
+        "roundsToWin": 2,
+        "roundSeconds": 99,
+        "activityV119": {
+          "branch": "on-demand",
+          "id": "on-demand",
+          "rules": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          }
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "limits": {
+        "minimumX": -696.5606469002696,
+        "maximumX": 1696.5606469002696,
+        "minimumAltitude": 24,
+        "maximumAltitude": 276.57142857142856,
+        "cruiseAltitude": 44,
+        "verticalSpeed": 170
+      },
+      "checkpoint": {
+        "schema": 197,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "tick": 605,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-xeno-flying-crown",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "containment",
+            "stageId": "containment-deck",
+            "difficulty": "easy",
+            "roundsToWin": 2,
+            "roundSeconds": 99,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "activityV119": {
+              "branch": "on-demand",
+              "id": "on-demand",
+              "rules": {
+                "noSpecial": false,
+                "specialLockSeconds": 0,
+                "initialHp": null,
+                "goal": "eliminate",
+                "timeLimitSeconds": null
+              }
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 2362186630,
+          "accumulator": 0,
+          "tick": 605,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 93.95833333332932,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-xeno-flying-crown",
+              "variant": null,
+              "x": -696.5606469002696,
+              "y": 276.57142857142856,
+              "vy": 0,
+              "facing": 1,
+              "hp": 270,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": 1,
+                "id": 1
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -605.5416666666677,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 180,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 2,
+              "tick": 605,
+              "type": "attack",
+              "side": "player",
+              "kind": "special"
+            }
+          ],
+          "serial": 2,
+          "ai": {
+            "schema": 119,
+            "state": "APPROACH",
+            "stateTime": 5.033333333333373,
+            "decisionIn": 0.16166666666666654,
+            "input": {
+              "left": true,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": {
+              "gap": 12.258734570284787,
+              "direction": -1,
+              "overlap": false,
+              "lane": false,
+              "attack": null,
+              "projectileThreat": false,
+              "targetAirborne": true,
+              "frontOffset": 73.20748735244513,
+              "detonationVerticalGap": 279.3256338848968,
+              "heightRatio": 3.302206039837226,
+              "selfHeight": 64.78785834738615,
+              "roomBehind": 2356.375,
+              "own": {
+                "id": "runner",
+                "profileId": "castes-film_runner_alien3_1992",
+                "label": "Runner",
+                "role": "agile",
+                "hp": 180,
+                "speed": 295,
+                "power": 0.9,
+                "reach": 0.9,
+                "special": "pounce",
+                "stamina": 100,
+                "jump": 620,
+                "width": 66,
+                "height": 92,
+                "artStatus": "dedicated-static-pose",
+                "canonExact": false,
+                "family": "xenomorph",
+                "variants": []
+              },
+              "targetHp": 270,
+              "ownHp": 180,
+              "ownStamina": 100,
+              "grounded": true,
+              "targetRecovering": false,
+              "tick": 586
+            },
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 16,
+            "stateVisits": {
+              "OBSERVE": 1,
+              "APPROACH": 1
+            }
+          }
+        }
+      },
+      "replay": {
+        "format": "atf-xeno-trials-match-replay",
+        "version": 232,
+        "sourceHash": "5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7",
+        "id": "xtr232-472f259f2943f2f9e6a4e1f7",
+        "config": {
+          "playerId": "reference-v195-xeno-flying-crown",
+          "opponentId": "runner",
+          "playerVariant": null,
+          "opponentVariant": null,
+          "factionId": "hive",
+          "stageId": "containment-deck",
+          "difficulty": "normal",
+          "roundsToWin": 2,
+          "roundSeconds": 90,
+          "seed": 252,
+          "rulesV119": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          },
+          "exhibitionV232": {
+            "mode": "duel",
+            "assists": false,
+            "controls": "local",
+            "playerTeam": [
+              {
+                "id": "reference-v195-xeno-flying-crown",
+                "variant": null
+              }
+            ],
+            "opponentTeam": [
+              {
+                "id": "runner",
+                "variant": null
+              }
+            ]
+          },
+          "introSeconds": 0,
+          "holdRoundTransition": false,
+          "matchId": "trial-252"
+        },
+        "runs": [
+          [
+            900,
+            0.008333333333333333,
+            5,
+            0
+          ]
+        ],
+        "checks": [
+          [
+            240,
+            "36eda613cd881d54ce61c87b0a75c0cbdf6bc5480a227481916f21cf412b7b43"
+          ],
+          [
+            480,
+            "c6882173d0755517a3cc0411b7646b336b2ef2a707dfaf12c60bc30ff2b00e44"
+          ],
+          [
+            720,
+            "3e6872e161cd1c6bceda1149bc103f3a2905b77773ef8a476d321c2043ab19ef"
+          ],
+          [
+            900,
+            "800ec9d3883782a2626712d25ba720ec6b9f5c33fa7bf49ca379fe2ab3cef111"
+          ]
+        ],
+        "operations": 900,
+        "durationSeconds": 7.5000000000001625,
+        "ticks": 900,
+        "complete": false,
+        "finalHash": "800ec9d3883782a2626712d25ba720ec6b9f5c33fa7bf49ca379fe2ab3cef111"
+      },
+      "hordeTicket": {
+        "playerId": "reference-v195-xeno-flying-crown",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "hive",
+        "stageId": "xt179-ship-habitation",
+        "difficulty": "easy",
+        "roundsToWin": 1,
+        "roundSeconds": 240,
+        "hordeV180": {
+          "protocolId": "xth180-incoming-1"
+        },
+        "activityV119": {
+          "branch": "horde",
+          "id": "xth180-incoming-1"
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "hordeCheckpoint": {
+        "schema": 186,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "protocolId": "xth180-incoming-1",
+        "tick": 719,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-xeno-flying-crown",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "hive",
+            "stageId": "xt179-ship-habitation",
+            "difficulty": "easy",
+            "roundsToWin": 1,
+            "roundSeconds": 240,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "hordeV180": {
+              "protocolId": "xth180-incoming-1"
+            },
+            "activityV119": {
+              "branch": "horde",
+              "id": "xth180-incoming-1"
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 1705573576,
+          "accumulator": 0,
+          "tick": 719,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 234.00833333333878,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-xeno-flying-crown",
+              "variant": null,
+              "x": -696.5606469002696,
+              "y": 276.57142857142856,
+              "vy": 0,
+              "facing": 1,
+              "hp": 270,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": 1,
+                "id": 4
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -434.1140098432087,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-1",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 1.1083333333333318,
+                "decisionIn": 0.18666666666666654,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 176.353058060411,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 73.20748735244518,
+                  "detonationVerticalGap": 279.3256338848968,
+                  "heightRatio": 3.302206039837226,
+                  "selfHeight": 64.78785834738615,
+                  "roomBehind": 2197.280676509876,
+                  "own": {
+                    "id": "runner",
+                    "profileId": "castes-film_runner_alien3_1992",
+                    "label": "Runner",
+                    "role": "agile",
+                    "hp": 180,
+                    "speed": 295,
+                    "power": 0.9,
+                    "reach": 0.9,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 270,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 703
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 19,
+                "stateVisits": {
+                  "OBSERVE": 3,
+                  "APPROACH": 3
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "warrior",
+              "variant": null,
+              "x": -468.90491966903323,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-2",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 0.5666666666666671,
+                "decisionIn": 0.26599999999999957,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 138.82090022403509,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 76.94873536299764,
+                  "detonationVerticalGap": 239.57021545069426,
+                  "heightRatio": 1.482638888888889,
+                  "selfHeight": 144.29869521579124,
+                  "roomBehind": 2227.738253002366,
+                  "own": {
+                    "id": "warrior",
+                    "profileId": "castes-film_warrior_aliens_1986",
+                    "label": "Warrior",
+                    "role": "balanced",
+                    "hp": 220,
+                    "speed": 225,
+                    "power": 1,
+                    "reach": 1,
+                    "special": "tail",
+                    "stamina": 100,
+                    "jump": 550,
+                    "width": 66,
+                    "height": 118,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 270,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 701
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 15,
+                "stateVisits": {
+                  "OBSERVE": 3,
+                  "APPROACH": 3
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "prowler",
+              "variant": null,
+              "x": -646.9353887202842,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-3",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 5.98333333333342,
+                "decisionIn": 0.26599999999999957,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 0,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 57.93908948194667,
+                  "detonationVerticalGap": 287.7443219731447,
+                  "heightRatio": 4.4617456896551735,
+                  "selfHeight": 47.95048217089033,
+                  "roomBehind": 2399.435388720284,
+                  "own": {
+                    "id": "prowler",
+                    "profileId": "castes-game_afe_prowler",
+                    "label": "Prowler",
+                    "role": "agile",
+                    "hp": 185,
+                    "speed": 300,
+                    "power": 0.95,
+                    "reach": 0.85,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 270,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 701
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 15,
+                "stateVisits": {
+                  "OBSERVE": 1,
+                  "APPROACH": 1
+                }
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 1,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-1",
+              "fighterId": "runner",
+              "x": 1120.385990156792,
+              "hp": 15
+            },
+            {
+              "id": 2,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-2",
+              "fighterId": "warrior",
+              "x": -38.1549196690321,
+              "hp": 15
+            },
+            {
+              "id": 3,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-3",
+              "fighterId": "prowler",
+              "x": 901.7312779463828,
+              "hp": 15
+            },
+            {
+              "id": 5,
+              "tick": 719,
+              "type": "attack",
+              "side": "player",
+              "kind": "special",
+              "attackerInstanceV180": "player"
+            }
+          ],
+          "serial": 5,
+          "ai": {
+            "schema": 119,
+            "state": "OBSERVE",
+            "stateTime": 0,
+            "decisionIn": 0,
+            "input": {
+              "left": false,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": null,
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 0,
+            "stateVisits": {
+              "OBSERVE": 1
+            }
+          },
+          "hordeV180": {
+            "schema": 180,
+            "protocolId": "xth180-incoming-1",
+            "wave": 1,
+            "waveCount": 2,
+            "phase": "active",
+            "waveSpawned": 3,
+            "waveKills": 0,
+            "wavesCleared": 0,
+            "totalKills": 0,
+            "totalEnemies": 12,
+            "totalRemaining": 12,
+            "alive": 3,
+            "remaining": 2,
+            "concurrent": 3,
+            "maxConcurrent": 8,
+            "serial": 3,
+            "nextSpawnTick": 72,
+            "nextWaveTick": 0,
+            "opponentStats": {
+              "hits": 0,
+              "damage": 0,
+              "blocks": 0,
+              "specials": 0
+            }
+          },
+          "synthEffectsV110": []
+        }
+      }
+    },
+    {
+      "id": "reference-v195-queen-four-wings-flying",
+      "ticket": {
+        "playerId": "reference-v195-queen-four-wings-flying",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "containment",
+        "stageId": "containment-deck",
+        "difficulty": "easy",
+        "roundsToWin": 2,
+        "roundSeconds": 99,
+        "activityV119": {
+          "branch": "on-demand",
+          "id": "on-demand",
+          "rules": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          }
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "limits": {
+        "minimumX": -612.4578980490875,
+        "maximumX": 1612.4578980490874,
+        "minimumAltitude": 24,
+        "maximumAltitude": 227.71428571428567,
+        "cruiseAltitude": 44,
+        "verticalSpeed": 170
+      },
+      "checkpoint": {
+        "schema": 197,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "tick": 765,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-queen-four-wings-flying",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "containment",
+            "stageId": "containment-deck",
+            "difficulty": "easy",
+            "roundsToWin": 2,
+            "roundSeconds": 99,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "activityV119": {
+              "branch": "on-demand",
+              "id": "on-demand",
+              "rules": {
+                "noSpecial": false,
+                "specialLockSeconds": 0,
+                "initialHp": null,
+                "goal": "eliminate",
+                "timeLimitSeconds": null
+              }
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 3078143362,
+          "accumulator": 0,
+          "tick": 765,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 92.62499999999493,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-queen-four-wings-flying",
+              "variant": null,
+              "x": -612.4578980490875,
+              "y": 227.71428571428567,
+              "vy": 0,
+              "facing": -1,
+              "hp": 355,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": -1,
+                "id": 1
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -615.3750000000011,
+              "y": 0,
+              "vy": 0,
+              "facing": 1,
+              "hp": 180,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 2,
+              "tick": 765,
+              "type": "attack",
+              "side": "player",
+              "kind": "special"
+            }
+          ],
+          "serial": 2,
+          "ai": {
+            "schema": 119,
+            "state": "APPROACH",
+            "stateTime": 6.366666666666773,
+            "decisionIn": 0.12833333333333322,
+            "input": {
+              "left": true,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": {
+              "gap": 0,
+              "direction": -1,
+              "overlap": false,
+              "lane": false,
+              "attack": null,
+              "projectileThreat": false,
+              "targetAirborne": true,
+              "frontOffset": 73.20748735244513,
+              "detonationVerticalGap": 220.35569448898784,
+              "heightRatio": 3.905493681730565,
+              "selfHeight": 64.78785834738615,
+              "roomBehind": 2356.375,
+              "own": {
+                "id": "runner",
+                "profileId": "castes-film_runner_alien3_1992",
+                "label": "Runner",
+                "role": "agile",
+                "hp": 180,
+                "speed": 295,
+                "power": 0.9,
+                "reach": 0.9,
+                "special": "pounce",
+                "stamina": 100,
+                "jump": 620,
+                "width": 66,
+                "height": 92,
+                "artStatus": "dedicated-static-pose",
+                "canonExact": false,
+                "family": "xenomorph",
+                "variants": []
+              },
+              "targetHp": 355,
+              "ownHp": 180,
+              "ownStamina": 100,
+              "grounded": true,
+              "targetRecovering": false,
+              "tick": 742
+            },
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 20,
+            "stateVisits": {
+              "OBSERVE": 1,
+              "APPROACH": 1
+            }
+          }
+        }
+      },
+      "replay": {
+        "format": "atf-xeno-trials-match-replay",
+        "version": 232,
+        "sourceHash": "5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7",
+        "id": "xtr232-5faecc1ef8993e3e4d2e696a",
+        "config": {
+          "playerId": "reference-v195-queen-four-wings-flying",
+          "opponentId": "runner",
+          "playerVariant": null,
+          "opponentVariant": null,
+          "factionId": "hive",
+          "stageId": "containment-deck",
+          "difficulty": "normal",
+          "roundsToWin": 2,
+          "roundSeconds": 90,
+          "seed": 252,
+          "rulesV119": {
+            "noSpecial": false,
+            "specialLockSeconds": 0,
+            "initialHp": null,
+            "goal": "eliminate",
+            "timeLimitSeconds": null
+          },
+          "exhibitionV232": {
+            "mode": "duel",
+            "assists": false,
+            "controls": "local",
+            "playerTeam": [
+              {
+                "id": "reference-v195-queen-four-wings-flying",
+                "variant": null
+              }
+            ],
+            "opponentTeam": [
+              {
+                "id": "runner",
+                "variant": null
+              }
+            ]
+          },
+          "introSeconds": 0,
+          "holdRoundTransition": false,
+          "matchId": "trial-252"
+        },
+        "runs": [
+          [
+            900,
+            0.008333333333333333,
+            5,
+            0
+          ]
+        ],
+        "checks": [
+          [
+            240,
+            "e53a09a14dca161d37e029761582db635ded3f76e4dcd08be5edc5fa57b93192"
+          ],
+          [
+            480,
+            "c8107461ec02bba38995a863112533eebb726657478e2cfa6cfaf7f355926713"
+          ],
+          [
+            720,
+            "67fa8801776190235e12766ef390636ae264e91024af38e7c28fa67586051b49"
+          ],
+          [
+            900,
+            "81adecdf5d5e3596c32b59184259ae93b5fcb5655366e7750ce62208bf37b316"
+          ]
+        ],
+        "operations": 900,
+        "durationSeconds": 7.5000000000001625,
+        "ticks": 900,
+        "complete": false,
+        "finalHash": "81adecdf5d5e3596c32b59184259ae93b5fcb5655366e7750ce62208bf37b316"
+      },
+      "hordeTicket": {
+        "playerId": "reference-v195-queen-four-wings-flying",
+        "opponentId": "runner",
+        "playerVariant": "grey",
+        "opponentVariant": "grey",
+        "factionId": "hive",
+        "stageId": "xt179-ship-habitation",
+        "difficulty": "easy",
+        "roundsToWin": 1,
+        "roundSeconds": 240,
+        "hordeV180": {
+          "protocolId": "xth180-incoming-1"
+        },
+        "activityV119": {
+          "branch": "horde",
+          "id": "xth180-incoming-1"
+        },
+        "rulesV119": {
+          "noSpecial": false,
+          "specialLockSeconds": 0,
+          "initialHp": null,
+          "goal": "eliminate",
+          "timeLimitSeconds": null
+        },
+        "matchId": "xt96-1",
+        "seed": 96001
+      },
+      "hordeCheckpoint": {
+        "schema": 186,
+        "matchId": "xt96-1",
+        "seed": 96001,
+        "protocolId": "xth180-incoming-1",
+        "tick": 922,
+        "snapshot": {
+          "version": 96,
+          "config": {
+            "playerId": "reference-v195-queen-four-wings-flying",
+            "opponentId": "runner",
+            "playerVariant": null,
+            "opponentVariant": null,
+            "factionId": "hive",
+            "stageId": "xt179-ship-habitation",
+            "difficulty": "easy",
+            "roundsToWin": 1,
+            "roundSeconds": 240,
+            "seed": 96001,
+            "rulesV119": {
+              "noSpecial": false,
+              "specialLockSeconds": 0,
+              "initialHp": null,
+              "goal": "eliminate",
+              "timeLimitSeconds": null
+            },
+            "hordeV180": {
+              "protocolId": "xth180-incoming-1"
+            },
+            "activityV119": {
+              "branch": "horde",
+              "id": "xth180-incoming-1"
+            },
+            "introSeconds": 0,
+            "holdRoundTransition": true,
+            "matchId": "xt96-1"
+          },
+          "rng": 200698707,
+          "accumulator": 0,
+          "tick": 922,
+          "round": 1,
+          "opponentInputSourceV163": "cpu",
+          "phase": "active",
+          "phaseTime": 0,
+          "paused": true,
+          "timeRemaining": 232.31666666667365,
+          "wins": {
+            "player": 0,
+            "opponent": 0
+          },
+          "roundWinner": null,
+          "roundReason": null,
+          "result": null,
+          "fighters": [
+            {
+              "side": "player",
+              "id": "reference-v195-queen-four-wings-flying",
+              "variant": null,
+              "x": -612.4578980490875,
+              "y": 227.71428571428567,
+              "vy": 0,
+              "facing": 1,
+              "hp": 355,
+              "stamina": 62,
+              "guard": false,
+              "stun": 0,
+              "attack": {
+                "kind": "special",
+                "age": 0.008333333333333333,
+                "hit": false,
+                "emitted": false,
+                "facing": 1,
+                "id": 4
+              },
+              "specialCooldown": 1.6,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": true,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 1
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "runner",
+              "variant": null,
+              "x": -468.01708201893297,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-1",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 2.7999999999999927,
+                "decisionIn": 0.11999999999999988,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 57.68199282706496,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 73.20748735244518,
+                  "detonationVerticalGap": 220.35569448898784,
+                  "heightRatio": 3.905493681730565,
+                  "selfHeight": 64.78785834738615,
+                  "roomBehind": 2209.1837486856,
+                  "own": {
+                    "id": "runner",
+                    "profileId": "castes-film_runner_alien3_1992",
+                    "label": "Runner",
+                    "role": "agile",
+                    "hp": 180,
+                    "speed": 295,
+                    "power": 0.9,
+                    "reach": 0.9,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 355,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 898
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 24,
+                "stateVisits": {
+                  "OBSERVE": 4,
+                  "APPROACH": 4
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "warrior",
+              "variant": null,
+              "x": -582.551951440129,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": true,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-2",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "APPROACH",
+                "stateTime": 2.674999999999993,
+                "decisionIn": 0.24099999999999955,
+                "input": {
+                  "left": true,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 0,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 76.9487353629977,
+                  "detonationVerticalGap": 180.6002760547853,
+                  "heightRatio": 1.7535056089743593,
+                  "selfHeight": 144.29869521579124,
+                  "roomBehind": 2341.301951440129,
+                  "own": {
+                    "id": "warrior",
+                    "profileId": "castes-film_warrior_aliens_1986",
+                    "label": "Warrior",
+                    "role": "balanced",
+                    "hp": 220,
+                    "speed": 225,
+                    "power": 1,
+                    "reach": 1,
+                    "special": "tail",
+                    "stamina": 100,
+                    "jump": 550,
+                    "width": 66,
+                    "height": 118,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 355,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 901
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 19,
+                "stateVisits": {
+                  "OBSERVE": 2,
+                  "APPROACH": 2
+                }
+              },
+              "guardBrokenV147": false
+            },
+            {
+              "side": "opponent",
+              "id": "prowler",
+              "variant": null,
+              "x": -445.9269514401294,
+              "y": 0,
+              "vy": 0,
+              "facing": -1,
+              "hp": 15,
+              "stamina": 100,
+              "guard": false,
+              "stun": 0,
+              "attack": null,
+              "specialCooldown": 0,
+              "superMeterV148": 0,
+              "hitFlash": 0,
+              "previousInput": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "rearmControls": {
+                "left": false,
+                "right": false,
+                "jump": false,
+                "guard": false,
+                "light": false,
+                "heavy": false,
+                "special": false,
+                "super": false
+              },
+              "stats": {
+                "hits": 0,
+                "damage": 0,
+                "blocks": 0,
+                "specials": 0
+              },
+              "maxHpV180": 15,
+              "instanceIdV180": "horde-3",
+              "spawnTickV180": 0,
+              "damageScaleV180": 0.30500000000000005,
+              "aiV180": {
+                "schema": 119,
+                "state": "OBSERVE",
+                "stateTime": 0.175,
+                "decisionIn": 0.24099999999999955,
+                "input": {
+                  "left": false,
+                  "right": false,
+                  "jump": false,
+                  "guard": false,
+                  "light": false,
+                  "heavy": false,
+                  "special": false,
+                  "super": false
+                },
+                "observation": {
+                  "gap": 41.582187943034626,
+                  "direction": -1,
+                  "overlap": false,
+                  "lane": false,
+                  "attack": null,
+                  "projectileThreat": false,
+                  "targetAirborne": true,
+                  "frontOffset": 57.93908948194661,
+                  "detonationVerticalGap": 228.77438257723574,
+                  "heightRatio": 5.276872306034484,
+                  "selfHeight": 47.95048217089033,
+                  "roomBehind": 2244.1769514401294,
+                  "own": {
+                    "id": "prowler",
+                    "profileId": "castes-game_afe_prowler",
+                    "label": "Prowler",
+                    "role": "agile",
+                    "hp": 185,
+                    "speed": 300,
+                    "power": 0.95,
+                    "reach": 0.85,
+                    "special": "pounce",
+                    "stamina": 100,
+                    "jump": 620,
+                    "width": 66,
+                    "height": 92,
+                    "artStatus": "dedicated-static-pose",
+                    "canonExact": false,
+                    "family": "xenomorph",
+                    "variants": []
+                  },
+                  "targetHp": 355,
+                  "ownHp": 15,
+                  "ownStamina": 100,
+                  "grounded": true,
+                  "targetRecovering": false,
+                  "tick": 901
+                },
+                "guardRemaining": 0,
+                "lastAttackId": null,
+                "decisions": 19,
+                "stateVisits": {
+                  "OBSERVE": 3,
+                  "APPROACH": 2
+                }
+              },
+              "guardBrokenV147": false
+            }
+          ],
+          "projectiles": [],
+          "events": [
+            {
+              "id": 1,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-1",
+              "fighterId": "runner",
+              "x": 1120.385990156792,
+              "hp": 15
+            },
+            {
+              "id": 2,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-2",
+              "fighterId": "warrior",
+              "x": -38.1549196690321,
+              "hp": 15
+            },
+            {
+              "id": 3,
+              "tick": 0,
+              "type": "horde-spawn-v180",
+              "instanceId": "horde-3",
+              "fighterId": "prowler",
+              "x": 901.7312779463828,
+              "hp": 15
+            },
+            {
+              "id": 5,
+              "tick": 922,
+              "type": "attack",
+              "side": "player",
+              "kind": "special",
+              "attackerInstanceV180": "player"
+            }
+          ],
+          "serial": 5,
+          "ai": {
+            "schema": 119,
+            "state": "OBSERVE",
+            "stateTime": 0,
+            "decisionIn": 0,
+            "input": {
+              "left": false,
+              "right": false,
+              "jump": false,
+              "guard": false,
+              "light": false,
+              "heavy": false,
+              "special": false,
+              "super": false
+            },
+            "observation": null,
+            "guardRemaining": 0,
+            "lastAttackId": null,
+            "decisions": 0,
+            "stateVisits": {
+              "OBSERVE": 1
+            }
+          },
+          "hordeV180": {
+            "schema": 180,
+            "protocolId": "xth180-incoming-1",
+            "wave": 1,
+            "waveCount": 2,
+            "phase": "active",
+            "waveSpawned": 3,
+            "waveKills": 0,
+            "wavesCleared": 0,
+            "totalKills": 0,
+            "totalEnemies": 12,
+            "totalRemaining": 12,
+            "alive": 3,
+            "remaining": 2,
+            "concurrent": 3,
+            "maxConcurrent": 8,
+            "serial": 3,
+            "nextSpawnTick": 72,
+            "nextWaveTick": 0,
+            "opponentStats": {
+              "hits": 0,
+              "damage": 0,
+              "blocks": 0,
+              "specials": 0
+            }
+          },
+          "synthEffectsV110": []
+        }
+      }
+    }
+  ]
+}

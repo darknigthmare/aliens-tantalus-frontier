@@ -1,6 +1,7 @@
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V245 as branch,
   XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V236,
   resolveXenoTrialsCharacterRouteChapterV245 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v245.js';
+import { isXenoTrialsReferenceLoanV252 } from './xeno-trials-reference-escape-v252.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -34,6 +35,7 @@ export function routeRuleTextV231(french, language) {
  * or an arbitrary forced-player flag. Permanent ownership remains separate. */
 export function canUseXenoTrialsCharacterRouteFighterV231(state, id, activity) {
   if (state?.unlocked?.includes(id)) return true;
+  if (isXenoTrialsReferenceLoanV252(activity, id)) return true;
   if (activity?.branch !== branch) return false;
   const chapter = resolveXenoTrialsCharacterRouteChapterV236(activity.id, state?.modesV119);
   return Boolean(chapter && chapter.forcedPlayerId === id && activity.forcedPlayerId === id);

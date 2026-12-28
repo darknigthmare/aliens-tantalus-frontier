@@ -1,5 +1,6 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246, completeXenoTrialsProjectileDefenseTrainingV247 } from './xeno-trials-progress-v96.js';
 import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
+import { getXenoTrialsAirCombatV252 } from './xeno-trials-air-combat-v252.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -82,6 +83,7 @@ import { getXenoTrialsRosterPageV179, getXenoTrialsRosterProfileV179, groupXenoT
 import { getXenoTrialsSimulationPowerV227 } from './xeno-trials-power-v227.js';
 import { XENO_TRIALS_HORDE_BOARD_V213 as HORDE_PROTOCOLS } from './xeno-trials-horde-v180.js';
 import { XENO_TRIALS_OPERATION_BOARD_V213 as OPERATIONS } from './xeno-trials-operations-v188.js';
+import { isXenoTrialsReferenceLoanV252 } from './xeno-trials-reference-escape-v252.js';
 import { getXenoTrialsOperationBriefingV188, getXenoTrialsOperationHudV188 } from './xeno-trials-operation-presentation-v188.js';
 import { getXenoTrialsProgramPageV186 } from './xeno-trials-programs-v186.js';
 import { getXenoTrialsHordeBriefingV180, getXenoTrialsHordeViewV180, isXenoTrialsHordeActivityV180 } from './xeno-trials-horde-ui-v180.js';
@@ -169,7 +171,7 @@ export const XENO_TRIALS_SPECIAL_LABELS_V96 = Object.freeze({
 // Keep future roster additions readable without exposing an undefined label.
 export const getXenoTrialsSpecialLabelV96 = special => Object.hasOwn(XENO_TRIALS_SPECIAL_LABELS_V96, special)
   ? XENO_TRIALS_SPECIAL_LABELS_V96[special] : 'Attaque spéciale';
-export const getXenoTrialsFighterSpecialLabelV147 = fighter => getXenoTrialsSignatureV147(fighter)?.label
+export const getXenoTrialsFighterSpecialLabelV147 = fighter => getXenoTrialsAirCombatV252(fighter)?.label || getXenoTrialsSignatureV147(fighter)?.label
   || getXenoTrialsSpecialLabelV96(fighter?.special);
 const controlLabel = { left: 'Aller à gauche', right: 'Aller à droite', jump: 'Sauter', guard: 'Maintenir la garde',
   light: 'Frappe rapide', heavy: 'Frappe lourde', special: 'Attaque spéciale', super: 'Super chargé',
@@ -1422,6 +1424,7 @@ export class XenoTrialsUiV96 {
       const signature = getXenoTrialsSignatureV147(f);
       const grab = horde ? null : getXenoTrialsGroundGrabPairV212(f, FIGHTERS.find(entry => entry.id === ids[1 - i]));
       const techniques = signatureControls.map(([, kind, key]) => techniqueNote(getXenoTrialsAlternateSignatureV208(f, kind), key)).join('')
+        + techniqueNote(getXenoTrialsAirCombatV252(f), 'L / B')
         + techniqueNote(getXenoTrialsRiposteV208(f), currentLanguageV185() === 'en' ? 'GUARD + I' : 'GARDE + I')
         + techniqueNote(grab, currentLanguageV185() === 'en' ? 'GUARD + K / LT + Y' : 'GARDE + K / LT + Y')
         + (hasXenoTrialsGroundTraversalV208(f) ? '<small>La commande de saut déclenche un franchissement au sol.</small>' : '');
@@ -2188,6 +2191,8 @@ export class XenoTrialsUiV96 {
     } else this.el('operation-input-hint').textContent = 'E / L3 / INTERAGIR : maintenez au sol près de la cible indiquée. Évitez les zones de danger annoncées avant leur activation.';
     if (flyingControlsV251) {
       this.el('input-hint').textContent += ' VOL · Saut : monter · Garde : descendre · Neutre : altitude stable.';
+      const air = getXenoTrialsAirCombatV252(getXenoTrialsFighterV96(snapshot.fighters[0].id));
+      if (air) this.el('input-hint').textContent += ` PIQUÉ · Spéciale : ${air.label}. Préparation puis contact ; récupération vulnérable.`;
       this.el('operation-input-hint').textContent = this.el('operation-input-hint').textContent.replace('au sol', 'en vol bas et stable');
     }
     if (exhibition) this.el('local-input-hint').textContent = this.el('local-input-hint').textContent.replace('Repos au sol requis', 'Repos au sol ou vol stable requis');
@@ -2451,9 +2456,10 @@ export class XenoTrialsUiV96 {
     this.el('roster-selection').disabled = locked;
 
     const formatPower = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
+    const loanActivityV252 = this.activityV119 && resolveXenoTrialsActivityV119(this.activityV119, state.modesV119);
     const cards = page.fighters.map(f => {
       const variant = f.id === 'arachnoid' ? this.form.elements.playerVariant.value : null;
-      const unlocked = state.unlocked.includes(f.id), art = getXenoTrialsArtV96(f.id, variant), cost = getXenoTrialsUnlockCostV96(f.id);
+      const unlocked = state.unlocked.includes(f.id), loanV252 = isXenoTrialsReferenceLoanV252(loanActivityV252, f.id), art = getXenoTrialsArtV96(f.id, variant), cost = getXenoTrialsUnlockCostV96(f.id);
       const portrait = (this.usesLocalMenuMediaV222() && menuTileV222('fighter', f.id, f.variants.includes(variant) ? variant : null))
         || getXenoTrialsRecruitPreviewV230(f.id) || renderEnemyImportPreviewV103(art) || (art ? `<img src="${escapeHtml(art.path)}" alt="" loading="lazy">` : '');
       const power = getXenoTrialsSimulationPowerV227(f.id);
@@ -2463,7 +2469,7 @@ export class XenoTrialsUiV96 {
           ${power === null ? '' : `<small class="xt-fighter-power" data-xt-power="${power}"><span>Puissance MIRE</span> <b>${formatPower.format(power)}</b></small>`}
           <small class="xt-motion-status-v189 xt-sr-only">${escapeHtml(getXenoTrialsRuntimeAnimationCoverage(f.id)?.playerLabel || '')}</small>
         </button>
-        ${unlocked ? '<span class="xt-owned">ACQUIS</span>' : `<button type="button" class="xt-unlock" data-xt-unlock="${f.id}" ${locked || state.credits < cost ? 'disabled' : ''}><span class="xt-lock" aria-hidden="true"></span><span class="xt-sr-only">Débloquer</span>${cost} <abbr title="Crédits de simulation">CR</abbr></button>`}
+        ${unlocked ? '<span class="xt-owned">ACQUIS</span>' : loanV252 ? '<span class="xt-owned">PRÊT MIRE · CETTE OPÉRATION</span>' : `<button type="button" class="xt-unlock" data-xt-unlock="${f.id}" ${locked || state.credits < cost ? 'disabled' : ''}><span class="xt-lock" aria-hidden="true"></span><span class="xt-sr-only">Débloquer</span>${cost} <abbr title="Crédits de simulation">CR</abbr></button>`}
       </article>`;
     }).join('');
     roster.innerHTML = groups.map(group => {

@@ -47,6 +47,9 @@ import { getXenoTrialsActiveStrikeV210 } from './xeno-trials-super-kits-v210.js'
 import { getXenoTrialsStageMotionV147, drawXenoTrialsStageMotionV147, getXenoTrialsStageCueV149 } from './xeno-trials-stage-motion-v147.js';
 import { getXenoTrialsFighterV96, getXenoTrialsArtV96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
 import { hasXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
+import { getXenoTrialsAirAttackPhaseV252 } from './xeno-trials-air-combat-v252.js';
+import { getXenoReferenceAnimationV252, getXenoReferenceAnimationPathsV252, createXenoReferenceMotionTrackerV252,
+  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252 } from './xeno-reference-animation-v252.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, setXenoTrialsPausedV96,
   getXenoTrialsSnapshotV96, nextXenoTrialsRoundV96, releaseXenoTrialsControlsV150, restoreXenoTrialsHordeMatchV180, XENO_TRIALS_ARENA_V96, XENO_TRIALS_ATTACKS_V96, XENO_TRIALS_STEP_V96 } from './xeno-trials-engine-v96.js';
 import { createXenoPresentationV97, getXenoPresentationViewV97, advanceXenoPresentationV97 } from './xeno-trials-presentation-v97.js';
@@ -125,6 +128,16 @@ const countCompleted = flags => flags.reduce((count, done) => count + Number(don
 /** Historical API now returns physical world-space metrics, never camera zoom. */
 export function getXenoTrialsRenderMetricsV96(id, variant = null) {
   return getXenoTrialsRenderMetricsV105(id, variant);
+}
+
+/** Match HUD dimensions are CSS pixels; camera fitting uses the native canvas viewport. */
+export function measureXenoTrialsHudTopInsetV252(canvas, logicalHeight = 560) {
+  const rect = canvas?.getBoundingClientRect?.();
+  const hud = canvas?.parentElement?.querySelector?.('[data-xt="combat-hud"]');
+  const bounds = !hud?.hidden && hud?.getBoundingClientRect?.();
+  if (!(rect?.width > 0 && rect?.height > 0 && bounds?.width > 0 && bounds?.height > 0)
+    || bounds.right <= rect.left || bounds.left >= rect.right || bounds.bottom <= rect.top || bounds.top >= rect.bottom) return 0;
+  return clamp((bounds.bottom - rect.top) / rect.height * logicalHeight,0,logicalHeight);
 }
 
 /** Local Canvas controller. Owns only listeners/RAF/images, never progression or saves.
@@ -279,6 +292,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const victoryPlateV231 = fighter => !practiceV207 && !hordeProtocol && !match.operationV188
     ? getXenoTrialsPresentationPlateV230('victory', fighter.id, fighter.variant) : null;
   const camera = createXenoTrialsCameraV119(match.fighters, { width: 1000, height: 560 }, {
+    topInset: options.htmlHud === true && match.operationV188 ? () => measureXenoTrialsHudTopInsetV252(canvas) : undefined,
     envelope: fighter => {
       const floorLock = finisherViewV207?.lock;
       if (floorLock?.layout && fighter === floorLock.target) {
@@ -399,6 +413,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const inputBufferV239 = createXenoTrialsInputBufferV239();
   const images = new Map(), buttonKeys = new Map(), heldKeys = new Set(), blockedKeys = new Set(), heldPointers = new Map(), pendingLoads = new Set(), virtual = {}, listeners = [];
   const observedMovement = createEnemyImportMotionTrackerV107();
+  const observedReferenceMotionV252 = createXenoReferenceMotionTrackerV252();
   let running = false, stopped = false, loaded = false, loading = null, raf = null, previousTime = null, exited = false;
   const optionalImageV205 = createXenoTrialsOptionalImagesV205(images, path => loadImage(path), () => !stopped,
     () => { if (!stopped && loaded) { render(); notify(true); } });
@@ -731,6 +746,16 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     // attack, extend its active window or change collision/damage/save data.
     const canShowAttack = fighter.hp > 0 && fighter.y === 0 && fighter.stun <= 0
       && fighter.hitFlash <= 0 && !fighter.guard && match.phase === 'active';
+    const reference = getXenoReferenceAnimationV252(art);
+    let referenceFrameV252 = null;
+    if (reference && !exitView && !landingView && !captive && !lowPose) {
+      const enabled = match.phase === 'active' && !presentationState.blocksSimulation && fighter.hp > 0
+        && fighter.stun <= 0 && fighter.hitFlash <= 0;
+      const motion = observedReferenceMotionV252(fighter,timeSeconds,{ context:art.profileId,enabled,
+        stature:metrics.visibleHeight,stride:reference.stride });
+      referenceFrameV252 = sampleXenoReferenceFrameV252(reference,fighter,timeSeconds,{ enabled,reducedMotion,motion,
+        attacking:Boolean(fighter.attack),airAttack:getXenoTrialsAirAttackPhaseV252(fighter) });
+    }
     const historicalRig = getXenoTrialsRigV154(definition, art);
     const sequenceCue = historicalRig && (getXenoTrialsSequenceCueV156(historicalRig, match, fighter, presentationState, terminalV156, tauntV156)
       || getXenoTrialsSequenceCueV155(historicalRig, match, fighter, presentationState, outroV155));
@@ -773,7 +798,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const spec = fighter.attack && getXenoTrialsAttackV147(definition, fighter.attack.kind, XENO_TRIALS_ATTACKS_V96[fighter.attack.kind]);
     const newPose = !spritesBlocked && drawXenoTrialsPoseV209(context, fighter, art, images,
       { x: drawX, ground, groundedHeight: height, spec, reducedMotion });
-    const ordinarySpritesBlocked = spritesBlocked || Boolean(newPose);
+    const referenceDrawV252 = !spritesBlocked && !newPose && referenceFrameV252
+      && drawXenoReferenceFrameV252(context,art,images,referenceFrameV252,{ x:drawX,y:ground,height,
+        anchor:'opaque-bottom',facing:fighter.attack?.facing ?? drawFacing });
+    const ordinarySpritesBlocked = spritesBlocked || Boolean(newPose) || Boolean(referenceDrawV252);
     const reactionBlocked = ordinarySpritesBlocked || Boolean(authoredCue);
     const paintedBreakV240 = fighter.guardBrokenV147 && fighter.stun > 0
       && getXenoTrialsPaintedNativePoseV240(fighter, art, { cue: { state: 'guard-break' }, phase: match.phase, reducedMotion });
@@ -785,7 +813,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const groundRecovery = !ordinarySpritesBlocked && getXenoTrialsGroundRecoveryV211(match, fighter);
     const reactionCue = groundRecovery || (actionTakesPriority ? null : observedReaction);
     const meshCue = groundRecovery ? { ...groundRecovery, state: groundRecovery.state === 'rise-v211' ? 'recover' : 'guard-break' } : reactionCue;
-    const paintedFrameV240 = !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !captureViewV163
+    const paintedFrameV240 = !referenceDrawV252 && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !captureViewV163
       && !presentationState.blocksSimulation && getXenoTrialsPaintedNativePoseV240(fighter, art, {
         spec, cue: fighter.guardBrokenV147 && groundRecovery?.state === 'fall-v211'
           ? { state: 'guard-break', progress: groundRecovery.progress } : reactionCue, phase: match.phase, reducedMotion });
@@ -827,13 +855,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       spriteOptions.metrics, drawX, ground, drawFacing)) || (!drawnAtlas && !reactionBlocked
         && drawXenoTrialsReactionV186(context, fighter, art, image,
           { cue: meshCue, metrics: spriteOptions.metrics, x: drawX, y: ground, facing: drawFacing, reducedMotion }));
-    const swarmDrawn = !newPose && !drawnAtlas && !reactionDrawn && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !authoredCue && !captureViewV163
+    const swarmDrawn = !referenceDrawV252 && !newPose && !drawnAtlas && !reactionDrawn && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !authoredCue && !captureViewV163
       && drawXenoTrialsSwarmSpriteV180(context, fighter, art, image, { ...swarmView,
         metrics: { width, height, pivotX, bottom, sourceFacing },
         spec,
         x: drawX, y: ground, facing: drawFacing, reducedMotion,
         blocked: presentationView().blocksSimulation || match.phase !== 'active' });
-    const rigDrawn=atlasDrawn||newPose||drawnAtlas||reactionDrawn||swarmDrawn||pose && drawXenoTrialsRigV154(context,rig,image,pose,{width,height,pivotX,bottom},drawX,ground,drawFacing);
+    const rigDrawn=referenceDrawV252||atlasDrawn||newPose||drawnAtlas||reactionDrawn||swarmDrawn||pose && drawXenoTrialsRigV154(context,rig,image,pose,{width,height,pivotX,bottom},drawX,ground,drawFacing);
     context.restore();
     if(rigDrawn) rigDrawsV154.set(fighter.assistV232?.instanceId || fighter.instanceIdV180 || fighter.side,{...rigDrawn,
       ...(fighter.instanceIdV232 ? { side: fighter.side, memberInstanceId: fighter.instanceIdV232, assistInstanceId: fighter.assistV232?.instanceId || null } : {}),
@@ -1679,6 +1707,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         ...preloadFighters.flatMap(fighter => [introPlateV230(fighter)?.path, victoryPlateV231(fighter)?.path]).filter(Boolean),
         ...preloadFighters.flatMap(fighter => getXenoTrialsPoseAssetsV209(fighter, getXenoTrialsArtV96(fighter.id, fighter.variant))),
         ...preloadFighters.flatMap(fighter => getXenoTrialsPaintedAssetsV240(fighter, getXenoTrialsArtV96(fighter.id, fighter.variant))),
+        ...preloadFighters.flatMap(fighter => getXenoReferenceAnimationPathsV252(getXenoTrialsArtV96(fighter.id,fighter.variant))),
         ...(hordeProtocol ? [] : getXenoTrialsCaptureAssetsV163(teamFightersV232()))])];
       const results = await Promise.allSettled(allPaths.map(async path => {
         const image = await loadImage(path);

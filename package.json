@@ -223,7 +223,12 @@
     "test:xeno:references:v251": "node --test scripts/verify-xeno-reference-variants-v251.mjs scripts/verify-xeno-reference-compatibility-v251.mjs scripts/verify-xeno-flight-v251.mjs scripts/verify-xeno-reference-port-provenance-v251.mjs scripts/verify-xeno-flight-assists-v251.mjs scripts/verify-xeno-flight-stage-links-v251.mjs",
     "test:bioforge:mobile:v251": "node --test scripts/verify-bioforge-mobile-view-v251.mjs",
     "qa:bioforge:mobile:v251": "node scripts/qa-bioforge-mobile-view-v251.mjs",
-    "qa:xeno:references:v251": "node scripts/qa-xeno-reference-port-v251.mjs"
+    "qa:xeno:references:v251": "node scripts/qa-xeno-reference-port-v251.mjs",
+    "test:xeno:references:v252": "node --test scripts/verify-xeno-reference-animation-v252.mjs scripts/verify-xeno-reference-animation-runtime-v252.mjs scripts/verify-xeno-air-combat-v252.mjs scripts/verify-xeno-reference-escape-v252.mjs scripts/verify-xeno-reference-production-v252.mjs scripts/verify-xeno-reference-production-provenance-v252.mjs scripts/verify-xeno-reference-motion-bounds-v252.mjs scripts/verify-xeno-operation-camera-v252.mjs",
+    "measure:xeno:references:v252": "node scripts/measure-reference-balance-v252.mjs",
+    "qa:xeno:escape:v252": "node scripts/qa-xeno-reference-escape-v252.mjs",
+    "qa:xeno:animation:v252": "node scripts/qa-xeno-reference-animation-v252.mjs",
+    "qa:xeno:operation-camera:v252": "node scripts/qa-xeno-operation-camera-v252.mjs"
   },
   "engines": {
     "node": ">=22"

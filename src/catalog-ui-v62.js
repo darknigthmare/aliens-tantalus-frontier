@@ -16,6 +16,7 @@ import { renderEnemyImportPreviewV103 } from './enemy-import-admissions-v103.js'
 import { isCatalogRecordVisibleV105 } from './enemy-catalog-taxonomy-v105.js';
 import { getEnemyStaticPoseV96 } from './enemy-static-poses-v96.js';
 import { getEnemyImportAnimationV107 } from './enemy-import-animation-v107.js';
+import { getXenoReferenceAnimationV252 } from './xeno-reference-animation-v252.js';
 import { getEnemyImportAttackV109 } from './enemy-import-attacks-v109.js';
 import { playerCatalogStatsV110, playerCatalogNameV110 } from './player-surfaces-v110.js';
 import { getVehicleShowroomV119 } from './vehicle-showroom-v119.js';
@@ -34,7 +35,7 @@ registerCatalogPairsV188(CORE_WEAPON_SHEETS_V188.map(({ fr, en }) => [fr, en]));
 
 const importWalkV107 = id => {
   const art = getEnemyStaticPoseV96(id), walk = getEnemyImportAnimationV107(art), attack = getEnemyImportAttackV109(art);
-  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk;
+  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk || getXenoReferenceAnimationV252(art);
 };
 
 const VALID_CATALOGS = new Set(CATALOG_TREE_V62.map((root) => root.catalog));
@@ -932,7 +933,7 @@ export class CatalogWorkbenchV62 {
     if (production && record.visual?.visualMode === 'static-pose') this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note',
       record.visual.usage === 'catalog-inspection-only'
         ? 'Vue d’inspection fixe ; cette adaptation ne produit aucune animation'
-        : `${importWalkV107(record.id) ? `Aperçu fixe du dossier · ${importWalkV107(record.id).label} · cycle de marche disponible en campagne, BIOFORGE et Trials${getEnemyImportAttackV109(getEnemyStaticPoseV96(record.id)) ? ' ; frappe légère uniquement dans Xeno Trials' : ''}` : 'Pose fixe native · animations manquantes'} · ${record.visual.historicalBehaviorPreserved ? 'comportement historique conservé' : record.combatBehavior ? 'comportement spécifique documenté et adapté' : 'comportement de campagne simplifié'} · adaptation du projet, fidélité canonique non certifiée.`));
+        : `${importWalkV107(record.id) ? `Aperçu fixe du dossier · ${importWalkV107(record.id).label} · cycle de déplacement disponible en campagne, BIOFORGE et Trials${getEnemyImportAttackV109(getEnemyStaticPoseV96(record.id)) ? ' ; frappe légère uniquement dans Xeno Trials' : ''}` : 'Pose fixe native · animations manquantes'} · ${record.visual.historicalBehaviorPreserved ? 'comportement historique conservé' : record.combatBehavior ? 'comportement spécifique documenté et adapté' : 'comportement de campagne simplifié'} · adaptation du projet, fidélité canonique non certifiée.`));
     // Keep playback next to its portrait even when a fourth comparison wraps.
     if (animationControls.children.length) this.detail.append(animationControls);
     if (production && record.catalogPolicyV105?.note) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', record.catalogPolicyV105.note));

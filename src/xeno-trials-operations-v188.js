@@ -1,6 +1,8 @@
 import {XENO_TRIALS_BOSS_STAGES_V179 as STAGES} from './xeno-trials-boss-stages-v179.js';
 import {getXenoTrialsBodyBoundsV105,XENO_TRIALS_ARENA_V105} from './xeno-trials-geometry-v105.js';
 import {hasXenoTrialsFlightV251,getXenoTrialsFlightLimitsV251} from './xeno-trials-flight-v251.js';
+import {XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,getXenoTrialsReferenceEscapeOperationV252,
+ isXenoTrialsReferenceObjectiveReadyV252} from './xeno-trials-reference-escape-v252.js';
 import {getArbiterOperationV191} from './xeno-arbiter-protocols-v191.js';
 import {getXenoTrialsIsolationOperationV212,XENO_TRIALS_ISOLATION_OPERATIONS_V212} from './xeno-trials-stage-isolation-v212.js';
 import {XENO_TRIALS_CARGO_OPERATION_V213} from './xeno-trials-cargo-interlock-v213.js';
@@ -134,10 +136,10 @@ export const XENO_TRIALS_DECOMPRESSION_OPERATION_V224=freeze({
  ],canonExact:false,canonStatus:'original-tantalus-simulation',revision:224
 });
 export const XENO_TRIALS_OPERATION_BOARD_V212=Object.freeze([...XENO_TRIALS_ISOLATION_OPERATIONS_V212,...XENO_TRIALS_OPERATIONS_V188]);
-export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([XENO_TRIALS_RELAY_OPERATION_V218,XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,
+export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([...XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,XENO_TRIALS_RELAY_OPERATION_V218,XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,
  XENO_TRIALS_GANTRY_OPERATION_V222,XENO_TRIALS_GROUNDING_OPERATION_V223,XENO_TRIALS_DECOMPRESSION_OPERATION_V224,
  XENO_TRIALS_ARCHIVE_OPERATION_V225,XENO_TRIALS_DEFLECTOR_OPERATION_V226,XENO_TRIALS_CARGO_OPERATION_V213,...XENO_TRIALS_OPERATION_BOARD_V212]);
-export const getXenoTrialsOperationV188=id=>id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226
+export const getXenoTrialsOperationV188=id=>getXenoTrialsReferenceEscapeOperationV252(id)|| (id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226
  :id===XENO_TRIALS_ARCHIVE_OPERATION_V225.id ? XENO_TRIALS_ARCHIVE_OPERATION_V225
  :id===XENO_TRIALS_DECOMPRESSION_OPERATION_V224.id ? XENO_TRIALS_DECOMPRESSION_OPERATION_V224
  :id===XENO_TRIALS_GROUNDING_OPERATION_V223.id ? XENO_TRIALS_GROUNDING_OPERATION_V223
@@ -147,7 +149,7 @@ export const getXenoTrialsOperationV188=id=>id===XENO_TRIALS_DEFLECTOR_OPERATION
  :id===XENO_TRIALS_BEACON_OPERATION_V219.id ? XENO_TRIALS_BEACON_OPERATION_V219
  :id===XENO_TRIALS_RELAY_OPERATION_V218.id ? XENO_TRIALS_RELAY_OPERATION_V218
  :id===XENO_TRIALS_CARGO_OPERATION_V213.id ? XENO_TRIALS_CARGO_OPERATION_V213
- :catalogue.get(id)||getArbiterOperationV191(id)||getXenoTrialsIsolationOperationV212(id);
+ :catalogue.get(id)||getArbiterOperationV191(id)||getXenoTrialsIsolationOperationV212(id));
 export const XENO_TRIALS_OPERATION_LIMITS_V188=freeze({schema:188,maxObjectives:3,ticksPerSecond:120,maxIntegrity:100,cargoPressureTicks:120,purgePressureTicks:240,purgeRegrowTicks:18});
 const stateKeys=['schema','operationId','matchId','seed','status','failureReason','elapsedTicks','startedTick','lastTick','completedTick','progress','completed','integrity','cargoTravelTicks','cargoX','carrying','delivered','depotTicks','exitTicks'];
 const batteryStateKeys=[...stateKeys,'batteryStartedTickV219'];
@@ -397,6 +399,7 @@ export function stepXenoTrialsOperationV188(state,match,dt,input={},emit=null){
    const bypass=entry.bypassOpeningTicksV221?hangarBypassStatus(state,match,entry):null;
    const grounding=entry.groundingOpeningTicksV223?groundingStatus(state,match,entry):null;
    const canCharge=charging(index)&&(!entry.relayPressureV218||!relayContested(match,objective))
+    &&(!entry.escapeV252||isXenoTrialsReferenceObjectiveReadyV252(match,index))
     &&(!bypass||bypass.phase===(index===0?'ready':'open'))&&(!grounding||grounding.phase===(index===0?'manual':'open'));
    const arc=index===0&&grounding&&acceptedGroundingArc(match);
    if(arc)state.progress[index]=objective.requiredTicks;
@@ -479,6 +482,8 @@ export function validateXenoTrialsOperationSnapshotV188(state,config,match=null)
   const next=state.completed.findIndex(value=>!value);
   if(!entry.deflectorCalibrationV226&&next>=0&&state.progress.slice(next+1).some(value=>value!==0))return false;
   if(state.progress.reduce((sum,value)=>sum+value,0)>state.elapsedTicks)return false;
+  if(entry.escapeV252&&match&&state.progress.some((progress,index)=>progress>0&&!isXenoTrialsReferenceObjectiveReadyV252(match,index)))return false;
+  if(entry.escapeV252&&match&&state.completed.slice(0,Math.max(0,match.hordeV180.wave-1)).some(done=>!done))return false;
   if(entry.groundingOpeningTicksV223&&!validGroundingState(state,entry,match))return false;
   if(entry.bypassOpeningTicksV221){
    const started=state.bypassStartedTickV221;
@@ -569,6 +574,7 @@ export function getXenoTrialsOperationViewV188(match){
  let entities=entry.objectives.map((objective,index)=>{
   const active=!state.completed[index]&&(entry.kind!=='relay'||index===nextRelay)&&(!collector||index!==2||collector.phase==='open');
   return {...objective,active,completed:state.completed[index],progress:state.progress[index],
+   ...(entry.escapeV252?{locked:!isXenoTrialsReferenceObjectiveReadyV252(match,index)}:{}),
    ...(entry.relayPressureV218?{contested:state.status==='active'&&active&&relayContested(match,objective)}:{}),
    ...(entry.kind==='beacon'?beaconWindow(objective,state.elapsedTicks):{})};
  });
@@ -606,6 +612,8 @@ export function getXenoTrialsOperationViewV188(match){
  return{id:entry.id,title:entry.title,kind:entry.kind,status:state.status,phase:state.status==='active'?(state.carrying>=0?'carrying':'objective'):state.status,
   ...(entry.isolationV212?{isolationV212:true}:{}),
   ...(entry.relayPressureV218?{relayPressureV218:true}:{}),
+  ...(entry.escapeV252?{escapeV252:{wave:match.hordeV180?.wave,wavesCleared:match.hordeV180?.wavesCleared,
+   remaining:match.hordeV180?.totalRemaining,phase:match.hordeV180?.phase}}:{}),
   ...(relief?{reliefV220:relief}:{}),
   ...(bypass?{bypassV221:bypass}:{}),
   ...(gantry?{gantryV222:gantry}:{}),
@@ -615,6 +623,7 @@ export function getXenoTrialsOperationViewV188(match){
   ...(deflectors?{deflectorCalibrationV226:deflectors}:{}),
   ...(entry.batteryTicksV219?{batteryV219:{...batteryStatus(state,entry),depleted:state.failureReason==='structure-destroyed'}}:{}),
   instruction:entry.instruction,hint:state.status==='failed'?`Évaluation interrompue : ${failureLabel}.`:state.status==='completed'?'Objectifs validés.':
+   entry.escapeV252&&target?.locked?`Neutralisez les contacts de la vague ${match.hordeV180.wave} pour ouvrir le poste.`:
    target?.contested?'Écartez ou neutralisez les contacts dans le périmètre balisé.':
    relief&&!relief.open?'Placez-vous près du poste avant de neutraliser le dernier contact.':
    bypass?.phase==='locked'?'Neutralisez le vigile pour déverrouiller le poste.':
@@ -631,7 +640,7 @@ export function getXenoTrialsOperationViewV188(match){
   target:target?{x:target.x,radius:target.radius,label:target.label,
    ...(entry.kind==='beacon'?{id:target.id,windowOpen:target.windowOpen,windowRemainingTicks:target.windowRemainingTicks}:{}),
    ...(entry.relayPressureV218?{contested:target.contested}:{}),
-   ...(archive?{locked:target.locked}:{}),
+   ...(archive||entry.escapeV252?{locked:target.locked}:{}),
    ...(deflectors?{guardZone:target.guardZone}:{}),
-   ...(['extraction','purge'].includes(entry.kind)||entry.isolationV212||entry.relayPressureV218||relief||bypass||gantry||grounding||archive||deflectors?{id:target.id,kind:target.kind,progress:target.progress,requiredTicks:target.requiredTicks}:{})}:null};
+   ...(['extraction','purge'].includes(entry.kind)||entry.isolationV212||entry.relayPressureV218||relief||bypass||gantry||grounding||archive||deflectors||entry.escapeV252?{id:target.id,kind:target.kind,progress:target.progress,requiredTicks:target.requiredTicks}:{})}:null};
 }

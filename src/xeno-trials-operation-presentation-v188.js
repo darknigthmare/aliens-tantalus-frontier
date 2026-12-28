@@ -58,8 +58,8 @@ export function getXenoTrialsOperationHudV188(match) {
   let extractionWorkV203 = null;
   const purgeV204 = getXenoTrialsPurgeTelemetryV204(match, view, XENO_TRIALS_ARENA_V105);
   if (target && body) {
-    const contact = target.guardZone ? player.y === 0 && Math.abs(player.x - target.x) <= target.radius
-      : isXenoTrialsOperationContactV251(player, target);
+    const contact = !target.locked && (target.guardZone ? player.y === 0 && Math.abs(player.x - target.x) <= target.radius
+      : isXenoTrialsOperationContactV251(player, target));
     const label = contact ? target.label : target.x < body.center ? `← ${target.label}` : `${target.label} →`;
     if (view.kind === 'beacon') {
       const open = target.windowOpen;
@@ -69,6 +69,7 @@ export function getXenoTrialsOperationHudV188(match) {
       beaconWindow = { id: target.id, open, contact, remainingTicks: target.windowRemainingTicks, seconds };
     } else {
       instruction = contact ? `${label} · MAINTENEZ INTERAGIR` : label;
+      if (view.escapeV252 && target.locked) instruction = `${label} · NEUTRALISEZ LES CONTACTS DE LA VAGUE ${view.escapeV252.wave}`;
       if (contact && view.isolationV212) instruction += ` · ${Math.floor(target.progress * 100 / target.requiredTicks)} %`;
       if (view.relayPressureV218) {
         if (target.contested) instruction = `${label} · PÉRIMÈTRE CONTESTÉ`;
@@ -154,7 +155,7 @@ export function drawXenoTrialsOperationV188(ctx, match, arena, { plane = 'rear',
     if (!Number.isFinite(entity.x) || !Number.isFinite(entity.radius)) continue;
     if (entity.kind === 'supply' && (entity.carried || entity.delivered)) continue;
     const access = collector && entity.kind === 'terminal' && !entity.completed ? collector.phase === 'open'
-      : archive && !entity.completed ? !entity.locked : deflectors && !entity.guardZone && !entity.completed ? deflectors.phase === 'ready'
+      : (archive || view.escapeV252) && !entity.completed ? !entity.locked : deflectors && !entity.guardZone && !entity.completed ? deflectors.phase === 'ready'
       : !entity.active ? null : relief ? relief.open : bypass ? bypass.phase === 'ready' || bypass.phase === 'open'
       : grounding ? grounding.phase === 'manual' || grounding.phase === 'open' : null;
     const color = entity.contested ? '#ed997c' : entity.kind === 'beacon' ? beaconColor(entity)

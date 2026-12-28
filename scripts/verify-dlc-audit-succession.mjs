@@ -1373,6 +1373,9 @@ import { CONTROL_ARCH_BASELINE_20270102, CONTROL_ARCH_SUCCESSORS_20270102, revie
 // BEGIN POST-PASSE-12 IMPORT XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
 import { XENO_REFERENCE_BIOFORGE_V251_BASELINE_20261227, XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227, reviewedXenoReferenceBioforgeV25120261227 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+// BEGIN POST-PASSE-12 IMPORT XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+import { XENO_REFERENCE_PRODUCTION_V252_BASELINE_20261227, XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227, reviewedXenoReferenceProductionV25220261227 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3999,3 +4002,33 @@ test('post-passe-12 tail link XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227 a
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+
+// BEGIN POST-PASSE-12 TEST XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+test('post-passe-12 tail link XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227 admits exactly its reviewed bytes', () => {
+  assert.equal(XENO_REFERENCE_PRODUCTION_V252_BASELINE_20261227, 'a2b3e25541a5a9af57d04689c4d8eede71288b43');
+  assert.deepEqual(Object.keys(XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227), ["package.json", "scripts/audit-xeno-reference-port-v251.mjs", "scripts/build-asset-filter.mjs", "scripts/build-xeno-trials-v207.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-xeno-flight-v251.mjs", "scripts/verify-xeno-reference-variants-v251.mjs", "scripts/verify-xeno-trials-artifact-v207.mjs", "specs/013-bioforge/tasks.md", "src/catalog-ui-v62.js", "src/enemy-reference-variants-v251.js", "src/enemy-user-pose-runtime-v87.js", "src/xeno-trials-character-route-ui-v231.js", "src/xeno-trials-duel-checkpoint-v197.js", "src/xeno-trials-engine-v96.js", "src/xeno-trials-flight-v251.js", "src/xeno-trials-horde-checkpoint-v186.js", "src/xeno-trials-horde-v180.js", "src/xeno-trials-operation-presentation-v188.js", "src/xeno-trials-operations-v188.js", "src/xeno-trials-progress-v96.js", "src/xeno-trials-runtime-v96.js", "src/xeno-trials-scale-v110.js", "src/xeno-trials-signatures-v147.js", "src/xeno-trials-ui-v96.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedXenoReferenceProductionV25220261227(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoReferenceProductionV25220261227(path, digest), /Broken xeno\-reference\-production\-v252 source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227

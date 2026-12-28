@@ -26,3 +26,11 @@
 - [x] T105 Lisibilité mobile du canvas V251 : cadrage dédié à 390 px (marine ≈ 55 px CSS), HUD 12 px, visée inverse et rotation sans recouvrement. QA Chromium à 390×844/DPR 2 et 1366×768, pause, sas et rechargement ; appareil physique non testé.
 - [x] T106 Son des cycles : sas, douche de sortie, incinérateur (`src/bioforge-lab-sound-v188.js`, synthèse du projet, 2026-12-26). Écoute humaine à faire.
 - [ ] T107 Escalade des échelles par l'opérateur (les passerelles restent réservées aux spécimens).
+
+## Variantes de référence : extensions Trials et BIOFORGE V252
+
+- [x] T110 Passe visuelle des 22 variantes : détails distinctifs revus, appendices de Hatsuné Born lissés, quatre tubes dorsaux de Tactical/Revenant rétablis, quatre ailes de la Queen contrôlées. Adaptations générées ; aucune certification globale 1:1.
+- [x] T111 22 atlas dédiés et 88 poses de déplacement/vol : ondulation, marche bipède/quadrupède, articulations mécaniques et battement des ailes. Stature native et replis sur la source conservés.
+- [x] T112 Trois piqués aériens distincts : anticipation, contact, garde et récupération vulnérable, coûts et horloges propres ; sauvegardes V251 admises.
+- [x] T113 Évasion BIOFORGE dans Trials > Opérations : trois vagues, terminaux physiques, finales King Red / Queen quatre ailes, prêt des 22 sujets limité à ces parcours, reprise et prime unique.
+- [x] T114 Équilibrage des 22 sujets sur 264 manches avant et après : puissance/vitesse/portée retouchées pour 14 profils, PV maximums, prix et géométries conservés. Bilan : `docs/forge/xeno-trials/reference-production-v252.json`.

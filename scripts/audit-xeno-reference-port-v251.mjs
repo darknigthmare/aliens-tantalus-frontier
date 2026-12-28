@@ -46,17 +46,27 @@ export const XENO_REFERENCE_NEW_INPUTS_V251 = Object.freeze({
 });
 const read = path => readFileSync(new URL('../'+path,import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+// Later reviewed tails recover the exact V251 evidence; its frozen hashes stay unchanged.
+function reviewedBytes(path, bytes, digest, label) {
+  if (sha(bytes) === digest) return bytes;
+  let reviewed;
+  try { reviewed = stripPostPasse12Links20261205(path, bytes, digest); }
+  catch { assert.fail(label + path); }
+  assert.equal(sha(reviewed), digest, label + path);
+  return reviewed;
+}
 export function verifyXenoReferencePortV251(readSource=read){
   const receipts=hostAudit.XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227;
   assert.ok(receipts&&Object.keys(receipts).length>0,'V251 runtime awaits its own final source freeze.');
   assert.equal(hostAudit.XENO_REFERENCE_BIOFORGE_V251_BASELINE_20261227,XENO_REFERENCE_BASELINE_V251);
   for(const [path,r]of Object.entries(receipts)){
-    const bytes=readSource(path);assert.equal(sha(bytes),r.currentSha256,'Unreviewed V251 source: '+path);
+    const bytes=readSource(path);
+    reviewedBytes(path,bytes,r.currentSha256,'Unreviewed V251 source: ');
     assert.equal(sha(stripPostPasse12Links20261205(path,bytes,r.previousSha256)),r.previousSha256,path);
   }
   assert.ok(Object.keys(XENO_REFERENCE_NEW_INPUTS_V251).length>=30,'V251 new source inputs await freeze.');
   for(const[path,digest]of Object.entries(XENO_REFERENCE_NEW_INPUTS_V251))
-    assert.equal(sha(readSource(path)),digest,'Unreviewed V251 new input: '+path);
+    reviewedBytes(path,readSource(path),digest,'Unreviewed V251 new input: ');
   return {baseline:XENO_REFERENCE_BASELINE_V251,successors:Object.keys(receipts).length,
     newInputs:Object.keys(XENO_REFERENCE_NEW_INPUTS_V251).length,artisticApprovalTransferred:false};
 }

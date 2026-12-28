@@ -12,6 +12,7 @@ import { XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_
 import { XENO_TRIALS_STARTERS_V96 } from '../src/xeno-trials-progress-v96.js';
 import { getXenoTrialsOpponentCandidatesV119 } from '../src/xeno-trials-selection-v97.js';
 import { XENO_TRIALS_MENU_ATLASES_V222 } from '../src/xeno-trials-menu-atlases-v222.js';
+import { XENO_REFERENCE_ANIMATIONS_V252 } from '../src/xeno-reference-animation-v252.js';
 import { getXenoTrialsOfflineDuelV223 } from '../src/xeno-trials-offline-v223.js';
 
 export async function verifyXenoTrialsArtifactV207(root) {
@@ -64,6 +65,11 @@ export async function verifyXenoTrialsArtifactV207(root) {
   }
   for (const stage of XENO_TRIALS_STAGES_V96) verifyRecipe({ stageId: stage.id });
   const offlinePaths = new Set(context.checked.SHELL);
+  assert.equal(XENO_REFERENCE_ANIMATIONS_V252.length, 22);
+  for (const atlas of XENO_REFERENCE_ANIMATIONS_V252) {
+    assert.ok(offlinePaths.has(atlas.path), `Missing offline reference motion atlas: ${atlas.path}`);
+    assert.equal(fingerprints.get(atlas.path), atlas.sha256, atlas.path);
+  }
   for (const atlas of Object.values(XENO_TRIALS_MENU_ATLASES_V222)) {
     assert.ok(offlinePaths.has(atlas.path), `Missing offline menu atlas: ${atlas.path}`);
     assert.equal(shipped.find(file => '/' + file.path === atlas.path)?.sha256, atlas.sha256, atlas.path);

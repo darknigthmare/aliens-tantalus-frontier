@@ -1,3 +1,4 @@
+import { PUBLIC_REFERENCE_MOTION_ROOT_V252, publicReferenceProductionPathAdmissionV252 } from './public-xeno-reference-production-v252.mjs';
 import { PUBLIC_XENO_REFERENCE_ROOT_V251, publicXenoReferencePathAdmissionV251 } from './public-xeno-reference-admissions-v251.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { publicXenoProductionPathAdmissionV206 } from './public-xeno-production-admissions-v206.mjs';
@@ -307,6 +308,8 @@ export function createBuildAssetFilter(projectRoot, {
     // fs.cp also visits the source root (relative path ''). This is a container,
     // not a distributable filename; descend before applying file-path rules.
     if (sourcePath === '') return true;
+    const productionAdmissionV252 = publicReferenceProductionPathAdmissionV252(sourcePath, { directory: sourcePath === PUBLIC_REFERENCE_MOTION_ROOT_V252, built: true });
+    if (productionAdmissionV252 !== null) return productionAdmissionV252;
     const referenceAdmissionV251 = publicXenoReferencePathAdmissionV251(sourcePath, { directory: sourcePath === PUBLIC_XENO_REFERENCE_ROOT_V251, built: true });
     if (referenceAdmissionV251 !== null) return referenceAdmissionV251;
     const covenantAdmission = publicCovenantPathAdmissionV011(sourcePath, { directory: sourcePath === 'assets/openai/sprites/alien-covenant-v011', built: true });

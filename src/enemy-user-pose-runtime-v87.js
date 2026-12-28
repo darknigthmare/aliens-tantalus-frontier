@@ -3,8 +3,11 @@ import { getEnemyStaticPoseV96 as getEnemyUserCasteV87, getEnemyStaticPoseRanged
 import { requestEnemyImportAnimationV107, drawEnemyImportAnimationV107 } from './enemy-import-animation-v107.js';
 import { resolveHumanPoseGeometryV133 } from './human-visual-contract-v133.js';
 import { createEnemyDistanceGaitTrackerV141 } from './enemy-distance-gait-v141.js';
+import { getXenoReferenceAnimationV252, requestXenoReferenceAnimationV252, createXenoReferenceMotionTrackerV252,
+  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252, getXenoReferenceAnimationEnvelopeV252 } from './xeno-reference-animation-v252.js';
 
 const observeEnemyGaitV141 = createEnemyDistanceGaitTrackerV141();
+const observeReferenceMotionV252 = createXenoReferenceMotionTrackerV252();
 
 const clampV95 = (value, low, high) => Math.max(low, Math.min(high, value));
 const overlapV95 = (a, b) => a && b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -51,9 +54,14 @@ export function getUserPoseVisibleBoundsV95(enemy, facing = enemy?.facing) {
   const scale = (facing === -1 ? -1 : 1) * (d.sourceFacing === -1 ? -1 : 1);
   const x1 = (left / d.sourceWidth - d.pivot.x) * d.renderWidth * scale;
   const x2 = (right / d.sourceWidth - d.pivot.x) * d.renderWidth * scale;
-  return { x: enemy.x + enemy.w / 2 + Math.min(x1, x2),
+  const source = { x: enemy.x + enemy.w / 2 + Math.min(x1, x2),
     y: enemy.y + enemy.h * (d.groundContact === false ? .5 : 1) + (top / d.sourceHeight - d.pivot.y) * d.renderHeight,
     w: Math.abs(x2 - x1), h: (bottom - top) / d.sourceHeight * d.renderHeight };
+  const motion = getXenoReferenceAnimationEnvelopeV252(d,{x:enemy.x + enemy.w / 2,
+    y:enemy.y + enemy.h * (d.groundContact === false ? .5 : 1),facing});
+  if (!motion) return source;
+  const x = Math.min(source.x,motion.left), y = Math.min(source.y,motion.top);
+  return {x,y,w:Math.max(source.x + source.w,motion.right) - x,h:Math.max(source.y + source.h,motion.bottom) - y};
 }
 
 /** Water specimens and the reviewed reference flyers fit both facing directions. */
@@ -138,6 +146,18 @@ export function drawUserCastePoseV87(ctx, enemy, image, options = {}) {
   if (!definition || !enemy.alive || !isUserCasteImageReadyV87(image, definition)) return false;
   const human = resolveHumanPoseGeometryV133({ actor: enemy, definition });
   enemy.humanVisualV133 = human;
+  const reference = getXenoReferenceAnimationV252(definition);
+  if (reference) {
+    requestXenoReferenceAnimationV252(options.imageStore,definition);
+    const enabled = options.movementEnabled !== false && !enemy.dormant && !enemy.ventTransit
+      && !['staggerClock','hurtClock','v52HurtClock'].some(key => Number(enemy[key]) > 0);
+    const motion = observeReferenceMotionV252(enemy,options.timeSeconds,{ context:definition.id,enabled,
+      stature:definition.targetOpaqueHeight,stride:reference.stride });
+    const frame = sampleXenoReferenceFrameV252(reference,enemy,options.timeSeconds,
+      { enabled,reducedMotion:options.reducedMotion,motion,attacking:enemy.attacking || enemy.pendingMelee });
+    if (drawXenoReferenceFrameV252(ctx,definition,options.imageStore,frame,{ x:enemy.x + enemy.w / 2,
+      y:enemy.y + enemy.h * (definition.groundContact === false ? .5 : 1),facing:enemy.facing })) return true;
+  }
   requestEnemyImportAnimationV107(options.imageStore, definition);
   const distanceGait = human ? observeEnemyGaitV141(enemy, options.timeSeconds, {
     context: definition.id, movementEnabled: options.movementEnabled, reducedMotion: options.reducedMotion

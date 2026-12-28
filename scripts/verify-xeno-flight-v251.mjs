@@ -80,7 +80,8 @@ for(const id of flyers){
     assert.deepEqual(restored.fighters,snapshot.fighters);
     setXenoTrialsPausedV96(restored,false);advance(m,10,{guard:true});advance(restored,10,{guard:true});
     assert.deepEqual(restored.fighters,m.fighters);
-    const limits=getXenoTrialsFlightLimitsV251(snapshot.fighters[0],ARENA);
+    // A forgery must also lie outside the source bounds retained for legacy V251 checkpoints.
+    const limits=getXenoTrialsFlightLimitsV251(snapshot.fighters[0],ARENA,true);
     for(const [key,value]of [['y',limits.maximumAltitude+1],['y',limits.minimumAltitude-1],['x',limits.minimumX-1]]){
       const forged=clone(snapshot);forged.fighters[0][key]=value;
       assert.equal(createXenoTrialsDuelCheckpointV197(forged,ticket.config),null,`${key}:${value}`);

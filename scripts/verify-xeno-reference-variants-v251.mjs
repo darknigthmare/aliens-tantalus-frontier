@@ -96,7 +96,7 @@ for(const asset of assets){
     const p=getEnemyStaticPoseV96(`pose-v${asset.series}-${asset.slug}`);
     assert.equal(p,profiles.find(p=>p.basename===asset.slug));assert.equal(p.sourceSeries,asset.series);
     assert.equal(p.visualRevision,251);assert.equal(p.reviewStatus,'reconstructed-static-adaptation');assert.equal(p.canonExact,false);assert.equal(p.identityVerified,false);
-    assert.equal(p.sourceSha256,null);assert.equal(p.originalPath,null);assert.equal(p.animationStatus,'missing');
+    assert.equal(p.sourceSha256,null);assert.equal(p.originalPath,null);assert.equal(p.animationStatus,'four-pose-adaptation');
     assert.equal(p.automaticEncounter,false);assert.equal(p.acid,0);assert.equal(p.rangedBehavior,'melee');
     assert.equal(BIOFORGE_TERRESTRIAL_ROSTER_V80.find(e=>e.profileId===p.id)?.path,p.path);
     assert.equal(validateBioforgeSelectionV80({profileId:p.id,quantity:1}).ok,true);

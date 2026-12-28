@@ -1,4 +1,5 @@
 import { getXenoTrialsPaintedAssetsV250 } from '../src/xeno-trials-painted-atlas-v250.js';
+import { getXenoReferenceAnimationPathsV252 } from '../src/xeno-reference-animation-v252.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -75,8 +76,9 @@ export async function planXenoTrialsBuildV207(base, info) {
     .map(path => required(path.slice(1)));
   const menuMedia = XENO_TRIALS_MENU_ASSETS_V222.map(path => required(path.slice(1)));
   const paintedMediaV250 = getXenoTrialsPaintedAssetsV250().map(path => required(path.slice(1)));
+  const referenceMotionV252 = getXenoReferenceAnimationPathsV252().map(path => required(path.slice(1)));
   const transitMedia = XENO_TRIALS_TRANSIT_ASSETS_V239.map(path => required(path.slice(1)));
-  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]);
+  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250, ...referenceMotionV252]);
   for (const path of modules) {
     assert.notEqual(path, 'src/app.js', 'The Trials package cannot boot the campaign application.');
     const code = await readFile(join(base, path), 'utf8');
@@ -118,7 +120,7 @@ export async function planXenoTrialsBuildV207(base, info) {
     ...[...entranceStages].flatMap(stageAssets)
   ].map(path => required(path.slice(1)));
   const copyPaths = [...new Set([...modules, ...css, ...assets, required('LICENSE_NOTICE.md')])].sort();
-  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]
+  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250, ...referenceMotionV252]
     .map(path => '/' + path);
   // AudioAssetBankV77 uses the stamped sound hash in the request URL.
   const audioUrls = audioSources.map(({ path, sha256 }) => `${path}?v=${sha256.slice(0, 16)}`);
