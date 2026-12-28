@@ -24,6 +24,8 @@ import {
 } from './bioforge-lab-render-v188.js';
 import { restoreBioforgePlayerPhysicalV87 } from './bioforge-physical-state-v87.js';
 import { resolveBioforgeCanvasViewV251, projectBioforgePointerV251, drawBioforgeMobileHudV251 } from './bioforge-mobile-view-v251.js';
+import { XENO_REFERENCE_ACTIONS_V253 } from './xeno-reference-actions-v253.js';
+import { currentLanguageV185 } from './i18n-v185.js';
 
 export const BIOFORGE_AMBULATORY_KEYS_V188 = Object.freeze(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyE']);
 export const BIOFORGE_PURGE_ANIMATION_SECONDS_V188 = 1.6;
@@ -31,6 +33,30 @@ export const BIOFORGE_LAB_CAPTION_SECONDS_V188 = 4;
 const MOVE_KEYS = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight']);
 const PHASE_LABELS_V188 = BIOFORGE_LAB_PHASE_LABELS_V188;
 const VIEW_W = 1280;
+const referenceIds = new Set(XENO_REFERENCE_ACTIONS_V253.map(sheet => sheet.profileId));
+
+// An armoured specimen can outlast the first magazine. Derive the warning
+// directly from live actors so pause, cancellation and reload all agree.
+export function bioforgeCombatReadoutV253(player, enemies, reloadKey, english = false) {
+  const { health, ammo, magazineSize, ammoReserve } = player;
+  const hp = Math.max(0, Math.ceil(health)) + (english ? ' HP' : ' PV');
+  let action = '';
+  if (player.reloading || player.reloadClock > 0) action = english ? 'RELOADING' : 'RECHARGE…';
+  else if (!ammo && !ammoReserve) action = english ? 'EMPTY' : 'À SEC';
+  else if (ammo <= 3 && ammoReserve > 0) {
+    const key = String(reloadKey() || '').replace(/^(Key|Digit)/, '');
+    action = (key ? key + ' ' : '') + (english ? 'RELOAD' : 'RECHARGER');
+  }
+  let left = false, right = false;
+  for (const enemy of enemies) {
+    if (!enemy.alive || enemy.dormant || enemy.ventTransit || !(enemy.attackWindupClock > 0) || !referenceIds.has(enemy.profileId)) continue;
+    if (enemy.x + enemy.w / 2 < player.x + player.w / 2) left = true;
+    else right = true;
+  }
+  const status = [hp, (english ? 'AMMO ' : 'MUN. ') + ammo + '/' + magazineSize, action].filter(Boolean).join(' · ');
+  const warning = left || right ? (left ? '← ' : '') + (english ? 'ATTACK' : 'FRAPPE') + (right ? ' →' : '') : '';
+  return { status, warning, low: ammo <= 3 };
+}
 
 function labRandom(seed = 188) {
   let value = seed >>> 0 || 1;
@@ -41,6 +67,7 @@ export function withBioforgeContainmentLabV188(Base) {
   return class BioforgeContainmentLabV188 extends Base {
     constructor(canvas, options = {}) {
       super(canvas, options);
+      this.bioforgeReloadKeyV253 = options.reloadKeyV253 || (() => 'KeyR');
       this.bioforgeLabVfxV188 = createBioforgeLabVfxV188();
       this.bioforgeLabRandomV188 = labRandom(188);
       this.bioforgeAmbulatoryV188 = null;
@@ -465,6 +492,11 @@ export function withBioforgeContainmentLabV188(Base) {
       const single = profileCount === 1 ? board.find(row => row.profileId === snapshot.composition[0].profileId)?.name : null;
       const profileLabel = single ? String(single).toUpperCase() : profileCount > 1 ? `MIXTE (${profileCount} PROFILS)` : 'AUCUN PROFIL';
       const frame = this.getBioforgeCanvasViewV251();
+      const combat = snapshot.phase === 'combat' && this.player?.alive
+        && snapshot.composition?.some(line => referenceIds.has(line.profileId))
+        ? bioforgeCombatReadoutV253(this.player, this.enemies, () =>
+          this.canvas?.ownerDocument?.getElementById?.('bioforge-reload-v80')?.offsetWidth ? 'KeyR' : this.bioforgeReloadKeyV253(),
+          currentLanguageV185() === 'en') : null;
       if (frame.mobile) {
         const zone = getBioforgeLabZoneV188((this.player?.x || 0) + (this.player?.w || 0) / 2);
         const issue = this.bioforgeUserPoseIssueV87;
@@ -472,9 +504,11 @@ export function withBioforgeContainmentLabV188(Base) {
         const canvasRect = this.canvas?.getBoundingClientRect?.();
         const terminal = this.canvas?.closest?.('.bioforge-level-shell')?.querySelector?.('.bioforge-terminal-v80')?.getBoundingClientRect?.();
         drawBioforgeMobileHudV251(ctx, frame, {
-          title: `BIOFORGE · ${PHASE_LABELS_V188[snapshot.phase] || String(snapshot.phase).toUpperCase()}${zone ? ` · ${zone.label}` : ''}`,
-          summary: `${profileLabel} · ${snapshot.printed}/${snapshot.quantity} IMPRIMÉS · ${snapshot.kills} NEUTRALISÉS`,
-          instruction: prompt || this.getBioforgeLabInstructionV188(snapshot), caption: this.bioforgeLabCaptionV188,
+          title: combat ? `${profileLabel} · ${snapshot.printed}/${snapshot.quantity}`
+            : `BIOFORGE · ${PHASE_LABELS_V188[snapshot.phase] || String(snapshot.phase).toUpperCase()}${zone ? ` · ${zone.label}` : ''}`,
+          summary: combat?.status || `${profileLabel} · ${snapshot.printed}/${snapshot.quantity} IMPRIMÉS · ${snapshot.kills} NEUTRALISÉS`,
+          instruction: combat?.warning || prompt || this.getBioforgeLabInstructionV188(snapshot),
+          caption: combat?.warning || combat?.low ? null : this.bioforgeLabCaptionV188,
           secure: snapshot.isolation.secure, combat: snapshot.phase === 'combat',
           obstruction: terminal && canvasRect ? { left: terminal.left - canvasRect.left, top: terminal.top - canvasRect.top,
             right: terminal.right - canvasRect.left, bottom: terminal.bottom - canvasRect.top } : null,
@@ -498,10 +532,12 @@ export function withBioforgeContainmentLabV188(Base) {
       ctx.fillStyle = '#ccd9cc';
       ctx.font = '12px monospace';
       ctx.fillText(`${profileLabel} · ${snapshot.printed}/${snapshot.quantity} IMPRIMÉS · ${snapshot.kills} NEUTRALISÉS`, x + 16, y + 46);
-      const instruction = this.getBioforgeLabInstructionV188(snapshot);
+      const instruction = combat ? [combat.status, combat.warning].filter(Boolean).join('    ') : this.getBioforgeLabInstructionV188(snapshot);
       if (instruction) {
-        ctx.fillStyle = snapshot.phase === 'combat' ? '#df8f7d' : '#d8bd79';
-        ctx.fillText(instruction, x + 16, y + 64);
+        if (combat) ctx.font = 'bold 14px monospace';
+        ctx.fillStyle = combat ? (combat.low || combat.warning ? '#ffda89' : '#c1e9d8')
+          : snapshot.phase === 'combat' ? '#df8f7d' : '#d8bd79';
+        ctx.fillText(instruction, x + 16, y + 64, w - 32);
       }
       ctx.restore();
       drawBioforgeLabCaptionV188(ctx, this.bioforgeLabCaptionV188);

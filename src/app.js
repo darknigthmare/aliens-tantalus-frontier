@@ -444,6 +444,7 @@ function hubCrisisRecordedDeckV188(crisis) {
 }
 const bioforgeRuntimeV80 = new BioforgeRuntimeV80(byId('bioforge-canvas-v80'), {
   audio,
+  reloadKeyV253: () => normalizeKeyBindingsV188(saveSystem.data?.settings?.keyBindingsV188).reload,
   onEvent: handleBioforgeEventV80,
   onPersist: persistBioforgeV80
 });

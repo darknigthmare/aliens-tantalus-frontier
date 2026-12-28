@@ -233,6 +233,7 @@
     "measure:xeno:loading:v253": "node scripts/measure-xeno-reference-loading-v253.mjs",
     "qa:xeno:routes:v253": "node scripts/qa-xeno-reference-escape-v252.mjs --routes",
     "qa:xeno:actions:v253": "node scripts/qa-xeno-reference-actions-v253.mjs",
+    "qa:xeno:lab:v253": "node scripts/qa-xeno-reference-lab-v253.mjs",
     "qa:xeno:controls:v253": "node scripts/qa-xeno-reference-controls-v253.mjs"
   },
   "engines": {

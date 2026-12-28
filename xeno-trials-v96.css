@@ -754,3 +754,14 @@
     transform: translateY(clamp(-100%,calc((56cqw + 4 * var(--xt-key) + 32px - 100cqh) / 2),0px));
   }
 }
+
+/* Long specimen names must fit the identification panel beside the art,
+   including the narrower target slot in an operation. */
+#xeno-trials-v96 .xt-selection-preview:has([data-xt-compare]) .xt-specimen-identity {
+  container-type: inline-size;
+  padding-inline: clamp(8px, 1.15vw, 18px);
+}
+#xeno-trials-v96 .xt-selection-preview:has([data-xt-compare]) .xt-specimen-identity > strong {
+  font-size: clamp(14px, 13cqi, 35px);
+  line-height: 1.06;
+}

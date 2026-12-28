@@ -29,6 +29,7 @@ export const ACTION_SOURCE_ONLY_V253 = new Set([
   'scripts/xeno-reference-runtime-host-v253.mjs',
   'scripts/xeno-reference-play-v253.mjs',
   'scripts/measure-xeno-reference-loading-v253.mjs',
+  'scripts/qa-xeno-reference-lab-v253.mjs',
   'scripts/qa-xeno-reference-actions-v253.mjs',
   'scripts/qa-xeno-reference-controls-v253.mjs',
   'scripts/fixtures/xeno-reference-legacy-v252.json',

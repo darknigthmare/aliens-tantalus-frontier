@@ -49,3 +49,5 @@
 - [x] T124 Relier six bruitages aux familles et au piqué dans Trials. Dans le laboratoire, déclencher un signal par amorce d’attaque sur le canal des effets. Mesures, conditions et procédure de vérification dans `docs/forge/xeno-trials/reference-field-tests-v253.json`.
 - [ ] T125 Reproduire T121 et T122 sur téléphone et manette physiques. Aucun matériel de ce type n’était accessible dans l’environnement de validation.
 - [x] T126 Guider les trois volants entre les passerelles de BIOFORGE avec 48 poses d’ailes repliées réservées au laboratoire. Vérifier cinq approches par sujet, le retour au vol déployé et la reprise de partie. Permettre aux trois grands attaquants de se rapprocher quand un obstacle bloque la frappe.
+- [x] T127 Afficher la santé, le chargeur, la commande de recharge et le côté de la frappe dans le laboratoire. Vérifier la victoire en 14 tirs avec Obsidienne au clavier réaffecté et au tactile simulé. Relire le briefing et les noms des 22 sujets sur sept formats.
+- [x] T128 Rendre reproductible la mesure de mémoire proportionnelle de Chromium sous Linux sur deux distributions autonomes et conserver les 14 relevés dans le rapport de terrain.

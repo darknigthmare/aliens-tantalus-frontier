@@ -90,6 +90,17 @@ async function controls() {
   await page.locator('[data-xt-activity="xto252-bioforge-escape-queen"]').click();
   await xt('search').fill('Obsidienne');
   await page.locator('[data-xt-fighter="reference-v195-robot-xeno-obsidian"]').click();
+  const [intro,orders] = await page.locator('.xt-briefing-orders>p').allTextContents();
+  check('Consigne affichée une seule fois',intro && orders && !orders.startsWith(intro),{intro,orders});
+  const whole = await page.locator('.xt-selection-preview[data-slot="player"] .xt-specimen-identity>strong').evaluate(el=>{
+    const node=el.firstChild, start=node.data.indexOf('Obsidienne');
+    if (start<0) return false;
+    const range=document.createRange();
+    range.setStart(node,start);
+    range.setEnd(node,start+'Obsidienne'.length);
+    return range.getClientRects().length===1 && el.scrollWidth<=el.clientWidth+1;
+  });
+  check('Nom Obsidienne sans coupure',whole);
   await xt('confirm-fighters').click();await xt('start').click();await waitPlay();
   const box=await xt('canvas').boundingBox();
   const at=(rx,ry,id)=>({x:box.x+box.width*rx,y:box.y+box.height*ry,id});

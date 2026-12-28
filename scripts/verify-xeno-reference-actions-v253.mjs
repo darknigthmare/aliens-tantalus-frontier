@@ -13,6 +13,7 @@ import { XENO_REFERENCE_ACTION_DATA_V253 as data } from '../src/xeno-reference-a
 import { XENO_REFERENCE_ACTIONS_V253 as actions, XENO_LAB_FLIGHT_V253 as folded, createXenoReferenceActionsV253 as make, getXenoReferenceActionsV253 as action,
   drawXenoReferenceActionV253 as draw, sampleXenoReferenceActionV253 as sample, sampleXenoLabActionV253 as lab } from '../src/xeno-reference-actions-v253.js';
 import { host, trialId, decoded } from './xeno-reference-runtime-host-v253.mjs';
+import { bioforgeCombatReadoutV253, withBioforgeContainmentLabV188 } from '../src/bioforge-lab-runtime-v188.js';
 
 const sha = path => createHash('sha256').update(readFileSync(new URL('..'+path,import.meta.url))).digest('hex');
 const receipt = state => state.rigViewsV154.find(view=>view.side==='player')?.referenceActionV253;
@@ -280,5 +281,59 @@ test('the 48 tucked poses use one scale per animal and preserve both sides, the 
       actor.alive=false;assert.ok(render(images,{collapseV253:1}));
       assert.equal(frame,11);assert.equal(pivot[1],actor.groundY);
     }
+  }
+});
+
+test('BIOFORGE reads the actual magazine, reload progress and live attack sides without changing combat',()=>{
+  const player=Object.freeze({x:100,w:36,health:90.7,ammo:2,magazineSize:12,ammoReserve:1600});
+  const enemy=Object.freeze({x:210,w:50,alive:true,profileId:profiles[0].id,attackWindupClock:.2});
+  const key=()=>'KeyT';
+  assert.deepEqual(bioforgeCombatReadoutV253(player,[enemy],key),{status:'91 PV · MUN. 2/12 · T RECHARGER',warning:'FRAPPE →',low:true});
+  assert.deepEqual(bioforgeCombatReadoutV253({...player,reloading:true},[enemy,{...enemy,x:0}],key,true),
+    {status:'91 HP · AMMO 2/12 · RELOADING',warning:'← ATTACK →',low:true});
+  assert.equal(bioforgeCombatReadoutV253({...player,ammo:0,ammoReserve:0},[],key).status,'91 PV · MUN. 0/12 · À SEC');
+  assert.equal(bioforgeCombatReadoutV253({...player,ammo:0},[],()=>null).status,'91 PV · MUN. 0/12 · RECHARGER');
+  assert.match(bioforgeCombatReadoutV253({...player,ammo:0,reloadClock:.5},[],key).status,/RECHARGE…$/);
+  for(const change of [{alive:false},{dormant:true},{ventTransit:true},{attackWindupClock:0},{profileId:'not-reviewed'}])
+    assert.equal(bioforgeCombatReadoutV253(player,[{...enemy,...change}],key).warning,'');
+  assert.deepEqual(bioforgeCombatReadoutV253({...player,ammo:12},[{...enemy,x:0}],()=>assert.fail('unnecessary binding lookup')),
+    {status:'91 PV · MUN. 12/12',warning:'← FRAPPE',low:false});
+});
+
+test('all 22 laboratory opponents keep reload on the visible touch key or the rebound keyboard key',()=>{
+  const prototype=withBioforgeContainmentLabV188(class {}).prototype;
+  for(const mobile of [false,true])for(const art of profiles){
+    const status=[],frame={mobile,cssWidth:mobile?320:1280,cssHeight:mobile?180:720};
+    const ctx={save(){},restore(){},scale(){},fillRect(){},strokeRect(){},measureText:t=>({width:t.length*7.23}),
+      fillText:(t,x,y)=>status.push({t,x,y})};
+    const engine={player:{x:1330,w:40,alive:true,health:82.5,ammo:0,magazineSize:12,ammoReserve:1588},enemies:[],
+      canvas:{ownerDocument:{getElementById:id=>id==='bioforge-reload-v80'?{offsetWidth:mobile?45:0}:null}},
+      bioforgeReloadKeyV253:()=> 'KeyT',bioforgeLabDisplayCacheV188:{board:[{profileId:art.id,name:art.name}]},
+      getBioforgeCanvasViewV251:()=>frame,getBioforgeLabInstructionV188:()=> 'CONFINEMENT',
+      getBioforgeSnapshotV80:()=>({composition:[{profileId:art.id}],phase:'combat',printed:1,quantity:1,kills:0,isolation:{secure:true}})};
+    prototype.drawBioforgeHudV80.call(engine,ctx);
+    assert.ok(status.some(v=>v.t.includes('83 PV · MUN. 0/12 · '+(mobile?'R':'T')+' RECHARGER')),art.name);
+    assert.ok(status.every(v=>v.x+v.t.length*7.23<=frame.cssWidth&&v.y<frame.cssHeight*.5),art.name);
+    if (mobile) {
+      // Station messages remain available once the immediate danger passes.
+      engine.bioforgeLabCaptionV188 = { text:'TERMINAL' };
+      status.length=0;
+      prototype.drawBioforgeHudV80.call(engine,ctx);
+      assert.ok(status.some(v=>v.t.includes('RECHARGER')));
+      engine.player.ammo=12;
+      engine.enemies=[{alive:true,profileId:art.id,attackWindupClock:.1,x:1400,w:60}];
+      status.length=0;
+      prototype.drawBioforgeHudV80.call(engine,ctx);
+      assert.ok(status.some(v=>v.t==='FRAPPE →'));
+      engine.enemies=[];
+      status.length=0;
+      prototype.drawBioforgeHudV80.call(engine,ctx);
+      assert.ok(status.some(v=>v.t==='TERMINAL'));
+      engine.bioforgeLabCaptionV188=null;
+    }
+    engine.getBioforgeSnapshotV80=()=>({composition:[{profileId:'legacy'}],phase:'combat',isolation:{secure:true}});
+    status.length=0;
+    prototype.drawBioforgeHudV80.call(engine,ctx);
+    assert.ok(status.some(v=>v.t==='CONFINEMENT')&&!status.some(v=>v.t.includes('RECHARGER')));
   }
 });

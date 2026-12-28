@@ -139,6 +139,19 @@ test('the field report identifies actual playbacks, simulated inputs and compara
   assert.equal(before.files,42);
   assert.equal(after.files,9);
   assert.ok(after.decodedRGBABytes<before.decodedRGBABytes && after.transferBytes<before.transferBytes);
+  assert.equal(report.processMemory.browser,report.performance.browser);
+  for (const stage of ['before','after']) {
+    const {beforeStartBytes,finishBytes,medianFinishBytes,medianDeltaBytes} = report.processMemory[stage];
+    assert.equal(beforeStartBytes.length,7);
+    assert.equal(finishBytes.length,7);
+    assert.ok([...beforeStartBytes,...finishBytes].every(n=>Number.isSafeInteger(n) && n>0));
+    const delta = finishBytes.map((n,i)=>n-beforeStartBytes[i]);
+    assert.equal(medianFinishBytes,[...finishBytes].sort((a,b)=>a-b)[3]);
+    assert.equal(medianDeltaBytes,delta.sort((a,b)=>a-b)[3]);
+  }
+  assert.equal(report.lab.profile,'pose-v195-robot-xeno-obsidian');
+  assert.deepEqual(report.lab.runs.map(r=>[r.viewport.width,r.viewport.height,r.key,r.shots,r.ammoReserve,r.kills]),
+    [[1366,768,'T',14,1588,1],[390,844,'R',14,1588,1]]);
 });
 
 test('current bytes recover V252 and reject independent changes to the runtime, action art, sounds and measurements', () => {

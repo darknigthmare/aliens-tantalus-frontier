@@ -14,8 +14,10 @@
     "npm run test:xeno:references:v253",
     "npm run qa:xeno:controls:v253",
     "npm run qa:xeno:actions:v253",
+    "npm run qa:xeno:lab:v253",
     "npm run qa:xeno:routes:v253",
-    "npm run measure:xeno:loading:v253"
+    "npm run measure:xeno:loading:v253",
+    "BASELINE_URL=http://127.0.0.1:4753/ BASE_URL=http://127.0.0.1:4756/ npm run measure:xeno:loading:v253 -- --pss"
   ],
   "device": {
     "environment": "Chromium · CDP multi-touch + simulated standard Gamepad API · no physical device",
@@ -34,6 +36,8 @@
     ],
     "checks": [
       "Filtre des huit opérations BIOFORGE",
+      "Consigne affichée une seule fois",
+      "Nom Obsidienne sans coupure",
       "Deux contacts dans l’arène",
       "Glissement et annulation",
       "Stick et touche de frappe ensemble",
@@ -488,7 +492,7 @@
     "worker": "blocked",
     "scenario": "xto252-bioforge-escape-king",
     "method": "Trois contextes Chromium à froid par version de Trials autonome sur HTTP local. Même ticket et premier groupe. Le chargement inclut le décodage des images. Les délais entre images sont ceux de requestAnimationFrame sur 90 intervalles après l’introduction. Les médianes de chaque indicateur portent sur les trois essais.",
-    "scope": "Nombre et poids des images de référence chargées pendant la scène. Les octets RGBA sont estimés par largeur × hauteur × 4. La mémoire totale du processus et les performances d’un téléphone ne sont pas mesurées.",
+    "scope": "Nombre et poids des images de référence chargées pendant la scène. Les octets RGBA sont estimés par largeur × hauteur × 4. La mémoire des processus est mesurée séparément sous Linux. Ces essais ne mesurent pas les performances sur téléphone.",
     "before": {
       "roster": [
         "reference-v195-robot-xeno-obsidian",
@@ -524,6 +528,85 @@
       "p95FrameMs": 16.8,
       "decodedRGBABytes": 28244256,
       "transferBytes": 6004372
+    }
+  },
+  "lab": {
+    "entry": "Sauvegarde importée par les Options avec la recharge affectée à T. Ouverture du terminal par l’entrée QA de BIOFORGE. Déplacements, interactions, tirs et recharge au clavier ou au tactile simulé. Observation du texte dessiné sur le canvas et des compteurs de fin de combat.",
+    "profile": "pose-v195-robot-xeno-obsidian",
+    "result": "À trois cartouches ou moins, le texte reprend la touche affectée sur ordinateur ou le bouton R sur téléphone. L’alerte directionnelle apparaît pendant la préparation de la frappe.",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "key": "T",
+        "shots": 14,
+        "ammoReserve": 1588,
+        "kills": 1
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "key": "R",
+        "shots": 14,
+        "ammoReserve": 1588,
+        "kills": 1
+      }
+    ]
+  },
+  "processMemory": {
+    "method": "Essai indépendant sous Linux. Sept lancements de Chromium par version en alternance, scénario, version du navigateur et fenêtre identiques à la mesure à froid. Somme des PSS en octets des processus signalés par Chromium avant le lancement du combat et après 90 intervalles d’affichage. La mémoire partagée est répartie entre les processus. Les médianes de fin et des écarts sont calculées séparément. Le résultat varie avec le système et les autres processus.",
+    "browser": "154.0.8037.57",
+    "builds": [
+      "51ee6c4a",
+      "608f94db"
+    ],
+    "before": {
+      "beforeStartBytes": [
+        378652672,
+        378281984,
+        378315776,
+        372029440,
+        376456192,
+        377553920,
+        372675584
+      ],
+      "finishBytes": [
+        655267840,
+        655906816,
+        654797824,
+        649596928,
+        656576512,
+        656481280,
+        652809216
+      ],
+      "medianFinishBytes": 655267840,
+      "medianDeltaBytes": 277624832
+    },
+    "after": {
+      "beforeStartBytes": [
+        380022784,
+        378402816,
+        372982784,
+        378622976,
+        377222144,
+        380682240,
+        378596352
+      ],
+      "finishBytes": [
+        512752640,
+        511721472,
+        506322944,
+        512425984,
+        514129920,
+        512539648,
+        512299008
+      ],
+      "medianFinishBytes": 512425984,
+      "medianDeltaBytes": 133340160
     }
   }
 }

@@ -6047,7 +6047,7 @@ export const XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228 = '51ee6c4abed480ec57
 export const XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 = Object.freeze({
   'package.json': Object.freeze({
     previousSha256: '28d4923862a140435c767c73ceccb977343022782bfb3a3d6cb8b02f3619d0f3',
-    currentSha256: '94392a35ec9ad6278f8d0747a66ebe1d1cbd967cc42511e73306b3b0c10f326d'
+    currentSha256: 'f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079'
   }),
   'scripts/audit-xeno-reference-production-v252.mjs': Object.freeze({
     previousSha256: '5969611a40f7cab93d75385adfd104bff3d08e7c131e65c8c202c39f49492af1',
@@ -6083,7 +6083,7 @@ export const XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8',
-    currentSha256: '98785b98284ee8ee0285242c134e91c56dcf1354e32113a2998758656f9f1db8'
+    currentSha256: '3b941c4be8f69250a0d3d39fd637e455241a9f56475c17ec93146014fc23931a'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '049fff5c7f39d97c3a380a2452fc962463f9cc83fb652302b417335ab5f3446b',
@@ -6143,7 +6143,15 @@ export const XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 = Object.freeze({
   }),
   'specs/013-bioforge/tasks.md': Object.freeze({
     previousSha256: 'fe49de613a6bacff6079a8f416576dd558cbfb6459669958c3b877af4628b85b',
-    currentSha256: '84cbcc2b069d71cc2f58e6fb4f569b8137f8d19f51816860ca159fd7bccefc0f'
+    currentSha256: '9378855debfd238a7b0b5c68ed5c86161d50eefd12dc5a024460265066706997'
+  }),
+  'src/app.js': Object.freeze({
+    previousSha256: '48d2f9a771dabd2adb4fb256a88c1286a8832905accd5b8a6d57b455244244c0',
+    currentSha256: 'a5d2da96eb2b01f419623c2f766a8ac7a76ef00824d04949ea770cc4d564f4e5'
+  }),
+  'src/bioforge-lab-runtime-v188.js': Object.freeze({
+    previousSha256: '5a5458484b3e89a5894a33f740026d4a26480b3e20087a36cd550d8aeabf83c7',
+    currentSha256: 'b3d3cb776ffa9fcffbd1a0a32fa0d204566b152d0f5101317df290dcb1233806'
   }),
   'src/bioforge-runtime-v80.js': Object.freeze({
     previousSha256: 'c1673da09ccf9f94d783280ad948f6f5e2836d93eb2bee7c4417911e01b1bc4e',
@@ -6239,15 +6247,15 @@ export const XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 = Object.freeze({
   }),
   'src/xeno-trials-ui-v96.js': Object.freeze({
     previousSha256: '18192e539a4c3d8c5a62a8009fcd802fe1aa0568ce5fcf43e197e530b6bf6264',
-    currentSha256: 'aac9c0d01784acdb16f29b23768c8d31834fc7a24120c5a5e90adddcc612fd80'
+    currentSha256: '4687d49d281d0e859dc2c5d7595d9327696a96937fe4d372d877cec1c0af74b9'
   }),
   'sw.js': Object.freeze({
     previousSha256: '3afa69e8ccbc86d5294f8a4e1fdd02c107266ab0620ef47d51e68c7d322f9832',
-    currentSha256: 'de18e165528ef88f2a46bc4be3c4a3236e9ebba5bc7c58f9faf55da995070a05'
+    currentSha256: 'ef14ab75526de02f6a7bed59fd96b49194a10bbd3372a9b7220d116f9ad15b8b'
   }),
   'xeno-trials-v96.css': Object.freeze({
     previousSha256: 'be19ad7cb374b22a50395d592da831503566c9e70904e24695a47d0104219fc4',
-    currentSha256: 'db8cfbf0047002b1f3a95b703f337e6d170b40e36c68f334618d9bf91162ad42'
+    currentSha256: '22f463adb412d1c2a3264e7009fcafb1d23baeeb45531ecee089515b857c2067'
   })
 });
 export function reviewedXenoReferenceActionsV25320261228(path, endpoint) {
