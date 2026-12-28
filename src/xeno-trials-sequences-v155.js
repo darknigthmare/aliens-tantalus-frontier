@@ -379,7 +379,9 @@ export function getXenoTrialsExitViewV157(match,fighter,state,reducedMotion=fals
   }
   exitElapsed -= hold;
  }
- const travel=omitted?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);
+ // A fractional walk can round down by one ulp when the turn is subtracted
+ // from the final clock. Once complete there is no next frame to hide it.
+ const travel=omitted||state.phase==='complete'?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);
  // A short acceleration keeps the first planted foot from jerking. Travel is
  // measured from the same curve by the gait, rather than a second wall clock.
  const ramp=.06,distanceProgress=travel<ramp?travel*travel/(2*ramp)/(1-ramp/2):(travel-ramp/2)/(1-ramp/2);
