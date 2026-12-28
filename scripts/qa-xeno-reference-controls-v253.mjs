@@ -33,6 +33,8 @@ const waitPlay = () => page.waitForFunction(()=>{
 async function open(save,storage={}) {
   const context = await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block'});
   page=await context.newPage();page.setDefaultTimeout(18000);
+  // A fresh profile reloads the full game's module graph. Keep input deadlines separate.
+  page.setDefaultNavigationTimeout(60000);
   page.on('pageerror',err=>report.errors.push(err.stack));
   page.on('response',response=>{if(response.status()>=400)report.errors.push(response.url()+' '+response.status());});
   await page.addInitScript(data=>{
@@ -174,11 +176,33 @@ async function bosses() {
     const saved=checkpointXenoTrialsV186(ticket.state,match);assert.ok(saved.applied);
     const fixture=createDefaultSave();fixture.xenoTrialsV96=saved.state;
     const context=await open(fixture,{[prefsKey]:JSON.stringify({...defaults,layout:'large',warnings:'contrast'})});
-    await xt('restart').click();await page.waitForFunction(()=>Boolean(globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match));
-    if((await state()).paused) await xt('resume-overlay').click();
-    await waitPlay();
-    await xt('threat').waitFor();
     const name=entry.id.split('-').at(-1);
+    const slug=name==='king'?'king-red-xeno':'queen-four-wings-flying';
+    const texture='**/assets/openai/sprites/reference-variants-v251/'+slug+'.png*';
+    const gate=Promise.withResolvers();
+    await page.route(texture,async route=>{await gate.promise;await route.continue();});
+    try {
+      await Promise.all([page.waitForRequest(texture),xt('restart').click()]);
+      const held=await state();
+      check(name+' · chargement du point de reprise sans bouton prématuré',
+        held.referenceStreamV253.initializing && held.paused && held.tick===match.tick
+        && await xt('pause').isDisabled() && await xt('resume-overlay').isHidden());
+      await shot(name+'-loading');
+    } finally { gate.resolve(); }
+    await xt('resume-overlay').waitFor();
+    const ready=await state();
+    check(name+' · reprise disponible au même instant',
+      ready.paused && !ready.referenceStreamV253.initializing && ready.tick===match.tick
+      && await xt('resume-overlay').evaluate(el=>document.activeElement===el));
+    if(name==='king') await xt('resume-overlay').tap();
+    else {
+      await pad();
+      await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.gamepadV186?.needsNeutral===false);
+      await pad([9]);
+    }
+    await waitPlay();
+    if(name!=='king') await pad();
+    await xt('threat').waitFor();
     check(name+' · phase visible', (await xt('boss-phase').innerText()).includes('/3'));
     for(const [w,h] of [[844,390],[390,844],[568,320],[320,568],[667,375],[375,667],[1024,768]])await size(w,h,name);
     await context.close();

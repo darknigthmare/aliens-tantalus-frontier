@@ -378,7 +378,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       canSave: canSaveCoopV236(), resumed: Boolean(coopRestoredV236), rewardEligible: false } } : {}),
     ...(advancedTrainingV234 ? { advancedTrainingV234: advancedTrainingV234.view() } : {}),
     audioV189: sound.getState(),
-    ...(streamV253 ? { referenceStreamV253:{ ...streamV253.view(), retryable:canRetryReinforcementV253() } } : {}),
+    ...(streamV253 ? { referenceStreamV253:{ ...streamV253.view(), initializing:!loaded, retryable:canRetryReinforcementV253() } } : {}),
     stageSceneV190: { rear: stageSceneRearV190, front: stageSceneFrontV190 },
     stageSceneV192: { rear: stageSceneRearV192, front: stageSceneFrontV192 },
     ...(stageEventsV211 ? { stageEventsV211 } : {}),

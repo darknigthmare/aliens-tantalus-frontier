@@ -8,6 +8,7 @@ import { createXenoTrialsStreamV253 as stream } from '../src/xeno-trials-stream-
 import { getXenoTrialsArtV96 as art } from '../src/xeno-trials-data-v96.js';
 import { getXenoReferenceAnimationV252 as walk } from '../src/xeno-reference-animation-v252.js';
 import { getXenoReferenceActionsV253 as cycle } from '../src/xeno-reference-actions-v253.js';
+import { getXenoTrialsSnapshotV96 as snapshot } from '../src/xeno-trials-engine-v96.js';
 import { begin, step, approach } from './xeno-reference-play-v253.mjs';
 import { decoded, host } from './xeno-reference-runtime-host-v253.mjs';
 
@@ -80,6 +81,30 @@ test('a late optional action or missing gait does not stall any live neutral',as
   live.update(match,[]);await flush();
   assert.equal(live.waiting(),false);assert.ok(live.view().pending>0);assert.deepEqual(live.missing(),[]);
   live.stop();deferred.resolve(null);await flush();
+});
+
+test('a restored BIOFORGE wave announces when its very first resume input can be accepted',async t=>{
+  const {match,ticket}=begin(operations[0]);
+  for(let i=0;i<80;i++)step(match);
+  const initial=snapshot(match), [path]=sheets(match.fighters[0]), gate=Promise.withResolvers();
+  const h=host(ticket.config.playerId,{config:ticket.config,resumeSnapshot:initial,
+    loadImage:url=>url===path?gate.promise:decoded(url)});
+  t.after(()=>h.runtime.stop());
+  const starting=h.runtime.start();
+  await flush();
+  assert.ok(h.loaded.has(path));
+  assert.equal(h.state().referenceStreamV253.initializing,true);
+  assert.equal(h.state().paused,true);
+  assert.equal(h.runtime.resume(),false);
+  assert.equal(h.state().tick,initial.tick);
+  gate.resolve(decoded(path));
+  assert.equal(await starting,true);
+  assert.equal(h.state().referenceStreamV253.initializing,false);
+  assert.equal(h.state().paused,true);
+  assert.equal(h.state().tick,initial.tick);
+  assert.equal(h.runtime.resume(),true);
+  h.frames(5);
+  assert.ok(h.state().tick>initial.tick);
 });
 
 test('a late reinforcement can be retried in place after an outage, without replaying the wave or advancing the clock',async()=>{

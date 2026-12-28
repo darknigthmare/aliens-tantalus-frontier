@@ -52,6 +52,7 @@ import { XENO_TRIALS_RESEARCH_V210, XENO_TRIALS_RESEARCH_FIGHTERS_V210, getXenoT
 import { createXenoTrialsSelectionMotionV230, getXenoTrialsSelectionVisualV230 } from './xeno-trials-selection-motion-v230.js';
 import { getXenoTrialsPresentationPlateV230 } from './xeno-trials-presentation-art-v230.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { autoTranslateV185 } from './i18n-auto-v185.js';
 import { getXenoTrialsRigV154 } from './xeno-trials-rig-v154.js';
 import { getXenoTrialsSequenceV155 } from './xeno-trials-sequences-v155.js';
 import { hasXenoTrialsGrappleV153 } from './xeno-trials-grapple-v153.js';
@@ -2115,6 +2116,14 @@ export class XenoTrialsUiV96 {
     if (practice.state === 'complete') this.persistPracticeV207(practice);
   }
   updateMatch(snapshot) {
+    // A restored wave is already paused when its first sprites are requested.
+    // Keep the loading canvas visible until resume() can accept the first tap.
+    if (snapshot.referenceStreamV253?.initializing) {
+      this.el('pause-overlay').hidden = true;
+      this.el('pause').disabled = true;
+      this.el('pause').textContent = currentLanguageV185() === 'en' ? 'LOADING' : 'CHARGEMENT';
+      return;
+    }
     this.accessV253 ??= DEFAULT_XENO_ACCESS_V253;
     const relationPhase = snapshot.paused ? null : ['intro-player', 'intro-opponent'].includes(snapshot.presentation?.phase) ? 'intro'
       : snapshot.phase === 'match-over' && !isOutroPlaying(snapshot) ? ({ player: 'victory', opponent: 'defeat', draw: 'draw' }[snapshot.result?.winner]) : null;
@@ -2244,7 +2253,7 @@ export class XenoTrialsUiV96 {
       this.el('operation-hazard').setAttribute('data-active', String(hazard?.phase === 'active'));
       const task = operation.instruction.replace(/^(.*) · NEUTRALISEZ LES CONTACTS DE LA VAGUE (\d+)$/, 'Vague $2 · Éliminez les contacts')
         .replace('MAINTENEZ INTERAGIR','Maintenez Action').replace('FENÊTRE VERTE','Ouvert').replace('FENÊTRE FERMÉE','Fermé');
-      const danger = hazardLabel ? (hazard.phase === 'warning' ? '⚠ ' : 'Danger · ') + hazard.label : '';
+      const danger = hazardLabel ? (hazard.phase === 'warning' ? '⚠ ' : 'Danger · ') + autoTranslateV185(hazard.label) : '';
       const condition = Number.isFinite(operation.integrity) ? ' · ' + Math.ceil(operation.integrity) + '%' : '';
       operationInstruction.setAttribute('data-short',danger || task + this.el('operation-work-value').textContent + condition);
       operationInstruction.setAttribute('data-danger',String(Boolean(danger)));

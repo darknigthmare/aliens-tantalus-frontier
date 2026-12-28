@@ -32,6 +32,7 @@
     "fixtures": [
       "Chromium sur Linux. Événements multitactiles envoyés via CDP. Objet Gamepad standard simulé et événements de connexion et déconnexion synthétiques.",
       "Sauvegardes de contrôle importées par le menu Options. Les deux reprises de boss proviennent de parties jouées par commandes dans le moteur puis enregistrées sur l’annonce de la première attaque.",
+      "Au retour dans les deux finales, Chromium retarde la silhouette du boss. Le bouton de reprise apparaît une fois le combat prêt, toujours au même pas. La première pression tactile face au King Red et la première pression sur Start face à la Queen suffisent.",
       "Pour le test de chargement, reprise un pas de simulation avant la première élimination. Chromium interrompt le premier chargement, fournit ensuite la silhouette d’Obsidienne à la place de Couronne, puis retarde l’image correcte. Le moteur conserve la main sur le combat.",
       "Dimensions CSS des boutons et projection des limites graphiques dans l’arène sur les 21 vues. Les captures ne mesurent ni la latence du matériel ni le ressenti en main."
     ],
@@ -50,7 +51,11 @@
       "Deux grands boutons après permutation",
       "Son de servomoteur décodé et joué",
       "Réglages et permutation relus après rechargement",
+      "king · chargement du point de reprise sans bouton prématuré",
+      "king · reprise disponible au même instant",
       "king · phase visible",
+      "queen · chargement du point de reprise sans bouton prématuré",
+      "queen · reprise disponible au même instant",
       "queen · phase visible",
       "Trois anciens vols bloqués, une partie compatible",
       "Prévisualisation sans écriture",

@@ -22,7 +22,7 @@ export function decoded(path) {
   else throw new Error('Unsupported fixture texture: '+path);
   return{src:path,naturalWidth,naturalHeight,complete:true};
 }
-export function host(playerId,{failAtlas=false,failActions=false,badBody=false,reducedMotion=false,config,loadImage}={}) {
+export function host(playerId,{failAtlas=false,failActions=false,badBody=false,reducedMotion=false,config,loadImage,resumeSnapshot}={}) {
   const window=emitter(),document=emitter({hidden:false,hasFocus:()=>true,documentElement:{classList:{contains:()=>false}}});
   const queue=new Map(),draws=[],labels=[],loaded=new Set(),stack=[];let serial=0,time=0;
   const context=new Proxy({globalAlpha:1,measureText:text=>({width:String(text).length*7}),
@@ -36,7 +36,7 @@ export function host(playerId,{failAtlas=false,failActions=false,badBody=false,r
   document.activeElement=canvas;const controlsRoot=emitter({contains:target=>target===canvas});
   const requestAnimationFrame=callback=>{queue.set(++serial,callback);return serial;},cancelAnimationFrame=id=>queue.delete(id);
   Object.assign(window,{requestAnimationFrame,cancelAnimationFrame,navigator:{getGamepads:()=>[]}});
-  const runtime=createXenoTrialsRuntimeV96({canvas,window,document,controlsRoot,audioEnabled:false,reducedMotion,recordReplayV232:false,
+  const runtime=createXenoTrialsRuntimeV96({canvas,window,document,controlsRoot,audioEnabled:false,reducedMotion,resumeSnapshot,recordReplayV232:false,
     config:config??{playerId,opponentId:'runner',seed:252,introSeconds:0,stageId:'containment-deck',roundSeconds:180,roundsToWin:1,
       exhibitionV232:{mode:'duel',controls:'local',assists:false}},getGamepads:()=>[],requestAnimationFrame,cancelAnimationFrame,
     loadImage:async path=>{loaded.add(path);if(loadImage)return loadImage(path);if(failAtlas&&path.includes('/reference-motion-v252/')||failActions&&path.includes('/reference-actions-v253/'))throw new Error('Declared atlas failure');const image=decoded(path);if (badBody && path.endsWith('.png')) image.naturalWidth=1;return image;}});
