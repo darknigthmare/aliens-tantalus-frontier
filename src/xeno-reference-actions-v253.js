@@ -1,9 +1,10 @@
 import { getXenoReferenceAnimationV252, XENO_REFERENCE_ANIMATIONS_V252,
   isXenoReferenceAnimationReadyV252 } from './xeno-reference-animation-v252.js';
-import { XENO_REFERENCE_ACTION_DATA_V253 } from './xeno-reference-action-data-v253.js';
+import { XENO_REFERENCE_ACTION_DATA_V253, XENO_FOLDED_FLIGHT_DATA_V253 } from './xeno-reference-action-data-v253.js';
 
 export const XENO_REFERENCE_ACTION_ROOT_V253 = '/assets/openai/sprites/reference-actions-v253/';
 const names = ['windup','surge','contact','recovery','raise','brace','recoil','stagger','yield','buckle','fall','down'];
+const foldedNames = [...names,'lift','tuck','hover','descend'];
 const motions = new Map(XENO_REFERENCE_ANIMATIONS_V252.map(row => [row.slug,row]));
 const clamp = p => Math.max(0,Math.min(1,p));
 const pad = 4;
@@ -13,10 +14,15 @@ const overlaps = ([x,y,w,h],[l,t,a,b]) => x < l+a && l < x+w && y < t+b && t < y
  * The fifth field is the anatomical anchor, in pixels from the left of the cell.
  * One scale for all twelve beats keeps the body low as it hits the ground. */
 export function createXenoReferenceActionsV253(row) {
+  return makeSheet(row,false);
+}
+function makeSheet(row,folded) {
   const motion = motions.get(row?.slug);
+  const labels = folded ? foldedNames : names;
   const fail = () => { throw new Error('Invalid V253 action sheet ' + row?.slug); };
-  if (!motion || row.motionSha256 !== motion.sha256 || row.sourcePoseSha256 !== motion.sourcePoseSha256
-    || !/^[0-9a-f]{64}$/.test(row.sha256) || !Array.isArray(row.cells) || row.cells.length !== names.length
+  if (!motion || (folded ? motion.kind !== 'flight' :
+    row.motionSha256 !== motion.sha256 || row.sourcePoseSha256 !== motion.sourcePoseSha256)
+    || !/^[0-9a-f]{64}$/.test(row.sha256) || !Array.isArray(row.cells) || row.cells.length !== labels.length
     || ![row.width,row.height].every(n => Number.isInteger(n) && n > 0 && n <= 2048)) fail();
   const frames = [];
   for (const [index,cell] of row.cells.entries()) {
@@ -24,17 +30,22 @@ export function createXenoReferenceActionsV253(row) {
     const [x,y,w,h,anchor] = cell, rect = Object.freeze([x,y,w,h]);
     if (x < 0 || y < 0 || w <= pad*2 || h <= pad*2 || x+w > row.width || y+h > row.height
       || anchor <= pad || anchor >= w-pad || frames.some(other => overlaps(rect,other.rect))) fail();
-    frames.push(Object.freeze({ id:names[index], index, rect, anchor }));
+    frames.push(Object.freeze({ id:labels[index], index, rect, anchor }));
   }
-  const stature = Math.max(...frames.slice(0,8).map(frame => frame.rect[3])) - pad*2;
+  const stature = Math.max(...frames.filter(f => f.index<8 || f.index>=12).map(frame => frame.rect[3])) - pad*2;
   const extent = Math.max(...frames.flatMap(({rect,anchor}) => [anchor-pad,rect[2]-pad-anchor])) / stature;
   return Object.freeze({ slug:row.slug, profileId:motion.profileId, sourcePoseSha256:motion.sourcePoseSha256,
-    motionSha256:motion.sha256, sha256:row.sha256, path:XENO_REFERENCE_ACTION_ROOT_V253 + row.slug + '.webp',
+    motionSha256:motion.sha256, sha256:row.sha256, path:XENO_REFERENCE_ACTION_ROOT_V253 + row.slug + (folded ? '-folded.webp' : '.webp'),
     sourceWidth:row.width, sourceHeight:row.height, sourceFacing:-1, stature, extent, frames:Object.freeze(frames) });
 }
 export const XENO_REFERENCE_ACTIONS_V253 = Object.freeze(XENO_REFERENCE_ACTION_DATA_V253.map(createXenoReferenceActionsV253));
 const sheets = new Map(XENO_REFERENCE_ACTIONS_V253.map(sheet => [sheet.profileId,sheet]));
 if (sheets.size !== motions.size || sheets.size !== XENO_REFERENCE_ACTIONS_V253.length) throw new Error('Incomplete V253 action roster');
+export const XENO_LAB_FLIGHT_V253 = Object.freeze(XENO_FOLDED_FLIGHT_DATA_V253.map(row => makeSheet(row,true)));
+const foldedWings = new Map(XENO_LAB_FLIGHT_V253.map(sheet => [sheet.profileId,sheet]));
+export function getXenoLabFlightV253(definition) {
+  return foldedWings.get(getXenoReferenceAnimationV252(definition)?.profileId) || null;
+}
 
 export function getXenoReferenceActionsV253(definition) {
   return sheets.get(getXenoReferenceAnimationV252(definition)?.profileId) || null;
@@ -81,7 +92,8 @@ export function sampleXenoLabActionV253(actor,reducedMotion) {
 
 export function drawXenoReferenceActionV253(ctx,definition,images,pose,options = {}) {
   if (!pose) return false;
-  const sheet = getXenoReferenceActionsV253(definition), image = sheet && images?.get(sheet.path);
+  const sheet = options.folded ? getXenoLabFlightV253(definition) : getXenoReferenceActionsV253(definition);
+  const image = sheet && images?.get(sheet.path);
   const frame = sheet?.frames[pose.index];
   const { x, y, height = definition?.renderHeight, facing = -1, floor = y } = options;
   if (!frame || !isXenoReferenceAnimationReadyV252(image,sheet)

@@ -12,6 +12,7 @@ import { XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_
 import { XENO_TRIALS_STARTERS_V96 } from '../src/xeno-trials-progress-v96.js';
 import { getXenoTrialsOpponentCandidatesV119 } from '../src/xeno-trials-selection-v97.js';
 import { XENO_TRIALS_MENU_ATLASES_V222 } from '../src/xeno-trials-menu-atlases-v222.js';
+import { XENO_LAB_FLIGHT_V253 } from '../src/xeno-reference-actions-v253.js';
 import { ACTION_MEDIA_V253 } from './public-xeno-reference-actions-v253.mjs';
 import { XENO_REFERENCE_ASSETS_V251 } from '../src/xeno-reference-assets-v251.js';
 import { XENO_REFERENCE_ANIMATIONS_V252 } from '../src/xeno-reference-animation-v252.js';
@@ -69,6 +70,9 @@ export async function verifyXenoTrialsArtifactV207(root) {
   const offlinePaths = new Set(context.checked.SHELL);
   assert.equal(XENO_REFERENCE_ANIMATIONS_V252.length, 22);
   const selectable = new Map(context.checked.DUEL_MEDIA_V223);
+  for (const {path} of XENO_LAB_FLIGHT_V253) {
+    assert.ok(!offlinePaths.has(path) && !selectable.has(path) && !fingerprints.has(path), 'Lab-only art in a duel: '+path);
+  }
   for (const atlas of [...XENO_REFERENCE_ASSETS_V251, ...XENO_REFERENCE_ANIMATIONS_V252, ...ACTION_MEDIA_V253]) {
     assert.ok(!offlinePaths.has(atlas.path), `Unexpected precache of a reference: ${atlas.path}`);
     assert.equal(selectable.get(atlas.path), atlas.sha256, `Missing offline selection: ${atlas.path}`);

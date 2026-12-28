@@ -4,10 +4,13 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { getXenoTrialsArtV96 } from '../src/xeno-trials-data-v96.js';
 import { ENEMY_REFERENCE_VARIANTS_V251 as profiles } from '../src/enemy-reference-variants-v251.js';
-import { createUserCasteActorV87, drawUserCastePoseV87, updateUserCasteActorV87 } from '../src/enemy-user-pose-runtime-v87.js';
+import { createUserCasteActorV87, drawUserCastePoseV87, updateUserCasteActorV87, getUserPoseHabitatV95,
+  getUserPoseVisibleBoundsV95, confineUserPoseToHabitatV95 } from '../src/enemy-user-pose-runtime-v87.js';
+import { createBioforgeLevelV80 } from '../src/bioforge-level-v80.js';
+import { enemySightClearV130 } from '../src/enemy-tactics-v130.js';
 import { XENO_REFERENCE_ANIMATIONS_V252 as walk } from '../src/xeno-reference-animation-v252.js';
 import { XENO_REFERENCE_ACTION_DATA_V253 as data } from '../src/xeno-reference-action-data-v253.js';
-import { XENO_REFERENCE_ACTIONS_V253 as actions, createXenoReferenceActionsV253 as make, getXenoReferenceActionsV253 as action,
+import { XENO_REFERENCE_ACTIONS_V253 as actions, XENO_LAB_FLIGHT_V253 as folded, createXenoReferenceActionsV253 as make, getXenoReferenceActionsV253 as action,
   drawXenoReferenceActionV253 as draw, sampleXenoReferenceActionV253 as sample, sampleXenoLabActionV253 as lab } from '../src/xeno-reference-actions-v253.js';
 import { host, trialId, decoded } from './xeno-reference-runtime-host-v253.mjs';
 
@@ -183,5 +186,99 @@ test('leaving range, blocking the path or staggering the attacker cancels a labo
     step(1);assert.equal(actor.attackWindupClock,.22);
     step(12);assert.equal(hits,0);
     step(4);assert.equal(hits,1);
+  }
+});
+
+function containment(profile) {
+  const level=createBioforgeLevelV80(), player={...level.arenaPlayerSpawn,alive:true};
+  const actor=createUserCasteActorV87({profileId:profile.id,id:'lab'},level.world.floorY);
+  const hits=[];
+  const engine={bioforgeLevelV80:level,platforms:level.platforms,doors:[],player,
+    enemyMeleePathClearV64(source,target) { return enemySightClearV130(this,source,target); },
+    damagePlayer(target,amount) { assert.equal(target,player); assert.ok(this.enemyMeleePathClearV64(actor,target)); hits.push(amount); }};
+  return {actor,engine,player,hits,arena:level.arenaBounds};
+}
+
+test('the three tall bodies clear the lip of the native catwalk before engaging. A solid barrier still denies contact',()=>{
+  for (const profile of profiles.filter(p=>['queen-xeno-serpentine','robot-xeno-crown','king-red-xeno'].includes(p.basename))) {
+    const {actor,engine,player,hits}=containment(profile);
+    actor.x=player.x+player.w+14;
+    assert.equal(engine.enemyMeleePathClearV64(actor,player),false);
+    engine.walls=[{x:player.x+player.w,y:0,w:4,h:620}];
+    engine.resolveEnemyHorizontal = a => { a.x=Math.max(a.x,engine.walls[0].x+engine.walls[0].w); };
+    for(let i=0;i<60;i++)updateUserCasteActorV87(engine,actor,1/60);
+    assert.deepEqual(hits,[]);
+    engine.walls=[];
+    delete engine.resolveEnemyHorizontal;
+    for(let i=0;i<45;i++)updateUserCasteActorV87(engine,actor,1/60);
+    assert.ok(actor.x>=player.x+player.w);
+    assert.deepEqual(hits,[actor.damage]);
+  }
+});
+
+test('three flyers descend at both walls, reopen their wings and change lanes above the real catwalks without crossing a surface',()=>{
+  for (const profile of profiles.filter(p=>p.locomotion==='flying')) {
+    const {actor,engine,player,arena,hits}=containment(profile);
+    const volume=getUserPoseHabitatV95(engine,actor);
+    actor.x=1625;actor.y=160;
+    assert.ok(confineUserPoseToHabitatV95(actor,volume));
+    let tucked=false,wideAgain=false;
+    for (const x of [1350,1850,2360,1850,1350]) {
+      player.x=x;hits.length=0;
+      for(let i=0;i<500 && !hits.length;i++){
+        const dx=actor.x,dy=actor.y,dt=[1/30,1/60,.045][i%3];
+        updateUserCasteActorV87(engine,actor,dt);
+        assert.ok(Math.abs(actor.x-dx)<=actor.speed*dt+1e-6 && Math.abs(actor.y-dy)<=actor.speed*.7*dt+1e-6);
+        for(const p of engine.platforms)assert.ok(actor.x>=p.x+p.w || actor.x+actor.w<=p.x || actor.y>=p.y+p.h || actor.y+actor.h<=p.y);
+        for(const side of [-1,1]){
+          const b=getUserPoseVisibleBoundsV95(actor,side);
+          assert.ok(b.x>=arena.x-1e-6 && b.x+b.w<=arena.x+arena.w+1e-6 && b.y>=arena.y-1e-6 && b.y+b.h<=arena.y+arena.h+1e-6);
+        }
+        if(Number.isFinite(actor.openWingCenterV253))tucked=true;
+        else if(tucked)wideAgain=true;
+      }
+      assert.deepEqual(hits,[actor.damage],profile.basename+' → '+x);
+      const restored={...actor};
+      delete restored.openWingCenterV253;
+      assert.ok(confineUserPoseToHabitatV95(restored,volume));
+      assert.deepEqual(restored,actor);
+    }
+    assert.ok(tucked && wideAgain);
+  }
+});
+
+test('the 48 tucked poses use one scale per animal and preserve both sides, the fallback and the grounded last frame',()=>{
+  assert.equal(new Set(folded.map(f=>f.profileId)).size,3);
+  for(const sheet of folded){
+    const profile=profiles.find(p=>p.id===sheet.profileId);
+    assert.equal(profile.locomotion,'flying');
+    assert.equal(sha(sheet.path),sheet.sha256);
+    assert.equal(sheet.frames.length,16);
+    const {actor,engine,arena}=containment(profile);
+    const volume=getUserPoseHabitatV95(engine,actor),original=decoded(profile.path),image=decoded(sheet.path);
+    const images=new Map([[sheet.path,image]]);
+    for(const sign of [-1,1]){
+      actor.x=sign*1e4;actor.y=200;actor.facing=sign;actor.alive=true;
+      assert.ok(confineUserPoseToHabitatV95(actor,volume));
+      assert.ok(Number.isFinite(actor.openWingCenterV253));
+      const x=actor.x+actor.w/2,y=actor.y+actor.h/2;
+      let pivot,frame;
+      const ctx={save(){},restore(){},translate(...xy){pivot=xy;},scale(){},drawImage(texture,...args){
+        if(texture===image)frame=sheet.frames.find(f=>f.rect.every((n,i)=>n===args[i]))?.index;
+        else assert.equal(texture,original);
+      }};
+      for(let index=0;index<16;index++){
+        const result=draw(ctx,profile,images,{index},{x,y,facing:sign,folded:true}).referenceActionV253;
+        const b=result.bounds;
+        assert.equal(frame,index);
+        assert.ok(b.left>=arena.x-1e-5 && b.right<=arena.x+arena.w+1e-5);
+        assert.ok(Math.abs((b.bottom-b.top)/(sheet.frames[index].rect[3]-8)-profile.targetOpaqueHeight/sheet.stature)<1e-6);
+      }
+      const render=(imageStore,options={})=>drawUserCastePoseV87(ctx,actor,original,{imageStore,timeSeconds:1.75,...options});
+      assert.ok(render(new Map()));assert.equal(pivot[0],actor.openWingCenterV253);
+      assert.ok(render(images,{reducedMotion:true}));assert.equal(frame,12);assert.equal(pivot[0],x);
+      actor.alive=false;assert.ok(render(images,{collapseV253:1}));
+      assert.equal(frame,11);assert.equal(pivot[1],actor.groundY);
+    }
   }
 });

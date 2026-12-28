@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { XENO_REFERENCE_ACTIONS_V253 as sheets, XENO_REFERENCE_ACTION_ROOT_V253 } from '../src/xeno-reference-actions-v253.js';
+import { XENO_REFERENCE_ACTIONS_V253 as sheets, XENO_LAB_FLIGHT_V253 as folded, XENO_REFERENCE_ACTION_ROOT_V253 } from '../src/xeno-reference-actions-v253.js';
 import { XENO_REFERENCE_SOUNDS_V253 as sounds } from '../src/xeno-trials-reference-sound-v253.js';
 
 export const ACTION_ROOT_V253 = XENO_REFERENCE_ACTION_ROOT_V253.slice(1,-1);
@@ -35,7 +35,8 @@ export const ACTION_SOURCE_ONLY_V253 = new Set([
   'docs/forge/xeno-trials/reference-actions-v253.json',
   'docs/forge/xeno-trials/reference-field-tests-v253.json'
 ]);
-const admitted = new Set(ACTION_MEDIA_V253.map(media=>media.path.slice(1)));
+const labMedia = [...ACTION_MEDIA_V253,...folded];
+const admitted = new Set(labMedia.map(media=>media.path.slice(1)));
 export function publicReferenceActionAdmissionV253(path,{directory=false,built=false}={}) {
   if(typeof path!=='string')return null;
   if(ACTION_SOURCE_ONLY_V253.has(path))return !directory && !built;
@@ -45,9 +46,10 @@ export function publicReferenceActionAdmissionV253(path,{directory=false,built=f
 }
 export async function verifyReferenceActionAdmissionsV253(root) {
   assert.equal(sheets.length,22);
-  assert.equal(admitted.size,28);
+  assert.equal(folded.length,3);
+  assert.equal(admitted.size,31);
   assert.deepEqual(Object.keys(sounds).sort(),Object.keys(SOUND_HASHES_V253).sort());
-  for(const {path,sha256,sourceWidth,sourceHeight,frames} of ACTION_MEDIA_V253){
+  for(const {path,sha256,sourceWidth,sourceHeight,frames} of labMedia){
     const bytes=await readFile(join(root,path.slice(1)));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),sha256,path);
     assert.equal(bytes.toString('ascii',0,4),'RIFF',path);
@@ -56,7 +58,7 @@ export async function verifyReferenceActionAdmissionsV253(root) {
       assert.equal(bytes.toString('ascii',8,16),'WEBPVP8L');
       const bits=bytes.readUInt32LE(21);
       assert.deepEqual([(bits&16383)+1,((bits>>>14)&16383)+1],[sourceWidth,sourceHeight],path);
-      assert.equal(frames.length,12);
+      assert.equal(frames.length,folded.some(row => row.path === path) ? 16 : 12);
     }else{
       assert.equal(bytes.toString('ascii',8,16),'WAVEfmt ');
       assert.deepEqual([20,22,34].map(i=>bytes.readUInt16LE(i)),[1,1,16]);
@@ -64,5 +66,5 @@ export async function verifyReferenceActionAdmissionsV253(root) {
       assert.ok(bytes.length>1000&&bytes.length<=65536);
     }
   }
-  return {sheets:22,frames:264,sounds:6};
+  return {sheets:22,frames:264,foldedFrames:48,sounds:6};
 }

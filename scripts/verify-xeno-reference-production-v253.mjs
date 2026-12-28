@@ -12,7 +12,7 @@ import { verifyXenoReferenceActionsV253, XENO_REFERENCE_ACTIONS_BASELINE_V253 } 
 import { verifyXenoReferenceProductionV252 } from './audit-xeno-reference-production-v252.mjs';
 import { XENO_TRIALS_REFERENCE_VARIANTS_V251 as fighters, ENEMY_REFERENCE_VARIANTS_V251 as profiles } from '../src/enemy-reference-variants-v251.js';
 import { XENO_REFERENCE_ANIMATIONS_V252 as motion } from '../src/xeno-reference-animation-v252.js';
-import { XENO_REFERENCE_ACTIONS_V253 as actions } from '../src/xeno-reference-actions-v253.js';
+import { XENO_REFERENCE_ACTIONS_V253 as actions, XENO_LAB_FLIGHT_V253 as folded } from '../src/xeno-reference-actions-v253.js';
 import { XENO_TRIALS_REFERENCE_SIGNATURES_V253 as techniques } from '../src/xeno-trials-reference-signatures-v253.js';
 import { getXenoReferenceSoundPathsV253 } from '../src/xeno-trials-reference-sound-v253.js';
 import { getXenoTrialsAnimationCoverageV199, getXenoTrialsRuntimeAnimationCoverage } from '../src/xeno-trials-animation-coverage-v199.js';
@@ -23,12 +23,12 @@ import { XENO_TRIALS_REFERENCE_ROUTES_V253 } from '../src/xeno-trials-reference-
 const root = fileURLToPath(new URL('../',import.meta.url));
 const read = path => readFileSync(resolve(root,path));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const all = [...profiles,...motion,...ACTION_MEDIA_V253].map(a=>a.path);
+const all = [...profiles,...motion,...ACTION_MEDIA_V253,...folded].map(a=>a.path);
 const unknown = ['assets/audio/sfx/xeno-unknown-v253.wav','assets/openai/sprites/reference-actions-v253/extra.webp',
   'assets/openai/sprites/reference-actions-v253/extra/king-red-xeno.webp'];
 
-test('only the 22 lossless sheets and six sound files ship, never evidence or working files', async () => {
-  assert.deepEqual(await verifyReferenceActionAdmissionsV253(root), {sheets:22,frames:264,sounds:6});
+test('only the 22 action sheets, three folded wing sheets and six sound files ship, never evidence or working files', async () => {
+  assert.deepEqual(await verifyReferenceActionAdmissionsV253(root), {sheets:22,frames:264,foldedFrames:48,sounds:6});
   const filter = createBuildAssetFilter(root);
   for (const path of all) {
     assert.equal(isPublicDistributionPathV86(path.slice(1),{built:true}),true,path);
@@ -48,6 +48,14 @@ test('each offline selection has exactly its own animation, gestures and family 
   assert.equal(visual.oneToOneCertified,false);
   assert.equal(visual.nativeMatches,374);
   assert.equal(visual.subjects.length,22);
+  assert.equal(visual.foldedLab.length,3);
+  for (const sheet of folded) {
+    const row=visual.foldedLab.find(s=>s.id===sheet.profileId);
+    assert.deepEqual(row.poses,sheet.frames.map(frame=>frame.id));
+    assert.deepEqual(row.dimensions,[sheet.sourceWidth,sheet.sourceHeight]);
+    assert.equal(row.path,sheet.path);
+    assert.equal(row.webpSha256,sha(read(sheet.path.slice(1))));
+  }
   for (const {id,profileId} of fighters) {
     const source = profiles.find(row=>row.id===profileId);
     const gait = motion.find(row=>row.profileId===profileId);
@@ -77,7 +85,7 @@ test('each offline selection has exactly its own animation, gestures and family 
   }
 });
 
-test('the actual game worker caches all 72 optional files on demand and serves identical bytes offline', async () => {
+test('the actual game worker caches all 75 optional files on demand and serves identical bytes offline', async () => {
   const origin = 'https://atf.test', cache = new Map(), events = {};
   let online = true;
   const ctx = {
@@ -98,7 +106,7 @@ test('the actual game worker caches all 72 optional files on demand and serves i
   };
   runInNewContext(read('sw.js')+'\nglobalThis.audit={shell:SHELL,media:[...REFERENCE_MEDIA_V253],verify:cacheableRequestV143}',ctx);
   assert.deepEqual(Array.from(ctx.audit.media).sort(),[...all].sort());
-  assert.equal(new Set(all).size,72);
+  assert.equal(new Set(all).size,75);
   for (const path of unknown) assert.equal(ctx.audit.verify(new Request(origin+'/'+path)),false);
   for (const path of all) {
     assert.equal(ctx.audit.shell.includes(path),false,path);
@@ -113,7 +121,7 @@ test('the actual game worker caches all 72 optional files on demand and serves i
       assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(read(path.slice(1))),path);
       await write;
     }
-    assert.equal(cache.size,72);
+    assert.equal(cache.size,75);
   }
 });
 

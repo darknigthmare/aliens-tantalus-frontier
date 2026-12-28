@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes-reference-variants-bioforge-v251-reference-motion-escape-v252-reference-actions-bioforge-v253';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes-reference-variants-bioforge-v251-reference-motion-escape-v252-vol-replie-reference-actions-bioforge-v253';
 const SHELL = Object.freeze([
   '/src/xeno-reference-action-data-v253.js',
   '/src/xeno-reference-actions-v253.js',
@@ -1458,6 +1458,9 @@ const REFERENCE_MEDIA_V253 = new Set([
   '/assets/openai/sprites/reference-actions-v253/king-red-xeno.webp',
   '/assets/openai/sprites/reference-actions-v253/mother-xeno.webp',
   '/assets/openai/sprites/reference-actions-v253/queen-four-wings-flying.webp',
+  '/assets/openai/sprites/reference-actions-v253/queen-four-wings-flying-folded.webp',
+  '/assets/openai/sprites/reference-actions-v253/xeno-flying-azure-folded.webp',
+  '/assets/openai/sprites/reference-actions-v253/xeno-flying-crown-folded.webp',
   '/assets/openai/sprites/reference-actions-v253/queen-xeno-serpentine.webp',
   '/assets/openai/sprites/reference-actions-v253/red-devil-xeno.webp',
   '/assets/openai/sprites/reference-actions-v253/robot-xeno-amethyst.webp',

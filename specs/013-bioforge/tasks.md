@@ -48,3 +48,4 @@
 - [x] T123 Charger les images à la vague, préserver les chutes et les ressources des duels hors ligne, comparer le premier groupe à froid à la V252.
 - [x] T124 Relier six bruitages aux familles et au piqué dans Trials. Dans le laboratoire, déclencher un signal par amorce d’attaque sur le canal des effets. Mesures, conditions et procédure de vérification dans `docs/forge/xeno-trials/reference-field-tests-v253.json`.
 - [ ] T125 Reproduire T121 et T122 sur téléphone et manette physiques. Aucun matériel de ce type n’était accessible dans l’environnement de validation.
+- [x] T126 Guider les trois volants entre les passerelles de BIOFORGE avec 48 poses d’ailes repliées réservées au laboratoire. Vérifier cinq approches par sujet, le retour au vol déployé et la reprise de partie. Permettre aux trois grands attaquants de se rapprocher quand un obstacle bloque la frappe.

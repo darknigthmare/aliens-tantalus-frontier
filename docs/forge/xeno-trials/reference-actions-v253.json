@@ -7,6 +7,7 @@
     "Les 22 silhouettes du jeu et les 88 poses de déplacement restent inchangées. Les 22 planches de combat ont été produites par génération d’images puis découpées et assemblées en WebP sans perte. Les pivots ont été ajustés par pose.",
     "La reine à quatre ailes dispose aussi d’un fichier de référence contrôlé par empreinte. Les autres originaux sont consultables dans la conversation. Les empreintes des poses du jeu désignent leurs adaptations.",
     "Les attaques partagent quatre poses par sujet et suivent les fenêtres de contact de chaque technique. Les trois volants utilisent la descente à la place du blocage en duel. Le comparateur permet aussi de voir leurs poses de protection.",
+    "Dans le laboratoire, les trois volants replient leurs ailes près des parois. Les 48 poses complémentaires sont réservées au laboratoire. Les volumes de contact et la taille de référence restent identiques. Les ouvertures des passerelles déterminent les trajectoires.",
     "Le mode Pixels natifs compare les RGBA des deux canevas à ceux des fichiers décodés dans Chromium. Ce contrôle vérifie la restitution des ressources de jeu, sans établir d’identité avec les dessins ou photos fournis."
   ],
   "entry": "Dossier de combat → Comparer les 16 poses → Pixels natifs",
@@ -20,6 +21,92 @@
     "hurt": 44,
     "ko": 88
   },
+  "foldedLab": [
+    {
+      "id": "pose-v195-queen-four-wings-flying",
+      "path": "/assets/openai/sprites/reference-actions-v253/queen-four-wings-flying-folded.webp",
+      "webpSha256": "b8bb44661489d192bb32eedbdeb796d0f7b601d6980bf9b2c776d70282b74058",
+      "generatedSheetSha256": "33a8e7b5ba50b4937ba91b52da7754c91964b6bab71768fbcd50a9054e2c5c75",
+      "dimensions": [
+        653,
+        1300
+      ],
+      "poses": [
+        "windup",
+        "surge",
+        "contact",
+        "recovery",
+        "raise",
+        "brace",
+        "recoil",
+        "stagger",
+        "yield",
+        "buckle",
+        "fall",
+        "down",
+        "lift",
+        "tuck",
+        "hover",
+        "descend"
+      ]
+    },
+    {
+      "id": "pose-v195-xeno-flying-azure",
+      "path": "/assets/openai/sprites/reference-actions-v253/xeno-flying-azure-folded.webp",
+      "webpSha256": "3c2c0038cb6b620491597b7e9264ebfd05cbf36c2f2cecd4101bbaf28b4899d3",
+      "generatedSheetSha256": "aeead6cba2f7a94899d3cd8f365f8f5d4021b417f3991c3b7bef9e3f928573f3",
+      "dimensions": [
+        740,
+        1304
+      ],
+      "poses": [
+        "windup",
+        "surge",
+        "contact",
+        "recovery",
+        "raise",
+        "brace",
+        "recoil",
+        "stagger",
+        "yield",
+        "buckle",
+        "fall",
+        "down",
+        "lift",
+        "tuck",
+        "hover",
+        "descend"
+      ]
+    },
+    {
+      "id": "pose-v195-xeno-flying-crown",
+      "path": "/assets/openai/sprites/reference-actions-v253/xeno-flying-crown-folded.webp",
+      "webpSha256": "2c048f8146c89d62549a2e8b090c8d7710bae6fe1bf9eaf7bc02ac16cb15618a",
+      "generatedSheetSha256": "47159ea58140ec4ce1d859da649e7230708b1eba4ac454f9a89c96f11da85931",
+      "dimensions": [
+        719,
+        1316
+      ],
+      "poses": [
+        "windup",
+        "surge",
+        "contact",
+        "recovery",
+        "raise",
+        "brace",
+        "recoil",
+        "stagger",
+        "yield",
+        "buckle",
+        "fall",
+        "down",
+        "lift",
+        "tuck",
+        "hover",
+        "descend"
+      ]
+    }
+  ],
   "actionOrder": [
     "windup",
     "surge",
