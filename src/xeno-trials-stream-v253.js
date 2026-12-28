@@ -10,10 +10,10 @@ export function createXenoTrialsStreamV253(protocol,images,loadImage) {
   if (!protocol?.escapeV252 && !protocol?.referenceV253) return null;
   let previous = '', stopped = false, required = [];
   const residents = new Map(), pending = new Map(), failed = new Set();
-  function request(asset) {
+  function request(asset, url = asset.path) {
     const path = asset.path;
     if (pending.has(path) || failed.has(path) || images.has(path)) return;
-    const job = Promise.resolve().then(() => !stopped && residents.has(path) ? loadImage(path) : null)
+    const job = Promise.resolve().then(() => !stopped && residents.has(path) ? loadImage(url) : null)
       .then(image => {
         if (stopped || !residents.has(path)) return;
         if (isXenoReferenceAnimationReadyV252(image,asset)) images.set(path,image);
@@ -53,10 +53,23 @@ export function createXenoTrialsStreamV253(protocol,images,loadImage) {
       request(asset);
     }
   }
-  const missing = () => required.filter(path => failed.has(path));
+  const missing = () => [...new Set(required.filter(path => failed.has(path)))];
   const waiting = () => required.some(path => !images.has(path) && !failed.has(path));
+  // Only an explicit resume retries a missing body. Keep every other image
+  // and do not refetch failed cosmetic sheets or future contacts.
+  function retryMissing() {
+    if (stopped) return false;
+    const paths = missing().filter(path => !pending.has(path));
+    for (const path of paths) {
+      failed.delete(path);
+      // Chromium can reuse a decoded, wrong-sized PNG even after a second
+      // Image request. Refresh this URL only, keeping the canonical map key.
+      request(residents.get(path),`${path}?retry=${Date.now()}`);
+    }
+    return paths.length > 0;
+  }
   return {
-    update, missing, waiting,
+    update, missing, waiting, retryMissing,
     view:() => ({ waiting:waiting(), pending:pending.size, failed:failed.size,
       loaded:[...residents.keys()].filter(path => images.has(path)) }),
     stop() {

@@ -8,7 +8,7 @@ import { XENO_TRIALS_REPLAY_STORAGE_KEY_V232 as replayKey } from '../src/xeno-tr
 import { XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252 as escapes } from '../src/xeno-trials-reference-escape-v252.js';
 import { checkpointXenoTrialsV186 } from '../src/xeno-trials-progress-v96.js';
 import { getXenoTrialsThreatV253 as threat } from '../src/xeno-trials-reference-tactics-v253.js';
-import { begin,playUntil } from './xeno-reference-play-v253.mjs';
+import { begin,playUntil,step } from './xeno-reference-play-v253.mjs';
 import older from './fixtures/xeno-reference-legacy-v251.json' with {type:'json'};
 import previous from './fixtures/xeno-reference-legacy-v252.json' with {type:'json'};
 
@@ -184,6 +184,60 @@ async function bosses() {
     await context.close();
   }
 }
+// Restore one native tick before the first kill. Only the image transport
+// is intercepted. No health, time, spawn decision or player position is set.
+async function reinforcement() {
+  const {match,ticket}=begin(escapes[0]);
+  let before;
+  while (!match.hordeV180.totalKills && match.tick<1800) { before=structuredClone(match);step(match); }
+  assert.equal(match.hordeV180.totalKills,1);
+  const saved=checkpointXenoTrialsV186(ticket.state,before);assert.ok(saved.applied);
+  const fixture=createDefaultSave();fixture.xenoTrialsV96=saved.state;
+  const context=await open(fixture),gate=Promise.withResolvers(),requests=[];
+  const path='/assets/openai/sprites/reference-variants-v251/robot-xeno-crown.png';
+  const retry=xt('resume-overlay');
+  const frozen=m=>[m.tick,m.hordeV180.totalKills,m.hordeV180.wave,m.fighters.map(f=>[f.id,f.x,f.y,f.hp])];
+  try {
+    await page.route('**'+path+'*',async route=>{
+      requests.push(route.request().url());
+      if(requests.length===1)return route.abort();
+      if(requests.length===2)return route.fulfill({contentType:'image/png',
+        path:'assets/openai/sprites/reference-variants-v251/robot-xeno-obsidian.png'});
+      await gate.promise;
+      return route.continue();
+    });
+    await xt('restart').click();
+    await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match?.referenceStreamV253?.loaded.length>0);
+    const start=await state();
+    if(start.paused&&!start.referenceStreamV253.retryable)await retry.tap();
+    const unavailable=()=>page.waitForFunction(()=>
+      globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match?.referenceStreamV253?.retryable);
+    await unavailable();
+    const held=await state();
+    check('Arrêt dès l’arrivée du renfort',held.tick===match.tick,{expected:match.tick,actual:held.tick});
+    check('Renfort absent · pause et nouvelle tentative',held.paused&&held.hordeV180.totalKills===1
+      &&requests.length===1&&await retry.innerText()==='RÉESSAYER LE CHARGEMENT');
+    await shot('retry-unavailable');
+    await retry.click();await unavailable();
+    assert.deepEqual(frozen(await state()),frozen(held));
+    check('Image de dimensions invalides · vague conservée',requests.length===2);
+    await retry.tap();
+    await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match?.referenceStreamV253?.waiting);
+    await page.waitForTimeout(300);
+    assert.deepEqual(frozen(await state()),frozen(held));
+    check('Téléchargement retardé · temps et positions figés',new Set(requests).size===3&&requests.length===3);
+    await shot('retry-loading');
+    gate.resolve();
+    await page.waitForFunction(t=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.tick>t+15,held.tick);
+    const restored=await state();
+    check('Renfort chargé · même vague et élimination conservée',restored.referenceStreamV253.loaded.includes(path)
+      &&!restored.referenceStreamV253.retryable&&restored.hordeV180.wave===held.hordeV180.wave
+      &&restored.hordeV180.totalKills===1&&requests.length===3);
+    await xt('pause').tap();
+    await retry.waitFor();assert.equal(await retry.innerText(),'REPRENDRE');
+    await context.close();
+  } finally { gate.resolve(); }
+}
 async function replay() {
   const bytes=JSON.stringify({version:232,replays:[...older.fixtures.map(x=>x.replay),previous.replay]});
   const context=await open(createDefaultSave(),{[replayKey]:bytes});
@@ -233,7 +287,7 @@ async function sounds() {
   await context.close();
 }
 try {
-  for(const job of [controls,bosses,replay,sounds]) if(!process.env.SCENARIO || process.env.SCENARIO===job.name) await job();
+  for(const job of [controls,bosses,replay,sounds,reinforcement]) if(!process.env.SCENARIO || process.env.SCENARIO===job.name) await job();
   assert.deepEqual(report.errors,[]);
 } catch(error) {
   report.failure=error.message;

@@ -8,8 +8,8 @@ import { createXenoTrialsStreamV253 as stream } from '../src/xeno-trials-stream-
 import { getXenoTrialsArtV96 as art } from '../src/xeno-trials-data-v96.js';
 import { getXenoReferenceAnimationV252 as walk } from '../src/xeno-reference-animation-v252.js';
 import { getXenoReferenceActionsV253 as cycle } from '../src/xeno-reference-actions-v253.js';
-import { begin, step } from './xeno-reference-play-v253.mjs';
-import { decoded } from './xeno-reference-runtime-host-v253.mjs';
+import { begin, step, approach } from './xeno-reference-play-v253.mjs';
+import { decoded, host } from './xeno-reference-runtime-host-v253.mjs';
 
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const sheets=f=>{const a=art(f.id,f.variant);return [a,walk(a),cycle(a)].map(asset=>asset.path);};
@@ -80,4 +80,73 @@ test('a late optional action or missing gait does not stall any live neutral',as
   live.update(match,[]);await flush();
   assert.equal(live.waiting(),false);assert.ok(live.view().pending>0);assert.deepEqual(live.missing(),[]);
   live.stop();deferred.resolve(null);await flush();
+});
+
+test('a late reinforcement can be retried in place after an outage, without replaying the wave or advancing the clock',async()=>{
+  const {ticket} = begin(operations[0]);
+  const crown = art('reference-v195-robot-xeno-crown').path;
+  const attempts = [], retry = Promise.withResolvers();
+  let requests = 0;
+  const h = host(ticket.config.playerId,{config:{...ticket.config,seed:25301},loadImage(url) {
+    attempts.push(url);
+    const [path] = url.split('?');
+    if (path !== crown) return decoded(path);
+    if (++requests===1) throw new Error('test outage');
+    if (requests===2) return {naturalWidth:1,naturalHeight:1};
+    return retry.promise;
+  }});
+  await h.start();
+  assert.equal(requests,1);
+  assert.equal(h.state().referenceStreamV253.retryable,false,'prefetch alone cannot interrupt play');
+  const held = new Set();
+  // A single slow render spans several engine steps. The first unseen
+  // reinforcement may spawn on any one of them.
+  h.frames((6-h.state().tick%6)%6);
+  for(let i=0;i<1300&&!h.state().paused;i++){
+    const orders = approach(h.state());
+    for(const [action,key] of Object.entries({left:'ArrowLeft',right:'ArrowRight',light:'KeyJ',heavy:'KeyK',special:'KeyL'})){
+      if (orders[action]&&!held.has(key)) { h.key(key);held.add(key); }
+      if (!orders[action]&&held.delete(key)) h.key(key,false);
+    }
+    h.frames(1,50);
+  }
+  for(const key of held) h.key(key,false);
+  const frozen = h.state();
+  assert.ok(frozen.paused && frozen.referenceStreamV253.retryable);
+  assert.equal(frozen.fighters.find(f=>art(f.id).path===crown)?.spawnTickV180,frozen.tick);
+  const signature = s=>[s.tick,s.hordeV180.totalKills,s.fighters.map(f=>[f.id,f.hp])];
+  await flush();
+  const first = attempts.length;
+  assert.ok(h.runtime.resume());
+  await flush();h.frames(4);
+  assert.ok(h.state().paused && h.state().referenceStreamV253.retryable);
+  assert.deepEqual(signature(h.state()),signature(frozen));
+  h.key('KeyP');h.key('KeyP',false);
+  assert.equal(h.runtime.resume(),false);
+  await flush();h.frames(45);
+  assert.ok(h.state().referenceStreamV253.waiting);
+  assert.ok(!h.state().paused && !h.state().referenceStreamV253.retryable);
+  assert.deepEqual(signature(h.state()),signature(frozen));
+  assert.ok(h.labels.includes('CHARGEMENT DES RENFORTS'));
+  assert.ok(!h.labels.some(s=>/visuel indisponible/i.test(s)));
+  assert.equal(attempts.length-first,2);
+  assert.ok(attempts.slice(first).every(url=>url.startsWith(crown+'?retry=')));
+  retry.resolve(decoded(crown));
+  await flush();h.frames(2);
+  assert.ok(h.state().referenceStreamV253.loaded.includes(crown));
+  assert.equal(h.state().referenceStreamV253.waiting,false);
+  assert.ok(h.state().tick>frozen.tick && h.state().tick<=frozen.tick+2);
+  h.runtime.stop();
+});
+
+test('retry never reopens a retired stream or fetches a failed optional sheet',async()=>{
+  const {match}=begin(operations[0]),images=new Map(),[core,move,hit]=sheets(match.fighters[0]);
+  const calls=[];
+  const live=stream(protocols[0],images,path=>{calls.push(path);return path===move||path===hit?null:decoded(path)});
+  live.update(match,[]);await flush();
+  assert.ok(images.has(core));assert.equal(live.view().failed,2);
+  assert.equal(live.retryMissing(),false);
+  const count=calls.length;
+  live.stop();assert.equal(live.retryMissing(),false);
+  await flush();assert.equal(calls.length,count);
 });

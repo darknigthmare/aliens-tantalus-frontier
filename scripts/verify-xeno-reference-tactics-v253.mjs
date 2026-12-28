@@ -1,4 +1,6 @@
 import test from 'node:test';
+import fieldReport from '../docs/forge/xeno-trials/reference-field-tests-v253.json' with {type:'json'};
+import { xenoThreatViewV253 as warningText } from '../src/xeno-trials-access-v253.js';
 import assert from 'node:assert/strict';
 import { XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252 as operations } from '../src/xeno-trials-reference-escape-v252.js';
 import { XENO_TRIALS_REFERENCE_ROUTES_V253 as routes } from '../src/xeno-trials-reference-routes-v253.js';
@@ -167,4 +169,65 @@ test('each of the 44 techniques earns its native hit once, including airborne th
     assert.equal(player.attack,null);
     assert.equal(player.y>0,Boolean(definition.flightV251));
   }
+});
+
+for (const entry of operations) test(entry.id + ' · trois alertes obtenues en combat sans modifier les points de vie', () => {
+  const {match,ticket}=begin(entry);
+  const dive=entry.id.endsWith('-queen');
+  const kinds=[dive?'air-dive-v252':'special','heavy','light'];
+  for(const [index,kind] of kinds.entries()){
+    playUntil(match,m=>{
+      const cue=threat(m);
+      return cue?.stage===index+1 && cue.state==='warning' && cue.kind===kind;
+    });
+    const cue=threat(match), saved=checkpoint(snapshot(match),ticket.config);
+    assert.ok(saved);
+    const observe=controls=>{
+      const copy=restore(structuredClone(saved.snapshot));
+      setXenoTrialsPausedV96(copy,false);
+      assert.deepEqual(threat(copy),cue);
+      const player=copy.fighters[0],{hp,stats:{blocks}}=player;
+      for(let elapsed=0;elapsed<300;elapsed++){
+        if(threat(copy)?.state==='recovery')return {loss:hp-player.hp,blocked:player.stats.blocks-blocks};
+        step(copy,controls);
+      }
+      assert.fail('L’attaque doit ouvrir une fenêtre de riposte');
+    };
+    const idle=observe({}), guard=observe({guard:true}), retreat=observe({[cue.where==='Droite'?'left':'right']:true});
+    assert.ok(idle.loss>0);assert.equal(retreat.loss,0);
+    assert.deepEqual([cue.label,cue.stage,cue.ticks,idle.loss,guard.loss,retreat.loss],
+      fieldReport.bossResponses[dive?'queen':'king'][index]);
+    const player=match.fighters[0],fr=warningText(cue,player,false),en=warningText(cue,player,false,true);
+    assert.ok(fr.caption.includes(cue.label) && !en.caption.includes(cue.label));
+    assert.notEqual(fr.phase,en.phase);
+    assert.ok(fr.short.includes('recul')||fr.short.includes('Reculez')||fr.short.includes('Sortez'));
+    if(!guard.blocked){
+      assert.doesNotMatch(fr.caption,/bloquez/i);
+      assert.doesNotMatch(en.short,/block|guard/i);
+    }
+    if(index===2){
+      assert.match(fr.caption,/endurance/i); assert.match(en.caption,/stamina/i);
+      assert.ok(guard.loss>=idle.loss);
+    }
+    if((!dive&&index===0)||(dive&&index===1)){
+      assert.match(fr.caption,/bloquez/i);assert.equal(guard.blocked,1);
+      assert.ok(guard.loss<idle.loss);
+    }
+  }
+  playUntil(match,m=>!!m.result);
+  assert.equal(match.result.winner,'player');
+});
+
+test('Les avertissements courts et détaillés proposent une action possible en vol et avec peu d’endurance',()=>{
+  const base={where:'Gauche',state:'warning',ticks:54,stage:3,label:'Serres',phaseName:'Chasse basse',
+    id:'reference-v195-queen-four-wings-flying',kind:'light',counter:'Bloquez puis ripostez'};
+  const actor={id:'reference-v195-robot-xeno-obsidian',stamina:100};
+  assert.ok(warningText(base,actor,false).short.includes('Garde puis riposte'));
+  const empty={...actor,stamina:0};
+  const dive={...base,kind:'air-dive-v252',counter:'Reculez ou utilisez l’anti-air',label:'Piqué royal'};
+  assert.doesNotMatch(warningText(dive,empty,false).caption,/anti-air/);
+  assert.match(warningText(dive,empty,true).caption,/montez/);
+  assert.match(warningText(dive,empty,true,true).short,/climb/i);
+  assert.equal(warningText({...base,state:'recovery',counter:'Ripostez',label:'Ouverture'},empty,false).short,'← · Ouverture · Ripostez');
+  assert.equal(warningText(null,actor,false).caption,'');
 });

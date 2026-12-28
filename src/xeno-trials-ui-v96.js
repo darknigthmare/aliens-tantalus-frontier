@@ -23,7 +23,7 @@ import { resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119 } from '
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { DEFAULT_XENO_ACCESS_V253, loadXenoAccessV253, saveXenoAccessV253, renderXenoTouchV253,
-  testXenoDevicesV253, xenoTouchMapV253, xenoAccessEditorV253 } from './xeno-trials-access-v253.js';
+  testXenoDevicesV253, xenoTouchMapV253, xenoAccessEditorV253, xenoThreatViewV253 } from './xeno-trials-access-v253.js';
 import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
 import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
 import { renderXenoTrialsArchiveWalkV237, createXenoTrialsArchiveWalkRuntimeV237 } from './xeno-trials-archive-walk-ui-v237.js';
@@ -2347,31 +2347,24 @@ export class XenoTrialsUiV96 {
     const sideLabel = this.el('opponent-vitals').querySelector?.('.xt-side'); if (sideLabel) sideLabel.textContent = coop ? 'PARTENAIRE' : 'ADVERSAIRE';
     this.el('opponent-vitals').hidden = Boolean(horde) && !coop;
     this.el('horde-hud').hidden = !horde;
+    const english = currentLanguageV185() === 'en';
+    const threat = snapshot.threatV253, warning = this.el('threat');
+    const threatView = xenoThreatViewV253(threat,hudFighters[0],flyingControlsV251,english);
     this.el('boss-hud').hidden = !horde?.boss || referenceOps && horde.boss.phase === 'pending';
     if (horde?.boss) {
       this.el('boss-name').textContent = FIGHTERS.find(fighter => fighter.id === horde.boss.fighterId)?.label || 'Contact majeur';
-      this.el('boss-phase').textContent = snapshot.threatV253?.stage
-        ? `Phase ${snapshot.threatV253.stage}/3 · ${snapshot.threatV253.phaseName}` : horde.bossPhase;
+      this.el('boss-phase').textContent = threatView.phase || horde.bossPhase;
       this.el('boss-hp').max = horde.boss.maxHp;
       this.el('boss-hp').value = horde.boss.hp;
       this.el('boss-hp-value').textContent = `${Math.ceil(horde.boss.hp)} / ${horde.boss.maxHp} PV`;
     }
-    const threat = snapshot.threatV253, warning = this.el('threat');
     warning.hidden = this.accessV253.warnings === 'off' || (!referenceOps &&
       !snapshot.fighters.some(f => f.side === 'opponent' && XENO_TRIALS_REFERENCE_LOANS_V252.includes(f.id)));
     if (!warning.hidden) {
-      const state = threat?.state || 'quiet';
-      warning.setAttribute('data-state',state);
-      const heading = { warning:'!', startup:'!', strike:'Impact', recovery:'Riposte', approach:'' }[state];
-      const advice = flyingControlsV251 && ['warning','startup','strike'].includes(state) ? 'Reculez ou montez' : threat?.counter;
-      const caption = threat ? [heading,threat.where,threat.label,advice].filter(Boolean).join(' · ') : '';
-      const compactAdvice = { 'Reculez ou utilisez l’anti-air':'Anti-air ou recul', 'Bloquez ou reculez':'Garde ou recul',
-        'Reculez ou bloquez':'Garde ou recul', 'Bloquez puis ripostez':'Garde puis riposte', 'Gardez vos distances':'À distance' };
-      const short = threat ? [threat.where === 'Gauche' ? '←' : '→',threat.label === 'Attaque spéciale' ? 'Spéciale' : threat.label,
-        compactAdvice[advice] || advice].filter(Boolean).join(' · ') : '';
-      warning.setAttribute('data-short',short);
-      if (this.el('threat-caption').textContent !== caption) this.el('threat-caption').textContent = caption;
-      this.el('threat-clock').textContent = threat?.ticks > 0 ? (Math.ceil(threat.ticks / 12) / 10).toFixed(1).replace('.',',') + ' s' : '';
+      warning.setAttribute('data-state',threat?.state || 'quiet');
+      warning.setAttribute('data-short',threatView.short);
+      if (this.el('threat-caption').textContent !== threatView.caption) this.el('threat-caption').textContent = threatView.caption;
+      this.el('threat-clock').textContent = threatView.clock;
     }
     if (horde) {
       this.el('horde-alive').textContent = String(horde.alive);
@@ -2512,7 +2505,15 @@ export class XenoTrialsUiV96 {
     skip.textContent = team?.phase === 'offered' ? 'PASSER LA CONSIGNATION' : outroPlaying ? 'PASSER LA SÉQUENCE FINALE'
       : practice?.awaitingOutroV211 ? 'FERMER LA PRÉSENTATION FINALE' : 'PASSER LA PRÉSENTATION';
     this.el('pause').disabled = Boolean(advanced && advanced.state !== 'active' || !replay && (practice && practice.state !== 'active' || snapshot.phase === 'match-over' && !outroPlaying || this.unsavedResult));
-    this.el('pause').textContent = snapshot.paused ? 'REPRENDRE' : 'PAUSE';
+    const retry = snapshot.referenceStreamV253?.retryable;
+    this.el('pause').textContent = retry ? (english ? 'RETRY' : 'RÉESSAYER') : snapshot.paused ? 'REPRENDRE' : 'PAUSE';
+    if (snapshot.paused) {
+      const heading = this.el('pause-overlay').querySelector?.('#xeno-trials-pause-title-v119');
+      if (heading) heading.textContent = retry ? (english ? 'REINFORCEMENT UNAVAILABLE' : 'RENFORT INDISPONIBLE')
+        : (english ? 'EVALUATION PAUSED' : 'ÉVALUATION SUSPENDUE');
+      this.el('resume-overlay').textContent = retry ? (english ? 'RETRY DOWNLOAD' : 'RÉESSAYER LE CHARGEMENT')
+        : (english ? 'RESUME' : 'REPRENDRE');
+    }
     this.el('pause-overlay').hidden = !snapshot.paused || !replay && snapshot.phase === 'match-over' && !outroPlaying;
     if (!wasPaused || this.el('pause-overlay').hidden) {
       if (!this.el('controls').hidden) this.setPauseCommands(false);

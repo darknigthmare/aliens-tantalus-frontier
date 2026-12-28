@@ -1,3 +1,7 @@
+import { XENO_TRIALS_ATTACKS_V96 as attacks, XENO_TRIALS_STEP_V96 as tickSeconds } from './xeno-trials-engine-v96.js';
+import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
+import { getXenoTrialsAttackV147 } from './xeno-trials-signatures-v147.js';
+import { XENO_TRIALS_AIR_DIVE_V252 } from './xeno-trials-air-combat-v252.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { createXenoTrialsGamepadV186 } from './xeno-trials-gamepad-v186.js';
 
@@ -143,3 +147,53 @@ export const xenoAccessEditorV253 = `
     </div>
     <p data-xt="access-status" role="status"></p>
   </fieldset>`;
+
+const threatLabels = {
+  Gauche:'Left', Droite:'Right', Riposte:'Counter', Ouverture:'Opening',
+  Couronne:'Crown', 'Brise-garde':'Guard break', 'Frénésie':'Frenzy',
+  Survol:'Flyover', Rafale:'Flurry', 'Chasse basse':'Low hunt',
+  'Fouet caudal':'Tail whip', Marteau:'Hammer', 'Griffe éclair':'Flash claw',
+  'Piqué royal':'Royal dive', 'Coup d’aile':'Wing strike', Serres:'Talons',
+  'Piqué':'Dive', Griffe:'Claw', 'Frappe lourde':'Heavy strike', 'Attaque spéciale':'Special attack',
+  'Reculez ou bloquez':'Back away or block', 'Bloquez ou reculez':'Block or back away',
+  'Sortez de portée':'Move out of range', 'Bloquez puis ripostez':'Block then counter',
+  'Reculez ou utilisez l’anti-air':'Back away or use anti-air', 'Anti-air ou recul':'Anti-air or retreat',
+  'Reculez ou montez':'Retreat or climb', 'Gardez vos distances':'Keep your distance',
+  'Endurance basse, reculez':'Low stamina, back away', Ripostez:'Counter now',
+  'Garde ou recul':'Block or retreat', 'Garde puis riposte':'Block then counter',
+  'À distance':'Stay back', Reculez:'Back away', 'Spéciale':'Special'
+};
+const briefAdvice = {
+  'Reculez ou utilisez l’anti-air':'Anti-air ou recul', 'Bloquez ou reculez':'Garde ou recul',
+  'Reculez ou bloquez':'Garde ou recul', 'Bloquez puis ripostez':'Garde puis riposte',
+  'Gardez vos distances':'À distance', 'Endurance basse, reculez':'Reculez'
+};
+
+function counterAdvice(cue,player,flying) {
+  if (!['warning','startup','strike'].includes(cue.state)) return cue.counter;
+  if (flying) return 'Reculez ou montez';
+  if (!player || cue.counter==='Sortez de portée') return cue.counter;
+  if (cue.kind===XENO_TRIALS_AIR_DIVE_V252)
+    return player.stamina < attacks['anti-air'].cost ? 'Endurance basse, reculez' : cue.counter;
+  const spec = getXenoTrialsAttackV147(getXenoTrialsFighterV96(cue.id),cue.kind,attacks[cue.kind]);
+  if (!spec || spec.unblockableV151 || spec.contactBandV207==='low') return 'Reculez';
+  // Mirror the cost of standing guard through the last possible contact.
+  // The warning clock precedes startup, the startup clock already includes it.
+  const seconds = cue.ticks * tickSeconds + (cue.state==='warning' ? spec.startup : 0) + spec.active;
+  const blockCost = spec.damage * .82 * (player.id==='defender' ? .75 : player.id==='synth-containment' ? .65 : 1);
+  return player.stamina < blockCost + 5 * seconds ? 'Endurance basse, reculez' : cue.counter;
+}
+
+// Full text for the HUD and screen reader, equivalent short advice for narrow displays.
+export function xenoThreatViewV253(cue,player,flying,english=false) {
+  if (!cue) return {phase:'',caption:'',short:'',clock:''};
+  const text = value => english ? (threatLabels[value] || value) : value;
+  const heading = {warning:'!',startup:'!',strike:'Impact',recovery:'Riposte'}[cue.state];
+  const advice = counterAdvice(cue,player,flying);
+  const caption = [heading,cue.where,cue.label,advice].filter(Boolean).map(text).join(' · ');
+  const short = [cue.where==='Gauche' ? '←' : '→',cue.label==='Attaque spéciale' ? 'Spéciale' : cue.label,
+    briefAdvice[advice] || advice].filter(Boolean).map(text).join(' · ');
+  const seconds = (Math.ceil(cue.ticks * tickSeconds * 10) / 10).toFixed(1);
+  return { phase:cue.stage ? 'Phase '+cue.stage+'/3 · '+text(cue.phaseName) : '', caption, short,
+    clock:cue.ticks > 0 ? (english ? seconds : seconds.replace('.',','))+' s' : '' };
+}

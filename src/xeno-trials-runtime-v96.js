@@ -378,7 +378,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       canSave: canSaveCoopV236(), resumed: Boolean(coopRestoredV236), rewardEligible: false } } : {}),
     ...(advancedTrainingV234 ? { advancedTrainingV234: advancedTrainingV234.view() } : {}),
     audioV189: sound.getState(),
-    ...(streamV253 ? { referenceStreamV253:streamV253.view() } : {}),
+    ...(streamV253 ? { referenceStreamV253:{ ...streamV253.view(), retryable:canRetryReinforcementV253() } } : {}),
     stageSceneV190: { rear: stageSceneRearV190, front: stageSceneFrontV190 },
     stageSceneV192: { rear: stageSceneRearV192, front: stageSceneFrontV192 },
     ...(stageEventsV211 ? { stageEventsV211 } : {}),
@@ -442,6 +442,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const acceptsControls = () => running && loaded && !stopped && !assetFailure && !match.paused
     && match.phase === 'active' && (!advancedTrainingV234 || advancedTrainingV234.view().state === 'active') && windowAvailable() && !presentationView().blocksSimulation;
   let emittedResult = false, notifyElapsed = 0, lastStatus = '', assetFailure = false;
+  const canRetryReinforcementV253 = () => assetFailure && streamV253?.missing().length > 0;
   const labSequencesV238 = labV236 && typeof options.labOwnerV238 === 'string'
     ? createXenoTrialsLabSequencesV238({ ownerId: options.labOwnerV238,
       getOwnerId: options.getLabOwnerV238 || (() => options.labOwnerV238),
@@ -575,8 +576,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     if (replayPlayerV232) return replayPlayerV232.getView().issue ? 'Archive interrompue : contrôle de cohérence refusé.'
       : replayPlayerV232.getView().ended ? 'Lecture terminée · Archive vérifiée.' : 'ARCHIVE MIRE · LECTURE';
     const operation = getXenoTrialsOperationHudV188(match);
+    if (canRetryReinforcementV253()) return currentLanguageV185() === 'en'
+      ? 'Reinforcement unavailable. Press P to retry.' : 'Renfort indisponible. Appuyez sur P pour réessayer.';
     if (assetFailure) return 'Combat suspendu : visuel dédié indisponible. Rechargez pour réessayer.';
-    if (streamV253?.waiting()) return 'Chargement des renforts · Chronomètre suspendu';
+    if (streamV253?.waiting()) return currentLanguageV185() === 'en'
+      ? 'Loading reinforcements · Timer paused' : 'Chargement des renforts · Chronomètre suspendu';
     if (operation && !presentationView().blocksSimulation) return `${match.paused ? 'PAUSE' : operation.phase} · ${operation.instruction} · ${operation.progress.label}`;
     if (isPaused()) return 'Simulation en pause. Reprendre avec P ou le bouton Reprendre.';
     if (practiceV207) {
@@ -690,6 +694,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const drawX=exitView?.x??arrivalView?.x??fighter.x,drawFacing=exitView?.direction??fighter.facing;
     const definition = getXenoTrialsFighterV96(fighter.id), art = getXenoTrialsArtV96(fighter.id, fighter.variant);
     const image = images.get(art.path), ground = exitView?.ground ?? landingView?.ground ?? 450 - fighter.y;
+    if (!image && streamV253) return; // The central message distinguishes a pending download from a failed one.
     const body = getXenoTrialsBodyBoundsV105(fighter);
     const moveset = fighter.movesetV207;
     const lowPose = moveset?.low && !exitView && !landingView && !captureViewV163;
@@ -1281,8 +1286,16 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     // integrations retain the original pause instructions.
     if (!assetFailure && !isPaused() && streamV253?.waiting()) {
       context.fillStyle = '#061019e8'; context.fillRect(150,216,700,106);
-      text('CHARGEMENT DES RENFORTS',500,255,25,'#efe8cb','center');
-      text('Chronomètre suspendu',500,290,15,'#b6cbd2','center');
+      const english = currentLanguageV185() === 'en';
+      text(english ? 'LOADING REINFORCEMENTS' : 'CHARGEMENT DES RENFORTS',500,255,25,'#efe8cb','center');
+      text(english ? 'Timer paused' : 'Chronomètre suspendu',500,290,15,'#b6cbd2','center');
+    } else if (canRetryReinforcementV253()) {
+      if (!options.htmlHud) {
+        const english = currentLanguageV185() === 'en';
+        context.fillStyle = '#061019e8'; context.fillRect(150,216,700,106);
+        text(english ? 'REINFORCEMENT UNAVAILABLE' : 'RENFORT INDISPONIBLE',500,255,25,'#efe8cb','center');
+        text(english ? 'Press P to retry' : 'Appuyez sur P pour réessayer',500,290,15,'#b6cbd2','center');
+      }
     } else if (!loaded || assetFailure || (isPaused() ? options.htmlHud !== true : match.phase !== 'active' && !outroPlaying())) {
       context.fillStyle = '#061019b8'; context.fillRect(150, 216, 700, 106);
       const heading = !loaded ? 'CHARGEMENT DES SPÉCIMENS' : assetFailure ? 'VISUEL INDISPONIBLE' : isPaused() ? 'SIMULATION EN PAUSE' : match.phase === 'intro' ? `MANCHE ${match.round}` : match.phase === 'round-over' ? match.roundWinner === 'draw' ? 'ÉGALITÉ' : match.roundWinner === 'player' ? 'MANCHE REMPORTÉE' : 'MANCHE PERDUE' : resultHeading;
@@ -1351,9 +1364,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       running = true; previousTime = null; canvas.focus?.({preventScroll:true});
       if (raf === null) raf = requestFrame(frame); notify(true); return true;
     }
-    if (stopped || !isPaused() || !loaded || assetFailure || !windowAvailable()
+    if (stopped || !isPaused() || !loaded || !windowAvailable()
       || advancedTrainingV234 && advancedTrainingV234.view().state !== 'active'
       || match.phase === 'match-over' && !outroPlaying()) return false;
+    if (assetFailure) {
+      if (!streamV253?.retryMissing()) return false;
+      assetFailure = false;
+    }
     clearInputs();
     if (gamepadRaf !== null) cancelFrame(gamepadRaf); gamepadRaf = null;
     teamFinisherV238 = pauseXenoTrialsTeamFinisherV238(teamFinisherV238, false);
@@ -1681,6 +1698,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
           if (advancedTrainingV234 && advancedTrainingV234.view().state !== 'active'
             || practiceV207 && !practiceV207.active) break;
           const tick = match.tick, active = match.phase === 'active';
+          const spawnSerial = streamV253 && match.hordeV180.serial;
           let opponent = coopV234 || exhibitionV232?.controls === 'local'
             ? localInputV232.getOpponentInput({ keyboard: false }) : null;
           const retained = inputBufferV239.beforeStep(match, controls(true), opponent);
@@ -1707,6 +1725,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
             labSequencesV238?.afterStep(match, playerInput);
             practiceV207.observe(playerInput, active && match.tick !== tick);
           }
+          // Stop at the spawn tick even when a slow frame has steps left.
+          // Render updates the stream once the fallen body has been recorded.
+          if (streamV253 && match.hordeV180.serial !== spawnSerial
+            && match.fighters.some(f => !images.has(getXenoTrialsArtV96(f.id,f.variant).path))) break;
         }
         if (advancedTrainingV234 && advancedTrainingV234.view().state !== 'active'
           || practiceV207 && !practiceV207.active) {

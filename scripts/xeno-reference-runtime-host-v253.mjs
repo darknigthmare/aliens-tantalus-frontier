@@ -22,12 +22,13 @@ export function decoded(path) {
   else throw new Error('Unsupported fixture texture: '+path);
   return{src:path,naturalWidth,naturalHeight,complete:true};
 }
-export function host(playerId,{failAtlas=false,failActions=false,badBody=false,reducedMotion=false}={}) {
+export function host(playerId,{failAtlas=false,failActions=false,badBody=false,reducedMotion=false,config,loadImage}={}) {
   const window=emitter(),document=emitter({hidden:false,hasFocus:()=>true,documentElement:{classList:{contains:()=>false}}});
-  const queue=new Map(),draws=[],loaded=new Set(),stack=[];let serial=0,time=0;
+  const queue=new Map(),draws=[],labels=[],loaded=new Set(),stack=[];let serial=0,time=0;
   const context=new Proxy({globalAlpha:1,measureText:text=>({width:String(text).length*7}),
     createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}}),
     save(){stack.push(this.globalAlpha);},restore(){assert.ok(stack.length);this.globalAlpha=stack.pop();},
+    fillText(label){labels.push(label);},
     drawImage(image,...args){draws.push({path:image.src,args});}
   },{get:(target,key)=>target[key]??(()=>{})});
   const canvas=emitter({tagName:'CANVAS',width:1000,height:560,ownerDocument:document,getContext:()=>context,
@@ -36,14 +37,14 @@ export function host(playerId,{failAtlas=false,failActions=false,badBody=false,r
   const requestAnimationFrame=callback=>{queue.set(++serial,callback);return serial;},cancelAnimationFrame=id=>queue.delete(id);
   Object.assign(window,{requestAnimationFrame,cancelAnimationFrame,navigator:{getGamepads:()=>[]}});
   const runtime=createXenoTrialsRuntimeV96({canvas,window,document,controlsRoot,audioEnabled:false,reducedMotion,recordReplayV232:false,
-    config:{playerId,opponentId:'runner',seed:252,introSeconds:0,stageId:'containment-deck',roundSeconds:180,roundsToWin:1,
+    config:config??{playerId,opponentId:'runner',seed:252,introSeconds:0,stageId:'containment-deck',roundSeconds:180,roundsToWin:1,
       exhibitionV232:{mode:'duel',controls:'local',assists:false}},getGamepads:()=>[],requestAnimationFrame,cancelAnimationFrame,
-    loadImage:async path=>{loaded.add(path);if(failAtlas&&path.includes('/reference-motion-v252/')||failActions&&path.includes('/reference-actions-v253/'))throw new Error('Declared atlas failure');const image=decoded(path);if (badBody && path.endsWith('.png')) image.naturalWidth=1;return image;}});
-  const state=()=>runtime.getState(),frames=(count=1)=>{for(let i=0;i<count;i++){
-    draws.length=0;time+=1000/120;const pending=[...queue.values()];queue.clear();pending.forEach(callback=>callback(time));assert.equal(stack.length,0);
+    loadImage:async path=>{loaded.add(path);if(loadImage)return loadImage(path);if(failAtlas&&path.includes('/reference-motion-v252/')||failActions&&path.includes('/reference-actions-v253/'))throw new Error('Declared atlas failure');const image=decoded(path);if (badBody && path.endsWith('.png')) image.naturalWidth=1;return image;}});
+  const state=()=>runtime.getState(),frames=(count=1,elapsed=1000/120)=>{for(let i=0;i<count;i++){
+    draws.length=0;labels.length=0;time+=elapsed;const pending=[...queue.values()];queue.clear();pending.forEach(callback=>callback(time));assert.equal(stack.length,0);
   }};
   const key=(code,down=true)=>window.emit(down?'keydown':'keyup',{code,target:canvas});
-  return{runtime,loaded,draws,state,frames,key,async start(){
+  return{runtime,loaded,draws,labels,state,frames,key,async start(){
     assert.equal(await runtime.start(),true);await new Promise(resolve=>setImmediate(resolve));runtime.skipSequence();
     let budget=1800;while(state().presentation.blocksSimulation&&budget-->0)frames();assert.ok(budget>0);frames(3);
   }};

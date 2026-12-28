@@ -32,6 +32,7 @@
     "fixtures": [
       "Chromium sur Linux. Événements multitactiles envoyés via CDP. Objet Gamepad standard simulé et événements de connexion et déconnexion synthétiques.",
       "Sauvegardes de contrôle importées par le menu Options. Les deux reprises de boss proviennent de parties jouées par commandes dans le moteur puis enregistrées sur l’annonce de la première attaque.",
+      "Pour le test de chargement, reprise un pas de simulation avant la première élimination. Chromium interrompt le premier chargement, fournit ensuite la silhouette d’Obsidienne à la place de Couronne, puis retarde l’image correcte. Le moteur conserve la main sur le combat.",
       "Dimensions CSS des boutons et projection des limites graphiques dans l’arène sur les 21 vues. Les captures ne mesurent ni la latence du matériel ni le ressenti en main."
     ],
     "checks": [
@@ -54,7 +55,12 @@
       "Trois anciens vols bloqués, une partie compatible",
       "Prévisualisation sans écriture",
       "Lecture terrestre 252 vérifiée",
-      "Six bruitages décodés et rendus par Web Audio"
+      "Six bruitages décodés et rendus par Web Audio",
+      "Arrêt dès l’arrivée du renfort",
+      "Renfort absent · pause et nouvelle tentative",
+      "Image de dimensions invalides · vague conservée",
+      "Téléchargement retardé · temps et positions figés",
+      "Renfort chargé · même vague et élimination conservée"
     ],
     "layouts": [
       {
@@ -480,6 +486,14 @@
       "scripts/fixtures/xeno-reference-legacy-v252.json"
     ],
     "result": "Trois vols V251 divergent et restent archivés, lecture désactivée. Le duel au sol V252 passe la simulation et la lecture. Le contrôle préalable conserve les enregistrements."
+  },
+  "bossResponses": {
+    "scenario": "Obsidienne contre King Red puis contre la Queen à quatre ailes. Pour chaque rencontre, le moteur mène une partie complète par commandes. Trois reprises sont conservées sur l’annonce des attaques propres à chaque phase. Aucun point de vie, placement ou délai n’est imposé.",
+    "method": "Depuis chaque reprise, comparer l’attente, la garde immobile et le recul jusqu’à l’ouverture de la riposte. Les conseils de garde tiennent compte de l’endurance nécessaire pour maintenir la défense jusqu’au contact.",
+    "columns": ["attaque", "phase", "préavis en pas de 1/120 s", "PV perdus en attendant", "PV perdus en garde", "PV perdus en reculant"],
+    "king": [["Fouet caudal", 1, 90, 15, 1, 0], ["Marteau", 2, 70, 12, 12, 0], ["Griffe éclair", 3, 48, 6, 6, 0]],
+    "queen": [["Piqué royal", 1, 98, 15, 1, 0], ["Coup d’aile", 2, 72, 10, 1, 0], ["Serres", 3, 54, 5, 5, 0]],
+    "scope": "Résultats des six situations observées. Les distances, l’endurance, la direction et les bords de l’arène influencent les autres parties."
   },
   "performance": {
     "browser": "154.0.8037.57",
