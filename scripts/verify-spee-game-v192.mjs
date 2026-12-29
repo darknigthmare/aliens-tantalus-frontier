@@ -121,3 +121,67 @@ test('M41A underbarrel waits for the reload hands and leaves rifle rounds untouc
  op.equip('m240_incinerator');op.player.cooldown=0;op.step(.05,{grenade:true});
  assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);
 });
+
+// Controlled firing range: use the real field step, ammunition and hit rules; remove scenery and place passive targets.
+const weaponRange=(weapon,kind='runner',count=2,perks={})=>{
+ const arsenal=createCareer({name:'Range'}).arsenal.checkpoint();arsenal.activeWeapon=weapon;arsenal.carriedWeapons.push(weapon);arsenal.loaded[weapon]=USCM_ARSENAL_1TO1[weapon].magCapacity;
+ const op=createFieldOperation({mission:{...TRAINING[0],threat:{[kind]:count},weapons:undefined},arsenal,seed:2179,perks});
+ op.site.boxes.length=0;op.site.doors.length=0;Object.assign(op.player,{x:0,y:0,z:0,yaw:0,pitch:0});
+ op.enemies.forEach((e,i)=>Object.assign(e,{x:(i?1:-1)*.44,y:.94,z:10,mid:1.6,hp:1000,hidden:false,surrendered:true}));op.drain();return op;
+};
+const rangeShot=op=>{op.step(.01,{fire:true});return op.drain().filter(e=>e.type==='shot');};
+test('M37A2 distributes one cartridge across eight physical pellets and two nearby bodies',()=>{
+ const op=weaponRange('m37a2_shotgun'),before=op.arsenal.state.loaded.m37a2_shotgun,shots=rangeShot(op);
+ assert.equal(shots.length,1);const shot=shots[0];assert.equal(shot.pellets.length,8);assert.ok(op.enemies.every(e=>e.hp<1000));
+ assert.ok(op.enemies.reduce((sum,e)=>sum+1000-e.hp,0)<=54*1.4);assert.equal(op.arsenal.state.loaded.m37a2_shotgun,before-1);
+ assert.equal(op.player.shots,1);assert.equal(op.player.hits,1);assert.equal(new Set(shot.pellets.map(p=>JSON.stringify(p.end))).size,8);
+ const again=weaponRange('m37a2_shotgun');assert.deepEqual(rangeShot(again),shots);
+ assert.equal(rangeShot(op).length,0);assert.equal(op.arsenal.state.loaded.m37a2_shotgun,before-1);
+});
+test('M37A2 traces each pellet against its own obstruction and preserves targets behind it',()=>{
+ const op=weaponRange('m37a2_shotgun');op.site.boxes.push({min:[-10,-1,5],max:[0,5,5.2]});
+ const [shot]=rangeShot(op);assert.equal(op.enemies[0].hp,1000);assert.ok(op.enemies[1].hp<1000);
+ const stopped=shot.pellets.filter(p=>p.wall);assert.ok(stopped.length>0&&stopped.length<8);
+ assert.ok(stopped.every(p=>Math.abs(p.end[2]-5)<1e-8));
+});
+test('M37A2 pellets damage an egg but cannot reach it through a solid wall',()=>{
+ const fire=blocked=>{const op=weaponRange('m37a2_shotgun');for(const e of op.enemies)e.hp=0;
+  op.eggs.length=0;op.eggs.push({id:'range-egg',x:0,y:1.15,z:5,state:'closed',hp:100,left:0});
+  if(blocked)op.site.boxes.push({min:[-10,-1,2],max:[10,5,2.2]});const [shot]=rangeShot(op);return {op,shot};};
+ assert.ok(fire(false).op.eggs[0].hp<100);const blocked=fire(true);assert.equal(blocked.op.eggs[0].hp,100);
+ assert.ok(blocked.shot.pellets.every(p=>p.wall));assert.equal(blocked.op.player.hits,0);
+});
+test('M56 steers toward a moving visible target without enlarging the body; idle targets remain manual shots',()=>{
+ const fire=(x,speed,extra={})=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x,z:10,mid:1.6,surrendered:false,trackerSpeed:speed,...extra});const [shot]=rangeShot(op);return {op,e,shot};};
+ const acquired=fire(1,2);assert.ok(acquired.e.hp<1000);assert.ok(acquired.shot.end[0]>.7);
+ const idle=fire(1,0);assert.equal(idle.e.hp,1000);assert.ok(Math.abs(idle.shot.end[0])<.9);
+ assert.ok(fire(0,0).e.hp<1000);assert.equal(fire(2.5,2).e.hp,1000);
+ assert.equal(fire(1,2,{hidden:true}).e.hp,1000);assert.equal(fire(1,2,{surrendered:true}).e.hp,1000);
+ assert.equal(fire(1,2,{cloak:1}).e.hp,1000);assert.equal(acquired.op.player.shots,1);assert.equal(acquired.op.player.hits,1);
+});
+test('M56 cannot acquire or hit a moving target behind a wall or a closed door',()=>{
+ for(const door of [false,true]){const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
+  if(door)op.site.doors.push({id:'range-door',x:0,z:5,axis:'z',width:10,open:0,welded:true});else op.site.boxes.push({min:[-10,-1,5],max:[10,5,5.2]});
+  const [shot]=rangeShot(op);assert.equal(e.hp,1000);assert.equal(shot.hit,false);assert.equal(shot.wall,true);
+ }
+});
+test('M56 skips an obscured best alignment and acquires the next visible moving body',()=>{
+ const op=weaponRange('m56_smartgun'),[blocked,visible]=op.enemies;
+ Object.assign(blocked,{x:0,z:10,mid:1.6,surrendered:false,trackerSpeed:2});Object.assign(visible,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
+ op.site.boxes.push({min:[-.15,-1,5],max:[.15,5,5.2]});const [shot]=rangeShot(op);
+ assert.equal(blocked.hp,1000);assert.ok(visible.hp<1000);assert.ok(shot.end[0]>.7);
+});
+test('M56 acquisition uses the vertical cone from the actual standing or crouched eye',()=>{
+ const fire=crouch=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x:.9,z:10,mid:2.2,surrendered:false,trackerSpeed:2});op.step(.01,{fire:true,crouch});return e.hp;};
+ assert.ok(fire(false)<1000);assert.equal(fire(true),1000);
+});
+
+test('M56 exposes the same pure pre-dispersion aim used by the shot and falls back while hands are busy',()=>{
+ const op=weaponRange('m56_smartgun','runner',1,{spread:0}),e=op.enemies[0];Object.assign(e,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
+ const before=op.checkpoint(),aim=op.smartgunAim();assert.deepEqual(aim,{yaw:Math.atan2(1,10),pitch:0});
+ for(let i=0;i<8;i++)assert.deepEqual(op.smartgunAim(),aim);assert.deepEqual(op.checkpoint(),before);assert.deepEqual(op.drain(),[]);
+ const [shot]=rangeShot(op);assert.ok(Math.abs(Math.atan2(shot.end[0],shot.end[2])-aim.yaw)<1e-12);assert.equal(shot.end[1],1.6);
+ Object.assign(e,{x:1,z:10,mid:1.6,trackerSpeed:2});op.player.reloading=1;assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
+ op.player.reloading=0;op.player.down=1;assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
+ op.player.down=0;op.equip('m41a_pulse_rifle');assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
+});

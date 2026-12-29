@@ -11,10 +11,15 @@ test('V210 every call for help leaves three traces within reach, in both languag
  for(const k of KINDS){assert.equal(TRACES[k].length,4);for(const r of TRACES[k])assert.ok(r[1]&&r[2]&&r[1]!==r[2]);for(const w of ['OR-12','OR-14','OR-22','OR-41'])for(const seed of [3,11,29]){const m=call(k,w),op=createFieldOperation({mission:m,seed}),n=createNav(op.site),f=n.field(op.site.spawn.x,op.site.spawn.z);assert.equal(op.traces.length,3,w+k+seed);for(const q of op.traces)assert.ok(f[n.snap(q.x,q.z)]>=0,w+k);}}
  const main=MISSIONS.find(m=>m.kind==='main');assert.equal(createFieldOperation({mission:main,seed:3}).traces.length,0);
 });
-test('V210 three traces read make a conclusion: still enemies show, the report pays, the state is kept',()=>{
+test('V210 three traces preserve their conclusion after resume without revealing stationary targets on M314',()=>{
  const m=call('upp_raider'),op=createFieldOperation({mission:m,seed:11});read(op,op.traces[0]);assert.ok(op.traces[0].read&&!op.solved);
  const again=createFieldOperation({mission:m,seed:11,resume:{...JSON.parse(JSON.stringify(op.checkpoint())),cleared:0}});assert.deepEqual(again.traces.map(q=>q.read),[true,false,false]);read(again,again.traces[1]);read(again,again.traces[2]);assert.ok(again.solved);assert.equal(again.result().solved,true);
- const fresh=createFieldOperation({mission:m,seed:11}),e=fresh.enemies.find(q=>!q.hidden);Object.assign(e,{moving:0,x:fresh.player.x+4,z:fresh.player.z});const seen=o=>o.tracker(12).filter(b=>!b.friend).length;assert.equal(seen(fresh),0);const f=again.enemies[0];Object.assign(f,{hp:50,hidden:false,moving:0,x:again.player.x+4,z:again.player.z});assert.ok(seen(again)>0);
+ const restored=createFieldOperation({mission:m,resume:{...JSON.parse(JSON.stringify(again.checkpoint())),cleared:0}});assert.ok(restored.solved);assert.deepEqual(restored.traces.map(q=>q.read),[true,true,true]);
+ for(const field of [createFieldOperation({mission:m,seed:11}),restored]){
+  for(const e of field.enemies)e.hp=0;
+  const e=field.enemies[0];Object.assign(e,{hp:50,hidden:false,surrendered:true,moving:1,x:field.player.x+4,z:field.player.z,y:0});
+  field.step(.05,{});assert.deepEqual(field.tracker(12),[],'a solved inquiry must not reveal an immobile target');
+ }
 });
 test('V210 the way out is pressed by waves, and each call can still be finished on foot',()=>{
  for(const k of KINDS){const op=createFieldOperation({mission:call(k),seed:11}),a=createAutopilot(op,{immortal:true});let n=0;while(op.status==='active'&&n++<14000)a(.05);assert.equal(op.status,'complete',k);}

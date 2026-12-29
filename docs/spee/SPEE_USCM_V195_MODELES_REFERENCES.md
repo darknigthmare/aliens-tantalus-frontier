@@ -75,7 +75,7 @@ Le détecteur d'Isolation et ses règles d'affichage ne sont pas substitués au 
 
 ### Écarts encore ouverts
 
-Le moniteur du circuit de vidéosurveillance reste à raccorder : alimenter ce circuit ne transforme plus le M314 en radar de cibles immobiles. Le M37A2 utilise encore un impact unique plutôt qu'une gerbe. L'assistance du M56 est encore une tolérance de visée élargie. Les silhouettes, détails, textures et proportions complètes des autres armes, véhicules, vaisseaux et créatures restent à comparer individuellement. Aucun modèle n'est certifié 1:1 par ce lot.
+Le moniteur du circuit de vidéosurveillance reste à raccorder : alimenter ce circuit ne transforme plus le M314 en radar de cibles immobiles. La seconde passe ci-dessous remplace l'impact unique du M37A2 et la tolérance de visée élargie du M56. Les silhouettes, détails, textures et proportions complètes des autres armes, véhicules, vaisseaux et créatures restent à comparer individuellement. Aucun modèle n'est certifié 1:1 par ce lot.
 
 ### Vérifications de ce lot
 
@@ -89,3 +89,36 @@ Le moniteur du circuit de vidéosurveillance reste à raccorder : alimenter ce c
 [Repos avant/après](reviews-20261229/film-posture-idle.png) · [Course avant/après](reviews-20261229/film-posture-run.png) · [M41A avant/après](reviews-20261229/m41a-paint.png)
 
 Le contrôle global `verify-spee-models-v195` ne peut pas conclure dans la copie ciblée : les corps humains et le M577 n'y sont pas matérialisés. Ses deux échecs de fichiers absents ne sont pas comptés parmi les 39 réussites ci-dessus. Autre limite préexistante : les épaves placent leurs ponts côte à côte dans la simulation ; les retours du détecteur ne sont pas encore reprojetés à la distance physique réelle entre ponts.
+
+## Seconde passe du 29 décembre — gerbe, pompe et smartgun
+
+Base vérifiée : SPEE `a82031b29de861f54425e483f261b6c01f59eeda`, PR #93, branche `docs/spee-uscm-foundation`. Les métadonnées des quatre PR ouvertes ont été consultées ; BIOFORGE #94 reste séparé. La référence distante main est vérifiée à `09d046c0` : cette passe ne fusionne aucune autre branche.
+
+### Changements jouables
+
+| Élément | Comportement obtenu | Réglage ou limite d'adaptation |
+| --- | --- | --- |
+| M37A2, gerbe | Huit trajectoires répartissent les dégâts d'une cartouche ; chaque plomb s'arrête sur son propre obstacle, corps ou œuf. Plusieurs cibles voisines peuvent être atteintes. | Huit plombs, cône initial de 0,05 rad et dégâts sont des valeurs du projet, pas des spécifications canoniques établies. La portée et l'atténuation existantes sont conservées. |
+| M37A2, présentation | La vraie pièce GLB `pump` coulisse avec la main gauche en première et troisième personne. Traceurs et impacts suivent chaque plomb ; son, éclair, recul, dépense et statistiques restent comptés une fois par cartouche. | Course de pompe de 8,5 cm entre 0,12 et 0,66 s après le tir ; cycle adapté à la cadence de jeu. Le port sans crosse est rapproché pour conserver la prise gauche. Le rechargement complet reste simplifié. |
+| M56, acquisition | Une cible mobile admissible dans un cône 3D dégagé oriente réellement le rayon ; les volumes de collision ne sont plus agrandis. Les morts, cibles hors scène, rendues ou camouflées sont exclus de l'acquisition. | Cône de 0,14 rad, ou 0,18 avec la compétence existante ; portée de 80 m conservée. Le mouvement réutilise la vitesse physique mesurée pour le M314. Une cible immobile reste touchable par visée manuelle. |
+| M56, canon et bras | `smartgunAim()` fournit le même calcul pur au tir et au rendu. Le canon visible suit les angles suivis, avec ses mains, en première et troisième personne. | La dispersion et le recul restent des retours de jeu ; il ne s'agit pas d'une simulation électromécanique complète. |
+| M56, harnais | Socket du plastron, coude et spigot rejoignent leurs points réels même en marche, accroupissement et visée inclinée. L'arme reste dans la portée des deux liens rigides avant de placer les mains. | Le modèle de harnais et ses dimensions ne sont pas reconstruits ni certifiés conformes à l'accessoire original. |
+
+Référence primaire complémentaire : [HCG / Sideshow, M56](https://www.sideshow.com/collectibles/aliens-m56-smartgun-hollywood-collectibles-group-906248). La fiche et les vues du modèle sous licence décrivent le suivi infrarouge sensible au mouvement. Elles ne fixent ni le cône d'acquisition, ni les paramètres d'équilibrage employés ici. La variante L56A3 de Fireteam Elite n'est pas renommée en M56.
+
+### Vérifications de cette passe
+
+- **504/504 tests Node SPEE** : `node --test scripts/verify-spee-*.mjs`, sans échec, annulation ni test ignoré. Les huit nouveaux tests de tir utilisent le vrai pas de simulation dans un stand contrôlé : décors retirés, cibles placées et passives, obstacles ajoutés explicitement. Ils couvrent gerbe, dégâts partagés, cartouche unique, statistiques, œufs, murs, porte fermée, visibilité géométrique, immobilité, camouflage, cône vertical, accroupissement et pureté du calcul de visée.
+- La CI de la base échouait sur une seule assertion historique V210 exigeant encore la révélation d'un immobile après enquête. Le test vérifie désormais la conservation de la conclusion et des trois indices après reprise, et l'absence de contact immobile avant comme après enquête. Le paiement unique garde son test distinct. Les autres contrôles ne sont pas désactivés.
+- **5/5 tests Three.js** : `npm run test:film-pose --prefix tools/spee-preview`. Les deux nouveaux cas utilisent les vrais GLB des machines et le squelette livré du corps masculin, sans meshes humains ni textures dans ce test Node. Contrôle de pompe et prise gauche dans les deux vues ; 3 240 poses de smartgun couvrent vitesses, visée, angles, accroupissement et bras rigides. Ces assertions cinématiques ne constituent pas une recette artistique.
+- `verify-spee-models-v195` passe **2/2** dans cette copie complète des modèles ; ces deux cas sont déjà inclus dans les 504, pas ajoutés une seconde fois. Les fichiers humains et M577 auparavant absents sont cette fois présents.
+- `npm ci` et build Vite du preview réussis. L'avertissement de taille de chunk Three.js reste présent. Le runtime et la distribution historiques 2D ne sont pas reconstruits dans ce lot.
+- Revue WebGL Chromium avec les vrais GLB et fonctions de rendu : caméra, lumière et modèles identiques, avant `a82031b` et après. À 0,38 s, la pompe passe de sa position fixe à un recul de 8,5 cm avec la main gauche. Sur la pose de harnais photographiée, le défaut spigot–attache passe d'environ 5,0 cm à moins de 10⁻¹² m par calcul numérique ; ce résidu n'est pas une précision de fabrication. Aucune erreur JavaScript ou console sur ce passage.
+
+- Recette dans le preview complet, profil Chromium neuf : chargement du parcours d'instruction, équipement de contrôle, ennemis neutralisés, puis un vrai clic de souris. Une seule cartouche passe de 8 à 7, un événement contient huit plombs, la pompe atteint −8,5 cm puis revient au repos. Le canon M56 suit ensuite des angles de visée injectés pour isoler le raccord de rendu ; les cibles réelles sont couvertes par les tests de simulation. Le résidu directionnel est inférieur à 10⁻¹². Aucune erreur JavaScript ou console. Ce scénario ne prétend pas finir une mission de campagne.
+- QA reproductible : après `npm run dev --prefix tools/spee-preview`, exécuter `BASE_URL=http://127.0.0.1:5173/ PLAYWRIGHT_MODULE=<chemin-module-playwright> CHROMIUM=<exécutable> node tools/spee-preview/verify-weapons-browser.mjs <sortie>`. Le module Playwright et Chromium proviennent de l'installation locale externe ; ils ne sont pas ajoutés aux dépendances de production. La requête `?qa` fournit les accès de test déjà présents. Le rapport JSON va dans le dossier indiqué. La mesure des angles ne demande pas de capture de la scène complète.
+- Trois fichiers nouveaux sont admis exactement en source : ce pilote et les deux JPEG. Le contrôle vérifie leur refus en distribution historique construite et refuse aussi un fichier voisin inconnu.
+
+[Pompe et main gauche](reviews-20261229/m37a2-pump.jpg) · [Attache du harnais](reviews-20261229/m56-harness.jpg)
+
+Les deux comparaisons sont des scènes de revue dédiées avec matrice neutre pour le shader de réflexion. Aucun modèle n'est régénéré dans cette passe. La recette globale 1:1, le moniteur de vidéosurveillance, les distances physiques inter-ponts et les autres silhouettes restent ouverts. La CI de la nouvelle tête et son éventuelle production doivent fournir leurs propres résultats.

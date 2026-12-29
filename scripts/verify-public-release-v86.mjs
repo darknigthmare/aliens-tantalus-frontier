@@ -2132,9 +2132,12 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 const SPEE_SOURCE_FILES_V150 = new Set([
   "tools/spee-preview/package-lock.json",
   "tools/spee-preview/verify-xeno-film-pose.mjs",
+  "tools/spee-preview/verify-weapons-browser.mjs",
   "docs/spee/reviews-20261229/film-posture-idle.png",
   "docs/spee/reviews-20261229/film-posture-run.png",
   "docs/spee/reviews-20261229/m41a-paint.png",
+  "docs/spee/reviews-20261229/m37a2-pump.jpg",
+  "docs/spee/reviews-20261229/m56-harness.jpg",
   ".github/workflows/spee-validation.yml",
   "docs/spee/BIBLE_SPEE_USCM.md",
   "docs/spee/SPEE_USCM_V02_PORTAGE.md",

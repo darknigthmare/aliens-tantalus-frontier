@@ -28,7 +28,7 @@ jobs:
         run: node --test scripts/verify-spee-*.mjs
       - name: Install preview dependencies
         run: npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
-      - name: Check film creature animation
+      - name: Check creature and weapon animation
         run: npm run test:film-pose --prefix tools/spee-preview
       - name: Build SPEE preview
         run: npm run build --prefix tools/spee-preview

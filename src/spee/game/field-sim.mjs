@@ -31,7 +31,7 @@ export const ENEMIES=Object.freeze({
  yautja:{hp:420,speed:4.4,damage:26,reach:2,family:'unit',archetype:'wy_mercenary',cloak:true,height:2.2}
 });
 // seconds between shots, range, spread (rad), pellets
-export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:[.06,80,.01,1],m37a2_shotgun:[.85,18,.05,1],m240_incinerator:[.1,8.5,.12,1],m4a3_service_pistol:[.24,45,.01,1],
+export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:[.06,80,.01,1],m37a2_shotgun:[.85,18,.05,8],m240_incinerator:[.1,8.5,.12,1],m4a3_service_pistol:[.24,45,.01,1],
  m41ae2_heavy_rifle:[.085,75,.02,1],m4ra_battle_rifle:[.2,95,.005,1],m42a_scope_rifle:[1.15,160,.0015,1],m39_submachine_gun:[.065,38,.026,1],nsg23_assault_rifle:[.12,85,.009,1],vp70_pistol:[.16,42,.013,1],dv303_bolt_gun:[1.4,30,.004,1],m83_sadar:[1.6,120,.004,1]});
 // Seconds with the hands busy; kick per shot; how far the report carries.
 const HANDLING={m37a2_shotgun:[2.6,1,45],m240_incinerator:[2.1,.16,22],m41ae2_heavy_rifle:[3.6,.13,50],m4ra_battle_rifle:[2.3,.38,48],m42a_scope_rifle:[2.8,1.1,55],m39_submachine_gun:[1.7,.12,36],nsg23_assault_rifle:[2,.2,45],vp70_pistol:[1.5,.2,36],dv303_bolt_gun:[2.2,1.2,18],m83_sadar:[4.2,1.5,70]},handling=id=>HANDLING[id]??[2.1,.16,45];
@@ -164,21 +164,50 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    if(p.acid&&site.zeroG)splash(e,p.acid);else if(p.acid){pools.push({x:e.x,z:e.z,r:.9*p.acid,until:time+9});if(dist(e,player)<1.5*p.acid+.6&&!player.vehicle)hurtPlayer(9*p.acid,'acid_burn',e);}
   }
  }
+ function smartAim(){
+  let yaw=player.yaw,pitch=player.pitch;
+  if(gun.state.activeWeapon!=='m56_smartgun'||!armed||status!=='active'||player.down>0||player.reloading>0||player.latched||player.loader||player.vehicle||player.carry||player.climb||player.choosing||body.s.care||body.s.drag)return {yaw,pitch};
+  const o=[player.x,player.y+(player.crouch?1.05:1.6),player.z],range=FIRE.m56_smartgun[1];
+  // Project adaptation: a limited acquisition cone steers the ray, never the target's collision volume.
+  const cp=Math.cos(pitch),forward=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp];let best=Math.cos(perks.smart?.18:.14);
+  for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6||!(e.trackerSpeed>FIELD_GEAR_LIMITS.trackerMinSpeed))continue;
+   const dx=e.x-o[0],dy=e.mid-o[1],dz=e.z-o[2],d=Math.hypot(dx,dy,dz);if(d<=0||d>range)continue;
+   const alignment=(dx*forward[0]+dy*forward[1]+dz*forward[2])/d;if(alignment<=best||rayDistance(site,o,[dx/d,dy/d,dz/d],d)<d-.001)continue;
+   best=alignment;yaw=Math.atan2(dx,dz);pitch=Math.atan2(dy,Math.hypot(dx,dz));}
+  return {yaw,pitch};
+ }
  function fire(){
-  const id=gun.state.activeWeapon,[delay,range,spread]=FIRE[id];player.cooldown=delay;
+  const id=gun.state.activeWeapon,[delay,range,spread,pelletCount]=FIRE[id];player.cooldown=delay;
   const shot=gun.fireActiveWeapon(1);if(!shot.ok){emit('empty');player.cooldown=.3;reload();return;}
   player.shots++;const aim=(player.crouch?.6:1)*(player.moving>.5?1.7:1)/Math.max(.4,bodyFactors().aim)*(body.s.drag?1.9:1),s=spread*aim*(perks.spread??1)+player.recoil*.012;
-  const yaw=player.yaw+(r()-.5)*2*s,pitch=player.pitch+(r()-.5)*2*s,cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp],o=[player.x,player.y+(player.crouch?1.05:1.6),player.z];
+  const o=[player.x,player.y+(player.crouch?1.05:1.6),player.z],{yaw:aimYaw,pitch:aimPitch}=smartAim();
+  const yaw=aimYaw+(r()-.5)*2*s,pitch=aimPitch+(r()-.5)*2*s,cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp];
   const [,kick,loud]=handling(id);makeNoise(player.x,player.z,loud,true);player.recoil=Math.min(1.6,player.recoil+kick);
+  if(pelletCount>1){
+   // Eight project pellets share one cartridge's damage and each stop at their own first solid.
+   const pellets=[],turn=r()*Math.PI*2,damage=shot.damage/pelletCount;let hit=false,first=null;
+   for(let i=0;i<pelletCount;i++){
+    const radius=s*Math.sqrt((i+.5)/pelletCount),angle=turn+i*2.399963229728653,py=player.yaw+Math.cos(angle)*radius,pp=player.pitch+Math.sin(angle)*radius,c=Math.cos(pp),d=[Math.sin(py)*c,Math.sin(pp),Math.cos(py)*c];
+    const wall=rayDistance(site,o,d,range);let end=wall,target=null,egg=null;
+    for(const e of enemies){if(e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rad=.28+h*.13,rx=e.x-o[0],ry=e.mid-o[1],rz=e.z-o[2],t=rx*d[0]+ry*d[1]+rz*d[2];if(t<=0||t>=end)continue;
+     const dx=rx-d[0]*t,dy=Math.max(0,Math.abs(ry-d[1]*t)-h*.45),dz=rz-d[2]*t;if(dx*dx+dy*dy+dz*dz<rad*rad){end=t;target=e;}}
+    for(const g of eggs){if(g.state==='dead')continue;const rx=g.x-o[0],ry=g.y+.45-o[1],rz=g.z-o[2],t=rx*d[0]+ry*d[1]+rz*d[2];if(t>0&&t<end&&Math.hypot(rx-d[0]*t,ry-d[1]*t,rz-d[2]*t)<.5){end=t;target=null;egg=g;}}
+    if(target){hitEnemy(target,damage*clamp(1.5-end/14,.35,1.4),'player');hit=true;first??=target;}
+    else if(egg)crackEgg(egg,damage);
+    pellets.push({end:[o[0]+d[0]*end,o[1]+d[1]*end,o[2]+d[2]*end],hit:Boolean(target),kind:target?.kind,wall:!target&&!egg&&wall<range});
+   }
+   if(hit)player.hits++;
+   const lead=pellets.find(p=>p.hit)??pellets[0];emit('shot',{weapon:id,...lead,hit,kind:first?.kind,pellets});return;
+  }
   const wall=rayDistance(site,o,dir,range);let end=wall,hit=null;
   if(id==='m240_incinerator'){for(const e of enemies){if(e.hp<=0||e.hidden)continue;const d=dist(e,player);if(d<Math.min(range,wall+1)&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<.32&&sees(player,e)){hitEnemy(e,shot.damage*.42,'player','fire');hit=e;}}}
-  else{let best=wall;for(const e of enemies){if(e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rad=.28+h*.13+(id==='m56_smartgun'?.35+(perks.smart?.2:0):0);
+  else{let best=wall;for(const e of enemies){if(e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rad=.28+h*.13;
     const rx=e.x-o[0],rz=e.z-o[2],ry=e.mid-o[1],t=rx*dir[0]+ry*dir[1]+rz*dir[2];if(t<0||t>best)continue;
     const dx=rx-dir[0]*t,dy=Math.max(0,Math.abs(ry-dir[1]*t)-h*.45),dz=rz-dir[2]*t;if(dx*dx+dy*dy+dz*dz<rad*rad){best=t;hit=e;}}
    // The scope rifle passes through: whatever stands behind on the same line is hit too. The rocket bursts where it stops.
    if(id==='m83_sadar'){end=best;emit('rocket',{weapon:id,end:[o[0]+dir[0]*best,o[1]+dir[1]*best,o[2]+dir[2]*best]});blast(o[0]+dir[0]*Math.max(.5,best-.3),o[2]+dir[2]*Math.max(.5,best-.3),6.5,shot.damage);}
    else if(hit){end=best;if(id==='m42a_scope_rifle'||id==='dv303_bolt_gun')for(const e of enemies){if(e===hit||e.hp<=0||e.hidden)continue;const h=ENEMIES[e.kind].height,rx=e.x-o[0],ry=e.mid-o[1],rz=e.z-o[2],t=rx*dir[0]+ry*dir[1]+rz*dir[2];if(t>best&&t<Math.min(wall,best+14)&&Math.hypot(rx-dir[0]*t,rz-dir[2]*t)<.28+h*.13){hitEnemy(e,shot.damage*.6,'player');end=t;}}
-    const falloff=id==='m37a2_shotgun'?clamp(1.5-best/14,.35,1.4):1;hitEnemy(hit,shot.damage*falloff,'player');}}
+    hitEnemy(hit,shot.damage,'player');}}
   for(const g of eggs){if(g.state==='dead')continue;const rx=g.x-o[0],ry=g.y+.45-o[1],rz=g.z-o[2],t=rx*dir[0]+ry*dir[1]+rz*dir[2],flame=id==='m240_incinerator';
    if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<(flame?1.6:.5))crackEgg(g,flame?6:shot.damage);}
   if(hit)player.hits++;
@@ -403,7 +432,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   get waypoint(){const t=this.target;if(!site.deckAt||!t)return t;const w=wellToward(site,site.deckAt(player.x),site.deckAt(t.x));return w?{x:w.x,z:w.z,well:true}:t;},
   get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current();if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
   get holdLeft(){return holdLeft;},get seized(){return seized;},get joined(){return joined;},
-  devices,get grid(){return grid?grid.state:null;},drain(){return events.splice(0);},
+  devices,get grid(){return grid?grid.state:null;},drain(){return events.splice(0);},smartgunAim:smartAim,
   choose(value){const o=current();if(o?.type!=='choice'||!o.options.some(q=>q[0]===value))return false;player.choosing=false;finishObjective(value);return true;},
   command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;mates.forEach(m=>{m.busy=0;if(dist(m,player)<12&&steady(m))emit('mateSteady',{id:m.id});});orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
   equip(id){if(!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;emit('equip',{id});return true;},
