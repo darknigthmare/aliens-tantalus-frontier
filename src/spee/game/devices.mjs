@@ -26,7 +26,7 @@ export function workPanel(hit,{pressed=false,held=false,dt=0,pace=1}={}){
 }
 // Whoever walks into the leaves opens them for himself; the player has to use the hand.
 export function doorWanted(d,player,others,dt){
- d.held=Math.max(0,(d.held??0)-dt);if(d.welded)return false;const at=(o,k)=>Math.hypot(d.x-o.x,d.z-o.z)<k;if(d.mode==='auto'||!d.mode)return null;
+ d.held=Math.max(0,(d.held??0)-dt);if(d.welded||d.welding)return false;const at=(o,k)=>Math.hypot(d.x-o.x,d.z-o.z)<k;if(d.mode==='auto'||!d.mode)return null;
  return d.jacked||d.held>0||d.open>.3&&at(player,.95)||others.some(o=>at(o,1.4));
 }
 // What stands at an objective.
@@ -35,6 +35,7 @@ export function deviceKind(o){
  return /power|bus|rewire|gravity|circuit|crisis|m577|sabotage|drill/.test(s)?'breaker':/pressure|life_support|suit|flood|anchor|excavate|tether|lead|sprinkler/.test(s)?'wheel':/^board|airlock|vault|shelter|dock|bulkhead|derelict/.test(s)?'keypad':'terminal';
 }
 export function placeDevices(site,mission){
+ if(mission.id==='homage-hadley'){const index=mission.objectives.findIndex(o=>o.stage==='hh_barricade'),door=site.doors.find(d=>d.id===site.points[index]?.doorId);if(!door)throw Error('Missing Hadley barricade door');return [{index,kind:'seam',doorId:door.id,x:door.x,z:door.z+.13,yaw:0}];}
  if(mission.archiveIsolated||mission.kind==='homage'||mission.kind==='archive'||mission.homageSite)return [];
  const list=[],hit=(x,z)=>site.boxes.some(b=>b.min[1]<1.2&&x>b.min[0]-.34&&x<b.max[0]+.34&&z>b.min[2]-.34&&z<b.max[2]+.34);
  mission.objectives.forEach((o,index)=>{const kind=deviceKind(o),p=site.points[index];if(!kind||!p)return;
@@ -58,9 +59,9 @@ function wallSpot(site,list,hit){
   return {x,z,yaw:a};}
  return null;
 }
-export const deviceBoxes=(list,x,z)=>list.filter(q=>Math.abs(q.x-x)<2&&Math.abs(q.z-z)<2).map(q=>({min:[q.x-.24,-20,q.z-.24],max:[q.x+.24,30,q.z+.24]}));
+export const deviceBoxes=(list,x,z)=>list.filter(q=>!(q.kind==='seam'&&q.doorId)&&Math.abs(q.x-x)<2&&Math.abs(q.z-z)<2).map(q=>({min:[q.x-.24,-20,q.z-.24],max:[q.x+.24,30,q.z+.24]}));
 export function aimedDevice(list,index,p){
- let best=null,ba=1;for(const q of list){if(q.index!==index)continue;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d>(q.kind==='lever'?2.6:2.3))continue;const a=facing(p,q);if(a<(q.kind==='lever'?.5:.95)&&a<ba){ba=a;best=q;}}return best;
+ let best=null,ba=1;for(const q of list){if(q.index!==index)continue;if(q.doorId&&(p.x-q.x)*Math.sin(q.yaw)+(p.z-q.z)*Math.cos(q.yaw)<.2)continue;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d>(q.kind==='lever'?2.6:2.3))continue;const a=facing(p,q);if(a<(q.kind==='lever'?.5:.95)&&a<ba){ba=a;best=q;}}return best;
 }
 // The lift: four buttons on the back wall, chosen with the eyes.
 export const LIFT_DECKS=Object.freeze(['A','B','C','D']),LIFT_TOP=1.74,LIFT_STEP=.2;

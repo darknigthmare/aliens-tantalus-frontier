@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,buildWeapon,buildHuman,buildHeldArms} from '../../src/spee/rendering/figures.mjs';
+import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader} from '../../src/spee/rendering/figures.mjs';
 
 initFigures(T);
 // Kinematic fixture: use the shipped GLB's rest joints, without a renderer or a material substitute.
@@ -47,7 +47,7 @@ test('Runner retains its raised heel and quadrupedal run',()=>{
 // Machine meshes are the shipped GLBs. Human tests use their shipped rest rig without meshes or face maps.
 const machineLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const modelDoc=id=>{const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));};
-await loadMachines(T,{urls:Object.fromEntries(['m37a2_shotgun','m56_smartgun','m56_harness'].map(id=>[id,id])),parse:async id=>{
+await loadMachines(T,{urls:Object.fromEntries(['m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
 const humanRig=modelDoc('human-male').nodes.find(n=>n.extras?.rig).extras.rig;
@@ -84,4 +84,16 @@ test('M56 rigid links keep the plate socket, elbow and offset spigot connected w
   assert.ok(direction.distanceTo(expected)<1e-6,'visible barrel must follow the assisted yaw/pitch independently of shoulder aim');
   assert.ok(spigot.distanceTo(mount)<1e-6,`spigot detached speed=${speed} aim=${aim} pitch=${pitch} crouch=${crouch} distance=${spigot.distanceTo(mount)}`);
  }
+});
+
+
+test('P-5000 elbows move on their real pivots and return without moving the grounded chassis',()=>{
+ const loader=buildLoader(),body=loader.getObjectByName('body'),arms=['arm_l','arm_r'].map(n=>loader.getObjectByName(n));
+ assert.ok(body?.children.some(n=>n.isMesh),'use the shipped loader mesh');assert.ok(arms.every(Boolean));
+ const rest=arms.map(a=>a.rotation.clone()),bodyAt=body.position.clone();
+ animateLoader(loader,.05,{punchAge:.4});assert.ok(arms.every((a,i)=>Math.abs(a.rotation.x-rest[i].x)>.4));
+ animateLoader(loader,.05,{grapple:true});assert.ok(arms.every((a,i)=>Math.abs(a.rotation.x-rest[i].x)>.4));
+ for(let n=0;n<30;n++)animateLoader(loader,1/60,{speed:2.6});
+ animateLoader(loader,1/60,{});arms.forEach((a,i)=>assert.deepEqual(a.rotation.toArray(),rest[i].toArray()));assert.deepEqual(body.position.toArray(),bodyAt.toArray());
+ loader.updateMatrixWorld(true);loader.traverse(n=>assert.ok(n.matrixWorld.elements.every(Number.isFinite)));
 });

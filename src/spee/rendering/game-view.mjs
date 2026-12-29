@@ -1,6 +1,6 @@
 // V192 — Draws the living part of a play space: people, creatures, vehicles, shots, pools, flares and the weapon in hand.
 import {composeLook,crewLook} from '../game/marine-kit.mjs';
-import {initFigures,buildHuman,animateHuman,buildXeno,animateXeno,buildFacehugger,animateFacehugger,buildApc,buildSentry,buildWeapon,animateWeapon,buildForearm,buildHeldArms,figuresReady,buildLoader,buildEgg,animateEgg,buildChestburster,animateChestburster,buildCocoon,animateCocoon,mat} from './figures.mjs';
+import {initFigures,buildHuman,animateHuman,buildXeno,animateXeno,buildFacehugger,animateFacehugger,buildApc,buildSentry,buildWeapon,animateWeapon,buildForearm,buildHeldArms,figuresReady,buildLoader,animateLoader,buildEgg,animateEgg,buildChestburster,animateChestburster,buildCocoon,animateCocoon,mat} from './figures.mjs';
 import {release,createSiteView} from './site-view.mjs';
 import {buildInterior,SEATS} from './vehicle-interior.mjs';
 import {createRideView} from './vehicle-view.mjs';
@@ -15,6 +15,7 @@ import {CREW} from '../game/crew.mjs';
 import {createCareView,careParts,wearDressings} from './survival-view.mjs';
 import {VACUUM_LOOK,readWardrobe,outfitById} from '../game/wardrobe.mjs';
 import {createWellsView} from './wells-view.mjs';
+import {createCameraMonitorView} from './camera-view.mjs';
 const UNITS={joe:'joe',merc:'merc',pirate:'pirate',yautja:'yautja'};
 const turn=(o,yaw,k)=>{o.rotation.y+=Math.atan2(Math.sin(yaw-o.rotation.y),Math.cos(yaw-o.rotation.y))*Math.min(1,k);};
 
@@ -48,11 +49,11 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const mySex=profile.body==='f'?'female':'male',held=new T.Group();camera.add(held);
  const reachArm=new T.Group();reachArm.rotation.y=Math.PI;reachArm.visible=false;camera.add(reachArm);let armReady=false,offHand=null;
  const nurse=op?createCareView(T,camera,{look:myLook,skin:(profile.tone??1)%5,sex:mySex}):null,bands=op?careParts(T):null;let nursing=0;
- let heldId=null,gun=null,ledTex=null,ledCtx=null,ledText='';let reload=0,bob=0,aimK=0,pumpShotAt=-Infinity,heldArms=null;const smartQ=new T.Quaternion(),smartEuler=new T.Euler(0,0,0,'YXZ');
+ let heldId=null,gun=null,ledTex=null,ledCtx=null,ledText='';let reload=0,bob=0,aimK=0,pumpShotAt=-Infinity,heldArms=null,loader=null,loaderPunchAt=-Infinity,loaderFallStart=null;const smartQ=new T.Quaternion(),smartEuler=new T.Euler(0,0,0,'YXZ');
  function hold(id){
   if(heldId===id)return;if(heldId==='m37a2_shotgun')pumpShotAt=-Infinity;heldId=id;held.clear();gun=null;heldArms=null;ledTex?.dispose();ledTex=null;ledText='';if(!id)return;
   gun=id==='loader'?null:buildWeapon(id,wear.finish);
-  if(id==='loader'){const l=buildLoader();l.position.set(0,-2.55,.25);l.rotation.y=Math.PI;held.add(l);return;}
+  if(id==='loader')return;
   const k=gun.scale.x,u=gun.userData;gun.traverse(o=>{o.castShadow=false;});
   const tone=(profile.tone??1)%5,pi=u.pistol;held.add(gun);offHand=null;if(figuresReady()){const pair=buildHeldArms(u,{look:myLook,skin:tone,sex:mySex});offHand=pair.children[1];heldArms=pair;held.add(pair);}else{held.add(buildForearm([-.2,-.36,-.42],[-.008,-.07*k,-.045],{look:myLook,skin:tone}));held.add(offHand=buildForearm([.27,-.36,-.02],pi?[.03,-.075,-.02]:[u.fore[0]*k+.022,u.fore[1]*k-.045,u.fore[2]*k-.03],{look:myLook,skin:tone,left:true}));}
   if(u.led){const [x,y,z,w,h,side]=u.led,c=document.createElement('canvas');c.width=128;c.height=64;ledCtx=c.getContext('2d');ledTex=new T.CanvasTexture(c);ledTex.colorSpace=T.SRGBColorSpace;const p=new T.Mesh(keep(new T.PlaneGeometry(w,h)),keep(new T.MeshBasicMaterial({map:ledTex,toneMapped:false})));p.material.color.setScalar(2.2);p.position.set(x,y,z);p.rotation.y=side?-Math.PI/2:Math.PI;gun.add(p);const led=gun.getObjectByName('led');if(led)led.visible=false;}
@@ -80,8 +81,9 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
   const ring=new T.Mesh(keep(new T.RingGeometry(8.86,9,72)),beaconMat);ring.rotation.x=-Math.PI/2;ring.position.set(-2.2,.06,-1.2);g.add(ring);root.add(g);const base=geo.attributes.position.array.slice();
   return{update(dt,o,time){const k=o.objectiveIndex>q.index?1:o.objectiveIndex===q.index?o.seized/100:0,ours=k>=.5;m.map=tex[ours?1:0];f.position.y=1.2+Math.abs(k-.5)*2*5.4;ring.visible=o.objectiveIndex===q.index;const a=geo.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3];a.setZ(i,Math.sin(x*3.4-time*5.5+base[i*3+1])*.1*x);}a.needsUpdate=true;geo.computeVertexNormals();}};}
  const host=op??walker?.op??null,rideView=host?.rig?createRideView(T,{root,camera,rig:host.rig,site,quality,burst:(...a)=>burst(...a),wetGround:()=>view.rainy,person:()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:null,finish:wear.finish}),mate:m=>crewFigure(m.id,'marine',host.mates.indexOf(m),m.face,true)}):null;
+ const cameras=op?.grid?createCameraMonitorView(T,{site,devices:op.devices,op,scene,renderer,quality,lang,hide:id=>[camera,beacon,actors.get('m'+id)?.root]}):null;if(cameras)root.add(cameras.root);
  let shake=0,gore=true,calm=false;
- return {root,shower:s=>deckView?.shower(s),site:view,air:{...view.air,lights:[flash,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
+ return {root,cameras,shower:s=>deckView?.shower(s),site:view,air:{...view.air,lights:[flash,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
   event(e){
    const p=op?.player;
    if(e.type==='hatch'){wells?.hatch(e.id);return;}
@@ -99,7 +101,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    else if(e.type==='drop')burst([e.x,site.ground(e.x,e.z)+.08,e.z],'dust',[0,.3,0],1.6);
    else if(e.type==='hurt')shake=Math.max(shake,.35);
    else if(e.type==='reload')reload=1;
-   else if(e.type==='punch')shake=.6;
+   else if(e.type==='punch'){shake=.6;loaderPunchAt=op.time;}
    return p;
   },
   update(dt,{aim=false,shakeOn=true,fov=74,talking=null,time=0,marker=null,deck=null,goalDeck=null,route=null,goalStar=null,token=null,third=false,goreOn=true,calmOn=false}={}){
@@ -141,6 +143,13 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    const on=op?(p.torch&&!(rideView&&p.vehicle)&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}torch.intensity=on?(site.indoor?38:44)*glare:0;flash.intensity*=Math.exp(-dt*22);
    view.update(dt,camera.position,{alarm:op&&(op.holdLeft>0&&op.player.holding)?1:0,dark:op?.mission.hazard==='emp_storm'||op?.mission.id?.includes('emp_outage'),off:Boolean(site.dark)});
    for(const a of actors.values())a.seen=false;
+   if(p.loader||site.airlock?.loader==='falling'){
+    if(!loader){loader=buildLoader();loader.userData.controlledLoader=true;loader.userData.floorOffset=-new T.Box3().setFromObject(loader.getObjectByName('body')??loader).min.y;root.add(loader);}
+    loader.visible=true;
+    if(p.loader){loaderFallStart=null;loader.position.set(p.x-Math.sin(p.yaw)*.25,(p.y??0)+loader.userData.floorOffset,p.z-Math.cos(p.yaw)*.25);loader.rotation.set(0,p.yaw,0);loader.userData.hasPilotPose=true;}
+    else{const pit=site.airlock,age=pit.eject??0,k=Math.min(1,age/.4);loaderFallStart??=loader.userData.hasPilotPose?loader.position.clone():new T.Vector3(pit.x,0,pit.z);loader.position.set(loaderFallStart.x+(pit.x-loaderFallStart.x)*k,loaderFallStart.y-Math.max(0,age-.35)*6,loaderFallStart.z+(pit.z-loaderFallStart.z)*k);loader.rotation.x=Math.min(.65,age*.35);}
+    animateLoader(loader,dt,{speed:p.loader?moving*2.6:0,punchAge:(op?.time??time)-loaderPunchAt,grapple:Boolean(op?.sulaco?.queenPinned&&!op.sulaco.airlockFlushed)});
+   }else if(loader)loader.visible=false;
    if(out){const id=op?(op.armed?op.arsenal.state.activeWeapon:null):null,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish})),fw=Math.min(6,op?moving*3.5:moving);place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG,shotAge:op?op.time-pumpShotAt:Infinity,weaponYaw:autoAim?Math.atan2(Math.sin(autoAim.yaw-h.root.rotation.y),Math.cos(autoAim.yaw-h.root.rotation.y)):0,weaponPitch:autoAim?.pitch??null});if(op)wearDressings(T,bands,h,op.body.s.dressed);}
    if(op){
     for(const e of op.enemies){
@@ -171,7 +180,8 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    beacon.visible=Boolean(marker);if(marker){beacon.position.set(marker.x,site.ground(marker.x,marker.z)+.03+Math.abs(Math.sin(time*1.6))*.06,marker.z);beaconMat.opacity=.25+.2*Math.sin(time*3.2);}
    for(const [k,a] of actors)if(!a.seen){root.remove(a.root);actors.delete(k);}
    for(let i=fx.length;i--;){const q=fx[i];q.life-=dt;if(q.life<=0){root.remove(q.o);fx.splice(i,1);}else q.step(q.life/q.max);}
+   cameras?.update(dt);
   },
-  dispose(){rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
+  dispose(){cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();}
  };
 }

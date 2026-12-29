@@ -11,7 +11,7 @@ export function createAutopilot(op,{immortal=false}={}){
   if(p.health<45&&p.medkits>0)input.heal=true;
   // Between two fights the hands go to what bleeds, when there is something left in the bag.
   if(op.body&&(op.body.s.pack>0||p.medkits>1)&&p.health<90&&!op.enemies.some(e=>e.hp>0&&e.visible&&!e.surrendered)&&(q=>q&&!q.jab)(op.body.need(op.medical.state,p.health,p.medkits)))input.care=true;
-  const o=op.objective,t=op.target,d=Math.hypot(t.x-p.x,t.z-p.z);
+  const o=op.objective,t=op.devices.find(q=>q.index===op.objectiveIndex&&q.doorId)??op.target,d=Math.hypot(t.x-p.x,t.z-p.z);
   const foe=op.enemies.filter(e=>e.hp>0&&!e.hidden&&!e.surrendered&&e.visible).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
   const fight=foe&&op.armed&&Math.hypot(foe.x-p.x,foe.z-p.z)<26;
   const work=o&&['use','take','scan','weld','choice'].includes(o.type)&&d<2&&!p.vehicle,wait=['hold','seize'].includes(o?.type)&&d<4;

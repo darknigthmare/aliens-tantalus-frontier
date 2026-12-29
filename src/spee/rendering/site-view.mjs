@@ -4,7 +4,7 @@ import {BODIES} from './structures.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
 import {propSize,rng,CELL} from '../game/site.mjs';
 import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehugger,animateFacehugger,buildWeapon} from './figures.mjs';
-import {machineReady,buildMany} from './machine-models.mjs';
+import {machineReady,buildMany,buildMachine} from './machine-models.mjs';
 import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
 import {opticalDepth,SCATTER} from './atmosphere.mjs';
 
@@ -246,7 +246,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const height=site.height,grown=pal.style==='resin'||pal.style==='bio',wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
  ctx.rock=keep(enhance(new T.MeshStandardMaterial({...groundTex(T),color:new T.Color(S.ground).multiplyScalar(.95)}),'ground'));ctx.rock.normalScale.setScalar(1.5);
- let slide=null;const doors=[],spin=[],lampMeshes=[];let dimmed=false,ground=null,skyMesh=null,weather=null,sun=null;
+ let slide=null;const doors=[],spin=[],lampMeshes=[];let dimmed=false,ground=null,skyMesh=null,weather=null,sun=null,archiveAirlock=null,parkedLoader=null;
  const walls=site.boxes.filter(b=>['wall','lintel','fence'].includes(b.mat));
  if(walls.length)mesh(mergeBoxes(T,walls,height>4?5.2:3.4),wallM);
  if(site.indoor){
@@ -263,12 +263,14 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    const lm=new T.Mesh(new T.BoxGeometry(.5,.07,.5),mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8}));lm.position.set(0,2.58,0);g.add(lm);const frame=pal.style==='bio'||pal.style==='resin'?mat('bio',0x3d3f38,{rough:.42,metal:.3}):mat('pyl',0xb08a2c,{rough:.6,metal:.25});for(const s of [-1,1]){const j=new T.Mesh(new T.BoxGeometry(.12,2.6,.56),frame);j.position.set(s*(d.width/2+.02),1.3,0);j.castShadow=true;g.add(j);}if(pal.style==='resin')for(const [i,o] of leaves.entries())for(let k=0;k<17;k++){const s=i?1:-1,n=k*1.7+i*5.3+d.x,e=new T.TubeGeometry(new T.CatmullRomCurve3([0,.33,.66,1].map(q=>new T.Vector3(s*(q*d.width/2+.02),.08+k*.15+Math.sin(n*2.1+q*4)*.24+q*Math.sin(n*3)*.4,(k%2?1:-1)*(.06+Math.sin(q*3.1)*(.05+k%4*.02))))),10,.022+k%5*.013,7);keep(e);const v=new T.Mesh(e,mat('resin',0x2b241d,{rough:.26,metal:.2}));v.castShadow=true;o.add(v);}root.add(g);doors.push({d,leaves,lm});}
   for(const v of site.vents){const o=new T.Mesh(new T.BoxGeometry(1.1,.06,1.1),mat('pdark',0x24282a,{rough:.6,metal:.4}));o.position.set(v.x,height-.02,v.z);root.add(o);for(let i=0;i<5;i++){const s=new T.Mesh(new T.BoxGeometry(1,.05,.06),mat('steel',0x6c7375,{rough:.55,metal:.45}));s.position.set(v.x,height-.06,v.z-.4+i*.2);root.add(s);}}
  }
- for(const p of site.props)if(p.kind!=='tree'&&!p.live)root.add(buildProp(T,p,ctx));
+ for(const p of site.props)if(p.kind!=='tree'&&!p.live){const g=buildProp(T,p,ctx);if(p.kind==='loader'&&site.airlock){parkedLoader=g;g.name='parked-loader';}root.add(g);}
  root.add(buildFurniture(T,site,ctx));
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));
  else if(site.passages&&machineReady('colony_corridor'))root.add(buildMany('colony_corridor',site.passages.flatMap(p=>[-2.4,2.4].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?Math.PI/2:0,sz:1.2})))));
  if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null});root.add(g);street.push(g);}
+ if(site.airlock&&machineReady('sulaco_airlock')){const g=buildMachine('sulaco_airlock');g.position.set(site.airlock.x,0,site.airlock.z);root.add(g);archiveAirlock={root:g,leaves:['leaf_l','leaf_r'].map(name=>{const leaf=g.getObjectByName(name);return {leaf,x:leaf.position.x,s:name==='leaf_l'?1:-1};})};}
+ if(site.shuttle&&machineReady(site.shuttle.id)){const q=site.shuttle,g=buildMachine(q.id);g.name='narcissus-berth';g.position.set(q.x,q.y,q.z);g.rotation.y=q.yaw;g.scale.setScalar(q.scale);root.add(g);}
  if(site.horizon&&machineReady(site.horizon.id)){const q=site.horizon,g=buildMany(q.id,[{x:q.x,y:-6,z:q.z,yaw:q.yaw,s:q.scale}],{shadow:false});for(const m of g.children){const lit=m.material.emissiveIntensity>0;m.material=keep(new T.MeshStandardMaterial({color:new T.Color(S.low).multiplyScalar(.6),roughness:1,emissive:lit?0xffc27a:new T.Color(S.low),emissiveIntensity:lit?.9:.16,fog:false}));m.receiveShadow=false;}root.add(g);street.push(g);}
  if(site.flora){root.add(buildTrees(T,site.props.filter(p=>p.kind==='tree'),keep));root.add(buildGrass(T,{ground:site.ground,bounds:site.bounds,color:site.flora==='conifer'?0xb8a868:0x9c9468,count:Math.round((quality>.5?11000:3500)*quality),tall:site.flora==='conifer'?1.15:.7,clear:(x,z)=>!site.boxes.some(b=>x>b.min[0]&&x<b.max[0]&&z>b.min[2]&&z<b.max[2])&&Math.hypot(x,z+52)>5},keep));}
  for(const l of site.lamps){if(l.bare)continue;const m=mat('tube'+(l.flicker?'f':''),0xffffff,{emissive:pal.lamp,glow:l.flicker?.7:2.4});const o=new T.Mesh(l.outdoor?new T.SphereGeometry(.16,10,8):new T.BoxGeometry(2.2,.09,.3),m);o.position.set(l.x,l.y,l.z);o.userData.outdoor=l.outdoor;root.add(o);keep(o.geometry);lampMeshes.push(o);}
@@ -322,6 +324,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    if(off!==dimmed){dimmed=off;for(const o of lampMeshes){o.userData.lit??=o.material;o.material=off&&!o.userData.outdoor?mat('tubeoff',0x5c6260,{rough:.4}):o.userData.lit;}}
    time+=dt;shared.time.value=time;
    if(street.length){const out=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));for(const g of street)g.visible=out||g.name!=='hh_operations';}
+   if(archiveAirlock){const k=site.airlock.open,o=k*k*(3-2*k);for(const {leaf,x,s} of archiveAirlock.leaves)leaf.position.x=x+s*1.8*o;}
+   if(parkedLoader)parkedLoader.visible=site.airlock.loader==='parked';
    if(slide)for(const q of doors){if(q.open===q.d.open)continue;q.open=q.d.open;const o=q.open*q.open*(3-2*q.open);for(const {s,g} of slide){sm.makeRotationY(q.d.axis==='x'?Math.PI/2:0);sm.setPosition(q.d.x,0,q.d.z);sp.makeTranslation(s*(.6+o*1.14),0,0);sm.multiply(sp);for(const m of g.children){m.setMatrixAt(q.i,sm);m.instanceMatrix.needsUpdate=true;}}}
    for(const {d,leaves,lm} of doors){const o=d.open*d.open*(3-2*d.open);if(leaves)leaves[0].position.x=-o*(d.width/2-.04);if(leaves)leaves[1].position.x=o*(d.width/2-.04);lm.material=d.welded||d.mode==='crank'&&!d.jacked?mat('dl1',0x140200,{emissive:0xff3a1a,glow:2}):d.mode==='panel'&&d.open<.5?mat('dl2',0x140a00,{emissive:0xffa62a,glow:1.8}):mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8});}
    // Only the closest lamps are real lights; the others stay emissive tubes.

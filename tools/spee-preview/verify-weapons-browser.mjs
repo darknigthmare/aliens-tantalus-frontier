@@ -28,5 +28,16 @@ try{
  const servo=await page.evaluate(()=>{const q=window.__SPEE_QA,op=q.G.op;q.G.panel='photo';op.equip('m56_smartgun');op.player.recoil=0;const aim={yaw:op.player.yaw+.1,pitch:op.player.pitch+.06};op.smartgunAim=()=>aim;
   q.G.view.update(.05,{time:op.time,shakeOn:false,aim:false});q.camera.updateMatrixWorld(true);const g=q.camera.getObjectByName('m56_smartgun');const v=new q.T.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new q.T.Quaternion())),expected=new q.T.Vector3(Math.sin(aim.yaw)*Math.cos(aim.pitch),Math.sin(aim.pitch),Math.cos(aim.yaw)*Math.cos(aim.pitch));return {directionError:v.distanceTo(expected)};});
  assert.ok(servo.directionError<1e-8);console.log({servo,errors});assert.deepEqual(errors,[]);
- await writeFile(resolve(out,'weapons-browser.json'),JSON.stringify({before,pump,servo,errors},null,2));
+ const loader=await page.evaluate(()=>{
+  const q=window.__SPEE_QA,op=q.G.op;op.player.loader=true;op.player.recoil=0;const rows=[];
+  for(const yaw of [0,1.3,Math.PI])for(const pitch of [-.9,0,.9]){
+   op.player.yaw=yaw;op.player.pitch=pitch;q.G.view.update(.05,{time:op.time,shakeOn:false});q.scene.updateMatrixWorld(true);
+   const g=q.G.view.root.children.find(o=>o.userData.controlledLoader);if(!g)throw Error('Missing world loader');
+   const b=new q.T.Box3().setFromObject(g.getObjectByName('body')),up=new q.T.Vector3(0,1,0).applyQuaternion(g.getWorldQuaternion(new q.T.Quaternion()));
+   rows.push({groundError:Math.abs(b.min.y-op.player.y),uprightError:up.distanceTo(new q.T.Vector3(0,1,0)),cameraChild:q.camera.children.includes(g)});
+  }
+  return rows;
+ });
+ assert.ok(loader.every(r=>r.groundError<1e-8&&r.uprightError<1e-8&&!r.cameraChild));console.log({loader});
+ await writeFile(resolve(out,'weapons-browser.json'),JSON.stringify({before,pump,servo,loader,errors},null,2));
 }finally{await browser.close();}

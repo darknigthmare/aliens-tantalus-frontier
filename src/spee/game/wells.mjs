@@ -23,6 +23,9 @@ export function deckedShip(m,seed,{indoorSite,roomDepths}){
  join('mid','up',-2.3);join('low','mid',2.3);
  for(const w of site.wells){w.foot={x:w.x,z:w.z+1.35};for(const [dx,dz] of [[-.66,0],[.66,0],[0,-.66]])site.boxes.push({id:'q'+site.boxes.length,min:[w.x+dx-(dz?.66:.07),0,w.z+dz-(dz?.07:.66)],max:[w.x+dx+(dz?.66:.07),site.height,w.z+dz+(dz?.07:.66)],mat:'prop'});}
  site.deckAt=x=>rooms.reduce((a,q)=>Math.abs(q.x-x)<Math.abs(a.x-x)?q:a).deck;
+ // Sensor space only: the plans share aligned shafts; each climb spans H above departure and H below arrival.
+ // A 2H floor separation is a project dimension, not a measured franchise ship interior.
+ site.deckFrames=Object.fromEntries([['mid',0],['up',1],['low',-1]].map(([deck,level])=>[deck,{x:W(deck).x-W('mid').x,y:level*site.height*2,z:W(deck).z-W('mid').z}]));
  const all=[...links,...[['mid_well','up_well'],['mid_well','low_well']].map(([a,b])=>({a,b}))],depth=roomDepths(rooms,all,'mid_pad'),order=rooms.filter(q=>q.id!=='mid_pad').sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
  // The work leads through the whole ship: the holds, then the bridge, then the machines, and round again.
  const goals={mid:['mid_hold','mid_hold3','mid_shop'],up:['up_bridge','up_sleep','up_cabins'],low:['low_engine2','low_tanks','low_pumps']},turn=['mid','up','low'],n={mid:0,up:0,low:0};
@@ -30,6 +33,8 @@ export function deckedShip(m,seed,{indoorSite,roomDepths}){
  site.spots=order.filter(q=>!q.id.endsWith('_well')&&q.id!=='mid_hold').map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
  return site;
 }
+// Unfold the detached simulation plans into one sensor space; their headings already share the same axes.
+export function physicalPoint(site,p){const frame=site.deckFrames?.[site.deckAt(p.x)];return {x:p.x-(frame?.x??0),y:(p.y??0)+(frame?.y??0),z:p.z-(frame?.z??0)};}
 // The well a hand can reach: close, and in front of the eyes.
 export function aimedWell(site,p){let best=null,d=2;for(const w of site.wells??[]){const k=Math.hypot(w.x-p.x,w.z-p.z);if(k<d&&Math.abs(wrap(Math.atan2(w.x-p.x,w.z-p.z)-p.yaw))<.9){best=w;d=k;}}return best;}
 export const twinOf=(site,w)=>site.wells.find(q=>q.id===w.twin);
