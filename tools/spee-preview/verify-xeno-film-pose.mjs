@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,loadXenos,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot,buildFacehugger,animateFacehugger} from '../../src/spee/rendering/figures.mjs';
+import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,loadXenos,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot,buildFacehugger,animateFacehugger,buildXeno} from '../../src/spee/rendering/figures.mjs';
 
 initFigures(T);
 // Kinematic fixture: use the shipped GLB's rest joints, without a renderer or a material substitute.
@@ -52,6 +52,47 @@ const modelDoc=id=>{const b=readFileSync(new URL(`../spee-assets/models/${id}.gl
 await loadXenos(T,{urls:{facehugger:'facehugger'},parse:async()=>{
  const b=readFileSync(new URL('../spee-assets/models/xeno-facehugger.glb',import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
+const adultCastes=['drone','warrior','runner','praetorian','queen','bigchap','neomorph','crusher','predalien'];
+await loadXenos(T,{urls:Object.fromEntries(adultCastes.map(c=>[c,c])),parse:async c=>{
+ const b=readFileSync(new URL(`../spee-assets/models/xeno-${c}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+}});
+test('all nine shipped adult variants load their own skin and keep finite joints through movement, attack and death',()=>{
+ for(const caste of adultCastes){
+  const h=buildXeno(caste,3);assert.equal(h.sculpted,true,caste);assert.equal(h.caste,caste);assert.equal(h.inner.length,caste==='queen'?2:0);
+  for(const options of [{speed:0},{speed:2},{speed:6},{speed:2,attack:.8},{dead:true}]){
+   for(let frame=0;frame<60;frame++)animateXeno(h,1/60,options);
+   h.root.updateMatrixWorld(true);h.root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite),`${caste} finite joints`));
+  }
+  h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const p=new T.Vector3();for(let i=0;i<m.geometry.attributes.position.count;i+=113){m.getVertexPosition(i,p);assert.ok(p.toArray().every(Number.isFinite),`${caste} finite deformed skin`);}});
+  assert.equal(h.quad,caste==='runner'||caste==='crusher');
+  if(caste==='bigchap'||caste==='warrior')assert.equal(h.run,0,`${caste} remains bipedal`);
+ }
+});
+test('Queen shipped crown has distinct wide rear lobes, high crest and hooked cheek shields on the existing head joint',()=>{
+ const h=buildXeno('queen',0);h.root.updateMatrixWorld(true);const inv=h.head.matrixWorld.clone().invert(),p=new T.Vector3(),box=new T.Box3();let rearL=0,rearR=0,cheeks=0;
+ h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;
+  for(let i=0;i<g.attributes.position.count;i++){
+   let headWeight=0;for(let j=0;j<4;j++)if(m.skeleton.bones[si.getComponent(i,j)]===h.head)headWeight+=sw.getComponent(i,j);
+   if(headWeight<.99)continue;m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld).applyMatrix4(inv);box.expandByPoint(p);
+   if(p.z<-.55&&p.y>.25){if(p.x<-.30)rearL++;if(p.x>.30)rearR++;}
+   if(Math.abs(p.x)>.10&&p.y<-.08&&p.z>0)cheeks++;
+  }
+ });
+ assert.ok(box.max.x-box.min.x>1,'crown must spread beyond the worker skull');assert.ok(box.max.y>.45,'crown must rise above the head');
+ assert.ok(box.min.z<-1,'swept rear crown');assert.ok(rearL>100&&rearR>100,'both wing lobes carry real skin');assert.ok(cheeks>10,'hooked cheek shield skin');
+ const doc=modelDoc('xeno-queen');assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'));assert.ok(doc.materials.some(m=>m.name.endsWith('~')),'distant skin retained');
+});
+test('Runner and Crusher planted hands keep their shipped skin above the floor throughout quadrupedal strides',()=>{
+ for(const caste of ['runner','crusher'])for(const speed of [2,6]){
+  const h=buildXeno(caste,0),p=new T.Vector3();for(let frame=0;frame<120;frame++)animateXeno(h,1/60,{speed});
+  for(let frame=0;frame<48;frame++){
+   animateXeno(h,1/30,{speed});if(frame%3)continue;h.root.updateMatrixWorld(true);let minY=Infinity;
+   h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();for(let i=0;i<m.geometry.attributes.position.count;i++){m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld);minY=Math.min(minY,p.y);}});
+   assert.ok(minY>-.015,`${caste} actual skin below floor at ${speed}: ${minY}`);
+  }
+  assert.ok(h.run>.99,`${caste} keeps quadrupedal gait`);
+ }
+});
 function huggerEnvelope(h){
  h.root.updateMatrixWorld(true);const p=new T.Vector3(),box=new T.Box3();let radius=0,vertices=0;
  h.root.traverse(m=>{if(!m.isMesh)return;m.skeleton?.update();for(let i=0;i<m.geometry.attributes.position.count;i++){m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld);assert.ok(p.toArray().every(Number.isFinite),'finite deformed skin');box.expandByPoint(p);radius=Math.max(radius,Math.hypot(p.x,p.z));vertices++;}});

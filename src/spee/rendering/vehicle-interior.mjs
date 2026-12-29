@@ -1,8 +1,9 @@
 // V196 — Inside the M577: driver's slit and the command bay with its helmet cameras and life signs. Vehicle frame, +Z forward.
 import {initFigures,mat} from './figures.mjs';
+import {helmetFeed,helmetLink,captureHelmetFeed,HELMET_VIDEO_FRAGMENT} from './camera-view.mjs';
 import {CREW} from '../game/crew.mjs';
 export const SEATS=Object.freeze({drive:{eye:[.3,1.72,1.72],yaw:0,range:1.15},command:{eye:[.02,1.5,-.55],yaw:-Math.PI/2,range:1.5}});
-export function buildInterior(T,{renderer=null,scene=null,quality=1}={}){
+export function buildInterior(T,{renderer=null,scene=null,quality=1,transmitter=()=>null,withCameraLighting=null}={}){
  initFigures(T);const g=new T.Group(),own=[],keep=o=>{own.push(o);return o;};
  const plain=(c,ro,me)=>keep(new T.MeshStandardMaterial({color:c,roughness:ro,metalness:me})),hull=plain(0x59614f,.72,.2),dark=plain(0x2a2e2c,.62,.3),pad=plain(0x24211d,.95,0),steel=mat('steel',0x6c7375,{rough:.4,metal:.7}),yl=mat('pyl',0xb08a2c,{rough:.6,metal:.25});
  const add=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(keep(geo),m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o;},B=(w,h,d,m,x,y,z,rx,ry,rz)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz),C=(r,h,m,x,y,z,rx,ry,rz)=>add(new T.CylinderGeometry(r,r,h,14),m,x,y,z,rx,ry,rz);
@@ -24,34 +25,37 @@ export function buildInterior(T,{renderer=null,scene=null,quality=1}={}){
  B(.4,.1,.46,pad,.05,.98,-.55);
  const face=(w,h,x,y,zz,ry,px=256)=>{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;const m=keep(new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:t,emissiveIntensity:1.1,roughness:.3}));add(new T.PlaneGeometry(w,h),m,x,y,zz,0,ry,0);return{c,q:c.getContext('2d'),t};};
  // Four helmet feeds: real views of the scene from each marine's head.
- const feeds=[0,1,2,3].map(i=>{const y=1.735-(i>>1)*.31,zz=.02-(i%2)*.44,rt=renderer?keep(new T.WebGLRenderTarget(quality>.5?320:192,quality>.5?200:120,{type:T.HalfFloatType})):null;
-  const m=keep(new T.ShaderMaterial({uniforms:{map:{value:rt?.texture??null},on:{value:0},time:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:'uniform sampler2D map;uniform float on,time;varying vec2 u;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2))+time)*43758.5);}void main(){vec2 p=u;p.x+=(h(vec2(floor(p.y*90.),1.))-.5)*.006;float n=h(floor(u*vec2(150.,95.)));vec3 c=texture2D(map,p).rgb;float l=dot(c,vec3(.3,.59,.11));l=1.5*l/(l+.09);vec3 r=mix(vec3(l)*vec3(.72,.95,1.05),1.4*c/(c+.12),.3)+(n-.5)*.09;r=mix(vec3(n*.6),r,on);r*=.78+.22*sin(u.y*520.);vec2 v=u-.5;gl_FragColor=vec4(r*(1.-dot(v,v)*1.3)*.8,1.);}'}));
-  B(.03,.31,.44,dark,-1.05,y,zz);add(new T.PlaneGeometry(.4,.26),m,-1.032,y,zz,0,Math.PI/2);return{rt,m};});
+ const feeds=[0,1,2,3].map(i=>{const y=1.735-(i>>1)*.31,zz=.02-(i%2)*.44,rt=renderer?keep(new T.WebGLRenderTarget(quality>.5?320:192,quality>.5?240:144,{type:T.HalfFloatType})):null,c=document.createElement('canvas');c.width=256;c.height=192;const words=keep(new T.CanvasTexture(c));words.colorSpace=T.SRGBColorSpace;
+  const m=keep(new T.ShaderMaterial({uniforms:{feed:{value:rt?.texture??words},words:{value:words},mode:{value:1},strength:{value:1},time:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:HELMET_VIDEO_FRAGMENT}));
+  B(.03,.31,.44,dark,-1.05,y,zz);const screen=add(new T.PlaneGeometry(.36,.27),m,-1.032,y,zz,0,Math.PI/2);screen.name='apc-helmet-screen-'+i;return{rt,m,c,q:c.getContext('2d'),words,live:false,retryAt:0,key:''};});
  const bio=face(.58,.58,-1.035,1.58,-.96,Math.PI/2,420);B(.03,.64,.64,dark,-1.055,1.58,-.96);const names=face(.86,.045,-1.03,1.245,-.2,Math.PI/2,760);const map=face(.24,.21,-.06,1.45,z-.24,Math.PI);const gauge=face(.3,.13,.42,1.425,z-.23,Math.PI);
  const l1=new T.PointLight(0xffa070,3.2,4,1.5);l1.position.set(.3,1.95,1);const l2=new T.PointLight(0xb8dcff,3.4,3.4,1.5);l2.position.set(-.6,1.6,-.6);g.add(l1,l2);g.traverse(o=>{o.castShadow=false;});
  for(let i=0;i<9;i++)B(.02,.014,.02,mat(i%3?'ck1':'ck2',0x050505,{emissive:i%3?0xffb64a:0xff4a2a,glow:1.6}),.68+i*.04,1.37,z-.26);
- const cam=new T.PerspectiveCamera(66,1.6,.12,160);cam.layers.enable(2);let tick=0,turnOf=0,clock=0,drawn=-1;
+ const cam=new T.PerspectiveCamera(66,4/3,.12,160);cam.layers.enable(2);let tick=0,turnOf=0,clock=0,drawn=-1;
  const nameOf=m=>(CREW[m.id]?.name??m.name??m.id).split(' ').at(-1).toUpperCase();
  function screens(op){
   const {q,c,t}=bio,W=c.width,H=c.height,n=Math.max(1,op.mates.length);q.fillStyle='#020605';q.fillRect(0,0,W,H);
-  op.mates.slice(0,4).forEach((m,i)=>{const h=H/Math.max(3,Math.min(4,n)),y=i*h,alive=!m.down,col=!alive?'#ff4a35':m.hp<45?'#ffb64a':'#7dffb8';q.fillStyle=col;q.font='bold 24px monospace';q.fillText(nameOf(m),10,y+26);q.textAlign='right';q.fillText(String(Math.max(0,Math.round(m.hp))),W-10,y+26);q.textAlign='left';q.strokeStyle=col;q.lineWidth=2.5;
+  op.mates.slice(0,4).forEach((m,i)=>{const h=H/Math.max(3,Math.min(4,n)),y=i*h,alive=!m.down,col=!alive?'#ff4a35':m.hp<45?'#ffb64a':'#7dffb8';q.fillStyle=col;q.font='bold 24px monospace';q.fillText(nameOf(m),10,y+26);q.textAlign='right';q.fillText(alive?String(Math.max(0,Math.round(m.hp))):'—',W-10,y+26);q.textAlign='left';q.strokeStyle=col;q.lineWidth=2.5;
+   if(!alive){q.font='18px monospace';q.fillText('NO DATA',10,y+h*.68);return;}
    const rate=alive?1.1+(100-m.hp)/70+(m.firing>0?.6:0):0;for(const [k,oy] of [[0,.55],[1,.82]]){q.beginPath();for(let x=0;x<=W;x+=4){const p=(x/W*3+clock*rate+i*.37+k*.2)%1,v=!alive?0:k?Math.sin(p*40+i)*.16+Math.sin(p*17)*.12:p<.05?-.25:p<.09?1:p<.13?-.4:p<.3?.12*Math.sin((p-.13)*18):0;q.lineTo(x,y+h*oy-v*h*.2);}q.stroke();}q.fillStyle='#16302a';q.fillRect(0,y+h-2,W,2);});t.needsUpdate=true;
   {const {q,c,t}=names;q.fillStyle='#070a09';q.fillRect(0,0,c.width,c.height);q.fillStyle='#d8b45a';q.font='bold 24px monospace';op.mates.slice(0,4).forEach((m,i)=>q.fillText(`${i+1} ${nameOf(m)}`,6+i*c.width/4,c.height*.72));t.needsUpdate=true;}
   {const {q,c,t}=map,v=op.vehicle,k=c.width/70,X=x=>c.width/2-(x-v.x)*k,Y=zz=>c.height/2-(zz-v.z)*k;q.fillStyle='#020905';q.fillRect(0,0,c.width,c.height);q.fillStyle='#1d4a35';for(const b of op.site.boxes){if(b.mat==='bound')continue;q.fillRect(X(b.max[0]),Y(b.max[2]),(b.max[0]-b.min[0])*k,(b.max[2]-b.min[2])*k);}const dot=(o,s,f)=>{q.fillStyle=f;q.fillRect(X(o.x)-s/2,Y(o.z)-s/2,s,s);};
-   for(const e of op.enemies)if(e.hp>0&&!e.hidden&&(e.visible||e.moving>.05))dot(e,8,'#ff6a3a');for(const m of op.mates)if(!m.aboard)dot(m,7,'#7dffb8');const p=op.target;if(p)dot(p,10,'#ffd25a');q.strokeStyle='#d8ffe8';q.lineWidth=3;q.beginPath();q.moveTo(X(v.x),Y(v.z));q.lineTo(X(v.x+Math.sin(v.yaw)*6),Y(v.z+Math.cos(v.yaw)*6));q.stroke();t.needsUpdate=true;}
+   // The tactical plan receives squad positions, not omniscient enemy coordinates.
+   for(const m of op.mates)if(!m.aboard)dot(m,7,'#7dffb8');const p=op.target;if(p)dot(p,10,'#ffd25a');q.strokeStyle='#d8ffe8';q.lineWidth=3;q.beginPath();q.moveTo(X(v.x),Y(v.z));q.lineTo(X(v.x+Math.sin(v.yaw)*6),Y(v.z+Math.cos(v.yaw)*6));q.stroke();t.needsUpdate=true;}
   {const {q,c,t}=gauge,v=op.vehicle;q.fillStyle='#050403';q.fillRect(0,0,c.width,c.height);q.fillStyle='#ffb64a';q.font='bold 58px monospace';q.fillText(String(Math.round(Math.abs(v.speed)*3.6)).padStart(3,'0'),12,72);q.font='18px monospace';q.fillText('KM/H',128,70);q.fillStyle=v.hp<90?'#ff4a35':'#7dffb8';q.fillRect(12,86,(c.width-24)*Math.max(0,v.hp/300),12);t.needsUpdate=true;}
  }
- return {group:g,
+ cam.name='apc-helmet-optics';
+ return {group:g,feeds,
   update(dt,op,seat,hide=[]){
    clock+=dt;const v=op.vehicle;g.position.set(v.x,op.site.ground(v.x,v.z),v.z);g.rotation.y=v.yaw;yoke.rotation.z+=((v.steer??0)*-.5-yoke.rotation.z)*Math.min(1,dt*6);
    if(clock-drawn>.09||drawn<0){drawn=clock;screens(op);}
-   feeds.forEach((f,i)=>{const m=op.mates[i];f.m.uniforms.time.value=clock%7;f.m.uniforms.on.value=m&&!m.down&&!m.aboard&&f.live?1:0;});
+   feeds.forEach((f,i)=>{const source=helmetFeed(op,i),link=helmetLink(op,i,{x:v.x,y:op.site.ground(v.x,v.z)+1.6,z:v.z});f.m.uniforms.time.value=clock%100;f.m.uniforms.strength.value=link.strength;if(!source)f.live=false;f.m.uniforms.mode.value=f.live&&source&&link.strength>.04?2:1;
+    const key=(source?.name??'')+'|'+Math.floor(op.time??clock)+'|'+Boolean(source);if(key!==f.key){f.key=key;f.q.clearRect(0,0,256,192);f.q.fillStyle='#cee3db';f.q.font='bold 12px monospace';f.q.fillText((source?.name??'NO SIGNAL').toUpperCase().slice(0,22),8,16);f.q.textAlign='right';const secs=Math.floor(op.time??clock);f.q.fillText(`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`,248,184);f.q.textAlign='left';f.words.needsUpdate=true;}
+   });
    if(seat!=='command'||!renderer||!scene||tick++%(quality>.5?3:8))return;
-   for(let k=0;k<4;k++){const i=(turnOf+k)%4,m=op.mates[i],f=feeds[i];if(!m||m.down||m.aboard)continue;turnOf=i+1;f.live=true;
-    const s=Math.sin(m.yaw),c=Math.cos(m.yaw);cam.position.set(m.x+s*.24-c*.1,(m.y??0)+1.8,m.z+c*.24+s*.1);cam.lookAt(m.x+s*9,(m.y??0)+1.25,m.z+c*9);
-    const seen=hide.map(o=>[o,o.visible]),rt=renderer.getRenderTarget(),tm=renderer.toneMapping,sh=renderer.shadowMap.autoUpdate;for(const [o,to] of hide.map((o,j)=>[o,o.userData.outside===true]))o.visible=to;g.visible=false;
-    renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(f.rt);renderer.clear();renderer.render(scene,cam);renderer.setRenderTarget(rt);renderer.toneMapping=tm;renderer.shadowMap.autoUpdate=sh;g.visible=true;for(const [o,w] of seen)o.visible=w;break;}
+   for(let k=0;k<4;k++){const i=(turnOf+k)%4,q=helmetFeed(op,i),f=feeds[i];if(!q||clock<f.retryAt||f.m.uniforms.strength.value<=.04)continue;turnOf=i+1;cam.position.set(...q.position);cam.lookAt(...q.target);cam.updateMatrixWorld(true);
+    try{captureHelmetFeed(T,renderer,scene,cam,f.rt,[g,...hide.filter(o=>!o.userData.outside),transmitter(q.id)],hide.filter(o=>o.userData.outside),withCameraLighting);f.live=true;f.m.uniforms.mode.value=2;}catch{f.live=false;f.retryAt=clock+.5;f.m.uniforms.mode.value=1;}break;
+   }
   },
   dispose(){for(const o of own)o.dispose?.();}
  };

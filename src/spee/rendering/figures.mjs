@@ -1,3 +1,4 @@
+import {buildHandWelder} from './hand-welder-view.mjs';
 // V192 — Articulated figures, held weapons and vehicles built from primitives. Limbs are solved from hand and foot targets,
 // so feet stay planted and both hands stay on the weapon. Forward is +Z, the figure's right side is -X.
 import {loadHumans,humansReady,buildModelHuman} from './human-models.mjs';
@@ -122,11 +123,16 @@ const WEAPONS={
  m83_sadar(g){const b=body(),k=steel(),d=dark();tube(g,b,.058,-.42,.52,.1,0,26);tube(g,k,.066,.46,.54,.1,0,26);tube(g,d,.05,.538,.542,.1,0,26);tube(g,k,.05,-.5,-.4,.1,0,26,.066);tube(g,d,.044,-.502,-.498,.1,0,26);ringsOn(g,k,.061,-.3,.38,4,.1,.02);gripOn(g,0,.03);add(g,slab('sdf',[[.2,-.06],[.235,-.064],[.26,.05],[.21,.05]],.032,.008),d);add(g,boxG(.05,.07,.12),k,-.075,.15,.06);add(g,cylG(.018,.018,.004,18),lens(),-.075,.16,.122,Math.PI/2);add(g,slab('sdp',[[-.26,-.03],[-.27,.05],[-.12,.05],[-.14,.0]],.05,.01),d);for(let i=0;i<3;i++)add(g,boxG(.004,.02,.05),mat('ylw',0xc79a2a),.058,.1,-.2+i*.08);g.userData={fore:[0,-.0,.24],muzzle:[0,.1,.56],butt:[0,.02,-.22]};}
 };
 // Sculpted weapons: grip centre, supporting hand, muzzle and butt measured on the models, in metres.
-const HELD={m41a_pulse_rifle:{fore:[0,-.075,.422],muzzle:[0,.042,.504],glMuzzle:[0,-.011,.5224],butt:[0,.003,-.197],led:[-.0318,-.01,.126,.025,.018,'side']},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[0,.019,.443],muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063],stockless:true},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
+const HELD={m314_motion_tracker:{grip:[0,-.0416,-.0052],fore:[0,-.20436,.10816],butt:[0,-.0416,-.0052],tracker:true,stockless:true,left:'under',screen:{position:[-.098,-.08528,.06416],width:.074165,height:.068,rotation:[0,Math.PI,0]}},m41a_pulse_rifle:{fore:[0,-.075,.422],muzzle:[0,.042,.504],glMuzzle:[0,-.011,.5224],butt:[0,.003,-.197],led:[-.0318,-.01,.126,.025,.018,'side']},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[0,.019,.443],muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063],stockless:true},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
 // Approximate Brown Bess under neutral light; custom finishes keep their chosen paint.
 const WARM={m41a_pulse_rifle:0x665b49,m240_incinerator:0x4a4334,m314_motion_tracker:0x574839};
 function sculptedWeapon(id,finish){const L=finishById(finish).look,c=finish==='issue'&&WARM[id]||L.body,b=[c,L.bodyRough??.6,L.bodyMetal??.25,'arms'],g=buildMachine(id,{hull:b,hull2:b,gun:[L.metal,.42,.72,'arms']});const u=structuredClone(HELD[id]??{});u.top=new T.Box3().setFromObject(g).max.y;g.userData=u;return g;}
-export function buildWeapon(id,finish='issue'){if(HELD[id]&&machineReady(id))return sculptedWeapon(id,finish);const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}
+export function buildWeapon(id,finish='issue'){if(id==='uscm_hand_welder')return buildHandWelder(T);if(HELD[id]&&machineReady(id))return sculptedWeapon(id,finish);if(id==='m314_motion_tracker'){
+ const g=new T.Group(),b=mat('tracker-body',WARM.m314_motion_tracker,{rough:.7,metal:.15}),d=dark();
+ add(g,boxG(.08,.2,.125),b,0,-.07,.108);add(g,boxG(.04,.035,.105),b,0,.007,-.005);add(g,boxG(.04,.17,.035),b,0,-.077,-.04);add(g,boxG(.04,.035,.105),b,0,-.16,-.005);
+ const monitor=group(g,-.098,-.08528,.12);monitor.name='monitor';add(monitor,boxG(.091,.088,.11),b);const screen=add(g,boxG(.074165,.068,.001),lens(),-.098,-.08528,.065);screen.name='screen';
+ const trigger=add(g,boxG(.019,.04,.019),d,0,-.01,.0234);trigger.name='trigger';g.name=id;g.userData=structuredClone(HELD[id]);g.userData.top=.025;return g;
+ }const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}
 
 // The slide and support hand share one stroke after an accepted shot; strokes/timing are project adaptations.
 export function animateWeapon(g,shotAge=Infinity,grenadeAge=Infinity){
@@ -266,6 +272,7 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
    if(carbine)for(let pass=0;pass<4;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
    hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null));}
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
+  if(u.single){const L=h.arms[1];reach(L,sl,v(7,sl.x+.035,sl.y-.5,sl.z+.03+Math.cos(ph)*.1*m),v(9,.45,-.2,-1));if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}}
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
   if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
   else if(sit)t=sit.length?v(7,s*.17,py+sit[0],sit[1]):v(7,s*.15,py+.13,.34);
@@ -300,8 +307,8 @@ function rigSmartgun(h,armored){const m=buildMachine('m56_harness'),[plate,up,fo
 function carry(h,W){const R=h.rig,s=v(13,0,0,.016).applyQuaternion(R.plate.quaternion).add(R.plate.position).applyQuaternion(h.chest.quaternion).add(h.chest.position),e=v(14,...W.userData.mount).applyMatrix4(W.matrix);const la=.287,lb=Math.hypot(.287,.098),d=v(15,0,0,0).copy(e).sub(s),L=Math.min(la+lb-.003,Math.max(.04,d.length()));const shift=L-d.length();d.normalize();if(shift){W.position.addScaledVector(d,shift);e.addScaledVector(d,shift);W.updateMatrix();}const c=(la*la+L*L-lb*lb)/(2*la*L),p=v(16,.8,-.5,0).addScaledVector(d,-v(17,.8,-.5,0).dot(d)).normalize(),k=v(18,0,0,0).copy(s).addScaledVector(d,la*c).addScaledVector(p,la*Math.sqrt(Math.max(0,1-c*c))),t=v(19,0,0,0).copy(s).addScaledVector(d,L);
  for(const [g,a,b] of [[R.up,s,k],[R.fore,k,t]]){g.position.copy(a);const Z=_x.copy(b).sub(a).normalize(),X=_y.set(0,1,0).cross(Z).normalize(),Y=_z.crossVectors(Z,X);_m.makeBasis(X,Y,Z);g.quaternion.setFromRotationMatrix(_m);if(g===R.fore)g.rotateX(Math.atan2(.098,.287));}}
 // First person: each arm is a full sculpted arm whose shoulder sits just out of view.
-export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){const o=new T.Group(),q=new T.Quaternion(),at=[u.grip??GRIP0,u.fore],hip=u.hip;for(const i of [0,1]){const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'}),from=i?v(5,.27,-.30,Math.min(-.02,u.fore[2]-.46)):v(5,-.07,-.27,hip?-.3:-.34);h.chest.position.copy(from);for(const n of [h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])]){n.position.copy(from);n.scale.setScalar(1e-4);}
-  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);h.pose({grip:1,trigger:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};}o.add(h.root);}
+export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){const o=new T.Group(),q=new T.Quaternion(),at=[u.grip??GRIP0,u.fore],hip=u.hip;for(const i of [0,1]){const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'}),from=u.tracker?(i?v(5,.32,-.4,.15):v(5,-.28,-.38,.08)):i?v(5,.27,-.30,Math.min(-.02,u.fore[2]-.46)):v(5,-.07,-.27,hip?-.3:-.34);h.chest.position.copy(from);for(const n of [h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])]){n.position.copy(from);n.scale.setScalar(1e-4);}
+  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);h.pose({grip:1,trigger:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};}o.add(h.root);}
  o.traverse(m=>{m.castShadow=false;});return o;}
 // V218 — Free hands for the care of a wound: each is sent to a point, and the arm follows. Then the legs of whoever sits down to it.
 export function buildCareArms({look=null,skin=1,sex='male'}={}){const root=new T.Group(),q=new T.Quaternion(),hs=[0,1].map(()=>{const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'});root.add(h.root);return h;});root.traverse(m=>{m.castShadow=false;});
@@ -357,7 +364,8 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
  h.legs.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?Math.PI:0),c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),fz=.03+c*st+(1-m)*s*.1,fy=lift*(.1+.1*r)*m;
   const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+(filmBiped?.065:.2)+lift*.05,fz-(filmBiped?.11:.14));reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*.6*m,s*.18,0);});
  h.arms.forEach((A,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI)+.5,c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),rt=v(5,s*.165,.225,0).applyQuaternion(h.chest.quaternion).add(h.chest.position);
-  const g=v(6,s*.24,.07+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,r*m);
+  // The wrist sits above the planted palm and fingers; the skin must not sink below the floor.
+  const g=v(6,s*.24,(h.quad?.27:.07)+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,r*m);
   if(attack>0){const k=Math.sin(Math.min(1,attack)*Math.PI),t=v(8,s*.16-s*k*.1,hy+.12-k*.32,hz+.34+k*.2);u.lerp(t,i===(h.seed%2)?1:.6);}
   reach(A,rt,u,v(9,s*.8,.35,-.5));});
  h.inner.forEach((A,i)=>{const s=i?1:-1,rt=v(5,s*.08,.02,.08).applyQuaternion(h.chest.quaternion).add(h.chest.position);reach(A,rt,v(6,s*.1,rt.y-.2+Math.sin(h.t*1.4+i)*.03,rt.z+.24),v(9,s,-.4,-.3));});
@@ -431,39 +439,74 @@ const prism=(key,pts,depth)=>G(key,()=>{const s=new T.Shape();pts.forEach(([a,b]
 // Lofted hull: rings [z, half width, half height, centre height], squared like pressed plate.
 const hullG=(key,rings,pow=4.5,seg=44)=>G('h'+key,()=>{const g=loft('q'+key,rings.map(([z,w,h,y=0])=>[z,w,h,-y]),seg,pow).clone();g.rotateX(Math.PI/2);return g;});
 export function buildDropship(){
- if(machineReady('ud4l')){const m=buildMachine('ud4l');m.userData={ramp:m.getObjectByName('ramp')};return m;}
- const g=new T.Group(),h=mat('ud4',0x555c4d,{rough:.62,metal:.35}),d=mat('ud4d',0x2b2f2b,{rough:.55,metal:.5}),gl=mat('ud4g',0x0c1519,{rough:.05,metal:.85}),glow=mat('eng',0x221108,{emissive:0xff8a3c,glow:.7}),st=mat('steel',0x6c7375,{rough:.4,metal:.7}),white=mat('mark',0xb9b8a8,{rough:.8});
- // Hold, neck and nose; the crew sit one behind the other under a stepped canopy.
- add(g,hullG('udh',[[-5.6,.9,.5,2.3],[-5.4,1.15,.95,2.3],[-4.4,1.3,1.2,2.25],[1.6,1.34,1.22,2.25],[3.2,1.18,1.05,2.18],[4.8,.94,.78,2.0],[6.2,.62,.5,1.8],[6.9,.3,.24,1.68],[6.95,.05,.05,1.68]]),h);
- add(g,hullG('udk',[[-5,.8,.16,1.02],[-4.8,.95,.2,1.0],[3.6,.95,.2,1.02],[4.4,.6,.12,1.1]]),d);
- add(g,hullG('udc',[[1.9,.3,.12,3.35],[2.3,.62,.42,3.42],[3.2,.66,.52,3.42],[4.1,.58,.46,3.2],[5.1,.44,.34,2.8],[5.9,.24,.12,2.42]],3),gl);
- for(const z of [2.35,3.15,3.95,4.75])add(g,hullG('udf'+z,[[-.035,.69-(z-2.35)*.075,.55-(z-2.35)*.06,0],[.035,.69-(z-2.35)*.075,.55-(z-2.35)*.06,0]],3),h,0,3.42-Math.max(0,z-3.1)*.31,z,Math.max(0,z-3.1)*.13);add(g,boxG(.06,.05,3.2),h,0,3.72,3.5,.29);
- add(g,hullG('uds',[[-4.8,.42,.3,3.45],[-4.2,.6,.42,3.5],[1.2,.56,.36,3.5],[2,.3,.12,3.42]]),h);for(let i=0;i<9;i++)add(g,boxG(.7,.035,.05),d,0,3.88,-3.6+i*.22,.5);
+ if(machineReady('ud4l')){const m=buildMachine('ud4l'),gear=['gear_l','gear_r','gear_rear'].map(n=>m.getObjectByName(n)).filter(Boolean);m.updateMatrixWorld(true);for(const leg of gear){const pad=m.getObjectByName(leg.name.replace('gear','pad'));if(pad)leg.attach(pad);}m.userData={ramp:m.getObjectByName('ramp'),gear,pistons:m.children.filter(o=>o.name.startsWith('ramp_piston_')),landed:1};return m;}
+ const g=new T.Group(),h=mat('ud4',0x55584a,{rough:.74,metal:.18}),d=mat('ud4d',0x232820,{rough:.72,metal:.3}),gl=mat('ud4g',0x0b1216,{rough:.06,metal:.85}),st=mat('steel',0x85898a,{rough:.38,metal:.82}),white=mat('mark',0xc9c7bb,{rough:.8});g.name='ud4l';
+ // The fallback follows the same narrow tandem cockpit, upright deployed bays and three skids as the GLB.
+ add(g,hullG('ud195hold',[[-8.02,.29,.36,3.86],[-5.6,.48,.55,3.81],[-3.2,.84,.97,2.93],[-2.3,.92,.97,2.68],[3.2,.93,.95,2.65]],7),h);
+ add(g,hullG('ud195nose',[[2.9,.66,.92,2.59],[4.4,.56,.83,2.47],[5.6,.505,.55,2.32],[6.4,.465,.47,2.37],[6.8,.34,.33,2.35],[6.92,.1,.1,2.32]],3),h);
+ add(g,hullG('ud195canopy',[[4.5,.55,.57,3.2],[4.95,.49,.5,3.26],[5.58,.44,.33,3.0],[6.2,.33,.15,2.75]],4),gl);
+ for(const z of [4.55,5.55,6.17])add(g,boxG(.83,.035,.045),h,0,z<5?3.77:z<6?3.34:2.9,z,.61);add(g,boxG(.035,.035,1.9),h,0,3.33,5.42,.61);
+ add(g,hullG('ud195engine',[[-4.6,.3,.06,4.37],[-3.45,1.4,.41,4.01],[-1.8,1.56,.5,4.0],[-.48,1.5,.44,3.96]],4),h);
  for(const s of [-1,1]){
-  add(g,hullG('udn',[[-4.7,.42,.42,0],[-4.4,.56,.58,0],[-2,.62,.66,0],[.6,.6,.62,0],[1.3,.52,.52,0],[1.34,.46,.46,0]],2.8),h,s*2.1,2.6,0);add(g,G('udlip',()=>new T.TorusGeometry(.46,.07,12,40)),st,s*2.1,2.6,1.36);add(g,cylG(.43,.43,.5,32),mat('ud4d2',0x0d0f0e,{rough:.8}),s*2.1,2.6,1.08,Math.PI/2);for(let i=0;i<12;i++)add(g,boxG(.045,.38,.02),st,s*2.1+Math.cos(i*.524)*.2,2.6+Math.sin(i*.524)*.2,1.28,0,.6,i*.524-Math.PI/2);add(g,ballG(.1,18,12),d,s*2.1,2.6,1.3);
-  add(g,G('udnz',()=>new T.CylinderGeometry(.44,.34,.6,32,1,true)),d,s*2.1,2.6,-4.9,-Math.PI/2);add(g,cylG(.3,.3,.06,28),glow,s*2.1,2.6,-4.75,Math.PI/2);for(let i=0;i<4;i++)add(g,G('udr'+i,()=>new T.TorusGeometry(.43-i*.025,.018,8,32)),st,s*2.1,2.6,-4.68-i*.14);
-  add(g,hullG('udw',[[-2.4,1.3,.05,0],[-2.2,1.35,.09,0],[-1.2,1.35,.11,0],[-.3,1.3,.05,0],[-.25,1.25,.02,0]]),h,s*3.75,2.72,0,0,0,s*-.13);
-  const pod=group(g,s*4.7,2.35,-1.2);add(pod,hullG('udp',[[-1.25,.18,.18],[-1.15,.3,.27],[.95,.3,.27],[1.05,.26,.23]],5),d);for(let i=0;i<6;i++)add(pod,cylG(.062,.062,.06,16),mat('hole',0x080706),(i%3-1)*.17,i>2?.1:-.1,1.06,Math.PI/2);for(let i=0;i<6;i++)add(pod,G('wh',()=>new T.ConeGeometry(.045,.1,14)),white,(i%3-1)*.17,i>2?.1:-.1,1.07,Math.PI/2);
-  for(let i=0;i<2;i++){const m=group(g,s*(3.1+i*.75),2.42-i*.06,-1.2);add(m,cylG(.075,.075,1.6,16),white,0,-.12,0,Math.PI/2);add(m,G('wh2',()=>new T.ConeGeometry(.075,.24,16)),d,0,-.12,.92,Math.PI/2);for(let q=0;q<4;q++)add(m,boxG(.3,.008,.2),d,0,-.12,-.7,0,0,q*Math.PI/4+.4);add(m,boxG(.05,.16,.4),d,0,.0,0);}
-  add(g,hullG('udb',[[-9.7,.07,.12,.35],[-9,.13,.2,.28],[-6,.2,.28,.1],[-4.2,.26,.36,0]]),h,s*1.3,2.9,0);add(g,slab('udfin',[[-9.8,3.2],[-10.4,5.4],[-9.5,5.4],[-7.9,3.3]],.12,.03),h,s*1.3,0,0);add(g,boxG(.02,.34,.5),white,s*1.37,4.4,-9.6);
-  for(const z of [-3.2,3.2]){add(g,cylG(.075,.075,.95,16),st,s*1.12,.62,z);add(g,cylG(.11,.11,.4,16),d,s*1.12,.95,z);add(g,plateG(.42,.1,.74,.25),d,s*1.12,.06,z);add(g,cylG(.03,.03,.7,10),st,s*1.12,.6,z-.24,.6);}
-  add(g,boxG(.012,.26,1.5),white,s*1.345,2.55,-2.2);add(g,cylG(.055,.055,.05,14),mat(s>0?'navr':'navg',0x100404,{emissive:s>0?0xff2a1a:0x2aff6a,glow:2.4}),s*5.02,2.36,-1.2,0,0,Math.PI/2);add(g,cylG(.12,.12,.06,20),mat('lamp',0xffffff,{emissive:0xeaf4ff,glow:2.2}),s*.42,1.42,5.7,Math.PI/2);}
- add(g,hullG('udt',[[-10.1,1.3,.03,0],[-9.9,1.3,.06,0],[-9.2,1.3,.05,0],[-9.1,1.28,.02,0]]),h,0,5.36,0);
- // Chin gun.
- add(g,ballG(.26,24,16),d,0,1.32,6.0);for(let i=0;i<4;i++)add(g,cylG(.022,.022,1.1,10),st,Math.cos(i*1.571)*.05,1.22+Math.sin(i*1.571)*.05,6.7,Math.PI/2);add(g,cylG(.09,.09,.06,16),d,0,1.22,7.1,Math.PI/2);
- const ramp=add(g,plateG(2.1,.1,3.2,.1),d,0,.55,-6.6,-.34);ramp.name='ramp';return g;
+  add(g,hullG('ud195sponson',[[1.98,.55,.8,2.53],[2.7,.98,.82,2.5],[3.6,1.02,.77,2.45],[4.36,1,.65,2.39],[5.02,.36,.25,2.25]],4),h,s,0,0);
+  add(g,hullG('ud195intake',[[.95,.36,.27,3.28],[2.2,.42,.48,3.48],[3.7,.43,.48,3.53],[4.72,.41,.31,3.55]],4),h,s,0,0);
+  add(g,boxG(.67,.52,.025),d,s,3.56,4.73);add(g,boxG(.66,.38,.025),d,s,3.28,.94);
+  for(let k=0;k<7;k++){const a=(k-1)*Math.PI/3,r=k?.145:0;add(g,cylG(.065,.065,.13,12),st,s+r*Math.cos(a),3.28+r*Math.sin(a),.88,Math.PI/2);}
+  add(g,plateG(1.34,.18,2.12,.1),h,s*2.03,2.97,3.25);
+  const wing=group(g,s*2.72,3.03,3.27);wing.name=s>0?'wing_l':'wing_r';add(wing,boxG(.9,.08,1.8),h,s*.45,-.12,0);add(wing,boxG(.05,1.18,1.8),h,s*.88,-.69,0);add(wing,boxG(.86,1.2,.06),h,s*.45,-.7,-.87);
+  for(const z of [-.5,.1,.65]){add(wing,cylG(.09,.09,1.45,12),white,s*.45,-.5,z,Math.PI/2);}
+  const pod=group(g,s*.75,3.56,-.6);pod.name=s>0?'pod_l':'pod_r';add(pod,boxG(2.2,.15,1.1),h,s*1.1,0,0);add(pod,boxG(.09,1.4,2.25),h,s*3.43,.93,1.93);add(pod,boxG(1.14,.12,2.1),h,s*2.76,.04,1.93);add(pod,boxG(1.15,.12,2.1),h,s*2.76,1.69,1.93,0,0,s*.43);add(pod,boxG(1.25,1.3,.08),d,s*2.78,.84,.83);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)add(pod,cylG(.1,.1,1.8,12),white,s*(2.27+i*.265),.41+j*.275,1.9,Math.PI/2);
+  const leg=group(g,s*1.35,1.8,4.3);leg.name=s>0?'gear_l':'gear_r';add(leg,boxG(.6,.5,.3),h,0,-.2,.15);for(const q of [-1,1])add(leg,cylG(.055,.055,1.25,10),st,q*.1,-.9,0);const pad=group(leg,0,-1.38,0);pad.name=s>0?'pad_l':'pad_r';add(pad,plateG(.46,.13,1.9,.1),d,0,-.32,.1);
+  add(g,slab('ud195fin',[[-6.4,4.15],[-8.55,5.48],[-9.3,5.5],[-8.02,4.12]],.04,.01),h,s*.6);
+  add(g,plateG(.7,.12,3,.1),h,s*.65,3.48,-6.8);add(g,plateG(.12,2.6,1.4,.1),h,s*1.5,2.43,-8.4,0,0,s*.43);
+  add(g,boxG(.025,.7,.62),white,s*.94,2.45,.12);
+ }
+ const aft=group(g,0,2.2,-3.4);aft.name='gear_rear';add(aft,cylG(.09,.09,1.9,12),st,0,-1.05,-.3,-.4);const aftPad=group(aft,0,-1.9,-.35);aftPad.name='pad_rear';add(aftPad,plateG(.56,.13,2.95,.1),d,0,-.2,-.07);
+ add(g,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(g,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(g,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);
+ const ramp=group(g,0,.72,-1.15);ramp.name='ramp';add(ramp,boxG(1.62,.1,4.3),h,0,-.31,2.125,.14486);for(const s of [-1,1])add(ramp,boxG(.36,.025,4.1),d,s*.45,-.25,2.125,.14486);
+ const pistons=[];for(const s of [-1,1])for(const [front,z,bottom] of [[true,2.25,.22],[false,-1.05,.72]]){add(g,cylG(.045,.045,.6,12),d,s*.76,1.95,z);const p=group(g,s*.76,1.7,z);p.name='ramp_piston_'+(front?'f':'r')+(s>0?'l':'r');add(p,cylG(.026,.026,1.7-bottom,10),st,0,-(1.7-bottom)/2,0);pistons.push(p);}
+ g.userData={ramp,gear:[g.getObjectByName('gear_l'),g.getObjectByName('gear_r'),aft],pistons,landed:1};return g;
+}
+export function animateDropship(m,dt,{rampOpen=true,gearDown=true}={}){
+ const u=m.userData,k=1-Math.exp(-Math.max(0,dt)*3);u.landed=(u.landed??1)+((rampOpen?1:0)-(u.landed??1))*k;
+ // The ventral load platform rises on telescopic rods; it does not swing out of the tail.
+ if(u.ramp){u.ramp.position.y=.72+(1-u.landed)*.97;u.ramp.rotation.x=-(1-u.landed)*.14486;}
+ for(const p of u.pistons??[])p.scale.y=.035+.965*u.landed;
+ // Simplified leg retraction: the ankle counter-rotates to keep each skid level.
+ u.gearDown=(u.gearDown??1)+((gearDown?1:0)-(u.gearDown??1))*k;
+ for(const leg of u.gear??[]){leg.rotation.x=(1-u.gearDown)*(leg.name==='gear_rear'?1.25:1.45);const pad=leg.getObjectByName(leg.name.replace('gear','pad'));if(pad)pad.rotation.x=-leg.rotation.x;}
 }
 export function buildApc(){
- if(machineReady('m577')){const m=buildMachine('m577');m.userData={wheels:m.children.filter(o=>o.name.startsWith('wheel')),turret:m.getObjectByName('turret'),front:m.getObjectByName('turret_front'),radius:.66};return m;}
- const g=new T.Group(),h=mat('m577',0x596049,{rough:.68,metal:.3}),d=mat('m577d',0x23261f,{rough:.7,metal:.4}),st=mat('steel',0x6c7375,{rough:.4,metal:.7});
- add(g,hullG('apc',[[-3.7,1.0,.45,1.35],[-3.5,1.28,.72,1.4],[-2.9,1.36,.86,1.42],[1.2,1.36,.84,1.4],[2.6,1.3,.62,1.2],[3.7,1.16,.34,1.0],[3.95,.9,.16,.98]],7),h);add(g,hullG('apu',[[-3.3,.9,.14,2.28],[-3.1,1.05,.2,2.28],[.6,1.05,.2,2.26],[1.3,.8,.08,2.2]],6),h);
- const wheels=[];for(const s of [-1,1]){for(const z of [2.2,-2.3]){const w=group(g,s*1.3,.62,z);add(w,cylG(.62,.62,.46,40),mat('tyre',0x141414,{rough:.95}),0,0,0,0,0,Math.PI/2);for(let i=0;i<20;i++){const a=i*.314;add(w,boxG(.47,.05,.07),mat('tyre',0x141414,{rough:.95}),0,Math.cos(a)*.615,Math.sin(a)*.615,-a);}add(w,cylG(.34,.3,.49,24),d,0,0,0,0,0,Math.PI/2);for(let i=0;i<8;i++)add(w,cylG(.03,.03,.52,8),st,0,Math.cos(i*.785)*.22,Math.sin(i*.785)*.22,0,0,Math.PI/2);wheels.push(w);
-   add(g,hullG('arch'+z,[[z-.86,.16,.05,1.16],[z-.6,.17,.07,1.36],[z,.17,.07,1.42],[z+.6,.17,.07,1.34],[z+.86,.16,.05,1.14]],5),h,s*1.38,0,0);}
-  add(g,plateG(.05,1.05,1.1,.08),d,s*1.37,1.45,.2);add(g,plateG(.06,.95,1.0,.08),h,s*1.385,1.45,.2);add(g,boxG(.05,.05,.3),st,s*1.42,1.45,.45);for(let i=0;i<3;i++)add(g,boxG(.05,.05,.5),d,s*1.38,1.0+i*.0,-.9+i*.0);add(g,cylG(.1,.1,.08,24),mat('lamp',0xffffff,{emissive:0xeaf4ff,glow:2.2}),s*.86,1.08,3.82,Math.PI/2);add(g,G('hl',()=>new T.TorusGeometry(.12,.02,8,28)),d,s*.86,1.08,3.86);add(g,boxG(.16,.05,.03),mat('tail',0x200000,{emissive:0xff2a1a,glow:1.6}),s*.95,1.5,-3.68);add(g,cylG(.04,.04,.9,12),st,s*1.05,2.2,-3.1);}
- const tr=group(g,0,2.45,-1.9);add(tr,cylG(.55,.6,.1,36),d,0,-.02,0);add(tr,hullG('tur',[[-.7,.3,.14],[-.55,.48,.24],[.4,.48,.24],[.75,.3,.16]],5),h,0,.24,0);for(const s of [-1,1]){add(tr,cylG(.055,.06,1.5,18),d,s*.17,.24,1.3,Math.PI/2);add(tr,cylG(.075,.075,.22,18),st,s*.17,.24,1.98,Math.PI/2);add(tr,plateG(.14,.26,.7,.2),d,s*.56,.24,.05);}
- add(g,plateG(1.3,.34,.05,.2),mat('ud4g',0x0c1519,{rough:.05,metal:.85}),0,1.82,2.32,-.86);add(g,plateG(1.42,.44,.04,.15),d,0,1.81,2.3,-.86);add(g,boxG(2.2,.14,.1),d,0,.78,3.98);g.userData={wheels,turret:tr};return g;
+ if(machineReady('m577')){const m=buildMachine('m577');m.userData={wheels:m.children.filter(o=>o.name.startsWith('wheel')),turret:m.getObjectByName('turret'),front:m.getObjectByName('turret_front'),door:m.getObjectByName('door'),doorOpen:0,radius:.66};return m;}
+ const g=new T.Group(),h=mat('m577',0x565b48,{rough:.72,metal:.22}),d=mat('m577d',0x23261f,{rough:.72,metal:.3}),st=mat('steel',0x85898a,{rough:.38,metal:.82});g.name='m577';
+ // Three hull sections leave a real side aperture behind the sliding leaf.
+ add(g,hullG('apc195front',[[.86,1.5,.85,1.03],[1.27,1.5,.85,1.03],[3.2,1.47,.65,.92]],7),h);
+ add(g,hullG('apc195rear',[[-2.86,1.3,.65,.95],[-1.75,1.5,.89,1.07],[-.42,1.5,.92,1.08]],7),h);
+ add(g,boxG(3,.3,1.28),h,0,1.85,.22);add(g,boxG(3,.24,1.28),h,0,.28,.22);add(g,boxG(.1,1.23,1.28),h,1.45,1.015,.22);add(g,boxG(2.8,.07,2.1),d,0,.43,-.1);
+ add(g,hullG('apc195nose',[[2.95,1.49,.345,.565],[3.2,1.49,.345,.565],[4.05,1.42,.26,.65]],7),h);
+ add(g,slab('apc195hood',[[3.2,.9],[3.2,1.6],[3.36,1.38],[3.99,.915]],1.4,.004),h,.54);
+ add(g,slab('apc195glass',[[3.21,1.59],[3.5,1.42],[3.36,1.38],[3.2,1.42]],1.4,.001),mat('ud4g',0x0b1216,{rough:.06,metal:.85}),.54);
+ for(const s of [-1,1]){add(g,boxG(.3,.1,.05),mat('lamp',0xffffff,{emissive:0xeaf4ff,glow:2.2}),s*.8,.43,3.96);add(g,boxG(.5,.12,1.3),h,s*1.27,1.5,-2.4);}
+ const wheels=[];for(const s of [-1,1])for(const [front,z] of [[true,2.15],[false,-2.15]]){const w=group(g,s*1.22,.66,z);w.name='wheel_'+(front?'f':'r')+(s>0?'l':'r');add(w,cylG(.64,.64,.56,40),mat('tyre',0x121211,{rough:.95}),0,0,0,0,0,Math.PI/2);for(let i=0;i<22;i++){const a=i*Math.PI/11;add(w,boxG(.57,.055,.11),mat('tyre',0x121211,{rough:.95}),0,Math.cos(a)*.64,Math.sin(a)*.64,-a);}add(w,cylG(.55,.55,.04,32),h,s*.3,0,0,0,0,Math.PI/2);wheels.push(w);}
+ const tr=group(g,0,2,-1.9);tr.name='turret';add(tr,cylG(.5,.5,.12,32),d,0,.06,0);add(tr,slab('apc195turret',[[-.88,.3],[-.63,.67],[.62,.67],[.73,.48],[.5,.08],[-.5,.07]],.95,.01),h);for(const s of [-1,1]){add(tr,cylG(.075,.075,.52,16),d,s*.19,.45,1.39,Math.PI/2);add(tr,cylG(.09,.09,.13,16),st,s*.19,.45,1.61,Math.PI/2);}
+ const front=group(g,-.86,.9,3.6);front.name='turret_front';add(front,cylG(.4,.4,.24,24),h,0,.12,0);add(front,cylG(.37,.28,.29,14),h,0,.38,0);for(const s of [-1,1])add(front,cylG(.075,.075,.34,14),d,s*.11,.38,.38,Math.PI/2);
+ const door=group(g,-1.525,.4,.22);door.name='door';add(door,plateG(.065,1.16,1.28,.03),h,0,.58,0);add(door,boxG(.045,.04,.2),st,-.06,.58,.46);add(g,boxG(.05,.04,2.64),d,-1.52,.345,-.46);
+ g.userData={wheels,turret:tr,front,door,doorOpen:0,radius:.66};return g;
 }
-export function buildSentry(){if(machineReady('ua571c')){const m=buildMachine('ua571c');m.userData={head:m.getObjectByName('head')};return m;}const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);g.userData={head:h};return g;}
+export function animateApc(m,dt,{doorOpen=false}={}){
+ const u=m.userData,k=1-Math.exp(-Math.max(0,dt)*5);u.doorOpen=(u.doorOpen??0)+((doorOpen?1:0)-(u.doorOpen??0))*k;
+ if(u.door)u.door.position.z=.22-u.doorOpen*1.3;
+}
+export function buildSentry(){
+ if(machineReady('ua571c')){
+  const m=buildMachine('ua571c'),head=m.getObjectByName('head'),barrelPivot=m.getObjectByName('barrel_pivot'),muzzle=m.getObjectByName('muzzle'),sensor=m.getObjectByName('sensor');
+  m.updateMatrixWorld(true);for(const marker of [barrelPivot,muzzle,sensor])if(marker&&head)head.attach(marker);
+  m.userData={head,barrelPivot,muzzle,sensor};return m;
+ }
+ const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);
+ const barrelPivot=group(h,0,.02,.15),muzzle=group(h,0,.02,.695),sensor=group(h,0,.07,.22);g.userData={head:h,barrelPivot,muzzle,sensor};return g;
+}
 export function buildLoader(){if(machineReady('p5000'))return buildMachine('p5000');const g=new T.Group(),y=mat('p5',0xb78a22,{rough:.6,metal:.35}),d=mat('p5d',0x24262a,{rough:.5,metal:.6});for(const s of [-1,1]){add(g,plateG(.32,.2,.75,.2),y,s*.5,.12,.08);add(g,plateG(.24,.75,.3,.2),y,s*.5,.6,0,.1);add(g,plateG(.28,.75,.34,.2),y,s*.48,1.3,-.06,-.12);const a=group(g,s*.85,2.05,0);a.name=s>0?'arm_l':'arm_r';add(a,plateG(.3,.42,.42,.3),y);add(a,plateG(.24,.26,.95,.2),y,s*.05,-.2,.45);add(a,cylG(.05,.05,.8,10),d,s*.05,.02,.45,Math.PI/2);add(a,boxG(.12,.5,.3),d,-s*.02,-.2,1.05);add(a,boxG(.12,.5,.3),d,s*.2,-.2,1.05);}add(g,plateG(1.1,.7,.4,.25),y,0,2.05,-.38);add(g,plateG(.8,.3,.4,.25),y,0,1.55,-.2);for(const s of [-1,1])add(g,cylG(.035,.035,1,8),d,s*.36,2.35,.05,0,0,0);add(g,boxG(.76,.06,.5),d,0,2.85,.02);const b=add(g,cylG(.07,.07,.1,10),mat('beacon',0x331a00,{emissive:0xffa020,glow:2}),.25,2.93,-.1);b.name='beacon';return g;}
 
 // Rest pivots are read from the shipped model. Gait values are project animation parameters, not film measurements.

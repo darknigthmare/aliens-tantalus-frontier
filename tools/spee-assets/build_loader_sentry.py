@@ -249,18 +249,59 @@ def sentry():
     add(lathe('d2', [(.0005, .05), (.017, .047), (.033, .036), (.043, .02), (.046, .0), (.046, -.07), (.03, -.075)], 'glass', (.135, Y + .64, .03), axis='z', n=32)); add(lathe('d2r', [(.044, -.03), (.052, -.03), (.052, -.012), (.044, -.012)], 'gun', (.135, Y + .64, .03), axis='z', n=32)); add(box('sb', (.1, .06, .12), 'gun', (.065, Y + .7, -.03), bev=.006)); add(box('sb2', (.13, .1, .06), 'gun', (.075, Y + .63, -.06), bev=.008)); add(cyl('led', .005, .008, 'red', (.1, Y + .705, .033), axis='z', n=10)); add(tube('wi', [(.1, Y + .7, -.09), (.13, Y + .68, -.14), (.11, Y + .55, -.16), (.05, Y + .48, -.12)], .005, 'rubber', 6))
     for o in H[top:]: o.matrix_world = Matrix.Translation((0, -.038, 0)) @ o.matrix_world
     add(bellows('cd3', [(-.02, Y + .2, -.12), (.01, Y + .12, -.13), (.03, Y + .04, -.08)], .016, pitch=.013, n=8))
-    # Fixed stand: lower plate, neck with its hexagonal boss, three raked legs, power lead and battery can.
-    B = []; add = B.append; add(lathe('p2', [(.03, -.04), (.124, -.04), (.13, -.034), (.13, -.004), (.126, 0), (.03, 0)], 'hull', (0, Y, 0), n=48)); add(cyl('nk', .062, .13, 'hull', (0, Y - .1, 0), n=32, bev=.006)); add(cyl('nk2', .05, .04, 'hull', (0, Y - .175, 0), n=28, r2=.06))
-    q = Vector((-.55, 0, .83)).normalized()
-    def boss(r, d, sl, y=.0): o = cyl('bs', r, d, sl, n=24 if sl == 'hull' else 6, bev=.005); o.matrix_world = Matrix.Translation(Vector((0, Y - .11, 0)) + q * (.055 + y)) @ q.to_track_quat('Y', 'Z').to_matrix().to_4x4() @ Matrix.Diagonal((1.0, 1, 1.35, 1)); return o
-    add(boss(.046, .04, 'hull')); add(boss(.036, .02, 'steel', .022))
-    for k in range(6): a = k * 1.047; t = q.cross(Vector((0, 1, 0))); add(bar('bh', Vector((0, Y - .11, 0)) + q * .09 + (t * math.cos(a) + Vector((0, 1.35, 0)) * math.sin(a)) * .008, Vector((0, Y - .11, 0)) + q * .09 + (t * math.cos(a) + Vector((0, 1.35, 0)) * math.sin(a)) * .03, .004, .004, 'hull', 0, up=tuple(q)))
-    for i, a in enumerate((-.5, -.5 + 2.094, -.5 + 4.189)):
-        d = Vector((math.sin(a), 0, math.cos(a))); p0 = Vector((0, Y - .15, 0)) + d * .02; p1 = d * .42 + Vector((0, .035, 0)); m = p0.lerp(p1, .55); add(rod('lg', p0, m, .036, 'hull', 24, .004)); add(rod('lgc', m - (p1 - p0).normalized() * .03, m + (p1 - p0).normalized() * .012, .042, 'hull', 24, .004)); add(rod('lg2', m, p1, .028, 'steel', 20, .003)); add(cyl('fo', .052, .02, 'gun', p1 - Vector((0, .024, 0)), n=28, bev=.006)); add(cyl('fo2', .033, .03, 'gun', p1 - Vector((0, .005, 0)), n=20, bev=.006)); add(cyl('lk', .01, .06, 'steel', m + Vector((0, .02, 0)), (0, a, 0), axis='x', n=10))
-        if i: add(bar('br', Vector((0, .3, 0)), p0.lerp(p1, .62), .012, .012, 'steel', .002))
-    add(cyl('bc', .02, .12, 'hull', (0, .31, 0), n=16)); add(cyl('bc2', .02, .1, 'hull', (0, .39, 0), n=16))
-    add(bellows('cn', [q * .09 + Vector((0, Y - .12, 0)), q * .13 + Vector((-.02, Y - .14, 0)), (-.17, .33, .13), (-.2, .15, .14), (-.17, .03, .1), (-.08, .025, -.02)], .022, pitch=.017, n=9)); add(box('bat', (.09, .2, .13), 'hull', (.27, .1, .14), (0, .3, 0), bev=.01)); add(box('bat2', (.095, .03, .135), 'hull2', (.27, .205, .14), (0, .3, 0), bev=.008)); add(box('bat3', (.03, .04, .03), 'steel', (.25, .235, .16), (0, .3, 0), bev=.005)); add(bellows('cn2', [(.055, Y - .13, .03), (.12, .4, .08), (.2, .34, .12), (.25, .26, .15)], .008, pitch=.012, n=6))
-    b = join(B, 'b', False); h = join(H, 'h', False); o = finish([h], 'head', (0, Y, 0), (b,), dist=.2); return [finish([b], 'stand', others=(o,), floor=0, dist=.25), o]
+    # Propstore's surviving MG42 prop has a slanted column, flat slotted outriggers and rectangular pads.
+    # The returned camera lens is absent on that exhibit; keep the film/NECA sensor reconstruction above.
+    from weapon_parts import soft
+    B = []; add = B.append
+    add(lathe('p2', [(.03, -.04), (.124, -.04), (.13, -.034), (.13, -.004), (.126, 0), (.03, 0)], 'hull', (0, Y, 0), n=48))
+    add(cyl('nk', .062, .105, 'hull', (0, Y - .09, 0), n=32, bev=.006))
+    base, neck = Vector((0, .155, .245)), Vector((0, Y - .145, 0))
+    add(rod('raked_column', base, neck, .042, 'hull', 24, .004))
+    add(rod('column_collar', neck.lerp(base, .09), neck.lerp(base, .26), .052, 'hull', 24, .004))
+    add(cyl('elevating_boss', .049, .095, 'hull', base, axis='x', n=24, bev=.005))
+    for side in (-1, 1):
+        add(cyl('elevation_lock', .028, .009, 'steel', base + Vector((side * .053, 0, 0)), axis='x', n=6, bev=.003))
+    def slotted_leg(name, start, end, width=.065):
+        direction = end - start; length = direction.length
+        outline = [(0, -width / 2), (length * .2, -width * .48), (length, -width * .23), (length, width * .23), (length * .2, width * .48), (0, width / 2)]
+        slots = []
+        for lo, hi in ((.17, .39), (.46, .7), (.76, .9)):
+            h = width * (.27 - .13 * hi)
+            slots.append([(length * lo, -h), (length * hi, -h * .8), (length * hi, h * .8), (length * lo, h)])
+        leg = soft(None, outline, .022, 'hull', .001, slots, steps=2, grid=.025)
+        forward = direction.normalized(); right = Vector((0, 1, 0)).cross(forward).normalized(); up = forward.cross(right)
+        leg.matrix_world = Matrix(((right.x, up.x, forward.x, start.x), (right.y, up.y, forward.y, start.y), (right.z, up.z, forward.z, start.z), (0, 0, 0, 1))); add(leg)
+    for side in (-1, 1):
+        foot = Vector((side * .34, .018, -.36))
+        slotted_leg('slotted_rear_outrigger', base + Vector((side * .025, 0, -.015)), foot)
+        add(box('rectangular_foot', (.105, .018, .095), 'hull', foot - Vector((0, .009, 0)), bev=.003))
+        add(rod('leg_hinge', base + Vector((side * .035, 0, -.01)), base + Vector((side * .055, 0, -.01)), .032, 'hull', 20, .003))
+        add(bar('leg_brace', neck.lerp(base, .47) + Vector((side * .025, 0, 0)), base.lerp(foot, .45), .012, .012, 'hull', .002))
+    front = Vector((0, .018, .43))
+    for side in (-1, 1):
+        add(bar('front_fork', base + Vector((side * .033, 0, .018)), front + Vector((side * .033, 0, 0)), .016, .025, 'hull', .003))
+    add(box('front_foot', (.125, .018, .105), 'hull', front - Vector((0, .009, 0)), bev=.003))
+    add(bar('front_crossbar', front + Vector((-.04, .035, -.035)), front + Vector((.04, .035, -.035)), .015, .015, 'hull', .002))
+    # Separate tall control battery with a top handle, two bands and flexible leads, as on the prop.
+    battery = Vector((.43, .22, -.16))
+    add(box('battery_foot', (.2, .03, .15), 'hull', (.43, .015, -.16), bev=.003))
+    add(box('battery_case', (.18, .38, .13), 'hull', battery, bev=.008))
+    add(box('battery_lid', (.19, .035, .14), 'hull2', battery + Vector((0, .205, 0)), bev=.006))
+    for y0 in (-.11, .11):
+        add(box('battery_band', (.188, .018, .138), 'dark', battery + Vector((0, y0, 0)), bev=.002))
+        add(box('battery_clasp', (.037, .025, .009), 'steel', battery + Vector((0, y0, .074)), bev=.002))
+    add(tube('battery_handle', [battery + Vector((x, yy, 0)) for x, yy in ((-.065, .222), (-.055, .27), (.055, .27), (.065, .222))], .009, 'hull', 8, 0))
+    add(cyl('battery_switch', .006, .01, 'red', battery + Vector((-.045, .229, .035)), n=10))
+    add(box('battery_warning', (.125, .008, .001), 'yellow', battery + Vector((0, -.09, .066)), bev=0))
+    add(bellows('traverse_power_lead', [(-.02, Y - .08, .02), (-.1, .37, .1), (-.06, .16, .12), (.13, .12, .02), (.32, .3, -.13), (.43, .435, -.16)], .012, pitch=.016, n=8))
+    add(bellows('head_power_lead', [(-.19, Y + .22, -.12), (-.23, .6, -.15), (-.2, .38, -.2), (.09, .22, -.26), (.34, .3, -.2), (.4, .435, -.16)], .009, pitch=.014, n=8))
+    b = join(B, 'b', False); h = join(H, 'h', False)
+    head = finish([h], 'head', (0, Y, 0), (b,), dist=.2)
+    out = [finish([b], 'stand', others=(head,), floor=0, dist=.25), head]
+    # Functional markers remain in game axes and metres; the renderer attaches these siblings to the yaw head.
+    for name, pos in (('barrel_pivot', (-.105, c, .1)), ('muzzle', (-.105, c, .54)), ('sensor', (.02, Y + .597, .115))):
+        marker = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(marker); marker.matrix_world = Matrix.Translation(pos); out.append(marker)
+    return out
 
 if __name__ == '__main__':
     only = [a for a in sys.argv if a in ('p5000', 'ua571c')]

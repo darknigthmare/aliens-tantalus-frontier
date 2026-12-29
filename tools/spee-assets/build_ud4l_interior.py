@@ -1,5 +1,8 @@
-"""Inside of the UD-4L: tandem cockpit (in the frame of models/ud4l.glb, same origin) and vehicle hold.
-Cockpit after Ron Cobb's two "Drop Ship Cockpit" drawings (1985); hold after the hangar stills (lift rods, ribbed ramp), its walls supplied."""
+"""UD-4L interior studies: tandem cockpit in the exterior model frame, plus a standalone hold.
+Cockpit follows Ron Cobb's two "Drop Ship Cockpit" drawings (1985). The hold uses a separate
+floor-zero frame; its supplied walls, deployed seats and proportions are project interpretations.
+It has not been registered inside models/ud4l.glb or validated for a full-scale M577.
+Run tools/spee-preview/audit-ud4l-cargo-clearance.mjs to measure the shipped geometry."""
 from build_interiors import *
 from build_apc import bar, bolts, grille
 
@@ -111,10 +114,13 @@ def ud4l_cockpit():
     return [finish([body], 'cockpit', dist=.3, rays=24), finish(S1, 'stick_pilot', (-.375, 2.5, 5.42), dist=.1, rays=16), finish(S2, 'stick_gunner', (-.375, 2.77, 4.68), dist=.1, rays=16), finish(TH, 'throttle', (.375, 2.5, 5.45), dist=.1, rays=16), finish(G, 'canopy_glass', dist=.05, rays=6, strength=0)]
 
 def ud4l_hold():
-    """Vehicle hold at the size of the M577 of the game (3.2 x 7.4 x 2.75 m). Front +Z, floor y 0; the floor is the ramp itself, hinged at the back, as in the hangar stills."""
+    """Standalone hold study: front +Z, floor y 0; 8.8 x 3.72 x 3.1 m nominal wall layout.
+    These dimensions do not establish loading clearance: seats, rods and fittings intrude.
+    The platform is an independent display part; no rear-hinge mechanism is authenticated.
+    """
     P = []; L0, L1, W, H = -4.4, 4.4, 1.86, 3.1; L = L1 - L0
     hw = lambda y: W if y < 2.2 else W - (y - 2.2) * .55
-    # Fixed sill along both sides, wall frames, pressed wall panels, folding seats between frames.
+    # Fixed sill, wall frames and panels; troop seats are shown deployed, without folding joints.
     for s in (-1, 1):
         bx(P, .22, .14, L, 'hull2', s * (W - .06), -.07, 0, .015); fr = lambda o, u: Wall(o, (0, 0, -1) if s > 0 else (0, 0, 1), u, P); w = fr((s * W, 0, 0), (0, 1, 0)); w = w if w.n.x * s < 0 else Wall(w.o, -w.r, w.u, P); U = lambda z: Vector((0, 0, z)).dot(w.r); bx(P, .05, 2.24, L, 'hull', s * (W + .05), 1.1, 0, 0)
         t = Wall((s * W, 2.2, 0), w.r, (-s * .495, .9, 0), P); Lt = math.hypot(.495, .9); t.box(0, Lt / 2, L, Lt, -.08, -.03, 'hull', 0)

@@ -1,5 +1,6 @@
-"""UD-4L Cheyenne dropship, weapon bays deployed, ramp down. Heights and lengths measured on the side views of a licensed
-replica (perspective removed plane by plane), widths on its view from above. Drawn at the game's 17 m length."""
+"""UD-4L Cheyenne dropship, Aliens (1986), weapon bays deployed and ramp down.
+Reference: HCG/Sideshow licensed replica 911817, front/top/rear gallery views.
+Drawn at the project's 17 m length; image ratios are visual estimates, not canonical measurements."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -91,7 +92,7 @@ def fuselage():
     for k in range(4): add(box('bls', (.02, .03, .2), 'hull2', (-.09 + k * .06, 1.71, 5.3), (.16, 0, 0), bev=0))
     return P
 
-def side():
+def side(parts=None):
     """Left side: sponson, intake hump, stub wing with its rocket box, deployed arm and pod, tail surfaces, front skid."""
     P = []; add = P.append
     def sec(z, xe, yt, yi, yb, xb):
@@ -113,17 +114,27 @@ def side():
     add(loft('hd', [ring(.37, 3.815, 3.285, z, 24, 4, 5, .94, x0=1.0) for z in (3.78, 3.7)], 'dark')); add(hull('lip', [(x, y, z) for x in (.63, 1.37) for y, z in ((3.29, 4.74), (3.2, 4.74), (3.2, 4.2), (3.29, 4.2), (3.06, 5.1), (3.02, 5.08))], 'dark', .006))
     for k in range(3): add(box('vn', (.012, .5, .05), 'gun', (.82 + k * .18, 3.55, 3.95), bev=0))
     for x in (.9, 1.1): add(box('ht', (.13, .012, .13), 'dark', (x, 3.975, 4.0), (.13, 0, 0), bev=.003))
+    # Rear of the paired nacelles: seven exhaust tubes in the licensed HCG rear view.
+    add(loft('exhaust_recess', [ring(.32, 3.49, 3.07, z, 28, 4, 4, .94, x0=1.0) for z in (1.01, .94)], 'dark'))
+    for k in range(7):
+        a = (k - 1) * math.tau / 6; radius = 0 if k == 0 else .145
+        x, y = 1.0 + radius * math.cos(a), 3.28 + radius * math.sin(a)
+        add(lathe('exhaust_tube', [(.048, .97), (.071, .97), (.075, .92), (.068, .82), (.048, .82), (.048, .97)], 'gun', (x, y, 0), axis='z', n=18))
+        add(cyl('exhaust_dark', .047, .012, 'dark', (x, y, .96), axis='z', n=16))
     add(bolts('b', [(1.0, 4.03 - max(0, abs(z - 3.0) - .3) * .06 - .004, z) for z in [3.6 - i * .12 for i in range(11)]], (0, 1, 0), .009, 'hull2', .006)); add(box('hs', (.8, .012, .02), 'hull2', (1.0, 3.935, 4.25), bev=0))
     # Stub wing and the folded rocket box at its end.
     add(hull('wg', [(1.35, y, z) for y, z in ((3.12, 4.2), (2.75, 4.35), (3.14, 2.1), (2.8, 2.05))] + [(2.7, y, z) for y, z in ((3.02, 4.12), (2.84, 4.18), (3.04, 2.42), (2.84, 2.4))], 'hull', .012))
     for a, b in (((2.45, 4.0), (2.45, 2.6)), ((2.05, 4.05), (2.05, 2.6)), ((2.05, 4.05), (2.45, 4.0)), ((2.05, 2.6), (2.45, 2.6))): ya = 3.047 + (2.7 - a[0]) * .075; yb = 3.047 + (2.7 - b[0]) * .075; add(bar('wr', (a[0], ya - .002, a[1]), (b[0], yb - .002, b[1]), .06, .012, 'red', 0))
     for z in (3.9, 3.3, 2.7): add(cyl('hg', .05, .3, 'hull2', (2.72, 3.03, z), axis='z', n=16, bev=.008))
+    wing_start = len(P)
     add(hull('tp', [(2.76, 3.03, 4.16), (2.76, 2.96, 4.16), (3.62, 2.86, 4.18), (3.62, 2.78, 4.18), (2.76, 3.03, 2.38), (2.76, 2.96, 2.38), (3.62, 2.86, 2.36), (3.62, 2.78, 2.36)], 'hull', .008))
     for x, yb, n in ((3.6, 1.64, 0), (3.2, 2.05, 1), (2.8, 2.1, 1)): add(prism('ow', [(4.18, 2.86 if n == 0 else 2.94), (2.38, 2.86 if n == 0 else 2.94), (2.38, yb), (4.02 if n == 0 else 3.6, yb), (4.24, yb + .12) if n == 0 else (4.3, yb + .3)], .05, 'hull', pos=(x, 0, 0), bev=.008))
     add(box('ob', (.86, 1.2, .05), 'hull', (3.2, 2.28, 2.4), bev=.01)); add(box('os', (.012, .05, 1.0), 'red', (3.632, 1.74, 3.6), bev=0)); add(box('os', (.012, .014, 1.7), 'hull2', (3.63, 2.62, 3.27), bev=0))
     for x in (3.0, 3.4): add(lathe('rk', [(.01, 1.0), (.03, .96), (.07, .75), (.085, .6), (.085, -.7), (.05, -.72)], 'white', (x, 2.56, 3.5), axis='z', n=20)); add(cyl('rkn', .087, .05, 'red', (x, 2.56, 4.0), axis='z', n=20)); add(box('rkp', (.05, .2, .5), 'hull2', (x, 2.72, 3.2), bev=.008))
     for i in range(3): add(lathe('rb', [(.01, .42), (.05, .4), (.09, .3), (.095, .2), (.095, -.6), (.04, -.6)], 'white', (3.0, 2.34 - i * .0 + (-.16 if i == 1 else 0) , 3.45 - .0), axis='z', n=16) if i < 2 else lathe('rb', [(.01, .42), (.05, .4), (.09, .3), (.095, .2), (.095, -.6), (.04, -.6)], 'gun', (3.4, 2.32, 3.45), axis='z', n=16))
     # Deployment arm: root plate on the hold roof, two folding segments.
+    wing_end = len(P)
+    pod_start = len(P)
     add(hull('a0', [(x, y, z) for x, z in ((.55, .05), (.55, -1.25), (1.75, -.05), (1.75, -.95)) for y in (3.45, 3.68)], 'hull', .012)); add(hull('a1', [(x, y, z) for x, z in ((1.5, .02), (1.5, -1.0), (2.5, .55), (2.5, -.62)) for y in (3.5, 3.63)], 'hull', .012)); add(hull('a2', [(x, y, z) for x, z in ((2.2, .75), (2.2, -.45), (3.0, .95), (3.0, -.3)) for y in (3.42, 3.56)], 'hull', .012))
     for z in (.25, -.15): add(cyl('aj', .07, .22, 'hull2', (2.35, 3.55, z), axis='z', n=18, bev=.01))
     for x0, x1, z in ((.95, 2.3, -.75), (.95, 2.3, -.3)): add(tube('ah', [(x0, 3.7, z), ((x0 + x1) / 2, 3.72, z + .15), (x1, 3.66, z + .3)], .022, 'rubber', 8))
@@ -149,6 +160,7 @@ def side():
     add(box('pr', (.012, .3, 1.0), 'red', (4.224, 4.35, 1.4), bev=0)); add(box('pr2', (.014, .24, .94), 'hull', (4.225, 4.35, 1.4), bev=0)); tex(P, 'DAC', (3.965, 5.39, 1.15), (0, 0, -1), (-.47, .63, 0), .14, thick=.02); tex(P, '89218', (4.226, 4.7, 2.1), (0, 0, -1), (0, 1, 0), .08)
     add(bolts('b', [(4.222, 3.95, 2.35 - i * .15) for i in range(15)] + [(4.222, 4.98, 2.35 - i * .15) for i in range(15)], (1, 0, 0), .011, 'hull2', .008))
     # Fins and drooped tailplanes.
+    pod_end = len(P)
     add(hull('fin', [(.26, 4.15, -6.4), (.32, 4.15, -6.42), (.24, 4.12, -8.0), (.3, 4.12, -8.0), (.86, 5.48, -8.55), (.9, 5.48, -8.57), (.88, 5.5, -9.3), (.5, 4.72, -8.28), (.55, 4.7, -8.28)], 'hull', .006)); add(bar('fe', (.3, 4.2, -6.36), (.885, 5.5, -8.55), .05, .06, 'dark', .01))
     add(hull('t1', [(.3, y, z) for y, z in ((3.62, -4.7), (3.46, -4.7), (3.62, -7.95), (3.46, -7.95))] + [(1.0, y, z) for y, z in ((3.4, -7.0), (3.3, -7.0), (3.38, -8.55), (3.3, -8.55))], 'hull', .01))
     add(hull('t2', [(.96, 3.4, -6.98), (1.02, 3.29, -7.0), (.96, 3.38, -8.5), (1.02, 3.28, -8.5), (1.35, 2.86, -9.1), (1.31, 2.9, -9.08), (2.0, 1.44, -8.72), (1.97, 1.42, -8.72), (2.02, 1.4, -9.62), (1.98, 1.4, -9.62)], 'hull', .008)); add(bar('te', (.99, 3.35, -6.96), (2.0, 1.42, -8.7), .05, .07, 'dark', .012)); add(bar('te', (2.0, 1.43, -8.72), (2.0, 1.41, -9.6), .05, .06, 'dark', .01))
@@ -156,12 +168,21 @@ def side():
     for a, b in (((1.1, 3.14, -7.45), (1.85, 1.72, -8.72)), ((1.85, 1.72, -8.72), (1.85, 1.72, -8.92)), ((1.1, 3.14, -7.45), (1.1, 3.14, -8.35))): add(bar('tl', Vector(a) + n, Vector(b) + n, .035, .012, 'white', 0, up=(.88, .47, 0)))
     add(hull('ta', [(.38, y, z) for y, z in ((4.05, -6.1), (3.75, -6.1), (4.05, -7.3), (3.7, -7.3), (3.86, -7.5))] + [(.32, y, z) for y, z in ((4.05, -6.1), (3.75, -6.1), (4.05, -7.3), (3.7, -7.3))], 'hull', .006)); tex(P, 'OI', (.386, 3.82, -6.3), (0, 0, -1), (0, 1, 0), .13)
     # Front skid: armoured knee, twin struts, toothed ankle, ribbed pad.
+    gear_start = len(P)
     x, z = 1.35, 4.3
     add(hull('kn', [(x + a, y, zz) for a, y in ((-.3, 1.85), (.3, 1.85), (.3, 1.42), (.16, 1.3), (-.3, 1.3), (-.3, 1.42)) for zz in (4.52, 4.6)], 'hull2', .01)); add(lathe('kb', [(.02, .06), (.06, .045), (.075, 0)], 'steel', (x - .05, 1.5, 4.6), axis='z', n=20)); add(box('kk', (.34, .6, .3), 'gun', (x, 1.6, 4.34), bev=.03))
     for d in (-.09, .09): add(bar('lg', (x + d, 1.5, 4.4), (x + d * .8, .5, z), .07, .07, 'gun', .015)); add(bar('lgp', (x + d, 1.4, 4.52), (x + d, .5, 4.42), .05, .05, 'steel', .02)); add(bar('lg2', (x + d * 1.3, 1.55, 4.2), (x + d * 1.2, .4, 4.05), .06, .06, 'gun', .015)); add(cyl('lgj', .05, .34, 'gun', (x, .95, 4.36), axis='x', n=18, bev=.008))
     add(cyl('an', .19, .16, 'gun', (x, .42, z), axis='x', n=36, bev=.01)); add(cyl('an2', .08, .3, 'steel', (x, .42, z), axis='x', n=20, bev=.01))
     for k in range(20): a = k * .314; add(box('at', (.17, .03, .03), 'gun', (x, .42 + .195 * math.cos(a), z + .195 * math.sin(a)), (a, 0, 0), bev=0))
-    P.extend(skid(x, 3.45, 5.35, .46)); return P
+    pad_start = len(P)
+    P.extend(skid(x, 3.45, 5.35, .46))
+    if parts is not None:
+        parts['wing'] = P[wing_start:wing_end]
+        parts['pod'] = P[pod_start:pod_end]
+        parts['gear'] = P[gear_start:pad_start]
+        parts['pad'] = P[pad_start:]
+        return P[:wing_start] + P[pod_end:gear_start]
+    return P
 
 def skid(x, za, zb, w):
     P = []; L = zb - za
@@ -188,15 +209,28 @@ def engine():
         add(box('rt', (.006, .06, .5), 'red', (s * 1.555, 4.1, -2.0), bev=0)); add(bolts('b', [(s * (1.4 - max(0, .2 - i * .05)), 4.43 + .0, -1.2 - i * .16) for i in range(12)], (0, 1, 0), .01, 'hull2', .01))
     return P
 
-def rear_skid():
+def rear_skid(parts=None):
     P = []; add = P.append; add(box('rh', (.5, .3, .9), 'gun', (0, 2.05, -3.3), bev=.03)); P.extend(skid(0, -5.3, -2.35, .56)); P.append(hull('up', [(s * w, y, z) for s in (-1, 1) for w, y, z in ((.28, .16, -5.0), (.28, .06, -5.0), (.24, .5, -5.55), (.24, .42, -5.6))], 'gun', .012))
+    pad_end = len(P)
     for s in (-.14, .14):
         add(bar('l1', (s, 2.05, -3.0), (s, .9, -3.55), .15, .26, 'gun', .02)); add(bar('l2', (s, .95, -3.5), (s, .3, -3.75), .14, .2, 'gun', .02)); add(bar('l3', (s, 2.35, -3.75), (s, 1.55, -4.25), .14, .24, 'gun', .02)); add(bar('l4', (s, 1.6, -4.25), (s, 1.15, -3.75), .13, .18, 'gun', .015)); add(cyl('l5', .035, 1.0, 'steel', (s, .7, -4.2), (.6, 0, 0), n=14)); add(cyl('l6', .05, .5, 'gun', (s, .95, -4.03), (.6, 0, 0), n=16))
     for y, z, r in ((.93, -3.55, .17), (1.58, -4.25, .15), (.32, -3.78, .16), (1.15, -3.74, .13)): add(cyl('jn', r, .44, 'gun', (0, y, z), axis='x', n=24, bev=.012)); add(cyl('jn2', r * .5, .5, 'steel', (0, y, z), axis='x', n=18))
-    # Lift rods of the ramp.
-    for s in (-1, 1):
-        for z, y0 in ((2.25, .22), (2.0, .24), (-.95, .72), (-1.05, .74)): add(cyl('pr', .045, 1.0, 'gun', (s * .76, 1.7, z), n=16)); add(cyl('pr2', .026, 1.3 - y0 + .1, 'steel', (s * .76, (1.3 + y0) / 2, z), n=14)); add(cyl('pr3', .055, .07, 'gun', (s * .76, 1.22, z), n=16, bev=.008)); add(box('pr4', (.12, .1, .12), 'gun', (s * .76, y0, z), bev=.015))
+    if parts is not None:
+        parts['rear_pad'] = P[1:pad_end]
+        return P[:1] + P[pad_end:]
     return P
+
+def ramp_lift():
+    """Four telescopic lift rods, separate from the aft landing leg."""
+    fixed, pistons = [], []
+    for side in (-1, 1):
+        for front, z, bottom in ((True, 2.25, .22), (False, -1.05, .72)):
+            x = side * .76
+            fixed.append(cyl('lift_sleeve', .045, .6, 'gun', (x, 1.95, z), n=16))
+            fixed.append(cyl('lift_collar', .055, .07, 'gun', (x, 1.67, z), n=16, bev=.008))
+            leaf = cyl('lift_piston', .026, 1.7 - bottom, 'steel', (x, (1.7 + bottom) / 2, z), n=14)
+            pistons.append((leaf, 'ramp_piston_' + ('f' if front else 'r') + ('l' if side > 0 else 'r'), (x, 1.7, z)))
+    return fixed, pistons
 
 def ramp():
     P = []; A, B = Vector((0, .72, -1.15)), Vector((0, .1, 3.1)); t = math.atan2(A.y - B.y, B.z - A.z); L = (B - A).length; C = (A + B) / 2; M = Matrix.LocRotScale(C, __import__('mathutils').Euler((t, 0, 0)), None)
@@ -210,8 +244,20 @@ def ramp():
     put(hull('tip', [(x, y, z) for x in (-.8, .8) for y, z in ((.05, L / 2), (-.05, L / 2), (-.03, L / 2 + .18))], 'hull2', .006)); return P
 
 def build():
-    reset(); b = join(fuselage() + pair(side) + engine() + rear_skid(), 'raw', False); r = join(ramp(), 'r', False); d = finish([r], 'ramp', (0, .72, -1.15), (b,), dist=.8, rays=24)
-    return [finish([b], 'hull', others=(d,), floor=0, dist=1.2, rays=28), d]
+    reset(); parts = {}; fixed = side(parts); lift, pistons = ramp_lift()
+    b = join(fuselage() + fixed + [mirror_fast(o) for o in fixed] + engine() + lift, 'raw', False)
+    out = []
+    for name, pivot in (('wing', (2.72, 3.03, 3.27)), ('pod', (.75, 3.56, -.6)), ('gear', (1.35, 1.8, 4.3)), ('pad', (1.35, .42, 4.3))):
+        left = parts[name]; right = [mirror_fast(o) for o in left]
+        out.append(finish(left, name + '_l', pivot, (b,), dist=.6, rays=24))
+        out.append(finish(right, name + '_r', (-pivot[0], pivot[1], pivot[2]), (b,), dist=.6, rays=24))
+    for leaf, name, pivot in pistons: out.append(finish([leaf], name, pivot, (b,), dist=.3, rays=20))
+    rear = rear_skid(parts)
+    out.append(finish(parts['rear_pad'], 'pad_rear', (0, .3, -3.75), (b,), dist=.6, rays=24))
+    out.append(finish(rear, 'gear_rear', (0, 2.2, -3.4), (b,), dist=.6, rays=24))
+    out.append(finish(ramp(), 'ramp', (0, .72, -1.15), (b,), dist=.8, rays=24))
+    out.insert(0, finish([b], 'hull', others=out, floor=0, dist=1.2, rays=28))
+    return out
 
 if __name__ == '__main__':
     o = build(); export(o, 'ud4l')

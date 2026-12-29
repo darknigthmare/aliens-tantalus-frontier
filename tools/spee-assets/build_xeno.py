@@ -56,7 +56,7 @@ class Xeno:
         for i in range(3): k = (i + .5) / 3; J[f'neck{i}'] = mat4(np.eye(3), [0, a[1] + (hd[1] - a[1]) * k, a[2] + (hd[2] - a[2] - .03) * k])
         J['jaw'] = J['head'] @ mat4(np.eye(3), [0, -.025, .08]); J['tongue'] = J['jaw'] @ mat4(np.eye(3), [0, .012, .0]); s.limbs = {}
         for q, g in (('R', -1), ('L', 1)):
-            la, lb = c['arm']; a = (J['chest'] @ [g * .165, .225, 0, 1])[:3]; t = np.array([g * .24, .07, ch[2] + .34]) if r else np.array([g * .24, ch[1] - .36, ch[2] + .27]); pole = [g * .8, .35, -.5]; e, h = knee(a, t, la, lb, pole)
+            la, lb = c['arm']; a = (J['chest'] @ [g * .165, .225, 0, 1])[:3]; t = np.array([g * .24, .27, ch[2] + .34]) if r else np.array([g * .24, ch[1] - .36, ch[2] + .27]); pole = [g * .8, .35, -.5]; e, h = knee(a, t, la, lb, pole)
             J['up' + q] = mat4(basis(a - e, pole), a); J['fore' + q] = mat4(basis(e - h, pole), e)
             lt, ls, lm = c['leg']; toe = np.array([g * .15, 0, .03 + g * .1 * 0]); an = np.array([g * .145, .065, -.08]) if c.get('foot') == 'plantigrade' else np.array([g * .145, .2, -.11]); a2 = np.array([g * .1, py - .02, -.05]); pl = [g * .35, .1, 1]; kn, an = knee(a2, an, lt, ls, pl)
             J['thigh' + q] = mat4(basis(a2 - kn, pl), a2); J['shin' + q] = mat4(basis(kn - an, pl), kn); J['meta' + q] = mat4(basis(an - toe, [0, .2, 1]), an); J['foot' + q] = mat4(np.eye(3), toe + [0, .012, 0]); s.limbs[q] = (g, [a, e, h], [a2, kn, an, toe + [0, .03, 0]])
@@ -127,7 +127,15 @@ class Xeno:
         for i, q in enumerate(np.linspace(7.9, .15, 22)):   # vertebrae with a hooked crest and two side lugs
             p, d, u, _, hh = s.fr(q); W = s.spw(q)[0]; b = p + u * hh; k = .7 + .5 * bump(q, 4.6, 2.2); s.tube([b - d * .010 - u * .012, b + u * .014 * k, b + u * .036 * k - d * .016, b + u * .040 * k - d * .034], [.018 * k, .015 * k, .010 * k, .004], W, 'bone', n=8, m=8, flat=.8)
             for g in (-1, 1): s.tube([b - u * .006, b + np.array([g * .030 * k, 0, 0]) + u * .004, b + np.array([g * .046 * k, 0, 0]) - u * .012 - d * .012], [.013 * k, .010 * k, .004], W, 'shell', n=6, m=6, side=d)
-        if c['tubes']:   # the dorsal pipes: ringed hoses, flared and hollow at the end
+        if s.name == 'queen':
+            # Aliens' Queen has six swept, pointed dorsal blades, not the workers' open hoses.
+            for g in (-1, 1):
+                for j, L in enumerate((.59, .48, .36)):
+                    q = 5.85 - j * .81; b = s.at(q, g * (.65 - j * .06), .92); W = s.spw(q)[0]
+                    P = [b - s.bk * .015, b + s.bk * L * .35 + [g * .030, .065, 0], b + s.bk * L * .74 + [g * .055, .15, -.015], b + s.bk * L + [g * .060, .29 - j * .025, -.035]]
+                    s.tube(P, [.034, .054, .038, .0007], W, 'shell', n=12, m=32, side=(1, 0, 0), flat=.27)
+                    s.tube([p + [g * .005, 0, 0] for p in P], [.007, .010, .007, .0005], W, 'bone', n=7, m=28)
+        elif c['tubes']:   # the dorsal pipes: ringed hoses, flared and hollow at the end
             big = 1.5 if c['tubes'] == 6 else 1
             for g in (-1, 1):
                 for j in range(c['tubes'] // 2):
@@ -154,6 +162,8 @@ class Xeno:
         if s.c['head'] == 'neo': return s.neo_head()
         c = s.c; H = s.J['head']; at = lambda *p: (H @ np.append(np.array(p, float), 1))[:3]; ln = c['len']; k_ = c['head']; ql = c.get('inner'); m, n = 84, 56
         Z = np.array([.268, .262, .245, .20, .14, .07, 0, -.10, -.20, -.30, -.40, -.48, -.525, -.54]); HW = np.array([.012, .030, .042, .052, .062, .073, .082, .087, .086, .080, .067, .046, .024, .006]); TP = np.array([-.006, .006, .020, .046, .072, .096, .114, .127, .126, .115, .094, .070, .054, .046]); BT = np.array([-.020, -.030, -.036, -.036, -.032, -.026, -.022, -.012, .002, .018, .032, .040, .043, .044])
+        if s.name == 'queen':
+            HW[:7] *= 1.16; TP[:7] += np.array([.018, .022, .027, .034, .044, .044, .034])
         sz = lambda z: z if z > 0 else z * ln; u = np.linspace(0, 1, m); zz = .268 - .808 * (u + .035 * np.sin(u * PI) * -1); zz = np.clip(zz, -.54, .268); a = np.arange(n) / n * math.tau; R = []; f = lambda A, z: np.interp(-z, -Z, A)
         sm = lambda A: np.convolve(np.pad([f(A, z) for z in zz], 3, 'edge'), np.ones(7) / 7, 'valid'); hw, tp, bt = sm(HW), sm(TP), sm(BT); s.hs = lambda z, q, o=1: (lambda w_, t_, b_: at(math.cos(q) * w_ * o, (t_ + b_) / 2 + math.sin(q) * (t_ - b_) / 2 * o, sz(z)))(f(HW, z), f(TP, z), f(BT, z))
         for i in range(m):
@@ -207,7 +217,8 @@ class Xeno:
             for q in (-1, 1):
                 s.tube([at(q * .050, -.004, .175), at(q * .098, .012, .205), at(q * .104, -.012, .262), at(q * .066, -.036, .290)], [.013, .015, .011, .006], 'head', 'shell', n=10, m=18); s.tube([at(q * .066, -.036, .290), at(q * .050, -.047, .297), at(q * .032, -.052, .290)], [.0065, .005, .0006], 'head', 'tooth', n=8, m=8)
                 s.tube([j(q * .046, -.045, .060), j(q * .094, -.075, .085), j(q * .104, -.090, .140), j(q * .072, -.074, .180)], [.013, .016, .012, .006], 'jaw', 'shell', n=10, m=18); s.tube([j(q * .072, -.074, .180), j(q * .055, -.058, .190), j(q * .040, -.040, .186)], [.0065, .005, .0006], 'jaw', 'tooth', n=8, m=8)
-        if c.get('crest'):   # praetorian and queen: the great swept shield behind the face
+        if s.name == 'queen': s.queen_crown(at)
+        elif c.get('crest'):   # praetorian: the short shield behind the face
             k = c['crest']; nu, nv = 44, 34; W2, L2 = .20 + .22 * k, .34 + .46 * k; V = []
             def pt(a_, b_, lay):
                 w_ = (.075 + (W2 - .075) * ss(0, .72, b_) * (1 - .30 * ss(.72, 1, b_))); x = a_ * w_; e = 1 + .10 * math.cos(a_ * PI * 3) * ss(.6, 1, b_) + .06 * math.cos(a_ * PI * 7) * ss(.8, 1, b_); z = .11 - b_ * L2 * e * (1 - .22 * abs(a_) ** 2.2); th = .034 * (1 - abs(a_) ** 3) * (1 - b_ ** 4) + .003
@@ -216,6 +227,39 @@ class Xeno:
             N, M_ = nu + 1, nv + 1; g = lambda l, jv, i: l * N * M_ + jv * N + i; F = [(g(l, jv, i), g(l, jv, i + 1), g(l, jv + 1, i + 1), g(l, jv + 1, i))[::1 if l else -1] for l in (0, 1) for jv in range(nv) for i in range(nu)]
             rim = [(0, i) for i in range(N)] + [(jv, nu) for jv in range(1, M_)] + [(nv, i) for i in range(nu - 1, -1, -1)] + [(jv, 0) for jv in range(nv - 1, 0, -1)]; F += [(g(0, *p), g(0, *q), g(1, *q), g(1, *p)) for p, q in zip(rim, rim[1:] + rim[:1])]; s.add(V, F, 'head', 'dome')
             for q in (-1, 1): s.tube([at(q * .06, .06, .06), at(q * .10, .05, -.08), at(q * (.08 + .07 * k), .09 + .04 * k, -.24 * (1 + .4 * k))], [.012, .016, .006], 'head', 'shell', m=20, wob=.14, rib=8)
+    def queen_crown(s, at):
+        """Aliens 1986: a high swept crown, paired cupped rear lobes and long cheek blades.
+        Shape study: Shane Mahan's SWS maquettes and the licensed Hot Toys 915784 views.
+        Dimensions below are this rig's sculpting parameters, not measurements of the prop.
+        """
+        nu, nv = 64, 56
+        def crown(a, b, layer):
+            width = float(np.interp(b, [0, .12, .28, .42, .53, .67, .80, .91, 1], [.022, .070, .145, .215, .185, .395, .535, .520, .350]))
+            # The notch separates the forward cheek shield from the two rear wing lobes.
+            z = .285 - b * (1.20 + .19 * float(bump(abs(a), .66, .22)) - .045 * abs(a) ** 4)
+            y = .095 + .34 * b ** .78 + .085 * (1 - a * a) * float(ss(.10, .55, b))
+            y -= .115 * abs(a) ** 1.6 * float(bump(b, .43, .22))
+            y += .055 * abs(a) ** 3 * float(ss(.58, .88, b))
+            y -= .038 * float(bump(abs(a), .58, .22)) * float(ss(.55, .82, b))
+            vein = .007 * math.cos(a * PI * 6 + b * 3) * float(ss(.14, .5, b))
+            thickness = .007 + .024 * (1 - abs(a) ** 2) * math.sin(b * PI) ** 2
+            return at(a * width, y + vein + (thickness if layer else -thickness), z)
+        V = [crown(i / nu * 2 - 1, j / nv, layer) for layer in (0, 1) for j in range(nv + 1) for i in range(nu + 1)]
+        N, M = nu + 1, nv + 1; ix = lambda layer, j, i: layer * N * M + j * N + i
+        F = [(ix(layer, j, i), ix(layer, j, i + 1), ix(layer, j + 1, i + 1), ix(layer, j + 1, i))[::1 if layer else -1] for layer in (0, 1) for j in range(nv) for i in range(nu)]
+        rim = [(0, i) for i in range(N)] + [(j, nu) for j in range(1, M)] + [(nv, i) for i in range(nu - 1, -1, -1)] + [(j, 0) for j in range(nv - 1, 0, -1)]
+        F += [(ix(0, *p), ix(0, *q), ix(1, *q), ix(1, *p)) for p, q in zip(rim, rim[1:] + rim[:1])]
+        s.add(V, F, 'head', 'dome')
+        # A raised midline and branching veins follow the lobes rather than regular fan corrugations.
+        s.tube([crown(0, b, 1) for b in np.linspace(.10, .99, 12)], [.006, .017, .015, .005], 'head', 'shell', n=10, m=44, flat=.72)
+        for g in (-1, 1):
+            for a, end in ((.42, .96), (.70, .97), (.96, .90)):
+                s.tube([crown(g * a * float(ss(.18, .72, b)), b, 1) for b in np.linspace(.18, end, 12)], [.004, .011, .013, .006], 'head', 'shell', n=8, m=36, flat=.8)
+            s.tube([crown(g, b, 1) for b in np.linspace(.13, 1, 14)], [.004, .012, .010, .002], 'head', 'shell', n=8, m=44)
+            # The face hangs beneath a narrow brow; the side shields hook down past the jaw hinge.
+            P = [at(g * .035, .105, .276), at(g * .082, .151, .185), at(g * .127, .159, .055), at(g * .166, .102, -.085), at(g * .159, -.045, -.012), at(g * .110, -.118, .072)]
+            s.tube(P, [.011, .027, .038, .045, .031, .001], 'head', 'shell', n=16, m=46, side=(1, 0, 0), flat=.42)
+            s.tube([at(g * .062, -.004, .185), at(g * .098, .036, .108), at(g * .142, .052, -.020), at(g * .144, -.031, .008)], [.006, .009, .011, .003], 'head', 'bone', n=8, m=24)
     def tail(s):
         P = [s.J['hip'][:3, 3] + [0, .01, 0]] + s.tp; m, n = 150, 18; t = np.linspace(0, 14, m); C = curve(P, t); T = np.gradient(C, axis=0); a = np.arange(n) / n * math.tau; R = []; W = np.zeros((m, len(BONES))); rad = lambda q: ((.050 * (1 - q / 14) ** 1.6 + .005) if s.sm else (.064 * (1 - q / 14) ** .95 + .0085)) * (s.c['w'] * .5 + .5)
         for i in range(m):

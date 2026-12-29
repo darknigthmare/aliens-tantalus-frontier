@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test:film-pose": "node --test verify-xeno-film-pose.mjs"
+    "test:film-pose": "node --test verify-xeno-film-pose.mjs verify-iconic-equipment.mjs verify-iconic-vehicles.mjs verify-iconic-hands.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

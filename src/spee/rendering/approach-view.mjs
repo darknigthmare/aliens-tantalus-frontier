@@ -21,8 +21,8 @@ export function buildStars(T,count=2600,radius=700){const p=new Float32Array(cou
 // Station: the collar straight ahead, ring sections, tanks, masts, lit ports. The collar opens at z = 7.4.
 export function buildDock(T,{color=0x7c93a3,seed=2}={}){
  initFigures(T);const g=new T.Group(),r=rng('dock'+seed),std=(c,ro,me,k)=>enhance(new T.MeshStandardMaterial({color:c,roughness:ro,metalness:me}),k),hull=std(0x6b7270,.62,.45,'station'),dark=std(0x2a3032,.55,.55,'station'),pale=std(0x8f928a,.66,.3,'station'),win=mat('dockwin',0x1a1206,{emissive:0xffd9a0,glow:2.2});
- // VESTA-6, a Conestoga like the Sulaco, holds station off the collar.
- if(machineReady('uss_sulaco')){const v=buildMachine('uss_sulaco',null,false);v.position.set(-118,34,118);v.rotation.set(0,1.95,0);const b=new T.Box3().setFromObject(v),L=b.getSize(new T.Vector3()).length();v.scale.setScalar(190/L);g.add(v);}
+ // Reference Conestoga exterior at its authored metre scale; station placement is a project composition.
+ if(machineReady('uss_sulaco')){const v=buildMachine('uss_sulaco',null,false);v.position.set(-360,120,100);v.rotation.set(0,1.95,0);v.userData.reference='USS Sulaco / Conestoga exterior';g.add(v);g.userData.capitalShip=v;}
  const M=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o;},B=(w,h,d,m,x,y,z)=>M(new T.BoxGeometry(w,h,d),m,x,y,z),C=(a,b,h,m,x,y,z,rx=0,rz=0,n=48)=>M(new T.CylinderGeometry(a,b,h,n),m,x,y,z,rx,0,rz);
  C(17,19,44,hull,0,0,34,Math.PI/2);C(14,17,5,dark,0,0,10.6,Math.PI/2);for(let i=0;i<4;i++)M(new T.TorusGeometry(17.7+i*.5,.55,12,72),pale,0,0,15+i*11);for(let i=0;i<16;i++){const a=i*.3927,q=M(new T.BoxGeometry(1.1,1.3,38),dark,Math.cos(a)*18.4,Math.sin(a)*18.4,33);q.rotation.z=a;}
  for(const s of [-1,1]){B(52,9,14,hull,s*42,2,40);B(48,2.2,16,dark,s*42,7.4,40);C(8.5,8.5,30,pale,s*62,-10,42,0,Math.PI/2);for(const q of [-15,15])M(new T.SphereGeometry(8.5,40,24),pale,s*62+q,-10,42);for(let i=0;i<3;i++){B(3,34,3,dark,s*(28+i*14),22,46);B(13,.8,22,std(0x1a2a44,.25,.6,'station'),s*(28+i*14),36-i*3,46);}}

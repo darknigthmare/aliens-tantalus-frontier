@@ -1,5 +1,7 @@
-"""M577 armoured personnel carrier. Proportions measured on the side views of a large scale model built from the production
-blueprints (235 px per metre for 7.2 m), nose and rear from the same model and from film frames."""
+"""M577 armoured personnel carrier, Aliens (1986).
+Visual references: licensed Hiya/Sideshow APC 909079 (door, wheel discs, front markings),
+and the earlier large-scale model side views. The 7.2 m project length and 3 m width
+are modelling choices, not dimensions certified by the collectible manufacturer."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -123,7 +125,7 @@ def body():
     cut(h, box('open', (1.4, 1.3, 1.2), 'dark', (-1.56, .8, -3.05), bev=0)); cut(h, box('open', (1.4, 1.3, 1.2), 'dark', (1.56, .8, -3.05), bev=0))
     # Sliding door opening on the right, and the compartment behind it.
     cut(h, box('room', (2.13, 1.19, 2.04), 'interior', (-.345, 1.01, -.115), bev=0))
-    cut(h, prism('door', [(.86, .4), (.86, 1.5), (.78, 1.58), (.22, 1.58), (.22, .4)], .5, 'interior', pos=(-1.4, 0, 0), bev=0))
+    cut(h, prism('door', [(.86, .4), (.86, 1.5), (.78, 1.58), (-.34, 1.58), (-.42, 1.47), (-.42, .4)], .5, 'interior', pos=(-1.4, 0, 0), bev=0))
     # Side intakes on the left.
     for z0, z1 in ((-.83, -.42), (.5, .91)): cut(h, box('gr', (.12, .36, z1 - z0), 'dark', (1.5, .92, (z0 + z1) / 2), bev=0))
     for z0, z1 in ((-.83, -.06), (.1, .87)): cut(h, prism('lgr', [(z0 + .07, .35), (z0, .42), (z0 + .07, .5), (z1 - .07, .5), (z1, .42), (z1 - .07, .35)], .1, 'dark', pos=(1.5, 0, 0), bev=0))
@@ -142,12 +144,10 @@ def body():
     for i in range(3):
         z = .45 - i * .5; add(box('cu', (.38, .06, .4), 'rubber', (.5, .88, z), bev=.02)); add(box('bk', (.05, .6, .4), 'hull', (.66, 1.2, z), bev=.015))
         for k in range(5): add(box('rb', (.03, .02, .3), 'hull2', (.633, 1.0 + k * .095, z), bev=.006))
-    # The door itself, slid back on its rail.
-    x = -1.525; D = [(.2, .4), (.2, 1.5), (.14, 1.56), (-.98, 1.56), (-1.08, 1.45), (-1.08, .8), (-.95, .62), (-.95, .4)]
-    add(prism('dr', D, .05, 'hull', pos=(x, 0, 0), bev=.012)); add(prism('dr2', [(a * .94 - .03, .98 + (b - .98) * .92) for a, b in D], .02, 'hull', pos=(x - .03, 0, 0), bev=.008))
-    add(cyl('hd', .1, .02, 'hull2', (x - .04, .98, .06), axis='x', n=28, bev=.004)); add(box('hd', (.03, .03, .2), 'hull', (x - .06, .98, .02), (.5, 0, 0), bev=.008)); add(box('rl', (.05, .04, 2.1), 'hull2', (-1.52, .345, -.12), bev=.006))
+    # Fixed lower runner and seal; the leaf itself is exported separately.
+    add(box('rl', (.05, .04, 2.64), 'hull2', (-1.52, .345, -.46), bev=.006))
     for z in (.8, -.05, -.9): add(box('rk', (.06, .07, .09), 'hull', (-1.54, .34, z), bev=.012))
-    add(box('ds', (.03, 1.2, .05), 'rubber', (-1.49, .98, .2), bev=.008))
+    add(box('ds', (.03, 1.2, .05), 'rubber', (-1.49, .98, .86), bev=.008))
     for k in range(3): add(box('vt', (.01, .06, .07), 'dark', (-1.502, 1.3 + k * .08, -1.16), bev=0))
     for z in (.55, -.45): add(cyl('ey', .035, .04, 'steel', (-1.33, 1.79, z), (0, 0, .75), n=16, bev=.006))
     # Nose: low box with a flat deck, chamfered corners.
@@ -229,9 +229,19 @@ def body():
     for x in (-.42, -.68): add(tube('ld', [(x, 1.5, -2.95), (x, 1.62, -3.12), (x, 1.5, -3.2), (x, 1.1, -3.21), (x, .34, -3.2), (x, .32, -3.02)], .014, 'hull2', 8))
     for k in range(6): add(cyl('ldr', .011, .26, 'hull2', (-.55, .42 + k * .19, -3.205), axis='x', n=10))
     # Unit marks on the nose and grab bolts along the seams.
-    fu = Vector((0, .52, .17)).normalized(); P.extend(text('2D', (-.12, .69, 3.985), (1, 0, 0), fu, .13)); P.extend(text('SPLACE', (-.12, .63, 3.965), (1, 0, 0), fu, .035, thick=.002))
+    fu = Vector((0, .52, .17)).normalized(); P.extend(text('2D', (-.12, .69, 3.985), (1, 0, 0), fu, .13)); P.extend(text('SULACO', (-.12, .63, 3.965), (1, 0, 0), fu, .035, thick=.002))
     add(bolts('bt', [(1.502, .67, -.9 + i * .19) for i in range(12)] + [(1.502, .33, -1.15 + i * .3) for i in range(8)], (1, 0, 0))); add(bolts('bt', [(-1.502, 1.6, -1.1 + i * .3) for i in range(8)], (-1, 0, 0)))
     for s in (-1, 1): add(box('ax', (.5, .3, .3), 'dark', (s * .75, R, WB), bev=.03)); add(box('ax', (.5, .3, .3), 'dark', (s * .75, R, -WB), bev=.03))
+    return P
+
+def door():
+    """Side access leaf: translates aft on Z, never swings into the crew compartment."""
+    P = []; add = P.append
+    x = -1.525; D = [(.86, .4), (.86, 1.5), (.8, 1.56), (-.32, 1.56), (-.42, 1.45), (-.42, .8), (-.29, .62), (-.29, .4)]
+    add(prism('dr', D, .05, 'hull', pos=(x, 0, 0), bev=.012))
+    add(prism('dr2', [(.22 + (a - .22) * .94, .98 + (b - .98) * .92) for a, b in D], .02, 'hull', pos=(x - .03, 0, 0), bev=.008))
+    add(cyl('hd', .1, .02, 'hull2', (x - .04, .98, .72), axis='x', n=28, bev=.004))
+    add(box('hd', (.03, .03, .2), 'hull', (x - .06, .98, .68), (.5, 0, 0), bev=.008))
     return P
 
 def wheel(s, z):
@@ -282,9 +292,9 @@ def front_turret():
     P.append(box('m', (.36, .15, .16), 'hull', (c[0], 1.27, 3.9), bev=.02)); return P
 
 def build():
-    import time; T = time.time(); reset(); b = join(body(), 'hull_raw', False); print('body', time.time() - T); t = join(turret(), 't', False); f = join(front_turret(), 'f', False); ws = {n: join(wheel(s, z), n, False) for n, s, z in (('wheel_fl', 1, WB), ('wheel_fr', -1, WB), ('wheel_rl', 1, -WB), ('wheel_rr', -1, -WB))}
+    import time; T = time.time(); reset(); b = join(body(), 'hull_raw', False); print('body', time.time() - T); t = join(turret(), 't', False); f = join(front_turret(), 'f', False); d = join(door(), 'd', False); ws = {n: join(wheel(s, z), n, False) for n, s, z in (('wheel_fl', 1, WB), ('wheel_fr', -1, WB), ('wheel_rl', 1, -WB), ('wheel_rr', -1, -WB))}
     print('parts', time.time() - T)
-    out = [finish([t], 'turret', (0, 2.0, -1.9), (b,), dist=.7), finish([f], 'turret_front', (-.86, .9, 3.6), (b,), dist=.5)]
+    out = [finish([d], 'door', (-1.525, .4, .22), (b,), dist=.35), finish([t], 'turret', (0, 2.0, -1.9), (b,), dist=.7), finish([f], 'turret_front', (-.86, .9, 3.6), (b,), dist=.5)]
     for n, o in ws.items(): s = 1 if n[-1] == 'l' else -1; out.append(finish([o], n, (s * WX, R, WB if n[6] == 'f' else -WB), (b,), dist=.35))
     out.insert(0, finish([b], 'hull', others=out, floor=0, dist=.7)); print('ao', time.time() - T); return out
 

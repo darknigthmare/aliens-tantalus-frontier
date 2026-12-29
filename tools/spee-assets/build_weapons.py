@@ -176,6 +176,18 @@ def m240_incinerator():
 
 # --- M314 motion tracker ---------------------------------------------------------------------------------------------------
 def m314_motion_tracker():
+    # Keep this equipment build reproducible on Blender 4.3, whose Boolean solvers predate MANIFOLD.
+    def carve(o, cutters, bev=0, seg=1, lining=None):
+        apply(o); count = len(o.data.materials)
+        for cutter in cutters:
+            apply(cutter); modifier = o.modifiers.new('cut', 'BOOLEAN'); modifier.operation = 'DIFFERENCE'; modifier.object = cutter; modifier.solver = 'EXACT'
+            result = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.remove(modifier)
+            if not result.vertices: raise ValueError('M314 cut removed its entire surface')
+            o.data = result; bpy.data.objects.remove(cutter)
+        while len(o.data.materials) > count: o.data.materials.pop()
+        for polygon in o.data.polygons: polygon.material_index = min(polygon.material_index, count - 1)
+        if bev: bevel(o, bev, seg, 50)
+        return o
     v = View(5.2e-4, 575, 130, -1); z, y = v.z, v.y; B, S, TRG = [], [], []; H = 'hull'; k = v.k
     # Body blocks: upper gearbox, lower motor housing, rear D-handle.
     up = soft(v, [(148, 74, 12), (222, 74, 4), (447, 74, 8), (447, 200, 6), (160, 200, 8), (147, 190, 8)], .082, H, .0070, steps=3)
@@ -243,6 +255,11 @@ def m314_motion_tracker():
     B.append(slab(w, [(300, 412, 3), (402, 412, 3), (402, 484, 3), (300, 484, 3)], .0030, H, -.0386, .0010, 2)); B.append(screw(-.0400, w.y(428), w.z(351), .0048, 'gun', -1))
     for i in range(3): B.append(slab(w, [(300, 487 + i * 8), (400, 487 + i * 8), (400, 491 + i * 8), (300, 491 + i * 8)], .0020, 'dark', -.0396, 0))
     for sx in (-1, 1): B += [screw(sx * .0372, y(192), z(434), .0036, 'gun', sx)]
+    # HCG's top photographs show the donor drill's black rectangular data plate and a recessed centre button.
+    B.append(slab(v, [(482, 64), (620, 62), (620, 68), (482, 71)], .030, 'dark', bev=.0004))
+    for row in range(3):
+        B.append(box('data_plate_legend', (.019, .00025, .0011), 'white', (0, y(62.5) + row * .00035, z(526 + row * 22)), bev=0))
+    B.append(cyl('sensor_button', .0064, .001, 'dark', (0, y(33), z(410)), n=24))
     return finish('m314_motion_tracker', lean=5, groups={'body': (B, (0, 0, 0)), 'monitor': (S, (-.0535, w.y(306), w.z(380))), 'screen': ([scr], (M, c0, w.z(253))), 'trigger': (TRG, (0, y(124), z(530)))}, ao=.04, meta={'grip': (0, round(y(210), 4), round(z(585), 4)), 'screen': (M, round(c0, 4), round(w.z(253), 4), round(W * .815, 4), .068)})
 
 # --- Ithaca Model 37, sawn off ---------------------------------------------------------------------------------------------

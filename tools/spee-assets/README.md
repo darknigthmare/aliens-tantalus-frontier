@@ -48,3 +48,28 @@ npm run test:film-pose --prefix tools/spee-preview
 ```
 
 Le paramètre `export_extras=True` conserve la cavité dans le nœud `glass`. Les huit doigts possèdent chacun deux articulations supplémentaires ; les noms `leg0..7` et `tail0..8` restent compatibles. La pose contenue utilise la même échelle que la forme libre et teste la peau déformée, avec une réserve à l’intérieur du verre. Le meuble support est une adaptation de jeu distincte du canister mesuré. Les sources et limites restent dans le suivi V195, septième passe.
+
+## Éléments iconiques USCM — passe du 29 décembre
+
+Cette passe utilise Blender 4.3.2 et le même outillage externe de compression que la passe Hadley. Les exports ciblés préservent les autres GLB ; ils ne constituent pas une certification générale de fidélité.
+
+```bash
+blender --background --factory-startup --threads 2 --python tools/spee-assets/build_apc.py
+blender --background --factory-startup --threads 2 --python tools/spee-assets/build_dropship.py
+blender --background --factory-startup --threads 2 --python tools/spee-assets/build_loader_sentry.py -- ua571c
+blender --background --factory-startup --threads 2 --python-expr "import sys;sys.path.insert(0,'tools/spee-assets');import build_weapons as b;b.reset();b.m314_motion_tracker()"
+PYTHONPATH=tools/spee-assets blender --background --factory-startup --threads 2 --python-use-system-env --python tools/spee-assets/build_hand_welder.py
+blender --background --factory-startup --threads 2 --python tools/spee-assets/build_xeno.py -- queen runner crusher
+GLTF_TOOLS=/chemin/outillage-gltf node tools/spee-assets/pack.mjs tools/spee-assets/models/m577.glb tools/spee-assets/models/ud4l.glb tools/spee-assets/models/ua571c.glb tools/spee-assets/models/m314_motion_tracker.glb tools/spee-assets/models/uscm_hand_welder.glb tools/spee-assets/models/xeno-queen.glb tools/spee-assets/models/xeno-runner.glb tools/spee-assets/models/xeno-crusher.glb
+npm run test:film-pose --prefix tools/spee-preview
+node tools/spee-preview/audit-ud4l-cargo-clearance.mjs --require-fit
+```
+
+La dernière commande est volontairement stricte : **elle sort actuellement avec le code 2**, car le vrai APC ne tient pas dans la coque/soute actuelle à échelle inchangée. Les tests de l’auditeur vérifient que ce défaut reste détecté ; leur succès ne valide pas le transport. Le rapport donne les enveloppes, les empreintes des trois GLB, les appuis de roues et les contacts triangulaires avec le mobilier. Aucun cockpit ou intérieur n’a été redimensionné pour masquer le défaut. La reprise conjointe coque/plateforme/soute reste ouverte.
+
+Le nouvel outil `uscm_hand_welder.glb` reprend l’enveloppe mesurée de l’accessoire conservé par [Propstore, lot 8 de 2021](https://ukm.propstoreauction.com/lot-details/index/catalog/299/lot/80214/Lot-8-ALIENS-1986-USCM-Hand-Welder). Les sections, détails et matériaux sont reconstruits d’après photographies, sans scan. Les marqueurs `grip_anchor` et `muzzle` sont exportés avec le modèle ; la soudure visible dépend d’un contact accepté par la simulation et d’une consommation de carburant. Le M314 utilise son propre GLB et un écran animé ; la tourelle garde son socle fixe et partage le même repère de bouche entre simulation et rendu. Les cotes produites par nos assets, les amplitudes d’animation et les réglages de gameplay restent distincts des mesures de sources.
+
+Sources détaillées, variantes des douze modèles de créatures et limites : huitième passe dans `docs/spee/SPEE_USCM_V195_MODELES_REFERENCES.md`. Le pilote `tools/spee-preview/verify-iconic-browser.mjs` distingue les touches natives M/T des configurations de terrain et des rendus programmés ; il ne revendique ni campagne terminée, ni cadence GPU mesurée.
+
+
+Les captures de casque sélectionnent désormais le pool de lampes du point de vue transmis, puis restaurent celui de la caméra principale, sans rejouer l’update du monde. Les tests de portée du callback couvrent aussi erreur et capture imbriquée. Le pilote navigateur contrôle les positions des vraies lampes pendant les captures et après restauration. `ICONS_ONLY=feeds` permet de limiter une revue supplémentaire aux flux vidéo, au poste APC et au vaisseau ; le rapport distingue ce périmètre du passage complet M/T/soudeur.
