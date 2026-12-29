@@ -14,26 +14,49 @@ class Brood(X.Xeno):
         return W
 
 def facehugger():
-    step = .075; J = {'body': np.eye(4)}
-    for i in range(8): g = 1 if i % 2 else -1; J[f'leg{i}'] = mat4(np.eye(3), [g * .055, .08, .065 - (i // 2) * .045])
-    for i in range(9): J[f'tail{i}'] = mat4(rx(PI / 2), [0, .06, -.1 - step * (i + 1)])
-    s = Brood('facehugger', J); a = np.arange(40) / 40 * math.tau; R = []; Z = np.linspace(.105, -.135, 40)
-    for z in Z:   # the back of two hands laid together
-        q = (.105 - z) / .24; w = .070 * math.sin(min(1, q * 3 + .12) * PI / 2) * (1 - .42 * ss(.7, 1, q)) * (1 + .10 * math.cos(q * 4 * math.tau * .9)); h = .030 * math.sin(min(1, q * 4 + .1) * PI / 2) * (1 - .35 * ss(.75, 1, q)); sn, cs = np.sin(a), np.cos(a)
-        g = 1 + .22 * np.exp(-(cs / .15) ** 2) * (sn > 0) - .16 * np.exp(-((np.abs(cs) - .33) / .13) ** 2) * (sn > 0) + .06 * np.cos(z * 170) * (sn > 0); R.append(np.stack([cs * w, .080 + sn * h * g, np.full(40, z)], 1))
-    s.rings(R, 'body', 'hug')
-    for i in range(9): z = .085 - i * .024; s.tube([[0, .100, z + .012], [0, .118, z], [0, .114, z - .014]], [.009, .007, .003], 'body', 'hugd', n=8, m=8)
-    for g in (-1, 1):   # breathing sacs, and the tendons that fan to each finger
-        s.ball(np.array([g * .062, .070, -.105]), .036, 'body', 'hug', (.9, .62, 1.35), n=20, m=14)
-        for i in range(4): z = .065 - i * .045; s.tube([[g * .010, .108, z * .55 - .02], [g * .034, .106, z * .8 - .01], [g * .060, .088, z]], [.004, .0075, .009], 'body', 'hug', n=8, m=12)
-    s.tube([[0, .058, .03], [0, .040, .045], [0, .022, .040]], [.016, .012, .008], 'body', 'flesh', n=12, m=12, wob=.1, rib=4)
+    # NECA's licensed Aliens life-size replica: four opposed finger pairs, broad sacs,
+    # palmate tendons and a folded underside. Dimensions remain a project adaptation.
+    step = .075; J = {'body': np.eye(4)}; fingers = []
     for i in range(8):
-        g = 1 if i % 2 else -1; k = i // 2; b = np.array(J[f'leg{i}'][:3, 3]); y = (.72, .22, -.24, -.72)[k]; L = (1.02, 1.12, 1.10, .96)[k]; d = np.array([g * math.cos(y), 0, math.sin(y)]); p = lambda r, h: b + d * r * L + np.array([0, h, 0])
-        s.tube([p(-.008, -.004), p(.030, .026), p(.062, .040), p(.098, .026), p(.132, -.018), p(.150, -.055), p(.153, -.076)], [.0125, .0105, .0125, .0085, .0100, .0065, .0045], f'leg{i}', 'hug', n=11, m=46, wob=.045, rib=11)
-        for r, h, q in ((.061, .042, .0125), (.130, -.016, .0100)): s.ball(p(r, h), q, f'leg{i}', 'hugd', (1, .85, 1), n=12, m=8)
-        s.tube([p(.1515, -.070), p(.151, -.079), p(.146, -.088)], [.0046, .0032, .0006], f'leg{i}', 'hugd', n=7, m=6)
-    n = 120; u = np.linspace(0, 1, n); C = np.stack([np.zeros(n), .076 - .016 * ss(0, .12, u), -.115 - u * (step * 9 + .02)], 1); b = np.arange(16) / 16 * math.tau; R = []
-    for i in range(n): r = (.022 * (1 - u[i]) ** .8 + .0045) * (1 + .11 * math.cos(u[i] * 27 * math.tau)); R.append(C[i] + np.stack([np.cos(b) * r, np.sin(b) * r * (1 + .25 * (np.sin(b) > .8)), np.zeros(16)], 1))
+        g = 1 if i % 2 else -1; k = i // 2; b = np.array([g * .057, .082, .080 - k * .052]); a = (.86, .30, -.25, -.82)[k]; L = (.195, .225, .215, .185)[k]; d = np.array([g * math.cos(a), 0, math.sin(a)])
+        P = [b + d * L * r + [0, h, 0] for r, h in ((-.025, -.003), (.23, .019), (.45, .029), (.68, .010), (.83, -.025), (1, -.063), (1.035, -.067))]
+        side = np.array([-g * math.sin(a), 0, math.cos(a)])
+        for j, bend in ((1, -.002), (3, .005), (5, .014), (6, .026)): P[j] += side * bend
+        J[f'leg{i}'] = mat4(np.eye(3), b); J[f'knuckle{i}'] = mat4(np.eye(3), P[2]); J[f'tip{i}'] = mat4(np.eye(3), P[4]); fingers.append(P)
+    for i, g in enumerate((-1, 1)): J[f'sac{i}'] = mat4(np.eye(3), [g * .078, .074, -.110])
+    for i in range(9): J[f'tail{i}'] = mat4(rx(PI / 2), [0, .06, -.1 - step * (i + 1)])
+    s = Brood('facehugger', J); s.sm = False; a = np.arange(48) / 48 * math.tau; R = []; Z = np.linspace(.112, -.145, 48)
+    for z in Z:   # the back of two hands laid together, with a low central keel
+        q = (.112 - z) / .257; w = np.interp(q, [0, .12, .3, .56, .8, 1], [.013, .055, .071, .068, .046, .022]); h = np.interp(q, [0, .16, .6, 1], [.010, .027, .031, .019]); sn, cs = np.sin(a), np.cos(a)
+        g = 1 + .13 * np.exp(-(cs / .2) ** 2) * (sn > 0) + .022 * np.cos(z * 165) * (sn > 0); R.append(np.stack([cs * w, .080 + sn * h * g, np.full(48, z)], 1))
+    s.rings(R, 'body', 'hug')
+    for i in range(7):
+        z = .065 - i * .027
+        for g in (-1, 1): s.tube([[g * .004, .112, z + .010], [g * .023, .112, z], [g * .044, .101, z - .016]], [.0035, .0045, .002], 'body', 'hug', n=8, m=12)
+    for j, g in enumerate((-1, 1)):   # flattened, lobed respiratory sacs and branching surface veins
+        b = J[f'sac{j}'][:3, 3]; s.ball(b, .046, f'sac{j}', 'hug', (.92, .48, 1.42), n=26, m=18)
+        for off in (-.023, -.008, .012):
+            s.tube([b + [g * x, y, z + off] for x, y, z in ((-.022, .016, .025), (0, .022, .010), (.016, .020, -.008), (.026, .011, -.020))], [.0014, .0020, .0017, .0006], f'sac{j}', 'hugd', n=6, m=16)
+        for i in range(4):
+            z = .080 - i * .052; s.tube([[g * .010, .108, z * .55 - .018], [g * .035, .109, z * .8 - .006], [g * .059, .086, z]], [.004, .0065, .009], 'body', 'hug', n=9, m=16)
+    # The ventral opening is recessed inside concentric fleshy folds, not a projecting snout.
+    s.ball(np.array([0, .052, -.012]), .042, 'body', 'flesh', (1.15, .12, 1.55), n=28, m=12)
+    for j in range(4):
+        w, l = .017 + j * .010, .031 + j * .014
+        s.tube([[math.sin(t) * w, .047 - .002 * math.cos(t) + j * .0018, -.012 + math.cos(t) * l] for t in np.linspace(0, math.tau, 21)], .0032 + j * .00035, 'body', 'flesh', n=8, m=60, close=0, side=(0, 1, 0))
+    s.tube([[0, .045, .032], [0, .037, .014], [.006, .033, -.003], [0, .035, -.012]], [.008, .007, .005, .002], 'body', 'flesh', n=12, m=24)
+    for i, P in enumerate(fingers):
+        u = np.linspace(0, 1, 64); W = s.chain([f'leg{i}', f'knuckle{i}', f'tip{i}'], ss(.28, .40, u) + ss(.59, .73, u))
+        s.tube(P, [.013, .0115, .013, .0090, .0105, .0070, .0060], W, 'hug', n=12, m=64, wob=.025, rib=14, close=.85)
+        for j, k in enumerate((2, 4)):
+            bone = f'knuckle{i}' if j == 0 else f'tip{i}'; s.ball(P[k], (.013, .0106)[j], bone, 'hug', (1, .84, 1), n=14, m=10)
+            # Transverse skin creases make the phalanges legible without dark spherical joints.
+            d = nrm(P[min(k + 1, 6)] - P[k - 1]); side = nrm(np.cross(d, [0, 1, 0])); c = P[k] + [0, .009 if j == 0 else .007, 0]
+            s.tube([c + side * x + d * .0015 * abs(x) / .008 for x in (-.008, 0, .008)], [.001, .0014, .001], bone, 'hugd', n=6, m=10)
+        s.ball(P[-1], .0062, f'tip{i}', 'hug', (1, .78, 1), n=14, m=10)
+    n = 176; u = np.linspace(0, 1, n); C = np.stack([np.zeros(n), .076 - .016 * ss(0, .12, u), -.115 - u * (step * 9 + .02)], 1); b = np.arange(20) / 20 * math.tau; R = []
+    for i in range(n):
+        r = (.023 * (1 - u[i]) ** .9 + .0022) * (1 + .10 * math.cos(u[i] * 34 * math.tau)); R.append(C[i] + np.stack([np.cos(b) * r, np.sin(b) * r * (1 + .14 * (np.sin(b) > .8)), np.zeros(20)], 1))
     s.rings(R, s.chain(['body'] + [f'tail{i}' for i in range(9)], u * 9.2), 'hug'); return s
 
 def chestburster():

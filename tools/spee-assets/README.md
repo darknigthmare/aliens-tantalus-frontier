@@ -34,3 +34,17 @@ GLTF_TOOLS=/chemin/outillage-gltf node tools/spee-assets/pack.mjs tools/spee-ass
 Les normales de la référence sont copiées avant compression. Le filtre Meshopt habituel les requantifie légèrement ; leur identité binaire après compression n'est pas garantie. Les boucles hydrauliques suivent encore la cuisse comme des pièces rigides : une marche de grande amplitude demanderait des flexibles déformables. Ces contrôles préservent l'asset existant ; ils ne certifient pas une géométrie canonique 1:1.
 
 La Terre : `python3 -I build_earth.py <sources> earth ../../src/spee/game/earth-data.mjs`. Sources (NASA GIBS, Natural Earth, Terrarium) et licences : `docs/spee/SPEE_USCM_V223_TERRE.md`.
+
+## Facehugger et tube de stase — passe Hadley du 29 décembre
+
+Ces deux GLB peuvent être régénérés avec Blender 4.3.2. L’outillage externe utilisé pour la compression était glTF Transform 4.5.1 et meshoptimizer 1.3.0 ; aucun paquet n’est ajouté au runtime. Depuis la racine du dépôt :
+
+```bash
+PYTHONPATH=tools/spee-assets blender --background --factory-startup --threads 4 --python-use-system-env --python tools/spee-assets/build_brood.py -- facehugger
+blender --background --factory-startup --python-expr "import sys;sys.path.insert(0,'tools/spee-assets');sys.argv=['build_interiors.py'];import build_interiors as b;b.reset();o=b.medlab_tank();b.export(o,'medlab_tank',export_extras=True)"
+GLTF_TOOLS=/chemin/outillage-gltf node tools/spee-assets/pack.mjs tools/spee-assets/models/xeno-facehugger.glb tools/spee-assets/models/medlab_tank.glb
+node --test scripts/verify-spee-xenos-v197.mjs scripts/verify-spee-hadley-v198.mjs
+npm run test:film-pose --prefix tools/spee-preview
+```
+
+Le paramètre `export_extras=True` conserve la cavité dans le nœud `glass`. Les huit doigts possèdent chacun deux articulations supplémentaires ; les noms `leg0..7` et `tail0..8` restent compatibles. La pose contenue utilise la même échelle que la forme libre et teste la peau déformée, avec une réserve à l’intérieur du verre. Le meuble support est une adaptation de jeu distincte du canister mesuré. Les sources et limites restent dans le suivi V195, septième passe.

@@ -1,16 +1,41 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
 import {createFieldOperation} from '../src/spee/game/field-sim.mjs';import {createAutopilot} from '../src/spee/game/autopilot.mjs';import {placeDevices,deviceBoxes} from '../src/spee/game/devices.mjs';import {doorSeamProgress} from '../src/spee/rendering/devices-view.mjs';
-import {MISSIONS} from '../src/spee/game/catalog.mjs';import {createMissionSite,createNav,createHubSite} from '../src/spee/game/site.mjs';
+import {MISSIONS} from '../src/spee/game/catalog.mjs';import {createMissionSite,createNav,createHubSite,clearLine} from '../src/spee/game/site.mjs';import {moveBody} from '../src/spee/core/collision.mjs';
 const root=new URL('../',import.meta.url),mission=MISSIONS.find(m=>m.id==='homage-hadley'),site=createMissionSite(mission,2179);
 test('V198 Hadley\'s Hope is an authored place of record, outside the main campaign',()=>{
  assert.equal(mission.homageSite,true);assert.ok(!MISSIONS.some(m=>m.kind==='main'&&m.worldId==='lv-426'));
  assert.deepEqual(site.points.map(p=>p.room),['ops','ops','medlab','nest']);
- const other=createMissionSite(mission,77);assert.deepEqual(other.rooms.map(r=>[r.id,r.gx,r.gz]),site.rooms.map(r=>[r.id,r.gx,r.gz]));
+ const other=createMissionSite(mission,77);assert.deepEqual(other.rooms.map(r=>[r.id,r.gx,r.gz]),site.rooms.map(r=>[r.id,r.gx,r.gz]));assert.deepEqual(other.specimens,site.specimens);
 });
 test('V198 every room is reached on foot, and the way back to the ship too',()=>{
  const nav=createNav(site),f=nav.field(site.spawn.x,site.spawn.z);for(const p of [...site.points,...site.spots,...site.passages,site.exit])assert.ok(f[nav.snap(p.x,p.z)]>=0,JSON.stringify(p));
  // Two loops: closing either wing still leaves a route to the nest.
  for(const shut of ['ce','cw','cn']){const r=site.rooms.find(q=>q.id===shut),s={...site,boxes:[...site.boxes,{id:'x',min:[r.x-5,0,r.z-5],max:[r.x+5,3,r.z+5],mat:'wall'}]},n=createNav(s),g=n.field(s.spawn.x,s.spawn.z),p=site.points[3];assert.ok(g[n.snap(p.x,p.z)]>=0,shut);}
+});
+test('Hadley medlab has two staged specimen stations, each beside the visible viewing aisle',()=>{
+ const specimens=site.specimens,tanks=site.props.filter(p=>p.room==='medlab'&&p.kind==='tank'),nav=createNav(site),f=nav.field(site.spawn.x,site.spawn.z);
+ const bytes=readFileSync(new URL('tools/spee-assets/models/medlab_tank.glb',root)),gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12))),cavity=gltf.nodes.find(n=>n.name==='glass')?.extras?.cavity;assert.ok(cavity,'the actual glass model declares its cavity');
+ assert.equal(specimens.length,2);assert.equal(tanks.length,2);assert.equal(new Set(specimens.map(s=>s.id)).size,2);
+ assert.equal(site.props.filter(p=>p.room==='medlab'&&p.kind==='medbed').length,2);
+ for(const s of specimens){const p=tanks.find(p=>p.id===s.propId),body=site.boxes.find(b=>b.id===s.colliderId),a=s.approach;
+  assert.ok(p&&body,s.id);assert.equal(p.specimenId,s.id);assert.equal(p.room,s.room);assert.deepEqual([p.x,p.z,p.yaw],[s.x,s.z,s.yaw]);
+  assert.deepEqual([s.scan.x-p.x,s.scan.y-p.y,s.scan.z-p.z],cavity.origin);assert.ok(s.scan.y-p.y>cavity.safeMinY&&s.scan.y-p.y<cavity.safeMaxY,s.id+' targets the actual glass cavity');assert.ok(s.scan.y<body.max[1]);
+  assert.ok(nav.free(nav.cell(a.x,a.z)),s.id+' approach is free without snapping');assert.ok(f[nav.cell(a.x,a.z)]>=0,s.id+' approach is connected');
+  const dx=s.scan.x-a.x,dz=s.scan.z-a.z;assert.ok(Math.hypot(dx,dz)<=s.scan.range);assert.ok((Math.sin(a.yaw)*dx+Math.cos(a.yaw)*dz)/Math.hypot(dx,dz)>.99);
+  const view={...site,boxes:site.boxes.filter(b=>b.id!==s.colliderId)};assert.ok(clearLine(view,a,s.scan,{y0:1.6,y1:s.scan.y}),s.id+' has an unobstructed view through its own glass');
+  assert.equal(clearLine(view,{x:26,z:s.z},s.scan,{y0:1.6,y1:s.scan.y}),false,'the room wall still occludes the specimen');
+ }
+ assert.deepEqual([site.points[2].x,site.points[2].z],[specimens[0].approach.x,specimens[0].approach.z]);
+});
+test('a human body can cross both medlab thresholds, visit each tube, and return around the furniture',()=>{
+ // Open thresholds isolate physical furniture clearance from door interaction, covered by the field simulation tests below.
+ const route=[{x:20,z:54},{x:20,z:56},{x:18.1,z:56.5},...site.specimens.map(s=>s.approach),{x:19.5,z:62.6},{x:20,z:64},{x:20,z:66}],obstacles=site.boxes;
+ let p=[route[0].x,0,route[0].z];
+ for(const q of [...route.slice(1),...route.slice(0,-1).reverse()]){const n=Math.ceil(Math.hypot(q.x-p[0],q.z-p[2])/.1),dx=(q.x-p[0])/n,dz=(q.z-p[2])/n;
+  for(let i=0;i<n;i++)p=moveBody(p,[dx,0,dz],obstacles,{radius:.32,height:1.8}).position;
+  assert.ok(Math.hypot(p[0]-q.x,p[2]-q.z)<1e-6,JSON.stringify(q));
+ }
+ const s=site.specimens[0],blocked=moveBody([s.approach.x,0,s.approach.z],[-5,0,0],obstacles,{radius:.32,height:1.8});assert.equal(blocked.blocked[0],true);assert.ok(blocked.position[0]>s.x,'the visible tube stand remains solid');
 });
 test('V198 passages keep a 2.3 m floor and the street models have their files',()=>{
  for(const p of site.passages){const inside=(x,z)=>site.boxes.some(b=>x>b.min[0]&&x<b.max[0]&&z>b.min[2]&&z<b.max[2]&&b.min[1]<1.6);const at=o=>p.axis==='z'?[p.x+o,p.z]:[p.x,p.z+o];assert.ok(!inside(...at(1.1))&&!inside(...at(-1.1)));assert.ok(inside(...at(1.4))&&inside(...at(-1.4)));}

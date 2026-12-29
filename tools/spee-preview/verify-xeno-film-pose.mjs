@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot} from '../../src/spee/rendering/figures.mjs';
+import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,loadXenos,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot,buildFacehugger,animateFacehugger} from '../../src/spee/rendering/figures.mjs';
 
 initFigures(T);
 // Kinematic fixture: use the shipped GLB's rest joints, without a renderer or a material substitute.
@@ -46,8 +46,58 @@ test('Runner retains its raised heel and quadrupedal run',()=>{
 
 // Machine meshes are the shipped GLBs. Human tests use their shipped rest rig without meshes or face maps.
 const fallbackM41a=buildWeapon('m41a_pulse_rifle');
+const fallbackFacehugger=buildFacehugger(0);
 const machineLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const modelDoc=id=>{const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));};
+await loadXenos(T,{urls:{facehugger:'facehugger'},parse:async()=>{
+ const b=readFileSync(new URL('../spee-assets/models/xeno-facehugger.glb',import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+}});
+function huggerEnvelope(h){
+ h.root.updateMatrixWorld(true);const p=new T.Vector3(),box=new T.Box3();let radius=0,vertices=0;
+ h.root.traverse(m=>{if(!m.isMesh)return;m.skeleton?.update();for(let i=0;i<m.geometry.attributes.position.count;i++){m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld);assert.ok(p.toArray().every(Number.isFinite),'finite deformed skin');box.expandByPoint(p);radius=Math.max(radius,Math.hypot(p.x,p.z));vertices++;}});
+ return {box,radius,vertices};
+}
+test('facehugger shipped skin has eight articulated three-phalange digits, two respiratory sacs and a full tapering tail',()=>{
+ const h=buildFacehugger(0),doc=modelDoc('xeno-facehugger'),bones=JSON.parse(doc.nodes.find(n=>n.extras?.rig).extras.rig).bones;
+ assert.equal(h.legs.length,8);assert.equal(h.knuckles.length,8);assert.equal(h.tips.length,8);assert.equal(h.sacs.length,2);assert.equal(h.tail.length,9);
+ assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'),'shipped compression');assert.ok(doc.materials.some(m=>m.name.endsWith('~')),'shipped distant skin');
+ const used=new Set();let vertices=0,maxRestError=0;h.root.updateMatrixWorld(true);
+ h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const g=m.geometry,p=new T.Vector3(),rest=new T.Vector3();vertices+=g.attributes.position.count;
+  for(let i=0;i<g.attributes.position.count;i++){let sum=0;for(let j=0;j<4;j++){const w=g.attributes.skinWeight.getComponent(i,j);sum+=w;if(w>.01)used.add(m.skeleton.bones[g.attributes.skinIndex.getComponent(i,j)].name);}assert.ok(Math.abs(sum-1)<.008,'normalized skin influences');rest.fromBufferAttribute(g.attributes.position,i);m.getVertexPosition(i,p);maxRestError=Math.max(maxRestError,p.distanceTo(rest));}
+ });
+ assert.ok(vertices>16000,'actual sculpted skin, no fallback');assert.ok(maxRestError<.00003,`reparented phalanges preserve bind pose: ${maxRestError}`);
+ for(let i=0;i<8;i++){assert.equal(h.knuckles[i].parent,h.legs[i]);assert.equal(h.tips[i].parent,h.knuckles[i]);for(const n of ['leg','knuckle','tip'])assert.ok(used.has(n+i),`${n+i} influences the actual skin`);}
+ for(const n of ['body','sac0','sac1',...Array.from({length:9},(_,i)=>'tail'+i)])assert.ok(used.has(n),n);
+ assert.ok(bones.leg0[12]<0&&bones.leg1[12]>0,'opposed finger pairs');assert.ok(bones.tail8[14]<-.7,'full-length tail retained');
+ const e=huggerEnvelope(h);assert.ok(e.box.max.x-e.box.min.x>.54,'long finger silhouette');assert.ok(e.box.max.z-e.box.min.z>1,'full palm and tail silhouette');
+});
+test('facehugger contained pose keeps every shipped skin vertex inside the film tube while only sacs breathe',()=>{
+ const h=buildFacehugger(13);const phase=h.phase,rootScale=h.root.scale.toArray();let frozen=null,sacScale=null,breathing=false;
+ // Propstore film tube: overall 33 x 33 x 86.5 cm. Cabinet integration reserves this inner cylinder.
+ // Root is at y=1.324 m, glass cavity is y=1.082..1.566 m, safe radius 0.128 m.
+ for(const dt of [0,.5,.5,.5,.5,.5,.5,10,60,3600]){
+  animateFacehugger(h,dt,{contained:true,speed:6,attack:1,dead:true});const e=huggerEnvelope(h);
+  assert.ok(e.radius<.128,`skin crossed safe cylinder: ${e.radius}`);assert.ok(e.box.min.y>=-.242&&e.box.max.y<=.242,`skin crossed cap: ${e.box.min.y}..${e.box.max.y}`);
+  const pose=[...h.legs,...h.knuckles,...h.tips,...h.tail].map(j=>[...j.position.toArray(),...j.quaternion.toArray()]);if(frozen)assert.deepEqual(pose,frozen,'contained digits and coiled tail cannot scamper or drift');else frozen=pose;
+  if(sacScale&&h.sacs[0].scale.y!==sacScale)breathing=true;sacScale=h.sacs[0].scale.y;
+  assert.equal(h.phase,phase);assert.deepEqual(h.root.scale.toArray(),rootScale,'containment does not shrink the specimen');
+ }
+ assert.ok(breathing,'sacs breathe in the fixed specimen pose');
+});
+test('facehugger free locomotion, attack, death and return from containment keep the real skin finite',()=>{
+ const h=buildFacehugger(2);let moving=false,previous=null;
+ for(const speed of [0,2,6])for(let frame=0;frame<60;frame++){
+  animateFacehugger(h,1/60,{speed});if(previous&&speed&&h.legs[0].rotation.y!==previous)moving=true;previous=h.legs[0].rotation.y;
+  if(frame%20===0){const e=huggerEnvelope(h);assert.ok(e.box.max.z-e.box.min.z>.80,'free tail remains extended');assert.ok(e.box.max.x-e.box.min.x>.45,'free fingers remain spread');}
+ }
+ assert.ok(moving,'locomotion drives the digits');animateFacehugger(h,1/60,{attack:1});assert.equal(h.body.position.y,.7);assert.equal(h.body.rotation.x,-.7);huggerEnvelope(h);
+ for(let i=0;i<240;i++)animateFacehugger(h,1/60,{dead:true});assert.ok(Math.abs(h.body.rotation.z-Math.PI)<1e-9);assert.equal(h.body.position.y,.12);
+ const deadTail=h.tail.map(j=>[...j.position.toArray(),...j.quaternion.toArray()]);animateFacehugger(h,1,{dead:true});assert.deepEqual(h.tail.map(j=>[...j.position.toArray(),...j.quaternion.toArray()]),deadTail,'dead tail stays still');huggerEnvelope(h);
+ animateFacehugger(h,1/60,{contained:true});animateFacehugger(h,1/60,{speed:2});assert.equal(h.body.position.z,0);assert.ok(h.body.rotation.x===0);assert.ok(h.knuckles[0].rotation.z===0);assert.ok(huggerEnvelope(h).box.min.z<-.6,'released specimen uncurls its full tail');
+});
+test('facehugger built-in fallback remains contained when the GLB is unavailable',()=>{
+ animateFacehugger(fallbackFacehugger,1,{contained:true});const e=huggerEnvelope(fallbackFacehugger);assert.ok(e.vertices>0);assert.ok(e.radius<.128,`fallback radius: ${e.radius}`);assert.ok(e.box.min.y>=-.242&&e.box.max.y<=.242,`fallback caps: ${e.box.min.y}..${e.box.max.y}`);
+});
 await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m240_incinerator','m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});

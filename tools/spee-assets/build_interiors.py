@@ -87,18 +87,70 @@ def ops_console():
     k = Wall((0, 1.505, -.25), (1, 0, 0), (0, 0, -1), P); k.slats(0, 0, .8, .18, 7, 'dark', 0, .012); r = Wall((0, .1, -.38), (-1, 0, 0), (0, 1, 0), P); r.box(0, .66, .84, 1.16, 0, .012, 'hull', .006); r.slats(0, .9, .6, .4, 9, 'dark', .012, .012); rod(P, 'rubber', .02, (.3, .3, -.38), (.3, .3, -.4), (.3, .05, -.4)); return [finish(P, 'ops_console', floor=0, dist=.3)]
 
 def medlab_tank():
-    """Specimen tube of the med lab, empty: ribbed collar, clear tube between tie rods, machined head with cut-outs, open yoke below. The cabinet it stands on makes it as tall as the game prop."""
-    P = []; G = []; y = .92; bx(P, 1.06, .8, .9, 'hull', 0, .48, 0, .02); bx(P, 1.0, .08, .84, 'dark', 0, .04, 0, 0); bx(P, 1.1, .05, 1.0, 'white', 0, y - .025, .02, .012)
-    f = FR((0, .1, .45), P); [f.box(x, .4, .46, .66, 0, .02, 'white', .008, .015) for x in (-.255, .255)]; [f.box(s * .06, .5, .02, .16, .02, .045, 'steel', .005) for s in (-1, 1)]; f.box(.3, .62, .2, .1, .02, .026, 'dark', 0)
-    for s in (-1, 1): bx(P, .04, .4, .42, 'hull', s * .21, y + .2, 0, .008); bx(P, .1, .03, .46, 'hull', s * .23, y + .015, 0, .005); P.append(beam3((s * .19, y + .05, .12), (-s * .05, y + .34, .12), .045, .03, 'steel', .005)); P.append(cyl('b', .028, .5, 'steel', (0, y + .12 + .1 * (s > 0), 0), axis='x', n=12))
-    bx(P, .46, .05, .44, 'hull', 0, y + .39, 0, .008); P.append(cyl('m', .07, .16, 'dark', (0, y + .28, 0), n=16)); P.append(cyl('m', .045, .1, 'steel', (.09, y + .2, .1), axis='z', n=14)); Y = y + .415
-    P.append(lathe('co', [(.2, Y), (.225, Y), (.225, Y + .13), (.235, Y + .135), (.235, Y + .16), (.2, Y + .16)], 'hull2', n=40)); [P.append(lathe('cr', [(.222, Y + a), (.231, Y + a + .004), (.231, Y + a + .012), (.222, Y + a + .016)], 'dark', n=40)) for a in (.03, .06, .09)]; P.append(cyl('ba', .195, .012, 'lamp', (0, Y + .165, 0), n=36))
-    t0, t1 = Y + .16, 2.13; G.append(lathe('gl', [(.205, t0), (.212, t0), (.212, t1), (.205, t1)], 'glass', n=40)); G[-1].data.shade_smooth()
-    P.append(lathe('tr', [(.19, t1 - .03), (.236, t1 - .03), (.236, t1), (.21, t1 + .005), (.21, t1 + .03), (.225, t1 + .035), (.225, t1 + .2), (.2, t1 + .23), (.1, t1 + .235)], 'hull2', n=40)); P.append(cyl('ti', .15, .03, 'dark', (0, t1 - .035, 0), n=24))
-    for i in range(4):
-        a = i * math.pi / 2 + .4; d = Vector((math.sin(a), 0, math.cos(a))); f = Wall(d * .222 + Vector((0, t1 + .115, 0)), (math.cos(a), 0, -math.sin(a)), (0, 1, 0), P); f.ring(oct_(0, -.05, .17, .1, .02), .015, -.02, .012, 'steel'); f.box(0, 0, .13, .07, -.02, .004, 'dark', 0); P.append(cyl('st', .012, t1 - t0 + .06, 'steel', d.copy().cross(Vector((0, 1, 0))) * .245 + Vector((0, (t0 + t1) / 2, 0)), n=8))
-    rod(P, 'rubber', .02, (.05, t1 + .22, -.05), (.05, t1 + .25, -.16), (.05, t1 + .1, -.3), (.05, 1.2, -.36), (.05, .92, -.36)); rod(P, 'steel', .035, (-.1, t1 + .21, -.06), (-.1, t1 + .24, -.2), (-.1, 1.7, -.33), (-.1, .92, -.33), n=10)
-    b = join(P, 'r', False); return [finish([b], 'body', floor=0, dist=.35), finish(G, 'glass', dist=.05, rays=8, strength=0)]
+    """Aliens film stasis canister: Propstore London 2024 lot 14, 33 x 33 x 86.5 cm.
+    The .92 m cabinet is a project floor adapter, separate from the removable canister.
+    Glass 1.067..1.581, inner radius .137; safe specimen cylinder 1.082..1.566, origin (0, 1.324, 0).
+    """
+    # Primary source: propstore.com/product/aliens-1986/lot-14-facehugger-stasis-tube/
+    # Three side rods, straight foot, open head, hose socket and two toggles follow the auction photographs.
+    P = []; B = []; H = []; R = []; G = []; y = .92
+    bx(P, 1.06, .8, .9, 'hull', 0, .48, 0, .02); bx(P, 1.0, .08, .84, 'dark', 0, .04, 0, 0); bx(P, 1.1, .05, 1.0, 'white', 0, y - .025, .02, .012)
+    f = FR((0, .1, .45), P)
+    for x in (-.255, .255): f.box(x, .4, .46, .66, 0, .02, 'white', .008, .015)
+    for s in (-1, 1): f.box(s * .06, .5, .02, .16, .02, .045, 'steel', .005)
+    f.box(.3, .62, .2, .1, .02, .026, 'dark', 0)
+    # The canister has a continuous cylindrical foot, not an open stand under its glass.
+    B.append(lathe('foot', [(.22, y), (.242, y), (.248, y + .018), (.248, 1.055), (.251, 1.06), (.251, 1.17), (.264, 1.176), (.264, 1.224), (.235, 1.224), (.235, 1.19)], 'steel', n=64))
+    B.append(lathe('foot_seam', [(.248, 1.049), (.251, 1.05), (.251, 1.055), (.248, 1.058)], 'dark', n=64))
+    B.append(cyl('floor', .235, .016, 'steel', (0, 1.194, 0), n=64))
+    L = [cyl('uplight', .207, .008, 'lamp', (0, 1.208, 0), n=64)]
+    # One open shell avoids doubled transparent walls and opaque disk caps across the specimen.
+    n = 64; t0, t1, r = 1.21, 2.22, .244
+    V = [(r * math.cos(i * math.tau / n), t, r * math.sin(i * math.tau / n)) for t in (t0, t1) for i in range(n)]
+    G.append(mesh('glass_wall', V, [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], 'glass', True))
+    H.append(lathe('head_collar', [(.235, 2.20), (.266, 2.20), (.266, 2.264), (.252, 2.27), (.235, 2.27)], 'steel', n=64))
+    H.append(lathe('head_rim', [(.235, 2.596), (.252, 2.596), (.252, 2.62), (.235, 2.62)], 'steel', n=64))
+    # Four curved posts leave genuine through-openings around the trapezoid control plate.
+    for j in range(4):
+        V = []; levels = [(2.268, .39), (2.284, .49), (2.58, .49), (2.598, .39)]
+        for yy, gap in levels:
+            for rr in (.235, .252):
+                for i in range(7):
+                    a = j * math.pi / 2 + gap + (math.pi / 2 - gap * 2) * i / 6
+                    V.append((rr * math.sin(a), yy, rr * math.cos(a)))
+        F = []
+        for k in range(3):
+            for i in range(6):
+                q = k * 14 + i; F += [(q, q + 1, q + 15, q + 14), (q + 7, q + 21, q + 22, q + 8)]
+            for i in (0, 6): q = k * 14 + i; F.append((q, q + 14, q + 21, q + 7))
+        for k in (0, 3):
+            for i in range(6): q = k * 14 + i; F.append((q, q + 7, q + 8, q + 1))
+        H.append(mesh('head_post', V, F, 'steel', True))
+    f = FR((0, 0, .215), H)
+    plate = [(-.1, 2.286), (.1, 2.286), (.062, 2.588), (-.062, 2.588)]
+    f.poly(plate, -.006, .018, 'steel', .003); f.ring(inset(plate, .009), .004, .018, .021, 'dark'); f.poly(inset(plate, .017), .018, .022, 'hull2', .001)
+    for rad, dep, z, slot in ((.049, .008, .244, 'steel'), (.038, .012, .253, 'dark'), (.031, .016, .264, 'steel'), (.022, .004, .276, 'dark'), (.014, .004, .279, 'steel')):
+        H.append(cyl('valve', rad, dep, slot, (0, 2.51, z), axis='z', n=24))
+    for s in (-1, 1):
+        H.append(cyl('toggle', .012, .022, 'steel', (s * .032, 2.339, .252), axis='z', n=12))
+        rod(H, 'steel', .005, (s * .032, 2.34, .264), (s * .045, 2.365, .277), n=8)
+    bx(H, .057, .008, .027, 'steel', 0, 2.623, 0, .002)
+    # Two lateral rods and a rear rod clamp the head to the foot; front glass stays legible.
+    for x, z in ((-.26, 0), (.26, 0), (0, -.26)):
+        R.append(cyl('tie_rod', .009, 1.16, 'steel', (x, 1.735, z), n=12))
+        for yy in (1.183, 2.27):
+            bx(R, .04, .016, .04, 'steel', x, yy, z, .002)
+            R.append(cyl('tie_nut', .017, .024, 'steel', (x, yy + (.02 if yy > 2 else -.02), z), n=6))
+    parts = [finish(P, 'cabinet_adapter', floor=0, dist=.35), finish(B, 'canister_base', dist=.1), finish(H, 'canister_head', dist=.08), finish(R, 'tie_rods', dist=.03), finish(L, 'internal_light', dist=.01, strength=0), finish(G, 'glass', dist=.01, strength=0)]
+    # Calibrate the three measured zones independently; the floor cabinet is never part of the film prop.
+    for o in parts[1:]:
+        for v in o.data.vertices:
+            x, yy, z = v.co; yy = .92 + (yy - .92) * .147 / .29 if yy <= 1.21 else 1.067 + (yy - 1.21) * .514 / 1.01 if yy <= 2.22 else 1.581 + (yy - 2.22) * .204 / .407
+            v.co = (x * .143 / .244, yy, z * .143 / .244)
+    parts[-1]['cavity'] = {'origin': [0, 1.324, 0], 'radius': .137, 'minY': 1.067, 'maxY': 1.581, 'safeRadius': .128, 'safeMinY': 1.082, 'safeMaxY': 1.566}
+    parts[0]['adaptation'] = 'Project floor cabinet, 0.92 m tabletop; separate from measured film canister'
+    parts[1]['reference'] = 'Propstore London 2024 lot 14: canister 0.33 x 0.33 x 0.865 m'
+    return parts
 
 def medlab_table():
     """Operating table of the drawing: deep pedestal, sliding deck in three pads, control block at the foot; the examination lamp is its own part."""

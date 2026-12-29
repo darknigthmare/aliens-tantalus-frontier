@@ -344,3 +344,44 @@ test('M240 narrow stream reaches a nearby torso proxy even when its centre lies 
  for(const kind of ['merc','queen']){const op=flameRange({kind}),e=op.enemies[0],height=kind==='queen'?4.4:1.8;Object.assign(e,{x:0,y:0,z:2,mid:height*.55});const shot=flameShot(op);
   assert.ok(Math.abs(Math.atan2(e.mid-shot.from[1],e.z))>shot.halfAngle);assert.ok(e.hp<1000,kind);assert.equal(shot.hit,true,kind);}
 });
+
+
+// Physical tube records replace the old room-centre medlab trigger.
+const hadleyMedlab=()=>{const mission=missionById('homage-hadley'),first=createFieldOperation({mission,seed:2179}),cp=first.checkpoint();cp.objective=2;const op=createFieldOperation({mission,resume:cp});for(const e of op.enemies)e.hp=0;return op;};
+const lookAtSpecimen=(op,q)=>{Object.assign(op.player,{...q.approach,y:0,pitch:Math.atan2(q.scan.y-1.5,Math.hypot(q.scan.x-q.approach.x,q.scan.z-q.approach.z))});};
+const recordSpecimen=(op,q)=>{lookAtSpecimen(op,q);for(let i=0;i<54;i++)op.step(.05,{use:true,yaw:op.player.yaw,pitch:op.player.pitch});};
+test('Hadley medlab records each real tube and keeps partial progress across a checkpoint',()=>{
+ const op=hadleyMedlab(),[a,b]=op.specimens;assert.equal(op.specimens.length,2);assert.deepEqual(op.target,a.approach);assert.deepEqual(op.scanTarget,a.scan);
+ recordSpecimen(op,a);assert.equal(op.objectiveIndex,2);assert.equal(a.recorded,true);assert.equal(b.recorded,false);assert.deepEqual(op.checkpoint().specimens,[a.id]);assert.deepEqual(op.target,b.approach);
+ const cp=JSON.parse(JSON.stringify(op.checkpoint())),again=createFieldOperation({mission:op.mission,resume:cp});for(const e of again.enemies)e.hp=0;assert.equal(again.specimens[0].recorded,true);assert.deepEqual(again.target,b.approach);
+ recordSpecimen(again,again.specimens[1]);assert.equal(again.objectiveIndex,3);assert.deepEqual(again.checkpoint().specimens,[a.id,b.id]);
+ const count=again.drain().filter(e=>e.type==='specimen');assert.equal(count.length,1);assert.equal(count[0].recorded,2);
+});
+test('Hadley medlab requires front glass, range, aim, clear sight and free hands',()=>{
+ for(const kind of ['yaw','pitch','range','back','wall','reload','fire','grenade','vehicle','carry','loader']){
+  const base=hadleyMedlab(),op=kind==='vehicle'?createFieldOperation({mission:{...base.mission,vehicle:true},resume:base.checkpoint()}):base,q=op.specimens[0];for(const e of op.enemies)e.hp=0;lookAtSpecimen(op,q);const input={use:true};
+  if(kind==='yaw')op.player.yaw+=Math.PI;
+  if(kind==='pitch')op.player.pitch=1.2;
+  if(kind==='range')op.player.x+=3;
+  if(kind==='back'){op.player.x=q.x-1.6;op.player.yaw=Math.PI/2;}
+  if(kind==='wall')op.site.boxes.push({id:'inspection-occluder',min:[q.x+.7,0,q.z-.5],max:[q.x+.8,3,q.z+.5]});
+  if(['reload','fire','grenade'].includes(kind))input[kind]=true;
+  if(['vehicle','carry','loader'].includes(kind))op.player[kind]=true;
+  for(let i=0;i<54;i++)op.step(.05,{...input,yaw:op.player.yaw,pitch:op.player.pitch});
+  assert.equal(q.recorded,false,kind);assert.equal(op.objectiveIndex,2,kind);
+ }
+ const op=hadleyMedlab(),q=op.specimens[0];lookAtSpecimen(op,q);for(let i=0;i<30;i++)op.step(.05,{use:true});assert.ok(op.player.use>1);
+ op.step(.05,{use:true,yaw:0});assert.equal(op.player.use,0);assert.equal(q.recorded,false);
+});
+test('Hadley medlab rejects corrupt records and migrates older completed medlab saves',()=>{
+ const op=hadleyMedlab(),cp=op.checkpoint(),[a,b]=op.specimens;
+ for(const specimens of [[a.id,a.id],[a.id,b.id],['unknown'],null,{},[42]])assert.throws(()=>createFieldOperation({mission:op.mission,resume:{...cp,specimens}}),/specimens/);
+ assert.throws(()=>createFieldOperation({mission:op.mission,resume:{...cp,objective:3,specimens:[a.id]}}),/specimens/);
+ const legacy={...cp,objective:3};delete legacy.specimens;assert.deepEqual(createFieldOperation({mission:op.mission,resume:legacy}).checkpoint().specimens,[a.id,b.id]);
+ const legacyActive={...cp};delete legacyActive.specimens;assert.deepEqual(createFieldOperation({mission:op.mission,resume:legacyActive}).checkpoint().specimens,[]);
+});
+test('Hadley squad task cannot skip unexamined specimens',()=>{
+ const op=hadleyMedlab(),cp=op.checkpoint(),again=createFieldOperation({mission:op.mission,resume:cp,squad:['lindholm']});for(const e of again.enemies)e.hp=0;
+ lookAtSpecimen(again,again.specimens[0]);Object.assign(again.mates[0],again.target);again.command('task');for(let i=0;i<200;i++)again.step(.05,{});
+ assert.equal(again.objectiveIndex,2);assert.deepEqual(again.checkpoint().specimens,[]);
+});

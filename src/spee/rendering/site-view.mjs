@@ -4,7 +4,7 @@ import {BODIES} from './structures.mjs';
 import {buildTrees,buildGrass} from './flora.mjs';
 import {propSize,rng,CELL} from '../game/site.mjs';
 import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehugger,animateFacehugger,buildWeapon} from './figures.mjs';
-import {machineReady,buildMany,buildMachine} from './machine-models.mjs';
+import {machineReady,buildMany,buildMachine,machineParts} from './machine-models.mjs';
 import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
 import {opticalDepth,SCATTER} from './atmosphere.mjs';
 
@@ -100,7 +100,7 @@ function buildProp(T,p,ctx){
   case'counter':B(w,h,d,wh,0,h/2,0);B(w+.06,.05,d+.06,st,0,h,0);B(.5,.55,.42,dk,-.6,h+.3,-.1);for(let i=0;i<4;i++)C(.05,.05,.14,i%2?red:wh,.2+i*.16,h+.1,-.1);break;
   case'pipes':for(let i=0;i<5;i++)C(.07+i%2*.05,.07+i%2*.05,h,i===2?red:st,-w/2+.2+i*.3,h/2,-.08);for(const y of [.6,1.5,2.3])B(w,.08,.34,dk,0,y,-.05);C(.17,.17,.05,red,-.1,1.2,.2,Math.PI/2);break;
   case'breaker':B(w,h,d*.7,dk,0,h/2,0);B(w*.84,h*.7,.03,st,0,h*.55,d*.36);for(let i=0;i<8;i++)B(.06,.1,.05,i%3?yl:red,-.3+i%4*.2,1.05+(i>3?.35:0),d*.4);B(.5,.1,.01,mat('okl',0x021007,{emissive:0x4dff9a,glow:1.4}),0,1.62,d*.38);break;
-  case'tank':C(.5,.55,.35,dk,0,.17,0);C(.45,.45,1.6,mat('glass',0x9fd8c6,{rough:.05,metal:.1,opacity:.28}),0,1.15,0);C(.38,.38,1.5,mat('fluid',0x4f9a78,{rough:.2,opacity:.42,emissive:0x1d6a4a,glow:.5}),0,1.12,0);C(.52,.52,.3,dk,0,2.1,0);S(.13,mat('spec',0xa88c6e,{rough:.6}),0,1.2,0,1,.6,1.3);break;
+  case'tank':B(1.06,.87,.9,wh,0,.435,0);B(1.1,.05,1,st,0,.895,.02);C(.146,.146,.147,st,0,.9935,0);{const glass=C(.143,.143,.514,mat('stasis-glass-fallback',0xc5d5d4,{rough:.22,metal:.05,opacity:.18}),0,1.324,0);glass.castShadow=false;}C(.153,.153,.204,st,0,1.683,0);for(const x of [-.152,.152])C(.0053,.0053,.58,st,x,1.324,0);break;
   case'medbed':B(w,.5,d*.7,dk,0,.25,0);B(w*.94,.14,d*.8,wh,0,.6,0);B(.34,.09,d*.5,bed,-w/2+.28,.7,0);C(.02,.02,1.7,st,w/2-.05,.85,-d/2+.06);scr(.34,.26,w/2-.1,1.45,-d/2+.18);break;
   case'barrel':C(.36,.36,h,p.x%2>1?red:ol,0,h/2,0);for(const y of [.1,h*.5,h-.08])C(.375,.375,.05,dk,0,y,0);break;
   case'generator':B(w,1.1,d,yl,0,.6,0);C(.52,.52,w*.9,dk,0,1.35,0,0,Math.PI/2,20);for(let i=0;i<6;i++)C(.56,.56,.05,st,-w*.36+i*w*.145,1.35,0,0,Math.PI/2,20);B(.5,.36,.03,mat('okl',0x021007,{emissive:0x4dff9a,glow:1.4}),.45,.85,d/2+.01);break;
@@ -138,9 +138,12 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
  if(['colony','station','ship'].includes(site.env)&&site.indoor&&machineReady('intercom')){const put=(id,x,y,z,yaw)=>{if(!machineReady(id))return;if(!by.has(id))by.set(id,[]);by.get(id).push({x,y,z,yaw,s:1});};
   site.doors.forEach((d,i)=>{if(d.mode&&d.mode!=='auto')return;const X=d.axis==='x';for(const s of [-1,1]){const o=(d.width??2.4)/2+.42,n=s*.21,id=(i+(s>0))%3?'intercom':'extinguisher',y=0;put(id,X?d.x+n:d.x+o*s,y,X?d.z-o*s:d.z+n,X?s*Math.PI/2:s>0?0:Math.PI);}});
   for(const m of site.rooms){if(m.open||m.kind==='corridor'||m.kind==='nest')continue;const H=m.tall??site.height;for(const s of [-1,1]){put('cable_tray',m.x+s*3.4,H-.42,m.z-1.25,Math.PI/2);put('cable_tray',m.x+s*3.4,H-.42,m.z+1.25,Math.PI/2);}}}
- for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}out.add(buildMany(id,list,{slots}));}
+ for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
+  if(id==='medlab_tank'){const glass=new T.MeshPhysicalMaterial({color:0xc5d5d4,roughness:.22,metalness:.05,transparent:true,opacity:.18,depthWrite:false,side:T.FrontSide,clearcoat:.65,vertexColors:true}),light=new T.MeshStandardMaterial({color:0x92b9c9,emissive:0xb8deef,emissiveIntensity:1.5,roughness:.3});ctx.own.push(glass,light);slots={glass,lamp:light};}
+  if(id==='medlab_tank'){for(const p of site.props.filter(p=>p.kind==='tank'&&!p.live)){const g=buildMany(id,[{x:0,y:0,z:0}],{slots});g.name=p.id??`medlab_tank:${p.x},${p.z}`;g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;g.scale.setScalar(p.scale??1);g.userData.cavity={center:{x:0,y:1.324,z:0},radius:.137,minY:1.067,maxY:1.581,safeRadius:.128,safeMinY:1.082,safeMaxY:1.566};let n=0;for(const part of machineParts(id))for(const surface of part.meshes){const m=g.children[n++];m.name=`stasis:${part.name}:${surface.slot}`;if(surface.slot==='glass'){m.renderOrder=10;m.receiveShadow=false;}}out.add(g);}}
+  else out.add(buildMany(id,list,{slots}));}
  for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}
-  if(p.kind==='tank'&&site.passages&&by.has('medlab_tank')){const h=buildFacehugger(Math.round(p.x));animateFacehugger(h,.4,{});h.root.scale.setScalar(.8);h.root.rotation.x=-1.25;h.root.position.set(p.x,p.y+1.45,p.z);out.add(h.root);}}
+  if(p.kind==='tank'&&site.passages){const record=site.specimens?.find(q=>q.propId===p.id),h=buildFacehugger(Math.round(p.x+p.z));h.root.name=record?.id??p.specimenId??`specimen:${p.id??`${p.x},${p.z}`}`;h.root.scale.setScalar(p.scale??1);h.root.rotation.y=record?.yaw??p.yaw;h.root.position.set(record?.x??p.x,record?.y??p.y+1.324,record?.z??p.z);h.root.userData={...h.root.userData,contained:true,specimenId:record?.id??p.specimenId,propId:p.id,recorded:Boolean(record?.recorded)};animateFacehugger(h,0,{contained:true});ctx.specimens.push({h,record});out.add(h.root);}}
  return out;}
 let flakeMap=null;export const flake=T=>{if(!flakeMap){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);flakeMap=new T.CanvasTexture(c);}return flakeMap;};
 const rocks=[];function rockGeo(T,i){if(!rocks[i]){const g=new T.SphereGeometry(1,44,30),p=g.attributes.position,u=g.attributes.uv,r=rng('rock'+i),w=Array.from({length:14},()=>{const a=r()*6.28,b=r()*2-1,c=Math.sqrt(1-b*b);return [Math.cos(a)*c,b,Math.sin(a)*c,.42+r()*.38];}),k=Array.from({length:5},()=>[r()*3+1,r()*3+1,r()*3+1,r()*6]);for(let n=0;n<p.count;n++){const x=p.getX(n),y=p.getY(n),z=p.getZ(n);let s=1;
@@ -241,7 +244,7 @@ export function buildColonyBuilding(T,b){
 
 const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.has(key))envs.set(key,createEnvironment(T,renderer,o).texture);return envs.get(key);}
 export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null}={}){
- const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
+ const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
  const height=site.height,grown=pal.style==='resin'||pal.style==='bio',wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
@@ -311,7 +314,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mcam)mcam.layers.enable(2);if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
  const floorMesh=root.userData.floor??null,vt=new T.Vector3(),vd=new T.Vector3();
  let time=0;const sm=new T.Matrix4(),sp=new T.Matrix4();
- return {root,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
+ return {root,specimens:ctx.specimens,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
   // Air for the volumetric pass.
   air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(lived(site)?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
   rainy:Boolean(S.rain)&&!site.underwater,
@@ -323,6 +326,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   update(dt,eye,{alarm=0,dark=false,off=false}={}){
    if(off!==dimmed){dimmed=off;for(const o of lampMeshes){o.userData.lit??=o.material;o.material=off&&!o.userData.outdoor?mat('tubeoff',0x5c6260,{rough:.4}):o.userData.lit;}}
    time+=dt;shared.time.value=time;
+   for(const {h,record} of ctx.specimens){animateFacehugger(h,dt,{contained:true});h.root.userData.recorded=Boolean(record?.recorded);}
    if(street.length){const out=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));for(const g of street)g.visible=out||g.name!=='hh_operations';}
    if(archiveAirlock){const k=site.airlock.open,o=k*k*(3-2*k);for(const {leaf,x,s} of archiveAirlock.leaves)leaf.position.x=x+s*1.8*o;}
    if(parkedLoader)parkedLoader.visible=site.airlock.loader==='parked';

@@ -367,12 +367,36 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
  h.body.rotation.z=h.fall*1.45;h.body.position.y=h.fall*.12;
 }
 export function buildFacehugger(seed=0){
- const root=new T.Group(),body=group(root);if(xenoReady('facehugger')){const of=buildBroodModel('facehugger',body);return {root,body,legs:of('leg'),tail:of('tail'),step:.075,kind:'hugger',seed,t:0,phase:seed,fall:0};}
- const sk=mat('fh',0xb99a72,{rough:.5}),dk=mat('fh2',0x8b6d4c,{rough:.55});add(body,plateG(.13,.055,.17,.5),sk,0,.075,0);add(body,plateG(.05,.03,.16,.4),dk,0,.1,-.01);for(const s of [-1,1])add(body,ballG(.032,10,8),sk,s*.055,.07,-.09);
- const legs=[];for(let i=0;i<8;i++){const s=i%2?1:-1,k=Math.floor(i/2),a=group(body,s*.055,.08,.065-k*.045);add(a,capG(.01,.1,6),sk,s*.055,.02,0,0,0,-s*1.1);add(a,capG(.008,.11,6),dk,s*.13,-.015,0,0,0,s*.55);legs.push(a);}
- const tail=[];for(let i=0;i<9;i++)tail.push(add(body,capG(.013*(1-i/14),.045,6),sk));return {root,body,legs,tail,kind:'hugger',seed,t:0,phase:seed,fall:0};
+ const root=new T.Group(),body=group(root);if(xenoReady('facehugger')){const of=buildBroodModel('facehugger',body),legs=of('leg'),knuckles=of('knuckle'),tips=of('tip');
+  // Skin inverse binds stay in body space; phalanges inherit their actual proximal pivot.
+  legs.forEach((l,i)=>{const k=knuckles[i],t=tips[i];if(!k||!t)return;const kp=k.position.clone(),tp=t.position.clone();l.add(k);k.position.copy(kp).sub(l.position);k.add(t);t.position.copy(tp).sub(kp);});
+  return {root,body,legs,knuckles,tips,sacs:of('sac'),tail:of('tail'),step:.075,kind:'hugger',seed,t:0,phase:seed,fall:0};}
+ const sk=mat('fh',0xb99a72,{rough:.5}),dk=mat('fh2',0x8b6d4c,{rough:.55});add(body,plateG(.13,.055,.17,.5),sk,0,.075,0);add(body,plateG(.05,.03,.16,.4),dk,0,.1,-.01);
+ const sacs=[-1,1].map(s=>{const a=group(body,s*.078,.074,-.110);add(a,ballG(.035,10,8),sk).scale.set(1,.6,1.4);return a;}),legs=[],knuckles=[],tips=[];
+ const segment=(parent,a,b,r,m)=>{const d=b.clone().sub(a),o=add(parent,capG(r,Math.max(.001,d.length()-r*2),6),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());};
+ for(let i=0;i<8;i++){const s=i%2?1:-1,k=i>>1,a=[.86,.30,-.25,-.82][k],L=[.195,.225,.215,.185][k],p=(r,y)=>new T.Vector3(s*Math.cos(a)*L*r,y,Math.sin(a)*L*r),j=group(body,s*.057,.082,.080-k*.052),kp=p(.45,.029),tp=p(.83,-.025),ep=p(1.035,-.067),mid=group(j,...kp.toArray()),tip=group(mid,...tp.clone().sub(kp).toArray());segment(j,new T.Vector3(),kp,.012,sk);segment(mid,new T.Vector3(),tp.clone().sub(kp),.010,sk);segment(tip,new T.Vector3(),ep.sub(tp),.006,dk);legs.push(j);knuckles.push(mid);tips.push(tip);}
+ const tail=[];for(let i=0;i<9;i++)tail.push(add(body,capG(.013*(1-i/14),.045,6),sk));return {root,body,legs,knuckles,tips,sacs,tail,step:.075,kind:'hugger',seed,t:0,phase:seed,fall:0};
 }
-export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false}={}){h.t+=dt;h.phase+=dt*speed*5;h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*6);h.legs.forEach((l,i)=>{l.rotation.set(0,Math.sin(h.phase+i*1.9)*.4*(speed>.1?1:0),(dead?(i%2?1:-1)*.9:Math.sin(h.t*2+i)*.05));});let x=0,z=-.1;h.tail.forEach((s,i)=>{const a=Math.sin(h.t*3-i*.6)*.35;x+=Math.sin(a)*(h.step??.05);z-=h.step??.05;s.position.set(x,.06+Math.sin(h.t*2-i*.4)*.012,z);s.rotation.set(Math.PI/2,0,-a);});h.body.position.y=attack*.7;h.body.rotation.z=h.fall*Math.PI;h.body.rotation.x=-attack*.7;if(dead)h.body.position.y=.12;}
+export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false,contained=false}={}){
+ h.t+=dt;if(!contained)h.phase+=dt*speed*5;h.fall=contained?0:h.fall+((dead?1:0)-h.fall)*Math.min(1,dt*6);
+ h.sacs?.forEach((s,i)=>s.scale.set(1,1+(dead&&!contained?0:Math.sin(h.t*1.5+i*.15)*.018),1));
+ h.legs.forEach((l,i)=>{const g=i%2?1:-1,walk=Math.sin(h.phase+i*1.9);l.rotation.set(0,contained?0:walk*.30*(speed>.1?1:0),g*(contained?-1.18:dead?.9:Math.sin(h.t*2+i)*.025-attack*.22));
+  h.knuckles?.[i]?.rotation.set(0,0,g*(contained?-.90:dead?-.75:-attack*.65));h.tips?.[i]?.rotation.set(0,0,g*(contained?-.60:dead?-.95:-attack*.4));
+ });
+ if(contained){
+  // A fixed specimen pose: full-length tail coils within the tube, and only the sacs breathe.
+  h.body.position.set(0,.050,.080);h.body.rotation.set(-Math.PI/2,0,0);
+  if(!h.foldedDigits)h.foldedDigits=h.legs.map((_,i)=>{const g=i%2?1:-1,k=i>>1,a=[.86,.30,-.25,-.82][k],axis=new T.Vector3(-Math.sin(a),0,g*Math.cos(a));return {base:new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),g*(a-(k<2?1:-1)*Math.PI/2)).multiply(new T.Quaternion().setFromAxisAngle(axis,-.35)),knuckle:new T.Quaternion().setFromAxisAngle(axis,-2),tip:new T.Quaternion().setFromAxisAngle(axis,-.8)};});
+  h.legs.forEach((l,i)=>{const p=h.foldedDigits[i];l.quaternion.copy(p.base);h.knuckles?.[i]?.quaternion.copy(p.knuckle);h.tips?.[i]?.quaternion.copy(p.tip);});
+  if(!h.containedTail){
+   const samples=[];let length=0,previous=null;for(let i=0;i<=160;i++){const q=i/160,a=q*Math.PI*2.06,r=1-q*.22,p=new T.Vector3(.054*(1-r*Math.cos(a)),.060-q*.025,-.100-.170*r*Math.sin(a));if(previous)length+=p.distanceTo(previous);samples.push({p,length});previous=p;}
+   h.containedTail=h.tail.map((_,i)=>{const distance=(i+1)*(h.step??.05);let n=1;while(n<samples.length-1&&samples[n].length<distance)n++;const a=samples[n-1],b=samples[n],p=a.p.clone().lerp(b.p,Math.min(1,(distance-a.length)/(b.length-a.length)));return {p,angle:Math.atan2(b.p.x-a.p.x,a.p.z-b.p.z)};});
+  }
+  h.tail.forEach((s,i)=>{const p=h.containedTail[i];s.position.copy(p.p);s.rotation.set(Math.PI/2,0,p.angle);});return;
+ }
+ let x=0,z=-.1;h.tail.forEach((s,i)=>{const a=dead?0:Math.sin(h.t*3-i*.6)*.35;x+=Math.sin(a)*(h.step??.05);z-=(h.step??.05)*Math.cos(a);s.position.set(x,.06+(dead?0:Math.sin(h.t*2-i*.4)*.012),z);s.rotation.set(Math.PI/2,0,a);});
+ h.body.position.set(0,dead?.12:attack*.7,0);h.body.rotation.set(-attack*.7,0,h.fall*Math.PI);
+}
 
 // The egg: a leathery flask on its roots; four lips peel back and something pale moves inside.
 export function buildEgg(seed=0){

@@ -26,7 +26,7 @@ const ROOM_PROPS={
  furnace:['crucible','pipes','barrel','pipes'],pad:['crate','barrel','crate','light']
 };
 const PROP_SIZE={desk:[1.8,.9,.9],locker:[1,2,.6],crt:[1,1.5,.8],crate:[1.3,1.3,1.3],bunk:[2,1.9,1],table:[2.4,.8,1.75],rack:[2,2.2,.55],counter:[2.2,1,.8],pipes:[1.6,2.6,.6],breaker:[1,1.9,.5],
- tank:[1.1,2.4,1.1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
+ tank:[1.1,1.785,1],medbed:[2.1,1,1],barrel:[.8,1.1,.8],generator:[2,2.2,1.6],cryo:[2.2,1.2,1],egg:[.8,.9,.8],resin:[1.6,2.4,1.4],column:[1.4,3.3,1.4],urn:[.7,1.5,.7],crucible:[2,2.2,2],
  light:[.5,3,.5],tree:[.7,8,.7],rock:[4,3,4],shelter:[6,3,6],loader:[1.6,2.6,1.6],holo:[2.4,1,2.4]};
 // V199 — Working furniture. `FEATURES` stands at the middle of a wall that has no door, so a room says what it is for.
 Object.assign(PROP_SIZE,{serverrack:[.75,2.3,.9],workbench:[2,1.8,.95],boiler:[1.5,2.6,1.1],shelf:[2.5,2.6,.9],basin:[.9,1.95,.5],shower:[.95,2.2,.95],vending:[1,1.9,.8],admindesk:[2.1,1.1,.9],scanner:[2,1.9,2.4],hydro:[2.55,2.1,.75],drawings:[1.9,1.1,.08],medcab:[.8,.8,.3],welder:[1,1.3,1.3],terminal:[.5,1.05,.4],
@@ -158,10 +158,10 @@ function missionBase(m,seed){
 // `decor` is what the street shows, `corridor` rooms are the eight-sided passages: solid either side of a 2.3 m floor.
 function missionHadley(m,seed){
  const C='corridor',R=[['pad',0,0,'pad',[]],['st1',0,1,'street',[]],['st2',0,2,'street',[]],['lock',0,3,C],['hub',0,4,'services',['locker','breaker','pipes','locker']],['ops',0,5,'control',['crt','crt','crt','locker']],
-  ['ce',1,4,C],['mess',2,4,'mess',['table','table','counter','locker']],['cm',2,5,C],['medlab',2,6,'lab',['tank','tank','medbed','crt']],['quarters',2,7,'quarters',['bunk','bunk','locker','bunk']],['cq',1,7,C],
+  ['ce',1,4,C],['mess',2,4,'mess',['table','table','counter','locker']],['cm',2,5,C],['medlab',2,6,'lab',[]],['quarters',2,7,'quarters',['bunk','bunk','locker','bunk']],['cq',1,7,C],
   ['cw',-1,4,C],['habitat',-2,4,'habitat',['bunk','bunk','locker','table']],['ch',-2,5,C],['stores',-2,6,'storage',['crate','barrel','crate','rack']],['power',-2,7,'generator',['generator','breaker','pipes','barrel']],['cp',-1,7,C],
   ['cn',0,6,C],['junction',0,7,'services',['pipes','crate','breaker','barrel']],['cx',0,8,C],['processor',0,9,'generator',['terminal',null,'pipes','barrel']],['nest',0,10,'nest',['resin','egg','egg','resin']]];
- const rooms=R.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props:props??[],tall:id==='processor'||id==='nest'?5.3:undefined,fit:{processor:[],nest:[]}[id],vent:kind===C||['street','pad'].includes(kind)||id==='processor'||id==='nest'?false:undefined})),street=['pad','st1','st2'];
+ const rooms=R.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props:props??[],tall:id==='processor'||id==='nest'?5.3:undefined,fit:{medlab:[],processor:[],nest:[]}[id],vent:kind===C||['street','pad'].includes(kind)||id==='processor'||id==='nest'?false:undefined})),street=['pad','st1','st2'];
  const links=['pad st1','st1 st2','st2 lock','lock hub','hub ops','hub ce','ce mess','mess cm','cm medlab','medlab quarters','quarters cq','cq junction','hub cw','cw habitat','habitat ch','ch stores','stores power','power cp','cp junction','ops cn','cn junction','junction cx','cx processor','processor nest'].map(t=>{const [a,b]=t.split(' ');return street.includes(b)?{a,b,wide:true,gap:CELL}:{a,b};});
  const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:street,seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
  for(const b of site.boxes){if(b.mat==='fence'){b.mat='bound';b.max[1]=12;}
@@ -172,6 +172,19 @@ function missionHadley(m,seed){
  for(const q of rooms.filter(q=>q.kind===C)){const along=links.some(l=>{const n=l.a===q.id?at(l.b):l.b===q.id?at(l.a):null;return n&&n.gx===q.gx;})?'z':'x';site.passages.push({x:q.x,z:q.z,axis:along});
   for(const s of [-1,1]){const a=s<0?-4.8:1.15,b=s<0?-1.15:4.8;site.boxes.push({id:'c'+site.boxes.length,min:along==='z'?[q.x+a,0,q.z-4.8]:[q.x-4.8,0,q.z+a],max:along==='z'?[q.x+b,3.4,q.z+4.8]:[q.x+4.8,3.4,q.z+b],mat:'prop'});}
   site.lamps.find(l=>l.room===q.id).y=2.75;}
+ // Aliens (1986), medlab inspection: upright tubes in a row beside a viewing aisle.
+ // Film still: https://www.imdb.com/title/tt0090605/mediaviewer/rm2691218176/
+ // Canister reference: https://propstore.com/product/aliens-1986/lot-14-facehugger-stasis-tube/ ; the floor cabinet is a project support.
+ // The 10 m room, two representative specimens and furniture spacing adapt that arrangement to this mission; they are not a measured set plan or the film's full inventory.
+ const lab=at('medlab'),labProp=(id,kind,dx,dz,yaw=0,size=propSize(kind),extra={})=>{const [w,h,d]=size,turned=Math.abs(Math.sin(yaw))>.5,x=lab.x+dx,z=lab.z+dz,a=turned?d:w,b=turned?w:d,colliderId=id+':body';
+  site.props.push({id,kind,x,y:0,z,yaw,room:lab.id,...extra});site.boxes.push({id:colliderId,min:[x-a/2,0,z-b/2],max:[x+a/2,h,z+b/2],mat:'prop'});return {x,z,colliderId};};
+ site.specimens=[-1.4,1.4].map((dz,i)=>{const suffix=String(i+1).padStart(2,'0'),id='hh_specimen_'+suffix,propId='hh_medlab_tank_'+suffix,yaw=Math.PI/2,{x,z,colliderId}=labProp(propId,'tank',-3.5,dz,yaw,propSize('tank'),{specimenId:id}),y=1.324;
+  return {id,propId,colliderId,room:lab.id,x,y,z,yaw,approach:{x:x+1.6,z,yaw:-Math.PI/2},scan:{x,y,z,range:2.1,facing:.7}};});
+ for(const [i,dz] of [-1.8,1.8].entries())labProp('hh_medlab_bed_0'+(i+1),'medbed',2.35,dz,0,[2.1,1,1]);
+ labProp('hh_medlab_instruments','crt',3.8,0,-Math.PI/2);
+ labProp('hh_medlab_worktop','counter',-2.9,3.8,Math.PI);
+ labProp('hh_medlab_basin','basin',4.5,-3.5,-Math.PI/2);
+ Object.assign(site.lamps.find(l=>l.room===lab.id),{x:lab.x,y:3.1,z:lab.z,flicker:false});
  // Sublevel of the processor: the column in the middle, exchangers down both sides, the way round it on foot.
  const pr=at('processor');solid('column3',pr.x,pr.z,0,'processor');for(const s of [-1,1])for(const o of [-1.27,1.27]){const x=pr.x+s*3.85,z=pr.z+o;site.props.push({kind:'exchanger',x,y:0,z,yaw:-s*Math.PI/2,room:'processor'});site.boxes.push({id:'p'+site.boxes.length,min:[x-.9,0,z-1.25],max:[x+.9,5,z+1.25],mat:'prop'});}
  const ops=at('ops'),holo=[2.4,1,1.7];site.props.push({kind:'holo',x:ops.x,y:0,z:ops.z+.6,yaw:0,room:'ops'});site.boxes.push({id:'opstable',min:[ops.x-holo[0]/2,0,ops.z+.6-holo[2]/2],max:[ops.x+holo[0]/2,holo[1],ops.z+.6+holo[2]/2],mat:'prop'});
@@ -179,7 +192,7 @@ function missionHadley(m,seed){
  site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
  site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
  for(const [id,x,y,z] of [['pad',-4.6,5.6,2],['st1',4.6,5.2,15.6],['st2',-4.4,5.2,17.2]])Object.assign(site.lamps.find(l=>l.room===id),{x,y,z,flicker:id==='st1'});
- const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['ops',0,-3.65],hh_medlab:['medlab',0,.4],hh_processor:['nest',0,1.6]},barricade=site.doors.find(d=>d.a==='hub'&&d.b==='ops'||d.a==='ops'&&d.b==='hub');
+ const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['ops',0,-3.65],hh_medlab:['medlab',-1.9,-1.4],hh_processor:['nest',0,1.6]},barricade=site.doors.find(d=>d.a==='hub'&&d.b==='ops'||d.a==='ops'&&d.b==='hub');
  site.points=m.objectives.map(o=>{const [id,dx,dz]=goal[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id,...(o.stage==='hh_barricade'?{doorId:barricade.id}:{})};});
  site.spots=rooms.filter(q=>!street.includes(q.id)&&q.kind!==C&&q.id!=='ops').sort((a,b)=>depth.get(a.id)-depth.get(b.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
  return site;
