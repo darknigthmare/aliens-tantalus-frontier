@@ -14,12 +14,12 @@ IX = {n: i for i, n in enumerate(BONES)}; PI = math.pi
 COLORS.update(shell=(.020, .022, .024), dome=(.012, .013, .015), dark=(.010, .011, .012), bone=(.075, .078, .075), tooth=(.62, .64, .60), gum=(.05, .03, .028), tendon=(.13, .11, .09))
 CASTES = {
     'drone': dict(w=1, head='dome', len=1.06, tubes=4, hip=.88, arm=(.39, .41), leg=(.44, .42, .26)),
-    'warrior': dict(w=1.04, head='ridge', len=1, tubes=4, hip=.88, arm=(.39, .41), leg=(.44, .42, .26)),
+    'warrior': dict(w=1.04, head='ridge', len=1, tubes=4, hip=.88, arm=(.39, .41), leg=(.44, .42, .13), foot='plantigrade'),
     'runner': dict(w=.9, head='dome', len=.94, tubes=0, hip=.88, arm=(.42, .42), leg=(.44, .42, .26), quad=1),
     'praetorian': dict(w=1.16, head='crest', len=.86, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .26), crest=.62),
     'queen': dict(w=.92, head='crest', len=.80, tubes=6, hip=.88, arm=(.42, .46), leg=(.44, .42, .26), crest=1, inner=1),
     # Alien, 1979: slimmer, a longer smooth dome with a human skull under it.
-    'bigchap': dict(w=.92, head='glass', len=1.20, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .26)),
+    'bigchap': dict(w=.92, head='glass', len=1.20, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .13), foot='plantigrade'),
     # Alien: Covenant: bare pale skin, a horned skull, two pairs of spines, no pipes.
     'neomorph': dict(w=.94, head='neo', len=1, tubes=0, hip=.88, arm=(.42, .43), leg=(.44, .42, .26), smooth=1),
     # Colonial Marines and Dark Descent: on all fours behind a raised, plated shield.
@@ -58,7 +58,7 @@ class Xeno:
         for q, g in (('R', -1), ('L', 1)):
             la, lb = c['arm']; a = (J['chest'] @ [g * .165, .225, 0, 1])[:3]; t = np.array([g * .24, .07, ch[2] + .34]) if r else np.array([g * .24, ch[1] - .36, ch[2] + .27]); pole = [g * .8, .35, -.5]; e, h = knee(a, t, la, lb, pole)
             J['up' + q] = mat4(basis(a - e, pole), a); J['fore' + q] = mat4(basis(e - h, pole), e)
-            lt, ls, lm = c['leg']; toe = np.array([g * .15, 0, .03 + g * .1 * 0]); an = np.array([g * .145, .2, -.11]); a2 = np.array([g * .1, py - .02, -.05]); pl = [g * .35, .1, 1]; kn, an = knee(a2, an, lt, ls, pl)
+            lt, ls, lm = c['leg']; toe = np.array([g * .15, 0, .03 + g * .1 * 0]); an = np.array([g * .145, .065, -.08]) if c.get('foot') == 'plantigrade' else np.array([g * .145, .2, -.11]); a2 = np.array([g * .1, py - .02, -.05]); pl = [g * .35, .1, 1]; kn, an = knee(a2, an, lt, ls, pl)
             J['thigh' + q] = mat4(basis(a2 - kn, pl), a2); J['shin' + q] = mat4(basis(kn - an, pl), kn); J['meta' + q] = mat4(basis(an - toe, [0, .2, 1]), an); J['foot' + q] = mat4(np.eye(3), toe + [0, .012, 0]); s.limbs[q] = (g, [a, e, h], [a2, kn, an, toe + [0, .03, 0]])
             ia = (J['chest'] @ [g * .08, .02, .08, 1])[:3]; pl = [g, -.4, -.3]; ie, ih = knee(ia, np.array([g * .1, ia[1] - .2, ia[2] + .24]), .2, .22, pl); J['iup' + q] = mat4(basis(ia - ie, pl), ia); J['ifore' + q] = mat4(basis(ie - ih, pl), ie); s.limbs['i' + q] = (g, [ia, ie, ih])
         o = np.array([0, py + .02, -.16]); s.tp = [o]
@@ -277,7 +277,8 @@ class Xeno:
         if s.sm: s.tube([s.at(.7, g * 1.5, .5), P[0], P[0] + (P[1] - P[0]) * .25], [.070, .078, .060], np.vstack([s.spw(.4)[0], s.one((t, 1))]), 'skin', n=16, m=16)
         s.limb(P, [t, h, m], [e(A), e(B), e(C)]); s.cords(t, lt, A, k, num=6, r=.009); s.cords(h, ls, B, k, num=5, r=.007); s.ball(P[0], .068 * k, t, 'shell', (.95, 1, 1.05))
         M = s.J[h]; at = lambda *p: (M @ np.append(np.array(p, float), 1))[:3]; s.tube([at(0, .04, .030), at(0, .006, .054 * k), at(0, -.05, .046 * k), at(0, -.11, .034 * k)], [.010, .026, .020, .004], h, 'bone', n=10, m=14, flat=1.1)   # knee cap
-        M = s.J[m]; at = lambda *p: (M @ np.append(np.array(p, float), 1))[:3]; s.tube([at(0, -.01, -.02), at(0, .03, -.050 * k), at(0, .10, -.066 * k)], [.020, .014, .002], m, 'bone', n=8, m=12, flat=.6)   # heel spur
+        if s.c.get('foot') != 'plantigrade':
+            M = s.J[m]; at = lambda *p: (M @ np.append(np.array(p, float), 1))[:3]; s.tube([at(0, -.01, -.02), at(0, .03, -.050 * k), at(0, .10, -.066 * k)], [.020, .014, .002], m, 'bone', n=8, m=12, flat=.6)   # heel spur on game-derived digitigrade castes
         M = s.J[f].copy(); s.ball(M[:3, 3] + [0, .018, 0], .034 * k, f, 'shell', (1.15, .75, 1.2))
         for x, l in ((-1, .9), (-.35, 1.06), (.35, 1.06), (1, .86)): l *= .15; s.tube([(M @ [x * .020, .018, .008, 1])[:3], (M @ [x * .040, .030, l * .45, 1])[:3], (M @ [x * .052, .010, l * .85, 1])[:3], (M @ [x * .055, .002, l * 1.05, 1])[:3]], [.015, .013, .012, .008], f, 'shell', n=9, m=16, wob=.05, rib=5); s.tube([(M @ [x * .054, .006, l, 1])[:3], (M @ [x * .058, .010, l + .022, 1])[:3], (M @ [x * .060, -.008, l + .045, 1])[:3]], [.0085, .006, .0008], f, 'dark', n=7, m=8)
     # --- file
@@ -293,7 +294,7 @@ class Xeno:
     def save(s, o):
         T = np.array(TO_BLENDER)[:3, :3]; A = bpy.data.armatures.new('rig'); ao = bpy.data.objects.new('rig', A); bpy.context.collection.objects.link(ao); bpy.context.view_layer.objects.active = ao; bpy.ops.object.mode_set(mode='EDIT')
         for n in BONES: m = s.J[n]; e = A.edit_bones.new(n); p = T @ m[:3, 3]; d = T @ m[:3, 1] * .06; e.head = Vector(p); e.tail = Vector(p + d)
-        bpy.ops.object.mode_set(mode='OBJECT'); ao['rig'] = json.dumps({'bones': {n: [round(float(x), 5) for x in s.J[n].T.ravel()] for n in BONES}, 'arm': s.c['arm'], 'leg': s.c['leg']})
+        bpy.ops.object.mode_set(mode='OBJECT'); ao['rig'] = json.dumps({'bones': {n: [round(float(x), 5) for x in s.J[n].T.ravel()] for n in BONES}, 'arm': s.c['arm'], 'leg': s.c['leg'], 'foot': s.c.get('foot', 'digitigrade')})
         o.data.transform(TO_BLENDER); o.parent = ao; o.modifiers.new('rig', 'ARMATURE').object = ao
         for q in bpy.data.objects: q.select_set(q in (o, ao))
         fn = os.path.join(OUT, f'xeno-{s.name}.glb'); bpy.ops.export_scene.gltf(filepath=fn, export_format='GLB', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_extras=True, export_texcoords=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False)

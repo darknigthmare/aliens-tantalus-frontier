@@ -6,6 +6,9 @@ on:
     paths:
       - 'src/spee/**'
       - 'scripts/verify-spee-*.mjs'
+      - 'tools/spee-preview/**'
+      - 'tools/spee-assets/models/xeno-*.glb'
+      - 'tools/spee-assets/build_xeno.py'
       - '.github/workflows/spee-validation.yml'
   workflow_dispatch:
 permissions:
@@ -23,3 +26,9 @@ jobs:
         run: python3 -m pip install --break-system-packages pillow
       - name: Run SPEE tests
         run: node --test scripts/verify-spee-*.mjs
+      - name: Install preview dependencies
+        run: npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
+      - name: Check film creature animation
+        run: npm run test:film-pose --prefix tools/spee-preview
+      - name: Build SPEE preview
+        run: npm run build --prefix tools/spee-preview

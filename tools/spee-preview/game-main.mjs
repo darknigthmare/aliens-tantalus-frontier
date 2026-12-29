@@ -592,7 +592,7 @@ const cache={};const put=(id,key,make)=>{if(cache[id]===key)return;cache[id]=key
 function drawTracker(){
  const c=$('trk'),x=c.getContext('2d'),op=G.op,p=op.player,R=30;c.style.display=op.mission.year&&op.mission.archiveIsolated&&op.mission.weapons?'none':'block';x.clearRect(0,0,300,224);x.fillStyle='#060d0acc';x.beginPath();x.moveTo(150,214);x.arc(150,206,196,Math.PI*1.08,Math.PI*1.92);x.closePath();x.fill();x.strokeStyle='#4c8f6c';x.lineWidth=2;for(const r of [65,130,194]){x.beginPath();x.arc(150,206,r,Math.PI*1.08,Math.PI*1.92);x.stroke();}
  const sweep=(G.time*1.15)%1;x.strokeStyle=`rgba(150,255,190,${.75*(1-sweep)})`;x.lineWidth=5;x.beginPath();x.arc(150,206,194*sweep,Math.PI*1.08,Math.PI*1.92);x.stroke();
- let near=null;for(const b of op.tracker(R)){const a=Math.atan2(b.x,b.z)-p.yaw,s=Math.sin(-a),k=Math.cos(a);if(k<.15)continue;const px=150+s*b.d/R*194,py=206-k*b.d/R*194,f=Math.max(.25,1-((sweep-b.d/R+1)%1));x.fillStyle=b.friend?`rgba(120,170,220,${f*.8})`:`rgba(200,255,215,${f})`;x.beginPath();x.arc(px,py,b.friend?5:9,0,7);x.fill();if(!b.friend&&(!near||b.d<near))near=b.d;}
+ let near=null;for(const b of op.tracker(R)){const a=Math.atan2(b.x,b.z)-p.yaw,s=Math.sin(-a),k=Math.cos(a);if(k<.15)continue;const px=150+s*b.d/R*194,py=206-k*b.d/R*194,f=Math.max(.25,1-((sweep-b.d/R+1)%1));x.fillStyle=`rgba(200,255,215,${f})`;x.beginPath();x.arc(px,py,9,0,7);x.fill();if(near===null||b.d<near)near=b.d;}
  x.fillStyle='#c8ffd8';x.font='bold 30px monospace';x.textAlign='center';if(near!==null)x.fillText(near.toFixed(0)+' m',150,216);
  if(G.time>G.pingAt){G.pingAt=G.time+.87;if(near===null)audio.play('tick');else audio.play('ping',1-near/R);}
 }

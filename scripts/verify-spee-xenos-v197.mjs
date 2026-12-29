@@ -15,3 +15,20 @@ test('V197 brood: parasite, newborn and egg match the joints of their animation'
 test('V197 rendering keeps the built-in shapes as a fallback and imports no 3D library',()=>{
  const x=read('src/spee/rendering/xeno-models.mjs').toString(),f=read('src/spee/rendering/figures.mjs').toString();assert.ok(!/from ['"]three/.test(x));for(const s of ["xenoReady(kind)","xenoReady('facehugger')","xenoReady('chestburster')","xenoReady('ovomorph')"])assert.ok(f.includes(s),s);
 });
+
+// Film bodies must not inherit the extended, raised hock used by the game-derived castes.
+test('film Big Chap and Warrior use low ankles and short metatarsals in their exported rest pose',()=>{
+ for(const k of ['bigchap','warrior']){
+  const r=rig(gltf('xeno-'+k));assert.equal(r.foot,'plantigrade',k);
+  assert.equal(r.leg[2],.13,k);
+  const at=n=>r.bones[n].slice(12,15),dist=(a,b)=>Math.hypot(...at(a).map((v,i)=>v-at(b)[i]));
+  for(const q of 'RL'){
+   assert.ok(Math.abs(at('meta'+q)[1]-.065)<.001,`${k}: low ankle ${q}`);
+   assert.ok(Math.abs(at('foot'+q)[1]-.012)<.001,`${k}: grounded foot ${q}`);
+   assert.ok(dist('meta'+q,'foot'+q)<.13,`${k}: short heel-to-foot span ${q}`);
+   assert.ok(Math.abs(dist('thigh'+q,'shin'+q)-r.leg[0])<.001,`${k}: thigh ${q}`);
+   assert.ok(Math.abs(dist('shin'+q,'meta'+q)-r.leg[1])<.001,`${k}: shin ${q}`);
+  }
+ }
+ const runner=rig(gltf('xeno-runner'));assert.ok(runner.bones.metaR[13]>.15,'Runner retains its raised hock');
+});

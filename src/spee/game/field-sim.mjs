@@ -2,6 +2,7 @@
 // objectives, vehicles, exposure and extraction. No renderer, no clock, no storage: step(dt,input) only.
 import {createSurvival,zoneOfHit,woundOf,stepNerve,steady,haul,HEAVY,LOW,KIT_HEALTH,DRAG_SPEED,DRAG_REACH,EXIT_SAFE} from './survival.mjs';
 import {moveBody} from '../core/collision.mjs';
+import {FIELD_GEAR_LIMITS} from '../core/field-gear.mjs';
 import {createAdaptiveXenomorph,stepAdaptiveXenomorph,createEnemyUnit,stepEnemyUnit} from '../core/xeno-ai.mjs';
 import {createUscmArsenalLoadout,USCM_ARSENAL_1TO1,USCM_ALTERNATE_ARMS,weaponSpec} from '../core/arsenal-1to1.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
@@ -409,6 +410,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   step(dt,input={}){
    if(!Number.isFinite(dt)||dt<=0||dt>.05)throw Error('Invalid field step');
    if(status!=='active'||player.choosing)return;
+   const motionSamples=new Map([...enemies,...mates,...civilians].map(o=>[o,{x:o.x,y:o.y??0,z:o.z,hidden:o.hidden,well:o.well}]));
    player.reach=Math.max(0,(player.reach??0)-dt);time+=dt;input_sprint=Boolean(input.sprint);
    player.cooldown=Math.max(0,player.cooldown-dt);player.recoil=Math.max(0,player.recoil-dt*4);
    if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){gun.reloadActiveWeapon();emit('reloaded');}}
@@ -430,7 +432,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
      else if(armed&&player.reloading<=0){player.firing=true;if(player.cooldown<=0)fire();}
     }
     if(input.reload&&!(rig&&player.vehicle))reload();
-    if(input.grenade&&armed&&!player.vehicle&&!player.carry&&player.cooldown<=0){const g=gun.fireUnderbarrelGrenade();if(g.ok){player.cooldown=.7;const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)],L=rayDistance(site,[player.x,player.y+1.5,player.z],dir,28)-.4;blast(player.x+dir[0]*L,player.z+dir[2]*L,5.5,g.blastDamage);}}
+    if(input.grenade&&armed&&!player.vehicle&&!player.carry&&!player.loader&&!player.latched&&player.reloading<=0&&player.cooldown<=0){const g=gun.fireUnderbarrelGrenade();if(g.ok){player.cooldown=.7;const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)],L=rayDistance(site,[player.x,player.y+1.5,player.z],dir,28)-.4;blast(player.x+dir[0]*L,player.z+dir[2]*L,5.5,g.blastDamage);}}
     if(input.flare){const g=gun.throwFlare();if(g.ok){const L=Math.min(9,rayDistance(site,[player.x,player.y+1.5,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],9)-.4);flares.push({x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,until:time+60});emit('flare');}}
     if(input.turret&&player.turrets>0&&armed){player.turrets--;const L=Math.min(2,rayDistance(site,[player.x,player.y+1,player.z],[Math.sin(player.yaw),0,Math.cos(player.yaw)],3)-.5);turrets.push({id:'t'+time,x:player.x+Math.sin(player.yaw)*L,z:player.z+Math.cos(player.yaw)*L,y:player.y,yaw:player.yaw,rounds:500,cool:0,firing:0});emit('turret');}
     if(input.torch&&!(rig&&player.vehicle))player.torch=!player.torch;
@@ -442,6 +444,9 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    for(const e of enemies)if(e.hp>0){stepEnemy(e,dt);if(e.climb>0||CLIMBERS.has(e.kind)&&!site.zeroG)e.y=floor(e.x,e.z)+e.climb*site.height;}else if(e.climb>0){e.climb=Math.max(0,e.climb-dt*3.4);e.y=floor(e.x,e.z)+e.climb*site.height;}
    for(const e of enemies)e.mid=e.y+ENEMIES[e.kind].height*.55*(1-1.5*e.climb);
    mates.forEach((m,i)=>stepMate(m,i,dt));civilians.forEach((c,i)=>stepCivilian(c,i,dt));spread();stepNest(dt);
+   for(const o of [...enemies,...mates,...civilians]){const was=motionSamples.get(o),d=was?Math.hypot(o.x-was.x,(o.y??0)-was.y,o.z-was.z):0;
+    // Vent spawns and transfers between deck coordinate spaces are not measured travel.
+    o.trackerSpeed=was&&!was.hidden&&!o.hidden&&!was.well&&!o.well&&d<=Math.max(.75,dt*25)?d/dt:0;}
    for(const t of turrets){t.cool-=dt;t.firing=Math.max(0,t.firing-dt);if(t.rounds>0&&t.cool<=0){const e=shootFrom(t,22,16,.7,'turret');t.cool=e?.09:.3;if(e){t.rounds--;t.firing=.1;}}}
    for(let i=pools.length;i--;){const p=pools[i];if(p.until<time)pools.splice(i,1);else if(p.float)stepBead(p,dt);else if(!player.vehicle&&Math.hypot(p.x-player.x,p.z-player.z)<p.r&&player.y-floor(player.x,player.z)<.3){p.tick=(p.tick??0)-dt;if(p.tick<=0&&!p.blood){p.tick=.6;hurtPlayer(4,'acid_burn',{x:player.x,z:player.z,pool:true});}}}
    for(let i=enemies.length;i--;)if(enemies[i].gone||enemies[i].hp<=0&&time-enemies[i].diedAt>40)enemies.splice(i,1);
@@ -453,7 +458,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    exposure(dt);if(status==='active')stepObjective(dt);
   },
   // What an M314 reports: movement, not life.
-  tracker(range=30+(perks.tracker??0)+(rig?.reach??0)){return [...enemies.filter(e=>e.hp>0&&(e.moving>.08||e.spot>time||(fed.cameras||solved)&&!e.hidden||e.hidden&&e.vent<6)),...mates.filter(m=>m.moving>.3),...civilians.filter(c=>c.moving>.3)].map(e=>({x:e.x-player.x,z:e.z-player.z,d:dist(e,player),friend:!e.ai})).filter(b=>b.d<range);},
+  tracker(range=30+(perks.tracker??0)+(rig?.reach??0)){return [...enemies,...mates,...civilians].filter(e=>e.hp>0&&!e.hidden&&e.trackerSpeed>FIELD_GEAR_LIMITS.trackerMinSpeed).map(e=>({x:e.x-player.x,z:e.z-player.z,d:Math.hypot(e.x-player.x,(e.y??0)-player.y,e.z-player.z)})).filter(b=>b.d<range);},
   result(){return {missionId:mission.id,ok:status==='complete',reason:fail,seconds:Math.round(time),lowest:Math.round(lowest),intel,solved,infectedSaved,partial,seen:{...seen},hive:mission.env==='hive'||eggs.length>3,kills:player.kills,shots:player.shots,hits:player.hits,civiliansSaved,civiliansLost,choices:{...choices},
    ...(rig?{ride:rig.outcome()}:{}),squadHurt:mates.filter(m=>m.down).map(m=>m.id),contact,evacuated:mates.filter(m=>m.down&&dist(m,site.exit)<EXIT_SAFE).map(m=>m.id),health:Math.round(player.health),arsenal:gun.checkpoint(),medical:med.checkpoint()};},
   checkpoint(){return {version:1,...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,

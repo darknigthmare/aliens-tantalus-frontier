@@ -81,3 +81,43 @@ test('V193 wardrobe: earned, worn, saved, and read safely from older or damaged 
  const c=createCareer({name:'T'});assert.equal(c.wear('outfit','ophir').reason,'locked');assert.equal(c.wear('outfit','nope').ok,false);assert.equal(c.wear('outfit','m3_urban').ok,true);assert.equal(c.wear('finish','black').ok,true);assert.equal(createCareer({},c.save()).wardrobe.outfit,'m3_urban');
  const old=c.save();delete old.wardrobe;delete old.rack;assert.deepEqual(createCareer({},old).wardrobe,DEFAULT_WARDROBE);assert.deepEqual(readWardrobe({outfit:'x',squad:3,finish:null}),DEFAULT_WARDROBE);
 });
+
+test('M314 follows measured travel, never target knowledge or an idle animation flag',()=>{
+ const op=createFieldOperation({mission:missionById('ch02-silent-colony'),seed:7}),e=op.enemies.find(q=>!q.hidden);
+ for(const q of op.enemies)q.hp=0;
+ Object.assign(e,{hp:100,x:op.player.x+3,z:op.player.z,y:0,surrendered:true,spot:999,moving:1});
+ op.step(.05,{});assert.deepEqual(op.tracker(),[]);
+ Object.assign(e,{surrendered:false,awake:true,visible:true,think:10,cool:10,attack:0});
+ const was={x:e.x,y:e.y,z:e.z};op.step(.05,{});
+ assert.ok(Math.hypot(e.x-was.x,e.y-was.y,e.z-was.z)>.15*.05);
+ assert.deepEqual(op.tracker(),[{x:e.x-op.player.x,z:e.z-op.player.z,d:Math.hypot(e.x-op.player.x,e.y-op.player.y,e.z-op.player.z)}]);
+ e.hp=0;assert.deepEqual(op.tracker(),[]);
+});
+test('M314 ignores an off-stage vent timer and resets its samples after a resume',()=>{
+ const mission=missionById('ch02-silent-colony'),op=createFieldOperation({mission,seed:7}),e=op.enemies[0];
+ for(const q of op.enemies)q.hp=0;
+ Object.assign(e,{hp:100,x:op.player.x+3,z:op.player.z,y:0,hidden:true,vent:5,moving:1,spot:999});
+ op.step(.05,{});assert.deepEqual(op.tracker(),[]);
+ const again=createFieldOperation({mission,resume:JSON.parse(JSON.stringify(op.checkpoint()))});assert.deepEqual(again.tracker(),[]);
+});
+test('M314 gives the same anonymous return for a walking squad member and a hostile',()=>{
+ const op=createFieldOperation({mission:missionById('ch02-silent-colony'),seed:7,squad:['lindholm']});
+ for(const q of op.enemies)q.hp=0;
+ const m=op.mates[0];m.x=op.player.x;m.z=op.player.z+5;m.y=0;
+ op.step(.05,{});const contacts=op.tracker();assert.equal(contacts.length,1);
+ assert.deepEqual(Object.keys(contacts[0]).sort(),['d','x','z']);assert.ok(contacts[0].d>4);
+ m.hp=0;assert.deepEqual(op.tracker(),[]);
+});
+
+test('M41A underbarrel waits for the reload hands and leaves rifle rounds untouched',()=>{
+ const op=createFieldOperation({mission:missionById('ch02-silent-colony'),seed:7});
+ for(const e of op.enemies)e.hp=0;
+ const before=op.arsenal.state;op.player.reloading=.5;
+ op.step(.05,{grenade:true});assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm);
+ op.player.reloading=0;op.step(.05,{grenade:true});
+ assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);
+ assert.equal(op.arsenal.state.loaded.m41a_pulse_rifle,before.loaded.m41a_pulse_rifle);
+ op.step(.05,{grenade:true});assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);
+ op.equip('m240_incinerator');op.player.cooldown=0;op.step(.05,{grenade:true});
+ assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);
+});

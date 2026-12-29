@@ -4,7 +4,8 @@ Les castes et les jeunes passent de volumes simples à des modèles sculptés, d
 
 | Fichier | Créature | Traits recherchés |
 | --- | --- | --- |
-| `xeno-drone.glb` | Drone (1979) | dôme lisse, long crâne sans yeux |
+| `xeno-drone.glb` | Drone générique du projet | dôme lisse, long crâne sans yeux |
+| `xeno-bigchap.glb` | Big Chap (1979) | dôme translucide, crâne interne, posture bipède |
 | `xeno-warrior.glb` | Guerrier (1986) | crâne nu et strié |
 | `xeno-runner.glb` | Runner (1992) | brun, à quatre pattes, sans tubes dorsaux |
 | `xeno-praetorian.glb` | Prétorien | crête courte |
@@ -21,11 +22,11 @@ Sculpture du projet d'après la description de chaque caste : aucun scan, aucun 
 
 Écarts connus :
 
-- pieds et proportions des jambes : communs à toutes les castes, avec un talon relevé ;
+- pieds et proportions des jambes : les castes génériques gardent une base commune à talon relevé ; Big Chap et Warrior disposent désormais d'un appui plus bas distinct ;
 - reine : même ossature agrandie, alors que celle du film a des jambes et une taille plus fines ;
 - crête du prétorien et de la reine : relief simplifié ;
 - dôme du drone : opaque, sans crâne visible dessous ;
-- néomorphe : garde sa construction simple.
+- les autres silhouettes et les proportions complètes restent à contrôler sur leurs références propres.
 
 ## Fonctionnement
 
@@ -41,3 +42,12 @@ Aucune mesure de fluidité sur une vraie carte graphique ni sur téléphone.
 ## Vérification
 
 `node --test scripts/verify-spee-xenos-v197.mjs`
+
+
+## Correction des bipèdes de films — 29 décembre 2026
+
+`build_xeno.py` produit un métatarse de 0,13 m pour Big Chap et Warrior, avec articulation de cheville à 0,065 m et pivot de pied à 0,012 m. Ces valeurs sont des paramètres de construction cohérents avec le rig, pas des mesures certifiées du costume original. Le talon étendu et l'ergot des variantes de jeu ne leur sont plus appliqués.
+
+`animateXeno` conserve leur course bipède, réduit l'amplitude des pas et le mouvement vertical pour garder les pieds accessibles sans étirement. Les GLB compressés conservent leurs matériaux, leurs articulations et leur version allégée. Le Runner reste inchangé.
+
+Vérifications : `node --test scripts/verify-spee-xenos-v197.mjs`, puis depuis `tools/spee-preview`, `npm run test:film-pose`. Le second contrôle nécessite les dépendances du preview ; il utilise les articulations des GLB livrés et la vraie fonction d'animation Three.js. Il couvre repos, marche, course et attaque, contrôle les matrices finies, la garde au sol et la portée des métatarses. Il ne remplace pas une revue du dessin complet des créatures.

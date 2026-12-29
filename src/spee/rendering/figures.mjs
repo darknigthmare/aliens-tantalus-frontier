@@ -123,9 +123,10 @@ const WEAPONS={
 };
 // Sculpted weapons: grip centre, supporting hand, muzzle and butt measured on the models, in metres.
 const HELD={m41a_pulse_rifle:{fore:[0,-.075,.422],muzzle:[0,.042,.504],butt:[0,.003,-.197],led:[-.0318,-.01,.126,.025,.018,'side']},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[0,.019,.443],muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063]},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
-const WARM={m240_incinerator:0x4a4334,m314_motion_tracker:0x574839};
+// Approximate Brown Bess under neutral light; custom finishes keep their chosen paint.
+const WARM={m41a_pulse_rifle:0x665b49,m240_incinerator:0x4a4334,m314_motion_tracker:0x574839};
 function sculptedWeapon(id,finish){const L=finishById(finish).look,c=finish==='issue'&&WARM[id]||L.body,b=[c,L.bodyRough??.6,L.bodyMetal??.25,'arms'],g=buildMachine(id,{hull:b,hull2:b,gun:[L.metal,.42,.72,'arms']});const u=structuredClone(HELD[id]??{});u.top=new T.Box3().setFromObject(g).max.y;g.userData=u;return g;}
-export function buildWeapon(id,finish='issue'){if(HELD[id]&&machineReady(id))return sculptedWeapon(id,finish);const g=new T.Group();paintJob=finishById(finish).look;(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}
+export function buildWeapon(id,finish='issue'){if(HELD[id]&&machineReady(id))return sculptedWeapon(id,finish);const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}
 
 // --- People ------------------------------------------------------------------------------------------------------------
 export const SKIN=Object.freeze([0xe8c4a4,0xc99773,0x9a6b4a,0x6a4530,0x4a3024]);
@@ -321,17 +322,17 @@ export function buildXeno(kind='drone',seed=0){
  const mk=(r1,r2,la,lb)=>({a:seg(r1,la,shell,body),b:seg(r2,lb,dark,body),la,lb});
  const arms=[],legs=[];
  for(const s of [-1,1]){const A=mk(.033,.026,.35,.36);for(let i=0;i<4;i++){const f=add(A.b,capG(.009,.1,6),bone,(i-1.5)*.022,-.42,.012,-.2,0,(i-1.5)*.12);add(f,G('claw',()=>new T.ConeGeometry(.009,.05,5)),dark,0,-.075,0,Math.PI);}arms.push(A);
-  const B=mk(.052,.036,.44,.42);B.m=seg(.027,.26,shell,body);const ft=group(body);for(let i=0;i<3;i++)add(ft,capG(.014,.13,6),dark,(i-1)*.034,.012,.07,Math.PI/2-.1,0,(i-1)*-.25);B.f=ft;legs.push(B);}
+  const B=mk(.052,.036,.44,.42);B.m=seg(.027,kind==='bigchap'||kind==='warrior'?.13:.26,shell,body);const ft=group(body);for(let i=0;i<3;i++)add(ft,capG(.014,.13,6),dark,(i-1)*.034,.012,.07,Math.PI/2-.1,0,(i-1)*-.25);B.f=ft;legs.push(B);}
  const inner=c.inner?[-1,1].map(()=>mk(.02,.016,.2,.22)):[];
  const tail=[];for(let i=0;i<13;i++){const r=.042*(1-i/15),g=group(body);add(g,plateG(r*2,r*2.1,.15,.4),i%2?dark:shell);add(g,plateG(.012,r*2.2,.06,.2),bone,0,r*1.5,0);tail.push(g);}add(tail[12],G('blade',()=>new T.ConeGeometry(.034,.24,4)),bone,0,0,-.17,-Math.PI/2).scale.z=.35;
  root.scale.setScalar(c.h);
  return {root,body,hip,chest,head,belly,neck,jaw,tongue,arms,legs,inner,tail,kind:'xeno',caste:kind,quad:Boolean(c.quad),phase:seed,seed,t:0,blend:0,fall:0,run:0,scale:c.h,tailPos:tail.map(()=>null)};
 }
 export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0}={}){
- tmp();h.t+=dt;speed/=h.scale;h.phase+=dt*(1.2+speed*1.75)*(speed>.1?1:0);h.blend+=((speed>.1?1:0)-h.blend)*Math.min(1,dt*7);h.run+=((h.quad||speed>3.4?1:0)-h.run)*Math.min(1,dt*4);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*4);
- const m=h.blend,r=h.run,ph=h.phase,sn=Math.sin(ph),br=Math.sin(h.t*1.3+h.seed)*.008,st=(.2+.075*Math.min(6,speed))*m;
- // Walks half upright, runs with the trunk nearly level and the arms reaching for the floor.
- const py=.88-r*.2+Math.abs(Math.cos(ph))*.045*m-(1-m)*.06*(1-r)+br,lean=.5+r*.85-attack*.35,cl=.36;
+ tmp();const filmBiped=h.caste==='bigchap'||h.caste==='warrior';h.t+=dt;speed/=h.scale;h.phase+=dt*(1.2+speed*1.75)*(speed>.1?1:0);h.blend+=((speed>.1?1:0)-h.blend)*Math.min(1,dt*7);h.run+=((h.quad||!filmBiped&&speed>3.4?1:0)-h.run)*Math.min(1,dt*4);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*4);
+ const m=h.blend,r=h.run,ph=h.phase,sn=Math.sin(ph),br=Math.sin(h.t*1.3+h.seed)*.008,st=(filmBiped?.14+.035*Math.min(6,speed):.2+.075*Math.min(6,speed))*m;
+ // The film bipeds keep low heels and an upright trunk; the game-derived castes can run close to the floor.
+ const py=(filmBiped?.82:.88)-r*.2+Math.abs(Math.cos(ph))*(filmBiped?.018:.045)*m-(filmBiped?0:(1-m)*.06*(1-r))+br,lean=.5+r*.85-attack*.35,cl=.36;
  const hx=Math.cos(ph)*.02*m;h.hip.position.set(hx,py,-.06);h.hip.rotation.set(lean*.6,sn*.12*m,Math.cos(ph)*.05*m);
  const cz=-.06+Math.sin(lean)*cl,cy=py+Math.cos(lean)*cl;h.chest.position.set(hx*.6,cy,cz);h.chest.rotation.set(lean,-sn*.14*m,0);
  const nx=Math.sin(h.t*.6+h.seed)*.24*(1-m)*(1-attack),hz=cz+Math.sin(lean)*.27+.13,hy=cy+Math.cos(lean)*.27+.07;h.head.position.set(hx*.4,hy,hz);h.head.rotation.set(.06+r*.05-attack*.18+Math.sin(h.t*.9+h.seed)*.04,nx,Math.sin(h.t*.5)*.06*(1-m));
@@ -339,7 +340,7 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
  h.neck.forEach((b,i)=>{const k=(i+.5)/3,ax=cz+Math.sin(lean)*.25,ay=cy+Math.cos(lean)*.25;b.position.set(hx*.5,ay+(hy-ay)*k,ax+(hz-ax-.03)*k);});
  h.jaw.rotation.x=.1+attack*.6+Math.max(0,Math.sin(h.t*.8+h.seed)-.8)*.9+alert*.14;h.tongue.position.z=h.sculpted?Math.max(0,attack-.25)*.24:.09+attack*.11;
  h.legs.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?Math.PI:0),c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),fz=.03+c*st+(1-m)*s*.1,fy=lift*(.1+.1*r)*m;
-  const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+.2+lift*.05,fz-.14);reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*.6*m,s*.18,0);});
+  const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+(filmBiped?.065:.2)+lift*.05,fz-(filmBiped?.11:.14));reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*.6*m,s*.18,0);});
  h.arms.forEach((A,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI)+.5,c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),rt=v(5,s*.165,.225,0).applyQuaternion(h.chest.quaternion).add(h.chest.position);
   const g=v(6,s*.24,.07+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,r*m);
   if(attack>0){const k=Math.sin(Math.min(1,attack)*Math.PI),t=v(8,s*.16-s*k*.1,hy+.12-k*.32,hz+.34+k*.2);u.lerp(t,i===(h.seed%2)?1:.6);}

@@ -2130,6 +2130,11 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "tools/spee-preview/package-lock.json",
+  "tools/spee-preview/verify-xeno-film-pose.mjs",
+  "docs/spee/reviews-20261229/film-posture-idle.png",
+  "docs/spee/reviews-20261229/film-posture-run.png",
+  "docs/spee/reviews-20261229/m41a-paint.png",
   ".github/workflows/spee-validation.yml",
   "docs/spee/BIBLE_SPEE_USCM.md",
   "docs/spee/SPEE_USCM_V02_PORTAGE.md",
@@ -2908,6 +2913,7 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "src/spee/rendering/earth-skin-worker.mjs",
 ]);
 const SPEE_SOURCE_DIRS_V150 = new Set([
+  "docs/spee/reviews-20261229",
   "tools",
   "docs/spee",
   "src/spee",
