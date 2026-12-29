@@ -2134,6 +2134,7 @@ const SPEE_SOURCE_FILES_V150 = new Set([
   "tools/spee-preview/verify-xeno-film-pose.mjs",
   "tools/spee-preview/verify-weapons-browser.mjs",
   "tools/spee-preview/verify-grenades-browser.mjs",
+  "tools/spee-preview/verify-incinerator-browser.mjs",
   "tools/spee-assets/retain_loader_surfaces.mjs",
   "tools/spee-preview/verify-franchise-browser.mjs",
   "tools/spee-preview/verify-monitor-browser.mjs",

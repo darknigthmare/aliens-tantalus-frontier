@@ -48,7 +48,7 @@ test('Runner retains its raised heel and quadrupedal run',()=>{
 const fallbackM41a=buildWeapon('m41a_pulse_rifle');
 const machineLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const modelDoc=id=>{const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));};
-await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
+await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m240_incinerator','m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
 const humanRig=modelDoc('human-male').nodes.find(n=>n.extras?.rig).extras.rig;
@@ -115,6 +115,19 @@ for(const sex of ['male','female'])test(`M41A ${sex} idle and aimed launches mat
    assert.ok(actual.distanceTo(expected)<1e-6,'first launch frame must align even from low ready');
    for(const i of [0,1]){const anchor=i?h.weapon.userData.fore:h.weapon.userData.grip??[0,-.045,-.005],target=new T.Vector3(...anchor).applyMatrix4(h.weapon.matrixWorld);assert.ok(palmAt(i).distanceTo(target)<.001,`${sex} ${i?'support':'trigger'} palm at pitch ${pitch} crouch ${crouch} yaw ${weaponYaw}: ${palmAt(i).distanceTo(target)} arms ${JSON.stringify({a:h.arms[i].a.position.toArray(),b:h.arms[i].b.position.toArray(),end:h.arms[i].end.toArray(),la:h.arms[i].la,lb:h.arms[i].lb,palm:palmAt(i).toArray(),target:target.toArray()})}`);assert.ok(Math.abs(h.arms[i].a.position.distanceTo(h.arms[i].b.position)-h.arms[i].la)<1e-6,'upper arm stays rigid');assert.ok(Math.abs(h.arms[i].b.position.distanceTo(h.arms[i].end)-h.arms[i].lb)<1e-6,'forearm stays rigid');}
   }
+ }
+});
+
+for(const sex of ['male','female'])test(`M240 ${sex} flame pose follows its accepted axis with both palms on the shipped model`,()=>{
+ const h=buildHuman({look:bareLook,weapon:'m240_incinerator',seed:0,sex}),F=h.fit,g=h.weapon,arms=buildHeldArms(g.userData,{look:bareLook,sex});
+ assert.ok(g.getObjectByName('tank')?.children.some(o=>o.isMesh)&&g.getObjectByName('trigger'),'use the shipped M240');assert.deepEqual(g.userData.muzzle,[0,.051,.65]);
+ const palmOf=(hand,i)=>new T.Vector3((i?-1:1)*Math.abs(F.grip[0]),F.grip[1],F.grip[2]).applyMatrix4(hand.matrixWorld);
+ arms.updateMatrixWorld(true);for(const i of [0,1]){const anchor=i?g.userData.fore:g.userData.grip??[0,-.045,-.005];assert.ok(palmOf(arms.children[i].getObjectByName(i?'handL':'handR'),i).distanceTo(new T.Vector3(...anchor))<.001,'first person palm closes on its actual anchor');}
+ for(const aim of [.35,1])for(const pitch of [-.8,0,.8])for(const crouch of [false,true])for(const weaponYaw of [-.2,0,.2])for(const speed of [0,2]){
+  for(let n=0;n<12;n++)animateHuman(h,1/60,{aim,pitch,crouch,speed});
+  animateHuman(h,1/60,{aim,pitch,crouch,speed,weaponYaw,weaponPitch:pitch});h.root.updateMatrixWorld(true);
+  const actual=new T.Vector3(0,0,1).transformDirection(g.matrixWorld),expected=new T.Vector3(Math.sin(weaponYaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(weaponYaw)*Math.cos(pitch));assert.ok(actual.distanceTo(expected)<1e-6,'jet and visible barrel have one axis even from low ready');
+  for(const i of [0,1]){const anchor=i?g.userData.fore:g.userData.grip??[0,-.045,-.005],target=new T.Vector3(...anchor).applyMatrix4(g.matrixWorld);assert.ok(palmOf(h.arms[i].hand,i).distanceTo(target)<.001,`${sex} M240 palm${i} pitch${pitch} crouch${crouch} yaw${weaponYaw}`);assert.ok(Math.abs(h.arms[i].a.position.distanceTo(h.arms[i].b.position)-h.arms[i].la)<1e-6);assert.ok(Math.abs(h.arms[i].b.position.distanceTo(h.arms[i].end)-h.arms[i].lb)<1e-6);}
  }
 });
 

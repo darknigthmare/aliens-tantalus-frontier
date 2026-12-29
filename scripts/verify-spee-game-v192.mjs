@@ -261,3 +261,86 @@ test('SADAR retains its existing impact shot while the shared blast uses height 
  op.site.boxes.push({min:[-5,0,2.01],max:[5,20,2.015]});op.drain();op.step(.01,{fire:true});const events=op.drain(),blast=events.find(e=>e.type==='blast');
  assert.ok(events.some(e=>e.type==='rocket'));assert.ok(blast&&blast.y>2.8&&blast.z<2.01);assert.ok(op.enemies[0].hp<1000);assert.equal(op.enemies[1].hp,1000);assert.equal(op.projectiles.length,0);
 });
+
+// Native incinerator range: declare passive proxies and replacement solids, keep acceptance, fuel and AI steps.
+const flameRange=({kind='merc',count=1,fuel=100,squad=[]}={})=>{
+ const arsenal=createCareer({name:'Flame range'}).arsenal.checkpoint();arsenal.activeWeapon='m240_incinerator';arsenal.loaded.m240_incinerator=fuel;arsenal.reserve.m240_incinerator=0;
+ const op=createFieldOperation({mission:{...TRAINING[0],threat:{[kind]:count},weapons:undefined},arsenal,seed:7,squad});
+ op.site.boxes.length=op.site.doors.length=0;op.site.indoor=false;op.site.ground=()=>0;
+ Object.assign(op.player,{x:0,y:0,z:0,yaw:0,pitch:0});for(const [i,e] of op.enemies.entries())Object.assign(e,{x:i,y:.61,z:6,mid:1.6,hp:1000,hidden:false,surrendered:true});op.drain();return op;
+};
+const flameShot=op=>{op.step(.01,{fire:true});return op.drain().find(e=>e.type==='shot'&&e.weapon==='m240_incinerator');};
+test('M240 accepted stream shares one 3D aim packet, fuel debit and cadence with damage',()=>{
+ const op=flameRange({count:2});Object.assign(op.enemies[0],{x:0,y:4.73,z:4,mid:5.72});Object.assign(op.enemies[1],{x:0,y:.61,z:4,mid:1.6});op.player.pitch=.8;
+ const before=op.arsenal.state,shot=flameShot(op);assert.ok(shot&&shot.hit);assert.equal(op.arsenal.state.loaded.m240_incinerator,before.loaded.m240_incinerator-1);assert.deepEqual(op.arsenal.state.reserve,before.reserve);
+ assert.deepEqual(shot.from,[0,1.45,0]);assert.deepEqual(shot.direction,[0,Math.sin(.8),Math.cos(.8)]);assert.equal(shot.range,8.5);assert.equal(shot.halfAngle,.12);assert.ok(op.enemies[0].hp<1000);assert.equal(op.enemies[1].hp,1000);
+ assert.deepEqual(op.flameContact.direction,shot.direction);assert.ok(Math.abs(op.enemies[0].hp-(1000-32*.42))<1e-10);assert.equal(op.player.shots,1);assert.equal(op.player.hits,1);
+ assert.equal(flameShot(op),undefined);assert.equal(op.arsenal.state.loaded.m240_incinerator,before.loaded.m240_incinerator-1);
+});
+test('M240 downward aim reaches lower bodies and eggs while level or opposite aim does not',()=>{
+ const down=flameRange({count:2});Object.assign(down.player,{y:5,grounded:false,pitch:-.95});Object.assign(down.enemies[0],{x:0,y:0,z:4,mid:.99});Object.assign(down.enemies[1],{x:0,y:5.61,z:4,mid:6.6});
+ down.eggs.push({id:'low-egg',x:0,y:0,z:4,hp:100,state:'closed',left:0});flameShot(down);assert.ok(down.enemies[0].hp<1000);assert.equal(down.enemies[1].hp,1000);assert.equal(down.eggs[0].hp,94);
+ const level=flameRange();level.enemies[0].y=5;level.enemies[0].mid=5.99;level.eggs.push({id:'near-low',x:0,y:0,z:1,hp:100,state:'closed',left:0});flameShot(level);assert.equal(level.enemies[0].hp,1000);assert.equal(level.eggs[0].hp,100);
+});
+test('M240 keeps the declared 3D cone and physical range boundaries',()=>{
+ for(const angle of [.119,.121]){const op=flameRange();Object.assign(op.enemies[0],{x:Math.sin(angle)*6,y:.61,z:Math.cos(angle)*6,mid:1.6});flameShot(op);assert.equal(op.enemies[0].hp<1000,angle<.12);}
+ for(const distance of [8.49,8.51]){const op=flameRange();Object.assign(op.enemies[0],{x:0,y:.61,z:distance,mid:1.6});flameShot(op);assert.equal(op.enemies[0].hp<1000,distance<8.5);}
+ const behind=flameRange();behind.enemies[0].z=-3;flameShot(behind);assert.equal(behind.enemies[0].hp,1000);
+});
+test('M240 caps the whole stream at a centre obstruction and still checks each body and egg path',()=>{
+ for(const door of [false,true]){const op=flameRange({count:2});Object.assign(op.enemies[0],{x:0,y:.61,z:6,mid:1.6});Object.assign(op.enemies[1],{x:.5,y:.61,z:6,mid:1.6});
+  op.eggs.push({id:'blocked',x:0,y:.4,z:6,hp:100,state:'closed',left:0},{id:'side',x:.5,y:.4,z:6,hp:100,state:'closed',left:0});
+  if(door)op.site.doors.push({id:'flame-door',x:0,z:3,axis:'z',width:.4,open:0,welded:true});else op.site.boxes.push({min:[-.2,0,3],max:[.2,4,3.2]});
+  const shot=flameShot(op);assert.ok(op.enemies.every(e=>e.hp===1000));assert.ok(op.eggs.every(g=>g.hp===100));assert.ok(shot.wall&&shot.end[2]<=3);
+  op.site.boxes.length=op.site.doors.length=0;op.player.cooldown=0;flameShot(op);assert.ok(op.enemies.every(e=>e.hp<1000));assert.ok(op.eggs.every(g=>g.hp===94));
+ }
+ const fringe=flameRange({count:2});Object.assign(fringe.enemies[0],{x:0,y:.61,z:6,mid:1.6});Object.assign(fringe.enemies[1],{x:.5,y:.61,z:6,mid:1.6});fringe.eggs.push({id:'fringe-egg',x:.5,y:.4,z:6,hp:100,state:'closed',left:0});
+ fringe.site.boxes.push({min:[.2,0,3],max:[.3,4,3.2]});const freeCore=flameShot(fringe);assert.equal(freeCore.wall,false);assert.ok(fringe.enemies[0].hp<1000);assert.equal(fringe.enemies[1].hp,1000);assert.equal(fringe.eggs[0].hp,100);
+ const open=flameRange();open.site.doors.push({id:'flame-open',x:0,z:3,axis:'z',width:4,open:1,welded:false});flameShot(open);assert.ok(open.enemies[0].hp<1000);
+ const overlap=flameRange();overlap.site.boxes.push({min:[-.2,0,-.2],max:[.2,4,.2]});const shot=flameShot(overlap);assert.equal(overlap.enemies[0].hp,1000);assert.deepEqual(shot.end,shot.from);
+});
+test('M240 does not cross a terrain ridge or a closed-room roof; open and tall rooms keep their own clearance',()=>{
+ const ridge=flameRange();ridge.site.ground=(x,z)=>z>=2&&z<=3?2:0;const stopped=flameShot(ridge);assert.equal(ridge.enemies[0].hp,1000);assert.ok(stopped.end[2]<2.01);
+ for(const roof of [3.4,6,Infinity]){const op=flameRange();op.site.indoor=true;op.site.rooms=[{x:0,z:0,open:roof===Infinity,...(roof===6?{tall:6}:{})}];Object.assign(op.enemies[0],{x:0,y:4,z:4,mid:4.99});op.player.pitch=.7;const shot=flameShot(op);
+  assert.equal(op.enemies[0].hp<1000,roof>4.99);if(roof===3.4)assert.ok(shot.wall&&shot.end[1]<3.4);}
+});
+test('M240 last fuel unit produces accepted heat; empty fuel, reload, other weapons and loader strikes do not invent it',()=>{
+ const last=flameRange({kind:'stalker',fuel:1}),target=last.enemies[0];Object.assign(target,{x:0,y:0,z:6,mid:1.1,surrendered:false,awake:true,visible:true,think:.2,cool:10});const hp=target.hp,shot=flameShot(last);
+ assert.ok(shot&&last.flameContact);assert.equal(last.arsenal.state.loaded.m240_incinerator,0);assert.equal(target.ai.adaptation.fire,0);assert.equal(target.pendingFlameHit,true);assert.equal(target.hp,hp);
+ last.step(.05,{});assert.ok(last.flameContact);last.step(.05,{});last.step(.05,{});assert.equal(last.flameContact,null);last.step(.05,{});assert.equal(target.ai.adaptation.fire,1);assert.ok(target.ai.fireExposure>0);assert.equal(target.pendingFlameHit,false);
+ for(const scenario of ['empty','reload','rifle','loader']){const op=flameRange({kind:'stalker',fuel:scenario==='empty'?0:100}),e=op.enemies[0];Object.assign(e,{x:0,y:0,z:6,mid:1.1,surrendered:false,awake:true,visible:true,think:0,cool:10});
+  if(scenario==='reload')op.player.reloading=1;if(scenario==='rifle')op.equip('m41a_pulse_rifle');if(scenario==='loader')op.player.loader=true;
+  flameShot(op);assert.equal(op.flameContact,null,scenario);assert.equal(e.ai.adaptation.fire,0,scenario);assert.equal(e.ai.fireExposure,0,scenario);}
+});
+test('M240 flame reaction uses the actual shooter cone and occlusion, including when a mate is nearer prey',()=>{
+ for(const scenario of ['wall','off-axis','far-mate']){const op=flameRange({kind:'stalker',squad:scenario==='far-mate'?['lindholm']:[]}),e=op.enemies[0];Object.assign(e,{x:0,y:0,z:scenario==='far-mate'?20:6,mid:1.1,surrendered:false,awake:true,visible:true,think:0,cool:10});
+  if(scenario==='wall')op.site.boxes.push({min:[-5,0,3],max:[5,5,3.2]});if(scenario==='off-axis')op.player.yaw=Math.PI;if(scenario==='far-mate')Object.assign(op.mates[0],{x:0,y:0,z:21,cool:10});
+  flameShot(op);assert.equal(e.ai.adaptation.fire,0,scenario);assert.equal(e.ai.fireExposure,0,scenario);assert.equal(e.fled,0,scenario);}
+ const valid=flameRange({kind:'stalker'}),e=valid.enemies[0];Object.assign(e,{x:0,y:0,z:6,mid:1.1,surrendered:false,awake:true,visible:true,think:0,cool:10});const hp=e.hp;flameShot(valid);for(let n=0;n<40&&!e.hidden;n++)valid.step(.01,{fire:true});
+ assert.ok(e.hidden&&e.vent>0);assert.equal(e.hp,hp);assert.equal(valid.player.kills,0);assert.ok(e.ai.adaptation.fire>=1);
+});
+test('M240 accepted heat is ephemeral across equipment and checkpoint changes',()=>{
+ const op=flameRange();flameShot(op);assert.ok(op.flameContact);op.equip('m41a_pulse_rifle');assert.equal(op.flameContact,null);op.equip('m240_incinerator');assert.equal(op.flameContact,null);
+ op.player.cooldown=0;flameShot(op);assert.ok(op.flameContact);const resumed=createFieldOperation({mission:op.mission,resume:JSON.parse(JSON.stringify(op.checkpoint()))});assert.equal(resumed.flameContact,null);
+});
+
+
+test('M240 accepted thermal cues coalesce until normal AI batches instead of accelerating the creature clock',()=>{
+ const op=flameRange({kind:'bigchap'}),e=op.enemies[0];Object.assign(e,{x:0,y:.39,z:6,mid:1.6,surrendered:false,awake:true,visible:true,think:.2,cool:10,hp:10000});
+ let ai=e.ai;const updates=[];Object.defineProperty(e,'ai',{get:()=>ai,set:v=>{ai=v;updates.push(op.time);},configurable:true});
+ for(let n=0;n<100;n++)op.step(.01,{fire:true});
+ assert.ok(100-op.arsenal.state.loaded.m240_incinerator>=8);assert.ok(updates.length>=3&&updates.length<=5,updates.join(','));
+ assert.ok(updates.slice(1).every((time,i)=>time-updates[i]>=.21));assert.ok(e.ai.adaptation.fire>0&&e.ai.adaptation.fire<=updates.length);
+});
+
+
+test('M240 handling origin and near barrel probes stop low cover and a narrow off-axis pole',()=>{
+ const low=flameRange();low.site.boxes.push({min:[-2,0,.7],max:[2,1.5,.9]});const lowShot=flameShot(low);assert.equal(low.enemies[0].hp,1000);assert.ok(lowShot.wall&&lowShot.end[2]<=.7);
+ const pole=flameRange();pole.site.boxes.push({min:[.16,1.2,.6],max:[.2,1.8,.65]});const poleShot=flameShot(pole);assert.equal(pole.enemies[0].hp,1000);assert.ok(poleShot.wall&&poleShot.end[2]<=.6);
+ assert.equal(pole.flameDistance(poleShot.from,poleShot.direction,8.5),8.5,'the centre is clear; the conservative barrel side probe causes this stop');
+ const crouched=flameRange();crouched.step(.01,{fire:true,crouch:true});const crouchShot=crouched.drain().find(e=>e.type==='shot'&&e.weapon==='m240_incinerator');assert.deepEqual(crouchShot.from,[0,.9,0]);
+});
+test('M240 narrow stream reaches a nearby torso proxy even when its centre lies below or above the axis',()=>{
+ for(const kind of ['merc','queen']){const op=flameRange({kind}),e=op.enemies[0],height=kind==='queen'?4.4:1.8;Object.assign(e,{x:0,y:0,z:2,mid:height*.55});const shot=flameShot(op);
+  assert.ok(Math.abs(Math.atan2(e.mid-shot.from[1],e.z))>shot.halfAngle);assert.ok(e.hp<1000,kind);assert.equal(shot.hit,true,kind);}
+});
