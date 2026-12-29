@@ -185,3 +185,79 @@ test('M56 exposes the same pure pre-dispersion aim used by the shot and falls ba
  op.player.reloading=0;op.player.down=1;assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
  op.player.down=0;op.equip('m41a_pulse_rifle');assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
 });
+
+// Projectile range fixture: keep native steps/ammo, replace scenery with declared solids and passive mercenary proxies.
+const grenadeRange=(count=0)=>{
+ const op=createFieldOperation({mission:{...TRAINING[0],threat:{merc:count},weapons:undefined},seed:7});
+ op.site.boxes.length=op.site.doors.length=0;op.site.indoor=false;op.site.ground=()=>0;
+ Object.assign(op.player,{x:0,y:0,z:0,yaw:0,pitch:0});
+ for(const [i,e] of op.enemies.entries())Object.assign(e,{x:1,y:0,z:1+i*3,mid:.99,hp:1000,hidden:false,surrendered:true});op.drain();return op;
+};
+const advanceGrenade=(op,seconds,dt=.05)=>{for(let n=0;n<Math.round(seconds/dt)&&op.status==='active';n++)op.step(dt,{});};
+test('M41A launches one visible grenade with travel time, gravity and one ammunition charge',()=>{
+ const op=grenadeRange(),before=op.arsenal.state;op.step(.05,{grenade:true});const events=op.drain(),p=op.projectiles[0];
+ assert.equal(events.filter(e=>e.type==='grenadeLaunch').length,1);assert.ok(!events.some(e=>e.type==='blast'));
+ assert.equal(p.kind,'m40');assert.ok(Math.abs(p.z-1.4)<1e-10);assert.ok(Math.abs(p.y-(1.45-9.81*.05**2/2))<1e-10);
+ assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);assert.deepEqual(op.arsenal.state.loaded,before.loaded);
+ op.step(.05,{grenade:true});assert.equal(op.projectiles.length,1);assert.equal(op.arsenal.state.grenades30mm,before.grenades30mm-1);
+ advanceGrenade(op,1);const all=op.drain();assert.equal(op.projectiles.length,0);assert.equal(all.filter(e=>e.type==='grenadeImpact').length,1);assert.equal(all.filter(e=>e.type==='blast').length,1);
+ const impact=all.find(e=>e.type==='grenadeImpact');assert.ok(impact.z>14&&impact.z<16);assert.ok(impact.y>.025&&impact.y<.06);
+ advanceGrenade(op,.5);assert.ok(!op.drain().some(e=>e.type==='blast'));
+});
+test('M41A trajectory matches across valid step sizes and keeps straight flight with gravity off',()=>{
+ const coarse=grenadeRange(),fine=grenadeRange();coarse.step(.05,{grenade:true});fine.step(.01,{grenade:true});advanceGrenade(coarse,.15);advanceGrenade(fine,.19,.01);
+ for(const key of ['x','y','z','vx','vy','vz','age'])assert.ok(Math.abs(coarse.projectiles[0][key]-fine.projectiles[0][key])<1e-9,key);
+ const drift=grenadeRange();drift.site.zeroG=true;drift.step(.05,{grenade:true});advanceGrenade(drift,.95);
+ assert.ok(Math.abs(drift.projectiles[0].y-1.45)<1e-10);assert.ok(Math.abs(drift.projectiles[0].z-28)<1e-9);
+ advanceGrenade(drift,5.1);assert.equal(drift.projectiles.length,0);assert.ok(!drift.drain().some(e=>e.type==='blast'||e.type==='grenadeImpact'));
+});
+test('M41A sweeps a thin wall, damages the launch side and protects targets, eggs and player behind cover',()=>{
+ const op=grenadeRange(3);Object.assign(op.enemies[0],{x:1,z:1});Object.assign(op.enemies[1],{x:0,z:3.5});Object.assign(op.enemies[2],{x:1,y:8,z:1});
+ op.eggs.push({id:'near',x:-1,y:0,z:1,hp:1000,state:'open'},{id:'far',x:0,y:0,z:3.5,hp:1000,state:'open'});
+ op.site.boxes.push({min:[-10,-1,2.01],max:[10,10,2.015]});op.step(.05,{grenade:true});
+ // Move the shooter behind the same wall before impact; the explosion must respect that cover too.
+ Object.assign(op.player,{x:0,z:3.5});const hp=op.player.health;advanceGrenade(op,.05);const impact=op.drain().find(e=>e.type==='grenadeImpact');
+ assert.ok(impact&&impact.z<2.01&&impact.z>1.97);assert.ok(op.enemies[0].hp<1000);assert.equal(op.enemies[1].hp,1000);assert.equal(op.enemies[2].hp,1000);
+ assert.ok(op.eggs[0].hp<1000);assert.equal(op.eggs[1].hp,1000);assert.equal(op.player.health,hp);
+});
+test('M41A detonates against a creature proxy and a closed door, but crosses an open doorway',()=>{
+ const body=grenadeRange(1);Object.assign(body.enemies[0],{x:0,z:8});body.step(.05,{grenade:true});advanceGrenade(body,.4);const bodyImpact=body.drain().find(e=>e.type==='grenadeImpact');
+ assert.ok(bodyImpact&&bodyImpact.z<8&&bodyImpact.z>7);assert.ok(body.enemies[0].hp<1000);
+ for(const open of [0,1]){const op=grenadeRange();op.site.doors.push({id:'range-door',x:0,z:2,axis:'z',width:10,open,welded:!open});op.step(.05,{grenade:true});advanceGrenade(op,.1);
+  const impact=op.drain().find(e=>e.type==='grenadeImpact');if(open){assert.equal(impact,undefined);assert.ok(op.projectiles[0].z>4);}else assert.ok(impact&&impact.z<2);}
+});
+test('M41A respects closed roofs, tall-room roofs and open sky',()=>{
+ for(const height of [3.4,6,Infinity]){const op=grenadeRange();op.site.indoor=true;op.site.rooms=[{x:0,z:0,open:height===Infinity,...(height===6?{tall:6}:{})}];op.player.pitch=1.3;op.step(.05,{grenade:true});advanceGrenade(op,.25);
+  const impact=op.drain().find(e=>e.type==='grenadeImpact');if(height===Infinity){assert.equal(impact,undefined);assert.ok(op.projectiles.length);}else{assert.ok(impact);assert.ok(impact.y<height&&impact.y>height-.06);}}
+});
+test('M41A checkpoint retains active rounds and serials without refunding or relaunching',()=>{
+ const op=grenadeRange();op.step(.05,{grenade:true});const cp=JSON.parse(JSON.stringify(op.checkpoint()));
+ const again=createFieldOperation({mission:op.mission,resume:cp});again.site.boxes.length=again.site.doors.length=0;again.site.indoor=false;again.site.ground=()=>0;
+ assert.deepEqual(again.projectiles,op.projectiles);assert.equal(again.arsenal.state.grenades30mm,op.arsenal.state.grenades30mm);assert.ok(!again.drain().some(e=>e.type==='grenadeLaunch'));
+ // Projectiles stay in their world coordinates; the existing checkpoint player spawn remains an objective checkpoint.
+ advanceGrenade(op,.1);advanceGrenade(again,.1);for(const key of ['x','y','z','age'])assert.ok(Math.abs(op.projectiles[0][key]-again.projectiles[0][key])<1e-10);
+ cp.projectiles[0].x=999;assert.notEqual(again.projectiles[0].x,999);
+ for(const mutate of [s=>s.projectiles[0].x=NaN,s=>s.projectiles[0].age=-1,s=>s.projectiles.push({...s.projectiles[0]}),s=>s.projectiles[0].kind='unknown',s=>s.projectileSerial=0,s=>s.projectiles[0].vz=1e9]){const bad=structuredClone(op.checkpoint());mutate(bad);assert.throws(()=>createFieldOperation({mission:op.mission,resume:bad}),/Invalid field projectiles/);}
+ advanceGrenade(again,1);again.player.cooldown=0;again.step(.01,{grenade:true});assert.equal(again.projectiles[0].id,2);
+});
+test('M41A cannot launch from occupied hands, disabled mission loadouts or the wrong active weapon',()=>{
+ for(const busy of ['down','loader','carry','latched','reloading']){const op=grenadeRange();op.player[busy]=busy==='latched'?{left:5,need:7,id:'none'}:1;const ammo=op.arsenal.state.grenades30mm;op.step(.01,{grenade:true});assert.equal(op.arsenal.state.grenades30mm,ammo,busy);assert.equal(op.projectiles.length,0,busy);}
+ // Armed is fixed at field creation, as the other weapon guards are.
+ const mission={...TRAINING[0],unarmed:true};const quiet=createFieldOperation({mission});quiet.step(.01,{grenade:true});assert.equal(quiet.projectiles.length,0);
+ const wrong=grenadeRange();wrong.equip('m240_incinerator');wrong.step(.01,{grenade:true});assert.equal(wrong.projectiles.length,0);
+});
+
+
+test('M41A cannot bypass a wall at the muzzle, and an empty launcher emits no launch or blast',()=>{
+ const near=grenadeRange();near.site.boxes.push({min:[-2,0,.03],max:[2,3,.035]});near.step(.05,{grenade:true});const impact=near.drain().find(e=>e.type==='grenadeImpact');
+ assert.ok(impact&&impact.z>=0&&impact.z<.03);assert.equal(near.projectiles.length,0);
+ const source=grenadeRange(),cp=source.checkpoint();cp.arsenal.grenades30mm=0;const empty=createFieldOperation({mission:source.mission,resume:cp});empty.drain();empty.step(.05,{grenade:true});
+ assert.equal(empty.projectiles.length,0);assert.ok(!empty.drain().some(e=>e.type==='grenadeLaunch'||e.type==='blast'));
+});
+test('SADAR retains its existing impact shot while the shared blast uses height and a safe wall-side point',()=>{
+ const arsenal=createCareer({name:'Rocket range'}).arsenal.checkpoint();arsenal.activeWeapon='m83_sadar';arsenal.carriedWeapons.push('m83_sadar');arsenal.loaded.m83_sadar=1;
+ const op=createFieldOperation({mission:{...TRAINING[0],threat:{merc:2},weapons:undefined},arsenal,seed:7});op.site.boxes.length=op.site.doors.length=0;op.site.indoor=false;
+ Object.assign(op.player,{x:0,y:0,z:0,pitch:.6,yaw:0});for(const [i,e] of op.enemies.entries())Object.assign(e,{x:1,y:i?10:0,z:1,mid:i?10.99:.99,hp:1000,hidden:false,surrendered:true});
+ op.site.boxes.push({min:[-5,0,2.01],max:[5,20,2.015]});op.drain();op.step(.01,{fire:true});const events=op.drain(),blast=events.find(e=>e.type==='blast');
+ assert.ok(events.some(e=>e.type==='rocket'));assert.ok(blast&&blast.y>2.8&&blast.z<2.01);assert.ok(op.enemies[0].hp<1000);assert.equal(op.enemies[1].hp,1000);assert.equal(op.projectiles.length,0);
+});

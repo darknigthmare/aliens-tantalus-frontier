@@ -45,9 +45,10 @@ test('Runner retains its raised heel and quadrupedal run',()=>{
 
 
 // Machine meshes are the shipped GLBs. Human tests use their shipped rest rig without meshes or face maps.
+const fallbackM41a=buildWeapon('m41a_pulse_rifle');
 const machineLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const modelDoc=id=>{const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));};
-await loadMachines(T,{urls:Object.fromEntries(['m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
+await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
 const humanRig=modelDoc('human-male').nodes.find(n=>n.extras?.rig).extras.rig;
@@ -71,6 +72,50 @@ test('M37A2 cycles its real slide once, support palm follows, both views return 
  }
  assert.equal(pump.position.z,rest,'no drift after completion');
  const smart=buildWeapon('m56_smartgun'),before=smart.children.map(p=>p.position.toArray());assert.equal(animateWeapon(smart,.38),0);assert.deepEqual(smart.children.map(p=>p.position.toArray()),before);
+});
+
+for(const sex of ['male','female'])test(`M41A underbarrel pump follows accepted grenades and the ${sex} support palm in both views`,()=>{
+ const g=buildWeapon('m41a_pulse_rifle'),pump=g.getObjectByName('pump'),rest=pump.position.z,arms=buildHeldArms(g.userData,{look:bareLook,sex}),human=buildHuman({look:bareLook,weapon:'m41a_pulse_rifle',seed:0,sex});
+ assert.ok(pump.children.some(n=>n.isMesh),'use the shipped underbarrel pump');
+ assert.deepEqual(g.userData.glMuzzle,[0,-.011,.5224],'anchor is build_weapons.py gl_muzzle in model coordinates');
+ assert.ok(g.userData.glMuzzle[1]<g.userData.muzzle[1],'launch from the lower barrel');
+ for(let n=0;n<90;n++)animateHuman(human,1/60,{aim:1});
+ const handPalm=(h,i)=>new T.Vector3((i?-1:1)*Math.abs(human.fit.grip[0]),human.fit.grip[1],human.fit.grip[2]).applyMatrix4(h.matrixWorld);
+ for(const age of [0,.12,.23,.38,.54,.66,.85,Infinity]){
+  assert.equal(animateWeapon(g,age),0,'rifle shots must not cycle the underbarrel');
+  const shift=animateWeapon(g,Infinity,age);arms.userData.pump(shift);arms.updateMatrixWorld(true);
+  assert.ok(Math.abs((pump.position.z-rest)-shift)<1e-10);
+  const target=new T.Vector3(...g.userData.fore);target.z+=shift;
+  assert.ok(handPalm(arms.children[1].getObjectByName('handL'),1).distanceTo(target)<1e-5,`first person palm at ${age}`);
+  animateHuman(human,1/60,{aim:1,grenadeAge:age});human.root.updateMatrixWorld(true);
+  const thirdTarget=new T.Vector3(...human.weapon.userData.fore);thirdTarget.z+=shift;thirdTarget.applyMatrix4(human.weapon.matrixWorld);
+  assert.ok(handPalm(human.arms[1].hand,1).distanceTo(thirdTarget)<.001,`third person palm at ${age}: ${handPalm(human.arms[1].hand,1).distanceTo(thirdTarget)} / ${handPalm(human.arms[1].hand,1).toArray()} / ${thirdTarget.toArray()}`);
+  if(age>=.66)assert.equal(shift,0);else if(age>.12)assert.ok(shift<0);
+ }
+ assert.equal(pump.position.z,rest,'no drift after completion');
+ assert.equal(animateWeapon(g,Infinity,.38),-.075,'stroke is a project animation setting');
+ assert.equal(animateWeapon(g,.38),0,'ordinary shot also resets a previous grenade pose');
+ const shotgun=buildWeapon('m37a2_shotgun');assert.equal(animateWeapon(shotgun,Infinity,.38),0,'grenade event must not cycle M37A2');assert.equal(animateWeapon(shotgun,.38),-.085);
+});
+
+test('M41A fallback cycles its existing lower fore-end without moving the barrel',()=>{
+ const pump=fallbackM41a.getObjectByName('pump'),rest=pump.position.z,fixed=fallbackM41a.children.filter(o=>o!==pump),positions=fixed.map(o=>o.position.toArray());assert.ok(pump.children.length>0);assert.deepEqual(fallbackM41a.userData.glMuzzle,[0,0,.614]);
+ assert.equal(animateWeapon(fallbackM41a,.38),0);assert.equal(pump.position.z,rest);
+ assert.equal(animateWeapon(fallbackM41a,Infinity,.38),-.075);assert.equal(pump.position.z,rest-.075);assert.deepEqual(fixed.map(o=>o.position.toArray()),positions,'barrel and body stay fixed');
+ assert.equal(animateWeapon(fallbackM41a,Infinity,.7),0);assert.equal(pump.position.z,rest);
+});
+
+for(const sex of ['male','female'])test(`M41A ${sex} idle and aimed launches match the accepted direction without stretching hands`,()=>{
+ const h=buildHuman({look:bareLook,weapon:'m41a_pulse_rifle',seed:0,sex}),F=h.fit,palmAt=i=>new T.Vector3((i?-1:1)*Math.abs(F.grip[0]),F.grip[1],F.grip[2]).applyMatrix4(h.arms[i].hand.matrixWorld);
+ for(const aim of [.35,1])for(const pitch of [-.8,0,.8])for(const crouch of [false,true])for(const weaponYaw of [-.2,0,.2]){
+  for(let n=0;n<45;n++)animateHuman(h,1/60,{aim,pitch,crouch});
+  for(const grenadeAge of [0,.04,.1]){
+   animateHuman(h,1/60,{aim,pitch,crouch,grenadeAge,weaponYaw,weaponPitch:pitch});h.root.updateMatrixWorld(true);
+   const actual=new T.Vector3(0,0,1).transformDirection(h.weapon.matrixWorld),expected=new T.Vector3(Math.sin(weaponYaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(weaponYaw)*Math.cos(pitch));
+   assert.ok(actual.distanceTo(expected)<1e-6,'first launch frame must align even from low ready');
+   for(const i of [0,1]){const anchor=i?h.weapon.userData.fore:h.weapon.userData.grip??[0,-.045,-.005],target=new T.Vector3(...anchor).applyMatrix4(h.weapon.matrixWorld);assert.ok(palmAt(i).distanceTo(target)<.001,`${sex} ${i?'support':'trigger'} palm at pitch ${pitch} crouch ${crouch} yaw ${weaponYaw}: ${palmAt(i).distanceTo(target)} arms ${JSON.stringify({a:h.arms[i].a.position.toArray(),b:h.arms[i].b.position.toArray(),end:h.arms[i].end.toArray(),la:h.arms[i].la,lb:h.arms[i].lb,palm:palmAt(i).toArray(),target:target.toArray()})}`);assert.ok(Math.abs(h.arms[i].a.position.distanceTo(h.arms[i].b.position)-h.arms[i].la)<1e-6,'upper arm stays rigid');assert.ok(Math.abs(h.arms[i].b.position.distanceTo(h.arms[i].end)-h.arms[i].lb)<1e-6,'forearm stays rigid');}
+  }
+ }
 });
 
 test('M56 rigid links keep the plate socket, elbow and offset spigot connected while carrying',()=>{

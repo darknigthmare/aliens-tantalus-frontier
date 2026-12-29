@@ -40,7 +40,8 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'vp70_pistol':hiss(1900,.1,.32,{to:620});tone(270,95,.07,.22,{type:'square'});break;
    case'dv303_bolt_gun':hiss(700,.14,.5,{type:'lowpass',to:120});tone(1400,180,.05,.2,{type:'square'});hiss(3200,.2,.14,{delay:.06});break;
    case'm83_sadar':case'rocket':hiss(600,.9,.7,{type:'lowpass',to:140});tone(110,40,.3,.45);hiss(2600,.5,.2,{delay:.05,to:700});break;
-   case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50});tone(90,26,.8,.7);break;
+   case'grenadeLaunch':hiss(650,.13,.2,{type:'lowpass',to:160,at:arg});tone(140,46,.12,.32,{at:arg});break;
+   case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50,at:arg});tone(90,26,.8,.7,{at:arg});break;
    case'ping':tone(1080+arg*900,1040+arg*860,.07,.16,{type:'triangle'});break;
    case'tick':tone(410,400,.03,.045,{type:'triangle'});break;
    case'step':hiss(420+(arg?180:0),.07,.09,{type:'lowpass',to:150});if(arg)tone(520,330,.05,.018,{type:'triangle'});break;

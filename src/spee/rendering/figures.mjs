@@ -76,7 +76,7 @@ function tmp(){if(!_x){_x=vA();_y=vA();_z=vA();_m=new T.Matrix4();_d=vA();_k=vA(
 // Point a segment (its length runs down -Y) from a to b, keeping its front toward the pole.
 function aim(seg,a,b,pole){_y.copy(a).sub(b).normalize();_z.copy(pole).addScaledVector(_y,-pole.dot(_y));if(_z.lengthSq()<1e-6)_z.set(0,0,1);_z.normalize();_x.crossVectors(_y,_z);_m.makeBasis(_x,_y,_z);seg.quaternion.setFromRotationMatrix(_m);seg.position.copy(a);}
 // Two-bone reach. The joint bends toward the pole; an unreachable target straightens the limb without stretching it.
-function reach(limb,root,target,pole){tmp();const {a,b,la,lb}=limb;_d.copy(target).sub(root);const L=Math.min(la+lb-.004,Math.max(.05,_d.length()));_d.normalize();const c=(la*la+L*L-lb*lb)/(2*la*L),h=la*Math.sqrt(Math.max(0,1-c*c));
+function reach(limb,root,target,pole){tmp();const {a,b,la,lb}=limb;_d.copy(target).sub(root);const L=Math.min(la+lb-.004,Math.max(.05,Math.abs(la-lb)+.004,_d.length()));_d.normalize();const c=(la*la+L*L-lb*lb)/(2*la*L),h=la*Math.sqrt(Math.max(0,1-c*c));
  _p.copy(pole).addScaledVector(_d,-pole.dot(_d)).normalize();_k.copy(root).addScaledVector(_d,la*c).addScaledVector(_p,h);_q.copy(root).addScaledVector(_d,L);aim(a,root,_k,_p);const e=limb.end??(limb.end=vA());e.copy(_q);aim(b,_k,_q,_p);return e;}
 
 // --- Weapons: origin at the pistol grip, muzzle toward +Z ------------------------------------------------------------
@@ -97,11 +97,11 @@ const WEAPONS={
   add(g,slab('m41r',[[-.115,.01],[-.115,.098],[-.08,.116],[.335,.116],[.4,.1],[.4,.028],[.345,.004],[.13,-.006],[-.02,-.004]],.056),b);add(g,slab('m41t',[[-.045,.116],[-.02,.146],[.27,.146],[.3,.116]],.03),k);add(g,slab('m41s',[[.0,.146],[.012,.158],[.03,.158],[.034,.146]],.02),k);
   tube(g,b,.031,.395,.64,.052);ringsOn(g,k,.0335,.42,.625,6,.052);for(let a=0;a<6;a++)for(let i=0;i<5;i++)add(g,boxG(.007,.004,.02),d,Math.cos(a*1.047)*.031,.052+Math.sin(a*1.047)*.031,.44+i*.041,0,0,a*1.047+Math.PI/2);
   tube(g,k,.0115,.62,.8,.066);tube(g,k,.0165,.765,.815,.066);tube(g,d,.007,.812,.818,.066);add(g,slab('m41f',[[.63,.07],[.64,.112],[.65,.112],[.655,.07]],.008,.002),k);
-  tube(g,k,.021,.3,.61,.0);tube(g,d,.016,.606,.614,.0);tube(g,k,.0275,.4,.56,.0);ringsOn(g,d,.0295,.415,.545,8,.0,.006);
+  tube(g,k,.021,.3,.61,.0);tube(g,d,.016,.606,.614,.0);const pump=group(g);pump.name='pump';tube(pump,k,.0275,.4,.56,.0);ringsOn(pump,d,.0295,.415,.545,8,.0,.006);
   add(g,slab('m41m',[[.135,-.16],[.21,-.166],[.222,.004],[.146,.004]],.034),k);for(const z of [.16,.186])for(const s of [-1,1])add(g,boxG(.003,.11,.008),d,s*.018,-.08,z,.07);gripOn(g);
   for(const s of [-1,1])add(g,cylG(.0055,.0055,.13,10),k,s*.017,.066,-.17,Math.PI/2);add(g,slab('m41b',[[-.262,-.034],[-.262,.108],[-.238,.112],[-.228,.03],[-.236,-.034]],.042,.006),d);
   screws(g,.0285,[[-.09,.03],[-.09,.085],[.09,.02],[.09,.095],[.33,.03],[.33,.095]]);vents(g,.0285,.2,5,.075);add(g,boxG(.003,.03,.075),d,.0285,.07,.05);add(g,boxG(.012,.008,.03),k,.03,.1,.13);
-  const h=group(g,0,.128,-.062);add(h,boxG(.05,.03,.034),k);const led=add(h,boxG(.04,.02,.002),mat('led',0x220000,{emissive:0xff2a12,glow:1.6}),0,.001,-.0185);led.name='led';g.userData={fore:[0,-.03,.47],muzzle:[0,.066,.83],butt:[0,.04,-.24],led:[0,.129,-.082,.044,.022]};},
+  const h=group(g,0,.128,-.062);add(h,boxG(.05,.03,.034),k);const led=add(h,boxG(.04,.02,.002),mat('led',0x220000,{emissive:0xff2a12,glow:1.6}),0,.001,-.0185);led.name='led';g.userData={fore:[0,-.03,.47],muzzle:[0,.066,.83],glMuzzle:[0,0,.614],butt:[0,.04,-.24],led:[0,.129,-.082,.044,.022]};},
  m41ae2_heavy_rifle(g){const k=steel(),d=dark();if(machineReady('m41a_pulse_rifle')){const m=sculptedWeapon('m41a_pulse_rifle','issue');g.add(m);for(const c of m.children)if(c.name==='magazine')c.visible=false;tube(g,k,.017,.49,.86,.042);ringsOn(g,d,.021,.52,.82,9,.042,.012);tube(g,k,.024,.85,.91,.042);add(g,cylG(.058,.058,.066,26),k,0,-.13,.13,0,0,Math.PI/2);add(g,cylG(.047,.047,.07,26),d,0,-.13,.13,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.22,10),k,s*.045,-.07,.62,.35,0,s*.4);g.userData={...m.userData,muzzle:[0,.042,.92]};return;}
   WEAPONS.m41a_pulse_rifle(g);tube(g,k,.02,.6,1.0,.066);ringsOn(g,d,.024,.64,.96,9,.066,.012);tube(g,k,.027,.99,1.05,.066);add(g,cylG(.062,.062,.07,26),k,0,-.075,.18,0,0,Math.PI/2);add(g,cylG(.05,.05,.074,26),d,0,-.075,.18,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.24,10),k,s*.045,-.05,.72,.35,0,s*.4);g.userData={...g.userData,muzzle:[0,.066,1.06]};},
  m56_smartgun(g){const k=steel(),b=body(),d=dark();add(g,slab('sgr',[[-.06,.0],[-.06,.12],[.02,.145],[.46,.14],[.52,.1],[.52,.03],[.4,-.005]],.085),k);tube(g,k,.032,.5,.82,.08);ringsOn(g,d,.036,.54,.78,9,.08,.01);tube(g,k,.017,.8,1.06,.08);tube(g,b,.031,1.03,1.13,.08,0,18,.024);for(let i=0;i<4;i++)add(g,boxG(.066,.006,.012),d,0,.08,1.05+i*.018);
@@ -122,19 +122,20 @@ const WEAPONS={
  m83_sadar(g){const b=body(),k=steel(),d=dark();tube(g,b,.058,-.42,.52,.1,0,26);tube(g,k,.066,.46,.54,.1,0,26);tube(g,d,.05,.538,.542,.1,0,26);tube(g,k,.05,-.5,-.4,.1,0,26,.066);tube(g,d,.044,-.502,-.498,.1,0,26);ringsOn(g,k,.061,-.3,.38,4,.1,.02);gripOn(g,0,.03);add(g,slab('sdf',[[.2,-.06],[.235,-.064],[.26,.05],[.21,.05]],.032,.008),d);add(g,boxG(.05,.07,.12),k,-.075,.15,.06);add(g,cylG(.018,.018,.004,18),lens(),-.075,.16,.122,Math.PI/2);add(g,slab('sdp',[[-.26,-.03],[-.27,.05],[-.12,.05],[-.14,.0]],.05,.01),d);for(let i=0;i<3;i++)add(g,boxG(.004,.02,.05),mat('ylw',0xc79a2a),.058,.1,-.2+i*.08);g.userData={fore:[0,-.0,.24],muzzle:[0,.1,.56],butt:[0,.02,-.22]};}
 };
 // Sculpted weapons: grip centre, supporting hand, muzzle and butt measured on the models, in metres.
-const HELD={m41a_pulse_rifle:{fore:[0,-.075,.422],muzzle:[0,.042,.504],butt:[0,.003,-.197],led:[-.0318,-.01,.126,.025,.018,'side']},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[0,.019,.443],muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063],stockless:true},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
+const HELD={m41a_pulse_rifle:{fore:[0,-.075,.422],muzzle:[0,.042,.504],glMuzzle:[0,-.011,.5224],butt:[0,.003,-.197],led:[-.0318,-.01,.126,.025,.018,'side']},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[0,.019,.443],muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063],stockless:true},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
 // Approximate Brown Bess under neutral light; custom finishes keep their chosen paint.
 const WARM={m41a_pulse_rifle:0x665b49,m240_incinerator:0x4a4334,m314_motion_tracker:0x574839};
 function sculptedWeapon(id,finish){const L=finishById(finish).look,c=finish==='issue'&&WARM[id]||L.body,b=[c,L.bodyRough??.6,L.bodyMetal??.25,'arms'],g=buildMachine(id,{hull:b,hull2:b,gun:[L.metal,.42,.72,'arms']});const u=structuredClone(HELD[id]??{});u.top=new T.Box3().setFromObject(g).max.y;g.userData=u;return g;}
 export function buildWeapon(id,finish='issue'){if(HELD[id]&&machineReady(id))return sculptedWeapon(id,finish);const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}
 
-// The slide and support hand share one stroke after an accepted shot; timing is a gameplay adaptation.
-export function animateWeapon(g,shotAge=Infinity){
- if(g?.name!=='m37a2_shotgun')return 0;
+// The slide and support hand share one stroke after an accepted shot; strokes/timing are project adaptations.
+export function animateWeapon(g,shotAge=Infinity,grenadeAge=Infinity){
+ if(g?.name!=='m37a2_shotgun'&&g?.name!=='m41a_pulse_rifle')return 0;
+ const underbarrel=g.name==='m41a_pulse_rifle',age=underbarrel?grenadeAge:shotAge;
  const pump=g.getObjectByName('pump');if(!pump)return 0;
  pump.userData.restZ??=pump.position.z;
- const pull=shotAge<.12||shotAge>=.66?0:shotAge<.34?(shotAge-.12)/.22:shotAge<.42?1:1-(shotAge-.42)/.24;
- const shift=pull>0?-.085*Math.min(1,pull):0;pump.position.z=pump.userData.restZ+shift;return shift;
+ const pull=age<.12||age>=.66?0:age<.34?(age-.12)/.22:age<.42?1:1-(age-.42)/.24;
+ const shift=pull>0?-(underbarrel?.075:.085)*Math.min(1,pull):0;pump.position.z=pump.userData.restZ+shift;return shift;
 }
 
 // --- People ------------------------------------------------------------------------------------------------------------
@@ -233,7 +234,8 @@ export function buildForearm(from,to,{look=null,skin=1,left=false}={}){
  o.position.copy(A);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());o.traverse(m=>{m.castShadow=false;});return o;}
 const S1=()=>new T.Vector3(),V=[];const v=(i,x,y,z)=>{while(V.length<=i)V.push(S1());return V[i].set(x,y,z);};
 // speed m/s, aim 0..1 weapon shouldered, pitch look angle, crouch, dead, sit
-export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false,sit=false,talk=false,float=false,hurt=false,back=false,shotAge=Infinity,weaponYaw=0,weaponPitch=null}={}){
+export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false,sit=false,talk=false,float=false,hurt=false,back=false,shotAge=Infinity,grenadeAge=Infinity,weaponYaw=0,weaponPitch=null}={}){
+ const grenadeBusy=h.weapon?.name==='m41a_pulse_rifle'&&grenadeAge>=0&&grenadeAge<.66;if(grenadeBusy){aim=1;if(grenadeAge<.12)h.aim=1;}
  tmp();h.t+=dt;h.phase+=dt*(2.2+speed*1.55)*(speed>.15?1:0)*(back?-1:1);h.blend+=((speed>.15?1:0)-h.blend)*Math.min(1,dt*7);h.cr=(h.cr??0)+((crouch?1:0)-(h.cr??0))*Math.min(1,dt*7);h.aim=(h.aim??0)+(aim-(h.aim??0))*Math.min(1,dt*8);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*(dead?4:6));
  const m=h.blend,run=Math.min(1,Math.max(0,(speed-2.6)/3)),st=(.17+.062*Math.min(6,speed))*m,ph=h.phase,sn=Math.sin(ph),breath=Math.sin(h.t*1.7+h.seed)*.004;
  const bob=-Math.abs(Math.cos(ph))*.022*m*(1+run),F=h.fit??FIT,py=F.py-h.cr*.3-(sit?.45:0)+bob-m*.018-run*.03,shift=Math.sin(h.t*.45+h.seed*2)*.018*(1-m),px=Math.cos(ph)*.014*m+shift,lean=run*.2+m*.04+h.cr*.24+h.aim*.05;
@@ -250,16 +252,19 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
  if(h.model)settle(h,a0(h),talk,dead);
  const shoulder=(s,i)=>{const p=h.model?v(i,s*F.sh.x,F.sh.y,F.sh.z):v(i,s*.174,.372,-.006);p.applyQuaternion(h.chest.quaternion);p.add(h.chest.position);return p;};
  if(h.weapon){
-  const W=h.weapon,u=W.userData,pump=animateWeapon(W,shotAge),a=h.aim,hy=h.head.position.y+(h.model?-.017*F.k:0),ix=h.model?.032*a:0,low=1-a,sway=sn*.012*m;let wx,wy,wz;
+  const W=h.weapon,u=W.userData,pump=animateWeapon(W,shotAge,grenadeAge),a=h.aim,hy=h.head.position.y+(h.model?-.017*F.k:0),ix=h.model?.032*a:0,low=1-a,sway=sn*.012*m;let wx,wy,wz;
   // Low ready: muzzle down and across. Shouldered: butt in the right shoulder pocket, sights under the eyes.
   if(u.pistol){wx=-.02-.08*low;wy=hy-.03-.42*low;wz=.44-.16*low+h.chest.position.z;}
   else if(u.hip){wx=u.mount?-.22:-.2;wy=py+(u.mount?.22:.2);wz=u.mount?-.06:.2;}
-  else{wx=-.135-.02*low+ix;wy=(u.top&&h.model?hy+.092-u.top:hy-.045)-.27*low;wz=(u.stockless?.18:.27)-.03*low+.445*sy*.6;}
+  else{wx=-.135-.02*low+ix;wy=(u.top&&h.model?hy+.092-u.top:hy-.045)-.27*low;wz=(u.stockless?.18:W.name==='m41a_pulse_rifle'?.13*(F.k??1):.27)-.03*low+.445*sy*.6;}
   W.position.set(wx+sway,wy+bob*.4+breath,wz);W.rotation.set(-pitch*a+low*(u.hip?.12:.52),low*(u.pistol?.2:u.hip?.12:.62)+.03*a,0);
-  if(u.mount&&weaponPitch!==null)W.rotation.set(-weaponPitch,weaponYaw,0,'YXZ');W.updateMatrix();if(h.rig)carry(h,W);const grip=v(3,...(u.grip??GRIP0)).applyMatrix4(W.matrix),fore=v(4,u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);
+  if(u.mount&&weaponPitch!==null||grenadeBusy&&grenadeAge<.12)W.rotation.set(-(weaponPitch??pitch),weaponYaw,0,'YXZ');W.updateMatrix();if(h.rig)carry(h,W);const grip=v(3,...(u.grip??GRIP0)).applyMatrix4(W.matrix),fore=v(4,u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);
   // Wrists sit behind the palms, elbows low and out.
   const sr=shoulder(-1,5),sl=shoulder(1,6),wr=v(7,0,0,0).copy(grip).sub(sr).normalize().multiplyScalar(-.06).add(grip),wl=v(8,0,0,0).copy(fore).sub(sl).normalize().multiplyScalar(-.06).add(fore);
-  if(h.model){hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null));}
+  if(h.model){
+   // Keep the rigid M41A inside both wrists' reach; keep both arm segments and the weapon at their shipped scale.
+   if(W.name==='m41a_pulse_rifle')for(let pass=0;pass<4;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
+   hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null));}
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
   if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
@@ -287,7 +292,7 @@ let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g
  Y.normalize(); Z.addScaledVector(Y,-Z.dot(Y)).normalize();X.crossVectors(Y,Z);_hm.makeBasis(X,Y,Z);const q=qt(2).setFromRotationMatrix(_hm).premultiply(wq);
  const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);
  // Half of the roll goes to the forearm, as the radius does.
- const r=A.twist.userData.rest,tw=qt(4).copy(loc).multiply(qt(5).copy(A.hand.userData.rest).invert());const n=Math.hypot(tw.y,tw.w)||1;tw.set(0,tw.y/n,0,tw.w/n);if(tw.w<0)tw.set(0,-tw.y,0,-tw.w);A.twist.quaternion.copy(r).premultiply(qt(6).identity().slerp(tw,.55));}
+ const r=A.twist.userData.rest,tw=qt(4).copy(loc).multiply(qt(5).copy(A.hand.userData.rest).invert());const n=Math.hypot(tw.y,tw.w)||1;tw.set(0,tw.y/n,0,tw.w/n);if(tw.w<0)tw.set(0,-tw.y,0,-tw.w);A.twist.quaternion.copy(r).premultiply(qt(6).identity().slerp(tw,.55));return w;}
 const GRIP0=[0,-.045,-.005];
 // Smartgun harness: a plate on the chest and a two-link arm that carries the weapon at its mount.
 function rigSmartgun(h,armored){const m=buildMachine('m56_harness'),[plate,up,fore]=['plate','arm_upper','arm_fore'].map(n=>m.getObjectByName(n));const z=h.fit.k*(armored?.165:.135);plate.position.set(0,.13,z);plate.rotation.x=-.12;h.chest.add(plate);h.body.add(up,fore);h.rig={plate,up,fore,z};}
