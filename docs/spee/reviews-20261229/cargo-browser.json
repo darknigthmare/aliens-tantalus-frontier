@@ -1,0 +1,138 @@
+{
+  "hangar": {
+    "dropship": {
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "box": {
+        "min": [
+          -14.425974845886232,
+          -6.854534149169922e-7,
+          21.652000427246094
+        ],
+        "max": [
+          10.100933074951172,
+          7.640000343322754,
+          34.347999572753906
+        ],
+        "size": [
+          24.526907920837402,
+          7.640001028776169,
+          12.695999145507812
+        ]
+      }
+    },
+    "apc": {
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "box": {
+        "min": [
+          8.399999976158142,
+          -0.011925041675567627,
+          7.249999523162842
+        ],
+        "max": [
+          11.585000038146973,
+          2.748485267162323,
+          14.6740003824234
+        ],
+        "size": [
+          3.1850000619888306,
+          2.7604103088378906,
+          7.424000859260559
+        ]
+      }
+    },
+    "height": 10,
+    "fixture": "VESTA-6 C, fresh profile, no ambient NPCs, programmed camera inside hangar; no wall or vehicle hidden"
+  },
+  "flight": {
+    "mode": "approach",
+    "third": true,
+    "craftVisible": true,
+    "cockpitVisible": false,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "eye": [
+      0,
+      4.660000324249268,
+      7.84999942779541
+    ],
+    "sourceEye": [
+      0,
+      3.16,
+      5.3
+    ],
+    "cockpitScale": [
+      1,
+      1,
+      1
+    ],
+    "range": 343.3522,
+    "worldAltitude": 343.3522,
+    "gear": 0,
+    "platform": 0,
+    "fixture": "ch09-solstice-outpost seed2179, range shortened to350m; native B frame renderer paused; programmed draws separate"
+  },
+  "touchdown": {
+    "gear": 0.9992534141916234,
+    "range": 75.72849999999997,
+    "platform": 0
+  },
+  "unloading": {
+    "accepted": true,
+    "platform": 0.783464332683993,
+    "altitude": 0,
+    "fixture": "range shortened again to0.5m with lateral drift+10m, then0.6s of actual approach updates to accepted touchdown"
+  },
+  "cockpit": {
+    "visible": true,
+    "exteriorVisible": false,
+    "eyeError": 1.7763568394002505e-15,
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "handoff": {
+    "accepted": [
+      -9.889693286309868,
+      0,
+      -58
+    ],
+    "parked": [
+      -9.889693286309868,
+      0,
+      -58
+    ],
+    "checkpoint": {
+      "x": -9.889693286309868,
+      "y": 0,
+      "z": -58
+    },
+    "orphan": false,
+    "lightFrame": false,
+    "fixture": "signed pose from accepted off-axis landing; actual stepApproach fade callback creates the mission, with no direct startField call or post-touchdown coordinate injection for this handoff"
+  },
+  "cleanup": {
+    "orphan": false,
+    "cockpits": 0,
+    "far": 900
+  },
+  "praetorian": {
+    "skins": 7,
+    "triangles": 130712,
+    "kind": "praetorian",
+    "fixture": "one declared Praetorian relocated2.5m ahead with health1000, quality2 for near LOD, shadows disabled, pixel ratio0.5; movement6m/s pose driven by view update; programmed review camera inside arrival room; no AI or mission completion claimed"
+  },
+  "errors": []
+}

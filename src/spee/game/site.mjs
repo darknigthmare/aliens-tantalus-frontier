@@ -2,12 +2,17 @@
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
 import {setDoorModes} from './devices.mjs';
 import {landmarkOf,landmarkSpot} from './landmarks.mjs';
-import {fittedBoxes} from './aboard-plan.mjs';
+import {fittedBoxes,HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes,parkedVehicleBoxes} from './aboard-plan.mjs';
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 import {deckedShip} from './wells.mjs';
 
 export const CELL=10;
+export const SURFACE_LANDING=Object.freeze({x:0,z:-58});
+// Clear the measured deployed airframe, including prop radius and a one-metre working margin.
+const LANDING_PARTS=HANGAR_MODEL_PARTS.ud4l.map(([,x0,,z0,x1,,z1])=>({minX:x0+SURFACE_LANDING.x,maxX:x1+SURFACE_LANDING.x,minZ:z0+SURFACE_LANDING.z,maxZ:z1+SURFACE_LANDING.z}));
+const clearLanding=(x,z,radius)=>LANDING_PARTS.every(b=>Math.hypot(Math.max(b.minX-x,0,x-b.maxX),Math.max(b.minZ-z,0,z-b.maxZ))>radius+1);
+const landingPropRadius=(kind,w,d,scale)=>kind==='tree'?3.3*scale:Math.hypot(w,d)/2;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);
  return()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296;};}
 const pick=(r,a)=>a[Math.floor(r()*a.length)%a.length];
@@ -112,7 +117,7 @@ function missionInterior(m,seed){
 
 export function surfaceGround(seed){
  const r=rng('ground'+seed),w=Array.from({length:5},()=>[r()*.05+.02,r()*.05+.02,r()*6.28,r()*.7+.35]);
- return(x,z)=>{let h=0;for(const [a,b,p,k] of w)h+=Math.sin(x*a+z*b+p)*k;const d=Math.hypot(x,z+52),flat=Math.min(1,Math.max(0,(d-12)/16));return h*flat;};
+ return(x,z)=>{let h=0;for(const [a,b,p,k] of w)h+=Math.sin(x*a+z*b+p)*k;const d=Math.hypot(x,z+52),flat=Math.min(1,Math.max(0,(d-18)/16));return h*flat;};
 }
 const FLORA={'planet-4':'conifer','OR-41':'steppe'};
 function missionSurface(m,seed){
@@ -123,7 +128,7 @@ function missionSurface(m,seed){
  // The ground of a landmark is levelled, and nothing else is set down on it.
  const lm=landmarkOf(m.id),at=lm?landmarkSpot(points,spawn,R):null,level=at?wild(at.x,at.z):0,ground=at?(x,z)=>{const k=Math.min(1,Math.max(0,(Math.hypot(x-at.x,z-at.z)-lm.r)/6));return level+(wild(x,z)-level)*k*k*(3-2*k);}:wild;
  const nearPath=(x,z,k)=>path.some((p,i)=>{if(!i)return false;const q=path[i-1],vx=p.x-q.x,vz=p.z-q.z,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-q.x)*vx+(z-q.z)*vz)/L));return Math.hypot(x-q.x-vx*t,z-q.z-vz*t)<k;});
- const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);if(at&&Math.hypot(x-at.x,z-at.z)<lm.r+Math.max(w,d)/2)return;props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
+ const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);if(!clearLanding(x,z,landingPropRadius(kind,w,d,s))||at&&Math.hypot(x-at.x,z-at.z)<lm.r+Math.max(w,d)/2)return;props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
  for(let i=0,tries=0;i<44&&tries<500;tries++){const x=(r()*2-1)*(R-4),z=(r()*2-1)*(R-4);if(Math.hypot(x,z+52)<16||nearPath(x,z,6))continue;solid('rock',x,z,.5+r()*1.6,r()*6.28);i++;}
  const flora=FLORA[m.worldId]??null;if(flora==='conifer'){const t=rng(m.id+':trees:'+seed);for(let i=0,k=0;i<95&&k<900;k++){const x=(t()*2-1)*(R-3),z=(t()*2-1)*(R-3);if(Math.hypot(x,z+52)<15||nearPath(x,z,7.5)||boxes.some(b=>x>b.min[0]-1&&x<b.max[0]+1&&z>b.min[2]-1&&z<b.max[2]+1))continue;solid('tree',x,z,.75+t()*.6,t()*6.28);i++;}}
  points.forEach((p,i)=>{const s=i%2?1:-1;solid('shelter',p.x+s*7.5,p.z+3.2,1);solid('crate',p.x-s*3.4,p.z+2.4);solid('barrel',p.x-s*3.6,p.z-2);lamps.push({x:p.x+s*2.6,y:ground(p.x,p.z)+3,z:p.z+2.8,outdoor:true});});
@@ -139,7 +144,7 @@ function missionSurface(m,seed){
 function missionBase(m,seed){
  const r=rng(m.base+':base'),R=74,g0=surfaceGround(m.base),C={x:0,z:16},W=33,D=27,boxes=[],props=[],lamps=[],buildings=[];
  const ground=(x,z)=>{const d=Math.hypot(Math.max(0,Math.abs(x-C.x)-W-2),Math.max(0,Math.abs(z-C.z)-D-2));return g0(x,z)*Math.min(1,d/16);};
- const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
+ const solid=(kind,x,z,s=1,yaw=0)=>{const [w,h,d]=propSize(kind).map(v=>v*s),y=ground(x,z);if(!clearLanding(x,z,landingPropRadius(kind,w,d,s)))return;props.push({kind,x,y,z,yaw,scale:s});boxes.push({id:'s'+boxes.length,min:[x-w/2,y-2,z-d/2],max:[x+w/2,y+h,z+d/2],mat:'prop'});};
  const house=(profileId,x,z,w,d)=>{const p=getStructureProfile(profileId),h=buildingHeight(p),id='b'+buildings.length;buildings.push({id,profileId,category:p.category,kit:'frontier',name:p.name,x,z,w,d,h,progress:1});boxes.push({id,min:[x-w/2,0,z-d/2],max:[x+w/2,h,z+d/2],mat:'building'});};
  const wall=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/8)),along=Math.abs(x1-x0)>Math.abs(z1-z0);for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,k=L/n,id='w'+buildings.length;buildings.push({id,profileId:'CB-DEF-01',category:'defense',kit:'frontier',name:'',x,z,w:k,d:1.4,h:3,yaw:along?0:Math.PI/2,progress:1});boxes.push({id,min:along?[x-k/2,-2,z-.7]:[x-.7,-2,z-k/2],max:along?[x+k/2,3,z+.7]:[x+.7,3,z+k/2],mat:'building'});}};
  const [x0,x1,z0,z1]=[C.x-W,C.x+W,C.z-D,C.z+D];wall(x0,z0,-5,z0);wall(5,z0,x1,z0);wall(x1,z0,x1,z1);wall(x1,z1,x0,z1);wall(x0,z1,x0,C.z+6);wall(x0,C.z-2,x0,z0);
@@ -234,17 +239,19 @@ const missionNostromo=(m,seed)=>authoredShip(m,seed,{height:2.8,
   lamp(dock.x-1,5.8,dock.z);lamp(dock.x-10,6,dock.z);
  }});
 const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true};return authoredShip(m,seed,{height:8.2,
- rooms:[['pad',0,0,'hangar',[],H],['h2',1,0,'hangar',[],H],['h3',0,1,'hangar',[],H],['h4',1,1,'hangar',[],H],['h5',0,2,'hangar',[],H],['h6',1,2,'hangar',[],H]],
- links:[['pad','h2',CELL],['pad','h3',CELL],['h2','h4',CELL],['h3','h4',CELL],['h3','h5',CELL],['h4','h6',CELL],['h5','h6',CELL]],
+ rooms:[['pad',0,0,'hangar',[],H],['h2',1,0,'hangar',[],H],['h3',0,1,'hangar',[],H],['h4',1,1,'hangar',[],H],['h5',0,2,'hangar',[],H],['h6',1,2,'hangar',[],H],['h7',0,3,'hangar',[],H],['h8',1,3,'hangar',[],H],['h9',0,4,'hangar',[],H],['h10',1,4,'hangar',[],H]],
+ links:[['pad','h2',CELL],['pad','h3',CELL],['h2','h4',CELL],['h3','h4',CELL],['h3','h5',CELL],['h4','h6',CELL],['h5','h6',CELL],['h5','h7',CELL],['h6','h8',CELL],['h7','h8',CELL],['h7','h9',CELL],['h8','h10',CELL],['h9','h10',CELL]],
  goals:{su_loader:['pad',2.4,-2.2],su_queen:['h4',0,0],su_airlock:['h3',3.9,2.4]},
  extra(site,{at,block,solid,show,lamp}){
+  // The added rear work apron is a project adaptation; the encounter's six original rooms and goals stay in place.
+  site.boxes=site.boxes.filter(b=>b.mat!=='wall'||b.min[0]<-4.79||b.max[0]>14.79||b.min[2]<-4.79||b.max[2]>44.79);
   site.look='vesta6';for(const q of site.rooms)for(const a of [-2.5,2.5])for(const b of [-2.5,2.5])if(!(q.id==='h3'&&a<0&&b>0))show('sulaco_hangar_floor',q.x+a,q.z+b);
   site.airlock={x:-2.5,z:12.5,depth:4,open:0,eject:0,loader:'parked'};
   // The archive stages the grapple over this well; the player stays on its rim until ladder traversal exists.
   block(-2.5,12.5,3.4,4.4,1);
   solid('loader',2.4,-3.9,0,'pad');site.parkedLoaderCollider=site.boxes.at(-1).id;
-  solid('missilerack',-3.1,-.6,0,'pad');solid('missilecart',13,-2.6,.0,'h2');solid('powercart',6.2,-4,0,'h2');solid('cratebay',-3.4,3,Math.PI/2,'pad');solid('cratebay',13.4,28,-Math.PI/2,'h6');solid('bomblift',-3.6,22,0,'h5');solid('kiosk',8.2,-3.9,0,'h2');
-  site.ship={x:11,z:18.5,full:true};block(11,18.5,3,14,3.4);show('sulaco_dropship_crane',11,18.5);
+  solid('missilerack',-3.1,-.6,0,'pad');solid('missilecart',13,-2.6,.0,'h2');solid('powercart',6.2,-4,0,'h2');solid('cratebay',-3.4,3,Math.PI/2,'pad');solid('cratebay',13.4,28,-Math.PI/2,'h8');solid('bomblift',-3.6,30,0,'h7');solid('kiosk',8.2,-3.9,0,'h2');
+  site.ship={x:5,z:34,yaw:0,full:true};site.crane={x:-1.5,z:22,yaw:0};site.boxes.push(...parkedVehicleBoxes('ud4l',site.ship,'sulaco'),...parkedVehicleBoxes('sulaco_dropship_crane',site.crane,'sulaco'));show('sulaco_dropship_crane',site.crane.x,site.crane.z);
   for(const [x,z] of [[-3.6,6.5],[3.6,26.5],[13.6,8]]){solid('flood',x,z,x<5?Math.PI/2:-Math.PI/2);lamp(x+(x<5?1:-1),2.5,z);}
   for(const z of [2.5,7.5,22.5])show('sulaco_catwalk',14.75,z,-Math.PI/2);show('sulaco_bay_door',-4.7,17.5,Math.PI/2);show('sulaco_chain_hoist',4,14);
  }});};
@@ -284,15 +291,26 @@ export const HUB_STATIONS=Object.freeze(Object.fromEntries(Object.entries(DECKS)
 export function createHubSite(deck){
  const d=DECKS[deck];if(!d)throw Error('Unknown VESTA-6 deck');
  const rooms=d.rooms.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props,fit:FITTINGS[id]??[],vent:false})),links=d.links.map(([a,b,wide])=>({a,b,wide:Boolean(wide)}));
- const site=indoorSite({id:'vesta6-'+deck,env:'vesta6',rooms,links,start:'lift',height:deck==='C'?5.2:3.4,seed:'vesta6'+deck});
+ if(deck==='C'){
+  // One continuous working volume; the old four bay identifiers keep their stations.
+  for(let gz=1;gz<=4;gz++)for(let gx=-1;gx<=1;gx++){
+   let room=rooms.find(q=>q.gx===gx&&q.gz===gz);
+   if(!room){room={id:`hangar-c-${gx}-${gz}`,gx,gz,kind:'hangar',vent:false};rooms.push(room);}
+   room.props=[];room.fit=[];
+  }
+  const bays=rooms.filter(q=>q.kind==='hangar');
+  for(const a of bays)for(const b of bays)if(b.gx===a.gx+1&&b.gz===a.gz||b.gz===a.gz+1&&b.gx===a.gx){let link=links.find(l=>l.a===a.id&&l.b===b.id||l.a===b.id&&l.b===a.id);if(!link){link={a:a.id,b:b.id};links.push(link);}link.wide=true;link.gap=CELL;}
+ }
+ const site=indoorSite({id:'vesta6-'+deck,env:'vesta6',rooms,links,start:'lift',height:deck==='C'?HANGAR_C.height:3.4,seed:'vesta6'+deck});
+ if(deck==='C')site.boxes=site.boxes.filter(b=>b.mat!=='wall'||b.min[0]<-14.79||b.max[0]>14.79||b.min[2]<5.21||b.max[2]>44.79);
  const at=(room,dx,dz)=>{const m=rooms.find(q=>q.id===room);return{x:m.x+dx,z:m.z+dz,room};};
  // Sleepers lie side by side, heads to the machinery; officers sit at their consoles.
  const seats={A:[['conseat',-.75,12.6,0],['conseat',.75,12.6,0],['conseat',-2.6,9.35,-Math.PI/2],['conseat',-2.6,10.7,-Math.PI/2]],B:[-3.7,-1.85,0,1.85,3.7].map(x=>['cryopod',x,12.15,Math.PI])}[deck]??[];
  for(const [kind,x,z,yaw] of seats){const [w,h,l]=propSize(kind),t=Math.abs(Math.sin(yaw))>.5,a=t?l:w,b=t?w:l;site.props.push({kind,x,y:0,z,yaw,room:deck==='A'?'bridge':'cryo'});site.boxes.push({id:'s'+site.boxes.length,min:[x-a/2,0,z-b/2],max:[x+a/2,h,z+b/2],mat:'prop'});}
  site.boxes.push(...fittedBoxes(deck));site.deck=deck;for(const l of site.lamps)l.flicker=false;
- if(deck==='C')site.decor=[[14.78,7.5],[14.78,12.5],[14.78,17.5],[14.78,22.5]].map(([x,z])=>({id:'sulaco_catwalk',x,z,yaw:-Math.PI/2}));
+ if(deck==='C')site.decor=[[14.78,7.5],[14.78,12.5],[14.78,37.5],[14.78,42.5]].map(([x,z])=>({id:'sulaco_catwalk',x,z,yaw:-Math.PI/2}));
  // The dropship rests across the two rear bays; its hull is solid, its wings are walked under.
- if(deck==='C'){const h=site.rooms.find(q=>q.id==='hangar4');site.ship={x:h.x-5,z:h.z};site.boxes.push({id:'ship',min:[site.ship.x-7,0,h.z-1.1],max:[site.ship.x+5.1,3.4,h.z+1.1],mat:'prop'});}
+ if(deck==='C'){site.ship={...HANGAR_C.ship};site.apc={...HANGAR_C.apc};site.loader={...HANGAR_C.loader};site.boxes.push(...hangarVehicleBoxes());}
  site.stations=[...d.stations.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)})),{id:'lift',...at('lift',0,-3)}];
  site.crew=d.crew.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)}));
  site.stations.at(-1).panel={x:0,z:-4.72,yaw:0};setDoorModes(site);

@@ -1,3 +1,4 @@
+import {approachLandingPoint} from '../game/approach.mjs';
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
 import {buildLandmark} from './landmarks-view.mjs';
 import {BODIES} from './structures.mjs';
@@ -290,10 +291,14 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    weather.material.onBeforeCompile=q=>{q.uniforms.dry=shared.dry;q.vertexShader='uniform float dry;\n'+q.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nif(length(mvPosition.xyz)<dry)gl_Position=vec4(2.,2.,2.,1.);');};root.add(weather);}
  }
  // The way in.
- if(site.env==='surface'&&!site.colony){const s=buildDropship();s.position.set(0,site.ground(0,-64),-64);root.add(s);}
- else if(site.indoor&&site.rooms[0].open&&!lived(site)){const s=buildDropship();s.position.set(site.rooms[0].x,-.3,site.rooms[0].z-13.5);root.add(s);}
- if(site.ship?.full){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);root.add(s);}
- if(site.deck==='C'){const s=buildDropship();s.position.set(site.ship.x,0,site.ship.z);s.scale.setScalar(.72);s.rotation.y=Math.PI/2;root.add(s);const a=buildApc(),b=site.rooms.find(r=>r.id==='hangar2');a.position.set(b.x+1.4,0,b.z-1.6);a.rotation.y=-.5;a.scale.setScalar(.8);root.add(a);}
+ if(site.deck!=='C'&&((site.env==='surface'&&!site.colony)||(site.indoor&&site.rooms[0].open&&!lived(site))||site.ship?.full)){const s=buildDropship(),at=approachLandingPoint(site);s.position.set(at.x,at.y,at.z);root.add(s);root.userData.arrivalDropship=s;}
+ if(site.deck==='C'){
+  const s=buildDropship(),a=buildApc(),l=buildLoader();s.position.set(site.ship.x,0,site.ship.z);s.rotation.y=site.ship.yaw;a.position.set(site.apc.x,0,site.apc.z);a.rotation.y=site.apc.yaw;l.position.set(site.loader.x,site.loader.y,site.loader.z);l.rotation.y=site.loader.yaw;root.add(s,a,l);root.userData.hangarVehicles={dropship:s,apc:a,loader:l};
+  const strips=[],mark=(x,z,w,d)=>{strips.push({min:[x-w/2,.006,z-d/2],max:[x+w/2,.014,z+d/2]});};
+  for(const x of [-14,14])mark(x,28,.08,18);for(const z of [19,37])mark(0,z,28,.08);
+  for(const x of [-2.6,2.6])mark(site.apc.x+x,site.apc.z,.08,9);for(const z of [-4.5,4.5])mark(site.apc.x,site.apc.z+z,5.2,.08);
+  mesh(mergeBoxes(T,strips,1),mat('hangar-lines',0xb7a04d,{rough:.85}),false);
+ }
  if(site.landmark){const o=buildLandmark(T,site.landmark.id,fuse);o.position.set(site.landmark.x,site.landmark.y,site.landmark.z);root.add(o);}
  if(site.buildings&&!site.yard)for(const b of site.buildings)root.add(buildColonyBuilding(T,b));
  // Streets of the colony: beaten tracks between plots, a post under every lamp, a parked M577 by the way in.

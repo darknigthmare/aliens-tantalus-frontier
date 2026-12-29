@@ -1,10 +1,21 @@
 """UD-4L Cheyenne dropship, Aliens (1986), weapon bays deployed and ramp down.
 Reference: HCG/Sideshow licensed replica 911817, front/top/rear gallery views.
-Drawn at the project's 17 m length; image ratios are visual estimates, not canonical measurements."""
+Shared metric cargo reconstruction; HCG paired views guide project proportions, not authenticated film measurements."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from build_apc import hull, plate, bar, bolts, text, grille, join, finish
+
+AIR_LIFT=1.25
+XZ_SCALE=1.5
+CARGO=dict(width=3.8,length=9.2,centerZ=.15,openRear=.72,openFront=.10,closedDeck=2.10)
+COCKPIT_TRANSLATION=Vector((0,AIR_LIFT+.25,2.55))
+def air(o):
+    if o.get('cockpit_part'):o.matrix_world=Matrix.Translation(COCKPIT_TRANSLATION)@o.matrix_world
+    elif not o.get('cargo_metric'):
+        center=sum((o.matrix_world@v.co for v in o.data.vertices),Vector())/max(1,len(o.data.vertices));shift=math.copysign(abs(float(o.get('side_shift',0))),center.x)
+        o.matrix_world=Matrix.Translation((0,AIR_LIFT+float(o.get('roof_rise',0)),0))@Matrix.Diagonal((XZ_SCALE,1,XZ_SCALE,1))@Matrix.Translation((shift,0,0))@o.matrix_world
+    return o
 
 def ring(w, yt, yb, z, n=28, pt=2.6, pb=2.6, top=1.0, sweep=0, x0=0):
     """Closed section: half width w, separate roundness above and below, narrower top if asked."""
@@ -35,13 +46,13 @@ def tex(P, s, o, right, up, h, slot='white', **k): P.extend(text(s, o, right, up
 def fuselage():
     P = []; add = P.append
     # Hold: flat slab sides, rounded keel sweeping up into the tail.
-    st = [(3.2, .93, 3.6, 1.69), (2.0, .93, 3.6, 1.69), (0, .93, 3.6, 1.69), (-1.4, .93, 3.6, 1.69), (-2.3, .92, 3.65, 1.71), (-3.2, .84, 3.9, 1.95), (-3.8, .74, 4.2, 2.33), (-4.8, .58, 4.38, 3.03), (-5.6, .48, 4.36, 3.26), (-6.7, .4, 4.31, 3.42), (-8.02, .29, 4.22, 3.5)]
-    f = loft('hold', [ring(w, a, b, z, 36, 7 if z > -3 else 4.5, 7 if z > -1 else 5) for z, w, a, b in st], 'hull')
-    cut(f, box('bay', (1.62, 1.3, 4.1), 'dark', (0, 2.0, .98), bev=0)); sharp(f); add(f)
-    for a in (box('b1', (1.7, .04, 4.2), 'dark', (0, 2.66, .98), bev=0), box('b2', (.03, .92, 4.15), 'interior', (.82, 2.22, .98), bev=0), box('b3', (.03, .92, 4.15), 'interior', (-.82, 2.22, .98), bev=0), box('b4', (1.66, .92, .03), 'interior', (0, 2.22, 3.04), bev=0), box('b5', (1.66, .92, .03), 'interior', (0, 2.22, -1.08), bev=0)): add(a)
-    for k in range(8): add(box('br', (1.6, .06, .05), 'hull2', (0, 2.62, 2.8 - k * .52), bev=0))
+    st=[(3.2,1.54,4.35,.85),(2.,1.54,4.35,.85),(0,1.54,4.35,.85),(-1.4,1.54,4.35,.85),(-2.3,1.54,4.35,.85),(-3.,1.52,4.35,.88),(-3.8,1.,4.2,2.33),(-4.8,.65,4.38,3.03),(-5.6,.48,4.36,3.26),(-6.7,.4,4.31,3.42),(-8.02,.29,4.22,3.5)]
+    f=loft('hold',[ring(w,a,b,z,36,7 if z>-3 else 4.5,7 if z>-3 else 5) for z,w,a,b in st],'hull')
+    cut(f,box('bay',(2.75,4.3,6.6),'dark',(0,1.92,.1),bev=0));sharp(f);add(f)
+    for side in (-1,1):add(box('bay_lip',(.06,3.20,6.35),'interior',(side*1.385,2.48,.1),bev=.004))
     add(plate('tend', [(-.24, 3.56, -8.03), (.24, 3.56, -8.03), (.24, 4.16, -8.03), (-.24, 4.16, -8.03)], .02, 'dark', 0))
     # Cockpit: boat hull below, faceted canopy above, bulbous nose.
+    cockpit_start=len(P)
     ck = [(6.92, .1, 2.42, 2.22), (6.89, .24, 2.56, 2.1), (6.8, .34, 2.68, 2.02), (6.62, .42, 2.79, 1.94), (6.4, .465, 2.84, 1.89), (6.15, .485, 2.82, 1.85), (5.6, .505, 2.86, 1.77), (5.0, .53, 3.0, 1.68), (4.4, .56, 3.3, 1.64), (3.6, .62, 3.5, 1.64), (2.9, .66, 3.5, 1.67)]
     add(loft('cock', [ring(w, a, b, z, 32, 2.9, 2.5) for z, w, a, b in ck], 'hull'))
     # Nose cap ridge, sensor blister and probe.
@@ -63,13 +74,15 @@ def fuselage():
         for i in range(len(fr)): add(bar('pf', fr[i], fr[(i + 1) % len(fr)], .028, .02, 'hull2', .003, up=tuple(n)))
     pane([F, M, m(M), m(F)]); pane([M, R, m(R), m(M)])
     for g in (lambda p: p, m): pane([g(F), g(SF), g(SM), g(M)], .82); pane([g(M), g(SM), g(SR), g(R)], .84)
+    for o in P[cockpit_start:]:o['cockpit_part']=True
     # Spine behind the canopy.
-    add(loft('spine', [ring(w, a, 3.3, z, 28, 4, 4, .82) for z, w, a in ((4.75, .5, 3.79), (4.3, .52, 3.88), (3.1, .53, 4.07), (1.9, .52, 4.0), (1.35, .5, 3.8), (1.15, .48, 3.55))], 'hull'))
+    # The common-frame upper neck replaces the old narrow spine, which would float over the metric cockpit.
     for i in range(8): a = i * .7854 + .3927; b = a + .5; add(plate('hx', [(r * math.cos(t), 4.02 + (0.045 if True else 0) + .0, 2.55 + r * math.sin(t)) for r, t in ((.26, a), (.26, b), (.21, b), (.21, a))], .012, 'yellow', 0))
     # Deck markings: red outline on the hold roof, hazard border before the rear engine housing.
     for a, b in (((.82, 1.6), (.82, .35)), ((.82, .35), (0, .05)), ((.82, 1.6), (.62, 1.75))):
         for s in (-1, 1): add(bar('rm', (s * a[0], 3.602, a[1]), (s * b[0], 3.602, b[1]), .05, .008, 'red', 0))
     for k in range(17): x = -.8 + k * .1; add(plate('hz', [(x, 3.604, -.12), (x + .05, 3.604, -.12), (x + .02, 3.604, -.2), (x - .03, 3.604, -.2)], .008, 'yellow', 0))
+    markings_start=len(P)
     # Hull number, hatches, panel seams on the slab sides.
     for s in (-1, 1):
         q = (0, 0, -s); x = s * .937
@@ -90,6 +103,10 @@ def fuselage():
         tex(P, '01', (s * .545, 2.78, 5.09 if s > 0 else 4.96), (0, 0, -s), (0, 1, 0), .11, thick=.05)
     add(lathe('bl', [(.02, 0), (.18, 0), (.18, .03), (.15, .03)], 'dark', (0, 1.745, 5.3), (math.pi + .16, 0, 0), n=28, scale=(1.2, 1, .7)))
     for k in range(4): add(box('bls', (.02, .03, .2), 'hull2', (-.09 + k * .06, 1.71, 5.3), (.16, 0, 0), bev=0))
+    for o in P[markings_start:]:
+        center=sum((o.matrix_world@v.co for v in o.data.vertices),Vector())/max(1,len(o.data.vertices))
+        if center.z>4.2 and abs(center.x)<.75:o['cockpit_part']=True
+        elif abs(center.x)>.4:o['side_shift']=math.copysign(.53,center.x)
     return P
 
 def side(parts=None):
@@ -126,6 +143,7 @@ def side(parts=None):
     add(hull('wg', [(1.35, y, z) for y, z in ((3.12, 4.2), (2.75, 4.35), (3.14, 2.1), (2.8, 2.05))] + [(2.7, y, z) for y, z in ((3.02, 4.12), (2.84, 4.18), (3.04, 2.42), (2.84, 2.4))], 'hull', .012))
     for a, b in (((2.45, 4.0), (2.45, 2.6)), ((2.05, 4.05), (2.05, 2.6)), ((2.05, 4.05), (2.45, 4.0)), ((2.05, 2.6), (2.45, 2.6))): ya = 3.047 + (2.7 - a[0]) * .075; yb = 3.047 + (2.7 - b[0]) * .075; add(bar('wr', (a[0], ya - .002, a[1]), (b[0], yb - .002, b[1]), .06, .012, 'red', 0))
     for z in (3.9, 3.3, 2.7): add(cyl('hg', .05, .3, 'hull2', (2.72, 3.03, z), axis='z', n=16, bev=.008))
+    for o in P:o['side_shift']=.95
     wing_start = len(P)
     add(hull('tp', [(2.76, 3.03, 4.16), (2.76, 2.96, 4.16), (3.62, 2.86, 4.18), (3.62, 2.78, 4.18), (2.76, 3.03, 2.38), (2.76, 2.96, 2.38), (3.62, 2.86, 2.36), (3.62, 2.78, 2.36)], 'hull', .008))
     for x, yb, n in ((3.6, 1.64, 0), (3.2, 2.05, 1), (2.8, 2.1, 1)): add(prism('ow', [(4.18, 2.86 if n == 0 else 2.94), (2.38, 2.86 if n == 0 else 2.94), (2.38, yb), (4.02 if n == 0 else 3.6, yb), (4.24, yb + .12) if n == 0 else (4.3, yb + .3)], .05, 'hull', pos=(x, 0, 0), bev=.008))
@@ -160,6 +178,7 @@ def side(parts=None):
     add(box('pr', (.012, .3, 1.0), 'red', (4.224, 4.35, 1.4), bev=0)); add(box('pr2', (.014, .24, .94), 'hull', (4.225, 4.35, 1.4), bev=0)); tex(P, 'DAC', (3.965, 5.39, 1.15), (0, 0, -1), (-.47, .63, 0), .14, thick=.02); tex(P, '89218', (4.226, 4.7, 2.1), (0, 0, -1), (0, 1, 0), .08)
     add(bolts('b', [(4.222, 3.95, 2.35 - i * .15) for i in range(15)] + [(4.222, 4.98, 2.35 - i * .15) for i in range(15)], (1, 0, 0), .011, 'hull2', .008))
     # Fins and drooped tailplanes.
+    for o in P[pod_start:]:o['roof_rise']=.7
     pod_end = len(P)
     add(hull('fin', [(.26, 4.15, -6.4), (.32, 4.15, -6.42), (.24, 4.12, -8.0), (.3, 4.12, -8.0), (.86, 5.48, -8.55), (.9, 5.48, -8.57), (.88, 5.5, -9.3), (.5, 4.72, -8.28), (.55, 4.7, -8.28)], 'hull', .006)); add(bar('fe', (.3, 4.2, -6.36), (.885, 5.5, -8.55), .05, .06, 'dark', .01))
     add(hull('t1', [(.3, y, z) for y, z in ((3.62, -4.7), (3.46, -4.7), (3.62, -7.95), (3.46, -7.95))] + [(1.0, y, z) for y, z in ((3.4, -7.0), (3.3, -7.0), (3.38, -8.55), (3.3, -8.55))], 'hull', .01))
@@ -169,13 +188,14 @@ def side(parts=None):
     add(hull('ta', [(.38, y, z) for y, z in ((4.05, -6.1), (3.75, -6.1), (4.05, -7.3), (3.7, -7.3), (3.86, -7.5))] + [(.32, y, z) for y, z in ((4.05, -6.1), (3.75, -6.1), (4.05, -7.3), (3.7, -7.3))], 'hull', .006)); tex(P, 'OI', (.386, 3.82, -6.3), (0, 0, -1), (0, 1, 0), .13)
     # Front skid: armoured knee, twin struts, toothed ankle, ribbed pad.
     gear_start = len(P)
-    x, z = 1.35, 4.3
-    add(hull('kn', [(x + a, y, zz) for a, y in ((-.3, 1.85), (.3, 1.85), (.3, 1.42), (.16, 1.3), (-.3, 1.3), (-.3, 1.42)) for zz in (4.52, 4.6)], 'hull2', .01)); add(lathe('kb', [(.02, .06), (.06, .045), (.075, 0)], 'steel', (x - .05, 1.5, 4.6), axis='z', n=20)); add(box('kk', (.34, .6, .3), 'gun', (x, 1.6, 4.34), bev=.03))
-    for d in (-.09, .09): add(bar('lg', (x + d, 1.5, 4.4), (x + d * .8, .5, z), .07, .07, 'gun', .015)); add(bar('lgp', (x + d, 1.4, 4.52), (x + d, .5, 4.42), .05, .05, 'steel', .02)); add(bar('lg2', (x + d * 1.3, 1.55, 4.2), (x + d * 1.2, .4, 4.05), .06, .06, 'gun', .015)); add(cyl('lgj', .05, .34, 'gun', (x, .95, 4.36), axis='x', n=18, bev=.008))
+    x, z = 1.75, 4.3
+    add(hull('kn', [(x + a, y, zz) for a, y in ((-.3,3.10),(.3,3.10),(.3,2.67),(.16,2.55),(-.3,2.55),(-.3,2.67)) for zz in (4.52, 4.6)], 'hull2', .01)); add(lathe('kb', [(.02, .06), (.06, .045), (.075, 0)], 'steel', (x-.05,2.75,4.6), axis='z', n=20)); add(box('kk', (.34, .6, .3), 'gun', (x,2.85,4.34), bev=.03))
+    for d in (-.09, .09): add(bar('lg', (x+d,2.75,4.4), (x + d * .8, .5, z), .07, .07, 'gun', .015)); add(bar('lgp', (x+d,2.65,4.52), (x + d, .5, 4.42), .05, .05, 'steel', .02)); add(bar('lg2', (x+d*1.3,2.80,4.2), (x + d * 1.2, .4, 4.05), .06, .06, 'gun', .015)); add(cyl('lgj', .05, .34, 'gun', (x, .95, 4.36), axis='x', n=18, bev=.008))
     add(cyl('an', .19, .16, 'gun', (x, .42, z), axis='x', n=36, bev=.01)); add(cyl('an2', .08, .3, 'steel', (x, .42, z), axis='x', n=20, bev=.01))
     for k in range(20): a = k * .314; add(box('at', (.17, .03, .03), 'gun', (x, .42 + .195 * math.cos(a), z + .195 * math.sin(a)), (a, 0, 0), bev=0))
     pad_start = len(P)
     P.extend(skid(x, 3.45, 5.35, .46))
+    for o in P[gear_start:]:o['cargo_metric']=True;o.matrix_world=Matrix.Diagonal((XZ_SCALE,1,XZ_SCALE,1))@o.matrix_world
     if parts is not None:
         parts['wing'] = P[wing_start:wing_end]
         parts['pod'] = P[pod_start:pod_end]
@@ -210,56 +230,65 @@ def engine():
     return P
 
 def rear_skid(parts=None):
-    P = []; add = P.append; add(box('rh', (.5, .3, .9), 'gun', (0, 2.05, -3.3), bev=.03)); P.extend(skid(0, -5.3, -2.35, .56)); P.append(hull('up', [(s * w, y, z) for s in (-1, 1) for w, y, z in ((.28, .16, -5.0), (.28, .06, -5.0), (.24, .5, -5.55), (.24, .42, -5.6))], 'gun', .012))
+    P = []; add = P.append; add(box('rh', (.5, .3, .9), 'gun', (0,3.30,-3.3), bev=.03)); P.extend(skid(0, -5.3, -2.35, .56)); P.append(hull('up', [(s * w, y, z) for s in (-1, 1) for w, y, z in ((.28, .16, -5.0), (.28, .06, -5.0), (.24, .5, -5.55), (.24, .42, -5.6))], 'gun', .012))
     pad_end = len(P)
     for s in (-.14, .14):
-        add(bar('l1', (s, 2.05, -3.0), (s, .9, -3.55), .15, .26, 'gun', .02)); add(bar('l2', (s, .95, -3.5), (s, .3, -3.75), .14, .2, 'gun', .02)); add(bar('l3', (s, 2.35, -3.75), (s, 1.55, -4.25), .14, .24, 'gun', .02)); add(bar('l4', (s, 1.6, -4.25), (s, 1.15, -3.75), .13, .18, 'gun', .015)); add(cyl('l5', .035, 1.0, 'steel', (s, .7, -4.2), (.6, 0, 0), n=14)); add(cyl('l6', .05, .5, 'gun', (s, .95, -4.03), (.6, 0, 0), n=16))
+        add(bar('l1', (s,3.30,-3.0), (s, .9, -3.55), .15, .26, 'gun', .02)); add(bar('l2', (s, .95, -3.5), (s, .3, -3.75), .14, .2, 'gun', .02)); add(bar('l3', (s,3.60,-3.75), (s,2.25,-4.25), .14, .24, 'gun', .02)); add(bar('l4', (s,2.30,-4.25), (s, 1.15, -3.75), .13, .18, 'gun', .015)); add(cyl('l5', .035, 1.0, 'steel', (s, .7, -4.2), (.6, 0, 0), n=14)); add(cyl('l6', .05, .5, 'gun', (s, .95, -4.03), (.6, 0, 0), n=16))
     for y, z, r in ((.93, -3.55, .17), (1.58, -4.25, .15), (.32, -3.78, .16), (1.15, -3.74, .13)): add(cyl('jn', r, .44, 'gun', (0, y, z), axis='x', n=24, bev=.012)); add(cyl('jn2', r * .5, .5, 'steel', (0, y, z), axis='x', n=18))
+    for o in P:o['cargo_metric']=True;o.matrix_world=Matrix.Diagonal((XZ_SCALE,1,XZ_SCALE,1))@o.matrix_world
     if parts is not None:
         parts['rear_pad'] = P[1:pad_end]
         return P[:1] + P[pad_end:]
     return P
 
 def ramp_lift():
-    """Four telescopic lift rods, separate from the aft landing leg."""
-    fixed, pistons = [], []
-    for side in (-1, 1):
-        for front, z, bottom in ((True, 2.25, .22), (False, -1.05, .72)):
-            x = side * .76
-            fixed.append(cyl('lift_sleeve', .045, .6, 'gun', (x, 1.95, z), n=16))
-            fixed.append(cyl('lift_collar', .055, .07, 'gun', (x, 1.67, z), n=16, bev=.008))
-            leaf = cyl('lift_piston', .026, 1.7 - bottom, 'steel', (x, (1.7 + bottom) / 2, z), n=14)
-            pistons.append((leaf, 'ramp_piston_' + ('f' if front else 'r') + ('l' if side > 0 else 'r'), (x, 1.7, z)))
-    return fixed, pistons
+    fixed,pistons=[],[]
+    for side in (-1,1):
+        for front,z in ((True,3.7),(False,-3.4)):
+            x=side*2.08;top=3.5;bottom=.2 if front else .65
+            fixed += [cyl('lift_sleeve',.065,.8,'gun',(x,top+.35,z),n=18),cyl('lift_collar',.08,.1,'gun',(x,top,z),n=18,bev=.01)]
+            leaf=cyl('lift_piston',.038,top-bottom,'steel',(x,(top+bottom)/2,z),n=16)
+            pistons.append((leaf,'ramp_piston_'+('f' if front else 'r')+('l' if side>0 else 'r'),(x,top,z)))
+    for o in fixed:o['cargo_metric']=True
+    for o,_,_ in pistons:o['cargo_metric']=True
+    return fixed,pistons
 
 def ramp():
-    P = []; A, B = Vector((0, .72, -1.15)), Vector((0, .1, 3.1)); t = math.atan2(A.y - B.y, B.z - A.z); L = (B - A).length; C = (A + B) / 2; M = Matrix.LocRotScale(C, __import__('mathutils').Euler((t, 0, 0)), None)
-    def put(o): o.matrix_world = M @ o.matrix_world; P.append(o)
-    put(box('rp', (1.62, .1, L), 'hull', bev=.015)); put(box('rt', (.36, .02, L - .2), 'dark', (.45, .058, 0), bev=0)); put(box('rt', (.36, .02, L - .2), 'dark', (-.45, .058, 0), bev=0))
-    for k in range(34): 
-        for s in (-1, 1): put(box('gr', (.34, .02, .03), 'gun', (s * .45, .07, -L / 2 + .2 + k * (L - .4) / 33), bev=0))
-    for s in (-1, 1):
-        put(box('ed', (.05, .09, L), 'hull2', (s * .79, .08, 0), bev=.01))
-        for k in range(9): put(box('ew', (.02, .04, .3), 'dark', (s * .815, 0, -L / 2 + .3 + k * .46), bev=0))
-    put(hull('tip', [(x, y, z) for x in (-.8, .8) for y, z in ((.05, L / 2), (-.05, L / 2), (-.03, L / 2 + .18))], 'hull2', .006)); return P
+    P=[];w,L,z=CARGO['width'],CARGO['length'],CARGO['centerZ'];t=math.atan2(CARGO['openRear']-CARGO['openFront'],L);yc=(CARGO['openRear']+CARGO['openFront'])/2
+    M=Matrix.Translation((0,yc,z))@Matrix.Rotation(t,4,'X')
+    def put(o):o.matrix_world=M@o.matrix_world;o['cargo_metric']=True;P.append(o)
+    put(box('platform',(w,.10,L),'hull2',(0,-.05,0),bev=.015))
+    for side in (-1,1):
+        put(box('wheel_tread',(.66,.012,L-.16),'dark',(side*1.22,.006,0),bev=0))
+        for k in range(63):put(box('tread',(.61,.013,.045),'gun',(side*1.22,.018,-L/2+.1+k*(L-.2)/62),bev=.002))
+        put(box('edge',(.06,.08,L),'steel',(side*(w/2-.025),.04,0),bev=.01))
+        for k in range(29):put(box('warning',(.06,.006,.13),'yellow',(side*(w/2-.09),.006,-L/2+.2+k*.31),bev=0))
+    put(hull('lip',[(x,y,zz) for x in (-w/2,w/2) for y,zz in ((0,L/2-.05),(-.10,L/2-.05),(-.04,L/2+.32),(-.025,L/2+.36))],'hull2',.006))
+    return P
 
 def build():
-    reset(); parts = {}; fixed = side(parts); lift, pistons = ramp_lift()
-    b = join(fuselage() + fixed + [mirror_fast(o) for o in fixed] + engine() + lift, 'raw', False)
-    out = []
-    for name, pivot in (('wing', (2.72, 3.03, 3.27)), ('pod', (.75, 3.56, -.6)), ('gear', (1.35, 1.8, 4.3)), ('pad', (1.35, .42, 4.3))):
-        left = parts[name]; right = [mirror_fast(o) for o in left]
-        out.append(finish(left, name + '_l', pivot, (b,), dist=.6, rays=24))
-        out.append(finish(right, name + '_r', (-pivot[0], pivot[1], pivot[2]), (b,), dist=.6, rays=24))
-    for leaf, name, pivot in pistons: out.append(finish([leaf], name, pivot, (b,), dist=.3, rays=20))
-    rear = rear_skid(parts)
-    out.append(finish(parts['rear_pad'], 'pad_rear', (0, .3, -3.75), (b,), dist=.6, rays=24))
-    out.append(finish(rear, 'gear_rear', (0, 2.2, -3.4), (b,), dist=.6, rays=24))
-    out.append(finish(ramp(), 'ramp', (0, .72, -1.15), (b,), dist=.8, rays=24))
-    out.insert(0, finish([b], 'hull', others=out, floor=0, dist=1.2, rays=28))
+    reset();parts={};fixed=side(parts);lift,pistons=ramp_lift();shell=fuselage();motors=engine()
+    for o in motors:o['roof_rise']=.7
+    bodyparts=shell+fixed+[mirror_fast(o) for o in fixed]+motors+lift
+    for o in bodyparts:air(o)
+    bodyparts.append(loft('neck',[ring(2.2,5.45,4.1,4.6,28,5,5),ring(.66,5.0,4.35,5.5,28,3,3)],'hull'))
+    for x in (-.15,.15):bodyparts.append(bar('aft_mount',(x,3.35,-6.3),(x,4.9,-6.8),.16,.22,'gun',.015))
+    b=join(bodyparts,'raw',False);out=[]
+    for name,pivot in (('wing',(4.08,4.28,4.905)),('pod',(1.125,5.51,-.9)),('gear',(2.625,3.05,6.45)),('pad',(2.625,.42,6.45))):
+        left=parts[name];right=[mirror_fast(o) for o in left]
+        for o in left+right:air(o)
+        out.append(finish(left,name+'_l',pivot,(b,),dist=.7,rays=24));out.append(finish(right,name+'_r',(-pivot[0],pivot[1],pivot[2]),(b,),dist=.7,rays=24))
+    for leaf,name,pivot in pistons:out.append(finish([leaf],name,pivot,(b,),dist=.4,rays=20))
+    rear=rear_skid(parts)
+    for o in rear+parts['rear_pad']:o.matrix_world=Matrix.Translation((0,0,-1.2))@o.matrix_world
+    out.append(finish(parts['rear_pad'],'pad_rear',(0,.3,-6.825),(b,),dist=.7,rays=24));out.append(finish(rear,'gear_rear',(0,3.45,-6.3),(b,),dist=.7,rays=24))
+    yc=(CARGO['openRear']+CARGO['openFront'])/2
+    out.append(finish(ramp(),'ramp',(0,yc,CARGO['centerZ']),(b,),dist=.8,rays=24))
+    body=finish([b],'hull',others=out,floor=0,dist=1.2,rays=28);body['cargo']={**CARGO,'apcTranslation':[0,2.1,-.312],'cockpitTranslation':list(COCKPIT_TRANSLATION),'projectReconstruction':True};out.insert(0,body)
+    marker=bpy.data.objects.new('cockpit_frame',None);bpy.context.collection.objects.link(marker);marker.matrix_world=Matrix.Translation((0,4.66,7.85));marker['cockpitScale']=[1,1,1];marker['cockpitSourceEye']=[0,3.16,5.3];out.append(marker)
     return out
 
 if __name__ == '__main__':
-    o = build(); export(o, 'ud4l')
+    o = build(); export(o, 'ud4l', export_extras=True)
     if PREVIEW:
         for n, e, t, f in (('ds-left', (26, 3.4, -1.5), (0, 2.6, -1.5), 42), ('ds-top', (0, 27, 13), (0, 2.6, -.6), 45), ('ds-front', (2.2, 2.3, 13.5), (1.0, 2.2, 5), 40), ('ds-34', (-8.0, 4.6, 13.0), (-.5, 2.6, 2), 40), ('ds-low', (-5.5, 2.4, 12), (-.6, 2.4, 4.5), 34)): render(f'{PREVIEW}/{n}.png', e, t, f, (900, 620), 16)

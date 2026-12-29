@@ -10,7 +10,8 @@ import {createEva,HATCH} from '../../src/spee/game/eva.mjs';
 import {createEvaView} from '../../src/spee/rendering/eva-view.mjs';
 import {createOrbit,createVoyage,VOYAGE} from '../../src/spee/game/orbit.mjs';
 import {createOrbitView,createVoyageView} from '../../src/spee/rendering/orbit-view.mjs';
-import {createApproach} from '../../src/spee/game/approach.mjs';
+import {createApproach,approachLandingPoint} from '../../src/spee/game/approach.mjs';
+import {createDropshipFlightView,disposeApproachGeometry} from '../../src/spee/rendering/dropship-flight-view.mjs';
 import {createWalker} from '../../src/spee/game/walker.mjs';
 import {createNav,createHubSite,createColonySite,createMissionSite,createPostSite} from '../../src/spee/game/site.mjs';
 import {WORLDS,ROUTES,incidentTitle} from '../../src/spee/game/catalog.mjs';
@@ -83,7 +84,7 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
 async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
@@ -529,19 +530,20 @@ function stepEntry(dt,i){
 function startApproach(drift=null){
  const o=G.career.fieldOptions(),m=o.mission,dock=['ship','station'].includes(m.env)||missionSky(m)==='space';clearView();G.mode='approach';
  const a=createApproach({mode:dock?'dock':'descent',seed:o.seed??2179,wind:.25+.5*(m.hazardIntensity??.2),drift});G.approach={sim:a,mission:m,opts:o,group:null,at:null,done:0};
- if(dock){const g=buildDock(T,{color:WORLDS[m.worldId]?.color??0x7c93a3,seed:(o.seed??2179)%97});const lamp=new T.SpotLight(0xffffff,900,130,.34,.6,1.6);lamp.position.set(0,0,0);camera.add(lamp);camera.add(lamp.target);lamp.target.position.set(0,0,-10);G.approach.lamp=lamp;scene.add(g);G.approach.group=g;scene.background=new T.Color(0x010204);scene.environmentIntensity=.35;audio.ambience('space');}
- else{const site=createMissionSite(m,o.seed??2179);G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality]*.9,walker:createWalker(site),profile:G.career.profile,wardrobe:G.career.dress});G.approach.at=site.env==='surface'?{x:0,z:-64}:{x:site.rooms[0].x,z:site.rooms[0].z-13.5};if(site.env==='surface'||site.indoor){const g=buildLowland(T,{color:G.view.site.land,...G.approach.at,seed:(o.seed??2179)%9});scene.add(g);G.approach.group=g;}G.approach.fog=scene.fog?{near:scene.fog.near,far:scene.fog.far}:null;audio.ambience('wind');}
+ if(dock){const g=buildDock(T,{color:WORLDS[m.worldId]?.color??0x7c93a3,seed:(o.seed??2179)%97});const lamp=new T.SpotLight(0xffffff,900,130,.34,.6,1.6);lamp.position.set(0,0,0);camera.add(lamp);camera.add(lamp.target);lamp.target.position.set(0,0,-10);G.approach.lamp=lamp;scene.add(g);G.approach.group=g;G.approach.at=g.userData.dockTarget;scene.background=new T.Color(0x010204);scene.environmentIntensity=.35;audio.ambience('space');}
+ else{const site=createMissionSite(m,o.seed??2179);G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality]*.9,walker:createWalker(site),profile:G.career.profile,wardrobe:G.career.dress});G.approach.at=approachLandingPoint(site);if(G.view.site.root.userData.arrivalDropship)G.view.site.root.userData.arrivalDropship.visible=false;if(site.env==='surface'||site.indoor){const g=buildLowland(T,{color:G.view.site.land,...G.approach.at,seed:(o.seed??2179)%9});scene.add(g);G.approach.group=g;}G.approach.fog=scene.fog?{near:scene.fog.near,far:scene.fog.far}:null;audio.ambience('wind');}
  // Cockpit frame, fixed to the eye.
- const ck=buildCockpit(T);camera.add(ck);G.approach.cockpit=ck;hide();say(CREW.zielinski.name.split(' ')[1],L('brakeHint'),5);
+ const ck=buildCockpit(T);camera.add(ck);G.approach.cockpit=ck;G.approach.flight=createDropshipFlightView(T,scene,camera,ck,G.approach.at??undefined);G.approach.flight.update(0,a.state,{third:opt.third});if(G.approach.lamp){const f=G.approach.flight.frame,l=G.approach.lamp;G.approach.flight.lightFrame.add(l,l.target);l.position.set(...f.eye);l.target.position.set(f.eye[0],f.eye[1],f.eye[2]+10);}hide();say(CREW.zielinski.name.split(' ')[1],L('brakeHint'),5);
 }
-function endApproach(){const a=G.approach;if(!a)return;camera.remove(a.cockpit);if(a.lamp){camera.remove(a.lamp,a.lamp.target);}if(a.group){scene.remove(a.group);a.group.traverse(o=>o.geometry?.dispose());scene.background=null;}G.approach=null;}
+function endApproach(){const a=G.approach;if(!a)return;a.flight?.dispose();camera.remove(a.cockpit);if(a.lamp){a.lamp.removeFromParent();a.lamp.target.removeFromParent();a.lamp.dispose?.();}if(a.group){disposeApproachGeometry(a.group);scene.background=null;}G.approach=null;}
 function stepApproach(dt,i){
- const a=G.approach,s=a.sim.state;if(s.done){a.done+=dt;if(a.done>1.5&&!G.fadeBusy)cut(()=>{const o=a.opts,r=s.result;endApproach();startField(o,r);},s.mode==='descent'?hex(hazeOf(a.mission)):'#000');return;}
- if(query.has('qa'))a.sim.setAuto();a.sim.step(dt,{side:-(i.side||0),up:i.forward||0,brake:keys.has('Space')||i.jump||i.fire||touch.held.has('Mouse0')?1:0});audio.play('engine',Math.min(1.4,s.speed/50));
- a.group?.userData.step?.(G.time);const roll=-s.vx*.006,jig=opt.shake?Math.sin(G.time*31)*.05*(s.mode==='descent'?1:.2):0;
- if(s.mode==='dock'){camera.position.set(-s.x,s.y,-s.range+1.6);camera.rotation.set(0,Math.PI,roll,'YXZ');}
- else{const alt=3+s.range*.34;camera.position.set(a.at.x-s.x,alt+jig,a.at.z-s.range*.62-4);camera.rotation.set(-Math.atan2(alt,s.range*.62+16)*.86,Math.PI,roll,'YXZ');if(scene.fog){scene.fog.near=a.fog.near+s.range*.25;scene.fog.far=a.fog.far+s.range*.95;};G.view.site.update(dt,camera.position);}
- if(s.done){audio.play('thud');say(null,L('l_'+s.result.quality),3);}
+ const a=G.approach,s=a.sim.state,wasDone=s.done;
+ if(!s.done){if(query.has('qa'))a.sim.setAuto();a.sim.step(dt,{side:-(i.side||0),up:i.forward||0,brake:keys.has('Space')||i.jump||i.fire||touch.held.has('Mouse0')?1:0});audio.play('engine',Math.min(1.4,s.speed/50));}
+ a.group?.userData.step?.(G.time);const jig=opt.shake?Math.sin(G.time*31)*.05*(s.mode==='descent'?1:.2):0;
+ a.flight.update(dt,s,{third:opt.third,jitter:jig});
+ if(s.mode!=='dock'){if(scene.fog&&a.fog){scene.fog.near=a.fog.near+s.range*.25;scene.fog.far=a.fog.far+s.range*.95;}G.view.site.update(dt,camera.position);}
+ if(s.done&&!wasDone){audio.play('thud');say(null,L('l_'+s.result.quality),3);}
+ if(s.done){a.done+=dt;if(a.done>1.5&&!G.fadeBusy)cut(()=>{const p=a.flight.root.position,o=s.mode==='descent'&&a.mission.env==='surface'?{...a.opts,landingPose:{x:p.x,y:p.y,z:p.z}}:a.opts,r=s.result;endApproach();startField(o,r);},s.mode==='descent'?hex(hazeOf(a.mission)):'#000');}
 }
 function startField(options=null,landing=null){
  const o=options??G.career.fieldOptions(),m=o.mission;clearView();G.mode='field';G.op=createFieldOperation(o);if(landing)G.career.roughLanding(landing.quality);if(landing?.damage){G.op.player.health=Math.max(20,G.op.player.health-landing.damage);}
@@ -613,7 +615,7 @@ function updateHud(){
   if(p.device?.doorId&&p.prompt==='cut')prompt=L('p_cut');
   if(G.view?.cameras?.focus(p)){prompt=G.view.cameras.prompt();spot=G.view.cameras.at;prog=0;mark=null;}
   if(p.health<35)audio.play('heart');if(p.use>0&&['weld','weldDoor','cut'].includes(p.prompt))audio.play('weld');
- }else if(G.mode==='approach'){const s2=G.approach?.sim.state;if(s2)put('obj',[s2.range|0,s2.speed|0,s2.x|0,opt.lang].join(),()=>[h('b',{},tr(G.approach.mission)),h('dl',{style:'max-width:240px'},[[L(s2.mode==='dock'?'range':'altitude'),`${Math.round(s2.range)} m`],[L('speed'),`${s2.speed.toFixed(s2.mode==='dock'?1:0)} m/s`],[L('drift'),`${s2.x>0?'◀':'▶'} ${Math.abs(s2.x).toFixed(0)} m${s2.mode==='dock'?`  ${s2.y>0?'▼':'▲'} ${Math.abs(s2.y).toFixed(0)} m`:''}`]].map(([x,y])=>[h('dt',{},x),h('dd',{},y)]))]);
+ }else if(G.mode==='approach'){const s2=G.approach?.sim.state;if(s2)put('obj',[s2.range|0,s2.speed|0,s2.x|0,opt.lang].join(),()=>[h('b',{},tr(G.approach.mission)),h('dl',{style:'max-width:240px'},[[L(s2.mode==='dock'?'range':'altitude'),`${Math.round(s2.range)} m`],[L(s2.mode==='dock'?'closingSpeed':'verticalSpeed'),`${s2.speed.toFixed(s2.mode==='dock'?1:0)} m/s`],[L('drift'),`${s2.x>0?'◀':'▶'} ${Math.abs(s2.x).toFixed(0)} m${s2.mode==='dock'?`  ${s2.y>0?'▼':'▲'} ${Math.abs(s2.y).toFixed(0)} m`:''}`]].map(([x,y])=>[h('dt',{},x),h('dd',{},y)])),h('small',{},`${keyName('KeyB')} — ${L('kView')}`)]);
   for(const k of ['vit','gun','sqd'])put(k,'',()=>null);prompt=`${keyName('Space')} · ${keyName('KeyA')} / ${keyName('KeyD')}`;}
  else if(G.mode==='voyage'){for(const k of ['obj','vit','gun','sqd'])put(k,'',()=>null);}
  else if(fly){const p=fly.player,t=p.target,q=t?fly.check(t):null,sp=Math.hypot(...p.vel);drawRadar();
@@ -685,4 +687,4 @@ function frame(now){
 addEventListener('pagehide',()=>{if(G.mode==='field'&&G.op?.status==='active'){G.career.recordCheckpoint(G.op.checkpoint());persist();}});
 applyOptions();G.relabelTouch();title();requestAnimationFrame(frame);
 if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={renderer,earthMaps,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa'))window.__SPEE_QA={renderer,earthMaps,opsScreen,createScreen,hudNow:updateHud,G,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,stepApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

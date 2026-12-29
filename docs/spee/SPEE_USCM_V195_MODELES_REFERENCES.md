@@ -461,3 +461,128 @@ Prompt de production pour la poursuite :
 
 
 Captures du canvas WebGL du lot intégré : [M314](reviews-20261229/icons-m314.jpg) · [UA 571-C](reviews-20261229/icons-ua571c.jpg) · [Soudeur](reviews-20261229/icons-welder.jpg) · [Vidéo EMP](reviews-20261229/icons-video.jpg) · [Vidéo sans EMP](reviews-20261229/icons-video-clear.jpg) · [Poste APC](reviews-20261229/icons-apc-console.jpg) · [Revue du Sulaco](reviews-20261229/icons-sulaco.jpg).
+
+## Neuvième passe du 29 décembre — Praetorian, approche UD-4L et hangars à pleine échelle
+
+Base : `e48d83877a4634979e55a42166685b396a33cee5`, avec CI SPEE verte sur cette base (run #465). Les audits bloqués de soute et de hangar de la huitième passe décrivent cette base ; ils restent dans l’historique. Les contrôles ci-dessous portent sur les nouveaux fichiers et gardent leurs propres limites.
+
+### Praetorian : une variante définie, un vrai modèle et une course corrigée
+
+La variante choisie est le **Praetorian d’*Aliens: Dark Descent***. La forme n’est plus présentée comme une synthèse universelle de *Colonial Marines*, *Fireteam Elite* et *Dark Descent*.
+
+| Source primaire | Contenu effectivement consulté | Limite |
+| --- | --- | --- |
+| [Focus Entertainment, page du jeu](https://www.focus-entmt.com/en/games/aliens-dark-descent) et [visuel de bestiaire Praetorian](https://cdn.focus-home.com/fhi-fastforward-admin/custom/aliens-dark-descent/bestiary/Praetorian.png) | Identité du jeu, vue frontale/trois quarts du haut du corps : pointe de couronne, carénage latéral et longues pointes dorsales. Le PNG de l’éditeur a été observé. | Cette vue n’est pas un relevé orthographique du corps entier et ne fournit pas de cotes anatomiques. |
+| [Tamás Kerti, Praetorian Dark Descent, projet 39GyG2](https://tomycurti.artstation.com/projects/39GyG2) | Identité du modèle et notice de l’artiste de production. Il distingue sa présentation personnelle et ses animations de test des captures et animations du jeu. | La galerie d’images n’a pas été récupérée en accès direct ; ses vues ne sont pas déclarées observées. |
+
+Le générateur et `xeno-praetorian.glb` sont modifiés ensemble : couronne triangulaire haute terminée en pointe, flancs épaissis, rails de bord et nervures latérales. Quatre longues lames dorsales s’ajoutent aux quatre tuyaux d’épaule conservés et allongés. Le fichier porte les métadonnées `sourceVariant` et `reference`. Il garde **41 articulations**, deux bras et une peau distante ; aucun bras interne de Reine n’est ajouté.
+
+| Mesure du fichier produit | Résultat |
+| --- | ---: |
+| Octets | 1 190 140, contre 1 042 748 à la base : +147 392 |
+| Triangles proches / lointains | 130 712 / 18 312 |
+| Couronne, dans le repère tête | X −0,296906 à +0,297630 m ; Y maximal 0,484101 m ; arrière Z −0,803020 m |
+| Lames dorsales, dans le repère thorax | Z minimal −0,759634 m |
+
+Ces cotes décrivent notre export, sans certifier celles du modèle original. Le corps commun, les mains, les matériaux et les surfaces hors cadrage restent interprétés ; le fallback visuel reste générique. Les onze autres GLB de créatures, dont Crusher, restent identiques octet pour octet à la base.
+
+La revue de peau a aussi trouvé un défaut de fonctionnement : malgré `quad=false`, le Praetorian basculait dans la course basse commune au-delà du seuil de vitesse. Ses doigts atteignaient environ **−0,243625 m** sous le plan du sol dans le contrôle de l’ancienne animation. `animateXeno` lui conserve maintenant une course bipède avec talons hauts, pas plus courts et rotation descendante du pied limitée pour que les longues griffes ne plongent pas dans le sol.
+
+Sur les échantillons de vraie peau à 0 / 2 / 6 m/s, le minimum final est **+0,000806 m**. Il s’agit d’un contrôle sur sol plat, sans IK de terrain général ni animation de film certifiée. Les deux nouveaux cas vérifient identité, forme, LOD, course bipède, appuis et longueurs des bras. Les **24 contrôles de poses exécutés pour ce lot de caste** passent avant l’intégration finale. Un contrôle négatif en lecture seule, injectant l’ancien `figures.mjs`, échoue précisément sur la bascule en course quadrupède ; cet essai négatif ne compte pas comme un passage réussi.
+
+### Le vrai UD-4L est raccordé à l’approche FPS/TPS
+
+L’API articulée du dropship, auparavant seulement préparée, est maintenant appelée depuis la boucle d’approche. `createDropshipFlightView` utilise `buildDropship()` et `animateDropship()` avec les états acceptés de `createApproach`, puis `game-main.mjs` appelle cette vue pendant la descente et le docking.
+
+| Raccord produit | Comportement dans le code intégré | Limite de fidélité |
+| --- | --- | --- |
+| Ancrage terrain commun | `approachLandingPoint(site)` fournit le même point à l’approche et à l’extérieur posé de la mission : sol de surface, arrivée intérieure ouverte ou emplacement `site.ship.full`. Le dropship de décor déjà posé est masqué pendant l’approche pour éviter son double. | Placements et trajectoire restent ceux du projet, pas une reconstitution d’une prise de vue du film. |
+| Vue TPS | Le vrai extérieur `approach-ud4l` suit position, inclinaison et roulis acceptés. La caméra suit son enveloppe métrique ; le cockpit de premier plan est masqué. | Pas de physique aérodynamique complète ou de simulation de masse du véhicule. |
+| Vue FPS | La caméra rejoint le repère de cockpit porté par le GLB ; l’extérieur est masqué et l’intérieur de cockpit reste visible. La commande existante B change la vue et apparaît dans le HUD d’approche. | Ce raccord ne produit pas un nouveau pilote humain animé ou une validation intégrale des commandes, sièges et pédales. |
+| Train et plateforme | En descente, le train se déploie à l’approche du contact ; la plateforme reste fermée tant que la simulation n’a pas accepté l’arrivée. Son ouverture commence après `done`. En docking, train et plateforme restent rangés. | Seuil de 180 m, interpolation des pièces et temporisations sont des réglages du projet. Une plateforme animée ne valide pas à elle seule le chargement du M577. |
+| Distance de vue et nettoyage | Le plan lointain de caméra couvre les mètres de l’approche, puis revient à sa valeur précédente. Quitter l’approche retire son extérieur, son cockpit et ses lumières propres. | L’étendue de visibilité ne constitue pas un gain de fluidité mesuré. |
+
+Le marqueur glTF `cockpit_frame`, sa position, `cockpitSourceEye` et `cockpitScale` relient coque et intérieur sans agrandir le cockpit humain pour remplir la nouvelle coque. Le helper conserve un repère de secours explicite lorsque ces métadonnées sont absentes. Le contrôle Three.js compare la position transformée de l’œil source et celle de la caméra ; cette coïncidence numérique entre nos objets n’est pas une précision mesurée sur l’accessoire original.
+
+`machine-models.mjs` conserve les métadonnées nécessaires du nœud. La géométrie des machines provient du cache commun ; la sortie d’approche la préserve. `disposeApproachGeometry` distingue notamment l’extérieur Sulaco partagé des primitives propres au décor de docking. Les contrôles `verify-dropship-flight.mjs` vérifient retrait de la scène, conservation des géométries partagées et restauration de caméra.
+
+La relecture a trouvé un phare de docking attaché à l’extérieur masqué en FPS. Son repère lumineux est maintenant un groupe visible distinct qui suit la même pose ; lumière et cible restent dans la traversée visible dans les deux vues, puis quittent la scène au nettoyage. Un autre défaut perdait le signe du déport à l’arrivée : le résultat ne portait que sa distance scalaire et le décor revenait sur l’ancre nominale. L’appel réel de transition transmet maintenant la position monde du vaisseau ; la mission et son checkpoint conservent `landingPose`. Les deux signes d’un déport de 10 m sont vérifiés avec le vrai GLB, le rendu du site et la reconstruction d’opération. Les anciennes sauvegardes sans cette donnée gardent l’arrivée nominale ; coordonnées non finies ou hors borne technique et pose de surface dans un autre environnement sont refusées. Le joueur et les objectifs conservent leurs points de mission ; ce correctif visuel ne crée pas une sortie de cockpit continue.
+
+Le raccord est présent dans les appelants réels. La recette navigateur distingue touche B native, étapes programmées, changements de portée, géométrie effectivement dessinée et arrivée acceptée. Une vue TPS produite ne vaut pas une mission terminée.
+
+### Zones d’atterrissage de surface
+
+Le gabarit agrandi débordait de l’ancienne arrivée en Z −64 : sa queue dépassait la limite de terrain et les patins arrière sortaient du sol aplani. L’ancre partagée passe à `(0,-58)`, avec un plateau de rayon 18 m autour du spawn existant, puis raccord progressif au relief. Les générateurs de surface et de postes fortifiés réservent les enveloppes mesurées des ensembles du dropship, avec marge de 1 m et rayon du prop ; les couronnes des conifères sont prises en compte.
+
+Deux cas Three.js supplémentaires contrôlent **132 configurations** : dix missions de catalogue, vingt-quatre missions de reconnaissance et dix opérations d’avant-poste, aux graines 1, 77 et 2179. Les vrais triangles restent dans les bornes, sans contact de décor, et les trois patins reposent sur le terrain. L’enveloppe mondiale Z est `[−72.425975,−47.899067]`, à l’intérieur de ±74 m. Une scène Planet 4 confronte aussi les couronnes réellement instanciées. Points d’objectifs, spots, spawn et sortie sont comparés à leur état antérieur et restent identiques. Ce contrôle concerne ces arrivées générées à pose nominale ; il ne valide pas toute dérive d’atterrissage ou tous les autres types de niveaux.
+
+### VESTA-6, pont C : architecture du hangar reprise
+
+Le volume de travail du hangar est porté à **30 × 40 × 10 m**, avec douze cellules ouvertes entre elles. Le site comprend aussi la bande avant de l’armurerie et de l’ascenseur : ses bornes globales vont de X −15 à +15 m et de Z −5 à +45 m. Ces dimensions sont un aménagement original de VESTA-6, pas un plan authentifié du Sulaco.
+
+Les identifiants de stations, l’ascenseur, les accès à l’armurerie, l’expédition, les services véhicules et le fret sont conservés. Les cloisons de sept mètres entre baies et le mobilier qui empiétait sur les véhicules sont repris ; le meuble de fret est déplacé en (−14,3 ; 40) et le poste de carburant en (12,95 ; 16,8). Le vrai dropship, sa soute, l’APC et le chargeur sont instanciés à l’échelle `[1,1,1]`, sans les anciens facteurs 0,72 et 0,8.
+
+La collision utilise les enveloppes mesurées de quatorze ensembles du dropship et de huit ensembles APC, avec coque et quatre roues solides. Le passage sous les parties hautes reste accessible. Huit volumes vides, dérivés des pièces du M577 dans sa pose chargée, retirent les faux murs du proxy de soute. Le test vérifie que ces retraits ne suppriment aucun vrai triangle de coque ou de doublure et que les proxies restants n’obstruent pas le M577 dans cette pose. Ce contrôle statique ne crée pas de commande d’embarquement.
+
+`scripts/verify-spee-hangar-scale.mjs` exécute un parcours avec le vrai walker, commandes de déplacement et actions de panneaux de porte, depuis l’arrivée jusqu’aux armes, à l’expédition, aux services et au fret, puis retour à l’ascenseur. Environ 180 m sont parcourus, avec deux actions de panneaux, neuf services et trois voies de circulation. Les points d’utilisation sont choisis dans la navigation du site ; le contrôleur ne téléporte pas le marcheur après son apparition. Les cinq contrôles `verify-hangar-models.mjs` passent sur les vrais GLB : pièces et proxies concordants, échelle native, absence d’intersection avec architecture/mobilier/plafond, passage sous ailes, pieds solides et cavité conservée.
+
+### Archive Sulaco : aire arrière agrandie, combat préservé
+
+Le nouveau gabarit du dropship demande aussi une reprise de la baie de l’archive `archive-sulaco`. Quatre cellules arrière ajoutent une aire de travail : dix salles au total, bornes X −5 à +15 m et Z −5 à +45 m, hauteur 8,2 m. Le dropship est posé en (5 ; 34), la grue en (−1,5 ; 22). Les six salles initiales, identifiants et objectifs du chargeur, de la Reine et du sas, ainsi que le puits de combat, sont conservés. Cette extension est un aménagement jouable du projet ; son plan n’est pas certifié conforme au plateau du film.
+
+Le contrôleur de recette existant termine l’archive aux graines 1, 77 et 2179, avec zéro coup de feu et la Reine vivante jusqu’à son éjection : accès au chargeur, capture, puits, ouverture du sas et évacuation. Les tests de reprise du combat passent aussi. Le contrôle Three.js confronte les vrais triangles du dropship à l’architecture et aux accessoires repositionnés ; aucune intersection n’est détectée. Ces parcours programmés ne sont pas présentés comme une partie humaine ou une comparaison métrique au décor original.
+
+### Soute et chemin du M577 : contrôle géométrique strict positif
+
+Le générateur de l’extérieur et celui de la soute sont repris conjointement. Le repère métrique partagé, la plateforme, les sièges rabattus et la cavité sont contrôlés avec le **M577 inchangé à pleine échelle**, porte fermée et tourelle déployée. Aucune pièce du véhicule n’est retirée ou masquée. La soute est réellement ajoutée à `buildDropship()` ; son ancien plancher doublant la plateforme est supprimé.
+
+Les vues sous licence [HCG](https://www.hollywood-collectibles.com/hcg-exclusive-dropship), dont [vue 13](https://www.hollywood-collectibles.com/images/product/dropship13.jpg) et [vue 30](https://www.hollywood-collectibles.com/images/product/dropship30.jpg), et la [présentation Sideshow](https://www.sideshow.com/collectibles/aliens-ud-4-cheyenne-dropship-hollywood-collectibles-group-911817) guident la silhouette et l’articulation. Les nouvelles dimensions sont des choix de reconstruction du projet. Aucune cote primaire de 25,18 m n’a été vérifiée ; cette valeur n’est pas utilisée pour certifier le modèle.
+
+`audit-ud4l-cargo-clearance.mjs --require-fit` termine avec code 0, `GEOMETRY_CLEAR` et `cargoFitValidated:true`, dans le périmètre suivant :
+
+| Constat sur les exports gelés | Résultat |
+| --- | --- |
+| UD-4L : octets et enveloppe L × l × h | 1 452 396 octets ; 24,526908 × 12,695999 × 7,640001 m |
+| Soute : octets et repère | 859 920 octets ; même repère que l’extérieur, échelle 1 et translation nulle |
+| Plateforme et cavité | Surface nominale 3,8 × 9,2 m ; largeur intérieure mesurée 4,065 m aux cinq sondes |
+| M577 inchangé | 863 396 octets ; enveloppe 7,424001 × 3,185 × 2,760410 m |
+| Pose chargée réellement retenue | Translation `[0,2.133178,-0.312]` m et tangage 0,002907 rad ; distincte de la translation nominale de métadonnée `[0,2.1,-0.312]` |
+| Appuis | Quatre roues supportées à chaque pose ; tolérance d’appui 15 mm, écart maximal observé 3,225 mm |
+| Chemin | 41 pas d’entrée et 12 pas de levage ; 54 poses, 53 intervalles balayés ; sortie par le chemin géométrique inverse |
+| Obstruction | Zéro intersection statique de triangles avec coque/doublure ; zéro intervalle obstrué, zéro pose sans appui |
+| Balayage conservateur | Union des AABB par pièce aux extrémités, élargie par la flèche angulaire ; confrontation aux vrais triangles fixes |
+
+SHA-256 : extérieur `eeb17ef69fba284a33c29ee58fb119d81efffe77db2f6a8794a18594a7c7211a`, soute `6801a2a10cac81b5c43af3335cf4d43d9b26c7580a98d5023a3d02bcc240f637`, M577 `64e1081eea531530c511a4d176ea161cb20e01778250f3d3d3c5351818a7a20e`.
+
+Le balayage d’obstruction est conservateur entre les poses ; les appuis de roues restent échantillonnés. Il ne valide ni suspension dynamique, ni arrimage, ni transport sous accélération, ni fidélité métrique au film. Les dix contrôles véhicules comprennent un obstacle mince entre deux poses, qui doit être détecté. **Le contrôleur jouable de chargement/déchargement APC reste à produire**, avec commandes, états et reprise ; le vol du dropship ne transporte pas automatiquement l’APC de mission.
+
+[Rapport géométrique complet](reviews-20261229/cargo-clearance.json) · [Couple APC–dropship, trois quarts](reviews-20261229/cargo-coupling-3q.png) · [Dégagement bas](reviews-20261229/cargo-coupling-low.png) · [Praetorian avant/après](reviews-20261229/cargo-praetorian-comparison.jpg). Les trois images sont des rendus de modèles hors ligne, avec caméra et éclairage de revue. Elles ne sont pas des captures de partie et n’intègrent aucune photographie source.
+
+### Validation de la neuvième passe
+
+Les suites ci-dessous ont été relancées sur le lot intégré. Les chiffres historiques ne sont pas additionnés au total courant.
+
+| Vérification du lot intégré | Résultat |
+| --- | --- |
+| Suites Node SPEE et routes physiques du pont C | **590/590**, zéro échec, annulation ou test ignoré |
+| Suite Three.js : variantes, appuis, machines, hangar, surface, vol, phare et raccord d’arrivée | **60/60**, zéro échec, annulation ou test ignoré |
+| Audit strict de la soute et trajectoire du M577 | Code 0, `GEOMETRY_CLEAR`, quatre roues supportées, 53 intervalles sans obstruction ; périmètre et limites ci-dessus |
+| Archive Sulaco : accès, combat, sas et reprise | Recettes aux graines 1/77/2179 réussies sans tirer ; Reine vivante jusqu’à éjection, reprise vérifiée |
+| Build preview, budget de modèles et admissions exactes des sources et images | Vite réussi, 368 modules ; avertissement de chunks >500 kB conservé. Budget des modèles vérifié dans la suite. 17 nouvelles admissions exactes : sources acceptées, build historique/dossiers/voisins refusés. Aucun build historique 2D exécuté |
+| Chromium/WebGL : hangar, B natif, vrai extérieur TPS, cockpit FPS, train/plateforme, nettoyage, raccord d’arrivée et Praetorian | Passage intégré réussi, aucune erreur JavaScript ou console ; vrais modèles soumis au renderer, pose signée identique au passage en mission et dans le checkpoint |
+| CI de la nouvelle tête | Résultat et lien du SHA publié consignés dans la [PR 93](https://github.com/darknigthmare/aliens-tantalus-frontier/pull/93). La CI #465 ne prouve que la base e48d838 |
+
+Recette finale : profil neuf, viewport 960 × 640, canvas 480 × 320, ombres coupées et ratio 0,5. Qualité basse pour hangar et vol, puis qualité 2 pour le LOD proche du Praetorian. Titre différé ; renderer suspendu pendant la seule frame native B, puis simulation et captures programmées séparément. Le mode QA utilise le pilote automatique réel d’approche.
+
+- VESTA-6 C : les PNJ ambiants sont retirés de la fixture ; caméra de revue programmée à l’intérieur du hangar. Aucun mur ou véhicule n’est masqué. Dropship et APC restent à échelle 1 sous le plafond de 10 m.
+- Solstice, graine 2179, aucun équipier : portée raccourcie à 350 m, puis 100 m, puis 0,5 m avec déport +10 m avant contact. Le train atteint 0,99925 et la plateforme reste fermée en vol ; après arrivée acceptée, elle atteint 0,78346 dans l’échantillon capturé. L’œil source de cockpit rejoint la caméra à moins de 10⁻¹⁴ m, à échelle 1.
+- Le vrai callback de transition reconstruit ensuite la mission : position du dropship avant/après et dans le checkpoint `[-9.889693286309868,0,-58]`. Aucun appel direct à `startField` ou réécriture de coordonnées après le contact ne produit ce raccord. Les groupes d’approche et de lumière ont quitté la scène ; après la fixture suivante, aucun cockpit ne subsiste et le plan lointain est revenu à 900 m. La reconstruction depuis checkpoint est également contrôlée dans Node et Three.js ; aucun événement de stockage navigateur n’est revendiqué ici.
+- Instruction, graine 2179 : un Praetorian déclaré est placé à 2,5 m, santé de contrôle 1000, pose de course 6 m/s commandée par les updates de vue. Qualité 2 pour afficher le détail proche : sept peaux et 130 712 triangles. Caméra programmée à l’intérieur de la salle d’arrivée ; l’arme du joueur reste visible. Aucun comportement d’IA ou combat terminé n’est déduit de cette pose.
+
+[Rapport WebGL complet](reviews-20261229/cargo-browser.json) · [Hangar](reviews-20261229/cargo-hangar.jpg) · [Vue TPS](reviews-20261229/cargo-flight-tps.jpg) · [Train](reviews-20261229/cargo-flight-gear.jpg) · [Plateforme après arrivée](reviews-20261229/cargo-flight-unloading.jpg) · [Cockpit FPS](reviews-20261229/cargo-flight-fps.jpg) · [Praetorian](reviews-20261229/cargo-praetorian.jpg).
+
+Ces six images proviennent du canvas WebGL et excluent le HUD DOM. Elles restent distinctes des rendus de modèles hors ligne cités plus haut. La recette ne termine pas une campagne, ne simule pas un chargement APC jouable et ne mesure aucune cadence matérielle. Aucune fidélité globale 1:1 n’est déduite des assertions techniques.
+
+### Prompt de poursuite
+
+> Repartir de la tête distante de la PR 93. Préserver les GLB du M577, le cockpit humain à échelle native, la soute enregistrée et les parcours du pont C et de l’archive Sulaco. Produire maintenant un vrai contrôleur de chargement/déchargement du M577 : accès, commande, progression sur la plateforme, levage, arrimage, refus d’obstacle, sauvegarde et reprise, puis transport et restitution. Rejouer l’auditeur strict et tester les états réellement utilisés en partie ; le rapport géométrique positif ne remplace pas ce contrôleur. Vérifier également l’appui et les collisions aux déports d’atterrissage conservés, au-delà de la pose nominale. Affiner silhouette extérieure, train, matières et cockpit contre des vues primaires choisies et comparables ; nos cotes de reconstruction ne constituent pas une référence canonique. Pour la prochaine caste, choisir une variante explicite et conserver les preuves avant/après, les poses de vraie peau et le chargement effectif du GLB. Ne déclarer refait que le fichier effectivement modifié et observé.

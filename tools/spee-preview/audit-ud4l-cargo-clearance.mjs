@@ -54,44 +54,58 @@ function contacts(vehicle,fixed,{cell=.25,maxExamples=24}={}){
  return{contactToleranceM:EPS,trianglePairs,testedPairs,byVehiclePart,byHoldSlot,clusters:clusters.size,examples:[...clusters.values()].slice(0,maxExamples)};
 }
 
+export function sweptContacts(fixed,bounds,padding=0){
+ const volume=bounds.clone().expandByScalar(padding),triangle=new T.Triangle(),hits=[];let candidates=0;
+ for(const t of fixed){if([0,1,2].some(i=>t.max[i]<volume.min.getComponent(i)||t.min[i]>volume.max.getComponent(i)))continue;candidates++;triangle.set(...t.points.map(p=>new T.Vector3(...p)));if(volume.intersectsTriangle(triangle)){if(hits.length<16)hits.push({part:t.part,slot:t.slot,center:[0,1,2].map(i=>round(t.points.reduce((sum,p)=>sum+p[i],0)/3))});}}
+ return{blocked:hits.length>0,candidates,hits};
+}
+function platformPose(ramp,frame,closed,rest){
+ const slope=Math.atan2(frame.openRear-frame.openFront,frame.length),open=(frame.openRear+frame.openFront)/2;
+ ramp.position.y=open*(1-closed)+frame.closedDeck*closed;ramp.quaternion.copy(rest).premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-slope*closed));ramp.updateMatrixWorld(true);
+}
+function wheelPose(apc,ramp,z){
+ const names=['wheel_fl','wheel_fr','wheel_rl','wheel_rr'];apc.position.set(0,0,z);apc.rotation.x=0;apc.updateMatrixWorld(true);const radius=Math.max(...names.map(n=>{const w=apc.getObjectByName(n);return w.getWorldPosition(new T.Vector3()).y-box(w).min.y;}));let supports=[];
+ for(let iteration=0;iteration<5;iteration++){
+  apc.updateMatrixWorld(true);supports=names.map(name=>{const p=apc.getObjectByName(name).getWorldPosition(new T.Vector3()),q=hit(ramp,new T.Vector3(p.x,10,p.z),new T.Vector3(0,-1,0));return{name,at:p,deck:q&&q.point.y>=-.02?q.point.y:0,kind:q&&q.point.y>=-.02?'platform':'ground'};});
+  const front=(supports[0].deck+supports[1].deck)/2,rear=(supports[2].deck+supports[3].deck)/2,pitch=Math.asin(Math.max(-1,Math.min(1,(rear-front)/4.3)));
+  apc.rotation.x=pitch;apc.position.y=(front+rear)/2+radius-.66*Math.cos(pitch)+.003;
+ }
+ apc.updateMatrixWorld(true);return supports.map(q=>{const p=apc.getObjectByName(q.name).getWorldPosition(new T.Vector3());const gap=box(apc.getObjectByName(q.name)).min.y-q.deck;return{name:q.name,axle:array(p),surface:q.kind,supported:Math.abs(gap)<.015,gapM:round(gap),platformHit:q.kind==='platform'?[round(p.x),round(q.deck),round(p.z)]:null};});
+}
+
 export async function auditUd4lCargo(){
- const [apc,ship,interior]=await Promise.all(['m577','ud4l','ud4l_hold'].map(readModel)),ramp=ship.scene.getObjectByName('ramp'),hull=ship.scene.getObjectByName('hull'),hold=interior.scene.getObjectByName('hold');
- if(!ramp||!hull||!hold)throw Error('Missing shipped ramp/hull/hold geometry');
- const restore=[apc.scene,ship.scene,interior.scene].map(physicalSides);
+ const [apc,ship,interior]=await Promise.all(['m577','ud4l','ud4l_hold'].map(readModel)),ramp=ship.scene.getObjectByName('ramp'),hull=ship.scene.getObjectByName('hull'),hold=interior.scene.getObjectByName('hold'),frame=hull?.userData.cargo;
+ if(!ramp||!hull||!hold||!frame)throw Error('Missing shipped cargo geometry/frame');
+ const restore=[apc.scene,ship.scene,interior.scene].map(physicalSides),fixed=new T.Group();
+ for(const p of ship.scene.children)if(p!==ramp&&p.isObject3D)fixed.add(p.clone(true));fixed.add(hold.clone(true));fixed.updateMatrixWorld(true);
  try{
-  const apcRest=envelope(apc.scene),shipRest=envelope(ship.scene),holdRest=envelope(interior.scene),holdRamp=interior.scene.getObjectByName('ramp');
-  // Match animateDropship's closed load platform, while retaining the GLB's imported coordinate transform.
-  ramp.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-.14486));ramp.position.y=.72+.97;ship.scene.updateMatrixWorld(true);
-  const rampBox=box(ramp),rampMid=rampBox.getCenter(new T.Vector3()),deck=hit(ramp,new T.Vector3(.45,10,rampMid.z),new T.Vector3(0,-1,0));
-  if(!deck)throw Error('No physical raised platform tread at the audit probe');
-  apc.scene.position.set(0,deck.point.y-apcRest.min[1],rampMid.z-(apcRest.min[2]+apcRest.max[2])/2);apc.scene.updateMatrixWorld(true);
-  const wheels=['wheel_fl','wheel_fr','wheel_rl','wheel_rr'].map(n=>{
-   const w=apc.scene.getObjectByName(n);if(!w)throw Error('Missing '+n);const p=w.getWorldPosition(new T.Vector3()),q=hit(ramp,new T.Vector3(p.x,p.y+1,p.z),new T.Vector3(0,-1,0));
-   return{name:n,axle:array(p),supported:Boolean(q),platformHit:q?array(q.point):null};
-  });
-  const carried=envelope(apc.scene),carriedHull=envelope(apc.scene.getObjectByName('hull')),widthDeficit=Math.max(0,apcRest.size[0]-rampBox.getSize(new T.Vector3()).x),lengthDeficit=Math.max(0,apcRest.size[2]-rampBox.getSize(new T.Vector3()).z);
-  const cavity=[-.9,0,.98,2,2.8].map(z=>widthProbe(hull,2.05,z)),ceiling=hit(hull,new T.Vector3(0,2,.98),new T.Vector3(0,1,0));
-  // This is the interior generator's authored axle/lock alignment, at full APC scale, not a claimed exterior registration.
-  const treadSamples=[-1.22,1.22].flatMap(x=>[-2.15,2.15].flatMap(z=>[-.08,-.04,0,.04,.08].map(dz=>hit(holdRamp,new T.Vector3(x,1,z+dz),new T.Vector3(0,-1,0))).filter(Boolean))),interiorTread=treadSamples.sort((a,b)=>b.point.y-a.point.y)[0];if(!interiorTread)throw Error('Missing interior wheel channel');
-  apc.scene.position.set(0,interiorTread.point.y-apcRest.min[1],0);apc.scene.updateMatrixWorld(true);
-  const collision=contacts(apc.scene,hold),interiorProbes=[.65,.95,1.3,1.7,2.1,2.5,2.8].map(y=>widthProbe(hold,y,0));
-  const blockers=[];
-  if(widthDeficit>EPS)blockers.push({code:'EXTERIOR_PLATFORM_WIDTH',deficitM:round(widthDeficit)});
-  if(lengthDeficit>EPS)blockers.push({code:'EXTERIOR_PLATFORM_LENGTH',deficitM:round(lengthDeficit)});
-  if(wheels.some(w=>!w.supported))blockers.push({code:'UNSUPPORTED_WHEELS',wheels:wheels.filter(w=>!w.supported).map(w=>w.name)});
-  const cavityWidths=cavity.filter(p=>p.width!==null).map(p=>p.width);if(cavityWidths.length&&Math.min(...cavityWidths)<apcRest.size[0])blockers.push({code:'EXTERIOR_CAVITY_WIDTH',minimumMeasuredWidthM:Math.min(...cavityWidths),apcWidthM:apcRest.size[0]});
-  if(ceiling&&carried.max[1]>ceiling.point.y)blockers.push({code:'EXTERIOR_CAVITY_HEIGHT',loadedApcTopY:carried.max[1],measuredCeilingY:round(ceiling.point.y),fixedHullTopY:carriedHull.max[1],overlapM:round(carried.max[1]-ceiling.point.y)});
-  if(collision.trianglePairs)blockers.push({code:'INTERIOR_GEOMETRY_INTERSECTIONS',trianglePairs:collision.trianglePairs,clusters:collision.clusters});
-  return{
-   status:blockers.length?'BLOCKED':'NO_BLOCKER_FOUND',cargoFitValidated:false,
-   scope:'Full-scale shipped APC, closed door and deployed turret; raised exterior platform and independent interior axle alignment. No loading trajectory or turret stow is certified.',
-   sources:{apc:{sha256:apc.sha256,bytes:apc.bytes},exterior:{sha256:ship.sha256,bytes:ship.bytes},interior:{sha256:interior.sha256,bytes:interior.bytes}},
-   geometry:{apc:apcRest,dropship:shipRest,interior:holdRest},
-   exterior:{platform:envelope(ramp),deckProbe:array(deck.point),carriedApc:carried,carriedFixedHull:carriedHull,wheels,cavityWidthProbes:cavity,ceilingY:ceiling?round(ceiling.point.y):null},
-   interior:{alignment:{translation:array(apc.scene.position),scale:[1,1,1],axles:'x +/-1.22 m, z +/-2.15 m (authored lock/channel alignment)'},treadY:round(interiorTread.point.y),widthProbes:interiorProbes,contacts:collision},
-   blockers,
-   limits:['The standalone interior has no verified transform into the exterior cargo shell.','Absence of sampled blockers would not certify a continuous loading path.','The APC turret remains deployed; no geometry is hidden, removed or scaled to obtain a fit.','Source photographs establish transport role and relative appearance, not an authenticated cargo-volume drawing.']
+  const apcRest=envelope(apc.scene),shipRest=envelope(ship.scene),holdRest=envelope(interior.scene),rest=ramp.quaternion.clone(),rampOpen=envelope(ramp),allFixed=triangles(fixed),path=[],blockers=[],zFinal=frame.centerZ-(apcRest.min[2]+apcRest.max[2])/2;
+  let previous=null,previousPitch=0;const movable=apc.scene.children.filter(o=>o.isObject3D);let previousParts=null;const rotationRadius=triangles(apc.scene).reduce((max,t)=>Math.max(max,...t.points.map(p=>Math.hypot(...p))),0);
+  const probe=(phase,z,closed)=>{
+   platformPose(ramp,frame,closed,rest);const wheels=wheelPose(apc.scene,ramp,z),bounds=box(apc.scene),pitch=apc.scene.rotation.x,angle=previous?Math.abs(pitch-previousPitch):0,padding=rotationRadius*(1-Math.cos(angle/2))+.00001,swept=previous?previous.clone().union(bounds):bounds;
+   const currentParts=movable.map(o=>box(o)),checks=currentParts.map((b,i)=>sweptContacts(allFixed,previousParts?previousParts[i].clone().union(b):b,padding)),contact={blocked:checks.some(c=>c.blocked),candidates:checks.reduce((n,c)=>n+c.candidates,0),hits:checks.flatMap((c,i)=>c.hits.map(h=>({...h,vehiclePart:movable[i].name}))).slice(0,24)};previousParts=currentParts;path.push({phase,z:round(z),closed,translation:array(apc.scene.position),pitch:round(pitch),wheels,clear:!contact.blocked,angularPaddingM:round(padding),candidates:contact.candidates,hits:contact.hits});previous=bounds.clone();previousPitch=pitch;
   };
+  // Piecewise linear translation / pitch interpolation, with conservative rotational sagitta padding.
+  const entrySteps=Math.ceil((14-zFinal)/.35);for(let i=0;i<=entrySteps;i++)probe('entry',14+(zFinal-14)*i/entrySteps,0);
+  for(let i=1;i<=12;i++)probe('lift',zFinal,i/12);
+  const closedWheels=path.at(-1).wheels,loaded=envelope(apc.scene),collision=contacts(apc.scene,hold),fixedCollision=contacts(apc.scene,fixed),rampBox=box(ramp),cavity=[-3.5,-1.7,.15,2.,4.0].map(z=>widthProbe(hull,3.8,z)),ceiling=hit(hull,new T.Vector3(0,3.8,.15),new T.Vector3(0,1,0));
+  if(rampBox.getSize(new T.Vector3()).x<apcRest.size[0])blockers.push({code:'EXTERIOR_PLATFORM_WIDTH'});
+  if(rampBox.getSize(new T.Vector3()).z<apcRest.size[2])blockers.push({code:'EXTERIOR_PLATFORM_LENGTH'});
+  if(closedWheels.some(w=>!w.supported||w.surface!=='platform'))blockers.push({code:'UNSUPPORTED_LOADED_WHEELS'});
+  if(collision.trianglePairs)blockers.push({code:'INTERIOR_GEOMETRY_INTERSECTIONS',trianglePairs:collision.trianglePairs});
+  if(fixedCollision.trianglePairs)blockers.push({code:'EXTERIOR_GEOMETRY_INTERSECTIONS',trianglePairs:fixedCollision.trianglePairs});
+  const obstructed=path.filter(p=>!p.clear),unsupported=path.filter(p=>p.wheels.some(w=>!w.supported));
+  if(obstructed.length)blockers.push({code:'SWEPT_PATH_OBSTRUCTION',intervals:obstructed.length,first:obstructed[0]});
+  if(unsupported.length)blockers.push({code:'PATH_WHEEL_SUPPORT',poses:unsupported.length,first:unsupported[0]});
+  // Reverse is the same geometric path. No inference about powered vehicle dynamics is made.
+  const cargoFitValidated=blockers.length===0;
+  return{status:cargoFitValidated?'GEOMETRY_CLEAR':'BLOCKED',cargoFitValidated,
+   scope:'Unchanged full-scale M577 with door closed and turret deployed. Common-frame exterior/liner/platform. Conservative swept-body obstruction test and sampled real wheel supports over reversible entry/lift path.',
+   sources:{apc:{sha256:apc.sha256,bytes:apc.bytes},exterior:{sha256:ship.sha256,bytes:ship.bytes},interior:{sha256:interior.sha256,bytes:interior.bytes}},geometry:{apc:apcRest,dropship:shipRest,interior:holdRest},frame,
+   exterior:{openPlatform:rampOpen,platform:envelope(ramp),carriedApc:loaded,wheels:closedWheels,cavityWidthProbes:cavity,ceilingY:ceiling?round(ceiling.point.y):null,contacts:fixedCollision},
+   interior:{alignment:{translation:[0,0,0],scale:[1,1,1],frame:'Same authored +Z/Y-up exterior frame; no fitting translation or interior scale'},treadY:round(apc.scene.position.y),contacts:collision},
+   path:{entrySteps,liftSteps:12,poses:path,sweptIntervals:path.length-1,obstructedIntervals:obstructed.length,unsupportedPoses:unsupported.length,supportToleranceM:.015,rotationRadiusM:rotationRadius,method:'Per-part endpoint bounds union, enlarged by r*(1-cos(deltaPitch/2)) plus 10 micrometres; against actual fixed triangles. World-ground plane and exact platform ray supports. Reverse reuses the same path.'},blockers,
+   limits:['Project reconstruction guided by licensed views, not an authenticated cargo-volume drawing.','Geometric clearance does not supply a playable loading controller, suspension dynamics, restraint locks or flight certification.','Wheel support is sampled within 15 mm; obstruction sweeps are conservative and can report a false positive instead of accepting an uncertain passage.','The APC, turret and wheels are never hidden, removed or reduced.']};
  }finally{restore.forEach(fn=>fn());}
 }
 

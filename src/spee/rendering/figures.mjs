@@ -351,9 +351,9 @@ export function buildXeno(kind='drone',seed=0){
  return {root,body,hip,chest,head,belly,neck,jaw,tongue,arms,legs,inner,tail,kind:'xeno',caste:kind,quad:Boolean(c.quad),phase:seed,seed,t:0,blend:0,fall:0,run:0,scale:c.h,tailPos:tail.map(()=>null)};
 }
 export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0}={}){
- tmp();const filmBiped=h.caste==='bigchap'||h.caste==='warrior';h.t+=dt;speed/=h.scale;h.phase+=dt*(1.2+speed*1.75)*(speed>.1?1:0);h.blend+=((speed>.1?1:0)-h.blend)*Math.min(1,dt*7);h.run+=((h.quad||!filmBiped&&speed>3.4?1:0)-h.run)*Math.min(1,dt*4);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*4);
- const m=h.blend,r=h.run,ph=h.phase,sn=Math.sin(ph),br=Math.sin(h.t*1.3+h.seed)*.008,st=(filmBiped?.14+.035*Math.min(6,speed):.2+.075*Math.min(6,speed))*m;
- // The film bipeds keep low heels and an upright trunk; the game-derived castes can run close to the floor.
+ tmp();const filmBiped=h.caste==='bigchap'||h.caste==='warrior',royalBiped=h.caste==='praetorian';h.t+=dt;speed/=h.scale;h.phase+=dt*(1.2+speed*1.75)*(speed>.1?1:0);h.blend+=((speed>.1?1:0)-h.blend)*Math.min(1,dt*7);h.run+=((h.quad||!filmBiped&&!royalBiped&&speed>3.4?1:0)-h.run)*Math.min(1,dt*4);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*4);
+ const m=h.blend,r=h.run,ph=h.phase,sn=Math.sin(ph),br=Math.sin(h.t*1.3+h.seed)*.008,st=(filmBiped||royalBiped?.14+.035*Math.min(6,speed):.2+.075*Math.min(6,speed))*m;
+ // Film bipeds keep low heels; Dark Descent’s Praetorian stays bipedal on its higher heels.
  const py=(filmBiped?.82:.88)-r*.2+Math.abs(Math.cos(ph))*(filmBiped?.018:.045)*m-(filmBiped?0:(1-m)*.06*(1-r))+br,lean=.5+r*.85-attack*.35,cl=.36;
  const hx=Math.cos(ph)*.02*m;h.hip.position.set(hx,py,-.06);h.hip.rotation.set(lean*.6,sn*.12*m,Math.cos(ph)*.05*m);
  const cz=-.06+Math.sin(lean)*cl,cy=py+Math.cos(lean)*cl;h.chest.position.set(hx*.6,cy,cz);h.chest.rotation.set(lean,-sn*.14*m,0);
@@ -362,7 +362,7 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
  h.neck.forEach((b,i)=>{const k=(i+.5)/3,ax=cz+Math.sin(lean)*.25,ay=cy+Math.cos(lean)*.25;b.position.set(hx*.5,ay+(hy-ay)*k,ax+(hz-ax-.03)*k);});
  h.jaw.rotation.x=.1+attack*.6+Math.max(0,Math.sin(h.t*.8+h.seed)-.8)*.9+alert*.14;h.tongue.position.z=h.sculpted?Math.max(0,attack-.25)*.24:.09+attack*.11;
  h.legs.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?Math.PI:0),c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),fz=.03+c*st+(1-m)*s*.1,fy=lift*(.1+.1*r)*m;
-  const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+(filmBiped?.065:.2)+lift*.05,fz-(filmBiped?.11:.14));reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*.6*m,s*.18,0);});
+  const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+(filmBiped?.065:.2)+lift*.05,fz-(filmBiped?.11:.14));reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*(royalBiped?.42:.6)*m,s*.18,0);});
  h.arms.forEach((A,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI)+.5,c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),rt=v(5,s*.165,.225,0).applyQuaternion(h.chest.quaternion).add(h.chest.position);
   // The wrist sits above the planted palm and fingers; the skin must not sink below the floor.
   const g=v(6,s*.24,(h.quad?.27:.07)+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,r*m);
@@ -439,7 +439,7 @@ const prism=(key,pts,depth)=>G(key,()=>{const s=new T.Shape();pts.forEach(([a,b]
 // Lofted hull: rings [z, half width, half height, centre height], squared like pressed plate.
 const hullG=(key,rings,pow=4.5,seg=44)=>G('h'+key,()=>{const g=loft('q'+key,rings.map(([z,w,h,y=0])=>[z,w,h,-y]),seg,pow).clone();g.rotateX(Math.PI/2);return g;});
 export function buildDropship(){
- if(machineReady('ud4l')){const m=buildMachine('ud4l'),gear=['gear_l','gear_r','gear_rear'].map(n=>m.getObjectByName(n)).filter(Boolean);m.updateMatrixWorld(true);for(const leg of gear){const pad=m.getObjectByName(leg.name.replace('gear','pad'));if(pad)leg.attach(pad);}m.userData={ramp:m.getObjectByName('ramp'),gear,pistons:m.children.filter(o=>o.name.startsWith('ramp_piston_')),landed:1};return m;}
+ if(machineReady('ud4l')){const m=buildMachine('ud4l');if(machineReady('ud4l_hold'))m.add(buildMachine('ud4l_hold'));const gear=['gear_l','gear_r','gear_rear'].map(n=>m.getObjectByName(n)).filter(Boolean);m.updateMatrixWorld(true);for(const leg of gear){const pad=m.getObjectByName(leg.name.replace('gear','pad'));if(pad)leg.attach(pad);}const frame=m.getObjectByName('hull')?.userData.cargo??{width:3.8,length:9.2,centerZ:.15,openRear:.72,openFront:.10,closedDeck:2.10},pistons=m.children.filter(o=>o.name.startsWith('ramp_piston_'));for(const p of pistons)p.userData.restLength=p.position.y-new T.Box3().setFromObject(p).min.y;m.userData={ramp:m.getObjectByName('ramp'),gear,pistons,frame,landed:1};return m;}
  const g=new T.Group(),h=mat('ud4',0x55584a,{rough:.74,metal:.18}),d=mat('ud4d',0x232820,{rough:.72,metal:.3}),gl=mat('ud4g',0x0b1216,{rough:.06,metal:.85}),st=mat('steel',0x85898a,{rough:.38,metal:.82}),white=mat('mark',0xc9c7bb,{rough:.8});g.name='ud4l';
  // The fallback follows the same narrow tandem cockpit, upright deployed bays and three skids as the GLB.
  add(g,hullG('ud195hold',[[-8.02,.29,.36,3.86],[-5.6,.48,.55,3.81],[-3.2,.84,.97,2.93],[-2.3,.92,.97,2.68],[3.2,.93,.95,2.65]],7),h);
@@ -466,13 +466,20 @@ export function buildDropship(){
  add(g,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(g,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(g,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);
  const ramp=group(g,0,.72,-1.15);ramp.name='ramp';add(ramp,boxG(1.62,.1,4.3),h,0,-.31,2.125,.14486);for(const s of [-1,1])add(ramp,boxG(.36,.025,4.1),d,s*.45,-.25,2.125,.14486);
  const pistons=[];for(const s of [-1,1])for(const [front,z,bottom] of [[true,2.25,.22],[false,-1.05,.72]]){add(g,cylG(.045,.045,.6,12),d,s*.76,1.95,z);const p=group(g,s*.76,1.7,z);p.name='ramp_piston_'+(front?'f':'r')+(s>0?'l':'r');add(p,cylG(.026,.026,1.7-bottom,10),st,0,-(1.7-bottom)/2,0);pistons.push(p);}
- g.userData={ramp,gear:[g.getObjectByName('gear_l'),g.getObjectByName('gear_r'),aft],pistons,landed:1};return g;
+ const frame={width:3.8,length:9.2,centerZ:.15,openRear:.72,openFront:.10,closedDeck:2.10};
+ const stretch=(group,scale)=>{const M=new T.Matrix4().makeScale(...scale);for(const q of group.children){if(q.isMesh){q.updateMatrix();q.geometry=q.geometry.clone().applyMatrix4(M.clone().multiply(q.matrix));q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.set(1,1,1);}else{q.position.multiply(new T.Vector3(...scale));stretch(q,scale);}}};
+ for(const o of g.children){if(o===ramp||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}
+ for(const o of [g.children[1],g.children[2]]){o.scale.set(1,1,1);o.position.set(0,1.50,2.55);}
+ const cockpitFrame=new T.Group();cockpitFrame.name='cockpit_frame';cockpitFrame.position.set(0,4.66,7.85);cockpitFrame.userData={cockpitScale:[1,1,1],cockpitSourceEye:[0,3.16,5.3]};g.add(cockpitFrame);
+ ramp.clear();ramp.position.set(0,.41,.15);add(ramp,boxG(3.8,.10,9.2),h,0,-.05,0,Math.atan2(.62,9.2));
+ for(const p of pistons){const front=p.name.includes('_f'),length=3.5-(front?.2:.65);p.position.x=Math.sign(p.position.x)*2.08;p.position.z=front?3.7:-3.4;p.position.y=3.5;p.clear();add(p,cylG(.038,.038,length,10),st,0,-length/2,0);p.userData.restLength=length;}
+ g.userData={ramp,gear:[g.getObjectByName('gear_l'),g.getObjectByName('gear_r'),aft],pistons,frame,landed:1};return g;
 }
 export function animateDropship(m,dt,{rampOpen=true,gearDown=true}={}){
- const u=m.userData,k=1-Math.exp(-Math.max(0,dt)*3);u.landed=(u.landed??1)+((rampOpen?1:0)-(u.landed??1))*k;
- // The ventral load platform rises on telescopic rods; it does not swing out of the tail.
- if(u.ramp){u.ramp.position.y=.72+(1-u.landed)*.97;u.ramp.rotation.x=-(1-u.landed)*.14486;}
- for(const p of u.pistons??[])p.scale.y=.035+.965*u.landed;
+ const u=m.userData,k=1-Math.exp(-Math.max(0,dt)*3),f=u.frame??{length:9.2,centerZ:.15,openRear:.72,openFront:.10,closedDeck:2.10};u.landed=(u.landed??1)+((rampOpen?1:0)-(u.landed??1))*k;
+ const slope=Math.atan2(f.openRear-f.openFront,f.length),openY=(f.openRear+f.openFront)/2;
+ if(u.ramp){u.ramp.position.y=openY*u.landed+f.closedDeck*(1-u.landed);u.ramp.rotation.x=-(1-u.landed)*slope;}
+ for(const p of u.pistons??[]){const floor=u.ramp.position.y-(p.position.z-f.centerZ)*Math.tan(slope*u.landed);p.scale.y=Math.max(.01,(p.position.y-floor)/(p.userData.restLength??3));}
  // Simplified leg retraction: the ankle counter-rotates to keep each skid level.
  u.gearDown=(u.gearDown??1)+((gearDown?1:0)-(u.gearDown??1))*k;
  for(const leg of u.gear??[]){leg.rotation.x=(1-u.gearDown)*(leg.name==='gear_rear'?1.25:1.45);const pad=leg.getObjectByName(leg.name.replace('gear','pad'));if(pad)pad.rotation.x=-leg.rotation.x;}

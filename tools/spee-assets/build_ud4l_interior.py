@@ -1,7 +1,5 @@
 """UD-4L interior studies: tandem cockpit in the exterior model frame, plus a standalone hold.
-Cockpit follows Ron Cobb's two "Drop Ship Cockpit" drawings (1985). The hold uses a separate
-floor-zero frame; its supplied walls, deployed seats and proportions are project interpretations.
-It has not been registered inside models/ud4l.glb or validated for a full-scale M577.
+Cockpit follows Ron Cobb's two "Drop Ship Cockpit" drawings (1985). The hold is registered in the same exterior frame with stowed troop seats; supplied panels and proportions remain project interpretations.
 Run tools/spee-preview/audit-ud4l-cargo-clearance.mjs to measure the shipped geometry."""
 from build_interiors import *
 from build_apc import bar, bolts, grille
@@ -114,13 +112,13 @@ def ud4l_cockpit():
     return [finish([body], 'cockpit', dist=.3, rays=24), finish(S1, 'stick_pilot', (-.375, 2.5, 5.42), dist=.1, rays=16), finish(S2, 'stick_gunner', (-.375, 2.77, 4.68), dist=.1, rays=16), finish(TH, 'throttle', (.375, 2.5, 5.45), dist=.1, rays=16), finish(G, 'canopy_glass', dist=.05, rays=6, strength=0)]
 
 def ud4l_hold():
-    """Standalone hold study: front +Z, floor y 0; 8.8 x 3.72 x 3.1 m nominal wall layout.
-    These dimensions do not establish loading clearance: seats, rods and fittings intrude.
-    The platform is an independent display part; no rear-hinge mechanism is authenticated.
+    """Cargo liner in the exterior UD-4L frame: +Z nose, floor y 2.10, centre z .15.
+    Folded seats and perimeter hydraulics keep the existing full-scale M577 clear.
+    The external model supplies the one physical platform; this file has no duplicate floor.
     """
-    P = []; L0, L1, W, H = -4.4, 4.4, 1.86, 3.1; L = L1 - L0
+    P=[];L0,L1,W,H=-4.4,4.4,2.05,3.2;L=L1-L0
     hw = lambda y: W if y < 2.2 else W - (y - 2.2) * .55
-    # Fixed sill, wall frames and panels; troop seats are shown deployed, without folding joints.
+    # Fixed sill and wall frames; seats are stowed against the wall during vehicle carriage.
     for s in (-1, 1):
         bx(P, .22, .14, L, 'hull2', s * (W - .06), -.07, 0, .015); fr = lambda o, u: Wall(o, (0, 0, -1) if s > 0 else (0, 0, 1), u, P); w = fr((s * W, 0, 0), (0, 1, 0)); w = w if w.n.x * s < 0 else Wall(w.o, -w.r, w.u, P); U = lambda z: Vector((0, 0, z)).dot(w.r); bx(P, .05, 2.24, L, 'hull', s * (W + .05), 1.1, 0, 0)
         t = Wall((s * W, 2.2, 0), w.r, (-s * .495, .9, 0), P); Lt = math.hypot(.495, .9); t.box(0, Lt / 2, L, Lt, -.08, -.03, 'hull', 0)
@@ -129,15 +127,15 @@ def ud4l_hold():
         for k in range(8):
             z = L0 + .1 + (k + .5) * (L - .2) / 8; u = U(z); w.poly(oct_(u, 1.42, .82, .64, .08), -.03, .012, 'clad', .01, .03); w.poly(oct_(u, .12, .82, .3, .05), -.03, .012, 'clad', .01, .025); t.poly(oct_(u, .12, .78, .72, .08), -.03, .015, 'clad', .01, .03); w.slats(u, .26, .4, .14, 5, 'dark', .012, .014)
             if k not in (0, 7):                               # folding troop seat with crossed straps
-                w.box(u, .56, .5, .045, .06, .44, 'cloth', .015); [rod(P, 'steel', .012, w.at(u + a, .54, .43), w.at(u + a, .54, .02), w.at(u + a, 1.34, .05)) for a in (-.26, .26)]; rod(P, 'steel', .012, w.at(u - .26, .54, .43), w.at(u + .26, .54, .43)); w.box(u, .98, .5, .62, .045, .07, 'web', .012)
-                for a in (-1, 1): w.beam((u + a * .24, .6), (u - a * .04, 1.3), .045, .008, 'web', .07, 0); w.box(u + a * .1, .92, .05, .04, .07, .085, 'steel', .003); rod(P, 'steel', .01, w.at(u + a * .26, .5, .4), w.at(u + a * .26, .12, .04))
+                w.box(u,.95,.5,.75,.06,.12,'cloth',.015); [rod(P, 'steel', .012, w.at(u+a,.54,.12), w.at(u + a, .54, .02), w.at(u + a, 1.34, .05)) for a in (-.26, .26)]; rod(P, 'steel', .012, w.at(u-.26,.54,.12), w.at(u+.26,.54,.12)); w.box(u, .98, .5, .62, .045, .07, 'web', .012)
+                for a in (-1, 1): w.beam((u + a * .24, .6), (u - a * .04, 1.3), .045, .008, 'web', .07, 0); w.box(u + a * .1, .92, .05, .04, .07, .085, 'steel', .003); rod(P, 'steel', .01, w.at(u+a*.26,.5,.10), w.at(u + a * .26, .12, .04))
             else: w.box(u, .9, .7, .7, .0, .2, 'hull2', .02); g = Wall(w.at(u, .9, .2), w.r, w.u, P); g.slats(-.16, .1, .26, .3, 7, 'dark', 0, .015); keys(g, .17, .12, 4, 4, .035, .03, 'white', 'yellow', 0); scr(g, .17, -.16, .22, .16, 0, .02); g.box(-.16, -.2, .24, .12, 0, .012, 'yellow', .004)
         for y, r, q in ((1.36, .022, 'orange'), (2.12, .035, 'steel'), (2.06, .02, 'dark')): P.append(cyl('pp', r, L - .1, q, (s * (W - .12 - .02 * (r < .03)), y, 0), axis='z', n=10))
         bx(P, .09, .07, L - .5, 'hull2', s * (W - .5), 2.98, 0, .01); [bx(P, .06, .03, .7, 'lamp', s * (W - .5), 2.94, -3.3 + k * 2.2, .005) for k in range(4)]; [bx(P, .02, .06, .5, 'red', s * (W - .115), .46, -3.6 + k * 2.4, 0) for k in range(4)]
     # Roof: transverse beams, corrugated liner, the two ribbed air ducts, winch rail.
-    bx(P, 2.8, .05, L, 'hull', 0, H + .08, 0, 0); f = Wall((0, H + .05, 0), (1, 0, 0), (0, 0, 1), P); f.corr(-1.3, L0 + .1, 1.3, L1 - .1, 'clad', .16, .035)
-    for k in range(9): z = L0 + .1 + k * (L - .2) / 8; bx(P, 2.76, .14, .13, 'hull2', 0, H - .03, z, .012); bx(P, 2.76, .015, .19, 'hull', 0, H - .1, z, .005)
-    bx(P, .16, .1, L - .3, 'steel', 0, H - .14, 0, .01); bx(P, .26, .025, L - .3, 'steel', 0, H - .2, 0, .005); bx(P, .34, .2, .42, 'yellow', 0, H - .24, -2.6, .02); P.append(cyl('wd', .09, .28, 'dark', (0, H - .3, -2.6), axis='x', n=20)); [hose(P, [(s * .62, H - .16, L0 + .1), (s * .62, H - .18, -1.5), (s * .62, H - .16, 1.4), (s * .62, H - .18, L1 - .1)], .085, 'clad', .06, 12) for s in (-1, 1)]
+    bx(P, 3.1, .05, L, 'hull', 0, H + .08, 0, 0); f = Wall((0, H + .05, 0), (1, 0, 0), (0, 0, 1), P); f.corr(-1.3, L0 + .1, 1.3, L1 - .1, 'clad', .16, .035)
+    for k in range(9): z = L0 + .1 + k * (L - .2) / 8; bx(P, 3.06, .14, .13, 'hull2', 0, H - .03, z, .012); bx(P, 3.06, .015, .19, 'hull', 0, H - .1, z, .005)
+    bx(P, .16, .1, L - .3, 'steel', 0, H - .14, 0, .01); bx(P, .26, .025, L - .3, 'steel', 0, H - .2, 0, .005); bx(P, .34, .2, .42, 'yellow', 0,H-.24,-4.05, .02); P.append(cyl('wd', .09, .28, 'dark', (0,H-.3,-4.05), axis='x', n=20)); [hose(P, [(s * .62, H - .16, L0 + .1), (s * .62, H - .18, -1.5), (s * .62, H - .16, 1.4), (s * .62, H - .18, L1 - .1)], .085, 'clad', .06, 12) for s in (-1, 1)]
     # Back bulkhead: pressure door to the crew way, breaker boards; front: frame of the opening with its hazard border.
     P.append(prism('bk', [(-W, 0), (W, 0), (W, 2.2), (W - .5, H), (-W + .5, H), (-W, 2.2)], .08, 'hull', 'z', (0, 0, L0 - .02), bev=.01, seg=1)); f = FR((0, 0, L0 + .02), P); f.ring(oct_(0, .16, 1.04, 2.1, .2), .09, 0, .1, 'hull2', .03); f.poly(oct_(0, .25, .86, 1.92, .14), 0, .035, 'hull', .01, .02); f.poly(oct_(0, 1.35, .5, .6, .08), .035, .055, 'clad', .008, .02); f.poly(oct_(0, .4, .5, .7, .08), .035, .055, 'clad', .008, .02); P.append(cyl('wh', .12, .02, 'yellow', (0, 1.22, L0 + .11), axis='z', n=24)); P.append(cyl('wh', .09, .03, 'hull', (0, 1.22, L0 + .11), axis='z', n=24)); [P.append(bar('wh', (-.1 * math.cos(a), 1.22 - .1 * math.sin(a), L0 + .125), (.1 * math.cos(a), 1.22 + .1 * math.sin(a), L0 + .125), .02, .015, 'yellow', .003)) for a in (0, 1.05, 2.1)]
     for s in (-1, 1): f.box(s * 1.15, 1.45, .8, 1.0, 0, .14, 'hull2', .02); g = FR((s * 1.15, 1.45, L0 + .16), P); keys(g, 0, .22, 8, 6, .05, .04, 'white', 'yellow', 0); g.slats(0, -.2, .6, .34, 8, 'dark', 0, .015); g.box(0, .44, .6, .04, 0, .006, 'yellow', 0); scr(g, 0, .02, .3, .12, 0, .02); hose(P, [(s * .9, .95, L0 + .08), (s * .9, .6, L0 + .16), (s * 1.0, .3, L0 + .1), (s * 1.3, .1, L0 + .1)], .035); P.append(cyl('bt', .09, .6, 'red', (s * 1.55, .5, L0 + .16), n=18, bev=.03)); P.append(cyl('bt', .03, .08, 'steel', (s * 1.55, .84, L0 + .16), n=10)); f.box(s * 1.55, .5, .26, .05, .0, .26, 'steel', .006)
@@ -147,16 +145,9 @@ def ud4l_hold():
     # Hydraulic rods of the ramp: fixed cylinders at the frames.
     for s in (-1, 1):
         for z in (2.6, 2.35, -2.35, -2.6): P.append(cyl('hc', .055, 1.1, 'hull2', (s * (W - .22), 1.75, z), n=16)); P.append(cyl('hc', .068, .08, 'steel', (s * (W - .22), 1.2, z), n=16, bev=.01)); bx(P, .16, .14, .16, 'hull2', s * (W - .18), 2.34, z, .02)
-    R = []; w = W - .2                                       # the ramp: tread, wheel channels, guide rails, locks, folding lip
-    bx(R, 2 * w, .1, L - .1, 'hull2', 0, -.05, 0, .012); f = Wall((0, 0, 0), (1, 0, 0), (0, 0, -1), R)
-    for s in (-1, 1):
-        x = s * 1.22; f.box(x, 0, .62, L - .3, 0, .012, 'dark', 0); [f.box(x, L0 + .3 + i * (L - .6) / 57, .58, .05, .012, .03, 'gun', 0) for i in range(58)]
-        for a in (-.35, .35): bx(R, .06, .09, L - .3, 'steel', x + a * 1.02, .045, 0, .012)
-        [bx(R, .1, .13, .22, 'yellow', x - s * .42, .065, z, .015) for z in (2.15, -2.15)]; [R.append(cyl('lk', .035, .12, 'steel', (x - s * .36, .07, z), axis='x', n=12)) for z in (2.15, -2.15)]
-        [f.box(s * (w - .05), L0 + .35 + i * .3, .07, .13, .0, .006, 'yellow', 0) for i in range(28)]; [bx(R, .08, 1.18, .05, 'steel', s * (W - .22), .6, z, .012) for z in (2.6, 2.35, -2.35, -2.6)]; [bx(R, .16, .1, .16, 'hull2', s * (W - .24), .05, z, .015) for z in (2.6, 2.35, -2.35, -2.6)]
-    [f.box(0, L0 + .5 + i * .52, 1.34, .4, 0, .014, 'hull', .006, .012) for i in range(16)]; [f.box(a, L0 + .76 + i * 1.04, .09, .09, .014, .02, 'dark', .0) for i in range(8) for a in (-.4, .4)]
-    R.append(hull('lp', [(x, y, z) for x in (-w, w) for y, z in ((0, L1 - .05), (-.1, L1 - .05), (-.06, L1 + .3), (-.04, L1 + .32))], 'hull2', .01, 1)); [R.append(plate('lz', [(-w + .1 + i * .22, .004, L1 - .02), (-w + .21 + i * .22, .004, L1 - .02), (-w + .27 + i * .22, -.03, L1 + .26), (-w + .16 + i * .22, -.03, L1 + .26)], .006, 'yellow', 0)) for i in range(15)]
-    b = join(P, 'raw', False); r = finish(R, 'ramp', (0, 0, L0 + .05), (b,), dist=.6, rays=20); return [finish([b], 'hold', others=(r,), dist=.7, rays=20), r]
+    for o in P:o.matrix_world=Matrix.Translation((0,2.10,.15))@o.matrix_world
+    b=finish(P,'hold',dist=.7,rays=20);b['cargoFrame']={'floorY':2.10,'centerZ':.15,'platform':'ud4l/ramp','projectReconstruction':True}
+    return [b]
 
 if __name__ == '__main__':
     run({'ud4l_cockpit': (ud4l_cockpit, {'cobb': ((.03, 3.5, 6.75), (0, 2.8, 5.2), 58, (900, 660)), 'q': ((1.25, 3.75, 6.9), (0, 2.85, 5.2), 40, (900, 700)), 'pilot': ((0, 3.16, 5.3), (0, 2.86, 6.1), 85, (900, 660)), 'gunner': ((0, 3.42, 4.62), (0, 3.0, 5.2), 85, (900, 660))}),

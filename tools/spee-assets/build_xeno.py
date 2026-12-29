@@ -16,7 +16,8 @@ CASTES = {
     'drone': dict(w=1, head='dome', len=1.06, tubes=4, hip=.88, arm=(.39, .41), leg=(.44, .42, .26)),
     'warrior': dict(w=1.04, head='ridge', len=1, tubes=4, hip=.88, arm=(.39, .41), leg=(.44, .42, .13), foot='plantigrade'),
     'runner': dict(w=.9, head='dome', len=.94, tubes=0, hip=.88, arm=(.42, .42), leg=(.44, .42, .26), quad=1),
-    'praetorian': dict(w=1.16, head='crest', len=.86, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .26), crest=.62),
+    # Dark Descent variant, referenced to Focus's bestiary and Tamás Kerti's presentation.
+    'praetorian': dict(w=1.16, head='crest', len=.86, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .26), crest=.62, variant='dark_descent'),
     'queen': dict(w=.92, head='crest', len=.80, tubes=6, hip=.88, arm=(.42, .46), leg=(.44, .42, .26), crest=1, inner=1),
     # Alien, 1979: slimmer, a longer smooth dome with a human skull under it.
     'bigchap': dict(w=.92, head='glass', len=1.20, tubes=4, hip=.88, arm=(.40, .42), leg=(.44, .42, .13), foot='plantigrade'),
@@ -127,6 +128,14 @@ class Xeno:
         for i, q in enumerate(np.linspace(7.9, .15, 22)):   # vertebrae with a hooked crest and two side lugs
             p, d, u, _, hh = s.fr(q); W = s.spw(q)[0]; b = p + u * hh; k = .7 + .5 * bump(q, 4.6, 2.2); s.tube([b - d * .010 - u * .012, b + u * .014 * k, b + u * .036 * k - d * .016, b + u * .040 * k - d * .034], [.018 * k, .015 * k, .010 * k, .004], W, 'bone', n=8, m=8, flat=.8)
             for g in (-1, 1): s.tube([b - u * .006, b + np.array([g * .030 * k, 0, 0]) + u * .004, b + np.array([g * .046 * k, 0, 0]) - u * .012 - d * .012], [.013 * k, .010 * k, .004], W, 'shell', n=6, m=6, side=d)
+        if s.name == 'praetorian':
+            # Dark Descent's long, pointed dorsal blades are distinct from the shoulder pipes.
+            for g in (-1, 1):
+                for j, L in enumerate((.68, .58)):
+                    q = 5.55 - j * .78; b = s.at(q, g * (.80 - j * .12), 1.01); W = s.spw(q)[0]
+                    P = [b, b + s.bk * L * .21 + [g * .030, .018, 0], b + s.bk * L * .62 + [g * .095, .070 - j * .025, 0], b + s.bk * L + [g * .14, .14 - j * .05, -.018]]
+                    s.tube(P, [.018, .046, .032, .0007], W, 'shell', n=12, m=32, side=(1, 0, 0), flat=.33)
+                    s.tube([p + [0, .008, 0] for p in P], [.004, .008, .006, .0004], W, 'bone', n=7, m=26)
         if s.name == 'queen':
             # Aliens' Queen has six swept, pointed dorsal blades, not the workers' open hoses.
             for g in (-1, 1):
@@ -136,7 +145,7 @@ class Xeno:
                     s.tube(P, [.034, .054, .038, .0007], W, 'shell', n=12, m=32, side=(1, 0, 0), flat=.27)
                     s.tube([p + [g * .005, 0, 0] for p in P], [.007, .010, .007, .0005], W, 'bone', n=7, m=28)
         elif c['tubes']:   # the dorsal pipes: ringed hoses, flared and hollow at the end
-            big = 1.5 if c['tubes'] == 6 else 1
+            big = 1.38 if s.name == 'praetorian' else 1.5 if c['tubes'] == 6 else 1
             for g in (-1, 1):
                 for j in range(c['tubes'] // 2):
                     q = 5.75 - j * .85; W = s.spw(q)[0]; b = s.at(q, g * (.62 - j * .06), .92); x_ = g * (.45 - j * .10); L = (.27 - j * .03) * big
@@ -218,15 +227,36 @@ class Xeno:
                 s.tube([at(q * .050, -.004, .175), at(q * .098, .012, .205), at(q * .104, -.012, .262), at(q * .066, -.036, .290)], [.013, .015, .011, .006], 'head', 'shell', n=10, m=18); s.tube([at(q * .066, -.036, .290), at(q * .050, -.047, .297), at(q * .032, -.052, .290)], [.0065, .005, .0006], 'head', 'tooth', n=8, m=8)
                 s.tube([j(q * .046, -.045, .060), j(q * .094, -.075, .085), j(q * .104, -.090, .140), j(q * .072, -.074, .180)], [.013, .016, .012, .006], 'jaw', 'shell', n=10, m=18); s.tube([j(q * .072, -.074, .180), j(q * .055, -.058, .190), j(q * .040, -.040, .186)], [.0065, .005, .0006], 'jaw', 'tooth', n=8, m=8)
         if s.name == 'queen': s.queen_crown(at)
-        elif c.get('crest'):   # praetorian: the short shield behind the face
-            k = c['crest']; nu, nv = 44, 34; W2, L2 = .20 + .22 * k, .34 + .46 * k; V = []
-            def pt(a_, b_, lay):
-                w_ = (.075 + (W2 - .075) * ss(0, .72, b_) * (1 - .30 * ss(.72, 1, b_))); x = a_ * w_; e = 1 + .10 * math.cos(a_ * PI * 3) * ss(.6, 1, b_) + .06 * math.cos(a_ * PI * 7) * ss(.8, 1, b_); z = .11 - b_ * L2 * e * (1 - .22 * abs(a_) ** 2.2); th = .034 * (1 - abs(a_) ** 3) * (1 - b_ ** 4) + .003
-                y = .082 + .055 * math.sin(min(1, b_ * 1.7) * PI / 2) + .30 * k * b_ ** 1.5 * .55 - .10 * k * a_ * a_ * b_ + (.014 * math.cos(a_ * PI * 6) + .022 * math.exp(-(a_ / .07) ** 2) + .005 * math.cos(b_ * 46)) * ss(0, .2, b_) * (1 if lay else -.6); return at(x, y + (th if lay else -th), z)
-            for lay in (0, 1): V += [pt(i / nu * 2 - 1, jv / nv, lay) for jv in range(nv + 1) for i in range(nu + 1)]
-            N, M_ = nu + 1, nv + 1; g = lambda l, jv, i: l * N * M_ + jv * N + i; F = [(g(l, jv, i), g(l, jv, i + 1), g(l, jv + 1, i + 1), g(l, jv + 1, i))[::1 if l else -1] for l in (0, 1) for jv in range(nv) for i in range(nu)]
-            rim = [(0, i) for i in range(N)] + [(jv, nu) for jv in range(1, M_)] + [(nv, i) for i in range(nu - 1, -1, -1)] + [(jv, 0) for jv in range(nv - 1, 0, -1)]; F += [(g(0, *p), g(0, *q), g(1, *q), g(1, *p)) for p, q in zip(rim, rim[1:] + rim[:1])]; s.add(V, F, 'head', 'dome')
-            for q in (-1, 1): s.tube([at(q * .06, .06, .06), at(q * .10, .05, -.08), at(q * (.08 + .07 * k), .09 + .04 * k, -.24 * (1 + .4 * k))], [.012, .016, .006], 'head', 'shell', m=20, wob=.14, rib=8)
+        elif s.name == 'praetorian': s.praetorian_crown(at)
+    def praetorian_crown(s, at):
+        """Dark Descent: smooth pointed brow, a swept triangular crown and ridged side flanges.
+        Primary appearance: Focus bestiary/Praetorian.png and Tamás Kerti, project 39GyG2.
+        The unseen rear and sculpting dimensions remain a project reconstruction, not a scan.
+        """
+        nu, nv = 56, 56
+        def crown(a, b, layer):
+            width = float(np.interp(b, [0, .10, .22, .38, .52, .66, .79, .91, 1], [.026, .061, .115, .265, .292, .248, .175, .073, .006]))
+            # Side flanges sweep away from the face; the narrow midline ends at a high rear point.
+            z = .257 - b * 1.06 + .125 * abs(a) ** 2 * math.sin(b * PI)
+            y = .023 + .44 * b ** .85 - .105 * abs(a) ** 1.8 * math.sin(b * PI)
+            ridge = .016 * (1 - abs(a)) ** 5 * float(ss(.10, .40, b))
+            ribs = .008 * math.cos(a * PI * 7 + b * 4) * float(ss(.24, .45, b))
+            thickness = .004 + .025 * (1 - abs(a) ** 2) * math.sin(b * PI)
+            return at(a * width, y + ridge + ribs + (thickness if layer else -thickness), z)
+        V = [crown(i / nu * 2 - 1, j / nv, layer) for layer in (0, 1) for j in range(nv + 1) for i in range(nu + 1)]
+        N, M = nu + 1, nv + 1; ix = lambda layer, j, i: layer * N * M + j * N + i
+        F = [(ix(layer, j, i), ix(layer, j, i + 1), ix(layer, j + 1, i + 1), ix(layer, j + 1, i))[::1 if layer else -1] for layer in (0, 1) for j in range(nv) for i in range(nu)]
+        rim = [(0, i) for i in range(N)] + [(j, nu) for j in range(1, M)] + [(nv, i) for i in range(nu - 1, -1, -1)] + [(j, 0) for j in range(nv - 1, 0, -1)]
+        F += [(ix(0, *p), ix(0, *q), ix(1, *q), ix(1, *p)) for p, q in zip(rim, rim[1:] + rim[:1])]
+        s.add(V, F, 'head', 'dome')
+        # Smooth frontal brow and thick lateral rails frame the exposed jaws.
+        for g in (-1, 1):
+            s.tube([at(g * .035, .020, .251), at(g * .068, .093, .150), at(g * .100, .145, .025), crown(g * .60, .34, 1), crown(g * .92, .50, 1), crown(g * .72, .79, 1), crown(g * .20, .97, 1)], [.008, .018, .021, .024, .023, .016, .001], 'head', 'shell', n=12, m=50, flat=.75)
+            s.tube([crown(g, b, 1) for b in np.linspace(.20, .97, 12)], [.004, .012, .012, .002], 'head', 'shell', n=9, m=40)
+            for end in (.48, .62, .76):
+                s.tube([crown(g * a, b, 1) for a, b in ((.15, end - .13), (.45, end - .10), (.72, end - .03), (.96, end))], [.003, .007, .009, .003], 'head', 'bone', n=7, m=22)
+            s.tube([at(g * .060, .01, .115), at(g * .115, -.012, .032), at(g * .160, .045, -.095), at(g * .185, .115, -.18)], [.012, .023, .030, .002], 'head', 'shell', n=12, m=24, flat=.55)
+        s.tube([crown(0, b, 1) for b in np.linspace(.22, 1, 11)], [.006, .015, .012, .0007], 'head', 'shell', n=10, m=38, flat=.55)
     def queen_crown(s, at):
         """Aliens 1986: a high swept crown, paired cupped rear lobes and long cheek blades.
         Shape study: Shane Mahan's SWS maquettes and the licensed Hot Toys 915784 views.
@@ -339,6 +369,7 @@ class Xeno:
         T = np.array(TO_BLENDER)[:3, :3]; A = bpy.data.armatures.new('rig'); ao = bpy.data.objects.new('rig', A); bpy.context.collection.objects.link(ao); bpy.context.view_layer.objects.active = ao; bpy.ops.object.mode_set(mode='EDIT')
         for n in BONES: m = s.J[n]; e = A.edit_bones.new(n); p = T @ m[:3, 3]; d = T @ m[:3, 1] * .06; e.head = Vector(p); e.tail = Vector(p + d)
         bpy.ops.object.mode_set(mode='OBJECT'); ao['rig'] = json.dumps({'bones': {n: [round(float(x), 5) for x in s.J[n].T.ravel()] for n in BONES}, 'arm': s.c['arm'], 'leg': s.c['leg'], 'foot': s.c.get('foot', 'digitigrade')})
+        if s.c.get('variant'): ao['sourceVariant'] = 'Aliens: Dark Descent / Praetorian'; ao['reference'] = 'https://tomycurti.artstation.com/projects/39GyG2'
         o.data.transform(TO_BLENDER); o.parent = ao; o.modifiers.new('rig', 'ARMATURE').object = ao
         for q in bpy.data.objects: q.select_set(q in (o, ao))
         fn = os.path.join(OUT, f'xeno-{s.name}.glb'); bpy.ops.export_scene.gltf(filepath=fn, export_format='GLB', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_extras=True, export_texcoords=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False)

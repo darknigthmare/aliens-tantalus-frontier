@@ -68,6 +68,30 @@ test('all nine shipped adult variants load their own skin and keep finite joints
   if(caste==='bigchap'||caste==='warrior')assert.equal(h.run,0,`${caste} remains bipedal`);
  }
 });
+test('Dark Descent Praetorian ships its own pointed crown, side flanges and long dorsal blades on the existing rig',()=>{
+ const doc=modelDoc('xeno-praetorian'),source=doc.nodes.find(n=>n.extras?.sourceVariant)?.extras;
+ assert.equal(source.sourceVariant,'Aliens: Dark Descent / Praetorian');assert.equal(source.reference,'https://tomycurti.artstation.com/projects/39GyG2');assert.equal(doc.skins[0].joints.length,41);assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'));
+ const h=buildXeno('praetorian',0);assert.equal(h.inner.length,0);h.root.updateMatrixWorld(true);const inv=h.head.matrixWorld.clone().invert(),cinv=h.chest.matrixWorld.clone().invert(),head=new T.Box3(),p=new T.Vector3();let back=Infinity,sideL=0,sideR=0;
+ h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;
+  for(let i=0;i<g.attributes.position.count;i++){let hw=0,cw=0;for(let j=0;j<4;j++){const b=m.skeleton.bones[si.getComponent(i,j)],w=sw.getComponent(i,j);if(b===h.head)hw+=w;if(b===h.chest||h.belly.includes(b))cw+=w;}m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld);
+   if(hw>.99){const v=p.clone().applyMatrix4(inv);head.expandByPoint(v);if(v.z<-.1&&v.y>.1){if(v.x<-.24)sideL++;if(v.x>.24)sideR++;}}
+   if(cw>.99)back=Math.min(back,p.clone().applyMatrix4(cinv).z);
+  }
+ });
+ assert.ok(head.max.y>.44&&head.min.z<-.75,'tall swept triangular crown, distinct from the old short fan');assert.ok(sideL>100&&sideR>100,'both real side-flange surfaces');assert.ok(head.max.x-head.min.x<.7,'not the much broader film Queen crown');assert.ok(back<-.70,'real chest-weighted dorsal blades extend beyond the short shoulder pipes');
+ const count=()=>{let n=0;h.root.traverse(m=>{if(m.isSkinnedMesh)n+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3;});return n;},near=count();h.detail(true);assert.ok(count()<near*.3,'distant skin retained');h.detail(false);assert.equal(count(),near);
+});
+test('Dark Descent Praetorian keeps a bipedal stride, raised heels and all real skin above the floor at running speed',()=>{
+ for(const speed of [0,2,6]){
+  const h=buildXeno('praetorian',0),p=new T.Vector3();for(let frame=0;frame<120;frame++)animateXeno(h,1/60,{speed});
+  for(let frame=0;frame<48;frame++){
+   animateXeno(h,1/30,{speed});assert.equal(h.quad,false);assert.ok(h.run<.001,'guard must not switch to a crawling run');for(const A of h.arms)assert.ok(Math.abs(A.a.position.distanceTo(A.b.position)-A.la)<.000001,'no arm stretch');
+   if(frame%3)continue;h.root.updateMatrixWorld(true);let minY=Infinity;
+   h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();for(let i=0;i<m.geometry.attributes.position.count;i++){m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld);assert.ok(p.toArray().every(Number.isFinite));minY=Math.min(minY,p.y);}});
+   assert.ok(minY>-.00005,`Praetorian actual skin below floor at ${speed}: ${minY}`);for(const L of h.legs)assert.ok(L.m.position.y-(L.f.position.y-.012)>.15,'higher digitigrade heel retained');
+  }
+ }
+});
 test('Queen shipped crown has distinct wide rear lobes, high crest and hooked cheek shields on the existing head joint',()=>{
  const h=buildXeno('queen',0);h.root.updateMatrixWorld(true);const inv=h.head.matrixWorld.clone().invert(),p=new T.Vector3(),box=new T.Box3();let rearL=0,rearR=0,cheeks=0;
  h.root.traverse(m=>{if(!m.isSkinnedMesh)return;m.skeleton.update();const g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;

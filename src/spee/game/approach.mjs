@@ -1,5 +1,12 @@
 // V192 — Piloted approaches: atmospheric descent with the UD-4L, or docking on a hull. Offsets in metres from the target axis.
-import {rng} from './site.mjs';
+import {rng,SURFACE_LANDING} from './site.mjs';
+// The approach and the landed exterior share the same world anchor.
+export function approachLandingPoint(site){
+ if(site.landingPose)return {...site.landingPose};
+ if(site.ship?.full)return {x:site.ship.x,y:site.ground(site.ship.x,site.ship.z),z:site.ship.z};
+ const x=site.env==='surface'?SURFACE_LANDING.x:site.rooms[0].x,z=site.env==='surface'?SURFACE_LANDING.z:site.rooms[0].z-13.5;
+ return {x,y:site.ground(x,z),z};
+}
 export function createApproach({mode='descent',seed=2179,wind=.4,drift=null}={}){
  if(!['descent','dock'].includes(mode))throw Error('Invalid approach');
  const r=rng('approach'+mode+seed),phase=r()*6,start=mode==='descent'?1400:320;

@@ -65,7 +65,7 @@ npm run test:film-pose --prefix tools/spee-preview
 node tools/spee-preview/audit-ud4l-cargo-clearance.mjs --require-fit
 ```
 
-La dernière commande est volontairement stricte : **elle sort actuellement avec le code 2**, car le vrai APC ne tient pas dans la coque/soute actuelle à échelle inchangée. Les tests de l’auditeur vérifient que ce défaut reste détecté ; leur succès ne valide pas le transport. Le rapport donne les enveloppes, les empreintes des trois GLB, les appuis de roues et les contacts triangulaires avec le mobilier. Aucun cockpit ou intérieur n’a été redimensionné pour masquer le défaut. La reprise conjointe coque/plateforme/soute reste ouverte.
+À la base `e48d838`, la dernière commande sortait avec le code 2. La neuvième passe reprend ensemble coque, plateforme et soute : **le contrôle géométrique strict sort désormais avec le code 0**, `GEOMETRY_CLEAR`, sur les trois exports courants. Le M577 garde ses octets et son échelle. Quatre roues sont supportées et 53 intervalles sont balayés conservativement contre les vrais triangles, avec une tolérance de support de 15 mm. Ce résultat valide ce chemin géométrique ; le contrôleur de chargement, la suspension, les verrous et la dynamique de transport restent à faire. Les nouvelles dimensions sont des adaptations du projet guidées par les vues HCG, sans cote canonique certifiée.
 
 Le nouvel outil `uscm_hand_welder.glb` reprend l’enveloppe mesurée de l’accessoire conservé par [Propstore, lot 8 de 2021](https://ukm.propstoreauction.com/lot-details/index/catalog/299/lot/80214/Lot-8-ALIENS-1986-USCM-Hand-Welder). Les sections, détails et matériaux sont reconstruits d’après photographies, sans scan. Les marqueurs `grip_anchor` et `muzzle` sont exportés avec le modèle ; la soudure visible dépend d’un contact accepté par la simulation et d’une consommation de carburant. Le M314 utilise son propre GLB et un écran animé ; la tourelle garde son socle fixe et partage le même repère de bouche entre simulation et rendu. Les cotes produites par nos assets, les amplitudes d’animation et les réglages de gameplay restent distincts des mesures de sources.
 
@@ -73,3 +73,20 @@ Sources détaillées, variantes des douze modèles de créatures et limites : hu
 
 
 Les captures de casque sélectionnent désormais le pool de lampes du point de vue transmis, puis restaurent celui de la caméra principale, sans rejouer l’update du monde. Les tests de portée du callback couvrent aussi erreur et capture imbriquée. Le pilote navigateur contrôle les positions des vraies lampes pendant les captures et après restauration. `ICONS_ONLY=feeds` permet de limiter une revue supplémentaire aux flux vidéo, au poste APC et au vaisseau ; le rapport distingue ce périmètre du passage complet M/T/soudeur.
+
+## Soute commune, hangars et Praetorian — neuvième passe
+
+```bash
+blender --background --factory-startup --threads 2 --python tools/spee-assets/build_dropship.py
+blender --background --factory-startup --threads 2 --python-expr "import sys;sys.path.insert(0,'tools/spee-assets');import build_ud4l_interior as b;b.reset();b.export(b.ud4l_hold(),'ud4l_hold',export_extras=True)"
+PYTHONPATH=tools/spee-assets blender --background --factory-startup --threads 2 --python-use-system-env --python tools/spee-assets/build_xeno.py -- praetorian
+GLTF_TOOLS=/chemin/outillage-gltf node tools/spee-assets/pack.mjs tools/spee-assets/models/ud4l.glb tools/spee-assets/models/ud4l_hold.glb tools/spee-assets/models/xeno-praetorian.glb
+node tools/spee-preview/audit-ud4l-cargo-clearance.mjs --require-fit
+npm run test:film-pose --prefix tools/spee-preview
+```
+
+La soute utilise le même repère que l’extérieur et possède ses sièges rangés ; elle est ajoutée au vrai `buildDropship()` après son chargement. La plateforme n’est présente que dans l’extérieur. Le marqueur `cockpit_frame` garde les métadonnées `cockpitScale` et `cockpitSourceEye` ; l’intérieur reste à taille humaine. Le cache des machines conserve ces métadonnées et ses géométries partagées survivent aux sorties d’approche.
+
+La variante Praetorian est explicitement celle de *Dark Descent*. Crâne et lames dorsales sont reconstruits d’après le visuel officiel du bestiaire Focus ; corps commun, matériaux et surfaces hors cadrage restent interprétés. Sa course reste bipède. Distinguer vues hors ligne des GLB et captures WebGL.
+
+Le pilote `tools/spee-preview/verify-cargo-flight-browser.mjs` utilise `BASE_URL`, `PLAYWRIGHT_MODULE`, `CHROMIUM` et un dossier de sortie. Il sépare la pression native B des vues et des pas programmés. `verify-hangar-models.mjs` confronte les vrais modèles à la navigation et à l’architecture ; il ne remplace pas un contrôleur de chargement jouable.
