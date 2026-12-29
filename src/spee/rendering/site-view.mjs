@@ -308,7 +308,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const env=renderer?environmentFor(T,renderer,site.indoor&&!site.rooms[0]?.open?'in'+pal.lamp:'out'+S.top,site.indoor&&!site.rooms[0]?.open?{lamp:pal.lamp}:{lamp:S.sun,top:S.top,low:S.low,floor:S.ground}):null;
  scene.environment=env;scene.environmentIntensity=lived(site)?1.5:site.indoor?.55:.7;if(env)amb.intensity*=.75;
  shared.caustic.value=site.underwater?2.4:0;shared.wet.value=site.underwater?0:S.rain?1:S.snow?.35:0;shared.planarOn.value=0;
- const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
+ const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mcam)mcam.layers.enable(2);if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
  const floorMesh=root.userData.floor??null,vt=new T.Vector3(),vd=new T.Vector3();
  let time=0;const sm=new T.Matrix4(),sp=new T.Matrix4();
  return {root,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,

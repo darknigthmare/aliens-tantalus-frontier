@@ -1,5 +1,6 @@
 // V192 — Every word of the interface, French and English side by side.
 const T={
+ ld_claws:['Pinces du chargeur','Loader claws'],ld_controls:['Les deux mains sont aux commandes.','Both hands are on the controls.'],
  start:['Commencer','Start'],resume:['Reprendre','Continue'],options:['Options','Options'],credits:['Crédits','Credits'],back:['Retour','Back'],close:['Fermer','Close'],slot:['Dossier','File'],empty:['Libre','Empty'],damaged:['Dossier illisible','Unreadable file'],erase:['Effacer','Erase'],eraseSure:['Effacer pour de bon ?','Erase for good?'],day:['Jour','Day'],chapterOf:['chapitres','chapters'],skip:['Passer','Skip'],
  newMarine:['Fiche d\'incorporation','Enlistment record'],lastName:['Nom','Last name'],callsign:['Indicatif','Callsign'],skin:['Peau','Skin'],hairTone:['Cheveux','Hair'],body:['Corps','Body'],bodyM:['Masculin','Male'],bodyF:['Féminin','Female'],difficulty:['Difficulté','Difficulty'],diff0:['Clémente','Lenient'],diff1:['Normale','Standard'],diff2:['Sévère','Severe'],enlist:['Signer','Sign'],
  pause:['Pause','Paused'],continue:['Continuer','Resume'],quitMission:['Abandonner la mission','Abandon mission'],backTitle:['Retour au titre','Back to title'],saved:['Partie enregistrée','Game saved'],controls:['Commandes','Controls'],

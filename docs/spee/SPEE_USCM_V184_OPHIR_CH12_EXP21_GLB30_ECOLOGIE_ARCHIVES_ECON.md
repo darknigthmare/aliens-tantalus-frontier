@@ -94,3 +94,82 @@ Addenda documentaires (`UNASSESSED`, hors snapshot gelé [V135](SPEE_USCM_V135_R
 ## 8. Limites
 - Les `30` actifs GLB 2.0 et leurs normal maps/dégradations procédurales (`64×64`) constituent un socle calibré (`0` `VERIFIED_1TO1`) : les maillages artistiques haute densité et textures peintes finales relèvent de la phase de production artistique.
 - `darknigthmare/alien_base` demeure `HTTP 403` hors périmètre du jeton VM (non contourné).
+
+## 9. Audit du Narcissus et préparation de la cabine — 29 décembre 2026
+
+Base examinée : `ee3c7cc8`. **Décision : conserver le seuil d'embarquement actuel. Aucun intérieur ni trou dans la coque n'est ajouté par cet audit.** Les sources repérées permettent de préparer plusieurs pièces, mais ne suffisent pas à certifier un raccord complet entre le décor de tournage de 1979 et le modèle extérieur du projet.
+
+### 9.1 Asset et raccord existants
+
+| Élément inspecté | Constat mesuré ou lu dans les fichiers | Conséquence |
+|---|---|---|
+| `tools/spee-assets/models/narcissus.glb` | Un nœud `narcissus`, un mesh, six primitives de matériaux ; aucune animation ni métadonnée de porte/cabine. | Pas de porte articulable ou de passage intérieur prêt à raccorder. |
+| Bornes du GLB, transformation de nœud appliquée | X `[-7.841797 ; 7.841797]`, Y `[-1.820314 ; 3.265627]`, Z `[-9.849611 ; 8.949220]` m ; dimensions `15.683594 × 5.085941 × 18.798831` m. | Mesures du fichier, **pas cotes canoniques**. Les « 18 m » du commentaire du générateur restent un choix de conception arrondi. |
+| `tools/spee-assets/build_ships.py`, `narcissus()` | Solides convexes `H(...)`, panneaux et vitrages rapportés, puis fusion par `finish()`. Le helper `hull()` de `build_apc.py` construit des convex hulls fermés. | L'intérieur n'est pas modélisé. Cacher une plaque ne crée pas une ouverture à travers les solides restants. |
+| Vitrages | Le commentaire initial annonce cinq fenêtres ; la boucle construit sept baies dont le centre opaque, donc six baies vitrées. | Incohérence documentaire interne à relever ; le nombre conforme au film reste à valider sur une référence d'écran, sans déduire le canon du commentaire. |
+| `src/spee/core/glb-builder.mjs`, `narcissus-shuttle` | Autre représentation, en boîtes, avec `sizeM: [16.2, 6.4, 15.6]`. | Ce descripteur ne donne pas les dimensions du GLB utilisé sur le terrain. Ne pas employer ses cotes pour ouvrir ce dernier. |
+| `src/spee/game/site.mjs`, archive Nostromo | Modèle à `(-23.5, 1.83, 60)`, lacet `-π/2`, échelle `1`. Proxy plein `[-32.5, 0, 52.1]` à `[-13.6, 5.2, 67.9]`. Seuil à `(-12.25, 60)`, porte d'accès au quai `d16`, plafond du quai à `6.4` m. | Le seuil est à l'extérieur du proxy, à `1.35` m de sa face proche ; il ne désigne pas une trappe identifiée sur le vaisseau. L'origine du modèle n'est pas son plancher. |
+| Navigation | Bornes du site : X `[-25 ; 25]`, Z `[-5 ; 65]`. Une partie du vaisseau et de son proxy dépasse ces bornes. | Ajouter une cabine demanderait aussi un domaine navigable et une architecture de collision adaptés ; supprimer le proxy seul serait insuffisant. |
+
+Le quai et son altitude demeurent `ORIGINAL/SPEE`. L'audit technique emploie la géométrie décodée du GLB et son générateur ; il ne constitue pas une nouvelle recette WebGL de l'extérieur ni une certification de ses proportions.
+
+### 9.2 Références primaires et statut des éditions
+
+Les notices Propstore décrivent des documents de production conservés, et leurs galeries ont été inspectées en résolution native disponible. Les photographies restent des références temporaires ; aucune n'est copiée dans le dépôt. La provenance d'un dessin ne garantit pas que sa révision soit celle finalement filmée.
+
+| Source | Identification utile | Usage et limite |
+|---|---|---|
+| [Porte extérieure, dessin 293](https://propstore.com/product/alien-1979/narcissus-internal-detail-external-door-production-dyeline/) | Cartouche photographié : `INT. NARCISSUS`, set `526`, J.M., `3-8-78`, échelle `1″ = 1′`, annule le dessin `289`. | Référence de production pour le sas incliné et ses sections. Des annotations d'ouvertures concernent plusieurs faces : les réconcilier avant d'en faire un collider. |
+| [Paroi et console, dessin 281](https://propstore.com/product/alien-1979/narcissus-internal-detail-wall-console-detail-production-dyeline/) | Benjamin Fernandez ; élévation et section avec lit, rembourrage, console et écran. | Cotes lisibles du dessin : panneau d'élévation `10′0″` = `3.048` m ; section du lit `2′6″` = `0.762` m ; écran indiqué `13″` nominal. Ce ne sont ni la largeur complète de cabine ni un relevé de l'accessoire final. |
+| [Plafond, dessin 284](https://propstore.com/product/alien-1979/narcissus-internal-detail-ceiling-detail-production-dyeline/) | Benjamin Fernandez, `Int. Narcissus`. | Périmètre et nervures de plafond exploitables pour comparaison ; ne remplace pas un plan de sol et ses altitudes. |
+| [Architrave, dessin 298](https://propstore.com/product/alien-1979/narcissus-internal-detail-architrave-opening-detail-production-dyeline/) | J.M., élévation et section d'une ouverture. | Détail de raccord de menuiserie ; pas un plan global d'implantation dans la coque. |
+| [Extérieur, dessin 287](https://propstore.com/product/alien-1979/narcissus-external-full-external-of-narcissus-production-dyeline/) | La notice signale explicitement une différence avec le vaisseau à l'écran. | **Variante de production**, pas gabarit final 1:1 de la coque ou du quai. |
+| [Ancienne porte, dessin 289](https://propstore.com/product/alien-1979/narcissus-internal-detail-slighting-door-section-production-dyeline/) | Notice signalant des différences avec la porte filmée ; remplacée par 293 selon le cartouche de ce dernier. | Ne pas mélanger ses détails avec 293 sans traiter la succession de révisions. |
+| [Opening Detail Number 6, dessin 276](https://propstore.com/product/alien-1979/narcissus-internal-detail-opening-detail-number-6-production-dyeline/) | En-tête de page `ALIEN (1979)`, mais description attribuée à *Aliens* (1986). | **Attribution conflictuelle** à résoudre par le cartouche et le document lui-même ; l'étiquette web seule ne permet pas de choisir une édition. |
+| [Floor Plan 23, lot 95](https://ukm.propstoreauction.com/lot-details/index/catalog/232/lot/56624?url=%2Fauctions%2Fcatalog%2Fid%2F232%3Fpage%3D4) | Dennis Bosher ; notice d'enchères associée à la production d'*Aliens*. | Référence de la reconstruction de **1986**, à conserver séparée du Narcissus de 1979. Aucun relevé métrique de cette feuille n'est revendiqué ici. |
+| [*Alien: The Blueprints*, Titan Books](https://titanbooks.com/9152-alien-the-blueprints/) | Graham Langridge, ISBN `9781785654954`, édition de 2019. L'éditeur décrit une reconstruction à partir de concepts, décors et photographies. | Source éditoriale officielle à consulter dans une copie autorisée ; ses planches ne sont pas assimilées à des plans de tournage originaux et n'ont pas été mesurées pendant cet audit. |
+| [*Alien*, 20th Century Studios](https://www.20thcenturystudios.com/movies/alien) | Film de Ridley Scott, sortie de 1979. | Identifie l'œuvre de référence ; la page promotionnelle ne fournit pas de plan architectural ni de cote de cabine. |
+
+Les dimensions commerciales des feuilles de papier figurant dans les notices ne sont pas celles du sas. Les valeurs en pouces ci-dessus sont des annotations lues dans les photographies des dessins, non des mesures obtenues en étalonnant les pixels de ces photographies.
+
+La formulation `FILM_1TO1` de la cabine dans V160 constitue un objectif documentaire à vérifier. Elle ne prouve ni l'emplacement du sas, ni un second caisson dédié à Jones, ni la présence de ces équipements dans les assets jouables. Le plan global, le plancher, la position du portail sur la coque et la correspondance avec les séquences du film restent ouverts.
+
+### 9.3 Prompt de travail pour une prochaine passe
+
+```text
+Travailler depuis la dernière tête de la PR SPEE et lire AGENTS.md, ce V184,
+V160 et le suivi V195. Objectif : préparer puis réaliser, si les preuves le
+permettent, l'embarquement physique et la cabine du Narcissus d'Alien (1979).
+
+1. Fixer la référence d'écran : film, montage, support et timecodes d'une copie
+   autorisée. Séparer 1979, reconstruction d'Aliens (1986), concepts et plans
+   éditoriaux ultérieurs. Associer chaque pièce à sa source et à sa révision.
+2. Réconcilier plans, vues du film et GLB existant : repère +Z, unité, altitude
+   du plancher, contour du sas, épaisseur de coque, trajectoire de porte et
+   raccord au quai. Ne pas prendre 18 m ou les boîtes du catalogue pour des
+   dimensions attestées. Publier les divergences au lieu de choisir en silence.
+3. Définir les pièces séparées nécessaires : coque avec vraie ouverture,
+   cadre et vantail du sas, cabine et vitrages. Aucun trou masqué par un écran
+   noir ni traversée d'une coque toujours fermée. Conserver l'extérieur actuel
+   intact tant que l'ouverture n'a pas une implantation vérifiable.
+4. Résoudre ensemble rendu, collisions et navigation : accès avec marges pour
+   le marine, plancher continu ou connecteur déclaré ORIGINAL, volumes minces
+   autour de la cabine, porte fermée réellement solide et domaine navigable
+   couvrant le vaisseau. Ne pas retirer simplement le proxy plein existant.
+5. Modéliser seulement les équipements et liaisons attestés. Qualifier les
+   compléments manquants ; ne pas recycler une salle générique du Nostromo
+   ou une cabine de 1986 en la déclarant 1979 exacte.
+6. Définir le contrat de sauvegarde avant le raccord : identifiants stables,
+   reprise au seuil et en cabine, état de la porte, déclencheur d'embarquement,
+   distinction entre embarquer et lancer. Préserver les checkpoints historiques
+   et ne pas convertir rétroactivement une archive terminée en nouvel état.
+7. Vérifier depuis les commandes réelles : arrivée au quai, entrée dans le sas,
+   fermeture et réouverture, aller-retour, accès aux postes, collisions,
+   sauvegarde/reprise et extraction unique. Examiner les vrais GLB à l'extérieur
+   et à l'intérieur, porte ouverte et fermée, dans la même configuration.
+
+Si l'implantation de l'entrée ou le plan as-built restent insuffisants, livrer
+le dossier de références et les écarts ; conserver le seuil jouable existant.
+Aucun lancement physique ni aucune fidélité globale 1:1 ne sont déduits d'un
+simple écran de transition, d'un catalogue ou de la présence du modèle extérieur.
+```

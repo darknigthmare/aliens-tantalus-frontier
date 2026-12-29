@@ -36,6 +36,8 @@ export const FIRE=Object.freeze({m41a_pulse_rifle:[.095,70,.014,1],m56_smartgun:
  m41ae2_heavy_rifle:[.085,75,.02,1],m4ra_battle_rifle:[.2,95,.005,1],m42a_scope_rifle:[1.15,160,.0015,1],m39_submachine_gun:[.065,38,.026,1],nsg23_assault_rifle:[.12,85,.009,1],vp70_pistol:[.16,42,.013,1],dv303_bolt_gun:[1.4,30,.004,1],m83_sadar:[1.6,120,.004,1]});
 // Seconds with the hands busy; kick per shot; how far the report carries.
 const HANDLING={m37a2_shotgun:[2.6,1,45],m240_incinerator:[2.1,.16,22],m41ae2_heavy_rifle:[3.6,.13,50],m4ra_battle_rifle:[2.3,.38,48],m42a_scope_rifle:[2.8,1.1,55],m39_submachine_gun:[1.7,.12,36],nsg23_assault_rifle:[2,.2,45],vp70_pistol:[1.5,.2,36],dv303_bolt_gun:[2.2,1.2,18],m83_sadar:[4.2,1.5,70]},handling=id=>HANDLING[id]??[2.1,.16,45];
+// Project handling and conservative chassis clearance, in metres; the animated claws use their separate strike/visibility check.
+export const LOADER_HANDLING=Object.freeze({speed:2.6,radius:1,height:3.1,eye:2.5,strikeHeight:2,strikeReach:3.6});
 export const SQUAD_NAMES=Object.freeze({lindholm:'Lindholm',zielinski:'Zielinski',marceau:'Marceau',deshmukh:'Deshmukh',mensah:'Mensah',alden3:'ALDEN-3'});
 export const VEHICLE_SEATS=Object.freeze(['turret','drive','command']);
 export const SQUAD_ORDERS=Object.freeze(['follow','hold','advance','regroup','task','evacuate']);
@@ -86,7 +88,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  function slide(o,dx,dz,radius=.36,height=1.7){const y=o.y??0,s=moveBody([o.x,y+.05,o.z],[dx,0,dz],[...near(o.x,o.z),...doorBoxes(o.x,o.z,o===player?true:o.ai?'foe':false),...(o===player?deviceBoxes(devices,o.x,o.z):[]),...(rig&&o===player?rig.boxes(o):[])],{radius,height:Math.max(height,radius*2)});o.x=s.position[0];o.z=s.position[2];return s.blocked;}
  const floor=(x,z)=>site.ground(x,z);
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
- const eye=o=>(o.y??0)+(o.climb>.5?-.9:o.crouch?1:1.5);
+ const eye=o=>(o.y??0)+(o.climb>.5?-.9:o.loader?LOADER_HANDLING.eye:o.crouch?1:1.5);
  const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});
  const makeNoise=(x,z,range,shot=false)=>{if(!shot&&x===player.x&&z===player.z)range*=perks.noise??1;if(!noise||range>=noise.range)noise={x,z,range,shot,until:time+.35};};
 
@@ -147,7 +149,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const o=current();if(!o)return;
   if(sulaco&&o.id==='su_airlock'&&!sulaco.state.queenPinned)return;
   if(o.type==='choice')choices[o.stage]=value;
-  emit('done',{stage:o.stage,kind:o.type});if(o.id==='su_loader'){player.loader=true;sulaco?.boardPowerLoader();}
+  emit('done',{stage:o.stage,kind:o.type});if(o.id==='su_loader'){player.loader=true;player.reloading=0;player.crouch=player.running=false;player.vx=player.vz=player.vy=0;letGo();body.s.care=null;sulaco?.boardPowerLoader();releaseParkedLoader();}
   if(sulaco&&o.id==='su_airlock'){if(!sulaco.flushMainAirlock().ok)return;airlockAge=0;player.loader=false;emit('airlock',{phase:'opening',x:site.airlock.x,z:site.airlock.z});}
   if(o.stage==='hh_barricade')setDoorWeld(site.doors.find(d=>d.id===site.points[objective].doorId),true);
   // Fiorina 161: molten lead, then cold water. The only thing on the planet that kills it.
@@ -237,13 +239,14 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   emit('shot',{weapon:id,kind:hit?.kind,end:[o[0]+dir[0]*end,o[1]+dir[1]*end,o[2]+dir[2]*end],hit:Boolean(hit),wall:!hit&&end<range});
  }
  function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}
- function reload(){if(player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=weaponSpec(w).magCapacity||!(s.reserve[w]>0))return;player.reloading=handling(w)[0];emit('reload');}
+ function reload(){if(player.loader||player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=weaponSpec(w).magCapacity||!(s.reserve[w]>0))return;player.reloading=handling(w)[0];emit('reload');}
  function blast(x,z,radius,damage){makeNoise(x,z,60,true);for(const e of enemies)if(e.hp>0&&!e.hidden){const d=Math.hypot(e.x-x,e.z-z);if(d<radius)hitEnemy(e,damage*(1-d/radius*.7),'player','blast');}
   for(const g of eggs)if(Math.hypot(g.x-x,g.z-z)<radius)crackEgg(g,damage);
   if(Math.hypot(player.x-x,player.z-z)<radius*.7)hurtPlayer(damage*.25,'blunt',{x,z});emit('blast',{x,z,radius});}
 
  const fields=new Map();
  function setDoorWeld(door,welded){door.welded=welded;door.welding=false;door.open=0;player.weldLatch=true;nav.setDoor(door,welded);fields.clear();welds.set(door.id,welded);emit('door',{id:door.id,welded});}
+ function releaseParkedLoader(){if(!site.parkedLoaderCollider)return;const i=site.boxes.findIndex(b=>b.id===site.parkedLoaderCollider);if(i<0)return;site.boxes.splice(i,1);nav.open.set(createNav(site).open);fields.clear();}
  function fieldTo(key,x,z){const f=fields.get(key);if(f&&time-f.t<.45&&Math.hypot(f.x-x,f.z-z)<3)return f.f;const n={t:time,x,z,f:nav.field(x,z)};fields.set(key,n);if(fields.size>24)fields.delete(fields.keys().next().value);return n.f;}
  // Through a hatch: a moment of hands on the wheel, then the other deck. Whoever is there hears it.
  function passWell(o,w,dt){o.moving=0;o.yaw=Math.PI;if(o.well!==w.id){o.well=w.id;o.wellT=0;emit('hatch',{id:w.id,x:w.x,z:w.z});emit('hatch',{id:w.twin,...at2(w)});}o.wellT+=dt;if(o.wellT>=WELL_SECONDS){const t=twinOf(site,w);o.x=t.foot.x;o.z=t.foot.z;o.y=site.zeroG?.6:floor(o.x,o.z);o.well=null;}}
@@ -284,7 +287,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    const heard=noise&&time<noise.until&&Math.hypot(noise.x-e.x,noise.z-e.z)<noise.range?[noise.x,0,noise.z]:null;
    if(e.visible||heard)e.awake=true;if(e.visible&&!e.known){e.known=true;seen[e.kind]=(seen[e.kind]??0)+1;}
    const flare=flares.find(f=>f.until>time&&Math.hypot(f.x-e.x,f.z-e.z)<14);
-   if(p.family==='xeno')e.ai=stepAdaptiveXenomorph(e.ai,.25,{visibleTarget:e.visible?[t.x,0,t.z]:null,audibleTarget:heard??(flare&&!e.visible?[flare.x,0,flare.z]:null),nearTarget:td<4,flamethrowerActive:gun.state.activeWeapon==='m240_incinerator'&&player.firing&&td<9,flareThrown:Boolean(flare),
+   if(p.family==='xeno')e.ai=stepAdaptiveXenomorph(e.ai,.25,{visibleTarget:e.visible?[t.x,0,t.z]:null,audibleTarget:heard??(flare&&!e.visible?[flare.x,0,flare.z]:null),nearTarget:td<4,flamethrowerActive:!player.loader&&gun.state.activeWeapon==='m240_incinerator'&&player.firing&&td<9,flareThrown:Boolean(flare),
      turretDetected:turrets.some(q=>q.rounds>0&&Math.hypot(q.x-e.x,q.z-e.z)<14),underHeavyFire:time-(e.hurtAt??-9)<.6,alliesNearby:enemies.filter(o=>o!==e&&o.hp>0&&!o.hidden&&Math.hypot(o.x-e.x,o.z-e.z)<12).length,ventAvailable:site.vents.length>0});
    else{e.ai={...stepEnemyUnit(e.ai,.25,{visibleTarget:e.visible,coverAvailable:true}),hp:Math.max(1,e.hp)};if(e.visible||heard)e.memory={x:(heard?.[0]??t.x),z:(heard?.[2]??t.z),until:time+14};}
   }
@@ -364,15 +367,20 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    if(hit[0]||hit[2])vehicle.speed*=.4;vehicle.x=o.x;vehicle.z=o.z;player.x=vehicle.x;player.z=vehicle.z;player.y=floor(player.x,player.z);player.moving=Math.abs(vehicle.speed)/6;if(Math.abs(vehicle.speed)>1)makeNoise(player.x,player.z,26);
    for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.abs(vehicle.speed)>5&&dist(e,vehicle)<2.4)hitEnemy(e,60*dt*8,'player','blast');return;}
   const st=gun.state,bf=bodyFactors(),factor=bf.move*st.moveSpeedFactor;
-  let sp=(player.crouch?1.7:input.sprint&&f>0&&bf.run?5.9:3.5)*clamp(factor+(perks.carry??0),.5,1);if(body.s.care)sp=Math.min(sp,1.3);if(body.s.drag)sp=Math.min(sp,DRAG_SPEED);if(player.loader)sp=2.6;if(site.underwater)sp*=.62;
+  let sp=(player.crouch?1.7:input.sprint&&f>0&&bf.run?5.9:3.5)*clamp(factor+(perks.carry??0),.5,1);if(body.s.care)sp=Math.min(sp,1.3);if(body.s.drag)sp=Math.min(sp,DRAG_SPEED);if(player.loader)sp=LOADER_HANDLING.speed;if(site.underwater)sp*=.62;
   const wx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)/n,wz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)/n;
   // Local frame of marine.mjs: x east, z north, yaw 0 looking north, side positive to the east.
-  if(site.zeroG){const up=(input.jump?1:0)-(input.crouch?1:0);player.crouch=false;player.vx+=(wx*3.6-player.vx)*Math.min(1,dt*1.1);player.vz+=(wz*3.6-player.vz)*Math.min(1,dt*1.1);player.vy+=(up*2-player.vy)*Math.min(1,dt*1.4);player.y=clamp(player.y+player.vy*dt,0,site.height-1.9);const b=slide(player,player.vx*dt,player.vz*dt,.4,1.7);if(b[0])player.vx*=-.2;if(b[2])player.vz*=-.2;}
+  if(site.zeroG&&player.loader){
+   // The loader has no EVA thrusters: existing momentum may carry it, but marine controls cannot propel it.
+   player.y=clamp(player.y+player.vy*dt,0,Math.max(0,site.height-LOADER_HANDLING.height));const b=slide(player,player.vx*dt,player.vz*dt,LOADER_HANDLING.radius,LOADER_HANDLING.height);if(b[0])player.vx=0;if(b[2])player.vz=0;
+  }
+  else if(site.zeroG){const up=(input.jump?1:0)-(input.crouch?1:0);player.crouch=false;player.vx+=(wx*3.6-player.vx)*Math.min(1,dt*1.1);player.vz+=(wz*3.6-player.vz)*Math.min(1,dt*1.1);player.vy+=(up*2-player.vy)*Math.min(1,dt*1.4);player.y=clamp(player.y+player.vy*dt,0,site.height-1.9);const b=slide(player,player.vx*dt,player.vz*dt,.4,1.7);if(b[0])player.vx*=-.2;if(b[2])player.vz*=-.2;}
   else{const k=Math.min(1,dt*(player.grounded?11:2.5));player.vx+=(wx*sp-player.vx)*k;player.vz+=(wz*sp-player.vz)*k;if(player.latched){player.vx*=.6;player.vz*=.6;}
-   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?.6:.36,player.crouch?1.1:1.75);const g=floor(player.x,player.z);
+   if(player.loader){const speed=Math.hypot(player.vx,player.vz);if(speed>sp){player.vx*=sp/speed;player.vz*=sp/speed;}}
+   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?LOADER_HANDLING.radius:.36,player.loader?LOADER_HANDLING.height:player.crouch?1.1:1.75);const g=floor(player.x,player.z);
    if(input.jump&&player.grounded&&!player.loader&&!player.crouch){player.vy=4.3;player.grounded=false;}
    player.vy-=(site.underwater?3:9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
-  const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;player.running=v>4&&!site.zeroG;
+  const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;player.running=v>4&&!site.zeroG&&!player.loader;
   // The one behind comes along by the harness, on the ground or adrift.
   if(body.s.drag){const m=mates.find(q=>q.id===body.s.drag),h=m&&haul(player,m);if(!m||!m.down||h.d>2.6)letGo();else if(h.x||h.z){slide(m,h.x,h.z,.3,.5);m.y=site.zeroG?player.y:floor(m.x,m.z);m.yaw=Math.atan2(player.x-m.x,player.z-m.z);if(dist(m,site.exit)<EXIT_SAFE&&!m.safe){m.safe=true;emit('mateSafe',{id:m.id});}}}
   if(v>.4)makeNoise(player.x,player.z,player.crouch?1.8:v>4.4?15:6.5);
@@ -397,6 +405,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(player.latched){player.prompt='latched';if(input.usePressed)player.latched.need--;player.latched.left-=dt;if(mates.some(m=>!m.down&&dist(m,player)<3.5))player.latched.left+=dt*.5,player.latched.need-=dt*1.2;
    if(player.latched.need<=0){const e=enemies.find(q=>q.id===player.latched.id);if(e){e.hidden=false;e.cool=2.4;hitEnemy(e,20);}player.latched=null;emit('freed');}
    else if(player.latched.left<=0){player.latched=null;status='failed';fail='latched';emit('failed',{reason:'latched'});}return;}
+  // Both hands operate the loader. The authored Sulaco airlock control is its one supported mission interaction.
+  if(player.loader&&!(sulaco&&o?.id==='su_airlock')){player.use=0;return;}
   // Beside a door, the eyes decide between its switch and whatever else hangs on the wall.
   const off=q=>Math.abs(wrap(Math.atan2(q.x-player.x,q.z-player.z)-player.yaw)),free=player.vehicle?null:aimedDevice(devices,'grid',player)??aimedDevice(devices,'gravity',player),pan=player.vehicle?null:aimedPanel(site.doors,player),sw=pan&&free&&off(free)<off(pan.panel)?null:pan;
   if(sw){player.panel=sw;player.prompt=sw.door.mode==='crank'?'crankDoor':sw.door.held>0?'shutDoor':'openDoor';player.useNeed=sw.door.mode==='crank'?1:0;const done=workPanel(sw,{pressed:input.usePressed,held:want,dt,pace:work});player.use=sw.door.crank;
@@ -451,6 +461,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(resume?.gravity&&site.airless)site.zeroG=false;
  // The machine brought down from the ship, or found again where the last checkpoint left it.
  if(resume?.ride??ride){rig=createRig(resume?.ride??ride,parkSpot(site,ride??resume.ride),{site,player,mates,enemies,emit,slide,floor,nav,makeNoise,hitEnemy,shootFrom,sees,rand:rng('ride'+mission.id+seed),perks,wet:/rain|squall/.test(mission.hazard??''),now:()=>time,ray:(o,d,k)=>rayDistance(site,o,d,k),tall:e=>ENEMIES[e.kind].height,shaken:k=>{const on=player.vehicle;player.vehicle=false;hurtPlayer(k*1.6,'blunt');player.vehicle=on;}});vehicle=rig.ride;}
+ if(sulaco?.state.powerLoaderEquipped)releaseParkedLoader();
  beginObjective();
  if(sulaco&&objective>1&&airlockAge<2.6){const q=spawnEnemy('queen',site.airlock.x+3,site.airlock.z,{tag:'sulaco-pinned'});Object.assign(q,{archiveQueen:true,pinned:true,pinAge:1.2,grapple:1,pinFrom:[site.airlock.x,-2.5,site.airlock.z],...queenSave});}
  const stepSulaco=dt=>{if(!sulaco)return;const q=enemies.find(e=>e.archiveQueen),pit=site.airlock;
@@ -470,10 +481,11 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   devices,get grid(){return grid?grid.state:null;},drain(){return events.splice(0);},smartgunAim:smartAim,
   choose(value){const o=current();if(o?.type!=='choice'||!o.options.some(q=>q[0]===value))return false;player.choosing=false;finishObjective(value);return true;},
   command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;mates.forEach(m=>{m.busy=0;if(dist(m,player)<12&&steady(m))emit('mateSteady',{id:m.id});});orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
-  equip(id){if(!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;emit('equip',{id});return true;},
+  equip(id){if(player.loader||!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;emit('equip',{id});return true;},
   step(dt,input={}){
    if(!Number.isFinite(dt)||dt<=0||dt>.05)throw Error('Invalid field step');
    if(status!=='active'||player.choosing)return;
+   if(player.loader){input={...input,sprint:false,crouch:false,jump:false,reload:false,grenade:false,flare:false,turret:false,heal:false,care:false,drag:false,torch:false,seat:false};player.reloading=0;}
    const motionSamples=new Map([...enemies,...mates,...civilians].map(o=>[o,{x:o.x,y:o.y??0,z:o.z,hidden:o.hidden,well:o.well}]));
    if(!input.use)player.weldLatch=false;
    for(const d of site.doors)d.welding=order==='task'&&current()?.type==='weld'&&site.points[objective]?.doorId===d.id&&mates.some((m,i)=>i===tasked()&&!m.down&&dist(m,site.points[objective])<=1.3);
@@ -485,7 +497,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
     if(input.seat&&player.vehicle){if(rig)rig.nextSeat();else changeSeat();}
     if(input.drag)grab();
     // Two hands on the wound: no weapon, no door, a slow step at most.
-    if(body.s.drag&&(player.vehicle||rig?.climb))letGo();const care=Boolean(input.care||input.heal)&&!player.vehicle&&!player.carry&&!rig?.climb&&!player.loader&&!player.latched&&!body.s.drag&&!(player.reloading>0),done=body.mend(dt,care,{med:med.state,health:player.health,kits:player.medkits,rate:(perks.revive??1)>1?1.4:1}),caring=care&&Boolean(body.s.care)||Boolean(done);if(done){if(done.fresh){player.medkits--;player.health=Math.min(100,player.health+KIT_HEALTH+(perks.heal??0));}if(!done.jab)med.runFieldDressing(done.zone);emit('heal',done);}
+    if(body.s.drag&&(player.vehicle||player.loader||rig?.climb))letGo();const care=Boolean(input.care||input.heal)&&!player.vehicle&&!player.carry&&!rig?.climb&&!player.loader&&!player.latched&&!body.s.drag&&!(player.reloading>0),done=body.mend(dt,care,{med:med.state,health:player.health,kits:player.medkits,rate:(perks.revive??1)>1?1.4:1}),caring=care&&Boolean(body.s.care)||Boolean(done);if(done){if(done.fresh){player.medkits--;player.health=Math.min(100,player.health+KIT_HEALTH+(perks.heal??0));}if(!done.jab)med.runFieldDressing(done.zone);emit('heal',done);}
     if(caring)input={...input,fire:false,use:false,usePressed:false,sprint:false,grenade:false,reload:false};
     // What was begun at a machine waits for the hands to come back.
     movePlayer(dt,input);{const kept=player.use;interact(dt,input);if(caring)player.use=Math.max(player.use,kept);}
@@ -494,7 +506,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
     else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}
     else if(input.fire&&!player.latched){
      if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}
-     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&dist(e,player)<3.6&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}
+     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}
      else if(armed&&player.reloading<=0){player.firing=true;if(player.cooldown<=0)fire();}
     }
     if(input.reload&&!(rig&&player.vehicle))reload();

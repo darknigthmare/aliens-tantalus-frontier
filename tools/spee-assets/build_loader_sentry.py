@@ -45,7 +45,9 @@ def dial(x, p, r, s=1):
 
 LX, AX = .43, .66                          # leg and arm planes
 def leg():
-    P = []; add = P.append; x, w = LX, .2; o = x + w / 2
+    # Keep the authored surfaces, but separate them at their visible hinge axes.
+    parts = {k: [] for k in ('foot', 'shin', 'thigh', 'knee_barrel', 'knee_piston', 'ankle_barrel_inner', 'ankle_piston_inner', 'ankle_barrel_outer', 'ankle_piston_outer')}
+    P = parts['foot']; add = P.append; x, w = LX, .2; o = x + w / 2
     foot = [(1120, 1640), (1190, 1655), (1225, 1745), (1340, 1745), (1430, 1655), (1520, 1655), (1495, 1735), (1420, 1790), (1085, 1790), (1040, 1715)]
     add(slab('ft', foot, x, .34)); add(slab('ftt', [(1130, 1628), (1180, 1640), (1195, 1660), (1110, 1660)], x, .3, bev=.006))
     for s in (-1, 1): P.extend(stripes(x + s * .17, [(1125, 1665), (1200, 1690), (1225, 1770), (1075, 1770)], 4, s, 1.0)); P.extend(stripes(x + s * .17, [(1432, 1672), (1508, 1672), (1485, 1735), (1400, 1735)], 3, s, .9)); add(slab('tr', [(1080, 1780), (1430, 1780), (1420, 1794), (1085, 1794)], x + s * .1, .1, 'dark', .003))
@@ -53,6 +55,7 @@ def leg():
     for q0, q1 in (((1118, 1642), (1042, 1713)), ((1040, 1718), (1084, 1788))):
         for k in range(4): a = -.15 + k * .08; m = 1 if q0[1] < 1700 else -1; sk = .035 * m; f = Vector((0, .002, .003)); add(plate('tz', [at(x + a + sk, q0) + f, at(x + a + .04 + sk, q0) + f, at(x + a + .04 - sk * 0, q1) + f, at(x + a, q1) + f], .004, 'dark', 0))
     add(disc('an', x, (1340, 1655), 86, .28)); P.extend(dial(x + .14, (1340, 1655), 80)); P.extend(dial(x - .14, (1340, 1655), 80, -1)); add(disc('an2', x, (1340, 1655), 30, .34, 'steel'))
+    P = parts['shin']; add = P.append
     shin = slab('sh', [(1165, 1130), (1390, 1130), (1455, 1340), (1487, 1470), (1420, 1615), (1270, 1625), (1262, 1560), (1185, 1480), (1145, 1410), (1175, 1370)], x, w, bev=0)
     for q in ([(1190, 1155), (1220, 1155), (1222, 1310), (1192, 1310)], [(1234, 1200), (1256, 1212), (1258, 1305), (1236, 1305)], [(1190, 1355), (1262, 1355), (1266, 1455), (1200, 1440)]): cut(shin, slab('c', q, x, .5, 'dark', 0))
     add(bevel(shin, .012, 2)); add(slab('shc', [(1185, 1150), (1262, 1150), (1268, 1460), (1195, 1445)], x, .09, 'dark', 0))
@@ -64,22 +67,31 @@ def leg():
     P.extend(text('PUL', at(o + .025, (1300, 1287)), (0, 0, -1), (0, 1, 0), .034, 'dark', w=.034, t=.009, thick=.004)); add(box('lgw', (.004, .02, .009), 'dark', at(o + .025, (1334, 1281)), bev=0))
     for q in ((1375, 1213), (1425, 1452), (1290, 1500)): add(bolts('b', [at(o + .022, q)], (1, 0, 0), .012, 'steel', .012))
     add(disc('kn', x, (1313, 1118), 76, .27)); P.extend(dial(x + .135, (1313, 1118), 74)); P.extend(dial(x - .135, (1313, 1118), 74, -1))
+    P = parts['thigh']; add = P.append
     th = slab('th', [(1140, 900), (1365, 895), (1365, 1050), (1392, 1125), (1165, 1125), (1130, 1050), (1130, 960)], x, w, bev=0)
     for q in ([(1222, 942), (1268, 942), (1278, 1035), (1252, 1035)], [(1160, 945), (1204, 945), (1210, 988), (1165, 988)], [(1185, 1022), (1232, 1030), (1238, 1085), (1190, 1085)]): cut(th, slab('c', q, x, .5, 'dark', 0))
     add(bevel(th, .012, 2)); add(slab('thc', [(1150, 935), (1285, 935), (1285, 1092), (1170, 1092)], x, .09, 'dark', 0)); add(slab('thp', [(1200, 905), (1355, 905), (1352, 1048), (1262, 1048)], o + .004, .016, bev=.005)) if False else None
     for q in ((1203, 937), (1300, 965), (1230, 1008), (1305, 1028), (1250, 1058)): add(bolts('b', [at(o, q)], (1, 0, 0), .011, 'steel', .014))
     r, u = (at(0, (1338, 925)) - at(0, (1322, 1030))).normalized(), None; P.extend(text('57328', at(o + .004, (1352, 1032)), r, Vector((0, .15, 1)), .036, 'dark'))
     # Knee ram behind the leg, small ram on the ankle.
-    a, b = at(x, (1385, 970)), at(x, (1500, 1348)); m = a.lerp(b, .5); add(rod('r1', a.lerp(b, .08), m, .046, 'yellow')); add(rod('r1c', m - (b - a).normalized() * .02, m + (b - a).normalized() * .015, .053, 'yellow')); add(rod('r2', m, b, .026, 'steel'))
-    for p, q in ((a, .05), (b, .05)): add(cyl('pv', q, .14, 'yellow', p, axis='x', n=24, bev=.01)); add(cyl('pv2', .022, .17, 'steel', p, axis='x', n=16))
-    add(slab('pvb', [(1345, 930), (1392, 948), (1396, 992), (1345, 1010)], x, .07)); add(slab('pvb2', [(1440, 1320), (1510, 1325), (1508, 1372), (1465, 1400)], x, .07)); add(box('pvr', (.1, .03, .05), 'red', b + Vector((.06, .03, .06)), bev=.004))
-    for d in (-.06, .06): add(rod('s1', at(x + d, (1185, 1500)), at(x + d, (1205, 1585)), .022, 'yellow', 14)); add(rod('s2', at(x + d, (1205, 1585)), at(x + d, (1226, 1690)), .013, 'steel', 12)); add(slab('s3', [(1165, 1478), (1200, 1460), (1215, 1500), (1180, 1522)], x + d, .03, bev=.005))
+    a, b = at(x, (1385, 970)), at(x, (1500, 1348)); m = a.lerp(b, .5)
+    parts['knee_barrel'].extend([rod('r1', a.lerp(b, .08), m, .046, 'yellow'), rod('r1c', m - (b - a).normalized() * .02, m + (b - a).normalized() * .015, .053, 'yellow')])
+    parts['knee_piston'].append(rod('r2', m, b, .026, 'steel'))
+    for p, key in ((a, 'thigh'), (b, 'shin')): parts[key].extend([cyl('pv', .05, .14, 'yellow', p, axis='x', n=24, bev=.01), cyl('pv2', .022, .17, 'steel', p, axis='x', n=16)])
+    add(slab('pvb', [(1345, 930), (1392, 948), (1396, 992), (1345, 1010)], x, .07)); parts['shin'].extend([slab('pvb2', [(1440, 1320), (1510, 1325), (1508, 1372), (1465, 1400)], x, .07), box('pvr', (.1, .03, .05), 'red', b + Vector((.06, .03, .06)), bev=.004)])
+    for d, key in ((-.06, 'inner'), (.06, 'outer')):
+        parts['ankle_barrel_' + key].append(rod('s1', at(x + d, (1185, 1500)), at(x + d, (1205, 1585)), .022, 'yellow', 14))
+        parts['ankle_piston_' + key].append(rod('s2', at(x + d, (1205, 1585)), at(x + d, (1226, 1690)), .013, 'steel', 12))
+        parts['shin'].append(slab('s3', [(1165, 1478), (1200, 1460), (1215, 1500), (1180, 1522)], x + d, .03, bev=.005))
     # Boot rest for the pilot, on the inside of the shin.
+    P = parts['shin']; add = P.append
     add(slab('rs', [(1005, 1390), (1018, 1390), (1050, 1415), (1170, 1402), (1198, 1480), (1170, 1530), (1045, 1482), (1003, 1425)], x - .19, .2)); add(slab('rs2', [(1048, 1405), (1060, 1385), (1066, 1412), (1168, 1398), (1168, 1410), (1050, 1424)], x - .19, .19, 'dark', .004)); P.extend(stripes(x - .09, [(1015, 1410), (1060, 1425), (1120, 1500), (1045, 1475)], 3)); add(box('rsx', (.1, .08, .1), 'yellow', at(x - .12, (1185, 1440)), bev=.012))
     for k in range(3): add(tube('st', [at(x - .3 + 0 * k, (1100 + k * 30, 1400)), at(x - .19, (1095 + k * 28, 1345)), at(x - .09, (1100 + k * 30, 1400))], .008, 'red', 6)) if k < 2 else None
+    # shortcut: the flexible loops follow the thigh rigidly; use deforming hoses for a larger gait.
+    P = parts['thigh']; add = P.append
     P.extend([pipe('h', x + .02, [(1435, 1022), (1500, 1010), (1590, 1050), (1650, 1010, x - .05), (1670, 900, x - .12), (1650, 800, x - .15)], .014), pipe('h', x + .02, [(1470, 1120), (1560, 1118), (1640, 1090), (1680, 980, x - .04), (1690, 860, x - .1), (1660, 760, x - .15)], .014)])
     for p in ((1435, 1022), (1470, 1120)): add(cyl('hf', .022, .05, 'steel', at(x + .02, p), axis='z', n=12, bev=.004))
-    return P
+    return parts
 
 def shoulder():
     P = []; add = P.append; x, w = AX, .22; o = x + w / 2
@@ -164,9 +176,33 @@ def spine():
     add(box('bb', (.2, .03, .16), 'yellow', at(0, (1265, 186)), bev=.008)); add(slab('bbx', [(1225, 176), (1308, 176), (1308, 190), (1225, 190)], 0, .17, 'dark', .004)); return P
 
 def loader():
-    reset(); L, A = leg() + shoulder(), arm(); R = [mirror_fast(o) for o in L]; B = [mirror_fast(o) for o in A]; bc = lathe('beacon', [(.02, 0), (.07, 0), (.072, .01), (.068, .1), (.06, .118), (.02, .122)], 'lamp', at(0, (1267, 178)), n=36)
-    b = join(spine() + L + R, 'b', False); a = join(A, 'a', False); r = join(B, 'r', False); e = at(AX, (1110, 710)); out = [finish([a], 'arm_l', e, (b,), dist=.35), finish([r], 'arm_r', (-e.x, e.y, e.z), (b,), dist=.35)]
-    return [finish([b], 'body', others=out, floor=0, dist=.45, rays=28), *out, finish([bc], 'beacon', at(0, (1267, 178)), dist=.05)]
+    reset(); legs, shoulders, A = leg(), shoulder(), arm()
+    R = [mirror_fast(o) for o in shoulders]; B = [mirror_fast(o) for o in A]
+    # Sibling parts use absolute rest pivots, as expected by machine-models.mjs.
+    pivots = {'thigh': at(LX, (1290, 830)), 'shin': at(LX, (1313, 1118)), 'foot': at(LX, (1340, 1655)),
+              'knee_barrel': at(LX, (1385, 970)), 'knee_piston': at(LX, (1500, 1348))}
+    for d, key in ((-.06, 'inner'), (.06, 'outer')):
+        pivots['ankle_barrel_' + key] = at(LX + d, (1185, 1500))
+        pivots['ankle_piston_' + key] = at(LX + d, (1226, 1690))
+    raw = [(join(spine() + shoulders + R, 'b', False), 'body', Vector((0, 0, 0))),
+           (join(A, 'a', False), 'arm_l', at(AX, (1110, 710))),
+           (join(B, 'r', False), 'arm_r', at(-AX, (1110, 710)))]
+    for key, objects in legs.items():
+        right = [mirror_fast(o) for o in objects]; p = pivots[key]
+        raw.extend([(join(objects, key + '_l', False), key + '_l', p), (join(right, key + '_r', False), key + '_r', Vector((-p.x, p.y, p.z)))])
+    # AO is baked against every rest surface before any mesh is rebased to its hinge.
+    # finish() mutates its mesh, so freeze the blockers while the parts are processed.
+    blockers = [o.copy() for o, _, _ in raw]
+    out = []
+    for i, (o, name, p) in enumerate(raw):
+        out.append(finish([o], name, p, [q for j, q in enumerate(blockers) if j != i], floor=0, dist=.35 if name.startswith('arm_') else .45, rays=32 if name.startswith('arm_') else 28))
+    for q in blockers: bpy.data.objects.remove(q)
+    bc = lathe('beacon', [(.02, 0), (.07, 0), (.072, .01), (.068, .1), (.06, .118), (.02, .122)], 'lamp', at(0, (1267, 178)), n=36)
+    out.append(finish([bc], 'beacon', at(0, (1267, 178)), dist=.05))
+    for side, s in (('l', 1), ('r', -1)):
+        for key, pos, parent in (('grip', at(s * .31, (930, 600)), 'body'), ('bootrest', at(s * (LX - .19), (1108, 1412 - (1108 - 1066) * 14 / 102)), 'shin_' + side)):
+            q = bpy.data.objects.new(key + '_' + side, None); bpy.context.collection.objects.link(q); q.matrix_world = Matrix.Translation(pos); q['rig_parent'] = parent; out.append(q)
+    return out
 
 def bellows(name, pts, r, slot='rubber', pitch=.015, n=11):
     """Corrugated conduit along a smooth curve."""
@@ -229,7 +265,7 @@ def sentry():
 if __name__ == '__main__':
     only = [a for a in sys.argv if a in ('p5000', 'ua571c')]
     if not only or 'p5000' in only:
-        o = loader(); export(o, 'p5000')
+        o = loader(); export(o, 'p5000', export_extras=True)
         if PREVIEW:
             for n, e, t, f in (('pl-side', (30, 1.55, .35), (0, 1.5, .35), 7), ('pl-34', (-4.4, 1.9, -2.6), (0, 1.5, .45), 40), ('pl-front', (.6, 1.1, 6.2), (0, 1.55, 0), 38), ('pl-film', (4.4, 1.5, 3.6), (0, 1.7, .3), 38)): render(f'{PREVIEW}/{n}.png', e, t, f, (800, 760), 14)
     if not only or 'ua571c' in only:

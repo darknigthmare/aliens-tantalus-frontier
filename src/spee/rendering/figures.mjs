@@ -283,7 +283,7 @@ function settle(h,cheek,talk,dead){
 // Close a hand on a point of the weapon: palm frame first, then the wrist, then the arm that carries it.
 let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;
  // Right: fingers forward around the pistol grip, thumb up. Left: palm up under the fore-end, fingers across.
- if(palm==='under'){Y.set(-.86,-.5,-.12);Z.set(-.1,0,1);}else if(palm==='across'){Y.set(.15,.35,-1);Z.set(-1,0,0);}else if(palm==='cup'){Y.set(.55,.25,-.8);Z.set(-.25,1,.1);}else if(!i){Y.set(-.10,.30,-1);Z.set(0,1,.22);}else{Y.set(.86,-.62,-.12);Z.set(.1,0,1);}
+ if(palm==='vertical'){Y.set(i?.10:-.10,.30,-1);Z.set(0,1,.22);}else if(palm==='under'){Y.set(-.86,-.5,-.12);Z.set(-.1,0,1);}else if(palm==='across'){Y.set(.15,.35,-1);Z.set(-1,0,0);}else if(palm==='cup'){Y.set(.55,.25,-.8);Z.set(-.25,1,.1);}else if(!i){Y.set(-.10,.30,-1);Z.set(0,1,.22);}else{Y.set(.86,-.62,-.12);Z.set(.1,0,1);}
  Y.normalize(); Z.addScaledVector(Y,-Z.dot(Y)).normalize();X.crossVectors(Y,Z);_hm.makeBasis(X,Y,Z);const q=qt(2).setFromRotationMatrix(_hm).premultiply(wq);
  const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);
  // Half of the roll goes to the forearm, as the radius does.
@@ -437,10 +437,52 @@ export function buildApc(){
 export function buildSentry(){if(machineReady('ua571c')){const m=buildMachine('ua571c');m.userData={head:m.getObjectByName('head')};return m;}const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);g.userData={head:h};return g;}
 export function buildLoader(){if(machineReady('p5000'))return buildMachine('p5000');const g=new T.Group(),y=mat('p5',0xb78a22,{rough:.6,metal:.35}),d=mat('p5d',0x24262a,{rough:.5,metal:.6});for(const s of [-1,1]){add(g,plateG(.32,.2,.75,.2),y,s*.5,.12,.08);add(g,plateG(.24,.75,.3,.2),y,s*.5,.6,0,.1);add(g,plateG(.28,.75,.34,.2),y,s*.48,1.3,-.06,-.12);const a=group(g,s*.85,2.05,0);a.name=s>0?'arm_l':'arm_r';add(a,plateG(.3,.42,.42,.3),y);add(a,plateG(.24,.26,.95,.2),y,s*.05,-.2,.45);add(a,cylG(.05,.05,.8,10),d,s*.05,.02,.45,Math.PI/2);add(a,boxG(.12,.5,.3),d,-s*.02,-.2,1.05);add(a,boxG(.12,.5,.3),d,s*.2,-.2,1.05);}add(g,plateG(1.1,.7,.4,.25),y,0,2.05,-.38);add(g,plateG(.8,.3,.4,.25),y,0,1.55,-.2);for(const s of [-1,1])add(g,cylG(.035,.035,1,8),d,s*.36,2.35,.05,0,0,0);add(g,boxG(.76,.06,.5),d,0,2.85,.02);const b=add(g,cylG(.07,.07,.1,10),mat('beacon',0x331a00,{emissive:0xffa020,glow:2}),.25,2.93,-.1);b.name='beacon';return g;}
 
-// P-5000 elbow pivots from the authored model. The chassis and feet stay in world space.
-export function animateLoader(g,dt,{speed=0,punchAge=Infinity,grapple=false}={}){
- const rig=g.userData.loaderRig??= {phase:0,arms:['arm_l','arm_r'].map(name=>{const part=g.getObjectByName(name);return part?{part,rest:part.rotation.clone()}:null;})};
- rig.phase+=Math.max(0,dt)*Math.min(3,Math.max(0,speed))*2;
+// Rest pivots are read from the shipped model. Gait values are project animation parameters, not film measurements.
+function loaderRig(g){
+ const parts=new Map(g.children.map(part=>[part.name,{part,at:part.position.clone(),q:part.quaternion.clone()}])),legs=[],links=[];
+ for(const side of ['l','r']){
+  const [hip,knee,ankle]=['thigh_','shin_','foot_'].map(n=>parts.get(n+side));if(!hip||!knee||!ankle)continue;
+  const a=knee.at.clone().sub(hip.at),b=ankle.at.clone().sub(knee.at),axis=ankle.at.clone().sub(hip.at).normalize(),pole=a.clone().addScaledVector(axis,-a.dot(axis));if(pole.lengthSq()<1e-8)pole.set(0,0,1);pole.normalize();
+  legs.push({hip,knee,ankle,a,b,la:a.length(),lb:b.length(),pole,side});
+  for(const [name,parentA,parentB] of [['knee',hip,knee],['ankle_inner',knee,ankle],['ankle_outer',knee,ankle]]){
+   const barrel=parts.get((name==='knee'?'knee_barrel_':'ankle_barrel_'+name.slice(6)+'_')+side),piston=parts.get((name==='knee'?'knee_piston_':'ankle_piston_'+name.slice(6)+'_')+side);if(!barrel||!piston)continue;
+   const d=piston.at.clone().sub(barrel.at),length=d.length(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),d.clone().normalize()),inv=q.clone().invert();
+   for(const p of [barrel,piston]){for(const child of p.part.children)child.applyQuaternion(inv);p.part.quaternion.copy(q);}
+   const join=name==='knee'?barrel.at.clone().lerp(piston.at,.5):new T.Vector3(barrel.at.x,.357766,-.008726),reach=join.distanceTo(barrel.at),stroke=join.distanceTo(piston.at);
+   links.push({barrel,piston,parentA,parentB,length,reach,stroke,a:barrel.at.clone().sub(parentA.at),b:piston.at.clone().sub(parentB.at)});
+  }
+ }
+ const anchors=['grip_l','grip_r','bootrest_l','bootrest_r'].map(name=>{const p=parts.get(name),parent=parts.get(name.startsWith('grip')?'body':'shin_'+name.at(-1));return p&&parent?{...p,parent,offset:p.at.clone().sub(parent.at)}:null;}).filter(Boolean);
+ return {parts,legs,links,anchors,phase:0,blend:0,arms:['arm_l','arm_r'].map(name=>{const part=g.getObjectByName(name);return part?{part,rest:part.rotation.clone()}:null;})};
+}
+export function animateLoader(g,dt,{speed=0,distance=null,velocity=null,punchAge=Infinity,grapple=false}={}){
+ const rig=g.userData.loaderRig??=loaderRig(g),moving=speed>.02?1:0;rig.blend+=((moving?1:0)-rig.blend)*Math.min(1,Math.max(0,dt)*9);if(rig.blend<1e-5)rig.blend=0;
+ rig.phase+=(distance===null?Math.max(0,dt)*Math.max(0,speed):Math.max(0,distance))/.9*Math.PI*2;
  const stroke=punchAge>=0&&punchAge<.8?Math.sin(punchAge/.8*Math.PI):0,grip=grapple?1:stroke;
  rig.arms.forEach((a,i)=>{if(!a)return;a.part.rotation.copy(a.rest);a.part.rotation.x-=grip*.45+Math.sin(rig.phase+i*Math.PI)*Math.min(.035,Math.max(0,speed)*.012);a.part.rotation.y+=(i?-1:1)*grip*.1;});
+ if(!rig.legs.length)return;
+ const drop=rig.blend*.07,walk=new T.Vector3(velocity?.[0]??0,0,velocity?.[1]??1);if(walk.lengthSq()<1e-8)walk.set(0,0,1);walk.normalize();
+ for(const name of ['body','beacon','arm_l','arm_r']){const p=rig.parts.get(name);if(p)p.part.position.copy(p.at).y-=drop;}
+ for(const [i,l] of rig.legs.entries()){
+  if(!rig.blend){for(const p of [l.hip,l.knee,l.ankle]){p.part.position.copy(p.at);p.part.quaternion.copy(p.q);}continue;}
+  const phase=((rig.phase/(Math.PI*2)+i*.5)%1+1)%1,stance=phase<.6,u=stance?phase/.6:(phase-.6)/.4,travel=stance?.27-.54*u:-.27+.54*u*u*(3-2*u),lift=stance?0:Math.sin(u*Math.PI)*.085;
+  const a=l.hip.at.clone();a.y-=drop;const end=l.ankle.at.clone().addScaledVector(walk,travel*rig.blend);end.y+=lift*rig.blend;
+  const d=end.clone().sub(a),distance=Math.min(l.la+l.lb-.0001,d.length());d.normalize();const c=(l.la*l.la+distance*distance-l.lb*l.lb)/(2*l.la*distance),pole=l.pole.clone().addScaledVector(d,-l.pole.dot(d)).normalize(),k=a.clone().addScaledVector(d,l.la*c).addScaledVector(pole,l.la*Math.sqrt(Math.max(0,1-c*c)));
+  l.hip.part.position.copy(a);l.hip.part.quaternion.setFromUnitVectors(l.a.clone().normalize(),k.clone().sub(a).normalize()).multiply(l.hip.q);
+  l.knee.part.position.copy(k);l.knee.part.quaternion.setFromUnitVectors(l.b.clone().normalize(),end.clone().sub(k).normalize()).multiply(l.knee.q);l.ankle.part.position.copy(end);l.ankle.part.quaternion.copy(l.ankle.q);
+ }
+ for(const l of rig.links){const a=l.a.clone().applyQuaternion(l.parentA.part.quaternion).add(l.parentA.part.position),b=l.b.clone().applyQuaternion(l.parentB.part.quaternion).add(l.parentB.part.position),d=b.clone().sub(a),length=d.length(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());
+  l.barrel.part.position.copy(a);l.barrel.part.quaternion.copy(q);l.piston.part.position.copy(b);l.piston.part.quaternion.copy(q);l.piston.part.scale.z=Math.max(.1,(length-l.reach)/l.stroke);
+ }
+ for(const a of rig.anchors)a.part.position.copy(a.offset).applyQuaternion(a.parent.part.quaternion).add(a.parent.part.position);
+}
+
+// The existing marine body operates the controls; archive character identity is unchanged.
+export function animateLoaderPilot(h,g,dt,{pitch=0}={}){
+ animateHuman(h,dt,{});const F=h.fit??FIT,rig=g.userData.loaderRig,foot=(side)=>g.getObjectByName('bootrest_'+side)?.position??new T.Vector3(side==='l'?.24:-.24,.6697,.160558),grip=side=>g.getObjectByName('grip_'+side)?.position??new T.Vector3(side==='l'?.31:-.31,2.076789,.471204);
+ h.root.position.set(0,.6697,.13);h.pelvis.position.set(0,F.py-.045-(rig?.blend??0)*.05,0);h.pelvis.rotation.set(0,0,0);h.chest.position.set(0,h.pelvis.position.y+F.chest,0);h.chest.rotation.set(0,0,0);h.head.rotation.set(-pitch*.7,0,0);if(h.model)settle(h,0,false,false);
+ h.legs.forEach((l,i)=>{const s=i?1:-1,target=foot(i?'l':'r').clone().sub(h.root.position);target.y+=F.ankle;const hip=h.model?new T.Vector3(s*F.hip.x,F.hip.y,F.hip.z).add(h.pelvis.position):new T.Vector3(s*.092,h.pelvis.position.y-.03,0);reach(l,hip,target,new T.Vector3(s*.1,0,1));const ft=l.b.userData.foot;ft.quaternion.copy(l.b.quaternion).invert();});
+ h.arms.forEach((a,i)=>{const s=i?1:-1,from=h.model?new T.Vector3(s*F.sh.x,F.sh.y,F.sh.z).add(h.chest.position):new T.Vector3(s*.174,h.chest.position.y+.372,0),target=grip(i?'l':'r').clone().sub(h.root.position);if(h.model)hold(h,i,target,new T.Quaternion(),from,new T.Vector3(s*.8,-.4,-.2),'vertical');else reach(a,from,target,new T.Vector3(s*.4,-.2,0));});
+ if(h.model){h.pose({grip:1,trigger:0});drape(h);}else h.head.position.set(0,h.chest.position.y+F.head[0],F.head[1]);g.updateWorldMatrix(true,true);
+ h.loaderEye??=new T.Vector3();return h.loaderEye.copy(h.eyeOffset??new T.Vector3(0,.1055,.067)).applyMatrix4(h.head.matrixWorld);
 }

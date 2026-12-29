@@ -31,7 +31,7 @@ export function buildInterior(T,{renderer=null,scene=null,quality=1}={}){
  const bio=face(.58,.58,-1.035,1.58,-.96,Math.PI/2,420);B(.03,.64,.64,dark,-1.055,1.58,-.96);const names=face(.86,.045,-1.03,1.245,-.2,Math.PI/2,760);const map=face(.24,.21,-.06,1.45,z-.24,Math.PI);const gauge=face(.3,.13,.42,1.425,z-.23,Math.PI);
  const l1=new T.PointLight(0xffa070,3.2,4,1.5);l1.position.set(.3,1.95,1);const l2=new T.PointLight(0xb8dcff,3.4,3.4,1.5);l2.position.set(-.6,1.6,-.6);g.add(l1,l2);g.traverse(o=>{o.castShadow=false;});
  for(let i=0;i<9;i++)B(.02,.014,.02,mat(i%3?'ck1':'ck2',0x050505,{emissive:i%3?0xffb64a:0xff4a2a,glow:1.6}),.68+i*.04,1.37,z-.26);
- const cam=new T.PerspectiveCamera(66,1.6,.12,160);let tick=0,turnOf=0,clock=0,drawn=-1;
+ const cam=new T.PerspectiveCamera(66,1.6,.12,160);cam.layers.enable(2);let tick=0,turnOf=0,clock=0,drawn=-1;
  const nameOf=m=>(CREW[m.id]?.name??m.name??m.id).split(' ').at(-1).toUpperCase();
  function screens(op){
   const {q,c,t}=bio,W=c.width,H=c.height,n=Math.max(1,op.mates.length);q.fillStyle='#020605';q.fillRect(0,0,W,H);

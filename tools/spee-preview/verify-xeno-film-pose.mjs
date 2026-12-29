@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader} from '../../src/spee/rendering/figures.mjs';
+import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot} from '../../src/spee/rendering/figures.mjs';
 
 initFigures(T);
 // Kinematic fixture: use the shipped GLB's rest joints, without a renderer or a material substitute.
@@ -51,7 +51,7 @@ await loadMachines(T,{urls:Object.fromEntries(['m37a2_shotgun','m56_smartgun','m
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
 const humanRig=modelDoc('human-male').nodes.find(n=>n.extras?.rig).extras.rig;
-await loadHumans(T,{urls:{male:'male',female:'male'},parse:async()=>{const scene=new T.Group();scene.userData.rig=humanRig;return {scene};},image:async()=>new T.Texture()});
+await loadHumans(T,{urls:{male:'male',female:'female'},parse:async sex=>{const scene=new T.Group();scene.userData.rig=modelDoc('human-'+sex).nodes.find(n=>n.extras?.rig).extras.rig;return {scene};},image:async()=>new T.Texture()});
 const bareLook={top:0x555544,legs:0x555544,boots:0x181818,bare:true,shaved:true},grip=JSON.parse(humanRig).grip;
 const palm=(hand,i)=>new T.Vector3((i?-1:1)*Math.abs(grip[0]),grip[1],grip[2]).applyMatrix4(hand.matrixWorld);
 
@@ -87,13 +87,28 @@ test('M56 rigid links keep the plate socket, elbow and offset spigot connected w
 });
 
 
-test('P-5000 elbows move on their real pivots and return without moving the grounded chassis',()=>{
+test('P-5000 elbows move on their real pivots and return, with chassis unchanged during a stationary grapple',()=>{
  const loader=buildLoader(),body=loader.getObjectByName('body'),arms=['arm_l','arm_r'].map(n=>loader.getObjectByName(n));
  assert.ok(body?.children.some(n=>n.isMesh),'use the shipped loader mesh');assert.ok(arms.every(Boolean));
  const rest=arms.map(a=>a.rotation.clone()),bodyAt=body.position.clone();
  animateLoader(loader,.05,{punchAge:.4});assert.ok(arms.every((a,i)=>Math.abs(a.rotation.x-rest[i].x)>.4));
- animateLoader(loader,.05,{grapple:true});assert.ok(arms.every((a,i)=>Math.abs(a.rotation.x-rest[i].x)>.4));
+ animateLoader(loader,.05,{grapple:true});assert.ok(arms.every((a,i)=>Math.abs(a.rotation.x-rest[i].x)>.4));assert.deepEqual(body.position.toArray(),bodyAt.toArray());
  for(let n=0;n<30;n++)animateLoader(loader,1/60,{speed:2.6});
- animateLoader(loader,1/60,{});arms.forEach((a,i)=>assert.deepEqual(a.rotation.toArray(),rest[i].toArray()));assert.deepEqual(body.position.toArray(),bodyAt.toArray());
+ for(let n=0;n<150;n++)animateLoader(loader,1/60,{});arms.forEach((a,i)=>assert.deepEqual(a.rotation.toArray(),rest[i].toArray()));assert.deepEqual(body.position.toArray(),bodyAt.toArray());
  loader.updateMatrixWorld(true);loader.traverse(n=>assert.ok(n.matrixWorld.elements.every(Number.isFinite)));
+});
+
+for(const sex of ['male','female'])test(`P-5000 walks on articulated feet and puts the ${sex} operator on its actual controls`,()=>{
+ const g=buildLoader(),h=buildHuman({look:bareLook,weapon:null,seed:0,sex});g.position.y=-new T.Box3().setFromObject(g).min.y;g.add(h.root);
+ const feet=['l','r'].map(side=>g.getObjectByName('foot_'+side));assert.ok(feet.every(f=>f?.children.some(o=>o.isMesh)));
+ let lifted=false;
+ for(const speed of [0,.8,2.6,0])for(let n=0;n<150;n++){
+  animateLoader(g,1/60,{speed,velocity:[speed*.3,speed]});const eye=animateLoaderPilot(h,g,1/60,{pitch:.4});g.updateMatrixWorld(true);
+  const floor=feet.map(f=>new T.Box3().setFromObject(f).min.y);assert.ok(Math.min(...floor)>-1e-5,'no foot through floor');assert.ok(Math.min(...floor)<.0001,'at least one foot supports the chassis');if(Math.max(...floor)>.03)lifted=true;
+  for(const l of g.userData.loaderRig.legs){const knee=l.a.clone().applyQuaternion(l.hip.part.quaternion).add(l.hip.part.position),ankle=l.b.clone().applyQuaternion(l.knee.part.quaternion).add(l.knee.part.position);assert.ok(knee.distanceTo(l.knee.part.position)<1e-5);assert.ok(ankle.distanceTo(l.ankle.part.position)<1e-5,'rigid shin must reach ankle');}
+  for(const l of g.userData.loaderRig.links){assert.deepEqual(l.barrel.part.scale.toArray(),[1,1,1],'cylinder body must not stretch');const a=new T.Vector3(0,0,l.reach).applyMatrix4(l.barrel.part.matrixWorld),b=new T.Vector3(0,0,-l.stroke).applyMatrix4(l.piston.part.matrixWorld);assert.ok(a.distanceTo(b)<1e-5,'telescopic piston must meet cylinder');}
+  for(const i of [0,1]){const anchor=g.getObjectByName('grip_'+(i?'l':'r')).getWorldPosition(new T.Vector3());const grip=h.fit.grip,hand=new T.Vector3((i?-1:1)*Math.abs(grip[0]),grip[1],grip[2]).applyMatrix4(h.arms[i].hand.matrixWorld);assert.ok(hand.distanceTo(anchor)<.001,'palm must hold real joystick');const boot=g.getObjectByName('bootrest_'+(i?'l':'r')).getWorldPosition(new T.Vector3());boot.y+=h.fit.ankle;assert.ok(h.legs[i].end.clone().applyMatrix4(h.root.matrixWorld).distanceTo(boot)<.001,'operator foot must follow boot rest');}
+  assert.ok(eye.y>1.9&&eye.y<2.6);g.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
+ }
+ assert.ok(lifted,'the foot mesh must actually lift during the walk');
 });

@@ -229,7 +229,8 @@ const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true
   site.airlock={x:-2.5,z:12.5,depth:4,open:0,eject:0,loader:'parked'};
   // The archive stages the grapple over this well; the player stays on its rim until ladder traversal exists.
   block(-2.5,12.5,3.4,4.4,1);
-  solid('loader',2.4,-3.9,0,'pad');solid('missilerack',-3.1,-.6,0,'pad');solid('missilecart',13,-2.6,.0,'h2');solid('powercart',6.2,-4,0,'h2');solid('cratebay',-3.4,3,Math.PI/2,'pad');solid('cratebay',13.4,28,-Math.PI/2,'h6');solid('bomblift',-3.6,22,0,'h5');solid('kiosk',8.2,-3.9,0,'h2');
+  solid('loader',2.4,-3.9,0,'pad');site.parkedLoaderCollider=site.boxes.at(-1).id;
+  solid('missilerack',-3.1,-.6,0,'pad');solid('missilecart',13,-2.6,.0,'h2');solid('powercart',6.2,-4,0,'h2');solid('cratebay',-3.4,3,Math.PI/2,'pad');solid('cratebay',13.4,28,-Math.PI/2,'h6');solid('bomblift',-3.6,22,0,'h5');solid('kiosk',8.2,-3.9,0,'h2');
   site.ship={x:11,z:18.5,full:true};block(11,18.5,3,14,3.4);show('sulaco_dropship_crane',11,18.5);
   for(const [x,z] of [[-3.6,6.5],[3.6,26.5],[13.6,8]]){solid('flood',x,z,x<5?Math.PI/2:-Math.PI/2);lamp(x+(x<5?1:-1),2.5,z);}
   for(const z of [2.5,7.5,22.5])show('sulaco_catwalk',14.75,z,-Math.PI/2);show('sulaco_bay_door',-4.7,17.5,Math.PI/2);show('sulaco_chain_hoist',4,14);

@@ -52,7 +52,7 @@ export function createCameraMonitorView(T,{site,devices,op,scene,renderer,qualit
  col*=.86+.14*sin(u.y*480.);col*=1.-dot(u-.5,u-.5)*.75;vec4 t=texture2D(words,u);col=mix(col,t.rgb,t.a);}gl_FragColor=vec4(col,1.);}` }));
  const screen=new T.Mesh(keep(new T.PlaneGeometry(.72,.45)),display);screen.position.z=.107;screen.name='helmet-video-screen';root.add(screen);
  const ledMat=keep(new T.MeshBasicMaterial({color:0x111711})),led=box(.015,.015,.006,ledMat,.365,-.249,.108),button=box(.034,.034,.02,steel,.31,-.249,.106);button.name='helmet-video-channel';
- cam.name='helmet-video-optics';
+ cam.name='helmet-video-optics';cam.layers.enable(2);
  let channel=0,clock=0,drawn=-Infinity,live=false,key='',failed=false;
  const powered=()=>Boolean(op.grid?.circuits.cameras),source=()=>helmetFeed(op,channel),selection=()=>op.mates[channel]??null;
  function paint(){const q=selection(),mode=powered()?live&&source()?2:1:0,k=mode+'|'+channel+'|'+(q?.name??'')+'|'+lang();display.uniforms.mode.value=mode;ledMat.color.setHex(mode===2?0x64c68b:mode===1?0x9b6b27:0x111711);
