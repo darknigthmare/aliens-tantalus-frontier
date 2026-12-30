@@ -21,6 +21,74 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/public-aliens1986-dlc-admissions.mjs": [
+    {
+      "currentSha256": "37f4398ed6770990962051645b103719027c6ba91d571bc6b6d60a98cc7d3be8",
+      "previousSha256": "e0c54c4f2265f92fb5523cdd57651cfe9d02240005333724ecad51a517b21ed4",
+      "edits": [
+        [
+          0,
+          293
+        ],
+        [
+          1919,
+          38864
+        ],
+        [
+          40176,
+          40983
+        ],
+        [
+          41482,
+          55735
+        ],
+        "      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]),\n",
+        [
+          56390,
+          57244
+        ],
+        [
+          57376,
+          76177
+        ]
+      ]
+    },
+  ],
+  "scripts/derive-aliens1986-raster-v116.mjs": [
+    {
+      "currentSha256": "1642a972d7e211ef9638342ba0ada8a1fd7f26f8f430fd7a2d8146bc52da64aa",
+      "previousSha256": "8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1",
+      "edits": [
+        [
+          0,
+          315
+        ],
+        [
+          400,
+          38255
+        ],
+        "  const {assets:manifestAssets,entries}=compileAliens1986RasterSupplementV130(manifestText,supplementText,supplementV118Text,supplementV119Text,supplementV120Text,supplementV121Text,supplementV122Text,supplementV123Text,supplementV124Text,supplementV126Text,supplementV127Text,supplementV130Text);\n",
+        [
+          38917,
+          39072
+        ],
+        "  for(const entry of entries) {\n",
+        [
+          39125,
+          49911
+        ],
+        [
+          51196,
+          53427
+        ],
+        "  html=replaceOnce(html,'<title>','<meta name=\"aliens-raster-version\" content=\"116\"><meta name=\"aliens-raster-extension-version\" content=\"130\"><meta name=\"aliens-raster-asset-version\" content=\"130\"><title>');\n  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),supplementManifestSha256V126:hash(supplementV126Text),supplementManifestSha256V127:hash(supplementV127Text),supplementManifestSha256V130:hash(supplementV130Text),presentationExtensionRevision:130,assetRevision:130,baseSha256:V114_HTML_SHA256};\n",
+        [
+          54391,
+          55225
+        ]
+      ]
+    },
+  ],
   ".github/workflows/alien-earth-dlc.yml": [
     {
       currentSha256: "46741e599bf9873a3d9d2cabd827b95f758167757134200dca3687b3de23b789",
@@ -704,6 +772,151 @@ const currentHostFixtures20270102 = Object.freeze({
       previousSha256: "b48b5b28ee07b2a13f826c33888a2a2a2b3bd8108c16ea53547406e611e10c51",
       edits: [[101, 1211], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1329, 5919]]
     },
+  ],
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": [
+    {
+      "currentSha256": "2ece51319bef8f1d55a8a52726bf5efbf9b8c3d2ba3a6410c1b95de5b62261bb",
+      "previousSha256": "e0761d53f22f420a602557cffab67200d8eae303b205fa9d21081a655c3f35ed",
+      "edits": [
+        [
+          0,
+          14808
+        ],
+        "  assert.match(first.html,/<meta name=\"aliens-raster-extension-version\" content=\"130\">/);\n  assert.match(first.html,/<meta name=\"aliens-raster-asset-version\" content=\"130\">/);\n  assert.equal(first.assetRevision,130);assert.equal(first.presentationExtensionRevision,130);\n  assert.equal(first.assets.length,174);\n",
+        [
+          15120,
+          22066
+        ],
+        "  assert.deepEqual(first.assets,compiled130.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));\n  assert.deepEqual(first.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced']);\n",
+        [
+          22305,
+          26861
+        ]
+      ]
+    }
+  ],
+  "scripts/qa-aliens1986-directions-v123.py": [
+    {
+      "currentSha256": "0a1f5dd1953b9ae4c9cb9e2b743f2c93e4ded9200c81ce64d9b2c052e04e8e64",
+      "previousSha256": "6330cbfb9beaa76eb2413725a2f8e3f7077c8e09187f93bd4863f858c0c4a48d",
+      "edits": [
+        [
+          0,
+          17846
+        ],
+        [
+          18592,
+          25375
+        ]
+      ]
+    }
+  ],
+  "scripts/verify-aliens1986-raster-directions-v123.mjs": [
+    {
+      "currentSha256": "4ebb2ed1106fe1b894d2ed5498fcb20f2a993f943e1316e902d1e20837fa6083",
+      "previousSha256": "305ca88040c3f4229a7b8aa25730dedcfe99bf554b5145df3139449e1ad60252",
+      "edits": [
+        [
+          0,
+          3464
+        ],
+        "        assert actual[start:] == expected\n",
+        [
+          4194,
+          13647
+        ]
+      ]
+    }
+  ],
+  "scripts/verify-aliens1986-raster-defeats-v127.mjs": [
+    {
+      "currentSha256": "b97d030509c6eb0cf1c4306d48bf94d9f1e06585f78183ffb4ffc2d90a7f3974",
+      "previousSha256": "1c29bf012cf574d504214864c048b261a13cce26015d74608f304a702656b0ce",
+      "edits": [
+        [
+          0,
+          6057
+        ],
+        " assert.equal(r.assetRevision,130);assert.equal(r.presentationExtensionRevision,130);assert.equal(r.assets.length,174);\n",
+        [
+          6177,
+          6467
+        ],
+        " assert.deepEqual(r.assets,compiled.assets.map(compact),'Only the exact V130 compiler result is admitted.');\n assert.deepEqual(r.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced'],'Only the two reviewed V130 states extend the prefix.');\n",
+        [
+          6756,
+          7364
+        ]
+      ]
+    }
+  ],
+  "scripts/qa-aliens1986-field-equipment-v128.mjs": [
+    {
+      "currentSha256": "a86b81b8a882b8794abda3cea899943a8418312c341d6135a1a6b9af47d933b5",
+      "previousSha256": "5da935d44ca0e869f9a6f616107bb0ac7a01f19d77928f3fd17624a08f38c600",
+      "edits": [
+        [
+          0,
+          1015
+        ],
+        "assert.ok(derived.presentationExtensionRevision>=128,'Field equipment pilot requires preserving V128 hooks');assert.equal(derived.assetRevision,130);assert.equal(derived.assets.length,174);await mkdir(output,{recursive:true});\n",
+        [
+          1242,
+          15592
+        ]
+      ]
+    }
+  ],
+  "scripts/verify-aliens1986-field-equipment-v128.mjs": [
+    {
+      "currentSha256": "b218e74f259b8e1dba4de6b9bb6079b8f83a45c1032171966373e1e45d82bb22",
+      "previousSha256": "f974694d6f0fa8077fe77e48a8afaef9fa550b6dde7d6bb8c8d9a2fb4fbcc3ee",
+      "edits": [
+        [
+          0,
+          9781
+        ],
+        " const root=new URL('..',import.meta.url).pathname,d=await renderAliens1986RasterV116({root}),r=parseAliens1986RegistryV116(d.html).registry;assert.equal(d.assetRevision,130);assert.ok(d.presentationExtensionRevision>=128,'Field equipment hooks must be preserved by successors');assert.equal(d.assets.length,174);assert.ok(d.html.includes('aliens-raster-extension-version\" content=\"'+d.presentationExtensionRevision+'\"'));const app=r['preview/app.mjs'].source,renderer=r['preview/renderer.mjs'].source;assert.equal(app.split(\"d.fillText('PAS UNE CARTE RADAR',129,58);renderer.rasterTrackerV128?.(cv,session);\").length,2);assert.equal(app.split('renderer.rasterDefeatPanelV127?.(name,session)').length,2);assert.equal(renderer.split('...(this.rasterMedicalItemsV128?.(world,session)||[]),...world.actors.filter(a=>a.kind').length,2);assert.equal(renderer.split('installRasterFieldEquipmentV128(Renderer,').length,2);assert.ok(r['v128/raster-field-equipment-v128.mjs']);assert.equal(hash(await readFile(new URL('../modules/aliens-1986/v114/preview/app.mjs',import.meta.url))),'a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3');\n",
+        [
+          10924,
+          11136
+        ]
+      ]
+    }
+  ],
+  "scripts/qa-aliens1986-door-frames-v129.mjs": [
+    {
+      "currentSha256": "908c22e5e92922a7369e6c5857189c08e046838a4027254d570f9171162c960f",
+      "previousSha256": "c3c7f335c5d0c4c86c1ee71f45d40b80421a86488fc456ca4ae2a4033174c679",
+      "edits": [
+        [
+          0,
+          781
+        ],
+        "const derived=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(derived.html).registry,fixtures=doorFrameFixturesV129();assert.equal(derived.presentationExtensionRevision,130);assert.equal(derived.assetRevision,130);assert.equal(derived.assets.length,174);await mkdir(output,{recursive:true});\n",
+        [
+          1103,
+          18888
+        ]
+      ]
+    }
+  ],
+  "scripts/verify-aliens1986-door-frames-v129.mjs": [
+    {
+      "currentSha256": "476248dd726a7041d7a8008896d5d57e0c9893d62441e51b1cd77242aad1c623",
+      "previousSha256": "44375ddcd22e373b9fbfc05febced78936b672a8ff90b57a52a94b82a4348821",
+      "edits": [
+        [
+          0,
+          7604
+        ],
+        " const root=new URL('..',import.meta.url).pathname,r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;assert.equal(r.presentationExtensionRevision,130);assert.equal(r.assetRevision,130);assert.equal(r.assets.length,174);assert.deepEqual(r.assets.slice(0,172),entries.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));assert.equal(registry['preview/renderer.mjs'].source.split('installRasterDoorFramesV129(Renderer,').length,2);assert.ok(registry['preview/renderer.mjs'].source.lastIndexOf('installRasterDoorFramesV129(Renderer,')>registry['preview/renderer.mjs'].source.lastIndexOf('installRasterFieldEquipmentV128(Renderer,'));assert.ok(registry['v129/raster-door-frames-v129.mjs']);const texts=await Promise.all([...paths,'docs/development/aliens-1986-door-states-v130/manifest.json'].map(p=>readFile(new URL('../'+p,import.meta.url),'utf8'))),current=compileAliens1986RasterSupplementV130(...texts);assert.deepEqual(r.assets.slice(172),current.assets.slice(172).map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));assert.equal(hash(registry['preview/app.mjs'].source.replace(JSON.stringify(current.entries),JSON.stringify(current.entries.slice(0,172)))),'01fbdbce8ce77632286a8feed4387b9df0c2beed6b11df30c817224d4d397897','Only the existing atlas catalogue JSON gains the two V130 records; all V129 app bytes are preserved');for(const key of['src/contact-v114.mjs','src/operation-v114.mjs','src/engineering-v114.mjs','src/spatial-core-v108.mjs'])assert.equal(registry[key].source,await readFile(new URL('../modules/aliens-1986/v114/'+key,import.meta.url),'utf8'),key);\n",
+        [
+          9237,
+          9241
+        ]
+      ]
+    }
   ],
 });
 const currentHostRows20270102 = path => Object.hasOwn(currentHostFixtures20270102,path)?currentHostFixtures20270102[path]:undefined;

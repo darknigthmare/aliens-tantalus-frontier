@@ -8,6 +8,7 @@ import {hatchBox} from '../modules/aliens-1986/v114/src/contact-v114.mjs';
 import {doorFrameFixturesV129} from '../modules/aliens-1986/v129/qa/door-frame-fixtures-v129.mjs';
 import {frameLayoutV132,internalFrameV132,linkFrameV132,installFramesV132} from '../modules/aliens-1986/v132/raster-frames-v132.mjs';
 import {FRAME_ASSETS_V132 as assets} from '../modules/aliens-1986/v132/frame-assets-v132.mjs';
+import {ALIENS1986_RASTER_ASSET_PINS_V132 as pins,publicAliens1986DlcPathAdmission} from './public-aliens1986-dlc-admissions.mjs';
 import {renderAliens1986RasterV116,parseAliens1986RegistryV116} from './derive-aliens1986-raster-v116.mjs';
 const file = path=>readFile(new URL('../'+path,import.meta.url));
 const digest = bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -20,6 +21,11 @@ const status = (s,e)=>({
 
 test('V132 reuses exactly the nine reviewed PR92 originals with unchanged source hashes and alpha bounds',async()=>{
   assert.equal(assets.length,9);
+  assert.deepEqual(pins,assets.map(({path,sha256})=>({path,sha256})));
+  assert.equal(new Set(pins.map(a=>a.path)).size,9);
+  assert.ok(Object.isFrozen(pins)&&pins.every(Object.isFrozen));
+  for(const a of pins)assert.equal(publicAliens1986DlcPathAdmission(a.path,{built:true}),true);
+  assert.equal(publicAliens1986DlcPathAdmission('assets/story/aliens1986-pass16/unreviewed.png'),false);
   assert.equal(new Set(assets.map(a=>a.sha256)).size,9);
   for(const a of assets){
     assert.equal(a.path,'assets/story/aliens1986-pass16/'+a.id+'.png');
