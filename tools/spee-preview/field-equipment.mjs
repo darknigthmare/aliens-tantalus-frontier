@@ -1,7 +1,25 @@
 // Controls and readouts use the operation's accepted equipment state.
-export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project}){
+export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,checkpoint=()=>{}}){
  let pending=null;
  const queue=(op,action)=>{pending={op,action};hide();};
+ const stateName=q=>({hold:'standby',searching:'ready',friendly:'iff',servicing:({reload:'reloading',recover:'recovering',orient:'orienting'})[q.task?.kind]??'standby'})[q.state]??q.state;
+ function commandPost(){
+  const op=G.op,c=G.mode==='field'?op?.sentryCommandContext():null;
+  if(!c?.available||G.panel)return;
+  const draw=()=>{
+   const current=G.mode==='field'&&G.op===op?op.sentryCommandContext():null;
+   const rows=current?.available?current.units.map(q=>h('div',{cls:'item','data-sentry-unit':q.id},
+    h('b',{},q.id),h('p',{},`${q.rounds} / ${q.capacity} · ${L('ua_'+stateName(q))}`),
+    h('small',{},`${L('ua_sector')} ${((q.yaw*180/Math.PI)%360+360)%360|0}° ± ${Math.round(q.halfArc*180/Math.PI)}°`),
+    h('div',{cls:'row'},['enable','standby'].map(command=>btn(L(command==='enable'?'ua_enable':'ua_disable'),()=>{
+     if(G.mode!=='field'||G.op!==op)return;
+     const result=op.commandSentry(q.id,command);if(result.ok&&result.changed)checkpoint(op);draw();
+    },{disabled:command==='enable'?q.enabled:!q.enabled})))
+   )):h('p',{},L('ua_command_lost'));
+   sheet(L('ua_command'),[h('p',{},L('ua_command_hint')),h('div',{cls:'list'},rows),current?.available&&!current.units.length?h('p',{},L('ua_no_units')):null],[],660,hide);
+  };
+  draw();
+ }
  function open(){
   const op=G.op,q=op?.sentryNear;
   if(G.mode!=='field'||!q||G.panel)return;
@@ -20,6 +38,11 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project})
    if(G.mode!=='field'){pending=null;return;}
    i.smartgunMode=Boolean(i.smartgunMode||hit('KeyJ'));
    if(pending){if(pending.op===G.op)i.sentryAction=pending.action;pending=null;}
+   const command=G.op.sentryCommandContext?.();
+   if(command?.available){
+    if(i.usePressed||i.turret){i.fire=false;i.grenade=false;i.reload=false;const op=G.op;queueMicrotask(()=>{if(G.op===op&&G.mode==='field')commandPost();});}
+    i.use=false;i.usePressed=false;i.turret=false;
+   }
    if(G.op.sentryNear){
     if(hit('KeyO'))i.sentryAction='orient';
     if(hit('KeyK'))i.sentryAction='recover';
@@ -30,13 +53,13 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project})
    if(i.sentryAction){i.fire=false;i.use=false;i.usePressed=false;}
   },
   update(){
-   const op=G.mode==='field'?G.op:null,s=op?.smartgun,q=op?.sentryNear;
+   const op=G.mode==='field'?G.op:null,s=op?.smartgun,q=op?.sentryNear,command=op?.sentryCommandContext?.();
    const visible=s&&op.armed&&op.arsenal.state.activeWeapon==='m56_smartgun'&&!op.player.vehicle&&!op.player.loader&&!op.player.tracker&&!op.player.welding;
    const sg=document.getElementById('smartgun'),lock=document.getElementById('smartgun-lock'),sentry=document.getElementById('sentry');
-   sg.hidden=!visible;sentry.hidden=!q;lock.hidden=true;
+   sg.hidden=!visible;sentry.hidden=!q&&!command?.available;lock.hidden=true;
    const modeButton=document.querySelector('[data-control="KeyJ"]'),sentryButton=document.querySelector('[data-control="KeyT"]');
    if(modeButton)modeButton.hidden=!visible;
-   if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
+   if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!command?.available&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
    if(visible){
     sg.dataset.phase=s.phase;
     put('smartgun',[s.mode,s.phase,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
@@ -52,8 +75,12 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project})
      }
     }
    }
-   if(q){
-    const state=({hold:'standby',searching:'ready',friendly:'iff',servicing:({reload:'reloading',recover:'recovering',orient:'orienting'})[q.task?.kind]??'standby'})[q.state]??q.state;
+   if(command?.available){
+    put('sentry',['command',command.id,command.units.length,L('ua_command')].join(),()=>[
+     h('b',{},L('ua_command')),h('div',{},`${command.units.length} · ${L('ua_units')}`),h('small',{},`${keyName('KeyE')} / ${keyName('KeyT')} · ${L('ua_manage')}`)
+    ]);
+   }else if(q){
+    const state=stateName(q);
     put('sentry',[q.id,q.rounds,state,q.task?.kind,Math.round((q.task?.progress??0)*20),L('sg_switch')].join(),()=>[
      h('b',{},`UA-571-C · ${q.rounds} / 500`),h('div',{},L('ua_'+state)),
      q.task?h('progress',{value:q.task.progress??0,max:1,'aria-label':L('ua_'+q.task.kind)}):null,

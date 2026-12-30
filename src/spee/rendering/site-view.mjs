@@ -8,6 +8,7 @@ import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehug
 import {machineReady,buildMany,buildMachine,machineParts} from './machine-models.mjs';
 import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
 import {opticalDepth,SCATTER} from './atmosphere.mjs';
+import {createSentryCommandView} from './sentry-command-view.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -248,6 +249,7 @@ const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.h
 export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null}={}){
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
+ const outsideAt=eye=>site.outdoorAt?site.outdoorAt(eye.x,eye.z):!site.indoor||Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
  const height=site.height,grown=['resin','bio','derelict'].includes(pal.style),wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
  ctx.rock=keep(enhance(new T.MeshStandardMaterial({...groundTex(T),color:new T.Color(S.ground).multiplyScalar(.95)}),'ground'));ctx.rock.normalScale.setScalar(1.5);
@@ -270,6 +272,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  }
  for(const p of site.props)if(p.kind!=='tree'&&!p.live){const g=buildProp(T,p,ctx);if(p.kind==='loader'&&site.airlock){parkedLoader=g;g.name='parked-loader';}root.add(g);}
  root.add(buildFurniture(T,site,ctx));
+ const sentryCommand=site.sentryConsole?createSentryCommandView(T,site.sentryConsole,own):null;if(sentryCommand)root.add(sentryCommand.root);
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));
  else if(site.passages&&machineReady('colony_corridor'))root.add(buildMany('colony_corridor',site.passages.flatMap(p=>[-2.4,2.4].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?Math.PI/2:0,sz:1.2})))));
@@ -343,11 +346,12 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    mm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
    const off=[floorMesh,...hidden].filter(o=>o?.visible);off.forEach(o=>o.visible=false);const tone=renderer.toneMapping,au=renderer.shadowMap.autoUpdate;renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.autoUpdate=false;const on=shared.planarOn.value;shared.planarOn.value=0;renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,mcam);renderer.setRenderTarget(null);shared.planarOn.value=on;renderer.toneMapping=tone;renderer.shadowMap.autoUpdate=au;off.forEach(o=>o.visible=true);
   },
-  update(dt,eye,{alarm=0,dark=false,off=false}={}){
+  update(dt,eye,{alarm=0,dark=false,off=false,sentryCommandContext=null}={}){
+   sentryCommand?.update(sentryCommandContext);
    if(off!==dimmed){dimmed=off;for(const o of lampMeshes){o.userData.lit??=o.material;o.material=off&&!o.userData.outdoor?mat('tubeoff',0x5c6260,{rough:.4}):o.userData.lit;}}
    time+=dt;shared.time.value=time;lighting={alarm,dark,off};
    for(const {h,record} of ctx.specimens){animateFacehugger(h,dt,{contained:true});h.root.userData.recorded=Boolean(record?.recorded);}
-   if(street.length){const out=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));for(const g of street)g.visible=out||!['hh_operations','derelict_hull'].includes(g.name);}
+   if(street.length){const out=outsideAt(eye);for(const g of street)g.visible=out||!['hh_operations','derelict_hull'].includes(g.name);}
    if(archiveAirlock){const k=site.airlock.open,o=k*k*(3-2*k);for(const {leaf,x,s} of archiveAirlock.leaves)leaf.position.x=x+s*1.8*o;}
    if(parkedLoader)parkedLoader.visible=site.airlock.loader==='parked';
    if(slide)for(const q of doors){if(q.open===q.d.open)continue;q.open=q.d.open;const o=q.open*q.open*(3-2*q.open);for(const {s,g} of slide){sm.makeRotationY(q.d.axis==='x'?Math.PI/2:0);sm.setPosition(q.d.x,0,q.d.z);sp.makeTranslation(s*(.6+o*1.14),0,0);sm.multiply(sp);for(const m of g.children){m.setMatrixAt(q.i,sm);m.instanceMatrix.needsUpdate=true;}}}
@@ -356,8 +360,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    lightAt(eye);
    if(skyMesh){skyMesh.position.set(eye.x,0,eye.z);skyMesh.material.uniforms.time.value=time;}
    if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x+SUN[0],SUN[1],eye.z+SUN[2]);}
-   if(this.air.sky&&site.indoor)this.air.sky.open=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
-   if(weather){const inside=site.indoor&&!site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2);weather.visible=!inside;const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
+   if(this.air.sky&&site.indoor)this.air.sky.open=outsideAt(eye);
+   if(weather){weather.visible=outsideAt(eye);const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
   },
   dispose(){release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
  };

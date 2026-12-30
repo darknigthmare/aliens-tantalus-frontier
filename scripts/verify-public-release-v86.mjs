@@ -2995,6 +2995,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const referenceAdmissionV251 = publicXenoReferencePathAdmissionV251(path, { directory, built });
   if (referenceAdmissionV251 !== null) return referenceAdmissionV251;
   if (['scripts/build-common-launcher.mjs','scripts/common-game-dev.mjs','scripts/verify-common-launcher.mjs'].includes(path)) return !built && !directory;
+  if (['.fidelity','.fidelity/subjects','.fidelity/subjects/derelict-hull','.fidelity/subjects/derelict-hull/revisions'].includes(path)) return !built && directory;
+  if (['.fidelity/subjects/derelict-hull/README.md','.fidelity/subjects/derelict-hull/revisions/001-reference-baseline.json','.fidelity/subjects/derelict-hull/revisions/002-raised-asymmetric-heads.json'].includes(path)) return !built && !directory;
+  if (path === '.fidelity' || path.startsWith('.fidelity/')) return false;
+  if (['src/spee/rendering/sentry-command-view.mjs','src/spee/game/derelict-hull-envelope.mjs','scripts/verify-spee-sentry-command.mjs','scripts/verify-spee-existing-level-traversal.mjs','scripts/verify-spee-derelict-hull-envelope.mjs','tools/spee-assets/derelict_hull_form.py','tools/spee-preview/verify-existing-levels-browser.mjs'].includes(path)) return !built && !directory;
   if (path === 'tantalus' || path === 'uscm' || path === 'uscm/assets') return built && directory;
   if (path === 'tantalus/index.html' || path === 'uscm/game.html' || path === 'uscm/index.html' || path === 'uscm/release.json') return built && !directory;
   if (/^uscm\/assets\/[a-zA-Z0-9_-]+\.(?:js|css|glb|png|jpg|webp|bin)$/.test(path)) return built && !directory;

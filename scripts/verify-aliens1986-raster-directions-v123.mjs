@@ -73,7 +73,17 @@ try:
         start = manifest['counts']['base']
         expected = [{key: value[key] for key in fields} for value in manifest['assets']]
         assert start == 172 and len(expected) == 2
-        assert actual[start:] == expected
+        assert actual[start:start + len(expected)] == expected
+    if canonical['assetRevision'] >= 132:
+        latest = 'modules/aliens-1986/v132/frame-assets-v132.mjs'
+        assert latest in hashes
+        expected_ids = ['frame-breached', 'frame-reverse', 'rail-intact',
+                        'rail-damaged', 'rail-reinforced', 'rail-breached',
+                        'reverse-damaged', 'reverse-reinforced', 'reverse-breached']
+        assert len(actual[:174]) == 174 and len(actual) == 183
+        assert [asset['id'] for asset in actual[174:]] == expected_ids
+        assert [asset['path'] for asset in actual[174:]] == [
+            'assets/story/aliens1986-pass16/' + identity + '.png' for identity in expected_ids]
     failures = []
     # These are declared response-view doubles, after the positive call ran the
     # actual canonical source verifier. No source/PNG/manifest bytes are edited.

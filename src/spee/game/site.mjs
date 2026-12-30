@@ -6,6 +6,7 @@ import {fittedBoxes,HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes,parkedVehicle
 import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 import {deckedShip} from './wells.mjs';
+import {DERELICT_HULL_ENVELOPE,derelictHullBoxes} from './derelict-hull-envelope.mjs';
 
 export const CELL=10;
 export const SURFACE_LANDING=Object.freeze({x:0,z:-58});
@@ -196,6 +197,11 @@ function missionHadley(m,seed){
  // Sublevel of the processor: the column in the middle, exchangers down both sides, the way round it on foot.
  const pr=at('processor');solid('column3',pr.x,pr.z,0,'processor');for(const s of [-1,1])for(const o of [-1.27,1.27]){const x=pr.x+s*3.85,z=pr.z+o;site.props.push({kind:'exchanger',x,y:0,z,yaw:-s*Math.PI/2,room:'processor'});site.boxes.push({id:'p'+site.boxes.length,min:[x-.9,0,z-1.25],max:[x+.9,5,z+1.25],mat:'prop'});}
  const ops=at('ops'),holo=[2.4,1,1.7];site.props.push({kind:'holo',x:ops.x,y:0,z:ops.z+.6,yaw:0,room:'ops'});site.boxes.push({id:'opstable',min:[ops.x-holo[0]/2,0,ops.z+.6-holo[2]/2],max:[ops.x+holo[0]/2,holo[1],ops.z+.6+holo[2]/2],mat:'prop'});
+ // Reuse a physical operations console. Its placement and enclosure are SPEE adaptations;
+ // remote power/round counters follow the sentry command post in Aliens (1986), special edition.
+ const command=site.props.find(p=>p.room==='ops'&&p.kind==='crt'&&p.yaw===0&&p.x<ops.x),body=site.boxes.find(b=>b.mat==='prop'&&Math.abs((b.min[0]+b.max[0])/2-command.x)<.001&&Math.abs((b.min[2]+b.max[2])/2-command.z)<.001);
+ command.id='hh_sentry_command';command.live=true;
+ site.sentryConsole={id:command.id,x:command.x,y:1.28,z:command.z+.24,yaw:command.yaw,range:2.6,colliderId:body.id,prop:{...command}};
  site.decor=[['hh_operations',0,30.9,Math.PI,1],['hh_garage',-11.7,14.8,Math.PI/2],['hh_module',10.2,15.9,-Math.PI/2],['hh_windbreak',-9.6,1.9,Math.PI/2],['hh_windbreak',9.6,4.5,-Math.PI/2],['hh_windbreak',9.6,-5.5,-Math.PI/2],['hh_tower',15.5,-13,Math.PI],['daihotai_tractor',2.7,9.2,2.95],['hh_sign',4.1,-4.4,2.75],['hh_trike',.45,33.9,.5],['hh_trike',-18.2,41.3,2.2]].map(([id,x,z,yaw,front])=>({id,x,z,yaw,front:Boolean(front)}));
  site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
  site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
@@ -214,7 +220,19 @@ function missionDerelict(m,seed){
   links=['pad ridge','ridge entry','entry passage','passage vestibule','vestibule pilot','pilot throat','throat eggs','eggs hold','hold bypass','bypass gallery','gallery pilot'].map(t=>{const [a,b]=t.split(' ');return {a,b,wide:true,gap:['pad','ridge'].includes(a)?10:3.2};}),
   site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',height:5.3,openRooms:['pad','ridge'],seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
  site.look='derelict';site.derelict={hull:{x:0,z:15},pilot:{x:-30,z:10},reference:'Alien (1979), theatrical cut',metricStatus:'ORIGINAL_CONNECTOR'};
- for(const b of site.boxes)if(b.mat==='fence'){b.mat='bound';b.max[1]=18;}
+ // The old route retains its room IDs and coordinates. Surround it with walkable
+ // ground at the same elevation, rather than confining the exterior to two cells.
+ const hull=DERELICT_HULL_ENVELOPE.bounds,margin=12;
+ site.bounds={minX:Math.floor(Math.min(site.bounds.minX,hull.min[0]-margin)),maxX:Math.ceil(Math.max(site.bounds.maxX,hull.max[0]+margin)),minZ:Math.floor(Math.min(site.bounds.minZ,hull.min[2]+15-margin)),maxZ:Math.ceil(Math.max(site.bounds.maxZ,hull.max[2]+15+margin))};
+ site.boxes=site.boxes.filter(b=>b.mat!=='fence');
+ site.boxes.push(...derelictHullBoxes());
+ const {minX,maxX,minZ,maxZ}=site.bounds,top=Math.ceil(hull.max[1]+4);
+ for(const [id,min,max] of [
+  ['west',[minX-1,0,minZ-1],[minX,top,maxZ+1]],['east',[maxX,0,minZ-1],[maxX+1,top,maxZ+1]],
+  ['south',[minX-1,0,minZ-1],[maxX+1,top,minZ]],['north',[minX-1,0,maxZ],[maxX+1,top,maxZ+1]]
+ ])site.boxes.push({id:'derelict-perimeter:'+id,min,max,mat:'bound'});
+ site.exterior={metricStatus:'ORIGINAL_CONNECTOR',groundY:0,margin};
+ site.outdoorAt=(x,z)=>!rooms.some(r=>!r.open&&Math.abs(r.x-x)<=CELL/2&&Math.abs(r.z-z)<=CELL/2);
  site.doors.length=0;site.decor=[{id:'derelict_hull',x:0,z:15,yaw:0},{id:'derelict_pilot',x:-30,z:10,yaw:0}];
  // Keep the pilot's dais solid and the observation aisle clear on all four sides.
  site.boxes.push({id:'pilot-dais',min:[-31.65,0,8.2],max:[-28.35,4.6,12.6],mat:'prop'});

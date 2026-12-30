@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "subject": "derelict-hull",
+  "revision": 1,
+  "status": "CAPTURED_BASELINE_NOT_VISUALLY_APPROVED",
+  "baseCommit": "b27784eda55db0afd0be802d762e1e7ab4bfec3a",
+  "baselineModel": {
+    "path": "tools/spee-assets/models/derelict_hull.glb",
+    "sha256": "7221e2ca68fcd0bb0d20a090cd2ab65f93b78b3bb96a6a558e2cd301054aba40",
+    "bytes": 1696888,
+    "bounds": {"min": [-46.812,-0.312,-40.033], "max": [46.816,30.381,53.299]},
+    "boundsPrecision": "rounded baseline inspection in game metres; not film measurements"
+  },
+  "scope": ["existing exterior crescent", "rising necks", "unequal overhanging cranial terminals", "continuous rib flow"],
+  "protected": ["game-metre scale", "hull origin", "instance pose x0 y0 z15 yaw0", "entrance local -30 0 -40", "eleven historical room anchors", "arch GLB", "wall GLB", "pilot GLB"],
+  "references": [
+    {"id": "film-1979-wide", "url": "https://www.avpcentral.com/images/space-jockey-ships/lv-426-derelict-hero.webp", "contextUrl": "https://www.avpcentral.com/space-jockey-ships", "kind": "1979 film frame reproduced by a secondary host", "inspected": true, "redistributed": false},
+    {"id": "film-1979-close", "url": "https://www.avpcentral.com/images/space-jockey-ships/lv-426-derelict-ship.webp", "contextUrl": "https://www.avpcentral.com/space-jockey-ships", "kind": "1979 film frame reproduced by a secondary host", "inspected": true, "redistributed": false}
+  ],
+  "observed": [
+    "Raised necks swell into long unequal cranial masses rather than two rectangular caps.",
+    "The high terminal overhangs its neck, has a relatively horizontal upper profile and a pendant lower lobe.",
+    "The lower terminal is shorter and rounder; the two masses have a clear recess between them in the wide frame.",
+    "The close frame shows a broad transverse overhang with concave underside and a downward end. Its separate-looking small lobe may be a perspective overlap; its connection is not established.",
+    "Neck striae follow the bend; the baseline reads as a regular tubular U with attached rounded boxes."
+  ],
+  "unknown": ["absolute ship dimensions", "film camera position and lens", "complete rear silhouette", "buried lower surface", "cross sections hidden by fog", "exact terminal closure", "small-lobe topology", "canonical alignment to the historical SPEE interior"],
+  "comparisonCameras": [
+    {"id": "studio", "eye": [98,72,-116], "target": [0,7,5], "fovDegrees": 50},
+    {"id": "low-oblique", "eye": [120,12,-128], "target": [0,13,6], "fovDegrees": 42},
+    {"id": "horns", "eye": [4,10,-72], "target": [0,20,-16], "fovDegrees": 70}
+  ],
+  "comparisonConditions": {"axes": "game Y up", "pixels": [960,640], "renderer": "Blender Cycles CPU", "samples": 8, "lights": "unchanged tools/spee-assets/lib.py render helper", "cameraCalibration": "fixed comparison cameras only; not calibrated to either film frame"},
+  "baselineCaptureStorage": "review workspace outside source delivery; no reference image embedded",
+  "adaptations": ["Existing game scale is retained without claiming the film ship has those dimensions.", "Hidden surfaces are authored support geometry.", "Legacy room and entrance reserves are ORIGINAL_CONNECTOR adaptations, not a film interior plan."]
+}

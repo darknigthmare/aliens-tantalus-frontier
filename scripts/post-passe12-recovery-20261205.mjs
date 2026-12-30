@@ -70,6 +70,20 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "package.json": [
     {
+      "currentSha256": "fa3dbbe0eff8792589ae3577f3c7834c7eeec2ed9d852753a032757b24240c1d",
+      "previousSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+      "edits": [
+        [
+          0,
+          205
+        ],
+        [
+          937,
+          49378
+        ]
+      ]
+    },
+    {
       currentSha256: "a965ce46a85eb0639805c5d282abfc22bc81128f70e67490b2947a35f71fa8c8",
       previousSha256: "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
       edits: [[0, 205], [703, 49144]]
@@ -321,6 +335,86 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/verify-aliens1986-dlc-integration.mjs": [
     {
+      "currentSha256": "dbbb36d3d79f809af75f91a83c285eeb938433d7c32231b6df69713a4f670214",
+      "previousSha256": "d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a",
+      "edits": [
+        [
+          0,
+          3786
+        ],
+        [
+          3946,
+          4441
+        ],
+        [
+          4526,
+          6380
+        ],
+        [
+          6476,
+          6819
+        ],
+        [
+          7010,
+          10389
+        ],
+        "      assert.equal(hash(sourceBytes(path)), reviewedAliensIncomingDigest20261125(path, receipt.currentSha256), path);\n",
+        [
+          10517,
+          13706
+        ],
+        "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330', successors: 16,\n",
+        [
+          13836,
+          13973
+        ],
+        "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n",
+        [
+          14183,
+          14365
+        ],
+        "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330',\n",
+        [
+          14479,
+          14686
+        ],
+        "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n",
+        [
+          14896,
+          27803
+        ],
+        "  assert.equal(result.rasterAssetRevision, 130);\n  assert.equal(result.rasterExtensionRevision, 130);\n  assert.equal(result.rasterAssets, 174);\n",
+        [
+          27947,
+          31414
+        ],
+        "  assert.deepEqual(derivative.assets.slice(172), v130Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));\n  assert.deepEqual(derivative.assets.slice(172).map(asset=>asset.id), ['door-frame-damaged', 'door-frame-reinforced']);\n",
+        [
+          31669,
+          38478
+        ],
+        "    assert.equal((await verifyAliens1986Runtime(output, { built })).rasterAssets, 174);\n",
+        [
+          38566,
+          39080
+        ],
+        "  const paths = [...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V116), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V117), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V118), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V119), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V120), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V121), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V122), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V123), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V124), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V125), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V126), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V127), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V128), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V129), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V130)];\n",
+        [
+          39997,
+          72109
+        ],
+        "  assert.equal(reviewedAliens1986RasterDigestV130(path,v129Endpoint),hash(await readFile(join(root,path))));\n",
+        [
+          72999,
+          74635
+        ],
+        [
+          74728,
+          85567
+        ]
+      ]
+    },
+    {
       currentSha256: "39f863a15289887398e1d7d5256e2ec98954355fb9e32db1b21a7f8c01c2b7fd",
       previousSha256: "d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a",
       edits: [[0, 6135], [6231, 6574], [6765, 10144], "      assert.equal(hash(sourceBytes(path)), reviewedAliensIncomingDigest20261125(path, receipt.currentSha256), path);\n", [10272, 13461], "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330', successors: 16,\n", [13591, 13728], "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n", [13938, 14120], "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330',\n", [14234, 14441], "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n", [14651, 84351]]
@@ -351,6 +445,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "4900e9ea924bc90389bd78fab7c3cd0df22a46b12e4e31fabdc8751e0e67ddb5",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          164434,
+          183320
+        ],
+        [
+          183483,
+          187600
+        ],
+        [
+          187653,
+          191996
+        ]
+      ]
+    },
     {
       currentSha256: "3a03527d7113dc583725f347a13d3cddd0f27e5fdac8f22f36ce9ca6016642ed",
       previousSha256: "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

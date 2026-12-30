@@ -44,6 +44,8 @@ export const LOADER_HANDLING=Object.freeze({speed:2.6,radius:1,height:3.1,eye:2.
 // The GLB muzzle is relative to the head pivot. Rates, arc, ammunition and support tolerances are project tuning.
 export const SMARTGUN_HANDLING=Object.freeze({acquire:.2,halfCone:.14,trainedCone:.18});
 export const SENTRY_SERVICE=Object.freeze({reach:2.4,orient:1.15,reload:3.2,recover:2});
+// The physical command station's reach and gaze cone are project interaction tuning.
+export const SENTRY_CONSOLE_HANDLING=Object.freeze({reach:2.6,halfCone:.65});
 export const SENTRY_HANDLING=Object.freeze({pivot:.62,muzzle:Object.freeze([-.105,.37,.54]),halfArc:Math.PI/2,pitchLimit:.65,turnRate:2.4,pitchRate:1.5,alignment:.025,range:22,damage:16,chance:.7,cadence:.09,capacity:500,deployDistance:2,clearance:.72,height:1.34,supportTolerance:.08,maxCount:16});
 export function sentryMuzzle(t){
  const yaw=t.aimYaw??t.yaw,pitch=t.aimPitch??0,[x,y,z]=SENTRY_HANDLING.muzzle,c=Math.cos(pitch),p=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw),forward=z*c-y*p;
@@ -113,7 +115,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  let sentryWork=null;
  const choices={...(resume?.choices??{})},enemies=[],pools=[],flares=[],turrets=savedSentries.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled=true})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled,firing:0})),civilians=[],eggs=[],cocoons=[],loot=[],seen={...(resume?.seen??{})};
  let contact=Boolean(resume?.contact),lowest=resume?.lowest??100,intel=resume?.intel??0,infectedSaved=0,partial=null;const work=perks.work??1;
- let civiliansSaved=resume?.civiliansSaved??0,civiliansLost=resume?.civiliansLost??0,fail=null,supply=1,joined=false;
+ if(resume&&Object.hasOwn(resume,'supply')&&![0,1].includes(resume.supply))throw Error('Invalid field supply');
+ let civiliansSaved=resume?.civiliansSaved??0,civiliansLost=resume?.civiliansLost??0,fail=null,supply=resume?.supply??1,joined=false;
  const mates=squad.filter(id=>(SQUAD_NAMES[id]||roster[id])&&!mission.solo&&!mission.unarmed).slice(0,3).map((id,i)=>({id,name:roster[id]?.name??SQUAD_NAMES[id],aim:roster[id]?.aim??(id==='alden3'?.72:.56),work:roster[id]?.work??(id==='mensah'?1.7:1),medic:roster[id]?.medic??id==='marceau',face:roster[id]?.recruit??null,x:site.spawn.x+(i-1)*1.3,z:site.spawn.z-1.2,y:0,yaw:0,hp:resume?.squad?.[id]??roster[id]?.hp??130,max:roster[id]?.hp??130,cool:0,down:0,moving:0,firing:0,synthetic:id==='alden3'}));
  if(resume)mates.forEach((m,i)=>{const c=nav.center(nav.snap(at.x+(i-1)*1.2,at.z-1.4));m.x=c.x;m.z=c.z;});
  if(resume&&Object.hasOwn(resume,'m577Cargo')&&resume.m577Cargo===null)throw Error('Invalid M577 cargo state');
@@ -474,6 +477,30 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   return {id:t.id,rounds:t.rounds,enabled:t.enabled,state:t.state??(!t.enabled?'hold':t.rounds?'searching':'empty'),yaw:t.yaw,reserve:gun.state.reserve.m56_smartgun??0,
    task:sentryWork?.id===t.id?{kind:sentryWork.kind,progress:sentryWork.elapsed/sentryWork.duration}:null};
  }
+ function sentryCommandContext(){
+  const q=site.sentryConsole,H=SENTRY_CONSOLE_HANDLING;
+  if(!q||typeof q.id!=='string'||!q.id||!['x','y','z','yaw'].every(k=>Number.isFinite(q[k]))||q.range!==undefined&&(!Number.isFinite(q.range)||q.range<=0))return null;
+  const point={x:q.x,y:q.y,z:q.z},from=[player.x,eye(player),player.z],dx=q.x-from[0],dy=q.y-from[1],dz=q.z-from[2],d=Math.hypot(dx,dy,dz),pitch=player.pitch??0,cp=Math.cos(pitch);
+  let reason=null;
+  if(status!=='active'||!armed)reason='inactive';
+  else if(d>Math.min(H.reach,q.range??H.reach)||d<.05)reason='range';
+  // yaw 0 faces +Z: the operator must stand in front of the screen and look at it.
+  else if((player.x-q.x)*Math.sin(q.yaw)+(player.z-q.z)*Math.cos(q.yaw)<=.05||(dx*Math.sin(player.yaw)*cp+dy*Math.sin(pitch)+dz*Math.cos(player.yaw)*cp)/d<Math.cos(H.halfCone))reason='facing';
+  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';
+  const readable=!reason;
+  if(readable&&(player.vehicle||player.loader||player.carry||player.climb||rig?.climb||player.latched||player.down>0||player.health<=0||player.reloading>0||player.cooldown>0||player.firing||player.choosing||player.tracker||body.s.care||body.s.drag||player.welding||sentryWork))reason='hands';
+  return {id:q.id,readable,available:!reason,reason,point,units:readable?turrets.map(t=>({id:t.id,rounds:t.rounds,capacity:SENTRY_HANDLING.capacity,enabled:t.enabled,state:!t.enabled?'hold':t.rounds<=0?'empty':t.state??'searching',yaw:t.yaw,halfArc:SENTRY_HANDLING.halfArc})):[]};
+ }
+ function commandSentry(id,command){
+  const context=sentryCommandContext();
+  if(!context?.available)return {ok:false,reason:context?.reason??'inactive'};
+  if(!['enable','standby'].includes(command))return {ok:false,reason:'command'};
+  const t=typeof id==='string'&&id.length>0&&id.length<=64?turrets.find(t=>t.id===id):null;
+  if(!t)return {ok:false,reason:'unit'};
+  const enabled=command==='enable';if(t.enabled===enabled)return {ok:true,changed:false};
+  t.enabled=enabled;t.firing=0;t.state=!enabled?'hold':t.rounds<=0?'empty':'searching';
+  emit('sentryControl',{id:t.id,kind:command,enabled});emit('checkpoint',{reason:'sentry'});return {ok:true,changed:true};
+ }
  function beginSentryWork(kind,input){
   const t=sentryTarget(),busy=player.vehicle||player.loader||player.carry||player.climb||player.latched||player.down>0||player.reloading>0||player.cooldown>0||body.s.care||body.s.drag||player.welding||input.fire||input.grenade||input.reload||input.use||input.care||input.heal;
   if(!t||!['toggle','orient','reload','recover'].includes(kind)||busy||sentryWork){emit('sentryRefused',{reason:!t?'range':'hands'});return;}
@@ -671,7 +698,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(mission.free&&o&&objective>0&&dist(player,site.exit)<(player.vehicle?6:3.4)){if(!cargoReady()){player.prompt='cargoReturn';return;}player.prompt='leaveNow';if(input.usePressed){partial=objective/mission.objectives.length;status='complete';emit('complete');}return;}
   const m=mates.find(q=>q.down&&dist(q,player)<1.8);if(m){player.prompt='revive';player.useNeed=2.5;player.use=m.revive??0;if(want)player.reach=.35;if(body.s.drag&&input.usePressed)letGo();if(want)player.usingFree=true;return;}
   if(vehicle&&!rig&&vehicle.hp>0&&(player.vehicle||(cargoApc?nearCargo():dist(player,vehicle)<4))){if(cargoApc&&vehicle.transportLocked){player.prompt='cargoLocked';return;}player.prompt=player.vehicle?'leave':'board';if(input.usePressed){if(player.vehicle){player.vehicle=false;player.seat='turret';const c=dismount();player.x=c.x;player.z=c.z;vehicle.speed=0;}else{player.vehicle=true;player.seat='turret';player.x=vehicle.x;player.z=vehicle.z;if(cargoApc)player.y=vehicle.y;mates.forEach(m=>{if(!m.down&&dist(m,vehicle)<14)m.aboard=true;});}emit('vehicle',{on:player.vehicle});}return;}
-  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');}return;}}
+  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');emit('checkpoint',{reason:'supply'});}return;}}
   const door=site.doors.find(q=>Math.hypot(q.x-player.x,q.z-player.z)<1.9&&off(q)<.95);
   if(door&&!mission.archiveNoWeld){if(player.last!==door){player.last=door;player.use=0;}player.device=devices.find(d=>d.doorId===door.id)??null;player.prompt=door.welded?'cut':'weldDoor';player.useNeed=2.6;if(want){const s=gun.state;if(player.weldLatch||player.reloading>0||input.fire||input.grenade||player.loader||player.carry||body.s.drag||!(s.welderFuelPct>0||s.welderCartridges>0)){player.use=0;return;}const contact=weldContact(door);if(!contact){player.use=0;return;}door.welding=true;if(door.open>.05){player.use=0;return;}if(!gun.drainTacticalBattery('welder',dt*4).ok){player.use=0;return;}player.welding=contact;player.use+=dt*work;player.reach=.35;makeNoise(player.x,player.z,12);if(player.use>=2.6){player.use=0;setDoorWeld(door,!door.welded);}}else player.use=0;return;}
   player.use=0;
@@ -715,7 +742,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   get specimens(){return specimens;},get scanTarget(){return nextSpecimen()?.scan??null;},
   get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current(),specimen=nextSpecimen();if(specimen)return specimen.approach;if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
   get holdLeft(){return holdLeft;},get seized(){return seized;},get joined(){return joined;},
-  devices,get smartgun(){return smartState();},get sentryNear(){return sentryBrief();},get sentryWork(){return sentryWork?{kind:sentryWork.kind,id:sentryWork.id,progress:sentryWork.elapsed/sentryWork.duration}:null;},get grid(){return grid?grid.state:null;},get flameContact(){return flameContact();},flameDistance,drain(){return events.splice(0);},smartgunAim:smartAim,
+  devices,get smartgun(){return smartState();},get sentryNear(){return sentryBrief();},get sentryWork(){return sentryWork?{kind:sentryWork.kind,id:sentryWork.id,progress:sentryWork.elapsed/sentryWork.duration}:null;},get grid(){return grid?grid.state:null;},get flameContact(){return flameContact();},flameDistance,drain(){return events.splice(0);},smartgunAim:smartAim,sentryCommandContext,commandSentry,
   choose(value){const o=current();if(o?.type!=='choice'||!o.options.some(q=>q[0]===value))return false;player.choosing=false;finishObjective(value);return true;},
   command(next,point=null){if(!SQUAD_ORDERS.includes(next))throw Error('Invalid squad order');order=next;mates.forEach(m=>{m.busy=0;if(dist(m,player)<12&&steady(m))emit('mateSteady',{id:m.id});});orderPoint=next==='hold'?{x:player.x,z:player.z}:next==='advance'?point:null;emit('order',{order});},
   equip(id){player.tracker=false;sentryWork=null;smart.targetId=null;smart.elapsed=0;if(player.loader||!allowed.includes(id)||!armed||(!mission.weapons&&!gun.state.carriedWeapons.includes(id)))return false;gun.equipWeapon(id);player.reloading=0;flame=null;emit('equip',{id});return true;},
@@ -781,7 +808,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   tracker(range=30+(perks.tracker??0)+(rig?.reach??0)){const p=physicalPoint(site,player);return [...enemies,...mates,...civilians].filter(e=>e.hp>0&&!e.hidden&&e.trackerSpeed>FIELD_GEAR_LIMITS.trackerMinSpeed).map(e=>{const q=physicalPoint(site,e),x=q.x-p.x,y=q.y-p.y,z=q.z-p.z;return {x,z,d:Math.hypot(x,y,z)};}).filter(b=>b.d<range);},
   result(){return {missionId:mission.id,ok:status==='complete',reason:fail,seconds:Math.round(time),lowest:Math.round(lowest),intel,solved,infectedSaved,partial,seen:{...seen},hive:mission.env==='hive'||eggs.length>3,kills:player.kills,shots:player.shots,hits:player.hits,civiliansSaved,civiliansLost,choices:{...choices},
    ...(rig?{ride:rig.outcome()}:{}),...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),squadHurt:mates.filter(m=>m.down).map(m=>m.id),contact,evacuated:mates.filter(m=>m.down&&dist(m,site.exit)<EXIT_SAFE).map(m=>m.id),health:Math.round(player.health),arsenal:gun.checkpoint(),medical:med.checkpoint()};},
-  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,
+  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,
    ...(sulaco?{sulaco:{...sulaco.checkpoint(),airlockAge,queen:(q=>q?{x:q.x,y:q.y,z:q.z,grapple:q.grapple,pinned:Boolean(q.pinned),pinAge:q.pinAge,pinFrom:q.pinFrom}:null)(enemies.find(e=>e.archiveQueen))}}:{}),
    ...(welds.size?{welds:[...welds].map(([id,welded])=>({id,welded}))}:{}),squad:Object.fromEntries(mates.map(m=>[m.id,m.hp||40])),arsenal:gun.checkpoint(),medical:med.checkpoint()};}
  };

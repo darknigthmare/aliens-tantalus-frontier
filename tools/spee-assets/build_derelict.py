@@ -6,9 +6,10 @@ Exterior reference inspected: https://www.avpcentral.com/space-jockey-ships
 The two LV-426 film stills show raised unequal blunt bulbs, ribbed necks and a broad crescent.
 Unknown back faces and absolute dimensions remain adaptations; the reference images are not redistributed.
 """
-import os, sys, math
+import os, sys, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import reset, loft, tube, join, box_uv, export, render, lathe, mesh, cyl, cut, occlusion
+from derelict_hull_form import sections, collision_boxes, LEGACY_CLEARANCES, ENTRANCE, BODY, UPPER_HEAD, LOWER_HEAD, HEAD_AXES
 
 SLOT = 'fossil'
 def finish(parts, name):
@@ -21,45 +22,48 @@ def finish(parts, name):
     return out
 
 def hull():
-    parts = []
-    # Crescent and unequal raised necks; the film-visible ends are broad truncated heads, not thin points.
-    def ring(a, scale=1):
-        x, z = math.sin(a)*39, math.cos(a)*44
-        edge = min(1, max(0, (abs(a)-1.65)/.77))
-        r = (6.3 + 2.7*math.cos(a*.7)) * scale * (1+.13*edge)
-        y = 7 + 2.2*math.cos(a) + edge**2*(22 if a>0 else 14)
-        return [(x+math.sin(a)*math.cos(t)*r, y+math.sin(t)*r*.93, z+math.cos(a)*math.cos(t)*r) for t in [i/24*math.tau for i in range(24)]]
-    angles = [-2.42+i/100*4.75 for i in range(101)]
-    parts.append(loft('crescent-body', [ring(a) for a in angles], SLOT))
-    # Continuous longitudinal tendons and tightly stacked transverse carapace ribs.
-    for i,a in enumerate(angles[::2]):
-        r=ring(a,1.015)
-        parts.append(tube('shell-rib',r+[r[0]],.085+(i%3)*.025,SLOT,n=6,smooth=0))
-    for k in range(12):
-        parts.append(tube('shell-tendon',[ring(a,1.025)[k*2] for a in angles],.075+(k%3)*.04,SLOT,n=7,smooth=0))
-    # Film-visible cranial terminals: heavy clipped bulbs with a collar and lateral secondary lobe.
-    # These change only the observable silhouette; they do not invent a functional opening or machinery.
-    signpow=lambda x,p: math.copysign(abs(x)**p,x)
-    for a in [angles[0],angles[-1]]:
-        x,z=math.sin(a)*39,math.cos(a)*44
-        edge=min(1,max(0,(abs(a)-1.65)/.77));y=7+2.2*math.cos(a)+edge**2*(22 if a>0 else 14)
-        w,h=(9.0,7.3) if a>0 else (7.8,8.2)
-        head=[]
-        for dz,k in [(-7,.68),(-5,1),(-1,1.06),(3,.96),(6,.68)]:
-            head.append([(x+signpow(math.cos(t),.5)*w*k,y+signpow(math.sin(t),.68)*h*k,z+dz) for t in [i/32*math.tau for i in range(32)]])
-        parts.append(loft('blunt-horn-terminal',head,SLOT))
-        # Stacked bands around the neck/head transition, visible in the close film view.
-        for dz in [-5,-3,-1,1,3]:
-            band=[(x+signpow(math.cos(t),.5)*(w+.12),y+signpow(math.sin(t),.68)*(h+.12),z+dz) for t in [i/32*math.tau for i in range(32)]]
-            parts.append(tube('terminal-band',band+[band[0]],.11,SLOT,n=7,smooth=0))
-        if a>0:
-            lobe=[[(x+9+math.cos(t)*r,y-3+math.sin(t)*r,z+dz) for t in [i/20*math.tau for i in range(20)]] for dz,r in [(-2,2.8),(0,4.4),(3,4.2),(5,2.4)]]
-            parts.append(loft('secondary-horn-lobe',lobe,SLOT))
-    # Rear vertebral crown visible above the saddle.
-    for i in range(7):
-        z=37+i*1.55
-        parts.append(tube('spinal-crown',[(-6,11,z),(0,20-i*.25,z+.3),(6,11,z)],.6,SLOT,n=9,smooth=1))
-    return [finish(parts,'crescent-hull')]
+    groups = sections(); parts = []
+    # Elliptical sections follow each rising neck, rather than remaining upright
+    # along a planar U. Unequal cranial lofts overhang the necks without box caps.
+    for name, rings in groups:
+        parts.append(loft(name, rings, SLOT))
+        for i, ring in enumerate(rings):
+            if name != 'crescent-body' and i % 2: continue
+            parts.append(tube('carapace-band', ring + [ring[0]], .075+(i%4)*.011, SLOT, n=6, smooth=0))
+        for k in range(0,32,4):
+            parts.append(tube('longitudinal-tendon', [ring[k] for ring in rings], .09+(k%3)*.018, SLOT, n=7, smooth=0))
+    out = join(parts, 'crescent-hull', weighted=False)
+    # Keep the exterior continuous. Only the physical proxies reserve the old
+    # cells; site-view hides this decorative shell in closed interior rooms.
+    out = finish([out], 'crescent-hull')
+    vertices = [tuple(v.co) for v in out.data.vertices]
+    bounds = {key:[round(fn(p[k] for p in vertices),5) for k in range(3)] for key,fn in [('min',min),('max',max)]}
+    out['spee_envelope_version'] = 1
+    out['spee_bounds_min'] = bounds['min']; out['spee_bounds_max'] = bounds['max']
+    out['spee_entrance_local'] = list(ENTRANCE)
+    data = dict(version=1, modelId='derelict_hull', metricStatus='ESTIMATED', clearanceStatus='ORIGINAL_CONNECTOR', interiorPolicy='EXTERIOR_SHELL_HIDDEN_IN_CLOSED_ROOMS', origin=[0,0,0], defaultPose=dict(x=0,y=0,z=15,yaw=0), bounds=bounds,
+        entrance=dict(point=list(ENTRANCE),width=10,height=5.3,provenance='ORIGINAL_CONNECTOR'),clearanceVolumes=LEGACY_CLEARANCES,
+        profile=dict(bodyStations=BODY,upperHeadStations=UPPER_HEAD,lowerHeadStations=LOWER_HEAD,headAxes=HEAD_AXES),boxes=collision_boxes(groups))
+    write_envelope(data)
+    return [out]
+
+def write_envelope(data):
+    path = os.path.join(os.path.dirname(__file__),'../../src/spee/game/derelict-hull-envelope.mjs')
+    with open(path,'w') as f:
+        f.write('// Generated by tools/spee-assets/build_derelict.py derelict_hull. Game metres; Y up.\n')
+        f.write('// Silhouette interpreted from two 1979 stills; hidden surfaces/cotes are unmeasured.\n')
+        f.write('// Proxies reserve ORIGINAL_CONNECTOR cells; the continuous shell is hidden inside closed rooms.\n')
+        f.write("const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};\n")
+        f.write('export const DERELICT_HULL_ENVELOPE=freeze('+json.dumps(data,separators=(',',':'))+');\n')
+        f.write('''export function derelictHullBoxes({x=0,y=0,z=15,yaw=0}={}){
+ if(![x,y,z,yaw].every(Number.isFinite))throw Error('Invalid Derelict hull pose');
+ const s=Math.sin(yaw),c=Math.cos(yaw);
+ return DERELICT_HULL_ENVELOPE.boxes.map(b=>{
+  const corners=[b.min[0],b.max[0]].flatMap(a=>[b.min[2],b.max[2]].map(d=>[x+c*a+s*d,z-s*a+c*d]));
+  return {id:b.id,min:[Math.min(...corners.map(p=>p[0])),y+b.min[1],Math.min(...corners.map(p=>p[1]))],max:[Math.max(...corners.map(p=>p[0])),y+b.max[1],Math.max(...corners.map(p=>p[1]))],mat:'prop'};
+ });
+}
+''')
 
 def arch():
     parts=[]
@@ -118,9 +122,12 @@ def pilot():
 for name,build in [('derelict_hull',hull),('derelict_arch',arch),('derelict_wall',wall),('derelict_pilot',pilot)]:
     selected={arg for arg in sys.argv if arg.startswith('derelict_')}
     if selected and name not in selected: continue
-    reset(); objects=build();export(objects,name)
+    reset(); objects=build();export(objects,name,export_extras=name=='derelict_hull')
     directory=os.environ.get('SPEE_DERELICT_REVIEW')
     if directory:
         os.makedirs(directory,exist_ok=True)
         eye,target,fov=((98,72,-116),(0,7,5),50) if name=='derelict_hull' else ((7,5.5,10),(0,2,0),40)
         render(os.path.join(directory,name+'.png'),eye,target,fov,size=(960,640),samples=8)
+        if name=='derelict_hull':
+            for label,eye,target,fov in [('studio',(98,72,-116),(0,7,5),50),('low-oblique',(120,12,-128),(0,13,6),42),('horns',(4,10,-72),(0,20,-16),70)]:
+                render(os.path.join(directory,'after-'+label+'.png'),eye,target,fov,size=(960,640),samples=8)

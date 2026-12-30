@@ -389,3 +389,15 @@ Les hommages `homage-hadley-sentries` et `homage-derelict` restent hors de la ca
 Le [suivi des modèles, dixième passe](SPEE_USCM_V195_MODELES_REFERENCES.md) précise les changements, commandes, références effectivement examinées, captures et limites. Le plan officiel RPG de 5 m et le parcours existant de cellules de 10 m restent distincts. Aucun modèle ou intérieur n'est déclaré conforme 1:1 sur la seule base d'un test technique.
 
 Le transport M577 se prépare désormais sur une vraie commande de plateforme, pont C : chargement, levage puis arrimage temporisé. Un M577 chargé suit le dropship, conserve sa pose à l'arrivée et se décharge avant conduite ; son retour et son arrimage conditionnent l'extraction s'il est encore utilisable. La carrière conserve l'état sans générer un véhicule gratuit à la reprise. La manœuvre reste une adaptation à trajectoire assistée, avec contrôles d'obstacles, d'acteurs et d'appuis ; voir le suivi de la dixième passe.
+
+## Continuation des niveaux et fonctions existants
+
+Le poste UA-571-C des opérations de Hadley affiche les bandes et les identifiants des unités réellement déployées. Le Marine doit être devant le poste, à portée, orienté vers son écran, sans obstacle et les mains libres. E, T, l'interaction tactile et la commande de manette ouvrent surveillance/veille par unité. Les commandes acceptées sont sauvegardées immédiatement, même en pause. Recharge, orientation physique et récupération restent locales. Le meuble et son implantation sont des adaptations SPEE.
+
+La caisse de ravitaillement conserve son état consommé au checkpoint FIELD. Une ancienne sauvegarde sans ce champ conserve son comportement antérieur ; une caisse utilisée ne revient pas pleine à la reprise.
+
+Le Derelict conserve ses onze cellules et ses ancres. Une aire extérieure plane permet d'approcher la coque et d'en faire le tour. Les collisions proviennent des mêmes stations que le maillage, avec des réserves explicites pour les connecteurs intérieurs existants. La coque visible est masquée depuis les salles fermées. Ces réserves sont des adaptations ; la reprise revient toujours à l'ancre de l'objectif, pas à une pose extérieure arbitraire.
+
+Aliens 1986 2D utilise les 40 faces de passage et les 25 portes internes de la présentation V132. Neuf PNG existants de la PR 92 sont repris à octets exacts ; les 174 précédents et la simulation V114 sont préservés. Les vrais états ouvert/fermé commandent le rendu, avec les mêmes ouvertures et collisions. Les autres modifications de cette PR ne sont pas importées.
+
+La fidélité globale 1:1 reste à établir. Sont encore à traiter : faux plafond et accès vertical des opérations, dimensions intérieures manquantes du Derelict, inertie et encombrement complets du M56, équipements mobiles intérieurs du M577. Les plans Hadley RPG de 5 m restent distincts du parcours existant de 10 m. Le suivi des modèles précise observations, adaptations et validations.
