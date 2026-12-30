@@ -24,6 +24,12 @@ Le guide local contient des liens vers une révision précise du catalogue. Char
 
 Lire les références approfondies uniquement si la tâche en a besoin. Si une source externe est inaccessible, utiliser le cadre local et les interfaces vérifiées du projet ; signaler l’incertitude précise.
 
+## Level Design Master
+
+Pour toute conception, refonte ou revue de niveau, de rencontre ou de placement, compléter `level-design` avec [Level Design Master](https://github.com/darknigthmare/Skills-LevelDesignMaster/blob/main/.agents/skills/level-design-master/SKILL.md). Au début de la tâche, relever le SHA de `main` du dépôt central, lire le guide et les ressources utiles à cette même révision et indiquer le SHA utilisé. Respecter les consignes locales, inspecter les outils avant exécution et garder les données du jeu dans le projet.
+
+Vérifier le trajet direct et la découverte, les passages avec et sans capacités, les quantités d’objets et d’ennemis par secteur, les replis et les reprises. Si la révision est inaccessible, le signaler et utiliser le guide local. Séparer observations en jeu et estimations.
+
 ## Règles d’intégration
 
 - Relier les ajouts aux systèmes existants de contenu, chargement, jeu, interface et persistance. Un prototype autonome reste un prototype tant que ces raccordements ne sont pas faits.
