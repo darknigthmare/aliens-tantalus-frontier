@@ -50,6 +50,8 @@ try {
     };
     try {
       await page.goto(process.env.BASE_URL||'http://127.0.0.1:4755/',{waitUntil:'domcontentloaded'});
+      await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+      if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
       await page.locator('#title-start').click();
       await page.locator('#title-options').click();
       const save = createDefaultSave();

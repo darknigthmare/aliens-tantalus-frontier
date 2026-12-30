@@ -1747,6 +1747,14 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
     "scripts/qa-hub-navigation-v133.mjs",
     "scripts/verify-release-artifact-v143.mjs",
     "scripts/verify-river-of-pain-succession.mjs",
+    "scripts/qa-bioforge-mobile-view-v251.mjs",
+    "scripts/qa-xeno-operation-camera-v252.mjs",
+    "scripts/qa-xeno-reference-actions-v253.mjs",
+    "scripts/qa-xeno-reference-animation-v252.mjs",
+    "scripts/qa-xeno-reference-controls-v253.mjs",
+    "scripts/qa-xeno-reference-escape-v252.mjs",
+    "scripts/qa-xeno-reference-lab-v253.mjs",
+    "scripts/qa-xeno-reference-port-v251.mjs",
   ];
   for(const path of paths){
     const raw=readFileSync(new URL('../'+path,import.meta.url)),fixture=readHead(path);

@@ -413,6 +413,62 @@ const currentHostFixtures20270102 = Object.freeze({
       edits: [[0, 32914], [33007, 71694], [71719, 77117]]
     },
   ],
+  "scripts/qa-bioforge-mobile-view-v251.mjs": [
+    {
+      currentSha256: "88c6286d43f1801e56529f73956577bfdf19b416a7fb465244efe1dc2d316f19",
+      previousSha256: "81c6c430a31194313ccc19689c26611ab1f1a10a86b61f1fe20085739cc12268",
+      edits: [[0, 4512], [4729, 13962]]
+    },
+  ],
+  "scripts/qa-xeno-operation-camera-v252.mjs": [
+    {
+      currentSha256: "0094033f5dd9da9230d2302bbf4a74a41f89e5c7dc04a5a27075511e3a3a6209",
+      previousSha256: "1ec98bc07564c80189132b018478b27854f49d451ec2385efa357c274e563607",
+      edits: [[0, 1513], [1726, 5480]]
+    },
+  ],
+  "scripts/qa-xeno-reference-actions-v253.mjs": [
+    {
+      currentSha256: "a3d96c25787a52ca4fd7d9ad0dd27abeaad393aa8274dffe31a630cd84a03b7f",
+      previousSha256: "306bc9204f5fa00e1b1fb57e05d0ea8f447196687e99019ee191f98f91b90326",
+      edits: [[0, 1142], [1355, 8357]]
+    },
+  ],
+  "scripts/qa-xeno-reference-animation-v252.mjs": [
+    {
+      currentSha256: "aa0d04a141fc1b6118c5013c8e1efb9200826454cf77bc6fd22ba5eb1e997b2e",
+      previousSha256: "dfd4f573a3eecf9e569e8de343c82abc058a039d64d5c3a437c08d54626eebc7",
+      edits: [[0, 2326], [2539, 6270]]
+    },
+  ],
+  "scripts/qa-xeno-reference-controls-v253.mjs": [
+    {
+      currentSha256: "2e332b91ef9322f915e8ae767a43cc6734d4cce0d93f7c5a1b6d0f9fa8919f17",
+      previousSha256: "54aa7cbc06d42bafdd6de51f4eba3d6ae2f89614fa848dd36b1471f097217f8f",
+      edits: [[0, 3704], [3917, 20852]]
+    },
+  ],
+  "scripts/qa-xeno-reference-escape-v252.mjs": [
+    {
+      currentSha256: "8558395c688aa89699757e65b6e8db12287583f5abecc717db6763f0eee6b545",
+      previousSha256: "4f30f01ee9057d0b05c22d20417051e286b473120eb2d9c0ddb8b17c5215d7c3",
+      edits: [[0, 6339], "  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();\n", [6699, 11827], "  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();\n", [12187, 15900]]
+    },
+  ],
+  "scripts/qa-xeno-reference-lab-v253.mjs": [
+    {
+      currentSha256: "19e83009aa04e640ba78113073c41660bbce7e58b48a9c8ab1b1a8feda718028",
+      previousSha256: "b756fb9ba0a0643071178e3d96bdfd485ab4463b0d4c7cf78e91ae4650a6a4da",
+      edits: [[0, 2763], [2984, 6466]]
+    },
+  ],
+  "scripts/qa-xeno-reference-port-v251.mjs": [
+    {
+      currentSha256: "b40d32d25535dcf9d084415bc869ad3aeaf2459aeb13e4d04fd7c4392f8f6562",
+      previousSha256: "fd4bae14a3ad5aa8981eae987001883508823f4dd4e71753f72c9b55bb2a09f9",
+      edits: [[0, 1916], [2127, 5706]]
+    },
+  ],
 });
 const currentHostRows20270102 = path => Object.hasOwn(currentHostFixtures20270102,path)?currentHostFixtures20270102[path]:undefined;
 const currentHostTarget20270102 = path => [...recovery].reverse().find(([links]) => Object.hasOwn(links,path))?.[0][path].currentSha256??currentHostRows20270102(path)?.[0].previousSha256;

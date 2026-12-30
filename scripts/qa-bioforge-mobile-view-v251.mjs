@@ -60,6 +60,8 @@ try {
       await page.waitForTimeout(100);
     };
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+    if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
     await page.locator('#title-start').click(); await page.locator('#title-options').click();
     const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.scene = 'hub';
     Object.assign(save.hub, { deck: 2, roomId: 'quarantine', positionX: 1500, positionY: 532 });

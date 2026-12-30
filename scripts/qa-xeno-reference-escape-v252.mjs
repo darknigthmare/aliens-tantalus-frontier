@@ -79,7 +79,10 @@ try{
   page.setDefaultTimeout(45000);page.on('pageerror',error=>report.errors.push(error.message));
   page.on('response',response=>{if(response.status()>=400)report.httpErrors.push({url:response.url(),status:response.status()});});
   const state=()=>page.evaluate(()=>globalThis.__ATF_XENO_TRIALS_V96__?.snapshot());
-  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+  if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
+  await page.locator('#title-start').click();await page.locator('#title-options').click();
   const save=createDefaultSave();save.needsPlayerCreationV84=false;
   await page.locator('#save-import').setInputFiles({name:'reference-escape-v252.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});
   await page.getByText('Sauvegarde importée et migrée.',{exact:true}).last().waitFor();
@@ -132,7 +135,10 @@ try{
   const context=await browser.newContext({viewport:{width:1366,height:900},serviceWorkers:'block'}),page=await context.newPage();activePage=page;page.setDefaultTimeout(45000);
   page.on('pageerror',error=>report.errors.push(error.message));page.on('response',response=>{if(response.status()>=400)report.httpErrors.push({url:response.url(),status:response.status()});});
   const state=()=>page.evaluate(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot());
-  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+  if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
+  await page.locator('#title-start').click();await page.locator('#title-options').click();
   const save=createDefaultSave();save.needsPlayerCreationV84=false;
   await page.locator('#save-import').setInputFiles({name:'reference-dive-v252.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});
   await page.getByText('Sauvegarde importée et migrée.',{exact:true}).last().waitFor();await page.locator('#nav [data-view="xenotrials"]').click();

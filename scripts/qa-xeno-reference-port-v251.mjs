@@ -20,6 +20,8 @@ const state=()=>page.evaluate(()=>globalThis.__ATF_XENO_TRIALS_V96__?.snapshot()
 const check=(name,condition,evidence)=>{report.checks.push({name,passed:Boolean(condition),evidence});assert.ok(condition,name);};
 try{
  await page.goto(baseUrl,{waitUntil:'domcontentloaded'});
+ await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+ if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
  await page.locator('#title-start').click(); await page.locator('#title-options').click();
  const fixture=createDefaultSave();fixture.needsPlayerCreationV84=false;
  fixture.xenoTrialsV96.unlocked.push(...variants.map(v=>v.id));

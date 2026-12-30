@@ -26,6 +26,8 @@ const shot=async name=>{const path=join(out,name+'.png');await page.screenshot({
 try{
   assert.ok(animations.length>0,'At least one actual atlas must be available.');
   await page.goto(process.env.BASE_URL||'http://127.0.0.1:4722/',{waitUntil:'domcontentloaded'});
+  await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+  if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
   await page.locator('#title-start').click();await page.locator('#title-options').click();
   const fixture=createDefaultSave();fixture.needsPlayerCreationV84=false;fixture.xenoTrialsV96.unlocked.push(...fighters.map(fighter=>fighter.id));
   await page.locator('#save-import').setInputFiles({name:'reference-motion-v252.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});

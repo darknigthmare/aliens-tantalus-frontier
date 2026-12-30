@@ -17,6 +17,8 @@ page.on('pageerror',error=>report.errors.push(error.message));
 page.on('response',response=>{if(response.status()>=400)report.httpErrors.push({url:response.url(),status:response.status()});});
 try {
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4724/',{waitUntil:'domcontentloaded'});
+  await page.locator('#launch-tantalus:visible, #title-start:visible').first().waitFor({state:'visible'});
+  if (await page.locator('#launch-tantalus').isVisible()) await page.locator('#launch-tantalus').click();
   await page.locator('#title-start').click();await page.locator('#title-options').click();
   const save = createDefaultSave();save.needsPlayerCreationV84 = false;
   await page.locator('#save-import').setInputFiles({name:'operation-camera-v252.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});

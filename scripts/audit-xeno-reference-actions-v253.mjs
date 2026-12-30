@@ -68,23 +68,28 @@ export const XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253 = Object.freeze({
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
+// Integration witnesses remove only exact reviewed host-entry edits; frozen V253 pins stay unchanged.
+function reviewedBytes(path, bytes, digest, label) {
+  if (sha(bytes) !== digest) {
+    try { bytes = reviewedCurrentPostPasse12Bytes20270102(path, bytes, digest); }
+    catch { assert.fail(label + path); }
+  }
+  assert.equal(sha(bytes), digest, label + path);
+  return bytes;
+}
+
+
 export function verifyXenoReferenceActionsV253(readSource = read) {
   const receipts = hostAudit.XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228;
   assert.ok(receipts && Object.keys(receipts).length > 0, 'V253 production awaits its final source freeze.');
   assert.equal(hostAudit.XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228, XENO_REFERENCE_ACTIONS_BASELINE_V253);
   for (const [path, receipt] of Object.entries(receipts)) {
-    // The integration fixture removes only reviewed launcher edits; V253 pins stay frozen.
-    let bytes = readSource(path);
-    if (sha(bytes) !== receipt.currentSha256) {
-      try { bytes = reviewedCurrentPostPasse12Bytes20270102(path, bytes, receipt.currentSha256); }
-      catch { assert.fail('Unreviewed V253 source: ' + path); }
-    }
-    assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed V253 source: ' + path);
+    const bytes = reviewedBytes(path, readSource(path), receipt.currentSha256, 'Unreviewed V253 source: ');
     assert.equal(sha(stripPostPasse12Links20261205(path, bytes, receipt.previousSha256)), receipt.previousSha256, path);
   }
   assert.ok(Object.keys(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253).length > 0, 'V253 new production inputs await freeze.');
   for (const [path, digest] of Object.entries(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253))
-    assert.equal(sha(readSource(path)), digest, 'Unreviewed V253 new input: ' + path);
+    reviewedBytes(path, readSource(path), digest, 'Unreviewed V253 new input: ');
   return { baseline:XENO_REFERENCE_ACTIONS_BASELINE_V253, successors:Object.keys(receipts).length,
     newInputs:Object.keys(XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253).length, historicalApprovalsTransferred:false };
 }
