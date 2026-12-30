@@ -539,6 +539,34 @@ const currentHostFixtures20270102 = Object.freeze({
       edits: [[96, 1750], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1878, 4021], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [4145, 8340]]
     },
   ],
+  "scripts/verify-i18n-audit-v186.mjs": [
+    {
+      currentSha256: "a5138d63fa96cc7ca666dcf634e6d36d62d54ee56b3409497efd5539f3acde27",
+      previousSha256: "e5f7aa243560e71abc887090b4f8e1b2918ad190575737f5e596025b9fd37d02",
+      edits: [[99, 1046], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1203, 1462], "  assert.deepEqual(verifyI18nMaintenanceV186(), { successors: 5 });\n  assert.deepEqual(verifyI18nV185(), { successors: 9 });\n  assert.deepEqual(verifyAudioSlotsV184(), { successors: 6 });\n  assert.deepEqual(verifyOriginalNamesV183(), { successors: 12 });\n", [1733, 5221], "  const pkg = JSON.parse(read('package.json'));\n", [5272, 5660]]
+    },
+  ],
+  "scripts/verify-intro-v188.mjs": [
+    {
+      currentSha256: "2b40e9e29ef22892e41df524956f1039c53285b98150dab5c01f49c21f3315f9",
+      previousSha256: "2d1cb7bcd706969a484e68773407ccbb6e45ffed82a32a186c88e31ac6a013f0",
+      edits: [[0, 4040], "test('intro: wired before the first paint and onto the title screen', () => {\n  const html = read('index.html'), css = read('styles.css'), app = read('src/app.js'), sw = read('sw.js'), early = read('src/intro-boot-v188.js');\n", [4599, 5957], [6546, 17951]]
+    },
+  ],
+  "scripts/verify-native-qa-resources-v187.mjs": [
+    {
+      currentSha256: "61a97ffed22835354d19a11e8390225e35b4da84232dae60133000619afd4274",
+      previousSha256: "3d548693c1256d6768186d6f578fba9e8c2fac78211184dda9743b2216217aa9",
+      edits: [[101, 1636], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1793, 6152], "  assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });\n  assert.deepEqual(verifyI18nMaintenanceV186(), { successors: 5 });\n  assert.deepEqual(verifyI18nV185(), { successors: 9 });\n  assert.deepEqual(verifyAudioSlotsV184(), { successors: 6 });\n  assert.deepEqual(verifyOriginalNamesV183(), { successors: 12 });\n", [6511, 6592], "  assert.equal(verifyQaBranchV181(current).workbookChanged, false);\n", [6666, 10352], "  const files = collectReleaseTestsV143(JSON.parse(read('package.json')).scripts);\n", [10438, 12929], "  assert.deepEqual(verifyObscuraSources20261115(),\n", [12984, 16398], "  assert.deepEqual(Object.keys(verifyXenoTrialsTantalusJoinV206()).sort(), ['baselineCommit', 'successors']);\n", [16512, 17728]]
+    },
+  ],
+  "scripts/verify-xeno-trials-completion-audit-v186.mjs": [
+    {
+      currentSha256: "a3404e39c75ee6928ce338ddddef5f4a7619c428000a5e60f794f027c4c9a8da",
+      previousSha256: "b48b5b28ee07b2a13f826c33888a2a2a2b3bd8108c16ea53547406e611e10c51",
+      edits: [[101, 1211], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1329, 5919]]
+    },
+  ],
 });
 const currentHostRows20270102 = path => Object.hasOwn(currentHostFixtures20270102,path)?currentHostFixtures20270102[path]:undefined;
 const currentHostTarget20270102 = path => [...recovery].reverse().find(([links]) => Object.hasOwn(links,path))?.[0][path].currentSha256??currentHostRows20270102(path)?.[0].previousSha256;

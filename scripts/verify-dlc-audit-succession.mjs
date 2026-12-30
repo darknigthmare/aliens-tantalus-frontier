@@ -1765,6 +1765,10 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
     "scripts/verify-bibles-continuation-pass5-20261203.mjs",
     "scripts/verify-bibles-continuation-pass6-20261203.mjs",
     "scripts/verify-bibles-continuation-pass7-20261203.mjs",
+    "scripts/verify-i18n-audit-v186.mjs",
+    "scripts/verify-intro-v188.mjs",
+    "scripts/verify-native-qa-resources-v187.mjs",
+    "scripts/verify-xeno-trials-completion-audit-v186.mjs",
   ];
   for(const path of paths){
     const raw=readFileSync(new URL('../'+path,import.meta.url)),fixture=readHead(path);

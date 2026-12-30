@@ -52,8 +52,13 @@ test('intro: prepares the title underneath, swallows keys, remembers the session
   assert.equal(second.dataset.mode, 'short'); assert.equal(second.removed, true);
 });
 
-test('intro: wired before the first paint and onto the title screen', () => {
-  const html = read('index.html'), css = read('styles.css'), app = read('src/app.js'), sw = read('sw.js'), early = read('src/intro-boot-v188.js');
+test('intro: the selected 2D document keeps its pre-paint bootstrap and title wiring', () => {
+  const entry = read('index.html');
+  const head = entry.match(/<template id="tantalus-head">([\s\S]*?)<\/template>/)?.[1];
+  const shell = entry.match(/<template id="tantalus-shell">([\s\S]*?)<\/template>/)?.[1];
+  assert.ok(head && shell, 'both selected 2D fragments are present');
+  const html = `<head>${head}</head><body>${shell}</body>`;
+  const css = read('styles.css'), app = read('src/app.js'), sw = read('sw.js'), early = read('src/intro-boot-v188.js');
   assert.ok(html.indexOf('<script src="/src/intro-boot-v188.js"></script>') < html.indexOf('<link rel="stylesheet" href="/styles.css">'), 'pre-paint flag');
   assert.match(html, /<body>\s*<div id="intro-v188" class="intro-v188"/);
   assert.match(html, /<span class="intro-v188__by">A fan game by<\/span><span class="intro-v188__name">Darknigthmare<\/span>/);
@@ -64,6 +69,14 @@ test('intro: wired before the first paint and onto the title screen', () => {
   assert.match(app, /prepareTitle: \(\) => \{ byId\('boot'\)\.remove\(\); showTitleScreen\(\); \}/);
   assert.match(app, /byId\('intro-v188'\)\?\.remove\(\);\n  byId\('boot'\)\.innerHTML/, 'a boot error is never hidden behind the credit');
   for (const file of ['/src/intro-sequence-v188.js', '/src/intro-boot-v188.js']) assert.ok(sw.includes(`'${file}'`), file);
+});
+
+test('intro: the common portal is active before selection and keeps the 2D intro inert', () => {
+  const active = read('index.html').replace(/<template\b[\s\S]*?<\/template>/g, '');
+  assert.match(active, /<body>\s*<main id="game-launcher"/);
+  assert.match(active, /<script type="module" src="\/src\/game-launcher\.js"><\/script>/);
+  assert.ok(active.includes('href="/tantalus/"') && active.includes('href="/uscm/game.html"'));
+  for (const inactive of ['id="intro-v188"', '/src/intro-boot-v188.js', '/src/app.js', 'game-main.mjs']) assert.ok(!active.includes(inactive), inactive);
 });
 
 /** Real title constructor/show/input and playIntro timers. Only DOM, RAF and

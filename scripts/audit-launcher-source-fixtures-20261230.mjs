@@ -13,6 +13,10 @@ const freeze = value => {
   return value;
 };
 const shared = freeze({
+  "scripts/verify-native-qa-resources-v187.mjs": ["3d548693c1256d6768186d6f578fba9e8c2fac78211184dda9743b2216217aa9"],
+  "scripts/verify-xeno-trials-completion-audit-v186.mjs": ["b48b5b28ee07b2a13f826c33888a2a2a2b3bd8108c16ea53547406e611e10c51"],
+  "scripts/verify-i18n-audit-v186.mjs": ["e5f7aa243560e71abc887090b4f8e1b2918ad190575737f5e596025b9fd37d02"],
+  "scripts/verify-intro-v188.mjs": ["2d1cb7bcd706969a484e68773407ccbb6e45ffed82a32a186c88e31ac6a013f0"],
   "scripts/verify-audit-continuation-v157.mjs": ["f9e5a7b74720e8fa1bb4ccd8a82e18abba9616034a7eca582d7a626b1c5f5556"],
   "scripts/verify-audit-continuation-v158.mjs": ["8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db"],
   "scripts/verify-campaigns-after-fiorina-v188.mjs": ["6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554"],
