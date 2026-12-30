@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "subject": "hadley-rpg",
+  "revision": 3,
+  "previousRevision": "002-integrated-plan.json",
+  "previousRevisionSha256": "831385afceb4e1ffdf3c34f754b0aae822e8609af0896714c34befd5ea4b531a",
+  "status": "NATIVE_REVIEW_AND_PRODUCTION_BUILD_PASSED",
+  "testedRuntimeCommit": "fb268acb347e126d5b6612ce45022a800f07de31",
+  "sourceCommitAtCreation": "21464fe0b4afd470ca8238a3a761289ce3c7348f",
+  "runtimeBytesIdenticalAfterSourceOnlyCiFixes": true,
+  "files": [
+    {
+      "path": "src/spee/game/site.mjs",
+      "sha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
+      "bytes": 52349
+    },
+    {
+      "path": "src/spee/game/field-sim.mjs",
+      "sha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "bytes": 107245
+    },
+    {
+      "path": "scripts/verify-spee-hadley-rpg.mjs",
+      "sha256": "013f7fb3a6dfebeb2a793df5d62e69f2667dacc97b85d3a89d38440c24694c88",
+      "bytes": 14897
+    }
+  ],
+  "changes": [
+    "Authored climbers require a finite real roof; legacy room.open behavior remains unchanged.",
+    "Authored HUD guidance follows the spatial distance field to the first usable shaft, even when isolated rooms share one nominal deck.",
+    "Native regression covers open D1 versus covered B1, initial arrival via a useful upper-level shaft, and ATC upper descent before reaching the Command Centre."
+  ],
+  "verification": {
+    "node": {
+      "command": "npm run test:spee",
+      "tests": 684,
+      "pass": 684,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 212899.316893,
+      "exitCode": 0,
+      "sourceLog": "/tmp/atf-rpg-all-spee-post-review.log",
+      "sourceLogSha256": "f0644bb3cf6d7d53c68164e77cdf1bfcf9db45d283f4fa6c1158492eef78b9d7",
+      "sourceLogBytes": 64280
+    },
+    "three": {
+      "command": "node --test tools/spee-preview/verify-rpg-deck-clip.mjs tools/spee-preview/verify-rpg-floor-view.mjs",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 1056.944209,
+      "exitCode": 0,
+      "sourceLog": "/tmp/atf-rpg-variants-post-review.log",
+      "sourceLogSha256": "159b0897d28070b5ba49912d7ecb54373ab8abcdc4752fb4710e637b9cdb3b40",
+      "sourceLogBytes": 953
+    },
+    "geometry": "Hadley plan, factory and authored helper remain at their existing frozen revisions.",
+    "history": {
+      "tests": 71,
+      "pass": 71,
+      "fail": 0,
+      "receipt": {
+        "path": "/tmp/atf-rpg-history-post-ci-fix.log",
+        "sha256": "212a69ac2667c1d785c108c2ea0939b2ddf3a681dedab472705ea6d3f08cee2b",
+        "bytes": 7919
+      },
+      "scope": "Seven bible suites plus launcher history; exact predecessor bytes and mutation refusal, no inherited runtime or art approval."
+    },
+    "distribution": {
+      "checkBuilt": true,
+      "files": 4429,
+      "offlineShell": 1448,
+      "saveSchema": 52,
+      "sourceCommit": "fb268acb347e126d5b6612ce45022a800f07de31",
+      "manifestSha256": "0c249b5a43671b0c4ac9b153cfa699fa4913640a294bca05d85d83619a5bc4a5",
+      "log": {
+        "path": "/tmp/atf-rpg-release-built-check.log",
+        "sha256": "a5fe5e9d4f7cea3a36be3c1bab8a9ebb3cbe0bc4b700005e79cda9dea3852c5b",
+        "bytes": 543
+      }
+    },
+    "browser": {
+      "ok": true,
+      "nativeMenuTransitions": 18,
+      "captures": 7,
+      "shaftOpenings": 26,
+      "careerAndStorageUnchanged": true,
+      "errors": [],
+      "failures": [],
+      "build": {
+        "html": {
+          "url": "http://127.0.0.1:3002/uscm/game.html?qa",
+          "sha256": "5952b21f881df905598a69cd6e3c973c06c2df767e95aa6c2cd55dd510b47b84"
+        },
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3002/uscm/assets/game-BIIBrgl8.js",
+            "sha256": "2f3bcb9d0502099d62014fee001f75382befbdb67ca08ee31456a9df91fcee72"
+          }
+        ]
+      },
+      "fixtures": {
+        "simulationFrozen": true,
+        "quality": 0,
+        "pixelRatio": 0.75,
+        "shadows": false,
+        "chapterOne": "completed through the real campaign stage API before menu checks",
+        "field": "actual startField({mission,seed:2179,squad:[]}); declared camera poses and enemy hp=0; no native traversal claimed"
+      },
+      "report": {
+        "path": "/workspace/tantalus-uscm-review/rpg-variant/production-browser-post-review/report.json",
+        "sha256": "5bdeb3406f233dea88ad3ff96db49798f2f2ebf52655020c18e7223d388050b4",
+        "bytes": 158176
+      },
+      "identity": {
+        "path": "/workspace/tantalus-uscm-review/rpg-variant/production-browser-post-review/identity-check.json",
+        "sha256": "e4c7464afd74c3d6b6844d5e0f1652e9a24b60f5b9dcf7e74f99c8aaa49e82f9",
+        "bytes": 1016
+      },
+      "portal": {
+        "path": "/workspace/tantalus-uscm-review/rpg-variant/production-portal.json",
+        "sha256": "34373167a5596f9a06a4866a444abe0651532767e976dd0e5c34f06853cc1144",
+        "bytes": 404
+      },
+      "scope": "Native menu and real GPU/ray checks; declared frozen-camera fixtures do not replace the native FIELD traversals. Portal uses native clicks with explicit DOM navigation and runtime readiness.",
+      "capturesManifest": [
+        {
+          "name": "hadley-rpg-approach.jpg",
+          "mission": "homage-hadley-rpg",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": -100,
+            "yaw": 0,
+            "pitch": 0.04
+          },
+          "sha256": "dbf5964d3202eaa1fd5e489b51cc889336ef74ff02c97568417672117cd411e6"
+        },
+        {
+          "name": "hadley-rpg-console-l2.jpg",
+          "mission": "homage-hadley-rpg",
+          "pose": {
+            "x": 313.9950980392157,
+            "y": 0,
+            "z": 71.4027450980392,
+            "yaw": 3.141592653589793,
+            "pitch": -0.20805613679102575
+          },
+          "sha256": "15a16d61765eeed8a247301578ddec73e49bac1e29238cc6d19f973c17de7984"
+        },
+        {
+          "name": "hadley-rpg-specimens-l2.jpg",
+          "mission": "homage-hadley-rpg",
+          "pose": {
+            "x": 307.69313725490196,
+            "y": 0,
+            "z": 45.29117647058823,
+            "yaw": -1.5707963267948966,
+            "pitch": -0.20699219421982093
+          },
+          "sha256": "a306f35ddc9adee303cf627f2284657f1fe68b12fcbda1a2cc1e173d21691083"
+        },
+        {
+          "name": "hadley-rpg-relay-s1.jpg",
+          "mission": "homage-hadley-rpg",
+          "pose": {
+            "x": -234.55392156862746,
+            "y": 0,
+            "z": 5.514705882352942,
+            "yaw": 4.71238898038469,
+            "pitch": -0.3573086830080999
+          },
+          "sha256": "f1707ede808b4c0f4953a0e6021a4a5b22e2623319ecf0d35401429b91adab1f"
+        },
+        {
+          "name": "derelict-rpg-mid-east.jpg",
+          "mission": "homage-derelict-rpg",
+          "pose": {
+            "x": 54,
+            "y": 0,
+            "z": 15,
+            "yaw": 1.5707963267948966,
+            "pitch": 0
+          },
+          "sha256": "376b4cfac7c206559f43daea64e81b6396a78b155ad53e840f68046f17090a46"
+        },
+        {
+          "name": "derelict-rpg-pilot.jpg",
+          "mission": "homage-derelict-rpg",
+          "pose": {
+            "x": -26.4,
+            "y": 0,
+            "z": 13.5,
+            "yaw": -2.342,
+            "pitch": 0.24
+          },
+          "sha256": "8a97174a586d63e6d109dc1d8132693bbbb1c686cdde1a4d6c8a6d64bdebfd9d"
+        },
+        {
+          "name": "derelict-rpg-low-eggs.jpg",
+          "mission": "homage-derelict-rpg",
+          "pose": {
+            "x": 70,
+            "y": 0,
+            "z": 14,
+            "yaw": 3.141592653589793,
+            "pitch": -0.18
+          },
+          "sha256": "641dc4a44eb13e90cf32e74737935a9093ed88f35f0f10b31312b0d83f7d3f97"
+        }
+      ]
+    }
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}
