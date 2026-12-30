@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 import subprocess
 import threading
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 from playwright.sync_api import sync_playwright
 
@@ -36,7 +36,7 @@ def static_site(root, base):
 
     class Handler(SimpleHTTPRequestHandler):
         def translate_path(self, path):
-            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") and not (Path(self.directory) / "tantalus/index.html").is_file() else path)
         def log_message(self, *_args):
             pass
 
@@ -151,7 +151,15 @@ def main():
         flush()
 
     def frame(page):
-        element = page.locator("iframe#isolation-game")
+        host = page
+        if urlsplit(page.url).path == "/dlc/expedition-voice/":
+            assert parse_qs(urlsplit(page.url).query).get("x") == ["alien-isolation"]
+            outer = page.locator("iframe#expedition-voice-frame")
+            outer.wait_for(state="visible")
+            host = outer.element_handle().content_frame()
+            assert host is not None, "Expedition voice iframe has no document"
+            host.wait_for_url("**" + DLC_ROUTE)
+        element = host.locator("iframe#isolation-game")
         element.wait_for(state="visible")
         child = element.element_handle().content_frame()
         if child is None:
@@ -326,14 +334,17 @@ def main():
                     page.locator("#title-start").click()
                 page.locator("#title-dlc").wait_for(state="visible", timeout=30000)
                 page.locator("#title-dlc").click()
-                launch_button = page.locator('[data-dlc-launch="alien-isolation"]')
+                page.locator("#title-dlc-menu").wait_for(state="visible")
+                launch_button = page.locator("#title-dlc-isolation")
                 launch_button.wait_for(state="visible")
-                check("La galerie Extensions propose Isolation", page.locator('[data-dlc="alien-isolation"]').is_visible())
+                check("Le sous-menu Extensions propose Isolation", launch_button.is_visible() and launch_button.is_enabled())
                 screenshot(page, "04-tantalus-extensions.png", "Entrée Isolation dans la galerie Extensions du vrai titre Tantalus")
                 with page.expect_navigation(wait_until="load"):
                     launch_button.click()
                 child = frame(page)
-                check("La galerie ouvre la bonne route Isolation", urlsplit(page.url).path == DLC_ROUTE)
+                check("Le sous-menu ouvre le cadre et la bonne route Isolation", urlsplit(page.url).path == "/dlc/expedition-voice/"
+                      and parse_qs(urlsplit(page.url).query).get("x") == ["alien-isolation"]
+                      and urlsplit(child.parent_frame.url).path == DLC_ROUTE)
                 child.locator("#continueGame").click()
                 pause(child)
                 returned = export_checkpoint(page, child, "05-after-title-roundtrip")

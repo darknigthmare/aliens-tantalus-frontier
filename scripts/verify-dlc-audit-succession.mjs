@@ -1701,6 +1701,8 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
     "index.html",
     "sw.js",
     "scripts/build-dev-tools-v188.mjs",
+    "scripts/verify-aliens1986-dlc-integration.mjs",
+    "scripts/verify-aliens1986-main-succession-v116.mjs",
     "scripts/verify-audit-v143.mjs",
     "scripts/dev.mjs",
     "scripts/qa-title-compositions-v163.py",
@@ -1732,6 +1734,7 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
     "scripts/qa-hub-lift-transit-v163.py",
     "scripts/qa-hub-navigation-v133.mjs",
     "scripts/verify-release-artifact-v143.mjs",
+    "scripts/verify-river-of-pain-succession.mjs",
   ];
   for(const path of paths){
     const raw=readFileSync(new URL('../'+path,import.meta.url)),fixture=readHead(path);

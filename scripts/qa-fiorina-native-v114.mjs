@@ -177,7 +177,12 @@ try {
     check(`${cut}: theatrical is the initial selection`, await page.locator('#fiorina-cut-v114').inputValue() === 'theatrical');
     await page.locator('#fiorina-cut-v114').selectOption(cut);
     const brief = await page.locator('#operation-plan').innerText();
-    check(`${cut}: briefing identifies Ripley and the partial adaptation`, brief.includes('RIPLEY') && brief.includes('adaptation reste partielle') && brief.includes('FUSÉES DE DIVERSION'), brief);
+    // This solo-prison-tools notice is already the delivered d704306 copy;
+    // the adaptation status remains in FIORINA_CAMPAIGN_V114, not this player notice.
+    const soloNotice = 'Reconstitution MIRE en solo : Ripley, outils de la prison, fusées de diversion et Runner unique. Les armes militaires de votre profil restent à bord.';
+    check(`${cut}: briefing identifies Ripley's solo archive and its exact issued tools`, brief.includes(soloNotice)
+      && brief.includes('RIPLEY · ARCHIVE SOLO') && brief.includes('FUSÉES DE DIVERSION')
+      && brief.includes('OUTILS RÉCUPÉRÉS SUR PLACE'), brief);
     await screenshot(page, `${cut}-briefing`, '#operation-plan');
     await page.locator('#operation-launch').click();
     await page.waitForFunction(() => { const engine = globalThis.__ATF_GAME__; return engine?.isAlien3ProductionV114?.() === true && engine.running && !engine.paused && engine.mission?.state === 'active' && !engine.enemyAtlasLoadingPausedV65 && !engine.userCasteLoadingV88; }, null, { timeout: 60000 });

@@ -29,7 +29,7 @@ def static_site(root, base):
         return
     class Handler(SimpleHTTPRequestHandler):
         def translate_path(self, path):
-            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") and not (Path(self.directory) / "tantalus/index.html").is_file() else path)
         def log_message(self, *_args):
             pass
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(root)))
@@ -237,6 +237,8 @@ def main():
                 page.locator("#launch-tantalus").click()
                 page.locator("#title-screen").wait_for(state="visible",timeout=60000)
                 if page.locator("#title-start").is_visible():page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
+                page.locator("#title-dlc-menu").wait_for(state="visible",timeout=30000)
                 page.locator("#title-aliens1986").wait_for(state="visible",timeout=30000)
                 screenshot(page,"03-tantalus-title-dlc.png","Entree DLC dans le vrai menu titre Tantalus")
                 with page.expect_navigation(wait_until="load"):page.locator("#title-aliens1986").click()
