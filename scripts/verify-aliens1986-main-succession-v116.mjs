@@ -10,8 +10,10 @@ import {
   MAIN_TANTALUS_MERGE_BASELINE_20261129, MAIN_TANTALUS_MERGE_SUCCESSORS_20261129,
   reviewedMainTantalusMergeDigest20261129, verifyMainTantalusMergeSuccession20261129,
 } from './audit-native-qa-resources-v187.mjs';
+import { reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+// Historical source witness; only exact reviewed launcher edits are removed.
+const read = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('Aliens continues exactly seven main files while preserving all five Fleuve endpoints', () => {
@@ -24,10 +26,10 @@ test('Aliens continues exactly seven main files while preserving all five Fleuve
     assert.equal(ALIENS1986_MAIN_SUCCESSORS_V116[path].previousSha256, receipt.currentSha256, path);
     assert.equal(reviewedRiverOfPainDigest20261125(path, receipt.previousSha256), sha(read(path)), path);
   }
-  assert.deepEqual(verifyRiverOfPainSuccession20261125(), {
+  assert.deepEqual(verifyRiverOfPainSuccession20261125(read), {
     successors: 5, recoveredDlcVersion: '0.9.0-candidate.1', historicalEvidenceTransferred: false,
   });
-  assert.deepEqual(verifyAliens1986MainSuccessionV116(), {
+  assert.deepEqual(verifyAliens1986MainSuccessionV116(read), {
     successors: 7, historicalEvidenceTransferred: false,
   });
   // The native keyboard QA is a reviewed tooling change; the seven host receipts stay unchanged.
@@ -70,7 +72,7 @@ test('the main-to-Tantalus merge continues exactly the published main endpoints'
     for (const forged of ['0'.repeat(64), receipt.currentSha256])
       assert.throws(() => reviewedMainTantalusMergeDigest20261129(path, forged), /Broken main-to-Tantalus merge predecessor/);
   }
-  assert.deepEqual(verifyMainTantalusMergeSuccession20261129(), {
+  assert.deepEqual(verifyMainTantalusMergeSuccession20261129(read), {
     successors: Object.keys(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129).length, historicalEvidenceTransferred: false });
   for (const path of Object.keys(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129)) {
     const changed = target => target === path ? Buffer.concat([read(target), Buffer.from('\n/* unreviewed */')]) : read(target);

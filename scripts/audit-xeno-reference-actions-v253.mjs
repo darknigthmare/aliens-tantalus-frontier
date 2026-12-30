@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import * as hostAudit from './audit-dlc-avp-2004-20261125.mjs';
-import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
+import { stripPostPasse12Links20261205, reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 
 export const XENO_REFERENCE_ACTIONS_BASELINE_V253 = '51ee6c4abed480ec572b3682ee4b3423e3a36ef5';
 export const XENO_REFERENCE_ACTIONS_NEW_INPUTS_V253 = Object.freeze({
@@ -73,7 +73,12 @@ export function verifyXenoReferenceActionsV253(readSource = read) {
   assert.ok(receipts && Object.keys(receipts).length > 0, 'V253 production awaits its final source freeze.');
   assert.equal(hostAudit.XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228, XENO_REFERENCE_ACTIONS_BASELINE_V253);
   for (const [path, receipt] of Object.entries(receipts)) {
-    const bytes = readSource(path);
+    // The integration fixture removes only reviewed launcher edits; V253 pins stay frozen.
+    let bytes = readSource(path);
+    if (sha(bytes) !== receipt.currentSha256) {
+      try { bytes = reviewedCurrentPostPasse12Bytes20270102(path, bytes, receipt.currentSha256); }
+      catch { assert.fail('Unreviewed V253 source: ' + path); }
+    }
     assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed V253 source: ' + path);
     assert.equal(sha(stripPostPasse12Links20261205(path, bytes, receipt.previousSha256)), receipt.previousSha256, path);
   }

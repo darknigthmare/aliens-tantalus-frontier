@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createRegistry,admitProfile,resolveTantalusReference} from '../src/spee/core/catalog.mjs';
+const record={namespace:'alien',id:'a',sourceRef:'fixture',category:'weapon',status:'admitted'};
+test('namespace separation and duplicates',()=>{assert.equal(createRegistry({version:'1',records:[record,{...record,namespace:'yautja'}]}).count,2);assert.throws(()=>createRegistry({version:'1',records:[record,record]}));});
+test('research cannot become runtime profile',()=>{const r=createRegistry({version:'1',records:[{...record,status:'research'}]});assert.throws(()=>admitProfile(r,record,{id:'local',category:'weapon'}));});
+test('AVP gate and local stats preserved',()=>{const a={...record,namespace:'yautja',damage:999};const r=createRegistry({version:'1',records:[a]});assert.throws(()=>admitProfile(r,a,{id:'local',category:'weapon',damage:5}));assert.equal(admitProfile(r,a,{id:'local',category:'weapon',damage:5},{avp:true}).damage,5);});
+test('legacy bridge stays documentary',()=>{const b={resolveAlienBaseGameMappingV1:()=>({gameId:'a',runtimePresent:true})};assert.equal(resolveTantalusReference(b,'a').status,'research');});

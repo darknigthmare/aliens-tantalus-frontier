@@ -1,0 +1,7318 @@
+{
+  "schema": "spee.tracking.v1",
+  "sourceGraph": "8d312f9c1b4e34a59779bebf8ec4dc7ac6eb5d82",
+  "notice": "Initial documentary registry; UNASSESSED is not absent or ready. Dependencies proposed except V66.",
+  "entries": [
+    {
+      "id": "A01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [],
+      "wave": 1,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "A02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "H01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "H02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "F01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "F02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "F03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02",
+        "H01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "D01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A02",
+        "H01",
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "D02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D01",
+        "H02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "B01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "C01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "B01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "D03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "C01",
+        "D02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "E01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "G01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "G02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01",
+        "C01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "M01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F03",
+        "G01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "J01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "J02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A02",
+        "H02",
+        "D03",
+        "M01",
+        "J01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "X01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "J02",
+        "H01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-04"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ARC-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "REF-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-03",
+        "REF-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-04",
+        "GPU-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-03",
+        "GPU-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GPU-10",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-02",
+        "GPU-04"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-02",
+        "A02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-03",
+        "H02"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-02",
+        "D01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-04",
+        "G01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GAL-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-03",
+        "B01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-01",
+        "B01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-02"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-03"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-03",
+        "H01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-02",
+        "H02"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-02",
+        "C01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PLN-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-05",
+        "GAL-07"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-01",
+        "GPU-05"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-02"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-01",
+        "G01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-03",
+        "ATM-04"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-04",
+        "H02"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-01",
+        "ARC-04"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ATM-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-04",
+        "G02"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-01",
+        "GPU-04"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-02",
+        "GPU-05"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-02",
+        "ATM-04"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-01",
+        "ATM-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-04",
+        "D02"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-05",
+        "PLN-04",
+        "H01"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "OCN-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-01",
+        "PLN-03"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-07"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-04"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "C01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D02",
+        "H02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "E01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "M01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQP-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "E01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ANI-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-09"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-05"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ANI-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ANI-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-04"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AI-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "J01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "HIV-01"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-04"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-07"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIV-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "D01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-07"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "HIV-06",
+        "G01"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "COL-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-04",
+        "J01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "PLN-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BLD-02"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "COL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BLD-03"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-07",
+        "D01"
+      ],
+      "wave": 10,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-08"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02",
+        "BLD-04"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BLD-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-04"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ECO-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "M01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BLD-07"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "VEH-07"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-03"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "ECO-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-02"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-02"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-03"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "G01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-02"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-03"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BLD-04",
+        "ECO-05"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SHP-08",
+        "USCM-07"
+      ],
+      "wave": 10,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-06"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "USCM-10",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "M01",
+        "USCM-05"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-02"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-06"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-06"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SHP-08"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-09"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SQD-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "USCM-06"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "FAC-05"
+      ],
+      "wave": 10,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SQD-03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-05"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "COL-07",
+        "FAC-04"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ECO-09"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "MIS-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MIS-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-04"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-06"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SQD-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "EQP-06"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SQD-03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "HIV-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SUR-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "EQP-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SQD-08"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-03"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "EQP-04",
+        "USCM-05"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "COL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "UI-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "J01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-05"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-09"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "EQP-08"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ATM-05",
+        "OCN-03"
+      ],
+      "wave": 9,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-08"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "COL-06"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-09"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVX-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "UI-08"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "COL-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-01",
+        "EQP-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "MIS-08"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "HIS-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-04"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "REF-04"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "EQP-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SHP-01",
+        "COL-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BIO-04"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-04"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "MIS-08",
+        "FAC-01"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AVP-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GAL-07"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "BLD-09"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ECO-09"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SUR-08",
+        "SQD-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "OCN-07",
+        "MIS-05"
+      ],
+      "wave": 10,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "MIS-09"
+      ],
+      "wave": 8,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "CHR-04",
+        "UI-09"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "H02",
+        "J01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "NMS-10",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "NMS-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ARC-04"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "ECO-09"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-02"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-03"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-04"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SAV-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-07"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-01",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A01"
+      ],
+      "wave": 2,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-02",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "QA-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-03",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "F01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-04",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "A02",
+        "H02"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-05",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "GPU-01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-06",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "AI-07",
+        "GPU-04"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-07",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "UI-08"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-08",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "HIS-08"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-09",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "SAV-09"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "QA-10",
+      "kind": "technical",
+      "parent": null,
+      "dependencies": [
+        "J02"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V88_PROMPTS_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-01",
+      "kind": "audit",
+      "parent": null,
+      "dependencies": [
+        "A01",
+        "H01"
+      ],
+      "wave": 3,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-02",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-03",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-04",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-05",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-06",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-07",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-08",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-09",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-10",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-11",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LORE-12",
+      "kind": "coordination",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V91_PROMPTS_LORE_PARENTS.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-01",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-02",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-03",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-04",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-05",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-06",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-07",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-08",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-09",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-10",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-11",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "BIO68-12",
+      "kind": "lore",
+      "parent": "LORE-02",
+      "dependencies": [
+        "LORE-01",
+        "BIO-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-01",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-02",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-03",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-04",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-05",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-06",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-07",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-08",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-09",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-10",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-11",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "SHP69-12",
+      "kind": "lore",
+      "parent": "LORE-08",
+      "dependencies": [
+        "LORE-01",
+        "SHP-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT1.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-01",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-02",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-03",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-04",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-05",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-06",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-07",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-08",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-09",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-10",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-11",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "VEH70-12",
+      "kind": "lore",
+      "parent": "LORE-04",
+      "dependencies": [
+        "LORE-01",
+        "VEH-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-01",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-02",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-03",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-04",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-05",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-06",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-07",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-08",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-09",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-10",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-11",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "EQ71-12",
+      "kind": "lore",
+      "parent": "LORE-05",
+      "dependencies": [
+        "LORE-01",
+        "EQP-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT2.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-01",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-02",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-03",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-04",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-05",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-06",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-07",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-08",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-09",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-10",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-11",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "TEC72-12",
+      "kind": "lore",
+      "parent": "LORE-06",
+      "dependencies": [
+        "LORE-01",
+        "REF-01",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-01",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-02",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-03",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-04",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-05",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-06",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-07",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-08",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-09",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-10",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-11",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "PRP73-12",
+      "kind": "lore",
+      "parent": "LORE-07",
+      "dependencies": [
+        "LORE-01",
+        "REF-05",
+        "REF-06"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT3.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-01",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-02",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-03",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-04",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-05",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-06",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-07",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-08",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-09",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-10",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-11",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "LOC74-12",
+      "kind": "lore",
+      "parent": "LORE-03",
+      "dependencies": [
+        "LORE-01",
+        "COL-01",
+        "HIS-05"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-01",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-02",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-03",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-04",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-05",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-06",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-07",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-08",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-09",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-10",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-11",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CHR75-12",
+      "kind": "lore",
+      "parent": "LORE-09",
+      "dependencies": [
+        "LORE-01",
+        "CHR-01",
+        "REF-06"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT4.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-01",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-02",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-03",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-04",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-05",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-06",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-07",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-08",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-09",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-10",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-11",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "FAC76-12",
+      "kind": "lore",
+      "parent": "LORE-10",
+      "dependencies": [
+        "LORE-01",
+        "FAC-01",
+        "REF-01"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-01",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-02",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-03",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-04",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-05",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-06",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-07",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-08",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-09",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-10",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-11",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "AV77-12",
+      "kind": "lore",
+      "parent": "LORE-11",
+      "dependencies": [
+        "LORE-01",
+        "ANI-01",
+        "AVX-01",
+        "UI-01"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V92_PROMPTS_LORE_LOT5.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-01",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-02",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-03",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-04",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-05",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-06",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-07",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-08",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-09",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-10",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-11",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "MED80-12",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "MED80-01",
+        "MED80-02",
+        "MED80-03",
+        "MED80-04",
+        "MED80-05",
+        "MED80-06",
+        "MED80-07",
+        "MED80-08",
+        "MED80-09",
+        "MED80-10",
+        "MED80-11"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V93_PROMPTS_RECHERCHE.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-01",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-02",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-03",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-04",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-05",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-06",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-07",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-08",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-09",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-10",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-11",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01",
+        "2D82-02",
+        "2D82-03",
+        "2D82-04",
+        "2D82-05",
+        "2D82-06",
+        "2D82-07",
+        "2D82-08",
+        "2D82-09",
+        "2D82-10"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "2D82-12",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "2D82-01",
+        "2D82-11"
+      ],
+      "wave": 7,
+      "prompt": "SPEE_USCM_V94_CONTRATS_2D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-01",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-02",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-03",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-04",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-05",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-06",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-07",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-08",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-09",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-10",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-11",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "3D83-12",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "3D83-01",
+        "3D83-02",
+        "3D83-03",
+        "3D83-04",
+        "3D83-05",
+        "3D83-06",
+        "3D83-07",
+        "3D83-08",
+        "3D83-09",
+        "3D83-10",
+        "3D83-11"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V95_CONTRATS_3D.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-01",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-02",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-03",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-04",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-05",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-06",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-07",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-08",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-09",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-10",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-11",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "GP84-12",
+      "kind": "extension",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "GP84-01",
+        "GP84-02",
+        "GP84-03",
+        "GP84-04",
+        "GP84-05",
+        "GP84-06",
+        "GP84-07",
+        "GP84-08",
+        "GP84-09",
+        "GP84-10",
+        "GP84-11"
+      ],
+      "wave": 6,
+      "prompt": "SPEE_USCM_V96_CONTRATS_GAMEPLAY.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-01",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-02",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-03",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-04",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-05",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-06",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-07",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-08",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-09",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-10",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-11",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01"
+      ],
+      "wave": 4,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    },
+    {
+      "id": "CERT85-12",
+      "kind": "qa",
+      "parent": null,
+      "dependencies": [
+        "LORE-01",
+        "CERT85-01",
+        "CERT85-02",
+        "CERT85-03",
+        "CERT85-04",
+        "CERT85-05",
+        "CERT85-06",
+        "CERT85-07",
+        "CERT85-08",
+        "CERT85-09",
+        "CERT85-10",
+        "CERT85-11"
+      ],
+      "wave": 5,
+      "prompt": "SPEE_USCM_V97_CONTRATS_CERTIFICATION.md",
+      "status": "UNASSESSED",
+      "owner": null,
+      "evidence": [],
+      "resultSha": null,
+      "blockers": []
+    }
+  ]
+}

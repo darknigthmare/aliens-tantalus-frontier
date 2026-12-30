@@ -45,7 +45,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - run: npm run check
       - run: npm run test:project-recovery
       - run: npm run test:fiorina

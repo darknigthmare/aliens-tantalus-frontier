@@ -32,7 +32,7 @@ const tiles = snapshot => new Map(snapshot.tiles.map(tile => [tile.position, til
 const appearance = () => page.locator('#player-appearance-v126');
 async function view(name) { await page.locator(`[data-view="${name}"]`).click(); await page.locator(`[data-panel="${name}"].active`).waitFor(); }
 async function bootSettings() {
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
 }
 async function switchOwner(owner) { await appearance().locator(`.appearance-owners-v126 [data-appearance-owner-v126="${owner}"]`).click(); }
 async function wardrobe(action, owner, slot) {

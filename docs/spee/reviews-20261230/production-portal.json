@@ -1,0 +1,8 @@
+{
+  "fixture": "Fresh browser context; no routes or engines mocked. Native production menu links and title return.",
+  "uscmTitle": "USCM : The Perpetual Conquest",
+  "twoDReady": true,
+  "separateProgressSentinel": true,
+  "url": "http://127.0.0.1:3002/tantalus/#lang=fr",
+  "errors": []
+}

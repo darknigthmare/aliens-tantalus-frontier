@@ -512,6 +512,26 @@ test('release runner includes the complete Earth suite once and keeps other glob
     'modules/unreviewed/tests/*.test.mjs', directory + '*.test.mjs;echo'])
     assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test ' + file }));
 });
+test('release runner expands SPEE once, includes only the two reviewed cargo render tests and rejects neighbouring globs', async () => {
+  const directory = 'scripts/';
+  const expected = (await readdir(new URL('../' + directory, import.meta.url)))
+    .filter(name => /^verify-spee-[a-z0-9-]+\.mjs$/.test(name)).map(name => directory + name);
+  const rendered = ['tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs'];
+  assert.ok(expected.includes('scripts/verify-spee-dropship-cargo.mjs'));
+  assert.ok(expected.includes('scripts/verify-spee-cargo-field.mjs'));
+  const actual = collectReleaseTestsV143({
+    'test:spee': 'node --test scripts/verify-spee-*.mjs',
+    'test:cargo': 'node --test scripts/verify-spee-dropship-cargo.mjs ' + rendered.join(' '),
+    'test:spee-alias': 'node --test scripts/verify-spee-*.mjs'
+  });
+  assert.deepEqual(actual, [...expected, ...rendered].sort());
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const complete = collectReleaseTestsV143(pkg.scripts);
+  for (const path of [...expected, ...rendered]) assert.equal(complete.filter(file => file === path).length, 1, path);
+  for (const file of ['scripts/verify-*.mjs','scripts/verify-spee-*.mjs;echo',
+    'tools/spee-preview/*.mjs','tools/spee-preview/verify-cargo-mode-other.mjs','tools/spee-preview/../verify-cargo-mode.mjs'])
+    assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test ' + file }));
+});
 test('release and save format are distinct; package and runtime agree', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.version, APP_RELEASE_V143.version); assert.equal(RELEASE.releaseVersion, pkg.version);

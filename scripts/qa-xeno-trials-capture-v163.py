@@ -86,7 +86,7 @@ def observed(page):
     return page.evaluate(READ)
 
 def setup(page, base, raw, name, player_id, opponent_id, roster):
-    page.goto(base, wait_until='domcontentloaded')
+    page.goto(base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     page.locator('#title-start').click(timeout=45000)
     page.locator('#title-options').click()
     page.locator('#save-import').set_input_files({'name': name + '.json', 'mimeType': 'application/json', 'buffer': raw})

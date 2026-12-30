@@ -103,7 +103,7 @@ async function freshContext(options) {
   return context;
 }
 async function importHubProfile(save, name) {
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
   await page.locator('#title-options').click();
   await page.locator('#save-import').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(save)) });
   await page.getByText('Sauvegarde importée et migrée.', { exact: true }).last().waitFor();

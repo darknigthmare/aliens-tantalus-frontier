@@ -1,0 +1,2 @@
+# V55 — Scénario vertical logique
+Raccord V50/V54/V41/V53 : transit, déploiement, inspection abstraite, contact fictif, munitions, extraction, récompense et reprise. Contact utilise vitals génériques comme fixture, pas anatomie xéno certifiée. Aucun combat spatial 3D, IA adverse, preuve géométrique, UI, retour au croiseur, protection anti-rejeu durable ou validation exhaustive sauvegarde. Quatre tests écrits, CI à vérifier. Aucun merge/deploy.

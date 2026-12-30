@@ -1,0 +1,2 @@
+# V39 — IA xénomorphe
+Automate patrouille/investigation/recherche/poursuite/engagement, mémoire sensorielle 12 s provisoire, graphe multisurface sol/mur/plafond/conduit, tension bornée. Castes identifiées sans comportements distincts certifiés. Pas de capteurs géométriques, locomotion, embuscades effectives, combat, directeur de rencontres, intégration renderer ou simulation hors écran. Paramètres originaux provisoires; tests écrits non exécutés. Aucun merge/deploy.

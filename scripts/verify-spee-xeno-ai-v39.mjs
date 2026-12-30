@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createCreature,stepCreature,surfaceRoute,tensionStep} from '../src/spee/core/xeno-ai.mjs';
+test('visible target and memory',()=>{let s=stepCreature(createCreature('x'),1,{visibleTarget:[1,2,3]});assert.equal(s.mode,'pursue');s=stepCreature(s,1);assert.equal(s.mode,'investigate');for(let i=0;i<12;i++)s=stepCreature(s,1);assert.equal(s.memory,null);});
+test('sound and search',()=>{const s=stepCreature(createCreature('x'),1,{audibleTarget:[1,0,0]});assert.equal(stepCreature(s,1,{atMemory:true}).mode,'search');});
+test('multisurface graph and blocked vent',()=>{const n=[{id:'a',surface:'floor'},{id:'b',surface:'wall'},{id:'c',surface:'vent'}],e=[{a:'a',b:'b'},{a:'b',b:'c'}];assert.deepEqual(surfaceRoute(n,e,'a','c'),['a','b','c']);assert.equal(surfaceRoute(n,e,'a','c',['floor']),null);assert.equal(surfaceRoute(n,[e[0],{...e[1],open:false}],'a','c'),null);});
+test('tension bounded',()=>{assert.equal(tensionStep(.99,1,{encounter:true}),1);assert.equal(tensionStep(.01,1,{safe:true}),0);});

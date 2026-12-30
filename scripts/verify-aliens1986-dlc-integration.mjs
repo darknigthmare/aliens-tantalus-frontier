@@ -77,11 +77,14 @@ import {
   reviewedXenoTrialsTantalusJoinV206, verifyXenoAliens1986V206, xenoTrialsTantalusJoinRuntimeSourcesV206,
 } from './audit-xeno-production-assets-v206.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
+import { reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 import { publicReleasePathAdmissionV123, verifyPublicSourceTreeV123, PUBLIC_RUNTIME_MODULE_PATHS_V123 } from './public-release-admissions-v123.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourceBytes = path => readFileSync(join(root, path));
+// Historical witness only; current distribution and launcher checks keep raw sources.
+const historicalSourceBytes = path => reviewedCurrentPostPasse12Bytes20270102(path, sourceBytes(path));
 const encoded = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const member = 'source.txt';
 const original = Buffer.from('Preserved historical source.\r\n');
@@ -126,7 +129,7 @@ test('the two historical audit terminals agree on the exact integration changes,
       assert.ok(Object.isFrozen(receipt));
       assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
       assert.equal(AVP_ALIENS_INCOMING_SOURCES_20261125[path], receipt.currentSha256, path);
-      assert.equal(hash(sourceBytes(path)), reviewedAliensIncomingDigest20261125(path, receipt.currentSha256), path);
+      assert.equal(hash(historicalSourceBytes(path)), reviewedAliensIncomingDigest20261125(path, receipt.currentSha256), path);
       assert.notEqual(receipt.currentSha256, receipt.previousSha256, path);
     }
   }
@@ -172,20 +175,20 @@ test('the exact integration continuation rejects invented predecessors and reach
 
 test('both audit terminals reject a further changed byte in every integration successor', () => {
   for (const verify of [verifyTantalusAliens1986V188, verifyXenoAliens1986V206]) {
-    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330', successors: 16,
+    assert.deepEqual(verify(historicalSourceBytes), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330', successors: 16,
       historicalResultsTransferred: false });
     for (const path of Object.keys(TANTALUS_PRIORITIES_ALIENS1986_JOIN_V188.successors)) {
-      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;
-      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),
+      const changed = Buffer.from(historicalSourceBytes(path)); changed[changed.length - 1] ^= 1;
+      assert.throws(() => verify(candidate => candidate === path ? changed : historicalSourceBytes(candidate)),
         error => error.message.includes('Unreviewed Aliens 1986 integration bytes: ' + path));
     }
   }
   for (const verify of [verifyTantalusFiorinaV188, verifyXenoFiorinaV206]) {
-    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330',
+    assert.deepEqual(verify(historicalSourceBytes), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330',
       sourceCommit: '38a4a2272ec48a9cd5011f8a0055caaca6ab0774', successors: 5, historicalResultsTransferred: false });
     for (const path of Object.keys(TANTALUS_PRIORITIES_FIORINA_JOIN_V188.successors)) {
-      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;
-      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),
+      const changed = Buffer.from(historicalSourceBytes(path)); changed[changed.length - 1] ^= 1;
+      assert.throws(() => verify(candidate => candidate === path ? changed : historicalSourceBytes(candidate)),
         error => error.message.includes('Unreviewed inherited Fiorina bytes: ' + path));
     }
   }

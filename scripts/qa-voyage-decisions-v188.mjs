@@ -38,7 +38,7 @@ async function context({ phone = false } = {}) {
 const shot = async (page, name) => { const file = join(out, `${name}.png`); await page.screenshot({ path: file }); report.shots.push(file); };
 async function openGame(page, storage) {
   await page.addInitScript(entries => { if (!sessionStorage.getItem('qa-seeded')) { localStorage.clear(); for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value); sessionStorage.setItem('qa-seeded', '1'); } }, storage);
-  await page.goto(`${baseUrl}/`); await page.waitForTimeout(3200);
+  await page.goto(new URL('/tantalus/', baseUrl).href); await page.waitForTimeout(3200);
   await page.click('#title-start'); await page.waitForTimeout(500);
   if (await page.locator('#title-continue').isVisible().catch(() => false)) await page.click('#title-continue');
   await page.waitForTimeout(1500);

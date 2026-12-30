@@ -9,8 +9,11 @@ import {
   OBSCURA_VERIFIER_SUCCESSOR_20261115,
   reviewedNativeQaResourcesDigestV187, reviewedObscuraDigest20261115,
 } from './audit-native-qa-resources-v187.mjs';
+import { reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+// Historical source witness: remove only reviewed launcher edits before
+// comparing the unchanged published receipts. Current launcher tests read raw files.
+const read = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('Fleuve admits five exact host successors without rewriting the Obscura receipt', () => {
@@ -24,7 +27,7 @@ test('Fleuve admits five exact host successors without rewriting the Obscura rec
     previousSha256: '328c764b2bf467d0bc21ae86abf415a7722bd0a88cba486eb2167c22fa8f0b84',
     currentSha256: 'a303c2a1d1ee26fb5fb0e9312efac2f6a093dc50d8c1c88a40ca99fefcd3f8e3',
   });
-  assert.deepEqual(verifyRiverOfPainSuccession20261125(), {
+  assert.deepEqual(verifyRiverOfPainSuccession20261125(read), {
     successors: 5, recoveredDlcVersion: '0.9.0-candidate.1', historicalEvidenceTransferred: false,
   });
 });

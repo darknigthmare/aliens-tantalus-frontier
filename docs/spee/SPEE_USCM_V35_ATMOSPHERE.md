@@ -1,0 +1,2 @@
+# V35 — Atmosphère intérieure
+Gaz parfait isotherme simplifié O2/inert, pression partielle, transferts simultanés bornés, portes fermées, brèche vers vide, indicateurs exposition et protection EVA. Seuils gameplay provisoires non médicaux. Pas de CFD, température dynamique, flux compressible réaliste, consommation oxygène combinaison, sas séquencé, ventilation active, incendie ou raccord compartiments/renderer. Conductance abstraite; grands pas peuvent osciller. Tests écrits non exécutés. Aucun merge/deploy.

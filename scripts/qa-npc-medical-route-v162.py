@@ -323,7 +323,7 @@ with sync_playwright() as pw:
             page.on('response', lambda response: report['httpErrors'].append({'url': response.url, 'status': response.status}) if response.status >= 400 else None)
             page.on('dialog', lambda dialog: dialog.accept())
             phase(prefix + ': native05h30 import')
-            page.goto(args.base, wait_until='domcontentloaded')
+            page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
             page.locator('#title-start').click(timeout=45000)
             page.locator('#title-options').click()
             page.locator('#save-import').set_input_files({'name': prefix + '.json', 'mimeType': 'application/json', 'buffer': fixture(config)})

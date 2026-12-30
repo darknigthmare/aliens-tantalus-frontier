@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Byte-anchored V159 -> V160 continuation. Historical documents and pins stay immutable. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -12,7 +13,7 @@ export const AUDIT_PREDECESSOR_DOCUMENTS_V160 = Object.freeze({
 });
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const keys = value => Object.keys(value).sort();
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 

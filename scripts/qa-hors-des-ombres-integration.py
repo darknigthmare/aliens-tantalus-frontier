@@ -23,7 +23,7 @@ import tempfile
 import threading
 import time
 import traceback
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVE_KEY = "atf:mire:out-of-shadows:v1"
@@ -124,8 +124,22 @@ def main():
                 "player": {k: state["player"].get(k) for k in ["x", "y", "hp", "fuel", "kits", "decoys"]},
                 "completed": state["completed"], "gear": state.get("gear")}
 
+    def dlc_page():
+        # The native title has used this same-origin voice frame since d704306.
+        # The later browser-restart scenario still opens the standalone DLC.
+        if urlparse(page.url).path == "/dlc/expedition-voice/":
+            assert parse_qs(urlparse(page.url).query).get("x") == ["hors-des-ombres"], page.url
+            element = page.locator("iframe#expedition-voice-frame")
+            element.wait_for(state="visible")
+            game = element.element_handle().content_frame()
+            assert game is not None, "Native expedition frame absent"
+            game.wait_for_url("**/dlc/alien-hors-des-ombres/index.html")
+            return game
+        assert urlparse(page.url).path in ("/dlc/alien-hors-des-ombres/", "/dlc/alien-hors-des-ombres/index.html"), page.url
+        return page
+
     def close_dialog():
-        dialog = page.locator(".oth-dialog")
+        dialog = dlc_page().locator(".oth-dialog")
         if dialog.get_attribute("open") is not None:
             button = dialog.locator("[data-close]")
             if button.count():
@@ -135,34 +149,47 @@ def main():
 
     def save_through_ui():
         close_dialog()
-        page.locator('.oth-head [data-panel="pause"]').click()
-        page.locator('.oth-dialog [data-action="save"]').click()
+        dlc_page().locator('.oth-head [data-panel="pause"]').click()
+        dlc_page().locator('.oth-dialog [data-action="save"]').click()
         return saved_state()
 
     def enter_dlc():
-        page.locator('.oth-title [data-action="continue"]').click()
-        page.wait_for_function("() => document.querySelector('.oth-title')?.hidden === true")
+        dlc_page().locator('.oth-title [data-action="continue"]').click()
+        dlc_page().wait_for_function("() => document.querySelector('.oth-title')?.hidden === true")
         page.wait_for_timeout(300)
-        skip = page.locator('.oth-dialog [data-action="sequence-skip"]')
+        skip = dlc_page().locator('.oth-dialog [data-action="sequence-skip"]')
         if skip.count() and skip.is_visible():
             skip.click()
         close_dialog()
-        page.locator(".oth-canvas").click()
-        return {"room_label": page.locator("#oth-roomcode").inner_text()}
+        dlc_page().locator(".oth-canvas").click()
+        return {"room_label": dlc_page().locator("#oth-roomcode").inner_text()}
 
     def open_host_menu():
-        page.wait_for_function("() => [document.querySelector('#title-start'), document.querySelector('#title-hors-des-ombres')].some(el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')", timeout=60000)
+        page.wait_for_function("() => ['#title-start', '#title-dlc', '#title-hors-des-ombres'].some(sel => { const el=document.querySelector(sel); return el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; })", timeout=60000)
         start = page.locator("#title-start")
         if start.is_visible():
             start.click()
+        if not page.locator("#title-dlc-menu").is_visible():
+            page.locator("#title-dlc").click()
+        page.locator("#title-dlc-menu").wait_for(state="visible")
         page.locator("#title-hors-des-ombres").wait_for(state="visible", timeout=60000)
 
     def assert_title():
-        page.locator(".oth-title").wait_for(state="visible")
-        text = page.locator(".oth-title h1").inner_text()
+        dlc_page().locator(".oth-title").wait_for(state="visible")
+        text = dlc_page().locator(".oth-title h1").inner_text()
         assert "HORS" in text and "OMBRES" in text, text
-        assert "V0.10" in page.locator(".version-mark").inner_text()
-        return {"title": page.title(), "url": page.url}
+        game = dlc_page()
+        source = page.request.get(urljoin(game.url, "/src/oth-v1/oth-ui.js"))
+        assert source.status == 200
+        assert "V0.10 · LE MARION, PIÈCE PAR PIÈCE" in source.text(), "Unexpected installed DLC edition"
+        mark = game.locator(".version-mark")
+        if game is not page:
+            # V188's published French presentation removes the edition prefix.
+            game.wait_for_function("() => document.querySelector('.version-mark')?.textContent.trim() === 'LE MARION, PIÈCE PAR PIÈCE'")
+            assert mark.inner_text() == "LE MARION, PIÈCE PAR PIÈCE"
+        else:
+            assert mark.inner_text() == "V0.10 · LE MARION, PIÈCE PAR PIÈCE"
+        return {"title": game.title(), "url": page.url, "game_url": game.url}
 
     try:
         from playwright.sync_api import sync_playwright
@@ -171,6 +198,8 @@ def main():
             base_url = args.base_url.rstrip("/") + "/"
         else:
             class QuietHandler(SimpleHTTPRequestHandler):
+                def translate_path(self, path):
+                    return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") and not (Path(self.directory) / "tantalus/index.html").is_file() else path)
                 def log_message(self, *_):
                     pass
             server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
@@ -192,7 +221,7 @@ def main():
             page.set_default_timeout(30000)
 
             def host_title():
-                response = page.goto(base_url, wait_until="domcontentloaded")
+                response = page.goto(urljoin(base_url, "/tantalus/"), wait_until="domcontentloaded")
                 assert response and response.status == 200
                 open_host_menu()
                 button = page.locator("#title-hors-des-ombres")
@@ -204,7 +233,7 @@ def main():
 
             def launch_from_title():
                 page.locator("#title-hors-des-ombres").click()
-                page.wait_for_url("**/dlc/alien-hors-des-ombres/**", timeout=30000)
+                page.wait_for_url("**/dlc/expedition-voice/?x=hors-des-ombres", timeout=30000)
                 result = assert_title()
                 shot("02-dlc-title")
                 return result
@@ -216,7 +245,7 @@ def main():
             close_dialog()
 
             def movement():
-                page.locator(".oth-canvas").click()
+                dlc_page().locator(".oth-canvas").click()
                 page.keyboard.down("ArrowRight")
                 try:
                     page.wait_for_timeout(700)
@@ -233,21 +262,21 @@ def main():
 
             def map_check():
                 close_dialog()
-                page.locator('.oth-head [data-panel="map"]').click()
-                assert page.locator("#oth-dialog-title").inner_text() == "Plan du site"
-                assert page.locator(".local-plan svg").count() == 1
+                dlc_page().locator('.oth-head [data-panel="map"]').click()
+                assert dlc_page().locator("#oth-dialog-title").inner_text() == "Plan du site"
+                assert dlc_page().locator(".local-plan svg").count() == 1
                 shot("04-map")
                 close_dialog()
                 return {"local_map": True}
             check("Map opens from live campaign", map_check)
 
             def codex_check():
-                page.locator('.oth-head [data-panel="codex"]').click()
-                assert page.locator("#oth-dialog-title").inner_text() == "Carnet du Marion"
-                count = page.locator(".oth-codex-card").count()
+                dlc_page().locator('.oth-head [data-panel="codex"]').click()
+                assert dlc_page().locator("#oth-dialog-title").inner_text() == "Carnet du Marion"
+                count = dlc_page().locator(".oth-codex-card").count()
                 assert count > 0
-                page.locator("#oth-search").fill("Marion")
-                filtered = page.locator(".oth-codex-card").count()
+                dlc_page().locator("#oth-search").fill("Marion")
+                filtered = dlc_page().locator(".oth-codex-card").count()
                 assert filtered > 0
                 shot("05-codex")
                 close_dialog()
@@ -293,7 +322,7 @@ def main():
                 close_dialog()
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.wait_for_timeout(250)
-                right = page.locator('.oth-touch [data-touch="d"]')
+                right = dlc_page().locator('.oth-touch [data-touch="d"]')
                 assert right.is_visible()
                 rect = right.bounding_box()
                 assert rect and rect["width"] > 20 and rect["height"] > 20
@@ -309,10 +338,10 @@ def main():
                 after_touch = save_through_ui()
                 assert after_touch["player"]["x"] > before_touch["player"]["x"] + 5
                 close_dialog()
-                width = page.evaluate("() => ({viewport:innerWidth, document:document.documentElement.scrollWidth})")
+                width = dlc_page().evaluate("() => ({viewport:innerWidth, document:document.documentElement.scrollWidth})")
                 assert width["document"] <= width["viewport"] + 2, width
-                page.locator('.oth-head [data-panel="map"]').click()
-                assert page.locator("#oth-dialog-title").inner_text() == "Plan du site"
+                dlc_page().locator('.oth-head [data-panel="map"]').click()
+                assert dlc_page().locator("#oth-dialog-title").inner_text() == "Plan du site"
                 shot("07-mobile-map")
                 close_dialog()
                 return {"viewport": width, "control_input": "real pointer hold on touch control", "before_x": before_touch["player"]["x"], "after_x": after_touch["player"]["x"]}
@@ -321,9 +350,10 @@ def main():
             def return_to_host():
                 page.set_viewport_size({"width": 1280, "height": 820})
                 close_dialog()
-                page.locator('.oth-head [data-panel="pause"]').click()
-                page.locator('.oth-dialog [data-action="exit"]').click()
+                dlc_page().locator('.oth-head [data-panel="pause"]').click()
+                dlc_page().locator('.oth-dialog [data-action="exit"]').click()
                 page.wait_for_url(lambda url: "/dlc/" not in str(url), timeout=30000)
+                page.locator("#launch-tantalus").click()
                 open_host_menu()
                 button = page.locator("#title-hors-des-ombres")
                 button.wait_for(state="visible", timeout=60000)

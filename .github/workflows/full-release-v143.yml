@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: '22'
       - name: Install locked dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - name: Prepare release evidence and checkout identity
         shell: bash
         run: |
@@ -41,7 +43,7 @@ jobs:
           cp dist/build-info.json "$RUNNER_TEMP/atf-release-qa/"
       - name: Browser tooling outside the release
         run: |
-          python -m pip install playwright==1.57.0
+          python -m pip install playwright==1.57.0 Pillow==11.3.0
           python -m playwright install --with-deps chromium
           npm install --prefix "$RUNNER_TEMP/atf-browser" --no-save --ignore-scripts playwright@1.57.0
       - name: Complete Node suite and native journeys in parallel

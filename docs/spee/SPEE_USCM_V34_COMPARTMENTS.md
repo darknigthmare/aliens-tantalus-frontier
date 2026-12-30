@@ -1,0 +1,2 @@
+# V34 — Compartiments
+Graphe logique de deux salles, accessibilité via portes, circuits indépendants, éclairage normal/secours/noir, interpolation de porte, commandes terminal conditionnées par alimentation. Pas de clipping géométrique des portails, intégration renderer/collisions, animation visuelle, pression, autorisations ou distance terminal. Les portes ouvertes du graphe ne doivent pas être utilisées pour exclure la simulation. Tests écrits non exécutés. Aucun merge/deploy.

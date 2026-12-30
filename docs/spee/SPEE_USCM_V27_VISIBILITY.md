@@ -1,0 +1,2 @@
+# V27 — Visibilité
+Implémentation originale inspirée de Visibility.ts du SPEE Yautja : test sphère/frustum six plans, horizon sphérique très conservateur (ne rejette que les objets entièrement derrière le corps), bandes LOD hystérésis 12 %, erreur projetée en pixels. Aucun couplage simulation. Pas de matrice caméra, GPU, occlusion par bâtiments, HLOD, backface culling ni sélection de tuiles intégrée. Tests écrits, non exécutés à ce stade. Commande node --test scripts/verify-spee-visibility-v27.mjs. Aucun merge/deploy.

@@ -203,7 +203,7 @@ async function main() {
   page = await (await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block' })).newPage(); page.setDefaultTimeout(30000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(process.env.ATF_BASE_URL || 'http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', process.env.ATF_BASE_URL || 'http://127.0.0.1:4173').href, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').click(); await page.locator('#title-options').click();
   for (const testCase of cases) {
     const parent = await importParent(testCase); await passDoor(testCase, 'enter');

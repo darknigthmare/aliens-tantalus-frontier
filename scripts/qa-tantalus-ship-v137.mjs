@@ -252,7 +252,7 @@ async function main() {
   page = await context.newPage(); page.setDefaultTimeout(30000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', base).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
   if (scope === 'all' || scope === 'rooms') await roomsJourney();
   if (scope === 'all' || scope === 'maintenance') await maintenanceJourney();
   assert.ok(report.routes.length > 0, 'Unknown QA scope.');

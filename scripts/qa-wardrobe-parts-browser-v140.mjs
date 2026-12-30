@@ -92,7 +92,7 @@ async function main() {
   page = await context.newPage(); page.setDefaultTimeout(25000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
   const fixture = createDefaultSave(); fixture.needsPlayerCreationV84 = false; fixture.scene = 'command'; fixture.settings.coop = true;
   await page.locator('#save-import').setInputFiles({ name: 'wardrobe-v140-idle-profile.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture)) });
   await page.getByText('Sauvegarde importée et migrée.', { exact: true }).waitFor(); await view('armory');

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createDeckNetwork,reachable,setPortal,setCircuit,roomLighting,advanceDoor,terminalCommand} from '../src/spee/core/compartments.mjs';
+test('closed and open portal connectivity',()=>{const s=createDeckNetwork();assert.deepEqual(reachable(s,'aft'),['aft']);assert.deepEqual(reachable(setPortal(s,'door',true),'aft'),['aft','fore']);});
+test('power and emergency lighting',()=>{const s=setCircuit(createDeckNetwork(),'a',false);assert.equal(roomLighting(s,'aft'),'emergency');assert.equal(roomLighting(s,'fore'),'normal');});
+test('door motion bounded',()=>{assert.equal(advanceDoor(0,1,.25),.25);assert.equal(advanceDoor(.9,1,1),1);});
+test('terminal power and immutable commands',()=>{const s=createDeckNetwork();const t=terminalCommand(s,{room:'aft',action:'circuit',target:'b',on:false});assert.equal(roomLighting(t,'fore'),'emergency');assert.equal(roomLighting(s,'fore'),'normal');assert.throws(()=>terminalCommand(t,{room:'fore',action:'portal',target:'door',on:true}));});

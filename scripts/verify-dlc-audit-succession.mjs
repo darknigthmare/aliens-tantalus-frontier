@@ -46,7 +46,7 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   reviewedFiorinaSpriteHostDigest20261125 as advanceSpritesPasse12,
   reviewedAliensIncomingDigest20261125 as advanceAliensLatest,
   reviewedAvpHostDigest20261125 as advanceLatest, avpHostRuntimeSources20261125 as runtimeViewLatest,
-  verifyAvpHostSources20261125 as verifyLatest,
+  verifyAvpHostSources20261125 as verifyPublishedHostSources20261125,
   TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
   TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
   AVP_RELIEF_RECONCILIATION_BASELINE_20261130 as reliefBaseline,
@@ -56,31 +56,31 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   BIBLES_CONTINUATION_PASS7_BASELINE_20261203 as biblesPass7Baseline,
   BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203 as biblesPass7Successors,
   reviewedBiblesContinuationPass7Digest20261203 as advanceBiblesPass7,
-  verifyBiblesContinuationPass7_20261203 as verifyBiblesPass7,
+  verifyBiblesContinuationPass7_20261203 as publishedVerifyBiblesPass7,
   BIBLES_CONTINUATION_PASS6_BASELINE_20261203 as biblesPass6Baseline,
   BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203 as biblesPass6Successors,
   reviewedBiblesContinuationPass6Digest20261203 as advanceBiblesPass6,
-  verifyBiblesContinuationPass6_20261203 as verifyBiblesPass6,
+  verifyBiblesContinuationPass6_20261203 as publishedVerifyBiblesPass6,
   BIBLES_CONTINUATION_PASS5_BASELINE_20261203 as biblesPass5Baseline,
   BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 as biblesPass5Successors,
   reviewedBiblesContinuationPass5Digest20261203 as advanceBiblesPass5,
-  verifyBiblesContinuationPass5_20261203 as verifyBiblesPass5,
+  verifyBiblesContinuationPass5_20261203 as publishedVerifyBiblesPass5,
   BIBLES_CONTINUATION_PASS4_BASELINE_20261203 as biblesPass4Baseline,
   BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 as biblesPass4Successors,
   reviewedBiblesContinuationPass4Digest20261203 as advanceBiblesPass4,
-  verifyBiblesContinuationPass4_20261203 as verifyBiblesPass4,
+  verifyBiblesContinuationPass4_20261203 as publishedVerifyBiblesPass4,
   BIBLES_CONTINUATION_PASS3_BASELINE_20261202 as biblesPass3Baseline,
   BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 as biblesPass3Successors,
   reviewedBiblesContinuationPass3Digest20261202 as advanceBiblesPass3,
-  verifyBiblesContinuationPass3_20261202 as verifyBiblesPass3,
+  verifyBiblesContinuationPass3_20261202 as publishedVerifyBiblesPass3,
   BIBLES_CONTINUATION_PASS2_BASELINE_20261202 as biblesPass2Baseline,
   BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202 as biblesPass2Successors,
   reviewedBiblesContinuationPass2Digest20261202 as advanceBiblesPass2,
-  verifyBiblesContinuationPass2_20261202 as verifyBiblesPass2,
+  verifyBiblesContinuationPass2_20261202 as publishedVerifyBiblesPass2,
   BIBLES_CONTINUATION_BASELINE_20261202 as biblesBaseline,
   BIBLES_CONTINUATION_SUCCESSORS_20261202 as biblesSuccessors,
   reviewedBiblesContinuationDigest20261202 as advanceBibles,
-  verifyBiblesContinuation20261202 as verifyBibles,
+  verifyBiblesContinuation20261202 as publishedVerifyBibles,
   reviewedMainSharedSkillGuidance20261130 as advanceSharedGuide,
   reviewedAfterTantalusPasse12_20261205 as advanceAfterPasse12, reviewedPostPasse12Tail20261205,
   reviewedTantalusPasse12Digest20261128 as advanceOnlyLatest } from './audit-dlc-avp-2004-20261125.mjs';
@@ -91,10 +91,18 @@ import { XENO_TRIALS_TANTALUS_JOIN_V206 as xenoJoin,
   reviewedXenoTrialsTantalusJoinV206 as reviewedXenoTrialsTantalusJoinPasse12,
   verifyXenoTrialsTantalusJoinV206 as verifyXenoTrialsTantalusJoinPasse12 } from './audit-xeno-production-assets-v206.mjs';
 
-// readHead: the real working-tree bytes. readLive: the same bytes with the exact
-// post-passe-12 tail links stripped (joins return the canonical branch end), so
-// the per-branch tests keep reading their own endpoint; unknown bytes fail closed.
-const readHead = path => readFileSync(new URL('../' + path, import.meta.url));
+// Historical fixture head: reviewed launcher integration edits are inverted
+// exactly before the older per-branch readers run. Unknown bytes still fail
+// closed. Production launcher/build tests keep reading the real source files.
+const readHead = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
+const verifyLatest = (reader=readHead) => verifyPublishedHostSources20261125(reader);
+const verifyBibles = (reader=readHead) => publishedVerifyBibles(reader);
+const verifyBiblesPass2 = (reader=readHead) => publishedVerifyBiblesPass2(reader);
+const verifyBiblesPass3 = (reader=readHead) => publishedVerifyBiblesPass3(reader);
+const verifyBiblesPass4 = (reader=readHead) => publishedVerifyBiblesPass4(reader);
+const verifyBiblesPass5 = (reader=readHead) => publishedVerifyBiblesPass5(reader);
+const verifyBiblesPass6 = (reader=readHead) => publishedVerifyBiblesPass6(reader);
+const verifyBiblesPass7 = (reader=readHead) => publishedVerifyBiblesPass7(reader);
 const readLive = path => stripPostPasse12Links20261205(path, readHead(path));
 // Every post-passe-12 branch now ends in the shared tail: a branch endpoint
 // continues to the reviewed joined bytes (unchanged when the tail lists nothing).
@@ -1272,7 +1280,8 @@ const beforeGuide = (path, digest) => {
     ? sharedGuideSuccessors[path].previousSha256 : previous;
 };
 import { stripPostPasse12Links20261205, beforePostPasse12Links20261205, advancePostPasse12After20261205,
-  postPasse12Paths20261205, readBeforePostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
+  postPasse12Paths20261205, readBeforePostPasse12Links20261205,
+  reviewedCurrentPostPasse12Bytes20270102, reviewedCurrentPostPasse12ProfileBytes20270102 } from './post-passe12-recovery-20261205.mjs';
 
 // BEGIN POST-PASSE-12 IMPORT BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205
 import { BIBLES_TANTALUS_JOIN_BASELINE_20261205, BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205, reviewedBiblesTantalusJoin20261205 } from './audit-dlc-avp-2004-20261125.mjs';
@@ -1693,6 +1702,80 @@ test('AVP published receipts remain immutable while the exact Fiorina join verif
     aliensMergedSuccessors: Object.keys(aliensMerge).length, aliensIncomingSuccessors: Object.keys(aliasesFromAliens).length,
     spriteSuccessors: expectedSpritePaths.length, spriteV116Successors: expectedSpriteV116Paths.length,
     covenantV012Successors: expectedCovenantV012Paths.length, historicalEvidenceTransferred: false });
+});
+
+test('reviewed launcher host fixtures retain exact historical bytes and reject altered current files', () => {
+  const paths = [
+    "scripts/build-asset-filter.mjs",
+    "package.json",
+    "scripts/verify-public-release-v86.mjs",
+    "scripts/build.mjs",
+    "index.html",
+    "sw.js",
+    "scripts/build-dev-tools-v188.mjs",
+    "scripts/verify-aliens1986-dlc-integration.mjs",
+    "scripts/verify-aliens1986-main-succession-v116.mjs",
+    "scripts/verify-audit-v143.mjs",
+    "scripts/dev.mjs",
+    "scripts/qa-title-compositions-v163.py",
+    "scripts/build-release-v143.mjs",
+    ".github/workflows/fiorina-native-v114.yml",
+    "scripts/qa-fiorina-native-v114.mjs",
+    ".github/workflows/alien-earth-dlc.yml",
+    "scripts/qa-alien-earth-integration-v12.py",
+    "scripts/qa-covenant-v011.py",
+    ".github/workflows/covenant-v011.yml",
+    "scripts/qa-player-allies-contacts-v165.py",
+    "scripts/qa-reload-branches-v163.py",
+    "scripts/qa-trials-continuity-v163.py",
+    "scripts/qa-xeno-trials-capture-v163.py",
+    "scripts/qa-bioforge-lab-v188.mjs",
+    ".github/workflows/full-release-v143.yml",
+    ".github/workflows/non-forge-regression-v163.yml",
+    "scripts/qa-xeno-trials-v145.py",
+    "scripts/qa-dlc-avp-2004.mjs",
+    "scripts/qa-player-browser-v124.mjs",
+    "scripts/qa-audio-native-v162.py",
+    "scripts/qa-black-cocoon-browser-v158.mjs",
+    "scripts/qa-campaign-convoy-history-v162.py",
+    "scripts/qa-campaign-convoy-v161.py",
+    "scripts/qa-campaign-lethe-v163.py",
+    "scripts/qa-campaign-story-v160.py",
+    "scripts/qa-forge-npcs-v158.py",
+    "scripts/qa-harpoon-native-v162.py",
+    "scripts/qa-hub-lift-transit-v163.py",
+    "scripts/qa-hub-navigation-v133.mjs",
+    "scripts/verify-release-artifact-v143.mjs",
+    "scripts/verify-river-of-pain-succession.mjs",
+  ];
+  for(const path of paths){
+    const raw=readFileSync(new URL('../'+path,import.meta.url)),fixture=readHead(path);
+    assert.notEqual(sha(raw),sha(fixture),path);
+    assert.deepEqual(stripPostPasse12Links20261205(path,raw),stripPostPasse12Links20261205(path,fixture),path);
+    const changed=Buffer.from(raw);changed[0]^=1;
+    for(const bad of [changed,raw.subarray(0,-1),Buffer.concat([raw,Buffer.from(' ')])])assert.throws(()=>stripPostPasse12Links20261205(path,bad),/Unreviewed post-passe-12 bytes/,path);
+  }
+});
+
+test('shared launcher fixtures choose only a reviewed incoming profile and reject arbitrary identity targets', () => {
+  const profiles={
+    'scripts/build-asset-filter.mjs':['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb','018875ddaaae73983d49ab5a1d1c3b1af40f92c4fbf677e933e3627c0f762004'],
+    'scripts/verify-public-release-v86.mjs':['81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f',
+      '97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b','3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24']
+  };
+  for(const [path,targets] of Object.entries(profiles)){
+    const raw=readFileSync(new URL('../'+path,import.meta.url));
+    const fixture=reviewedCurrentPostPasse12ProfileBytes20270102(path,raw,targets);
+    assert.deepEqual(fixture,readHead(path),path);
+    const altered=Buffer.from(raw);altered[0]^=1;
+    for(const bad of [altered,raw.subarray(0,-1),Buffer.concat([raw,Buffer.from(' ')])])
+      assert.throws(()=>reviewedCurrentPostPasse12ProfileBytes20270102(path,bad,[...targets,sha(bad)]),/Unreviewed host fixture profile/,path);
+    assert.throws(()=>reviewedCurrentPostPasse12ProfileBytes20270102(path,fixture,[sha(fixture)]),/Unreviewed host fixture profile/,path);
+    assert.throws(()=>reviewedCurrentPostPasse12ProfileBytes20270102(path,raw,['0'.repeat(64)]),/Unreviewed host fixture profile/,path);
+    assert.throws(()=>reviewedCurrentPostPasse12ProfileBytes20270102(path,raw,[]),/Invalid reviewed host fixture targets/,path);
+  }
+  for(const path of ['constructor','__proto__','scripts/unreviewed.mjs'])
+    assert.throws(()=>reviewedCurrentPostPasse12ProfileBytes20270102(path,Buffer.from('unknown'),[sha('unknown')]),/Unreviewed host fixture profile/,path);
 });
 
 test('the Aliens merge joins both exact published parents and refuses any unrecorded incoming endpoint', () => {

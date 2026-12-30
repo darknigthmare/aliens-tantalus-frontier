@@ -41,7 +41,7 @@ async function openPage(context) {
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
 }
 async function enterForge() {
-  await page.goto(process.env.ATF_BASE_URL || 'http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', process.env.ATF_BASE_URL || 'http://127.0.0.1:4173').href, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
   const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.scene = 'command';
   await page.locator('#save-import').setInputFiles({ name: 'idle.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(save)) });

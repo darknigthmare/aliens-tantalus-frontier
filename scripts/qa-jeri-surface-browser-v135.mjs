@@ -33,7 +33,7 @@ async function main(){
   page=await context.newPage();page.setDefaultTimeout(30000);
   page.on('pageerror',error=>report.pageErrors.push(error.message));
   page.on('requestfailed',request=>report.requestFailures.push({url:request.url(),error:request.failure()?.errorText}));
-  await page.goto(process.env.ATF_BASE_URL||'http://127.0.0.1:4173',{waitUntil:'domcontentloaded'});
+  await page.goto(new URL('/tantalus/', process.env.ATF_BASE_URL||'http://127.0.0.1:4173').href,{waitUntil:'domcontentloaded'});
   await page.locator('#title-start').click();await page.locator('#title-options').click();
   const save=createDefaultSave();save.needsPlayerCreationV84=false;save.scene='command';save.galaxy.unlockedWorldIds=WORLDS.map(w=>w.id);
   await page.locator('#save-import').setInputFiles({name:'jeri-new-profile.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});

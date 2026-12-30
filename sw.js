@@ -619,6 +619,10 @@ const SHELL = Object.freeze([
   '/hub-level.css',
   '/hub-stations-v61.css',
   '/index.html',
+  '/tantalus/',
+  '/tantalus/index.html',
+  '/game-launcher.css',
+  '/src/game-launcher.js',
   '/manifest.webmanifest',
   '/mission-insertion-v62.css',
   '/placeables-v86.css',
@@ -1665,7 +1669,7 @@ function cacheableResponseV143(request, response) {
   if (vary.some(name => ['*', 'cookie', ...PRIVATE_HEADERS_V143].includes(name))) return false;
   const path = new URL(request.url, self.location.origin).pathname;
   const mime = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-  if (path === '/' || path.endsWith('.html')) return mime === 'text/html';
+  if (path === '/' || path === '/tantalus/' || path.endsWith('.html')) return mime === 'text/html';
   if (path.endsWith('.js')) return ['text/javascript', 'application/javascript', 'application/x-javascript'].includes(mime);
   if (path.endsWith('.css')) return mime === 'text/css';
   if (/\.(?:json|webmanifest)$/.test(path)) return ['application/json', 'application/manifest+json'].includes(mime);

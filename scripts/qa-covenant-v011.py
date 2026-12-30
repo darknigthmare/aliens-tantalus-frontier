@@ -55,6 +55,8 @@ def static_site(root, base):
         return
 
     class Handler(SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") and not (Path(self.directory) / "tantalus/index.html").is_file() else path)
         def log_message(self, *_args):
             pass
 
@@ -592,13 +594,19 @@ def main():
             check("Leaving the tableau preserves the exact campaign bytes", storage(page)[DLC_KEY] == stored_before_tableau)
             if not args.skip_title:
                 page.locator("#returnHost").click()
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-start").wait_for(state="visible")
                 page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
+                page.locator("#title-dlc-menu").wait_for(state="visible")
                 page.locator("#title-covenant").wait_for(state="visible")
                 check("Host title returns with Covenant in its public menu", page.locator("#title-covenant").is_visible())
                 page.locator("#title-covenant").click()
-                page.wait_for_url("**/dlc/covenant/?from=tantalus")
-                page.locator("#resume").wait_for(state="visible")
+                page.wait_for_url("**/dlc/expedition-voice/?x=covenant")
+                voice = page.locator("#expedition-voice-frame").element_handle().content_frame()
+                assert voice is not None, "Covenant host frame has no document"
+                voice.wait_for_url("**/dlc/covenant/?from=tantalus")
+                voice.locator("#resume").wait_for(state="visible")
                 check("Host menu opens the preserved Covenant campaign", storage(page)[DLC_KEY] == stored_before_tableau)
             check("All host profiles remain byte-identical", host_preserved(page))
 

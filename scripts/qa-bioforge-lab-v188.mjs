@@ -84,7 +84,7 @@ async function reloadBioforge() {
 }
 
 // 1. Hub → quarantine → Bioforge access annex → station (real keyboard).
-await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' });
 await page.locator('#title-start').waitFor({ state: 'visible', timeout: 45000 });
 await page.locator('#title-start').click();
 await page.locator('#title-menu').waitFor({ state: 'visible' });

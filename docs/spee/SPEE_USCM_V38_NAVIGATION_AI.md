@@ -1,0 +1,2 @@
+# V38 — Navigation IA
+A* déterministe grille 2D quatre voisins, budget visites, chemin nul si inaccessible ou budget épuisé, suivi de points, résolution destination ordres V37. Pas de navmesh 3D, grille issue des collisions, rotation formation, évitement dynamique, replanning, IA combat ou simulation hors écran. File ouverte triée, prototype non optimisé. Tests écrits non exécutés. Aucun merge/deploy.

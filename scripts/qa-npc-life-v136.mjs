@@ -83,7 +83,7 @@ async function main() {
   page.setDefaultTimeout(30000);
   page.on('pageerror', e => report.pageErrors.push(e.message));
   page.on('requestfailed', r => report.requestFailures.push({ url: r.url(), error: r.failure()?.errorText }));
-  await page.goto(process.env.ATF_BASE_URL || 'http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', process.env.ATF_BASE_URL || 'http://127.0.0.1:4173').href, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').click(); await page.locator('#title-options').click();
   await importCohort(6.25); await capture('01-route-cohort');
   const routes = await observations(15, 'routeSamples');
