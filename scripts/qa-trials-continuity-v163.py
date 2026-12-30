@@ -81,7 +81,7 @@ def open_title_menu_after_intro(page, timeout=45000):
 
 
 def import_initial(page, base, raw, name):
-    page.goto(base, wait_until='domcontentloaded')
+    page.goto(base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     open_title_menu_after_intro(page)
     page.locator('#title-options').click()
     page.locator('#save-import').set_input_files({'name': name + '.json', 'mimeType': 'application/json', 'buffer': raw})

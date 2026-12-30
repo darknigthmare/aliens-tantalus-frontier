@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {machineParts} from '../../src/spee/rendering/machine-models.mjs';
 import {initFigures,animateXeno,animateHuman,animateWeapon,loadMachines,loadHumans,loadXenos,buildWeapon,buildHuman,buildHeldArms,buildLoader,animateLoader,animateLoaderPilot,buildFacehugger,animateFacehugger,buildXeno} from '../../src/spee/rendering/figures.mjs';
 
 initFigures(T);
@@ -163,7 +164,7 @@ test('facehugger free locomotion, attack, death and return from containment keep
 test('facehugger built-in fallback remains contained when the GLB is unavailable',()=>{
  animateFacehugger(fallbackFacehugger,1,{contained:true});const e=huggerEnvelope(fallbackFacehugger);assert.ok(e.vertices>0);assert.ok(e.radius<.128,`fallback radius: ${e.radius}`);assert.ok(e.box.min.y>=-.242&&e.box.max.y<=.242,`fallback caps: ${e.box.min.y}..${e.box.max.y}`);
 });
-await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m240_incinerator','m37a2_shotgun','m56_smartgun','m56_harness','p5000'].map(id=>[id,id])),parse:async id=>{
+await loadMachines(T,{urls:Object.fromEntries(['m41a_pulse_rifle','m240_incinerator','m37a2_shotgun','m56_smartgun','m56_harness','m56_hms','p5000'].map(id=>[id,id])),parse:async id=>{
  const b=readFileSync(new URL(`../spee-assets/models/${id}.glb`,import.meta.url));return machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }});
 const humanRig=modelDoc('human-male').nodes.find(n=>n.extras?.rig).extras.rig;
@@ -259,6 +260,47 @@ test('M56 rigid links keep the plate socket, elbow and offset spigot connected w
  }
 });
 
+
+test('M56 HMS uses the shipped left-side film-reference assembly and its near-eye glass faces the operator',()=>{
+ const parts=machineParts('m56_hms');assert.ok(parts.length);const glass=parts.flatMap(p=>p.meshes).find(m=>m.slot==='hms_display');assert.ok(glass);glass.geo.computeBoundingBox();const centre=glass.geo.boundingBox.getCenter(new T.Vector3()),normal=new T.Vector3(),N=glass.geo.attributes.normal;
+ for(let i=0;i<N.count;i++)normal.add(new T.Vector3().fromBufferAttribute(N,i));normal.normalize();assert.ok(centre.x>.1,'operator left is +X, never mirror the photo');
+ const eye=new T.Vector3(.0305,.0105,.0612);assert.ok(normal.dot(eye.sub(centre).normalize())>.9,'glass faces inward toward the eye');
+});
+for(const sex of ['male','female'])test(`M56 HMS ${sex}: head, personalised helmet and flexible collar lead stay connected through pose changes`,()=>{
+ for(const helmet of [false,'m10','cap']){
+  const h=buildHuman({look:bareLook,weapon:'m56_smartgun',seed:0,sex,helmet}),baseline=buildHuman({look:bareLook,weapon:'m41a_pulse_rifle',seed:0,sex,helmet});assert.ok(h.hms);assert.equal(h.hms.root.parent,h.f);assert.equal(h.hms.cable.parent,h.body);
+  assert.deepEqual(h.f.children.filter(c=>c!==h.hms.root).map(c=>c.name),baseline.f.children.map(c=>c.name),'HMS must not remove or replace chosen headgear');
+  const local=h.hms.root.matrix.clone(),count=h.hms.cable.geometry.attributes.position.count;
+  for(const speed of [0,2])for(const pitch of [-.8,0,.8])for(const crouch of [false,true]){
+   for(let n=0;n<12;n++)animateHuman(h,1/60,{speed,pitch,crouch,aim:.5,weaponPitch:pitch});h.root.updateMatrixWorld(true);assert.deepEqual(h.hms.root.matrix.elements,local.elements);
+   const inverse=new T.Matrix4().copy(h.body.matrixWorld).invert(),start=new T.Vector3(.119,.004,-.006).applyMatrix4(h.f.matrixWorld).applyMatrix4(inverse),end=new T.Vector3(h.fit.sh.x*.72,h.fit.sh.y-.1,h.fit.sh.z-.04).applyMatrix4(h.chest.matrixWorld).applyMatrix4(inverse),P=h.hms.cable.geometry.attributes.position;
+   const ring=i=>{const q=new T.Vector3();for(let j=0;j<6;j++)q.add(new T.Vector3().fromBufferAttribute(P,i+j));return q.divideScalar(6);};
+   assert.ok(ring(0).distanceTo(start)<1e-6);assert.ok(ring(count-6).distanceTo(end)<1e-6);assert.ok([...P.array].every(Number.isFinite));
+  }
+ }
+});
+
+for(const sex of ['male','female'])test(`M56 ${sex}: real drum and charging handle service stays attached to the support palm in both views`,()=>{
+ const g=buildWeapon('m56_smartgun'),h=buildHuman({look:bareLook,weapon:'m56_smartgun',seed:0,sex}),arms=buildHeldArms(g.userData,{look:bareLook,sex}),F=h.fit;
+ const parts=['drum','bolt','trigger'].map(n=>g.getObjectByName(n)),rest=parts.map(p=>({position:p.position.toArray(),rotation:p.rotation.toArray()}));
+ assert.ok(parts.every(p=>p.children.some(c=>c.isMesh)),'only shipped GLB parts are animated');
+ const palmOf=(hand,i)=>new T.Vector3((i?-1:1)*Math.abs(F.grip[0]),F.grip[1],F.grip[2]).applyMatrix4(hand.matrixWorld);
+ for(const pose of [{speed:0,pitch:0,crouch:false},{speed:2,pitch:.6,crouch:true},{speed:2,pitch:-.6,crouch:false}])for(const progress of [0,.05,.12,.22,.36,.55,.66,.75,.82,.9,.97,1]){
+  const remaining=progress===1?0:4.2*(1-progress);animateWeapon(g,Infinity,Infinity,{remaining,duration:4.2});arms.userData.smartgunService(g.userData.serviceGrip);arms.updateMatrixWorld(true);
+  const at=g.userData.serviceGrip??g.userData.fore;assert.ok(palmOf(arms.children[1].getObjectByName('handL'),1).distanceTo(new T.Vector3(...at))<.001,`${sex} first person service ${progress}: ${palmOf(arms.children[1].getObjectByName('handL'),1).toArray()} target ${at}`);
+  for(let frame=0;frame<15;frame++)animateHuman(h,1/60,{...pose,aim:.35,weaponReload:remaining,weaponYaw:0,weaponPitch:pose.pitch});h.root.updateMatrixWorld(true);
+  const target=new T.Vector3(...(h.weapon.userData.serviceGrip??h.weapon.userData.fore)).applyMatrix4(h.weapon.matrixWorld);
+  assert.ok(palmOf(h.arms[1].hand,1).distanceTo(target)<.001,`${sex} third person service ${progress}: error ${palmOf(h.arms[1].hand,1).distanceTo(target)}`);
+  for(const A of h.arms){assert.ok(Math.abs(A.a.position.distanceTo(A.b.position)-A.la)<1e-6);assert.ok(Math.abs(A.b.position.distanceTo(A.end)-A.lb)<1e-6);}
+  const socket=new T.Vector3(0,0,.016).applyMatrix4(h.rig.plate.matrixWorld),start=new T.Vector3().applyMatrix4(h.rig.up.matrixWorld),spigot=new T.Vector3(0,.098,.287).applyMatrix4(h.rig.fore.matrixWorld),mount=new T.Vector3(...h.weapon.userData.mount).applyMatrix4(h.weapon.matrixWorld);
+  assert.ok(socket.distanceTo(start)<1e-6);assert.ok(spigot.distanceTo(mount)<1e-6);
+  assert.ok(palmOf(h.arms[0].hand,0).distanceTo(new T.Vector3(...h.weapon.userData.grip).applyMatrix4(h.weapon.matrixWorld))<.001);
+  for(const [i,root] of arms.children.entries()){const side=i?'L':'R',a=root.getObjectByName('up'+side).getWorldPosition(new T.Vector3()),b=root.getObjectByName('fore'+side).getWorldPosition(new T.Vector3()),c=root.getObjectByName('hand'+side).getWorldPosition(new T.Vector3());assert.ok(Math.abs(a.distanceTo(b)-h.arms[i].la)<1e-6);assert.ok(Math.abs(b.distanceTo(c)-h.arms[i].lb)<1e-6);}
+  g.traverse(p=>assert.ok(p.position.toArray().every(Number.isFinite)));
+ }
+ animateWeapon(g,Infinity,Infinity);parts.forEach((p,i)=>{assert.deepEqual(p.position.toArray(),rest[i].position);assert.deepEqual(p.rotation.toArray(),rest[i].rotation);assert.equal(p.visible,true);});assert.equal(g.userData.serviceGrip,null);
+ animateWeapon(g,.01);assert.ok(parts[2].rotation.x<rest[2].rotation[0]);animateWeapon(g,Infinity);assert.deepEqual(parts[2].rotation.toArray(),rest[2].rotation);
+});
 
 test('P-5000 elbows move on their real pivots and return, with chassis unchanged during a stationary grapple',()=>{
  const loader=buildLoader(),body=loader.getObjectByName('body'),arms=['arm_l','arm_r'].map(n=>loader.getObjectByName(n));

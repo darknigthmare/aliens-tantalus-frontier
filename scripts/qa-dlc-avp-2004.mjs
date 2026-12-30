@@ -35,7 +35,7 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    let file = resolve(root, '.' + pathname);
+    let file = resolve(root, '.' + (['/tantalus/','/tantalus/index.html'].includes(pathname) ? '/index.html' : pathname));
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     let info = await stat(file);
     if (info.isDirectory()) { file = join(file, 'index.html'); info = await stat(file); }
@@ -76,7 +76,7 @@ async function createNativeProfileFixture(page, name) {
 }
 async function openHostMenu(page) {
   checkpoint('host-navigation');
-  await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.goto(base + '/tantalus/', { waitUntil: 'domcontentloaded', timeout: 120000 });
   checkpoint('host-title-ready');
   await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'), null, { timeout: 120000 });
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
@@ -146,6 +146,7 @@ try {
     checkpoint('host-return');
     await page.locator('#pause-host-return').click();
     await page.waitForURL(base + '/');
+    await page.locator('#launch-tantalus').click();
     await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'));
     await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
     check(profile.name + ': return retains the native profile', same(before, await nativeSnapshot(page)));
@@ -199,6 +200,7 @@ try {
   await page.locator('#pause-host-return').click();
   await page.locator('#host-leave').click();
   await page.waitForURL(base + '/');
+  await page.locator('#launch-tantalus').click();
   await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'));
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
   check('quota: explicit unsaved exit retains native profile', same(before, await nativeSnapshot(page)));

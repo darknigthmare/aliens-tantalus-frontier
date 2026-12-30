@@ -352,7 +352,7 @@ async function main() {
   browser = await chromium.launch({ headless: true, executablePath: process.env.ATF_CHROMIUM_EXECUTABLE || '/usr/bin/chromium' });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block' }); page = await context.newPage(); page.setDefaultTimeout(30000);
   page.on('pageerror', e => report.pageErrors.push(e.message)); page.on('requestfailed', r => report.requestFailures.push({ url: r.url(), error: r.failure()?.errorText }));
-  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', base).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
   await importSave(roomFixture('bridge', 620)); await capture('01-bridge-parallax-start');
   if (expectV134) await idleAlphaCacheCheck('bridge');
   await walkTo(940); await capture('02-bridge-parallax-end');

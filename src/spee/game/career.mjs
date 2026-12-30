@@ -1,3 +1,4 @@
+import {createDropshipCargo,cargoCompatible} from './dropship-cargo.mjs';
 // V192 — One career for every system: campaign, expeditions, frontier war, incidents, colony, medicine, arsenal, travel, rank.
 // The existing kernels stay the authority for their own rules; this module only links them through one calendar and one save.
 import {createOphirCompleteCampaignSession} from '../core/campaign-ophir.mjs';
@@ -64,7 +65,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const front=createFront(s?.front??null,{seed:profile.seed}),frontOn=()=>completed()>=FRONT_AFTER,frontDeal=()=>frontOn()&&!sol?{owner:front.owner(location),k:front.price(location)}:null;
  // Only what changes the table reaches the ship's log.
  const tellFront=l=>{for(const e of l)if(['war','truce','pact','broken','fell','retaken','revolt','charter','seized'].includes(e.k)||e.k==='closed'&&e.b==='uscm')note(...headline(e));};
- const park=readPark(s?.park);
+ const park=readPark(s?.park),apcCargo=createDropshipCargo(s?.apcCargo??null);
  let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
  let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
  let sol=s?.sol?{site:s.sol.site?placeAt(s.sol.site.lat,s.sol.site.lon):null}:null;
@@ -174,13 +175,13 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   return n;
  }
  // Which machine goes down for this order: none where nothing can roll, none if the one chosen cannot.
- const rideFor=m=>carries(m)?{ride:fit(park.units[park.pick])?{id:park.pick,...structuredClone(park.units[park.pick])}:false}:{};
+ const rideFor=m=>cargoCompatible(m)&&(['secured','transit','lowering','unloading'].includes(apcCargo.state.phase)||apcCargo.state.phase==='deployed'&&op?.missionId===m.id&&apcCargo.state.siteId===m.id)?{ride:false,m577Cargo:apcCargo.fieldVehicle()}:carries(m)?{ride:fit(park.units[park.pick])?{id:park.pick,...structuredClone(park.units[park.pick])}:false}:{};
  function routeTo(worldId){
   if(!WORLDS[worldId])throw Error('Unknown world');if(worldId===location)return {lightYears:0,days:0,fuel:0,systems:[location]};
   const p=planRoute(OPHIR_ATLAS,location,worldId),k=travelPenalty(ship);return {...p,days:Math.max(1,Math.ceil(p.lightYears/SPEED_LY_PER_DAY*k.days)),fuel:Math.ceil(p.lightYears*FUEL_PER_LY*k.fuel)};
  }
  const career={
-  nest:w=>nests.view(w),profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
+  nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor,turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},
   missions:missionList,mission:find,routeTo,advance,cityView,
   // Chapter 1 is lived aboard: each station closes its own stage.
@@ -335,9 +336,10 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // A machine used outside an operation comes back in the state it is in.
   parkRide(u){if(op||!u||!park.units[u.id])return false;park.units[u.id]=readUnit(u.id,u);return true;},
   serviceRide(what){const q=career.motorPool().units[park.pick],cost=what==='fuel'?q.fill:q.fix;if(op)return {ok:false,reason:'vh_down'};if(!cost)return {ok:false,reason:'vh_sound'};if(!pay(cost))return {ok:false,reason:'funds'};const u=park.units[park.pick];if(what==='fuel')u.fuel=RIDES[park.pick].tank;else park.units[park.pick]={...readUnit(park.pick),fuel:u.fuel};return {ok:true,cost};},
-  recordCheckpoint(cp){op=structuredClone(cp);},
+  recordCheckpoint(cp){if(cp.m577Cargo)apcCargo.updateVehicle(cp.m577Cargo,cp.missionId);op=structuredClone(cp);},
   finish(result){
    const m=find(result.missionId);if(!m)throw Error('Unknown mission result');
+   if(result.m577Cargo)apcCargo.updateVehicle(result.m577Cargo,result.missionId);
    op=null;active=null;const boarded=m.kind==='encounter'?meeting?.orbit??null:null;if((m.kind==='training'||boarded)&&shelved){if(find(shelved))active=shelved;shelved=null;}const report={lost:[],medals:[]},isolated=m.kind==='archive'||m.kind==='training'||m.avp,first=!isDone(m);
    stats.kills+=result.kills;stats.shots+=result.shots;stats.hits+=result.hits;stats.missions++;if(!result.ok)stats.failed++;
    if(result.ride&&park.units[result.ride.id]){park.units[result.ride.id]=readUnit(result.ride.id,result.ride);if(result.ride.lost)note(`${RIDES[result.ride.id].fr} remonté sur câble : à remettre en état`,`${RIDES[result.ride.id].en} winched back aboard: needs work`);if(result.ok&&result.ride.salvage){report.salvage=result.ride.salvage*PALLET_PAY;spent.req-=report.salvage;note(`${result.ride.salvage} châssis de fret ramenés`,`${result.ride.salvage} freight frames brought back`);}}
@@ -403,7 +405,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
 }

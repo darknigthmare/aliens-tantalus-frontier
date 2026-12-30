@@ -35,6 +35,8 @@ def static_site(root, base):
         return
 
     class Handler(SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
         def log_message(self, *_args):
             pass
 
@@ -317,6 +319,7 @@ def main():
             if args.skip_title:
                 receipt["parentTitleUnexecuted"] = "Requested --skip-title; native title readiness and gallery navigation are not claimed"
             else:
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-screen").wait_for(state="visible", timeout=60000)
                 page.locator("#intro-v188").wait_for(state="detached", timeout=30000)
                 if page.locator("#title-start").is_visible():

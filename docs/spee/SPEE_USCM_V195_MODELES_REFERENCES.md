@@ -586,3 +586,74 @@ Ces six images proviennent du canvas WebGL et excluent le HUD DOM. Elles restent
 ### Prompt de poursuite
 
 > Repartir de la tête distante de la PR 93. Préserver les GLB du M577, le cockpit humain à échelle native, la soute enregistrée et les parcours du pont C et de l’archive Sulaco. Produire maintenant un vrai contrôleur de chargement/déchargement du M577 : accès, commande, progression sur la plateforme, levage, arrimage, refus d’obstacle, sauvegarde et reprise, puis transport et restitution. Rejouer l’auditeur strict et tester les états réellement utilisés en partie ; le rapport géométrique positif ne remplace pas ce contrôleur. Vérifier également l’appui et les collisions aux déports d’atterrissage conservés, au-delà de la pose nominale. Affiner silhouette extérieure, train, matières et cockpit contre des vues primaires choisies et comparables ; nos cotes de reconstruction ne constituent pas une référence canonique. Pour la prochaine caste, choisir une variante explicite et conserver les preuves avant/après, les poses de vraie peau et le chargement effectif du GLB. Ne déclarer refait que le fichier effectivement modifié et observé.
+
+## Dixième passe — M56, UA-571-C, LV-426 et lanceur commun
+
+Base : PR #93, `docs/spee-uscm-foundation`, `d7043060c8c97689f79ca3e95e4ae4c060e5a9ef`. Le moteur SPEE 3D existant est conservé ; les autres PR ne sont pas fusionnées.
+
+- **M56** : acquisition de 0,2 s sur un mouvement admissible, perte immédiate sur obstacle, AUTO/MANUEL conservé sans mémoriser une cible. J, L3 + Y / triangle et tactile changent le mode. Tir et canon lisent le même état. Le changement de bande de 4,2 s anime les vrais tambour, levier et gâchette ; la main gauche rejoint les pièces en FPS/TPS sans étirer bras ni harnais. Le nouveau HMS comporte bandeau, écran côté gauche de l'opérateur et câble tête–col, attachés à l'articulation de tête. Casque et personnalisation sont préservés.
+- **UA-571-C** : pose et commandes T, veille, orientation O, recharge R et récupération K. Le socle est physique ; le tir est suspendu si un allié, civil ou joueur traverse l'axe. Mouvements, tirs et dégâts interrompent une manipulation. La bande récupérée garde ses cartouches, y compris à zéro ; la réserve M56 est débitée lors du réapprovisionnement. Orientation 1,15 s, recharge 3,2 s et récupération 2 s sont des réglages de jeu.
+- **Hadley** : le laboratoire et les identifiants de reprise existants restent en place. `homage-hadley-sentries` ajoute un parcours alternatif, deux kits de mission, pose obligatoire d'une unité active et chargée, défense de 40 s, relais et extraction. L'ordre d'escouade ne contourne pas la pose et les kits attribués ne créent aucun remboursement de carrière.
+- **Derelict** : `homage-derelict`, destination séparée, relie approche, entrée, galeries, pilote, œufs et retour à pied. Pilote et œufs ont des volumes physiques. Quatre vrais GLB, relief organique et occlusion sont raccordés. Les connecteurs restent une adaptation métrique SPEE ; l'extérieur s'efface depuis les salles et ne constitue pas une coque creuse intégrale.
+- **Lanceur** : choix entre **ALIENS: TANTALUS FRONTIER** et **USCM : THE PERPETUAL CONQUEST**, routes `/tantalus/` et `/uscm/game.html`. Aucun moteur ne charge avant sélection. FR/EN, clavier, tactile, manette, retour explicite et sauvegardes séparées sont raccordés. L'entrée DEV isolée est conservée. Le build commun valide un inventaire strict du paquet USCM ; documents et outils restent en source.
+
+### Références et limites
+
+[M56 et opérateurs](https://www.avpcentral.com/m56-smartgun-specs-types-operators) : photographies du harnais/HMS effectivement inspectées. Les inscriptions personnelles ADIOS et STEADY CHARGERS ne deviennent pas celles de tous les Marines. La référence HCG/Sideshow 906248 renvoie ici une boucle HTTP 302 ; elle n'est pas présentée comme inspectée pendant cette passe. Cotes du HMS et rembourrage adaptées à la photo et au rig, surfaces cachées simplifiées.
+
+[UA-571-C](https://www.avpcentral.com/ua-571-c-automated-sentry-gun) : bande de 500 et M250 10×28 mm commun avec le M56. Portée, cadence, durées et angle de la simulation restent des réglages du projet.
+
+[Derelict LV-426](https://www.avpcentral.com/space-jockey-ships) : deux cadres du film inspectés, cornes massives tronquées et dissymétriques. [Pilote](https://www.avpcentral.com/space-jockey-lore) : illustration biomécanique inspectée, distincte d'une photographie du décor. La comparaison a guidé coque, thorax incliné, siège fusionné et télescope, sans fournir les dimensions ou faces invisibles.
+
+[Plan Free League](https://freeleaguepublishing.com/wp-content/uploads/2023/09/AL_HADLEYS_HOPE_map_PRINT.pdf) : les deux pages ont été ouvertes, grille 5 m, blocs A à E, étages et sous-sol. **Le plan Hadley actuel de cellules de 10 m ne reproduit pas cette édition RPG.** Ne pas confondre conservation des sauvegardes, plan RPG et conformité au plateau du film.
+
+Aucun modèle n'est certifié 1:1. Les cotes de plateau, surfaces cachées, raccords de coque, matériaux et proportions intégrales restent non validés. Les références brutes ne sont pas redistribuées. L'historique de cette passe vient de la bible et de Git ; Claude-Mem n'est pas connecté.
+
+### Preuves et recette
+
+Le build et le serveur communs utilisent les deux paquets verrouillés : `npm ci --ignore-scripts --no-audit --no-fund`, puis `npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund`. `npm run dev` sert ensuite le choix des jeux ; `npm run build` produit les deux entrées dans `dist`. CI de release et installation Vercel exécutent également ces deux installations.
+
+`npm run test:spee:lv426`, `node --test scripts/verify-spee-*.mjs`, `npm run test:film-pose --prefix tools/spee-preview` et `npm run test:launcher` couvrent les états, stocks, reprises, parcours, corps et lanceur. Les pilotes de parcours déclarent leur immunité ; ils utilisent la marche et les interactions réelles, sans téléportation.
+
+`tools/spee-preview/verify-uscm-lv426-browser.mjs` utilise Chromium/WebGL et des profils neufs. Équipement de contrôle, ennemis neutralisés et caméras programmées sont déclarés. J/T/R/K/O et veille sont des entrées natives ; la manette est une fixture standard explicite, pas un test matériel. Le M56 est rechargé hors portée d'une tourelle. Le HMS et son câble sont réellement dessinés. Hadley avant/après conserve caméra et FOV. Cette recette n'est ni un parcours humain intégral, ni une mesure de FPS sur le PC du joueur.
+
+[Menu](reviews-20261230/launcher.png) · [Sentinelle et M56](reviews-20261230/lv426-sentry.png) · [Derelict extérieur](reviews-20261230/derelict-exterior.jpg) · [Pilote](reviews-20261230/derelict-pilot.jpg) · [Bande FPS](reviews-20261230/m56-reload-fps.jpg) · [Bande TPS](reviews-20261230/m56-reload-tps.jpg)
+
+### Chargement jouable du M577 — poursuite de la neuvième passe
+
+Le pont C reçoit une voie de travail supplémentaire, portant son volume continu à 40 × 40 × 10 m, sans déplacer ses services. Le M577 de transport est présenté à échelle 1 dans cette voie ; le parc des véhicules d'expédition garde sa place. Une commande physique actionnée par E fait reculer le M577 sur la vraie plateforme, puis lève celle-ci. Chaque étape demande une nouvelle commande ; relâcher suspend le mouvement. L'arrimage engage quatre retenues pendant 1,5 s avant d'autoriser le départ. Un décollage pendant une manipulation est refusé.
+
+Le contrôleur conserve phase, position, inclinaison, arrimage, site et dommages ; les appuis sont recalculés. Le M577 est attaché au vrai UD-4L pendant l'approche ; une arrivée acceptée fixe l'ancre de déchargement. Au sol, le M577 transporté sort de la plateforme, s'embarque, se conduit et revient pour récupération et nouvel arrimage. Un véhicule vivant non arrimé bloque l'extraction. Une destruction à bord éjecte l'opérateur hors de l'épave ; une perte ne crée pas un véhicule neuf dans la sauvegarde. Les anciennes missions sans ce transport gardent leur comportement.
+
+Les mouvements vérifient les huit enveloppes des pièces du GLB, les obstacles et acteurs actifs, ainsi que quatre appuis sur la plateforme réelle. L'interpolation initiale des 54 poses levait une roue trop tôt au bord de la rampe. Des mesures à pas de 2 mm aux deux transitions corrigent cette trajectoire ; les cycles aller/retour sont testés à 0,033, 0,05 et 0,1 s. Les rayons d'appui sondent le centre et ±2,5 cm sur les nervures ; la tolérance de 15 mm est conservée. Un trou, acteur ou obstacle entraîne un refus avant translation. Les acteurs hors scène et civils évacués ne produisent pas de blocage invisible.
+
+La carrière fournit le transport uniquement lorsqu'il est chargé et compatible avec le terrain. Reprise JSON, pose finale de déchargement, siège, conduite, HP et retour sont contrôlés. Le rendu lit les positions acceptées après le rendu natif ; il ne crée pas un second APC. Les matériaux et géométries partagés survivent à la sortie de scène.
+
+Vitesse de manœuvre, levage, retenues, voie du hangar et suspension sont des adaptations du projet. La trajectoire assistée par la commande n'est pas un relevé de procédure de tournage. Il n'y a pas de certification des accélérations, de la masse ou des retenues canoniques. `npm run test:spee:cargo` vérifie le noyau, le pont FIELD et les vrais modèles ; `tools/spee-preview/verify-dropship-loading-browser.mjs` reproduit la recette du jeu avec ses fixtures déclarées.
+
+L'auditeur `node tools/spee-preview/audit-ud4l-cargo-clearance.mjs --require-fit` a également été rejoué : sortie 0, `GEOMETRY_CLEAR`, 54 poses, 53 intervalles, aucune obstruction ni pose sans appui. Les GLB du M577 et du UD-4L sont inchangés. Cet audit géométrique est distinct du contrôleur continu et de la recette jouable.
+
+La recette cargo utilise une carrière de contrôle OR-17 sans escouade. E, B et W passent par les entrées natives ; les longues séquences de plateforme et de marche utilisent des pas déclarés de 50 ms dans les contrôleurs réels. Les soumissions WebGL sont suspendues pendant le chronométrage des entrées ; les captures sont rendues séparément. Caméras et positions initiales d'inspection sont programmées ; les mains attachées à la caméra sont masquées pour les seules captures extérieures. Aucun callback d'appui toujours positif ne remplace les rayons sur les vrais GLB.
+
+Obstruction, acteur et absence d'appui refusent le déplacement. La sauvegarde d'un déchargement en cours est reconstruite dans le hub ; E sur la vraie commande de départ restitue la mission à la même phase et à la même pose. Les trois relevés du contrat sont exécutés, l'extraction est refusée avant récupération, puis acceptée après retour du véhicule, levage et arrimage. Une commande d'arrimage refusée peut être retentée après dégagement. Ce parcours ne constitue ni une campagne terminée ni une mesure de cadence matérielle.
+
+[Rapport LV-426](reviews-20261230/lv426-browser.json) · [Rapport cargo](reviews-20261230/dropship-loading-browser.json) · [Voie du hangar](reviews-20261230/cargo-staging.jpg) · [Chargement](reviews-20261230/cargo-loading.jpg) · [Retenues](reviews-20261230/cargo-secured.jpg) · [Déploiement au sol](reviews-20261230/cargo-terrain.jpg)
+
+### Validation finale de la dixième passe
+
+| Contrôle exécuté | Résultat | Portée |
+| --- | ---: | --- |
+| Suite Node SPEE complète | **629/629** | États du jeu, reprises, routes physiques, stocks, missions et budgets de modèles |
+| Suite Three.js complète `test:film-pose` | **83/83** | Vrais GLB, rigs, appuis, manipulations et raccord cargo |
+| Lanceur commun | **6/6** | Routes, langues, choix et isolation du moteur 2D |
+| Outils DEV V188 | **22/22** | Isolation du profil conservée avec le nouveau point d'entrée |
+| Collecteur des suites de release | **4/4** | Expansion SPEE exacte, chemins Three admis, déduplication et refus des commandes voisines |
+| Politique du service worker | **19/19** | Ressources du shell, cache et nouvelle entrée 2D |
+| Service worker sous Chromium | **12/12** | Worker de production et fixtures HTTP déclarées : cache public hors ligne, refus privé/authentifié, mise à jour différée et caches étrangers préservés |
+| Auditeur strict de soute `--require-fit` | **Sortie 0** | `GEOMETRY_CLEAR`, 53 intervalles sans obstacle, quatre roues supportées |
+| Chromium/WebGL LV-426 et cargo | **Aucune erreur JS/console** | Commandes et fixtures décrites ci-dessus ; rapports versionnés, sans mesure de FPS |
+| Build commun et `check:built` | **Réussis** | 4 317 fichiers fingerprintés, 1 420 entrées shell, schéma de sauvegarde 52 ; avertissement connu de chunks Vite >500 kB |
+
+Les suites qui se recouvrent ne sont pas additionnées en un total global. Ces résultats locaux ne constituent pas un résultat CI pour une tête qui n'a pas encore été publiée.
+
+Le [parcours du portail de production](reviews-20261230/production-portal.json) utilise le vrai `dist`, sans mock : aucun moteur avant le choix, ouverture du titre USCM 3D, retour au menu puis démarrage effectif du runtime 2D. Langue et sentinelle de progression sont conservées, sans erreur JavaScript ou console. Les recettes historiques qui attendent le moteur 2D naviguent désormais vers son entrée explicite ; un retour DLC au menu commun passe par le choix natif du jeu.

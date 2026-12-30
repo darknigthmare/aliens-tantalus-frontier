@@ -171,6 +171,8 @@ def main():
             base_url = args.base_url.rstrip("/") + "/"
         else:
             class QuietHandler(SimpleHTTPRequestHandler):
+                def translate_path(self, path):
+                    return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
                 def log_message(self, *_):
                     pass
             server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
@@ -192,7 +194,7 @@ def main():
             page.set_default_timeout(30000)
 
             def host_title():
-                response = page.goto(base_url, wait_until="domcontentloaded")
+                response = page.goto(urljoin(base_url, "/tantalus/"), wait_until="domcontentloaded")
                 assert response and response.status == 200
                 open_host_menu()
                 button = page.locator("#title-hors-des-ombres")
@@ -324,6 +326,7 @@ def main():
                 page.locator('.oth-head [data-panel="pause"]').click()
                 page.locator('.oth-dialog [data-action="exit"]').click()
                 page.wait_for_url(lambda url: "/dlc/" not in str(url), timeout=30000)
+                page.locator("#launch-tantalus").click()
                 open_host_menu()
                 button = page.locator("#title-hors-des-ombres")
                 button.wait_for(state="visible", timeout=60000)

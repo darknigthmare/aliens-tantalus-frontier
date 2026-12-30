@@ -5,7 +5,7 @@ import {MISSIONS} from '../src/spee/game/catalog.mjs';
 import {createWalker} from '../src/spee/game/walker.mjs';
 import {createCareer} from '../src/spee/game/career.mjs';
 import {fixtures,aimedFixture} from '../src/spee/game/aboard.mjs';
-import {HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes} from '../src/spee/game/aboard-plan.mjs';
+import {HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes,parkedVehicleBoxes} from '../src/spee/game/aboard-plan.mjs';
 import {panelsOf,doorShut} from '../src/spee/game/devices.mjs';
 import {moveBody} from '../src/spee/core/collision.mjs';
 
@@ -31,11 +31,12 @@ function standingPoint(site,list,id){const n=createNav(site),f=n.field(site.spaw
 }
 
 test('VESTA-6 C keeps its stations and a continuous full-height working hangar',()=>{
- const s=createHubSite('C'),bays=s.rooms.filter(r=>r.kind==='hangar');assert.equal(bays.length,12);assert.equal(s.rooms.length,15);assert.equal(s.height,HANGAR_C.height);assert.ok(s.height>=9.2);assert.deepEqual(s.bounds,{minX:-15,maxX:15,minZ:-5,maxZ:45});
+ const s=createHubSite('C'),bays=s.rooms.filter(r=>r.kind==='hangar');assert.equal(bays.length,16);assert.equal(s.rooms.length,19);assert.equal(s.height,HANGAR_C.height);assert.ok(s.height>=9.2);assert.deepEqual(s.bounds,{minX:-15,maxX:25,minZ:-5,maxZ:45});
  assert.deepEqual(s.stations.map(q=>q.id),[...HUB_STATIONS.C,'lift']);assert.deepEqual(s.crew.map(q=>q.id),['lindholm','zielinski']);assert.deepEqual(s.ship,HANGAR_C.ship);assert.deepEqual(s.apc,HANGAR_C.apc);
  assert.ok(bays.every(r=>r.props.length===0&&r.fit.length===0),'equipment placement is authored outside the craft envelopes');const ids=new Set(bays.map(r=>r.id));for(const l of s.links)if(ids.has(l.a)&&ids.has(l.b))assert.ok(l.wide&&l.gap===10,'no seven-metre partition left between landing cells');
- assert.equal(s.boxes.filter(b=>b.mat==='wall'&&b.min[0]>-14.79&&b.max[0]<14.79&&b.min[2]>5.21&&b.max[2]<44.79).length,0);
- const nav=createNav(s),field=nav.field(s.spawn.x,s.spawn.z);for(const q of [...s.stations,...s.crew])assert.ok(field[nav.snap(q.x,q.z)]>=0,q.id);
+ assert.equal(s.boxes.filter(b=>b.mat==='wall'&&b.min[0]>-14.79&&b.max[0]<24.79&&b.min[2]>5.21&&b.max[2]<44.79).length,0);
+ for(const b of parkedVehicleBoxes('m577',s.cargoStaging))assert.ok(b.min[0]>=s.bounds.minX&&b.max[0]<=s.bounds.maxX&&b.min[2]>=5&&b.max[2]<=s.bounds.maxZ,'full-size staging body fits the added cargo lane');
+ const nav=createNav(s),field=nav.field(s.spawn.x,s.spawn.z);for(const q of [...s.stations,...s.crew,s.cargoStaging,s.cargoPanel])assert.ok(field[nav.snap(q.x,q.z)]>=0,q.id);
 });
 
 test('the actual walker reaches the rack, dispatch, motor service and relocated hold, then returns to the lift',()=>{
@@ -43,7 +44,7 @@ test('the actual walker reaches the rack, dispatch, motor service and relocated 
  for(const id of ['gun:m41a_pulse_rifle','launch','sortie','eva','ride:skerry','ridefuel','ridefix','load:parts','unload:parts']){
   const at=standingPoint(s,list,id);routes.push({id,...walkTo(w,at)});w.step(.05,{yaw:Math.atan2(list.find(q=>q.id===id).x-w.player.x,list.find(q=>q.id===id).z-w.player.z),pitch:Math.atan2(list.find(q=>q.id===id).y-1.66,Math.hypot(list.find(q=>q.id===id).x-w.player.x,list.find(q=>q.id===id).z-w.player.z))});w.work(.01,{});assert.equal(w.player.device?.id,id);
  }
- for(const [x,z] of [[-12.5,40],[12.5,40],[12.5,19],[0,-3]])routes.push({id:`lane:${x}:${z}`,...walkTo(w,{x,z})});
+ for(const [x,z] of [[-12.5,40],[12.5,40],[22.5,40],[22.5,19],[18.3,25.3],[0,-3]])routes.push({id:`lane:${x}:${z}`,...walkTo(w,{x,z})});
  assert.ok(routes.some(q=>q.panels>0),'the armory threshold is opened by its actual panel action');assert.ok(routes.reduce((n,q)=>n+q.travelled,0)>100);assert.ok(Math.hypot(w.player.x,w.player.z+3)<.25);console.log('HANGAR PHYSICAL ROUTE',JSON.stringify(routes));
 });
 

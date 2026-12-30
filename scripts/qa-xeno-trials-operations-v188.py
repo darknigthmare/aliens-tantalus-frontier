@@ -45,7 +45,7 @@ def open_system(p, reload=False):
     if reload:
         p.reload(wait_until='domcontentloaded')
     else:
-        p.goto(a.base, wait_until='domcontentloaded')
+        p.goto(a.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     p.locator('#title-start').click(timeout=45000)
     p.locator('#title-options').click()
     p.wait_for_timeout(350)

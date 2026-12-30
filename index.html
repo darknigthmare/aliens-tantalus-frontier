@@ -13,6 +13,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/openai/pwa/tantalus-frontier-icon-192-v68.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/openai/pwa/tantalus-frontier-icon-512-v68.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/openai/pwa/tantalus-frontier-icon-192-v68.png">
+  <link rel="stylesheet" href="/game-launcher.css" data-launcher-style>
+  <script type="module" src="/src/game-launcher.js"></script>
+  <template id="tantalus-head">
   <script src="/src/intro-boot-v188.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/specimen-bench-v106.css">
@@ -40,9 +43,35 @@
   <link rel="stylesheet" href="/player-appearance-v126.css">
   <link rel="stylesheet" href="/src/ship-port-v87.css">
   <link rel="stylesheet" href="/src/refuge-v87.css">
+  </template>
   <title>ALIENS: TANTALUS FRONTIER</title>
 </head>
 <body>
+  <main id="game-launcher" class="game-launcher" aria-labelledby="game-launcher-heading">
+    <header class="launcher-header"><p class="launcher-kicker" data-launch-text="imprint">DARKNIGTHMARE · FRONTIÈRE COLONIALE</p><label class="launcher-language"><span data-launch-text="language">LANGUE</span><select id="launcher-language" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select></label></header>
+    <p class="launcher-eyebrow" data-launch-text="eyebrow">DEUX JEUX · DEUX DESTINÉES</p>
+    <h1 id="game-launcher-heading" data-launch-text="heading">Choisissez votre affectation.</h1>
+    <p class="launcher-intro" data-launch-text="intro">La frontière attend. À vous de choisir comment la traverser.</p>
+    <nav class="launcher-games" aria-label="Choix du jeu" data-launch-aria="games">
+      <a class="launcher-game launcher-tantalus" id="launch-tantalus" href="/tantalus/">
+        <span class="launcher-number">01 / <span data-launch-text="twoD">AVENTURE 2D</span></span>
+        <span class="launcher-art launcher-art-tantalus" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2>ALIENS: TANTALUS FRONTIER</h2>
+        <p data-launch-text="tantalus">Explorez le Tantalus, préparez Echo-9 et menez vos opérations sur la Frontière.</p>
+        <span class="launcher-action" data-launch-text="enterTantalus">REJOINDRE LE TANTALUS</span>
+      </a>
+      <a class="launcher-game launcher-uscm" id="launch-uscm" href="/uscm/game.html">
+        <span class="launcher-number">02 / <span data-launch-text="threeD">CARRIÈRE USCM · 3D</span></span>
+        <span class="launcher-art launcher-art-uscm" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2>USCM : THE PERPETUAL CONQUEST</h2>
+        <p data-launch-text="uscm">Incarnez votre Marine. Vie à bord, voyages, descentes et combats avec votre escouade.</p>
+        <span class="launcher-action" data-launch-text="enterUscm">PRENDRE DU SERVICE</span>
+      </a>
+    </nav>
+    <footer class="launcher-footer"><span data-launch-text="saves">Chaque jeu conserve sa propre progression.</span><span data-launch-text="controls">FLÈCHES / CROIX · ENTRÉE / A POUR CHOISIR</span></footer>
+  </main>
+  <noscript>Activez JavaScript pour lancer le jeu. / Enable JavaScript to launch a game.</noscript>
+  <template id="tantalus-shell">
   <div id="intro-v188" class="intro-v188" data-phase="credit" data-mode="full">
     <div class="intro-v188__space" aria-hidden="true"></div>
     <div class="intro-v188__stars" aria-hidden="true"></div>
@@ -377,5 +406,6 @@
 <!-- OTH MARION V1 BEGIN -->
 <script type="module" src="/src/oth-v1/oth-bridge.js"></script>
 <!-- OTH MARION V1 END -->
+  </template>
 </body>
 </html>

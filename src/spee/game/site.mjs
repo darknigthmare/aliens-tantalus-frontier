@@ -162,12 +162,15 @@ function missionBase(m,seed){
 // Hadley's Hope, LV-426: the street between the garage and the barracks, the operations centre, then the passages behind it.
 // `decor` is what the street shows, `corridor` rooms are the eight-sided passages: solid either side of a 2.3 m floor.
 function missionHadley(m,seed){
+ const defence=m.id==='homage-hadley-sentries';
  const C='corridor',R=[['pad',0,0,'pad',[]],['st1',0,1,'street',[]],['st2',0,2,'street',[]],['lock',0,3,C],['hub',0,4,'services',['locker','breaker','pipes','locker']],['ops',0,5,'control',['crt','crt','crt','locker']],
   ['ce',1,4,C],['mess',2,4,'mess',['table','table','counter','locker']],['cm',2,5,C],['medlab',2,6,'lab',[]],['quarters',2,7,'quarters',['bunk','bunk','locker','bunk']],['cq',1,7,C],
   ['cw',-1,4,C],['habitat',-2,4,'habitat',['bunk','bunk','locker','table']],['ch',-2,5,C],['stores',-2,6,'storage',['crate','barrel','crate','rack']],['power',-2,7,'generator',['generator','breaker','pipes','barrel']],['cp',-1,7,C],
   ['cn',0,6,C],['junction',0,7,'services',['pipes','crate','breaker','barrel']],['cx',0,8,C],['processor',0,9,'generator',['terminal',null,'pipes','barrel']],['nest',0,10,'nest',['resin','egg','egg','resin']]];
+ if(defence)R.push(['tunnel-a',-3,4,'services',[]],['tunnel-b',-3,5,C],['tunnel-c',-3,6,'services',[]]);
  const rooms=R.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props:props??[],tall:id==='processor'||id==='nest'?5.3:undefined,fit:{medlab:[],processor:[],nest:[]}[id],vent:kind===C||['street','pad'].includes(kind)||id==='processor'||id==='nest'?false:undefined})),street=['pad','st1','st2'];
  const links=['pad st1','st1 st2','st2 lock','lock hub','hub ops','hub ce','ce mess','mess cm','cm medlab','medlab quarters','quarters cq','cq junction','hub cw','cw habitat','habitat ch','ch stores','stores power','power cp','cp junction','ops cn','cn junction','junction cx','cx processor','processor nest'].map(t=>{const [a,b]=t.split(' ');return street.includes(b)?{a,b,wide:true,gap:CELL}:{a,b};});
+ if(defence)links.push(...[['habitat','tunnel-a'],['tunnel-a','tunnel-b'],['tunnel-b','tunnel-c'],['tunnel-c','stores']].map(([a,b])=>({a,b,wide:true,gap:2.4})));
  const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:street,seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
  for(const b of site.boxes){if(b.mat==='fence'){b.mat='bound';b.max[1]=12;}
   // The front of the operations centre stands on this line and is drawn by its own model.
@@ -197,10 +200,31 @@ function missionHadley(m,seed){
  site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
  site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
  for(const [id,x,y,z] of [['pad',-4.6,5.6,2],['st1',4.6,5.2,15.6],['st2',-4.4,5.2,17.2]])Object.assign(site.lamps.find(l=>l.room===id),{x,y,z,flicker:id==='st1'});
- const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['ops',0,-3.65],hh_medlab:['medlab',-1.9,-1.4],hh_processor:['nest',0,1.6]},barricade=site.doors.find(d=>d.a==='hub'&&d.b==='ops'||d.a==='ops'&&d.b==='hub');
+ const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['ops',0,-3.65],hh_medlab:['medlab',-1.9,-1.4],hh_processor:['nest',0,1.6],hh_sentry_setup:['tunnel-a',0,1.9],hh_sentry_hold:['tunnel-a',0,1.9],hh_sentry_relay:['power',0,0]},barricade=site.doors.find(d=>d.a==='hub'&&d.b==='ops'||d.a==='ops'&&d.b==='hub');
  site.points=m.objectives.map(o=>{const [id,dx,dz]=goal[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id,...(o.stage==='hh_barricade'?{doorId:barricade.id}:{})};});
+ if(defence){site.specimens=[];site.sentryPositions=[{x:-30,z:41,yaw:0},{x:-30,z:43,yaw:0}];}
  site.spots=rooms.filter(q=>!street.includes(q.id)&&q.kind!==C&&q.id!=='ops').sort((a,b)=>depth.get(a.id)-depth.get(b.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
  return site;
+}
+// Alien (1979): crescent wreck, ribbed entrance, fossilised pilot, egg hold.
+// Film-visible landmarks are preserved; the metric route joining them is an original SPEE connector.
+function missionDerelict(m,seed){
+ const R=[['pad',-3,-4,'pad'],['ridge',-3,-3,'pad'],['entry',-3,-2,'gallery'],['passage',-3,-1,'gallery'],['vestibule',-3,0,'gallery'],['pilot',-3,1,'gallery'],['throat',-3,2,'gallery'],['eggs',-3,3,'nest'],['hold',-2,3,'nest'],['bypass',-2,2,'gallery'],['gallery',-2,1,'gallery']],
+  rooms=R.map(([id,gx,gz,kind])=>({id,gx,gz,kind,props:[],fit:[],vent:false,tall:id==='pilot'?8.5:['eggs','hold'].includes(id)?7:undefined})),
+  links=['pad ridge','ridge entry','entry passage','passage vestibule','vestibule pilot','pilot throat','throat eggs','eggs hold','hold bypass','bypass gallery','gallery pilot'].map(t=>{const [a,b]=t.split(' ');return {a,b,wide:true,gap:['pad','ridge'].includes(a)?10:3.2};}),
+  site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',height:5.3,openRooms:['pad','ridge'],seed:m.id+seed}),at=id=>rooms.find(q=>q.id===id);
+ site.look='derelict';site.derelict={hull:{x:0,z:15},pilot:{x:-30,z:10},reference:'Alien (1979), theatrical cut',metricStatus:'ORIGINAL_CONNECTOR'};
+ for(const b of site.boxes)if(b.mat==='fence'){b.mat='bound';b.max[1]=18;}
+ site.doors.length=0;site.decor=[{id:'derelict_hull',x:0,z:15,yaw:0},{id:'derelict_pilot',x:-30,z:10,yaw:0}];
+ // Keep the pilot's dais solid and the observation aisle clear on all four sides.
+ site.boxes.push({id:'pilot-dais',min:[-31.65,0,8.2],max:[-28.35,4.6,12.6],mat:'prop'});
+ site.derelictRibs=rooms.filter(q=>['entry','passage','vestibule','throat','bypass'].includes(q.id)).map(q=>({x:q.x,z:q.z,height:q.tall??site.height}));
+ for(const id of ['eggs','hold']){const q=at(id);for(const [dx,dz] of [[-3,-3],[3,-3],[-3,3],[3,3],[-1.5,3],[1.5,-3]]){const x=q.x+dx,z=q.z+dz;site.props.push({kind:'egg',x,y:0,z,yaw:(dx+dz)*.2,room:id});site.boxes.push({id:'egg'+site.boxes.length,min:[x-.4,0,z-.4],max:[x+.4,.9,z+.4],mat:'prop'});}}
+ const goals={de_signal:['ridge',0,-1],de_entrance:['entry',0,-2],de_pilot:['pilot',3.1,2.7],de_eggs:['eggs',0,0],de_return:['pad',0,-1]};
+ site.points=m.objectives.map(o=>{const [id,dx,dz]=goals[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id};});
+ const depth=roomDepths(rooms,links,'pad');site.spots=rooms.filter(q=>['eggs','hold','bypass'].includes(q.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
+ site.lamps=[];
+ site.spawn={x:-30,z:-42};site.exit={x:-30,z:-43};return site;
 }
 // The two ships of the archives, laid out after the films instead of drawn at random.
 Object.assign(PROP_SIZE,{nmess:[2.9,1,2.9],nconsole:[2.5,2.34,.9],nseat:[.78,1.4,.7],floodtall:[1.3,2.6,1.05]});
@@ -261,7 +285,7 @@ export function createPostSite(mission,seed=2179){
 }
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.id==='homage-hadley'?missionHadley(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
@@ -293,7 +317,7 @@ export function createHubSite(deck){
  const rooms=d.rooms.map(([id,gx,gz,kind,props])=>({id,gx,gz,kind,props,fit:FITTINGS[id]??[],vent:false})),links=d.links.map(([a,b,wide])=>({a,b,wide:Boolean(wide)}));
  if(deck==='C'){
   // One continuous working volume; the old four bay identifiers keep their stations.
-  for(let gz=1;gz<=4;gz++)for(let gx=-1;gx<=1;gx++){
+  for(let gz=1;gz<=4;gz++)for(let gx=-1;gx<=2;gx++){
    let room=rooms.find(q=>q.gx===gx&&q.gz===gz);
    if(!room){room={id:`hangar-c-${gx}-${gz}`,gx,gz,kind:'hangar',vent:false};rooms.push(room);}
    room.props=[];room.fit=[];
@@ -302,7 +326,7 @@ export function createHubSite(deck){
   for(const a of bays)for(const b of bays)if(b.gx===a.gx+1&&b.gz===a.gz||b.gz===a.gz+1&&b.gx===a.gx){let link=links.find(l=>l.a===a.id&&l.b===b.id||l.a===b.id&&l.b===a.id);if(!link){link={a:a.id,b:b.id};links.push(link);}link.wide=true;link.gap=CELL;}
  }
  const site=indoorSite({id:'vesta6-'+deck,env:'vesta6',rooms,links,start:'lift',height:deck==='C'?HANGAR_C.height:3.4,seed:'vesta6'+deck});
- if(deck==='C')site.boxes=site.boxes.filter(b=>b.mat!=='wall'||b.min[0]<-14.79||b.max[0]>14.79||b.min[2]<5.21||b.max[2]>44.79);
+ if(deck==='C')site.boxes=site.boxes.filter(b=>b.mat!=='wall'||b.min[0]<-14.79||b.max[0]>24.79||b.min[2]<5.21||b.max[2]>44.79);
  const at=(room,dx,dz)=>{const m=rooms.find(q=>q.id===room);return{x:m.x+dx,z:m.z+dz,room};};
  // Sleepers lie side by side, heads to the machinery; officers sit at their consoles.
  const seats={A:[['conseat',-.75,12.6,0],['conseat',.75,12.6,0],['conseat',-2.6,9.35,-Math.PI/2],['conseat',-2.6,10.7,-Math.PI/2]],B:[-3.7,-1.85,0,1.85,3.7].map(x=>['cryopod',x,12.15,Math.PI])}[deck]??[];
@@ -310,7 +334,7 @@ export function createHubSite(deck){
  site.boxes.push(...fittedBoxes(deck));site.deck=deck;for(const l of site.lamps)l.flicker=false;
  if(deck==='C')site.decor=[[14.78,7.5],[14.78,12.5],[14.78,37.5],[14.78,42.5]].map(([x,z])=>({id:'sulaco_catwalk',x,z,yaw:-Math.PI/2}));
  // The dropship rests across the two rear bays; its hull is solid, its wings are walked under.
- if(deck==='C'){site.ship={...HANGAR_C.ship};site.apc={...HANGAR_C.apc};site.loader={...HANGAR_C.loader};site.boxes.push(...hangarVehicleBoxes());}
+ if(deck==='C'){site.cargoStaging={x:20,z:28,yaw:Math.PI/2};site.cargoPanel={x:18.3,y:1.2,z:23.2,yaw:0};site.ship={...HANGAR_C.ship};site.apc={...HANGAR_C.apc};site.loader={...HANGAR_C.loader};site.boxes.push(...hangarVehicleBoxes());}
  site.stations=[...d.stations.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)})),{id:'lift',...at('lift',0,-3)}];
  site.crew=d.crew.map(([id,room,dx,dz])=>({id,...at(room,dx,dz)}));
  site.stations.at(-1).panel={x:0,z:-4.72,yaw:0};setDoorModes(site);

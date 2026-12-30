@@ -91,7 +91,7 @@ async function main(){await fs.mkdir(output,{recursive:true});const module=await
  browser=await chromium.launch({headless:true,executablePath:process.env.ATF_CHROMIUM_EXECUTABLE||'/usr/bin/chromium'});
  const context=await browser.newContext({viewport:{width:1600,height:1000},serviceWorkers:'block'});page=await context.newPage();page.setDefaultTimeout(30000);
  page.on('pageerror',e=>report.pageErrors.push(e.message));page.on('requestfailed',r=>report.requestFailures.push({url:r.url(),error:r.failure()?.errorText}));
- await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();
+ await page.goto(new URL('/tantalus/', base).href,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();
  await page.locator('[data-view="settings"]').click();const idle=fixture();await fs.writeFile(join(output,'idle-profile-fixture.json'),JSON.stringify(idle,null,2));
  await page.locator('#save-import').setInputFiles({name:'hub-navigation-idle.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(idle))});
  await page.getByText('Sauvegarde importée et migrée.',{exact:true}).last().waitFor();await page.locator('[data-view="hub"]').click();

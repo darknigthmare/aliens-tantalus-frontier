@@ -13,6 +13,8 @@ export function createAutopilot(op,{immortal=false}={}){
   if(op.body&&(op.body.s.pack>0||p.medkits>1)&&p.health<90&&!op.enemies.some(e=>e.hp>0&&e.visible&&!e.surrendered)&&(q=>q&&!q.jab)(op.body.need(op.medical.state,p.health,p.medkits)))input.care=true;
   const o=op.objective,t=op.devices.find(q=>q.index===op.objectiveIndex&&q.doorId)??op.target,d=Math.hypot(t.x-p.x,t.z-p.z);
   const foe=op.enemies.filter(e=>e.hp>0&&!e.hidden&&!e.surrendered&&e.visible).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
+  // A defence starts only after the reference player has actually deployed its assigned sentry.
+  if(o?.requireSentries&&d<2&&!op.turrets.some(t=>t.enabled&&t.rounds>0&&Math.hypot(t.x-op.target.x,t.z-op.target.z)<7)&&p.turrets>0){input.turret=true;input.yaw=0;return op.step(dt,input);}
   const fight=foe&&op.armed&&Math.hypot(foe.x-p.x,foe.z-p.z)<26;
   const work=o&&['use','take','scan','weld','choice'].includes(o.type)&&d<(op.scanTarget?.range?Math.min(.35,op.scanTarget.range/3):2)&&!p.vehicle,wait=['hold','seize'].includes(o?.type)&&d<4;
   if(!work&&!wait&&d>(op.scanTarget?.range ? .35 : 1.2)){

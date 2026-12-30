@@ -180,7 +180,7 @@ try:
                 page.on('response', lambda response: report['httpErrors'].append(
                     dict(url=response.url, status=response.status)) if response.status >= 400 else None)
                 page.on('dialog', lambda dialog: dialog.accept())
-                page.goto(args.base, wait_until='domcontentloaded')
+                page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
                 page.locator('#title-start').click()
                 page.locator('#title-options').click()
                 page.locator('#save-import').set_input_files(

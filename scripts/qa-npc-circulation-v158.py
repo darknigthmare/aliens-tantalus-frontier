@@ -175,7 +175,7 @@ with sync_playwright() as pw:
     page.on('dialog', lambda dialog: dialog.accept())
     try:
         phase('native title and disclosed profile import')
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-options').click()
         page.locator('#save-import').set_input_files({'name': 'circulation-v158.json', 'mimeType': 'application/json', 'buffer': fixture()})

@@ -55,6 +55,8 @@ def static_site(root, base):
         return
 
     class Handler(SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
         def log_message(self, *_args):
             pass
 
@@ -592,6 +594,7 @@ def main():
             check("Leaving the tableau preserves the exact campaign bytes", storage(page)[DLC_KEY] == stored_before_tableau)
             if not args.skip_title:
                 page.locator("#returnHost").click()
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-start").wait_for(state="visible")
                 page.locator("#title-start").click()
                 page.locator("#title-covenant").wait_for(state="visible")

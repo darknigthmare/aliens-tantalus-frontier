@@ -61,7 +61,7 @@ test('UA571 rejects dead, hidden, surrendered and strongly cloaked targets and n
 test('UA571 checkpoint preserves remaining kit, world pose, ammunition and cooldown without replaying a shot',()=>{
  const op=range(),t=deploy(op);target(op);advance(op,.3);const cp=JSON.parse(JSON.stringify(op.checkpoint()));assert.equal(cp.sentryKits,0);assert.ok(cp.sentries[0].rounds<500);assert.ok(!('firing' in cp.sentries[0]));
  const again=createFieldOperation({mission,resume:cp,turret:true}),q=again.turrets[0];assert.equal(again.player.turrets,0);assert.equal(q.firing,0);assert.deepEqual({...q,firing:undefined},{...cp.sentries[0],firing:undefined});assert.ok(!again.drain().some(e=>e.type==='allyShot'));
- delete cp.sentries;delete cp.sentryKits;const legacy=createFieldOperation({mission,resume:cp,turret:true});assert.equal(legacy.player.turrets,1);assert.deepEqual(legacy.turrets,[]);
+ delete cp.sentries;delete cp.sentryKits;delete cp.sentryInventory;const legacy=createFieldOperation({mission,resume:cp,turret:true});assert.equal(legacy.player.turrets,1);assert.deepEqual(legacy.turrets,[]);
 });
 test('UA571 checkpoint rejects malformed inventory, duplicate IDs, non-finite poses and invalid firing state',()=>{
  const op=range();deploy(op);const cp=op.checkpoint();

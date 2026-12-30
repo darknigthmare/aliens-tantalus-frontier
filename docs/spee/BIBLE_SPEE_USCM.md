@@ -379,3 +379,13 @@ Liens rétablis dans la Bible principale (anciennement signalés « liens V105+ 
 
 
 
+
+## Raccord jouable — lanceur commun et équipements LV-426
+
+Le lanceur commun ouvre **ALIENS: TANTALUS FRONTIER** en Canvas 2D à `/tantalus/`, ou **USCM : THE PERPETUAL CONQUEST** avec SPEE 3D à `/uscm/game.html`. Les moteurs et les profils restent séparés ; le menu neutre ne charge pas les jeux avant le choix. Les deux cartes ont une commande clavier, manette et tactile, une langue explicite et un retour au choix des jeux.
+
+Les hommages `homage-hadley-sentries` et `homage-derelict` restent hors de la campagne originale. Ils utilisent les vrais états d'armes, sentinelles, objectifs et reprises. Le M56 possède une assistance AUTO/MANUEL et son HMS ; la UA-571-C conserve ses munitions lors des manipulations et protège le personnel dans l'axe. Les coordonnées des anciennes reprises de Hadley ne sont pas réinterprétées.
+
+Le [suivi des modèles, dixième passe](SPEE_USCM_V195_MODELES_REFERENCES.md) précise les changements, commandes, références effectivement examinées, captures et limites. Le plan officiel RPG de 5 m et le parcours existant de cellules de 10 m restent distincts. Aucun modèle ou intérieur n'est déclaré conforme 1:1 sur la seule base d'un test technique.
+
+Le transport M577 se prépare désormais sur une vraie commande de plateforme, pont C : chargement, levage puis arrimage temporisé. Un M577 chargé suit le dropship, conserve sa pose à l'arrivée et se décharge avant conduite ; son retour et son arrimage conditionnent l'extraction s'il est encore utilisable. La carrière conserve l'état sans générer un véhicule gratuit à la reprise. La manœuvre reste une adaptation à trajectoire assistée, avec contrôles d'obstacles, d'acteurs et d'appuis ; voir le suivi de la dixième passe.

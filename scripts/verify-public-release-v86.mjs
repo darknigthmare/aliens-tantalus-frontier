@@ -1,3 +1,4 @@
+import { verifyCommonLauncherBundle } from './build-common-launcher.mjs';
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
@@ -82,7 +83,7 @@ const ROOT_FILES = new Set([
   'campaign-convoy-history-v162.css',
   'command-v110.css', 'echo9-v110.css', 'player-appearance-v126.css',
   '.gitattributes', '.gitignore', '.vercelignore', 'LICENSE_NOTICE.md',
-  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',
+  'index.html', 'game-launcher.css', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',
   'alien-survival-v70.css', 'bioforge-v80.css', 'catalog-v62.css', 'crew-v85.css', 'hub-level.css',
   'hub-stations-v61.css', 'mission-insertion-v62.css', 'placeables-v86.css', 'player-onboarding-v84.css',
   'runtime-level.css', 'sprite-gallery.css', 'styles-v50.css', 'styles.css', 'title-scene-v79.css', 'title-screen-v61.css',
@@ -1299,7 +1300,7 @@ const AUDIO_FILES = new Set(Object.entries(AUDIO_SLOTS_V77).flatMap(([kind, ids]
 const PRIVATE_TEXT = [
   /chatgpt\.com(?:[/?#]|$)/i,
   /g-p-[a-f0-9]{16,}/i,
-  /(?<![a-z])[a-z]:[\\/]+[^\s'"<>]+/i,
+  /(?<![a-z.])[a-z]:[\\/]+[^\s'"<>]+/i,
   /(?:\/Users\/|\/home\/)[a-z0-9._-]+\//i,
   /\.codex[\\/]|codex[-]remote[-]attachments/i,
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i,
@@ -2982,6 +2983,15 @@ const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools/spee-assets/models"
 ]);
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  if (['scripts/build-common-launcher.mjs','scripts/common-game-dev.mjs','scripts/verify-common-launcher.mjs'].includes(path)) return !built && !directory;
+  if (path === 'tantalus' || path === 'uscm' || path === 'uscm/assets') return built && directory;
+  if (path === 'tantalus/index.html' || path === 'uscm/game.html' || path === 'uscm/index.html' || path === 'uscm/release.json') return built && !directory;
+  if (/^uscm\/assets\/[a-zA-Z0-9_-]+\.(?:js|css|glb|png|jpg|webp|bin)$/.test(path)) return built && !directory;
+  if (['tools/spee-preview/field-equipment.mjs','scripts/verify-spee-field-equipment.mjs','tools/spee-preview/verify-uscm-lv426-browser.mjs','scripts/verify-spee-lv426-sites.mjs','scripts/verify-spee-smartgun-sentry-operations.mjs','tools/spee-assets/build_derelict.py','tools/spee-assets/models/derelict_arch.glb','tools/spee-assets/models/derelict_pilot.glb','tools/spee-assets/models/derelict_hull.glb','tools/spee-assets/models/derelict_wall.glb'].includes(path)) return !built && !directory;
+  if (['src/spee/game/dropship-cargo.mjs','scripts/verify-spee-dropship-cargo.mjs','scripts/verify-spee-cargo-field.mjs','src/spee/rendering/dropship-cargo-view.mjs','tools/spee-preview/verify-dropship-cargo-view.mjs','tools/spee-preview/cargo-mode.mjs','tools/spee-preview/verify-cargo-mode.mjs','tools/spee-preview/verify-dropship-loading-browser.mjs','tools/spee-assets/build_m56_hms.py','tools/spee-assets/models/m56_hms.glb','src/spee/rendering/smartgun-hms-view.mjs'].includes(path)) return !built && !directory;
+  if (['docs/spee/reviews-20261230/dropship-loading-browser.json','docs/spee/reviews-20261230/lv426-browser.json','docs/spee/reviews-20261230/production-portal.json'].includes(path)) return !built && !directory;
+  if (path === 'docs/spee/reviews-20261230') return !built && directory;
+  if (['launcher.png','lv426-sentry.png','derelict-exterior.jpg','derelict-pilot.jpg','m56-reload-fps.jpg','m56-reload-tps.jpg','cargo-staging.jpg','cargo-loading.jpg','cargo-secured.jpg','cargo-terrain.jpg'].some(name=>path === 'docs/spee/reviews-20261230/'+name)) return !built && !directory;
   if (SPEE_SOURCE_FILES_V150.has(path)) return !built && !directory;
   if (SPEE_SOURCE_DIRS_V150.has(path)) return !built && directory;
   if (typeof path === 'string' && /^(?:docs\/spee\/|src\/spee\/|tools\/spee-(?:preview|assets)\/|scripts\/verify-spee-)/.test(path)) return false;
@@ -3233,6 +3243,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
       const path = prefix + entry.name;
       assert.equal(entry.isSymbolicLink(), false, `Unexpected symbolic link: ${path}`);
       if (!prefix && ROOT_IGNORES.has(entry.name)) continue;
+      // The separately installed development bundler is never part of a player release.
+      if (!built && path === 'tools/spee-preview/node_modules') continue;
       assert.equal(isPublicDistributionPathV86(path, { directory: entry.isDirectory(), built }), true, `Unapproved distribution path: ${path}`);
       if (entry.isDirectory()) { await walk(join(directory, entry.name), path + '/'); continue; }
       assert.equal(entry.isFile(), true, `Unsupported filesystem entry: ${path}`);
@@ -3295,6 +3307,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
     }
   }
   await walk(resolve(root));
+  if (built) await verifyCommonLauncherBundle(root);
   // Scan admitted paths and private text first, including partial adversarial
   // fixtures. A complete source validation still requires the exact archives.
   await verifyProjectRecoveryArchive20261116(root, { built });

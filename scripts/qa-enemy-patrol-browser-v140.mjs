@@ -38,7 +38,7 @@ try {
         patrol: enemy.tacticsV130?.patrolV140 ? { ...enemy.tacticsV130.patrolV140 } : null,
         rear: enemy.rearEntryV130?.phase })) } : null;
   });
-  await page.goto(process.env.ATF_BASE_URL || 'http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', process.env.ATF_BASE_URL || 'http://127.0.0.1:4173').href, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
   const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.scene = 'command';
   await page.locator('#save-import').setInputFiles({ name: 'enemy-patrol-legacy-profile-v140.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(save)) });

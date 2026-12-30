@@ -168,7 +168,7 @@ try {
       localStorage.setItem('atf-language-v185', 'fr');
       localStorage.setItem('fiorina-qa-seeded-v114', '1');
     }, { save: sourceFixture.save });
-    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' });
     await enterProfile(page);
     await commandMenu(page);
     check(`${cut}: native menu contains Fiorina`, await page.locator(`#command-mission-v110 option[value="${campaignId}"]`).count() === 1);

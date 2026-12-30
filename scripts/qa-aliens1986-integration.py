@@ -28,6 +28,8 @@ def static_site(root, base):
         yield base.rstrip("/")
         return
     class Handler(SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            return super().translate_path("/index.html" if path.split("?")[0] in ("/tantalus/", "/tantalus/index.html") else path)
         def log_message(self, *_args):
             pass
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(root)))
@@ -232,6 +234,7 @@ def main():
             if args.skip_title:
                 receipt["parentTitleUnexecuted"]="Requested --skip-title; native shell launch is not claimed"
             else:
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-screen").wait_for(state="visible",timeout=60000)
                 if page.locator("#title-start").is_visible():page.locator("#title-start").click()
                 page.locator("#title-aliens1986").wait_for(state="visible",timeout=30000)

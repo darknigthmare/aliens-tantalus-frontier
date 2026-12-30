@@ -181,7 +181,7 @@ def main():
             if args.dlc_only:
                 page.goto(base+route,wait_until="domcontentloaded")
             else:
-                page.goto(base+"/",wait_until="domcontentloaded")
+                page.goto(base+"/tantalus/",wait_until="domcontentloaded")
                 page.locator("#title-start").click(timeout=60000)
                 page.locator("#title-options").click()
                 page.locator('[data-panel="settings"].active').wait_for()
@@ -274,6 +274,7 @@ def main():
             if not args.dlc_only:
                 page.keyboard.press("Enter")
                 page.wait_for_url(base+"/")
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-start").wait_for(state="visible",timeout=60000)
                 page.wait_for_function("Boolean(globalThis.__ATF_V51__?.saveSystem)")
                 check("Return opens actual Frontier title",page.locator("#title-screen").is_visible())

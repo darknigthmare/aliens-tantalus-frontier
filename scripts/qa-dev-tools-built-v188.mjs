@@ -110,7 +110,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
   await context.addInitScript(OBSERVER);
   const page = await context.newPage(); watch(page);
-  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => globalThis.__ATF_V51__ && globalThis.__ATF_V61__, null, { timeout: 120000 });
   const normal = await page.evaluate(() => ({ session: typeof globalThis.__ATF_DEV_SESSION_V188__, own: !(globalThis.__QA_REAL_V188__.native() && globalThis.__QA_REAL_V188__.reaches()), indexedDB: typeof window.indexedDB,
     marker: document.documentElement.dataset.atfDevSession ?? null, hud: Boolean(document.querySelector('#atf-dev-hud-v188, [data-atf-dev-empty]')), counts: { ...globalThis.__QA_REAL_V188__.counts },
@@ -205,7 +205,7 @@ try {
   check('the developer files were fetched on demand (network), only once the launcher was opened', devRequests().length > 0, devRequests().length);
 
   // —— 3. The normal game again: it still finds the real profile ——
-  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => globalThis.__ATF_V51__ && globalThis.__ATF_V61__, null, { timeout: 120000 });
   for (let i = 0; i < 20 && await page.evaluate(() => { const intro = document.getElementById('intro-v188'); return Boolean(intro && intro.getClientRects().length); }); i += 1) { await page.keyboard.press('Escape'); await page.waitForTimeout(250); }
   await page.locator('#title-start').click({ timeout: 15000 }).catch(() => {});

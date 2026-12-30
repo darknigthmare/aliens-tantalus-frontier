@@ -473,7 +473,7 @@ with sync_playwright() as pw:
     page.on('dialog', lambda d: d.accept())
     try:
         phase('native unplayed Dossier and plan ownership')
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-options').click()
         page.locator('#save-import').set_input_files({'name': 'unplayed-lethe.json', 'mimeType': 'application/json', 'buffer': raw})

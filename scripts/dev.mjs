@@ -1,10 +1,10 @@
+import { commonGameDevelopment } from './common-game-dev.mjs';
 import { EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_MODULE_ROOT_V12 } from './public-alien-earth-dlc-admissions.mjs';
 import { RIVER_OF_PAIN_RUNTIME, RIVER_OF_PAIN_ROOT } from './river-of-pain-distribution.mjs';
 import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
 import { ALIEN_BLACKOUT_PUBLIC_FILES_20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { EXPEDITION_VOICE_ROOT_20261206, EXPEDITION_VOICE_PUBLIC_FILES_20261206 } from './public-expedition-voice-20261206.mjs';
 import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206 } from './public-expedition-english-20261206.mjs';
-import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -15,6 +15,7 @@ import { stampReleaseHtmlV143, stampXenoTrialsHtmlV207 } from './build-release-v
 import { createDevShellStamperV188 } from './dev-tools-server-v188.mjs';
 
 const root = process.cwd();
+const routeCommonGame = commonGameDevelopment(root);
 // Owner decision 2026-12-06 (RM-7): the title's DLC menu opens Blackout; serve exactly its two public files, as a build does.
 const BLACKOUT_PUBLIC_PATHS = new Set(ALIEN_BLACKOUT_PUBLIC_FILES_20261206.map(row => row.path));
 // Owner decisions 2026-12-06 (RM-5-b-2, RM-7-b, RM-7-c): the expedition voice frame and its exact public files.
@@ -43,6 +44,7 @@ function safePath(url) {
     return EARTH_RUNTIME_FILES_V12.includes(file) ? join(root, EARTH_MODULE_ROOT_V12, file) : null;
   }
   // Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials edition, as /xeno-trials or /xeno-trials.html.
+  if (relative === 'tantalus' || relative === 'tantalus/' || relative === 'tantalus/index.html') return join(root, 'index.html');
   if (relative === 'xeno-trials') return join(root, 'xeno-trials.html');
   if (relative === 'archives' || relative.startsWith('archives/')) return null;
   if (relative === EXPEDITION_VOICE_ROOT_20261206 || relative === EXPEDITION_VOICE_ROOT_20261206 + '/') return join(root, EXPEDITION_VOICE_ROOT_20261206, 'index.html');
@@ -61,8 +63,12 @@ await writeAudioManifestV77(root);
 // Spec 012: same shell as the public build (release labels, then the inline dev bootstrap, inert without the dev query).
 const devShell = await createDevShellStamperV188(root);
 const shellHtml = html => devShell(stampReleaseHtmlV143(html, APP_RELEASE_V143));
-const aliens1986Development = await renderAliens1986RasterV116({ root });
+let aliens1986Development;
+const loadAliens1986Development = () => aliens1986Development ||= import('./derive-aliens1986-raster-v116.mjs')
+  .then(({ renderAliens1986RasterV116 }) => renderAliens1986RasterV116({ root }))
+  .catch(error => { aliens1986Development = null; throw error; });
 createServer(async (request, response) => {
+  if (await routeCommonGame(request, response)) return;
   // Spec 012: the hidden developer launcher (devtools/); the game page isolates itself (inline bootstrap).
   if ((request.url || '').split('?')[0] === '/dev') { response.writeHead(302, { location: '/devtools/' }).end(); return; }
   const earthRequest = (request.url || '/').split('?');
@@ -77,7 +83,7 @@ createServer(async (request, response) => {
     const bytes = await readFile(file);
     const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8'))
       : file === join(root, 'xeno-trials.html') ? stampXenoTrialsHtmlV207(bytes.toString('utf8'), APP_RELEASE_V143)
-      : file === join(root, ALIENS1986_RUNTIME_ROOT, 'game.html') ? aliens1986Development.html : bytes;
+      : file === join(root, ALIENS1986_RUNTIME_ROOT, 'game.html') ? (await loadAliens1986Development()).html : bytes;
     response.writeHead(200, {
       'content-type': mime[extname(file)] || 'application/octet-stream',
       'cache-control': extname(file) === '.html' ? 'no-store' : 'public, max-age=60',
@@ -103,4 +109,4 @@ createServer(async (request, response) => {
       response.end(body);
     } catch { response.writeHead(404).end('Not found'); }
   }
-}).listen(port, '127.0.0.1', () => console.log(`ALIENS: TANTALUS FRONTIER running at http://127.0.0.1:${port}`));
+}).listen(port, process.env.HOST || '0.0.0.0', () => console.log(`ALIENS: TANTALUS FRONTIER running at http://127.0.0.1:${port}`));

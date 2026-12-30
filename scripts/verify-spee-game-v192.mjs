@@ -15,14 +15,14 @@ import {USCM_ARSENAL_1TO1,USCM_ALTERNATE_ARMS} from '../src/spee/core/arsenal-1t
 import {OPHIR_EPILOGUES} from '../src/spee/core/campaign-ophir.mjs';
 import {CITYBUILDER_STRUCTURES_V167} from '../src/spee/core/citybuilder-catalog.mjs';
 
-const run=(m,o={})=>{const op=createFieldOperation({mission:m,seed:2179,squad:['lindholm','zielinski'],...o}),bot=createAutopilot(op,{immortal:true});for(let i=0;i<30*600&&op.status==='active';i++)bot(1/30);return op;};
+const run=(m,o={})=>{const op=createFieldOperation({mission:m,seed:2179,squad:['lindholm','zielinski'],turret:Boolean(m.sentryKit),perks:{turrets:m.sentryKit??1},...o}),bot=createAutopilot(op,{immortal:true});for(let i=0;i<30*600&&op.status==='active';i++)bot(1/30);return op;};
 const graduate=c=>{for(const s of ['briefing_koury','armory_prep','ftl_hypersleep_jump'])assert.equal(c.hubTask(s).ok,true);};
 // Settles chapters from their real objectives; the walk itself is covered by the mission tests.
 const settle=(c,upTo,pick={})=>{while(c.state.completed<upTo){const m=c.missions().find(e=>e.mission.kind==='main'&&e.available&&!e.done).mission,choices={};for(const o of m.objectives)if(o.type==='choice')choices[o.stage]=pick[o.stage]??o.options[0][0];c.finish({missionId:m.id,ok:true,kills:4,shots:20,hits:12,civiliansSaved:3,civiliansLost:0,choices,squadHurt:[],health:80,arsenal:c.arsenal.checkpoint(),medical:c.medical.checkpoint()});}};
 
-test('V192 catalogue: 56 missions, all kinds, known places never in the campaign',()=>{
- const v=validateGameCatalog();assert.equal(v.count,56);
- const n=k=>MISSIONS.filter(m=>m.kind===k).length;assert.deepEqual([n('main'),n('loyalty'),n('faction'),n('expedition'),n('homage'),n('archive')],[12,7,5,21,8,3]);
+test('V192 catalogue: 58 missions, all kinds, known places never in the campaign',()=>{
+ const v=validateGameCatalog();assert.equal(v.count,58);
+ const n=k=>MISSIONS.filter(m=>m.kind===k).length;assert.deepEqual([n('main'),n('loyalty'),n('faction'),n('expedition'),n('homage'),n('archive')],[12,7,5,21,10,3]);
  for(const m of MISSIONS.filter(q=>q.kind==='main'))assert.ok(m.worldId.startsWith('OR-')&&!m.homageSite);
  assert.ok(!MISSIONS.includes(AVP_MISSION));
 });
@@ -130,6 +130,13 @@ const weaponRange=(weapon,kind='runner',count=2,perks={})=>{
  op.enemies.forEach((e,i)=>Object.assign(e,{x:(i?1:-1)*.44,y:.94,z:10,mid:1.6,hp:1000,hidden:false,surrendered:true}));op.drain();return op;
 };
 const rangeShot=op=>{op.step(.01,{fire:true});return op.drain().filter(e=>e.type==='shot');};
+// Declared sensor fixture: passive bodies retain their supplied measured speed while native time acquires the target.
+function acquireRange(op,crouch=false){
+ const samples=op.enemies.map(e=>({e,pose:{x:e.x,y:e.y,z:e.z,mid:e.mid,hp:e.hp,hidden:e.hidden,surrendered:e.surrendered,trackerSpeed:e.trackerSpeed,cloak:e.cloak}}));
+ const restore=()=>samples.forEach(({e,pose})=>Object.assign(e,pose,{think:999,cool:999,visible:false,awake:false,goal:{x:pose.x,z:pose.z},goalAt:999}));
+ for(let n=0;n<5;n++){restore();op.step(.05,{crouch});}restore();op.drain();return op;
+}
+
 test('M37A2 distributes one cartridge across eight physical pellets and two nearby bodies',()=>{
  const op=weaponRange('m37a2_shotgun'),before=op.arsenal.state.loaded.m37a2_shotgun,shots=rangeShot(op);
  assert.equal(shots.length,1);const shot=shots[0];assert.equal(shot.pellets.length,8);assert.ok(op.enemies.every(e=>e.hp<1000));
@@ -152,7 +159,7 @@ test('M37A2 pellets damage an egg but cannot reach it through a solid wall',()=>
  assert.ok(blocked.shot.pellets.every(p=>p.wall));assert.equal(blocked.op.player.hits,0);
 });
 test('M56 steers toward a moving visible target without enlarging the body; idle targets remain manual shots',()=>{
- const fire=(x,speed,extra={})=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x,z:10,mid:1.6,surrendered:false,trackerSpeed:speed,...extra});const [shot]=rangeShot(op);return {op,e,shot};};
+ const fire=(x,speed,extra={})=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x,z:10,mid:1.6,surrendered:false,trackerSpeed:speed,...extra});const [shot]=rangeShot(acquireRange(op));return {op,e,shot};};
  const acquired=fire(1,2);assert.ok(acquired.e.hp<1000);assert.ok(acquired.shot.end[0]>.7);
  const idle=fire(1,0);assert.equal(idle.e.hp,1000);assert.ok(Math.abs(idle.shot.end[0])<.9);
  assert.ok(fire(0,0).e.hp<1000);assert.equal(fire(2.5,2).e.hp,1000);
@@ -162,25 +169,25 @@ test('M56 steers toward a moving visible target without enlarging the body; idle
 test('M56 cannot acquire or hit a moving target behind a wall or a closed door',()=>{
  for(const door of [false,true]){const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
   if(door)op.site.doors.push({id:'range-door',x:0,z:5,axis:'z',width:10,open:0,welded:true});else op.site.boxes.push({min:[-10,-1,5],max:[10,5,5.2]});
-  const [shot]=rangeShot(op);assert.equal(e.hp,1000);assert.equal(shot.hit,false);assert.equal(shot.wall,true);
+  const [shot]=rangeShot(acquireRange(op));assert.equal(e.hp,1000);assert.equal(shot.hit,false);assert.equal(shot.wall,true);
  }
 });
 test('M56 skips an obscured best alignment and acquires the next visible moving body',()=>{
  const op=weaponRange('m56_smartgun'),[blocked,visible]=op.enemies;
  Object.assign(blocked,{x:0,z:10,mid:1.6,surrendered:false,trackerSpeed:2});Object.assign(visible,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
- op.site.boxes.push({min:[-.15,-1,5],max:[.15,5,5.2]});const [shot]=rangeShot(op);
+ op.site.boxes.push({min:[-.15,-1,5],max:[.15,5,5.2]});const [shot]=rangeShot(acquireRange(op));
  assert.equal(blocked.hp,1000);assert.ok(visible.hp<1000);assert.ok(shot.end[0]>.7);
 });
 test('M56 acquisition uses the vertical cone from the actual standing or crouched eye',()=>{
- const fire=crouch=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x:.9,z:10,mid:2.2,surrendered:false,trackerSpeed:2});op.step(.01,{fire:true,crouch});return e.hp;};
+ const fire=crouch=>{const op=weaponRange('m56_smartgun','runner',1),e=op.enemies[0];Object.assign(e,{x:.9,z:10,mid:2.2,surrendered:false,trackerSpeed:2});acquireRange(op,crouch);op.step(.01,{fire:true,crouch});return e.hp;};
  assert.ok(fire(false)<1000);assert.equal(fire(true),1000);
 });
 
 test('M56 exposes the same pure pre-dispersion aim used by the shot and falls back while hands are busy',()=>{
  const op=weaponRange('m56_smartgun','runner',1,{spread:0}),e=op.enemies[0];Object.assign(e,{x:1,z:10,mid:1.6,surrendered:false,trackerSpeed:2});
- const before=op.checkpoint(),aim=op.smartgunAim();assert.deepEqual(aim,{yaw:Math.atan2(1,10),pitch:0});
+ acquireRange(op);const before=op.checkpoint(),aim=op.smartgunAim();assert.deepEqual(aim,{yaw:Math.atan2(1,10),pitch:0});
  for(let i=0;i<8;i++)assert.deepEqual(op.smartgunAim(),aim);assert.deepEqual(op.checkpoint(),before);assert.deepEqual(op.drain(),[]);
- const [shot]=rangeShot(op);assert.ok(Math.abs(Math.atan2(shot.end[0],shot.end[2])-aim.yaw)<1e-12);assert.equal(shot.end[1],1.6);
+ const [shot]=rangeShot(acquireRange(op));assert.ok(Math.abs(Math.atan2(shot.end[0],shot.end[2])-aim.yaw)<1e-12);assert.equal(shot.end[1],1.6);
  Object.assign(e,{x:1,z:10,mid:1.6,trackerSpeed:2});op.player.reloading=1;assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
  op.player.reloading=0;op.player.down=1;assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});
  op.player.down=0;op.equip('m41a_pulse_rifle');assert.deepEqual(op.smartgunAim(),{yaw:0,pitch:0});

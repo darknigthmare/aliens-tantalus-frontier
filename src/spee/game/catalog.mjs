@@ -147,6 +147,14 @@ const S={
  stabilize_life_support:['use','Stabiliser l\'air de la capsule','Stabilise the capsule\'s air'],
  dock_salvaged_crew:['escort','Ramener les naufragés','Bring the castaways home'],
  // Homage sites: the player visits an empty or closed place after its film or game, or a sealed era record.
+ hh_sentry_setup:['use','Déployer une UA-571-C devant la ligne de défense','Deploy a UA-571-C at the defence line',{requireSentries:true}],
+ hh_sentry_hold:['hold','Tenir les tunnels de service','Hold the service tunnels',{seconds:40,enemy:'warrior',wave:2}],
+ hh_sentry_relay:['scan','Relever le relais et regagner la navette','Record the relay and return to the dropship'],
+ de_signal:['scan','Trianguler le signal au pied de l’épave','Triangulate the signal beside the wreck'],
+ de_entrance:['scan','Relever le passage dans la coque','Record the passage through the hull'],
+ de_pilot:['scan','Examiner le pilote fossilisé sans le toucher','Examine the fossilised pilot without touching it'],
+ de_eggs:['scan','Cartographier la soute aux œufs à distance','Map the egg hold from a distance'],
+ de_return:['use','Rappeler la navette depuis la balise extérieure','Recall the dropship from the exterior beacon'],
  hh_ops:['use','Rallumer la console du centre d\'opérations','Bring the operations console back up'],
  hh_barricade:['weld','Souder la porte sud','Weld the south door'],
  hh_medlab:['scan','Relever les cuves du laboratoire médical','Record the medlab stasis tubes'],
@@ -262,6 +270,8 @@ const M={
 };
 const HOMAGE=[
  ['homage-hadley','lv-426','Hadley\'s Hope','Hadley\'s Hope','LV-426, Zeta² Reticuli. La colonie est vide et la pluie n\'a pas cessé.','LV-426, Zeta² Reticuli. The colony is empty and the rain has not stopped.','colony',['hh_ops','hh_barricade','hh_medlab','hh_processor'],{drone:2,warrior:2},{sky:'rain',year:2179,place:'LV-426'}],
+ ['homage-hadley-sentries','lv-426','Hadley’s Hope, tunnels de service','Hadley’s Hope, service tunnels','Archive d’exercice, 2179. Déployer les sentinelles, tenir le couloir puis rejoindre le relais.','Training record, 2179. Deploy the sentries, hold the passage, then reach the relay.','colony',['hh_sentry_setup','hh_sentry_hold','hh_sentry_relay'],{drone:2,warrior:2},{sky:'rain',year:2179,place:'LV-426',sentryKit:2}],
+ ['homage-derelict','lv-426','LV-426, le Derelict','LV-426, the Derelict','Relevé isolé de l’épave : coque, pilote fossilisé et soute biologique. Aucun prélèvement.','An isolated wreck survey: hull, fossilised pilot and biological hold. No samples.','ruin',['de_signal','de_entrance','de_pilot','de_eggs','de_return'],{facehugger:2},{sky:'acheron',year:2179,place:'LV-426'}],
  ['homage-sevastopol','sevastopol-station','Sevastopol, San Cristobal','Sevastopol, San Cristobal','L\'aile médicale de la station Seegson. Quelque chose vit dans les conduits, et cela ne se tue pas.','The Seegson station\'s medical wing. Something lives in the vents, and it cannot be killed.','station',['sv_lobby','sv_rewire','sv_medical','sv_exit'],{stalker:1,joe:3},{year:2137,place:'KG-348',weapons:['m4a3_service_pistol','m240_incinerator']}],
  ['homage-fiorina','fiorina-161','Fiorina 161, la fonderie','Fiorina 161, the foundry','Pas d\'armes sur la planète. Du plomb, des portes et de l\'eau.','No weapons on the planet. Lead, doors and water.','forge',['fi_walkway','fi_bulkhead','fi_lead','fi_sprinkler'],{stalkerRunner:1},{unarmed:true,year:2179,place:'Fiorina 161'}],
  ['homage-lv223','lv-223','LV-223, la pyramide','LV-223, the pyramid','Un complexe d\'Ingénieurs, scellé depuis deux mille ans. On regarde, on ne touche pas.','An Engineer complex sealed for two thousand years. Look, do not touch.','ruin',['lv_entrance','lv_ampoule','lv_orrery'],none,{sky:'dust',year:2093,place:'LV-223'}],

@@ -164,6 +164,12 @@ export function createUscmArsenalLoadout(checkpoint=null){
    reserve[activeWeapon]-=moved;
    return {ok:true,reloaded:moved,loaded:loaded[activeWeapon],reserve:reserve[activeWeapon],led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
   },
+  takeReserve(weaponId,rounds){
+   if(!ARSENAL[weaponId]||!Number.isSafeInteger(rounds)||rounds<=0)throw Error('Invalid reserve transfer');
+   const available=reserve[weaponId]??0;if(!Number.isSafeInteger(available)||available<0)throw Error('Invalid reserve balance');
+   const moved=Math.min(rounds,available);reserve[weaponId]=available-moved;
+   return moved;
+  },
   throwFlare(){
    if(flares<=0)return {ok:false,reason:'no_flares'};
    flares-=1;
@@ -194,6 +200,7 @@ export function createUscmArsenalLoadout(checkpoint=null){
    loaded.m240_incinerator=100;
    reserve.m240_incinerator=Math.max(reserve.m240_incinerator,100);
    loaded.m4a3_service_pistol=12;
+   if(carriedWeapons.includes('m56_smartgun')){loaded.m56_smartgun=500;reserve.m56_smartgun=Math.max(reserve.m56_smartgun,500);}
    grenades30mm=Math.max(grenades30mm,4);
    flares=Math.max(flares,4);
    torchBatteryPct=100;

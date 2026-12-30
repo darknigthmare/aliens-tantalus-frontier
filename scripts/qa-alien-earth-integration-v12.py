@@ -323,7 +323,7 @@ def main():
         if args.scenario == "all":
             existing_context, page = new_context(with_earth=True)
             if not args.skip_title:
-                page.goto(host_url, wait_until="networkidle")
+                page.goto(origin + "/tantalus/", wait_until="networkidle")
                 page.locator('#title-start').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
@@ -477,7 +477,7 @@ def main():
             report["hostDocumentObservations"] = []
             cycles = []
             report["sameBrowserRoundTrips"] = {"cycles": cycles, "browserResetBetweenCycles": False, "backForwardCacheDisableFlagRemoved": True, "status": "running"}
-            page.goto(host_url, wait_until="networkidle")
+            page.goto(origin + "/tantalus/", wait_until="networkidle")
             for cycle in (1, 2):
                 page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()
                 if page.locator('#title-start').is_visible():
@@ -502,6 +502,9 @@ def main():
                     return_method = "real browser history back"
                 page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, wait_until="commit", timeout=15000)
                 page.wait_for_load_state("networkidle")
+                if page.locator("#launch-tantalus").count():
+                    page.locator("#launch-tantalus").click()
+                    page.wait_for_load_state("networkidle")
                 page.wait_for_timeout(300)
                 native_intact(page)
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Repeated return changed Earth bytes"
