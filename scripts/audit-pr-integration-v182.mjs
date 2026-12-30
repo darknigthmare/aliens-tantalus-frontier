@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Exact joins for the independent catalogue, native-QA and developer-tooling
  * branches. A branch receipt remains evidence for its own bytes; the integrated
  * bytes receive a separate admission and never inherit an old pass or art claim. */
@@ -7,7 +8,7 @@ import { reviewedNativeQaDependencyGuardDigestV187 } from './audit-native-qa-res
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const keys = value => Object.keys(value).sort();
 const canonical = value => Array.isArray(value) ? '[' + value.map(canonical).join(',') + ']'

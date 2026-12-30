@@ -25,7 +25,9 @@ jobs:
         with:
           node-version: '22'
       - name: Install locked dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - name: Verify source and the two distributions from one release build
         run: |
           npm run check

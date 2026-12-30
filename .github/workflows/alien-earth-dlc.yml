@@ -114,6 +114,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/earth-host-evidence"
           git rev-parse HEAD | tee "$RUNNER_TEMP/earth-host-evidence/source-commit.txt"
           npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/earth-host-evidence/dependencies.log"
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/earth-host-evidence/spee-dependencies.log"
       - name: Build the complete native distribution
         shell: bash
         run: |

@@ -561,7 +561,7 @@ function stepApproach(dt,i){
 function startField(options=null,landing=null){
  const o=options??G.career.fieldOptions(),m=o.mission;clearView();G.mode='field';G.op=createFieldOperation(o);if(landing)G.career.roughLanding(landing.quality);if(landing?.damage){G.op.player.health=Math.max(20,G.op.player.health-landing.damage);}
  G.view=createGameView(T,scene,camera,G.op.site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality],profile:G.career.profile,wardrobe:G.career.dress,op:G.op});if(query.has('auto'))G.auto=createAutopilot(G.op,{immortal:true});
- cargo.enterField(G.op,G.view,o);look.yaw=G.op.player.yaw;look.pitch=0;G.pingAt=0;audio.setMuffle(G.op.site.airless||G.op.site.underwater);audio.ambience(G.op.site.airless?'space':m.env==='surface'?(['rain','storm'].includes(missionSky(m))?'rain':'wind'):'dark');hide();say(tr(m),o.ride===false?`${brief(m)} ${L('vh_none')}`:brief(m),7);
+ cargo.enterField(G.op,G.view,o);look.yaw=G.op.player.yaw;look.pitch=0;G.pingAt=0;audio.setMuffle(G.op.site.airless||G.op.site.underwater);audio.ambience(G.op.site.airless?'space':m.env==='surface'?(['rain','storm'].includes(missionSky(m))?'rain':'wind'):'dark');hide();say(tr(m),o.ride===false&&!o.m577Cargo&&!o.resume?.m577Cargo?`${brief(m)} ${L('vh_none')}`:brief(m),7);
 }
 const objText=()=>{const o=G.op.objective;return o?tr(o)+(o.stage==='hh_medlab'&&G.op.specimens.length?` · ${G.op.specimens.filter(q=>q.recorded).length} / ${G.op.specimens.length}`:''):L('extract');};
 const SV=createSurvivalMode({hud,canvas,audio,opt,L,h,bar});

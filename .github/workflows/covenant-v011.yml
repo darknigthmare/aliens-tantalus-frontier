@@ -66,6 +66,7 @@ jobs:
       - name: Locked host dependencies and evidence directory
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
           mkdir -p "$RUNNER_TEMP/covenant-v011-evidence"
       - name: Runtime conservation, renderer fallback and title integration
         run: |

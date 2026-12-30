@@ -43,17 +43,22 @@ export const CI_WORKFLOW_FIXTURES_PASS5 = Object.freeze({
     ]
   },
   ".github/workflows/non-forge-regression-v163.yml": {
-    "currentSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871",
+    "currentSha256": "cecd1fe1b22f2c15ae38c8acc6c50008bfd9e7ef656028ddd5628adbae49f438",
     "publishedSha256": "3db6cc53887a07224afacb2a0e15df9889d4bd09319d2cf3b2ff91767463e518",
     "edits": [
       [
         0,
-        11866
+        993
+      ],
+      "        run: npm ci --ignore-scripts --no-audit --no-fund\n",
+      [
+        1146,
+        11961
       ],
       "              python scripts/qa-reload-branches-v163.py --base \"$ATF_BASE_URL\" --stage after --output \"$RUNNER_TEMP/atf-gameplay-v163/reloads\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/reloads.log\" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/reloads/report.json\"; }\n",
       [
-        13205,
-        16769
+        13300,
+        16864
       ]
     ]
   }

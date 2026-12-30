@@ -15,6 +15,14 @@ function range({smartgun=false,reserve=500,selected=mission,turret=true,squad=[]
 }
 function advance(op,seconds,input={}){for(let left=seconds;left>1e-8;left-=.05)op.step(Math.min(.05,left),input);}
 function deploy(op){op.step(.01,{turret:true});assert.ok(op.turrets.length);op.drain();return op.turrets.at(-1);}
+test('a field crate completes a loaded M56 band change and leaves a resumable checkpoint',()=>{
+ const selected={...mission,objectives:[{id:'qa_hold',stage:'qa_hold',type:'hold',fr:'Tenir',en:'Hold',seconds:99,enemy:'warrior',wave:0}]},op=range({smartgun:true,selected});
+ op.site.exit={x:0,z:0};op.player.health=80;
+ op.step(.01,{fire:true});op.step(.01,{reload:true});assert.ok(op.player.reloading>0);assert.equal(op.arsenal.state.loaded.m56_smartgun,499);
+ op.step(.01,{usePressed:true});assert.ok(op.drain().some(e=>e.type==='supply'));assert.equal(op.player.reloading,0);assert.equal(op.arsenal.state.loaded.m56_smartgun,500);
+ const cp=JSON.parse(JSON.stringify(op.checkpoint()));assert.equal(cp.weaponHandling,undefined);
+ const restored=createFieldOperation({mission:selected,resume:cp});assert.equal(restored.arsenal.state.activeWeapon,'m56_smartgun');assert.deepEqual(restored.arsenal.checkpoint(),op.arsenal.checkpoint());
+});
 function movingProxy(op){
  const e=op.enemies[0];Object.assign(e,{x:1,y:.61,z:12,mid:1.6,hp:10000,max:10000,hidden:false,surrendered:false,think:999,cool:999,visible:false,awake:false,goal:{x:1,z:12},goalAt:999,climb:0});
  // Supply measured motion explicitly, as in the existing controlled M56 range. No AI or enlarged hitbox is substituted.

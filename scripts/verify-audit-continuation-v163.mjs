@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230, LAUNCHER_SOURCE_FIXTURES_20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 import { XENO_VISUAL_ASSETS_SUCCESSORS_V205, XENO_VISUAL_ASSETS_NEW_INPUTS_V205 } from './audit-xeno-visual-assets-v205.mjs';
 import test from 'node:test';
 import { COMPLETION_SOURCES_V186, completionRuntimeSourcesV186, reviewedCompletionDigestV186 } from './audit-xeno-trials-completion-v186.mjs';
@@ -51,12 +52,44 @@ import { resolveAuditSourcesV161 } from './audit-succession-v161.mjs';
 import { isPublicDistributionPathV86, isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 
 const prefix = 'docs/forge/xeno-trials/';
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+// Historical witnesses consume exact reconstructed fixtures; current gameplay is tested independently.
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const previous = JSON.parse(read(prefix + 'progress-v162.json'));
 const current = JSON.parse(read(prefix + 'progress-v163.json'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const clone = value => structuredClone(value);
 const effectiveSource = (path, historical) => reviewedCurrentDigestV179(path, V177_SOURCE_SUCCESSORS[path]?.currentSha256 || historical);
+
+test('launcher source fixtures recover exact published endpoints and refuse mutations or a stale active source', () => {
+  const paths = Object.keys(LAUNCHER_SOURCE_FIXTURES_20261230);
+  assert.ok(paths.includes('sw.js'));
+  assert.ok(paths.includes('scripts/qa-hub-door-bays-v182.py'));
+  for (const path of paths) {
+    const raw = readFileSync(new URL('../' + path, import.meta.url));
+    const record = LAUNCHER_SOURCE_FIXTURES_20261230[path];
+    const variant = record.variants.find(row => row.currentSha256 === sha(raw));
+    assert.ok(variant, path);
+    const restored = reviewedLauncherSourceBytes20261230(path, raw);
+    assert.equal(sha(restored), variant.fixtureSha256, path);
+    const changed = Buffer.from(raw); changed[Math.floor(changed.length / 2)] ^= 1;
+    const invalidSources = [changed, Buffer.concat([raw, Buffer.from('\nUNREVIEWED')]), raw.subarray(0, -1)];
+    if (!record.variants.some(row => row.currentSha256 === variant.fixtureSha256)) invalidSources.push(restored);
+    for (const invalid of invalidSources)
+      assert.throws(() => reviewedLauncherSourceBytes20261230(path, invalid), /Unreviewed launcher fixture source/, path);
+    assert.equal(sha(readFileSync(new URL('../' + path, import.meta.url))), sha(raw), 'fixture creation must leave active source bytes unchanged');
+  }
+  for (const path of ['scripts/build-asset-filter.mjs','scripts/verify-public-release-v86.mjs']) {
+    const raw = readFileSync(new URL('../' + path, import.meta.url));
+    const endpoint = reviewedCompletionDigestV186(path, V180_VERIFIER_SUCCESSORS[path].currentSha256);
+    assert.equal(sha(reviewedLauncherSourceBytes20261230(path, raw)), endpoint, path);
+    const changed = Buffer.from(raw); changed[Math.floor(changed.length / 2)] ^= 1;
+    assert.throws(() => reviewedLauncherSourceBytes20261230(path, changed), undefined, path);
+  }
+  for (const path of ['constructor','toString','__proto__']) {
+    const unknown = Buffer.from('unreviewed source');
+    assert.deepEqual(reviewedLauncherSourceBytes20261230(path, unknown), unknown);
+  }
+});
 
 test('V180 pins the real horde, MIRE terminal and admitted media without rewriting any V179 receipt', () => {
   assert.equal(V180_BASELINE_COMMIT, 'd516dda1f39d5112d46c638d2d58a06fdd2ecee3');

@@ -117,6 +117,7 @@ const SCRIPT_FILES = new Set([
   'verify-reload-ci-coverage-pass5.py',
   'verify-reload-ci-parallel-pass5.mjs',
   'ci-workflow-fixtures-pass5.mjs',
+  'audit-launcher-source-fixtures-20261230.mjs',
   'public-voyage-art-v190.mjs',
   'verify-voyage-art-v190.mjs',
   'qa-voyage-art-v190.py',

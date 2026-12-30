@@ -36,6 +36,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Install locked host dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - name: Test recovered DLC and host integration
         run: |
           npm run test:dlc:isolation

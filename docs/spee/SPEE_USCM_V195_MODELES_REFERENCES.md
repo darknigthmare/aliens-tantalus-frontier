@@ -643,7 +643,7 @@ Obstruction, acteur et absence d'appui refusent le déplacement. La sauvegarde d
 
 | Contrôle exécuté | Résultat | Portée |
 | --- | ---: | --- |
-| Suite Node SPEE complète | **629/629** | États du jeu, reprises, routes physiques, stocks, missions et budgets de modèles |
+| Suite Node SPEE complète | **630/630** | États du jeu, reprises, routes physiques, stocks, missions et budgets de modèles |
 | Suite Three.js complète `test:film-pose` | **83/83** | Vrais GLB, rigs, appuis, manipulations et raccord cargo |
 | Lanceur commun | **6/6** | Routes, langues, choix et isolation du moteur 2D |
 | Outils DEV V188 | **22/22** | Isolation du profil conservée avec le nouveau point d'entrée |
@@ -654,6 +654,10 @@ Obstruction, acteur et absence d'appui refusent le déplacement. La sauvegarde d
 | Chromium/WebGL LV-426 et cargo | **Aucune erreur JS/console** | Commandes et fixtures décrites ci-dessus ; rapports versionnés, sans mesure de FPS |
 | Build commun et `check:built` | **Réussis** | 4 317 fichiers fingerprintés, 1 420 entrées shell, schéma de sauvegarde 52 ; avertissement connu de chunks Vite >500 kB |
 
-Les suites qui se recouvrent ne sont pas additionnées en un total global. Ces résultats locaux ne constituent pas un résultat CI pour une tête qui n'a pas encore été publiée.
+Les suites qui se recouvrent ne sont pas additionnées en un total global. Ces contrôles locaux restent distincts des résultats CI de la tête publiée, suivis dans la PR 93.
 
 Le [parcours du portail de production](reviews-20261230/production-portal.json) utilise le vrai `dist`, sans mock : aucun moteur avant le choix, ouverture du titre USCM 3D, retour au menu puis démarrage effectif du runtime 2D. Langue et sentinelle de progression sont conservées, sans erreur JavaScript ou console. Les recettes historiques qui attendent le moteur 2D naviguent désormais vers son entrée explicite ; un retour DLC au menu commun passe par le choix natif du jeu.
+
+Le retour au choix des jeux reste disponible dans les menus 2D et s'efface pendant la marche et les missions, laissant libres les commandes tactiles Tir et Saut. Une caisse qui complète la bande du M56 termine également son état de recharge : le checkpoint conserve le chargeur et la réserve, sans temporisation incompatible avec une bande pleine. Ces deux cas sont vérifiés respectivement dans les styles calculés du vrai document et par une interaction suivie d'une reprise JSON.
+
+Les lecteurs d'audit historique disposent de fixtures explicites pour la branche et la fusion de test GitHub. Leurs empreintes entrantes et leurs prédécesseurs sont vérifiés ; les tableaux publiés gardent leurs octets. Les suites V161/V162/V163 passent 60/60 sur chaque profil et l'audit DLC passe 94/94. La revue indépendante compare 183 reconstructions aux objets Git et refuse 183 altérations. Les tests du jeu et du lanceur lisent leurs fichiers actuels.
