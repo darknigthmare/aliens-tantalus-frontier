@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createDeckSession} from '../src/spee/rendering/deck-session.mjs';
+test('closed door blocks and open door permits',()=>{const s=createDeckSession();for(let i=0;i<80;i++)s.step({forward:1,side:0},.05);assert.ok(s.state.marine.z<0);s.step({forward:-1,side:0},.05);s.step({forward:-1,side:0},.05);assert.equal(s.toggleDoor(),true);for(let i=0;i<40;i++)s.step({forward:1,side:0},.05);assert.ok(s.state.marine.z>0);});
+test('camera modes',()=>{const s=createDeckSession();s.setMode('tps');assert.equal(s.state.mode,'tps');assert.equal(s.camera().position.length,3);});

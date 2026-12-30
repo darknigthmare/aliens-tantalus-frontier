@@ -1,0 +1,2 @@
+# V32 — Pont USCM
+Session reliant marine et collisions, vue Three injectée, murs/portes en primitives, avatar capsule visuelle, FPS/TPS, tentative de limitation caméra TPS, éclairage. Pas de raccord au preview V29, pas de contrôles DOM, pas de portal culling ni assets canon. Tests écrits non exécutés. Collision caméra approximative; porte bloquée près du plan central, pas de portée d'interaction. Aucun merge/deploy.

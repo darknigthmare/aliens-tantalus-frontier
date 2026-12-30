@@ -252,7 +252,7 @@ try:
   page.on('requestfailed',lambda request:report['requestFailures'].append({'url':request.url,'failure':request.failure}))
   page.on('response',lambda response:report['httpErrors'].append({'url':response.url,'status':response.status}) if response.status>=400 else None)
   page.on('dialog',lambda dialog:(report['dialogs'].append({'type':dialog.type,'message':dialog.message}),dialog.accept()))
-  page.goto(args.base,wait_until='domcontentloaded');page.locator('#title-start').click();page.locator('#title-options').click()
+  page.goto(args.base.rstrip('/') + '/tantalus/',wait_until='domcontentloaded');page.locator('#title-start').click();page.locator('#title-options').click()
   page.locator('#save-import').set_input_files({'name':'costumes-v165.json','mimeType':'application/json','buffer':initial})
   page.wait_for_function("()=>__ATF_V51__?.saveSystem.data.player.name==='QA Costumes V165'")
   # Costume archives are part of Echo-9, not the mission Archives view.

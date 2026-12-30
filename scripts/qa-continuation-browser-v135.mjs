@@ -207,7 +207,7 @@ async function main() {
   page = await context.newPage(); page.setDefaultTimeout(25000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
   const conversation = await verifyConversation(), photo = await captureHubPhoto(); await verifyIsolationAndDelete(conversation, photo);
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.requestFailures, []); report.status = 'passed';
 }

@@ -70,7 +70,9 @@ jobs:
         with:
           node-version: '22'
       - name: Install project dependencies
-        run: npm ci
+        run: |
+          npm ci
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - name: Test the preserved DLC, raster presentation, menus and source succession
         run: |
           npm run test:dlc:aliens1986

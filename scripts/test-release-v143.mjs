@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 /** Execute every declared Node test exactly once; overlapping suite aliases do
  * not inflate results. Browser and build checks remain separate CI steps. */
 export function collectReleaseTestsV143(scripts) {
-  const files = new Set();
+  const files = new Set(), cargoRendering = new Set(['tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs']);
   for (const [name, command] of Object.entries(scripts)) {
     if (!name.startsWith('test:') || !command.startsWith('node --test ')) continue;
     for (const file of command.slice('node --test '.length).trim().split(/\s+/)) {
@@ -21,7 +21,17 @@ export function collectReleaseTestsV143(scripts) {
         for (const entry of tests) files.add(directory + entry.name);
         continue;
       }
-      if (!/^scripts\/[a-z0-9-]+\.mjs$/.test(file)) throw new Error(`Unsupported test entry: ${name}`);
+      if (file === 'scripts/verify-spee-*.mjs') {
+        // One reviewed SPEE suite, expanded to literal files without a shell.
+        const directory = 'scripts/';
+        const tests = readdirSync(new URL('../' + directory, import.meta.url), { withFileTypes: true })
+          .filter(entry => entry.name.startsWith('verify-spee-') && entry.name.endsWith('.mjs'));
+        if (!tests.length || tests.some(entry => !entry.isFile() || !/^verify-spee-[a-z0-9-]+\.mjs$/.test(entry.name)))
+          throw new Error(`Unsupported test entry: ${name}`);
+        for (const entry of tests) files.add(directory + entry.name);
+        continue;
+      }
+      if (!/^scripts\/[a-z0-9-]+\.mjs$/.test(file) && !cargoRendering.has(file)) throw new Error(`Unsupported test entry: ${name}`);
       files.add(file);
     }
   }

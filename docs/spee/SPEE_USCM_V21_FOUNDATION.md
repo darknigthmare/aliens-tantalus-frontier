@@ -1,0 +1,2 @@
+# V21 — Premier socle runtime
+Modules isolés ESM, aucun import du jeu 2D. Etat versionné, seed, tick, révision, transitions et journal d'identifiants. Test : `node --test scripts/verify-spee-foundation-v21.mjs`. Codec uniquement, pas encore stockage durable, migrations, UI, moteur 3D ou simulation d'acteurs. Journal non borné en mémoire : compaction et vérification de payload à prévoir avant production. Aucun test exécuté dans cette passe, aucun déploiement.

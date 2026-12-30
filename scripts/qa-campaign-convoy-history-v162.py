@@ -185,7 +185,7 @@ try:
     page.on('requestfailed', lambda request: report['requestFailures'].append({'url': request.url, 'failure': request.failure}))
     page.on('response', lambda response: report['httpErrors'].append({'url': response.url, 'status': response.status}) if response.status >= 400 else None)
     page.on('dialog', lambda dialog: dialog.accept())
-    page.goto(args.base, wait_until='domcontentloaded')
+    page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     page.locator('#title-start').click(timeout=45000)
     page.locator('#title-options').click()
     page.locator('#save-import').set_input_files({'name': fixture_path.name, 'mimeType': 'application/json', 'buffer': raw})

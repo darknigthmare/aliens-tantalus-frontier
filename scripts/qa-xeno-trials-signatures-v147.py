@@ -60,7 +60,7 @@ with sync_playwright() as p:
             page.on('pageerror', lambda error: report['pageErrors'].append(str(error)))
             page.on('requestfailed', lambda r: report['requestFailures'].append({'url': r.url, 'failure': r.failure}))
             page.on('response', lambda r: report['httpErrors'].append({'url': r.url, 'status': r.status}) if r.status >= 400 else None)
-            page.goto(args.base, wait_until='domcontentloaded')
+            page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
             page.locator('#title-start').click(timeout=45000)
             page.locator('#title-options').click()
             page.locator('#nav [data-view="xenotrials"]').click()

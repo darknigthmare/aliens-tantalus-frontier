@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Exact V179 -> V180 continuation. All V179 receipt constants remain frozen.
  * Runtime, release guards, bridge code and new inputs are admitted separately.
  * Byte identity does not imply artistic fidelity, native QA, CI or publication.
@@ -8,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 export const V180_BASELINE_COMMIT = 'd516dda1f39d5112d46c638d2d58a06fdd2ecee3';
 export const V180_V179_CONSTANTS_SHA256 = '649430808007c1e0b187b8cb7372c57ba6c958043d52d2b150b302e16c9b57d8';

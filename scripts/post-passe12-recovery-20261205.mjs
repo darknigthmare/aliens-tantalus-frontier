@@ -13,8 +13,400 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readLive = path => readFileSync(new URL('../' + path, import.meta.url));
 const recovery = [];
 
+// BEGIN CURRENT HOST FIXTURES 20270102
+// Source-only inverses for reviewed SPEE/launcher integration bytes, on the
+// branch, reviewed CI installer follow-up, and exact 4cadd17f merge with main09d046c.
+// The two pre-existing
+// build-filter/public-verifier drifts recover their unchanged published heads.
+// Historical reader fixtures only; no new audit receipt or production source.
+const currentHostFixtures20270102 = Object.freeze({
+  ".github/workflows/alien-earth-dlc.yml": [
+    {
+      currentSha256: "46741e599bf9873a3d9d2cabd827b95f758167757134200dca3687b3de23b789",
+      previousSha256: "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
+      edits: [[0, 4579], [4730, 6439]]
+    },
+  ],
+  ".github/workflows/covenant-v011.yml": [
+    {
+      currentSha256: "e1227b1e8db6dc11d37bbd337e1767c680073ae03a0ad891a171cf82e733bcd6",
+      previousSha256: "dc53ed0c0b65a4cc2bfb1d6a33a653318c47d1d40620526638c74ce60c8b7689",
+      edits: [[0, 2343], [2426, 5434]]
+    },
+  ],
+  ".github/workflows/fiorina-native-v114.yml": [
+    {
+      currentSha256: "5aaed636fd6e39ee104f6ffad421889229384e579977cc2d5797fef8a14b70c7",
+      previousSha256: "e11e8c2ab492048d296479b327ec235ef5153bfba19e7a1fc3fcf4067f5d9481",
+      edits: [[0, 1709], "npm ci", [1810, 8148]]
+    },
+  ],
+  ".github/workflows/full-release-v143.yml": [
+    {
+      currentSha256: "d662bfab2240fe94c55601a6fd0faf7fcdf6b59a45f99da9433441e8c7dbdbe1",
+      previousSha256: "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
+      edits: [[0, 688], "npm ci", [789, 1630], [1645, 14401]]
+    },
+  ],
+  ".github/workflows/non-forge-regression-v163.yml": [
+    {
+      currentSha256: "cecd1fe1b22f2c15ae38c8acc6c50008bfd9e7ef656028ddd5628adbae49f438",
+      previousSha256: "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871",
+      edits: [[0, 1006], "npm ci", [1107, 16864]]
+    },
+  ],
+  "index.html": [
+    {
+      currentSha256: "d0cdc2421a20dcb99cb6cf2f4f2823b52273ec0c9034ae7cb2389e4b6f615b2d",
+      previousSha256: "b677dc683fbf4ff35adde969bf5d2c090860f89c10c2fbda5aeb913f6e771148",
+      edits: [[0, 952], [1118, 2614], [2628, 2686], [5043, 48995], [49009, 49025]]
+    },
+    {
+      currentSha256: "869abb600ff89b388648e9e2a4646503746f34e5790379692872016e263a38e4",
+      previousSha256: "b728d8318d1cecb1dfce36733064e6385e44494a16945fd8d2dffac7a0f457c5",
+      edits: [[0, 952], [1118, 2614], [2628, 2686], [5043, 48838], [48852, 48868]]
+    },
+  ],
+  "package.json": [
+    {
+      currentSha256: "86cb642ccfc76bf9c7b7acefb4aed21fe607b53c4bf49aebc9ba21bd5e95f84e",
+      previousSha256: "b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399",
+      edits: [[0, 205], [703, 46956]]
+    },
+    {
+      currentSha256: "e5f886eed0fb4defc3a11780731aab28db468064c1f23de75fbd53dbb02c7810",
+      previousSha256: "f0b184f2ce8b9c1d7db34ce13137aef8557f973c3e5bf2ece37a7b25373775ba",
+      edits: [[0, 205], [703, 46993]]
+    },
+  ],
+  "scripts/build-asset-filter.mjs": [
+    {
+      currentSha256: "ed4ac4c525b49eeb624cbbd174c7d05dde1f3f3fcebd10d1bd0fc858a12655f9",
+      previousSha256: "4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb",
+      edits: [[0, 10221], [10354, 39353]]
+    },
+  ],
+  "scripts/build-dev-tools-v188.mjs": [
+    {
+      currentSha256: "f141f7748753ca7a5674e81603286a69f4494f1fae558ac495f104eba6078030",
+      previousSha256: "4075ac8ad9b870d4dd55acb000a996e36ff28f80c5a95c03bd9205078555fe82",
+      edits: [[74, 2521], [2535, 6847], [7275, 8491]]
+    },
+  ],
+  "scripts/build-release-v143.mjs": [
+    {
+      currentSha256: "a0c6f787e60b97fcb1b024e1ec1c0e32011f068604ed226668e81b2e4d4af818",
+      previousSha256: "8129345d7a6ad9d6aa2233b1df9e811dfad4655256cde5d39661fd04b8a053ce",
+      edits: [[67, 5594], "await writeFile(join(output, 'index.html'), stampReleaseHtmlV143(html, release));", [5900, 8405], [8448, 8628]]
+    },
+  ],
+  "scripts/build.mjs": [
+    {
+      currentSha256: "7c8e0f6364eb80e24c75f020f9b4b17f9b66b2ffade53a398c8a7b4b8f7381b9",
+      previousSha256: "cfa3911089314dbf3c38807f25576d21f4466a422d82453c17e24d9a1bdb50ad",
+      edits: [[0, 5250], [5271, 11466]]
+    },
+  ],
+  "scripts/dev.mjs": [
+    {
+      currentSha256: "b5c2221e23174c8da748855a1d71e981e650826ac5464090ddcb98f1084c57b7",
+      previousSha256: "c1217a4e9bdb06383ac1a388ce94c1975b3d3dac88f71369860c8649dec2ddb1",
+      edits: [[63, 729], "import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';\n", [729, 1255], [1308, 3250], [3380, 4880], "const aliens1986Development = await renderAliens1986RasterV116({ root", [5163, 5212], [5268, 6313], "aliens1986Development", [6348, 7530], "'127.0.0.1", [7558, 7646]]
+    },
+  ],
+  "scripts/qa-alien-earth-integration-v12.py": [
+    {
+      currentSha256: "e560d6e90b4a114ccb63ca731cbbf59e85c108b2f58afa2deffaa32a2f85ccfb",
+      previousSha256: "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
+      edits: [[0, 19364], "                page.goto(host_url, wait_until=\"networkidle\")\n", [19439, 19492], [19617, 30598], "            page.goto(host_url, wait_until=\"networkidle\")\n", [30669, 30702], "                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()\n", [30820, 30939], [31137, 32507], [32689, 41610]]
+    },
+    {
+      currentSha256: "aefda8265758c0f9c4819c2b10466fd9945fb9f139824698e53d8c2cacd1cb7d",
+      previousSha256: "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
+      edits: [[0, 19390], "host_url", [19411, 30495], "host_url", [30516, 32164], [32346, 41267]]
+    },
+  ],
+  "scripts/qa-audio-native-v162.py": [
+    {
+      currentSha256: "82462a6649588c87407f2b3cf9d1181fee4fa30494ad298a6be54e460dc7ac05",
+      previousSha256: "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
+      edits: [[0, 14481], [14508, 22381], [22408, 25264]]
+    },
+  ],
+  "scripts/qa-bioforge-lab-v188.mjs": [
+    {
+      currentSha256: "521e3e990e4dac5ad00f5ca5fb595c4903972584d8d19885070e470e9a721e99",
+      previousSha256: "e07ee53ef679dec8a49ddd619c6efaa6a208e31b556e57fddc0d2041085a985e",
+      edits: [[0, 6190], "baseUrl", [6225, 20379]]
+    },
+  ],
+  "scripts/qa-black-cocoon-browser-v158.mjs": [
+    {
+      currentSha256: "2c071530eba6ada4bfd7f1da297247573dd73922459952b89695673dc8e357b7",
+      previousSha256: "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
+      edits: [[0, 6631], "base", [6663, 21012]]
+    },
+  ],
+  "scripts/qa-campaign-convoy-history-v162.py": [
+    {
+      currentSha256: "b1b86e9aa696bb1aec494b2144e4c2e175d8da053ed2400a000a62331a2b3078",
+      previousSha256: "4c7733592f7a9b152d6584e9c01caa5a088216e1ba975139bddfd819edb3285c",
+      edits: [[0, 10022], [10049, 18940]]
+    },
+  ],
+  "scripts/qa-campaign-convoy-v161.py": [
+    {
+      currentSha256: "bbcf3d31f5b468017e8e6b81f879d5b11d5d42b3358c619617811581fc150d74",
+      previousSha256: "16cb29a0aed50b4bdb10045b91ae49ccf352383867a960406c8855988f06e26c",
+      edits: [[0, 9950], [9977, 21411]]
+    },
+  ],
+  "scripts/qa-campaign-lethe-v163.py": [
+    {
+      currentSha256: "62fb10cc8baf53cb236ca74799d9897050f6e1aec8c104a8a1e5775f766d469e",
+      previousSha256: "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
+      edits: [[0, 27123], [27150, 36752]]
+    },
+  ],
+  "scripts/qa-campaign-story-v160.py": [
+    {
+      currentSha256: "9264ef687169761000a6e1c4b0f82f89a8b54c0b541c809d70fca6943de945a3",
+      previousSha256: "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",
+      edits: [[0, 21503], [21530, 45181]]
+    },
+  ],
+  "scripts/qa-covenant-v011.py": [
+    {
+      currentSha256: "4f17e18992190ea6928d05a2c760a84b33a02d82d07db15e721b47b5f5dcde5a",
+      previousSha256: "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8",
+      edits: [[0, 2190], [2426, 37960], [38017, 38141], [38266, 38519], "                page.wait_for_url(\"**/dlc/covenant/?from=tantalus\")\n                page.locator(\"#resume\").wait_for(state=\"visible\")\n", [38905, 60915]]
+    },
+    {
+      currentSha256: "2ff4e69d061bb2018774bd8c842bf3149a5a2f4a42164562000123d75a42de5f",
+      previousSha256: "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8",
+      edits: [[0, 2190], [2361, 37895], [37952, 60473]]
+    },
+  ],
+  "scripts/qa-dlc-avp-2004.mjs": [
+    {
+      currentSha256: "e514617cbccb9407e48c3880bf7f524beed270efbe972174d57260be9501e64a",
+      previousSha256: "901213b97600b6b202354db8a2a65c17bd4ea9ee3724bceb2ed74df275beb316",
+      edits: [[0, 2348], "    let file = resolve(root, '.' + pathname);\n", [2603, 4945], "  await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 120000 });\n", [5037, 5560], "  await page.locator('#dlc-expeditions[open]').waitFor();\n  await page.locator('[data-dlc-launch=\"avp-2004\"]').click();\n  await page.waitForURL(/\\/src\\/dlc\\/avp-2004\\/index(?:\\.html)?$/);\n  await page.locator('#new-game').waitFor({ state: 'visible' });\n", [6091, 7310], "    await page.locator('#dlc-expeditions[open]').waitFor();\n    const box = await page.locator('#dlc-expeditions').boundingBox();\n", [7452, 7863], "    await openExpedition(page);\n    check(profile.name + ': production page has no QA shortcut', await page.evaluate(() => typeof globalThis.__AVP_TEST__ === 'undefined'));\n", [8047, 8163], "    check(profile.name + ': host return is visible on the expedition title', await page.locator('#host-return').isVisible());\n", [8289, 8336], "    await page.locator('#new-game').click();\n    await page.locator('#title').waitFor({ state: 'hidden' });\n", [8444, 8566], "    await page.locator('#pause-button').click();\n    await page.locator('#pause-host-return').waitFor({ state: 'visible' });\n", [8691, 8787], "    await page.locator('#export-save').click();\n", [8835, 9097], "    await page.locator('#import-file').setInputFiles({ name: 'AVP_CARNET_QA.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)) });\n    await page.locator('#panel').waitFor({ state: 'hidden' });\n    await page.locator('#pause-button').click();\n", [9372, 9656], "    await page.locator('#pause-host-return').click();\n", [9710, 9749], [9801, 10447], "    await openExpedition(page);\n    check(profile.name + ': notebook can be resumed after a real navigation', await page.locator('#continue-game').isEnabled());\n", [10615, 10650], "    await page.locator('#continue-game').click();\n    await page.locator('#title').waitFor({ state: 'hidden' });\n    await page.locator('#pause-button').click();\n    check(profile.name + ': resumed pause still offers host return', await page.locator('#pause-host-return').isVisible());\n", [10936, 11928], "  await openExpedition(page);\n", [11971, 12007], "  await page.locator('#new-game').click();\n  await page.locator('#title').waitFor({ state: 'hidden' });\n  await page.locator('#pause-button').click();\n  await page.locator('#pause-host-return').click();\n  await page.locator('#host-export').waitFor({ state: 'visible' });\n  check('quota: failed save keeps the expedition open', page.url().includes('/src/dlc/avp-2004/'));\n", [12454, 12550], "  await page.locator('#host-export').click();\n", [12596, 12878], "  await page.locator('#host-stay').click();\n  check('quota: staying restores pause', await page.locator('#pause-host-return').isVisible());\n  await page.locator('#pause-host-return').click();\n  await page.locator('#host-leave').click();\n", [13115, 13152], [13202, 15555]]
+    },
+    {
+      currentSha256: "81695a75e0c9c4ad09dca5d5a8faab2f97f4e050c87268b5115913599ca08cd2",
+      previousSha256: "901213b97600b6b202354db8a2a65c17bd4ea9ee3724bceb2ed74df275beb316",
+      edits: [[0, 2383], "pathname", [2468, 4840], [4849, 9316], [9368, 12623], [12673, 15026]]
+    },
+  ],
+  "scripts/qa-fiorina-native-v114.mjs": [
+    {
+      currentSha256: "6dd4fe42de6dd227c7c9901d6c2cbc5e3160dbffe4725e426517005a950516c4",
+      previousSha256: "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
+      edits: [[0, 9864], "    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });\n", [9957, 10566], "    check(`${cut}: briefing identifies Ripley and the partial adaptation`, brief.includes('RIPLEY') && brief.includes('adaptation reste partielle') && brief.includes('FUSÉES DE DIVERSION'), brief);\n", [11182, 15881]]
+    },
+    {
+      currentSha256: "4e314e7e1083ad58d4630eee39654846cc1cb384669ce7e0c2dd2ed1e11c24b3",
+      previousSha256: "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
+      edits: [[0, 9884], "baseUrl", [9919, 15464]]
+    },
+  ],
+  "scripts/qa-forge-npcs-v158.py": [
+    {
+      currentSha256: "34b6757d0be9d2c0d318fc29fe59318b87d6c3999e78bb6c6deb9120df7d86dc",
+      previousSha256: "a0adc5378c5a79df12fab12987e87970804e9e38c0d7895369629db3203bef82",
+      edits: [[0, 14906], [14933, 33467]]
+    },
+  ],
+  "scripts/qa-harpoon-native-v162.py": [
+    {
+      currentSha256: "0c8e7bfb50c50343212ff293d84d031b3cdb2f421f725983f61096381b3cc671",
+      previousSha256: "2bc34b751ad17892ab4cbf94811ea72b7b010702238167dfe86801c18d11a268",
+      edits: [[0, 11467], [11494, 19385]]
+    },
+  ],
+  "scripts/qa-hub-lift-transit-v163.py": [
+    {
+      currentSha256: "c1f6df7892b2c246a45e1f509dc0065e957a1b198938b1f912a6c8cb11c4cee0",
+      previousSha256: "b13c06a38448fdaa6bf88e9d8bf803b5219db4afadc4d07537f273c4adda59af",
+      edits: [[0, 24767], [24794, 39716], [39743, 43233]]
+    },
+  ],
+  "scripts/qa-hub-navigation-v133.mjs": [
+    {
+      currentSha256: "3e84073f3836a20b3c62d3a89cd3cd85de847e0198c7a220801943659cffe12a",
+      previousSha256: "962bcda0288d96fb3006a4c16dfb56562606ba170e69f184a310ac0d2dc10c53",
+      edits: [[0, 9224], "base", [9256, 13207]]
+    },
+  ],
+  "scripts/qa-player-allies-contacts-v165.py": [
+    {
+      currentSha256: "1745cc703fc354e1103301da7f3bde806fd2742222d8ef765daa0d9e8ccb97ad",
+      previousSha256: "fe21db227fc4cb08c95e35342c4b90652d74eb655a4543439c2f7754f19a0f80",
+      edits: [[0, 24129], [24156, 30633]]
+    },
+  ],
+  "scripts/qa-player-browser-v124.mjs": [
+    {
+      currentSha256: "1b4b0ec01292947fa272d6b7c35908d4eaac95ba6ae6fd308e864f71efca4025",
+      previousSha256: "7af2d0b37cd51a83d05782ab9d9c071826dd880720e3d5519c61eacde7969338",
+      edits: [[0, 16427], "baseUrl", [16462, 76668]]
+    },
+  ],
+  "scripts/qa-reload-branches-v163.py": [
+    {
+      currentSha256: "0503913861db3ab93ce6fa10dcf2b623dcec10d2ceb14b30626eaae5780c153c",
+      previousSha256: "f50d0d488d2e90c0338a9bb96a6664132701eed49415b1343701b76aacb0822a",
+      edits: [[0, 24571], [24598, 28666]]
+    },
+  ],
+  "scripts/qa-title-compositions-v163.py": [
+    {
+      currentSha256: "e3ba725e2cfdab3f8d4ef54423c3bc553e071d7c90937c600409ae963fea6584",
+      previousSha256: "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",
+      edits: [[0, 16295], [16322, 25133]]
+    },
+  ],
+  "scripts/qa-trials-continuity-v163.py": [
+    {
+      currentSha256: "35f86eb1b139a2bc72973af3b12296d1ee7767c9ec39dea41c09ba3b8684a205",
+      previousSha256: "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3",
+      edits: [[0, 4268], "    page.goto(base, wait_until='domcontentloaded')\n", [4346, 31246], [31303, 48349]]
+    },
+    {
+      currentSha256: "f2d4a5a7e8352fbf52a3b4826e7faa43e42add4472d869f1b0fa7ab1d2462dd4",
+      previousSha256: "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3",
+      edits: [[0, 4286], [4313, 48292]]
+    },
+  ],
+  "scripts/qa-xeno-trials-capture-v163.py": [
+    {
+      currentSha256: "739d9d15616b2f9bc04cdf786f475a36cc3f2e8ce158abf15522144fadf4173d",
+      previousSha256: "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf",
+      edits: [[0, 4887], "    page.goto(base, wait_until='domcontentloaded')\n", [4965, 5810], [5867, 82537]]
+    },
+    {
+      currentSha256: "44a33837dad0b41e9cba6888c2349a7235c98d00cce9b7ecf620bb122ecf8d95",
+      previousSha256: "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf",
+      edits: [[0, 4905], [4932, 82480]]
+    },
+  ],
+  "scripts/qa-xeno-trials-v145.py": [
+    {
+      currentSha256: "17211d4d31f55a180e9a9309dce028e78c05732a3ed2cba96e3f359ddc38ed20",
+      previousSha256: "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c",
+      edits: [[0, 4502], [4529, 10097]]
+    },
+  ],
+  "scripts/verify-aliens1986-dlc-integration.mjs": [
+    {
+      currentSha256: "39f863a15289887398e1d7d5256e2ec98954355fb9e32db1b21a7f8c01c2b7fd",
+      previousSha256: "d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a",
+      edits: [[0, 6135], [6231, 6574], [6765, 10144], "      assert.equal(hash(sourceBytes(path)), reviewedAliensIncomingDigest20261125(path, receipt.currentSha256), path);\n", [10272, 13461], "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330', successors: 16,\n", [13591, 13728], "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n", [13938, 14120], "    assert.deepEqual(verify(), { baselineCommit: '001a20bdc0f9f1a3c835e84d8f3c9434bc159330',\n", [14234, 14441], "      const changed = Buffer.from(sourceBytes(path)); changed[changed.length - 1] ^= 1;\n      assert.throws(() => verify(candidate => candidate === path ? changed : sourceBytes(candidate)),\n", [14651, 84351]]
+    },
+  ],
+  "scripts/verify-aliens1986-main-succession-v116.mjs": [
+    {
+      currentSha256: "d25b7340130e8c58684cec6b092f77916b22231110f72ac3c777a2a2c840aa7c",
+      previousSha256: "482255b7e01450ba7be617e701acb09e0fc04e8611ef6afd1e7f66e61ab8c291",
+      edits: [[0, 681], [777, 778], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [978, 1778], "  assert.deepEqual(verifyRiverOfPainSuccession20261125(), {\n", [1842, 1947], "  assert.deepEqual(verifyAliens1986MainSuccessionV116(), {\n", [2010, 5004], "  assert.deepEqual(verifyMainTantalusMergeSuccession20261129(), {\n", [5074, 5675]]
+    },
+  ],
+  "scripts/verify-audit-v143.mjs": [
+    {
+      currentSha256: "a36f2378c05526898fc8492aa3c619fbc1dad33500ee3cb828a5b2ef8f51798f",
+      previousSha256: "445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc",
+      edits: [[0, 37844], [39349, 50501]]
+    },
+    {
+      currentSha256: "80f4335965cf4e041a97a966b0308438b0bb3ca0093cb4f5ed62049f1f22b3c5",
+      previousSha256: "182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8",
+      edits: [[0, 37892], [39397, 50549]]
+    },
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    {
+      currentSha256: "ebc383ff20ab1d0aa0a37213e4a4b15d2c4d0ec6ad51e477dd43fd68e5d23845",
+      previousSha256: "81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f",
+      edits: [[74, 9130], [9151, 73217], [73218, 121940], [159991, 160086], [162490, 181376], [181539, 185656], [185709, 189897]]
+    },
+    {
+      currentSha256: "97421c2c433cdd8b7c9084ad55b1084e9f0587cd7026d87adba8a12bb8dbf49d",
+      previousSha256: "81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f",
+      edits: [[0, 121844], [159895, 159990], [160274, 187465]]
+    },
+    {
+      currentSha256: "2a37f47bdb0f044b8bee9d1c5a9adba4bf46989d9c3a75f652f7796dc9c4c28c",
+      previousSha256: "97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b",
+      edits: [[74, 9130], [9151, 73342], [73343, 122065], [160116, 160211], [162615, 181501], [181664, 185781], [185834, 190022]]
+    },
+    {
+      currentSha256: "655a62130729d872e37fe037b2e6f3babbecf5bb7c36a0f02ce1f2c520c759b3",
+      previousSha256: "81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f",
+      edits: [[74, 9130], [9151, 10871], [10920, 73266], [73267, 121989], [160040, 160135], [162539, 181425], [181588, 185705], [185758, 189946]]
+    },
+    {
+      currentSha256: "13674c1be2bcaf8640bec880f72b7b265a6fecfe2332959006c31417df7c3fcb",
+      previousSha256: "97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b",
+      edits: [[74, 9130], [9151, 10871], [10920, 73391], [73392, 122114], [160165, 160260], [162664, 181550], [181713, 185830], [185883, 190071]]
+    },
+  ],
+  "scripts/verify-release-artifact-v143.mjs": [
+    {
+      currentSha256: "cada1ba02cf11684a85dd92e2c032f9732468bbe18065d4d409cc49aa208ad3c",
+      previousSha256: "e5190e516d8c257e6b68f44cea5b95ec4c36df92e93f0ff1bdebebcc04e65bcc",
+      edits: [[0, 4362], [4424, 5929]]
+    },
+  ],
+  "scripts/verify-river-of-pain-succession.mjs": [
+    {
+      currentSha256: "f472c63486c5f0463c3ff7c8ba545ac111901ad8086139769ac06855b9beed24",
+      previousSha256: "c9c18b89c9d5da3d6e3d0b8ce38c71e6f3810182dec09eb22b1d71a08c52017a",
+      edits: [[0, 501], [597, 598], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [879, 1631], "  assert.deepEqual(verifyRiverOfPainSuccession20261125(), {\n", [1695, 3853]]
+    },
+  ],
+  "sw.js": [
+    {
+      currentSha256: "3689823c20ba1f08885d08ea3e780b36f34c750f6da331b38147c25cfd75d7c4",
+      previousSha256: "a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52",
+      edits: [[0, 32866], [32959, 71321], [71346, 76744]]
+    },
+    {
+      currentSha256: "4fdedc400febaf7811a758729bb85ed887a06303cbe89a98de91ef1549de8bbf",
+      previousSha256: "d94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4",
+      edits: [[0, 32914], [33007, 71694], [71719, 77117]]
+    },
+  ],
+});
+const currentHostRows20270102 = path => Object.hasOwn(currentHostFixtures20270102,path)?currentHostFixtures20270102[path]:undefined;
+const currentHostTarget20270102 = path => [...recovery].reverse().find(([links]) => Object.hasOwn(links,path))?.[0][path].currentSha256??currentHostRows20270102(path)?.[0].previousSha256;
+export function reviewedCurrentPostPasse12Bytes20270102(path,bytes,expected=currentHostTarget20270102(path)) {
+  const digest=sha(bytes),row=currentHostRows20270102(path)?.find(r=>r.currentSha256===digest&&r.previousSha256===expected);
+  if(!currentHostRows20270102(path))return bytes;
+  if(!row){assert.equal(digest,expected,'Unreviewed post-passe-12 bytes: '+path);return bytes;}
+  const previous=Buffer.concat(row.edits.map(op=>typeof op==='string'?Buffer.from(op):bytes.subarray(op[0],op[1])));
+  assert.equal(sha(previous),row.previousSha256,'Exact reviewed host fixture not recovered: '+path);
+  return previous;
+}
+// A shared historical reader may allow both published branch and merge heads.
+// Select only a reviewed incoming SHA; an arbitrary equal caller digest cannot
+// turn unknown bytes into an accepted identity fixture.
+export function reviewedCurrentPostPasse12ProfileBytes20270102(path,bytes,allowedTargets) {
+  assert.ok(Array.isArray(allowedTargets)&&allowedTargets.length>0
+    &&allowedTargets.every(target=>typeof target==='string'&&/^[a-f0-9]{64}$/.test(target)),
+  'Invalid reviewed host fixture targets: '+path);
+  const digest=sha(bytes),targets=new Set((currentHostRows20270102(path)??[])
+    .filter(row=>row.currentSha256===digest&&allowedTargets.includes(row.previousSha256))
+    .map(row=>row.previousSha256));
+  assert.equal(targets.size,1,'Unreviewed host fixture profile: '+path);
+  return reviewedCurrentPostPasse12Bytes20270102(path,bytes,[...targets][0]);
+}
+const reviewedCurrentPostPasse12Digest20270102 = (path,digest) => currentHostRows20270102(path)?.find(r=>r.currentSha256===digest&&r.previousSha256===currentHostTarget20270102(path))?.previousSha256??digest;
+// END CURRENT HOST FIXTURES 20270102
+
 // target: an optional predecessor digest (a join branch end) to stop at.
 export function stripPostPasse12Links20261205(path, bytes, target) {
+  bytes = reviewedCurrentPostPasse12Bytes20270102(path,bytes);
   for (const [links, edits] of [...recovery].reverse()) {
     if (!Object.hasOwn(links, path)) continue;
     const receipt = links[path];
@@ -29,10 +421,10 @@ export function stripPostPasse12Links20261205(path, bytes, target) {
 }
 export const readBeforePostPasse12Links20261205 = (path, target) => stripPostPasse12Links20261205(path, readLive(path), target);
 export const beforePostPasse12Links20261205 = (path, digest) => [...recovery].reverse()
-  .reduce((endpoint, [links]) => links[path]?.currentSha256 === endpoint ? links[path].previousSha256 : endpoint, digest);
+  .reduce((endpoint, [links]) => links[path]?.currentSha256 === endpoint ? links[path].previousSha256 : endpoint, reviewedCurrentPostPasse12Digest20270102(path,digest));
 export const advancePostPasse12After20261205 = (path, digest) => recovery.reduce((endpoint, [links]) =>
   links[path] && [links[path].previousSha256, ...(links[path].alternateSha256s || [])].includes(endpoint)
-    ? links[path].currentSha256 : endpoint, digest);
+    ? links[path].currentSha256 : endpoint, reviewedCurrentPostPasse12Digest20270102(path,digest));
 export const postPasse12Paths20261205 = () => new Set(recovery.flatMap(([links]) => Object.keys(links)));
 
 // Links, oldest first.

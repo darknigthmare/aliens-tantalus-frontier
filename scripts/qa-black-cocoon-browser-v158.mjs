@@ -92,7 +92,7 @@ async function launch() {
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
   page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
-  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click();
+  await page.goto(new URL('/tantalus/', base).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click();
   await page.locator('#title-options').click();
   const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.scene = 'command';
   save.galaxy.resources.credits = report.fixture.credits; save.galaxy.unlockedWorldIds = WORLDS.map(world => world.id);

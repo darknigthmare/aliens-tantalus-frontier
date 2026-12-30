@@ -35,7 +35,12 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    let file = resolve(root, '.' + pathname);
+    let hostEntry = pathname;
+    if (['/tantalus/','/tantalus/index.html'].includes(pathname)) {
+      try { await stat(join(root, 'tantalus/index.html')); }
+      catch { hostEntry = '/index.html'; }
+    }
+    let file = resolve(root, '.' + hostEntry);
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     let info = await stat(file);
     if (info.isDirectory()) { file = join(file, 'index.html'); info = await stat(file); }
@@ -76,7 +81,7 @@ async function createNativeProfileFixture(page, name) {
 }
 async function openHostMenu(page) {
   checkpoint('host-navigation');
-  await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.goto(base + '/tantalus/', { waitUntil: 'domcontentloaded', timeout: 120000 });
   checkpoint('host-title-ready');
   await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'), null, { timeout: 120000 });
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
@@ -87,10 +92,15 @@ async function openHostMenu(page) {
 async function openExpedition(page) {
   checkpoint('expedition-launch');
   await page.locator('#title-dlc').click();
-  await page.locator('#dlc-expeditions[open]').waitFor();
-  await page.locator('[data-dlc-launch="avp-2004"]').click();
-  await page.waitForURL(/\/src\/dlc\/avp-2004\/index(?:\.html)?$/);
-  await page.locator('#new-game').waitFor({ state: 'visible' });
+  await page.locator('#title-dlc-menu').waitFor({ state: 'visible' });
+  await page.locator('#title-dlc-avp').click();
+  await page.waitForURL(base + '/dlc/expedition-voice/?x=avp-2004');
+  const element = await page.locator('iframe#expedition-voice-frame').elementHandle();
+  const game = await element.contentFrame();
+  check(profileName + ': native expedition frame exists', !!game);
+  await game.waitForURL(base + '/src/dlc/avp-2004/index.html');
+  await game.locator('#new-game').waitFor({ state: 'visible' });
+  return game;
 }
 let fatal = null;
 try {
@@ -113,52 +123,53 @@ try {
     check(profile.name + ': real native profile exists before launch', Object.keys(before).length > 0);
     checkpoint('gallery-open-close-focus');
     await page.locator('#title-dlc').click();
-    await page.locator('#dlc-expeditions[open]').waitFor();
-    const box = await page.locator('#dlc-expeditions').boundingBox();
+    await page.locator('#title-dlc-menu').waitFor({ state: 'visible' });
+    const box = await page.locator('#title-dlc-menu').boundingBox();
     check(profile.name + ': gallery fits viewport', box && box.x >= 0 && box.width <= profile.viewport.width && box.height <= profile.viewport.height);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement?.id === 'title-dlc');
     check(profile.name + ': closing restores Extensions focus', await page.evaluate(() => document.activeElement?.id === 'title-dlc'));
-    await openExpedition(page);
-    check(profile.name + ': production page has no QA shortcut', await page.evaluate(() => typeof globalThis.__AVP_TEST__ === 'undefined'));
+    let game = await openExpedition(page);
+    check(profile.name + ': production page has no QA shortcut', await game.evaluate(() => typeof globalThis.__AVP_TEST__ === 'undefined'));
     check(profile.name + ': opening keeps native profile byte-for-byte', same(before, await nativeSnapshot(page)));
-    check(profile.name + ': host return is visible on the expedition title', await page.locator('#host-return').isVisible());
+    check(profile.name + ': host return is visible on the expedition title', await game.locator('#host-return').isVisible());
     checkpoint('expedition-start-move-pause');
-    await page.locator('#new-game').click();
-    await page.locator('#title').waitFor({ state: 'hidden' });
+    await game.locator('#new-game').click();
+    await game.locator('#title').waitFor({ state: 'hidden' });
     await page.keyboard.down('ArrowRight');
     await page.waitForTimeout(650);
     await page.keyboard.up('ArrowRight');
-    await page.locator('#pause-button').click();
-    await page.locator('#pause-host-return').waitFor({ state: 'visible' });
+    await game.locator('#pause-button').click();
+    await game.locator('#pause-host-return').waitFor({ state: 'visible' });
     checkpoint('notebook-export-import');
     const downloaded = page.waitForEvent('download');
-    await page.locator('#export-save').click();
+    await game.locator('#export-save').click();
     const download = await downloaded;
     const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
     check(profile.name + ': real simulation moved and exported', exported.schema === 10 && exported.player.x > 250 && exported.worldTime > 0);
-    await page.locator('#import-file').setInputFiles({ name: 'AVP_CARNET_QA.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)) });
-    await page.locator('#panel').waitFor({ state: 'hidden' });
-    await page.locator('#pause-button').click();
+    await game.locator('#import-file').setInputFiles({ name: 'AVP_CARNET_QA.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)) });
+    await game.locator('#panel').waitFor({ state: 'hidden' });
+    await game.locator('#pause-button').click();
     check(profile.name + ': export/import leaves the native profile intact', same(before, await nativeSnapshot(page)));
     checkpoint('pause-capture');
     await page.screenshot({ path: join(output, profile.name + '-avp-pause.png'), fullPage: true });
     checkpoint('host-return');
-    await page.locator('#pause-host-return').click();
+    await game.locator('#pause-host-return').click();
     await page.waitForURL(base + '/');
+    await page.locator('#launch-tantalus').click();
     await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'));
     await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
     check(profile.name + ': return retains the native profile', same(before, await nativeSnapshot(page)));
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atf.dlc.avp2004.v1.slot1')));
     check(profile.name + ': return records the dedicated expedition notebook', saved && saved.schema === 10 && saved.player.x >= exported.player.x);
     if (await page.locator('#title-start').isVisible()) await page.locator('#title-start').click();
-    await openExpedition(page);
-    check(profile.name + ': notebook can be resumed after a real navigation', await page.locator('#continue-game').isEnabled());
+    game = await openExpedition(page);
+    check(profile.name + ': notebook can be resumed after a real navigation', await game.locator('#continue-game').isEnabled());
     checkpoint('notebook-resume');
-    await page.locator('#continue-game').click();
-    await page.locator('#title').waitFor({ state: 'hidden' });
-    await page.locator('#pause-button').click();
-    check(profile.name + ': resumed pause still offers host return', await page.locator('#pause-host-return').isVisible());
+    await game.locator('#continue-game').click();
+    await game.locator('#title').waitFor({ state: 'hidden' });
+    await game.locator('#pause-button').click();
+    check(profile.name + ': resumed pause still offers host return', await game.locator('#pause-host-return').isVisible());
     check(profile.name + ': no browser execution error', errors.length === 0, errors);
     checkpoint('context-close');
     await context.close();
@@ -179,26 +190,28 @@ try {
   await createNativeProfileFixture(page, 'quota');
   await openHostMenu(page);
   const before = await nativeSnapshot(page);
-  await openExpedition(page);
+  const game = await openExpedition(page);
   checkpoint('quota-start-return');
-  await page.locator('#new-game').click();
-  await page.locator('#title').waitFor({ state: 'hidden' });
-  await page.locator('#pause-button').click();
-  await page.locator('#pause-host-return').click();
-  await page.locator('#host-export').waitFor({ state: 'visible' });
-  check('quota: failed save keeps the expedition open', page.url().includes('/src/dlc/avp-2004/'));
+  await game.locator('#new-game').click();
+  await game.locator('#title').waitFor({ state: 'hidden' });
+  await game.locator('#pause-button').click();
+  await game.locator('#pause-host-return').click();
+  await game.locator('#host-export').waitFor({ state: 'visible' });
+  check('quota: failed save keeps the expedition open', page.url() === base + '/dlc/expedition-voice/?x=avp-2004'
+    && game.url() === base + '/src/dlc/avp-2004/index.html');
   checkpoint('quota-notebook-export');
   const downloadPromise = page.waitForEvent('download');
-  await page.locator('#host-export').click();
+  await game.locator('#host-export').click();
   const download = await downloadPromise;
   const notebook = JSON.parse(await readFile(await download.path(), 'utf8'));
   check('quota: notebook remains exportable', notebook.schema === 10 && notebook.dlc === 'avp-2004-rite-under-ice');
   checkpoint('quota-stay-and-unsaved-exit');
-  await page.locator('#host-stay').click();
-  check('quota: staying restores pause', await page.locator('#pause-host-return').isVisible());
-  await page.locator('#pause-host-return').click();
-  await page.locator('#host-leave').click();
+  await game.locator('#host-stay').click();
+  check('quota: staying restores pause', await game.locator('#pause-host-return').isVisible());
+  await game.locator('#pause-host-return').click();
+  await game.locator('#host-leave').click();
   await page.waitForURL(base + '/');
+  await page.locator('#launch-tantalus').click();
   await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'));
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
   check('quota: explicit unsaved exit retains native profile', same(before, await nativeSnapshot(page)));

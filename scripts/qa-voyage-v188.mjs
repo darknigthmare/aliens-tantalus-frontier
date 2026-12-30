@@ -51,7 +51,7 @@ async function open(storage, { viewport = { width: 1440, height: 900 }, touch = 
   const page = await context.newPage(); page.setDefaultTimeout(30000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
   await page.addInitScript(entries => { if (!sessionStorage.getItem('qa-seeded')) { for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value); sessionStorage.setItem('qa-seeded', '1'); } }, storage);
-  await page.goto(baseUrl); await page.waitForTimeout(3200);
+  await page.goto(new URL('/tantalus/', baseUrl).href); await page.waitForTimeout(3200);
   return { context, page };
 }
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));

@@ -545,7 +545,7 @@ with sync_playwright() as pw:
     page.on('response', response_receipt)
     page.on('dialog', lambda dialog: dialog.accept())
     try:
-        page.goto(ARGS.base, wait_until='domcontentloaded')
+        page.goto(ARGS.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         enter(page, '#title-start')
         enter(page, '#title-options')
         fixture(page)

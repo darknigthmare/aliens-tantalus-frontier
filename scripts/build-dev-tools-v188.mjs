@@ -1,3 +1,4 @@
+import { verifyCommonLauncherBundle } from './build-common-launcher.mjs';
 // Spec 012 (owner decision 2026-11-23): the developer tools are shipped in the public build,
 // hidden. This module is the single description of that shipping, shared by the builder
 // (scripts/build-release-v143.mjs), the native dev server (scripts/dev.mjs) and the
@@ -35,7 +36,7 @@ export const DEV_TOOLS_FILES_V188 = Object.freeze([
 ]);
 const DEV_TOOLS_PATH_PATTERN_V188 = /^[a-z0-9][a-z0-9-]{6,62}[a-z0-9]$/;
 // Names the host, the rewrites or the release verifier already give a meaning to.
-const DEV_TOOLS_RESERVED_V188 = /^(?:src|assets|scripts|devtools|docs?|tests?|specs?|archives?|references?|exports?|captures?|screenshots?|reference-masters|raw|frames|previews|metadata|node_modules|dist|depth-lab-v97|studio-tests)$/;
+const DEV_TOOLS_RESERVED_V188 = /^(?:src|assets|tantalus|uscm|scripts|devtools|docs?|tests?|specs?|archives?|references?|exports?|captures?|screenshots?|reference-masters|raw|frames|previews|metadata|node_modules|dist|depth-lab-v97|studio-tests)$/;
 
 export function isDevToolsPublicPathV188(value) {
   return typeof value === 'string' && DEV_TOOLS_PATH_PATTERN_V188.test(value) && !DEV_TOOLS_RESERVED_V188.test(value) && !value.includes('--');
@@ -103,6 +104,12 @@ export async function findBuiltDevToolsPathV188(output) {
   const found = [];
   for (const entry of await readdir(output, { withFileTypes: true })) {
     if (!entry.isDirectory() || ['src', 'assets'].includes(entry.name)) continue;
+    if (entry.name === 'tantalus') {
+      if (JSON.stringify((await readdir(join(output,'tantalus'))).sort()) !== JSON.stringify(['index.html'])
+        || !(await readFile(join(output,'tantalus/index.html'))).equals(await readFile(join(output,'index.html')))) throw new Error('Unreviewed Tantalus entry directory.');
+      continue;
+    }
+    if (entry.name === 'uscm') { await verifyCommonLauncherBundle(output); continue; }
     if (entry.name === 'dlc') {
       // Only the reviewed public catalogue/runtime may coexist with the hidden tools.
       // Verify every path and byte; an arbitrary directory named dlc is not exempt.

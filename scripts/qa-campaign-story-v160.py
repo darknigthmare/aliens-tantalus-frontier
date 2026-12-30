@@ -382,7 +382,7 @@ with sync_playwright() as pw:
     page.on('dialog', lambda dialog: dialog.accept())
     try:
         phase('new QZ18 operation and native preparation choice')
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-options').click()
         page.locator('#save-import').set_input_files({'name': 'unplayed-qz18-plan.json', 'mimeType': 'application/json', 'buffer': raw})

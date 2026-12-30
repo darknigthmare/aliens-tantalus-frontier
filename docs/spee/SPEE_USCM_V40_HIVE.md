@@ -1,0 +1,2 @@
+# V40 — Ruche
+Cohortes entières par site, transitions simultanées par tick abstrait, production reine plafonnée, disponibilité hôtes, résine indicateur, migration adultes explicite via liens ouverts, résumé. Paramètres originaux non canon, pas de durée biologique réelle, mortalité, castes spécialisées, IA collective autonome, sauvegarde, scheduler hors écran, rendu ou raccord Alien_Base. Tests écrits non exécutés. Aucun merge/deploy.

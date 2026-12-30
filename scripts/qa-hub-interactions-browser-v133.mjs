@@ -132,7 +132,7 @@ async function main(){await fs.mkdir(output,{recursive:true});const module=await
   browser=await chromium.launch({headless:true,...(process.env.ATF_CHROMIUM_EXECUTABLE?{executablePath:process.env.ATF_CHROMIUM_EXECUTABLE}:{})});
   const context=await browser.newContext({viewport:{width:1600,height:1000},serviceWorkers:'block'});page=await context.newPage();page.setDefaultTimeout(25000);
   page.on('pageerror',error=>report.pageErrors.push(error.message));page.on('requestfailed',request=>report.requestFailures.push({url:request.url(),error:request.failure()?.errorText}));
-  await page.goto(baseUrl,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click({timeout:45000});await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', baseUrl).href,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click({timeout:45000});await page.locator('#title-options').click();
   await verifyPhysicalServices();
   await importFixture('proving-ground');
   const initial=await persisted(),resources=structuredClone(initial.galaxy.resources),crew=structuredClone(initial.crew),operator=initial.player.name;

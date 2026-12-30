@@ -1,0 +1,2 @@
+# V23 — Spatial
+Implémentation originale ESM inspirée des principes V19, pas copie du code Yautja. SI, vecteurs, cellules de 1048576 m, offsets locaux, position relative, repère ENU sphérique, distance grand cercle. Pas encore WGS84 ellipsoïdal, intégration renderer, trajectoires orbitales, FTL ou streaming. Les différences à très grande distance restent limitées par IEEE754; utiliser référentiels hiérarchiques. Tests node --test scripts/verify-spee-spatial-v23.mjs. Aucun test exécuté dans cette passe, aucun déploiement.

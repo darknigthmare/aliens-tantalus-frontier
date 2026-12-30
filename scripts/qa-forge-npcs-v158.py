@@ -239,7 +239,7 @@ with sync_playwright() as p:
     page.on('dialog', lambda dialog: dialog.accept())
     try:
         phase('import isolated profile through native settings')
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-options').click()
         upload(page, '#save-import', {'schema': 52, 'needsPlayerCreationV84': False, 'player': {'name': 'QA PNJ Forge'},

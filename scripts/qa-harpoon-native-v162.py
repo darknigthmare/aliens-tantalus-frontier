@@ -201,7 +201,7 @@ with sync_playwright() as pw:
             row = {'number': number, 'weaponId': weapon_id, 'fixtureSha256': hashlib.sha256(raw).hexdigest(), 'observations': {}}
             report['identities'].append(row)
             phase(number+': import disclosed unplayed profile, buy and equip from actual armory')
-            page.goto(args.base, wait_until='domcontentloaded')
+            page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
             page.locator('#title-start').click(timeout=45000)
             page.locator('#title-options').click()
             page.locator('#save-import').set_input_files({'name': f'qa-harpoon-{number}.json', 'mimeType': 'application/json', 'buffer': raw})

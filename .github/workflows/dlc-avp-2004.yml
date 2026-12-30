@@ -33,7 +33,9 @@ jobs:
         with:
           node-version: '22'
       - name: Locked host dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund
       - name: Expedition, title controls and reproducible bundle
         run: |
           npm run test:dlc

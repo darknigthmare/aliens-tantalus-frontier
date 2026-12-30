@@ -124,7 +124,7 @@ with sync_playwright() as pw:
     page.on('response', lambda q: report['httpErrors'].append({'url': q.url, 'status': q.status}) if q.status >= 400 else None)
     page.on('dialog', lambda d: d.accept() if d.type == 'confirm' and 'Remplacer le projet ouvert' in d.message else d.dismiss())
     try:
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-forge').click()
         plan = {'schema': 2, 'kind': 'mission', 'name': 'Sol de comparaison anatomique V160', 'size': [64, 18],

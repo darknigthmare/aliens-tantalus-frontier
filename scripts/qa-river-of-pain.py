@@ -181,7 +181,7 @@ def main():
             if args.dlc_only:
                 page.goto(base+route,wait_until="domcontentloaded")
             else:
-                page.goto(base+"/",wait_until="domcontentloaded")
+                page.goto(base+"/tantalus/",wait_until="domcontentloaded")
                 page.locator("#title-start").click(timeout=60000)
                 page.locator("#title-options").click()
                 page.locator('[data-panel="settings"].active').wait_for()
@@ -192,6 +192,8 @@ def main():
                 page.locator("#return-title").click()
                 page.locator("#title-screen").wait_for(state="visible")
                 if page.locator("#title-start").is_visible(): page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
+                page.locator("#title-dlc-menu").wait_for(state="visible")
                 page.locator("#title-river-of-pain").wait_for(state="visible")
                 before=storage(page)
                 check("Native Frontier profile exists","atf-v47-profile-1" in before)
@@ -274,6 +276,7 @@ def main():
             if not args.dlc_only:
                 page.keyboard.press("Enter")
                 page.wait_for_url(base+"/")
+                page.locator("#launch-tantalus").click()
                 page.locator("#title-start").wait_for(state="visible",timeout=60000)
                 page.wait_for_function("Boolean(globalThis.__ATF_V51__?.saveSystem)")
                 check("Return opens actual Frontier title",page.locator("#title-screen").is_visible())

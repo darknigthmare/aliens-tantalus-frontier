@@ -228,7 +228,7 @@ try {
       requests: report.appearanceImageRequests.filter(entry => entry.phase === requestPhase), cache: state?.appearance?.images || null });
   };
 
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').waitFor({ state: 'visible', timeout: 45000 });
   await page.locator('#title-start').click();
   await page.locator('#title-forge').waitFor({ state: 'visible', timeout: 45000 });

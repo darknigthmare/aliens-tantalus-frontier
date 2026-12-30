@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createOperation,advanceOperation,deployOperation,extractOperation} from '../src/spee/core/operation.mjs';import {encodeOperation,decodeOperation,createOperationStorage} from '../src/spee/core/operation-save.mjs';
+test('checkpoint resumes transit without duplicate production',()=>{const s=advanceOperation(createOperation(),1).state;const restored=decodeOperation(encodeOperation(s));const r=advanceOperation(restored,1).state;assert.deepEqual(r,advanceOperation(createOperation(),2).state);assert.equal(r.world.economies.base.stocks.metal,1);});
+test('surface checkpoint and extraction',()=>{const s=deployOperation(advanceOperation(createOperation(),2).state);assert.equal(extractOperation(decodeOperation(encodeOperation(s))).world.phase,'extracted');});
+test('unknown schema rejected',()=>assert.throws(()=>decodeOperation('{"schema":"other"}')));
+test('duplicate event rejected',()=>{const s=createOperation();s.pending.push(s.pending[0]);assert.throws(()=>encodeOperation(s));});
+test('isolated storage adapter',()=>{const m=new Map(),storage=createOperationStorage({getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)});assert.equal(storage.load(),null);const s=createOperation();storage.save(s);assert.deepEqual(storage.load(),s);});

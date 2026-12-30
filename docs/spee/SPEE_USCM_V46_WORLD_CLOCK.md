@@ -1,0 +1,2 @@
+# V46 — Horloge globale
+Ticks abstraits, événements différés, ordre déterministe, budget rattrapage, atomicité logique par tick, déduplication et bandes de simulation. Reducers purs injectés. Pas de raccord effectif colonies/flottes/ruches/économie, sauvegarde durable, temps réel, workers ou compactage journal. Budget événements trop faible pour un tick peut bloquer le rattrapage; journal plafonné sans compactage. Tests écrits non exécutés. Aucun merge/deploy.
