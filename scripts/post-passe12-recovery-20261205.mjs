@@ -883,6 +883,20 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/verify-audit-v143.mjs": [
     {
+      "currentSha256": "f0aa605eb916f87deb171afa4db5afa7898400d8f73566204c72257a7e14ba8a",
+      "previousSha256": "8a35911a1beb79b065c843a10ea8860e05d342fc7a5b3194e1a4e8510df03257",
+      "edits": [
+        [
+          0,
+          38039
+        ],
+        [
+          40225,
+          51377
+        ]
+      ]
+    },
+    {
       currentSha256: "79984d0b33923e06038ae26ca15e4bbdfb7b11c55e1d93589928ad1bef6d6489",
       previousSha256: "8a35911a1beb79b065c843a10ea8860e05d342fc7a5b3194e1a4e8510df03257",
       edits: [[0, 38039], [39544, 50696]]
