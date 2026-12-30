@@ -303,6 +303,14 @@ with sync_playwright() as pw:
         if selected.input_value() != 'pair-004-frontier':
             selected.select_option('pair-004-frontier')
         page.locator('#operation-launch').click()
+        # The first departure owns a native Velez choice before insertion exists.
+        reminder = page.locator('dialog.content-scene-v188[open]')
+        reminder.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True).wait_for(state='visible')
+        check('The first departure presents the native Velez loadout reminder',
+              reminder.locator('h2').inner_text() == 'Sergent Velez · avant le départ'
+              and reminder.locator('[data-content-choice-v188="depart"]').inner_text() == 'PARTIR AINSI')
+        reminder.get_by_role('button', name='PARTIR AINSI', exact=True).click()
+        reminder.wait_for(state='detached')
         for _ in range(12):
             if page.evaluate('()=>!!__ATF_GAME__?.running&&__ATF_GAME__.mission?.state==="active"'):
                 break

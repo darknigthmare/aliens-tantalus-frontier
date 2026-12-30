@@ -559,7 +559,7 @@ def main():
                   }
                   const bounds=[left,top,right,bottom];
                   const background=entry.kind==='background'&&entry.imagePolicy==='opaque-background';
-                  rows.push({id:entry.id,width:canvas.width,height:canvas.height,sha256,
+                  rows.push({id:entry.id,path:entry.path,width:canvas.width,height:canvas.height,sha256,
                     bytes:bytes.byteLength,alphaBounds:bounds,zeroAlphaPixels:zeros,
                     visiblePixels:visible,opaqueFraction:visible?opaque/visible:0,edgeAbove16,nonOpaquePixels:nonOpaque,
                     imagePolicy:background?'opaque-background':'transparent-sprite',
@@ -748,7 +748,9 @@ def main():
                 partial_errors = []
                 partial_page.on("pageerror", lambda error: partial_errors.append(str(error)))
                 missing_phase = cycle["frames"][-1]
-                missing_path = page.evaluate("id=>CovenantSpritesV011.entries().find(row=>row.id===id).path", missing_phase)
+                missing_entries = [row for row in receipt["assetDecoding"] if row["id"] == missing_phase]
+                assert len(missing_entries) == 1 and missing_entries[0]["ok"], "Missing phase must identify one fully decoded admitted PNG"
+                missing_path = missing_entries[0]["path"]
                 partial_page.route("**" + missing_path, lambda route: route.abort("failed"))
                 partial_page.goto(base + "/dlc/covenant/?qa=1", wait_until="load")
                 partial_page.wait_for_function("!!window.__COVENANT_QA__")
