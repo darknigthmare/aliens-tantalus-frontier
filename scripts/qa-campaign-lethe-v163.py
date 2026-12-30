@@ -489,6 +489,23 @@ with sync_playwright() as pw:
 
         phase('C12 authored choice and actual insertion pause/reload')
         page.locator('#operation-launch').click()
+        reminder = page.locator('dialog.content-scene-v188[open]')
+        reminder.wait_for(state='visible')
+        departure_choice = {
+            'title': reminder.locator('h2').inner_text(),
+            'text': reminder.locator('p[aria-live="polite"]').inner_text(),
+            'armory': reminder.locator('[data-content-choice-v188="armory"]').inner_text(),
+            'depart': reminder.locator('[data-content-choice-v188="depart"]').inner_text(),
+            'choice': 'depart', 'method': 'native button click'
+        }
+        check('first C12 departure presents the exact native Velez loadout reminder',
+              departure_choice['title'] == 'Sergent Velez · avant le départ'
+              and departure_choice['text'] == '« Echo-9, vous descendez au pistolet ? Le M41A est dans votre dotation. Passez à l’armurerie et prenez-le en main avant de monter dans le dropship. Après, c’est votre peau. »'
+              and departure_choice['armory'] == 'PASSER À L’ARMURERIE'
+              and departure_choice['depart'] == 'PARTIR AINSI')
+        reminder.get_by_role('button', name='PARTIR AINSI', exact=True).click()
+        reminder.wait_for(state='detached')
+        report['departureChoices'] = [departure_choice]
         page.locator('#mission-insertion-v62').wait_for(state='visible')
         capture(page, '02-c12-authored-briefing.png', '#mission-insertion-v62')
         advance_to(page, 'preparation')
@@ -550,6 +567,19 @@ with sync_playwright() as pw:
         legacy_state = observed(page)
         check('an older saved Cocon level bypasses the new opening and preserves its exact operation ownership', not legacy_state['insertionVisible'] and legacy_state['save']['strategy']['currentOperation']['insertionState'] is None and legacy_state['save']['strategy']['currentOperation']['id'] == mid['strategy']['currentOperation']['id'] and legacy_state['cocoon']['freed'] is True and abs(legacy_state['player']['x'] - mid['strategy']['currentOperation']['resumeState']['player']['x']) < 5)
         capture(page, '09-cocoon-native-legacy-resume.png')
+        cinematic = page.locator('.cinematic-v188[role="dialog"]')
+        cinematic.wait_for(state='visible')
+        cinematic_choice = {
+            'title': cinematic.get_attribute('aria-label'),
+            'control': cinematic.locator('.cinematic-skip-v188').inner_text(),
+            'choice': 'skip', 'method': 'native displayed cinematic button'
+        }
+        check('legacy Cocon resume presents its exact authored last-images cinematic',
+              cinematic_choice['title'] == 'Les dernières images'
+              and cinematic_choice['control'] == 'PASSER (ÉCHAP)')
+        cinematic.get_by_role('button', name='PASSER (ÉCHAP)', exact=True).click()
+        cinematic.wait_for(state='detached')
+        report['cinematicChoices'] = [cinematic_choice]
         page.locator('#retreat-mission').click(); open_plan(page)
         check('legacy partial return cannot repay the previous C12 victory or become a full Cocon return', observed(page)['save']['letheContinuityV163']['chapters']['c12']['firstSuccess']['operationId'] == read_save['strategy']['lastOperation']['id'] and observed(page)['save']['letheContinuityV163']['chapters']['cocoon']['firstSuccess'] is None)
         capture(page, '10-dossier-retained-after-legacy-return.png', '[data-lethe-continuity]')

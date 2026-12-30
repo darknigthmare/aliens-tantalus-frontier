@@ -185,6 +185,22 @@ try {
       && brief.includes('OUTILS RÉCUPÉRÉS SUR PLACE'), brief);
     await screenshot(page, `${cut}-briefing`, '#operation-plan');
     await page.locator('#operation-launch').click();
+    const reminder = page.locator('dialog.content-scene-v188[open]');
+    await reminder.waitFor({ state: 'visible' });
+    const departureChoice = {
+      cut, title: await reminder.locator('h2').innerText(),
+      text: await reminder.locator('p[aria-live="polite"]').innerText(),
+      armory: await reminder.locator('[data-content-choice-v188="armory"]').innerText(),
+      depart: await reminder.locator('[data-content-choice-v188="depart"]').innerText(),
+      choice: 'depart', method: 'native button click'
+    };
+    check(`${cut}: first departure presents the exact native Velez loadout reminder`,
+      departureChoice.title === 'Sergent Velez · avant le départ'
+      && departureChoice.text === '« Echo-9, vous descendez au pistolet ? Le M41A est dans votre dotation. Passez à l’armurerie et prenez-le en main avant de monter dans le dropship. Après, c’est votre peau. »'
+      && departureChoice.armory === 'PASSER À L’ARMURERIE' && departureChoice.depart === 'PARTIR AINSI', departureChoice);
+    await reminder.getByRole('button', { name: 'PARTIR AINSI', exact: true }).click();
+    await reminder.waitFor({ state: 'detached' });
+    (report.departureChoices ??= []).push(departureChoice);
     await page.waitForFunction(() => { const engine = globalThis.__ATF_GAME__; return engine?.isAlien3ProductionV114?.() === true && engine.running && !engine.paused && engine.mission?.state === 'active' && !engine.enemyAtlasLoadingPausedV65 && !engine.userCasteLoadingV88; }, null, { timeout: 60000 });
     const started = await snapshot(page);
     report.cuts[cut] = { started };

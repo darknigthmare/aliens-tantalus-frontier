@@ -286,8 +286,10 @@ def main():
                     page.goto(base + ROUTE, wait_until="domcontentloaded")
                 else:
                     check("Built host index exists", (root / "index.html").is_file())
-                    page.goto(base + "/", wait_until="domcontentloaded")
+                    page.goto(base + "/tantalus/", wait_until="domcontentloaded")
                     page.locator("#title-start").click(timeout=60000)
+                    page.locator("#title-dlc").click()
+                    page.locator("#title-dlc-menu").wait_for(state="visible")
                     page.locator("#title-river-of-pain").wait_for(state="visible", timeout=60000)
                     page.locator("#title-river-of-pain").click()
                     page.wait_for_url(base + ROUTE)
@@ -872,6 +874,7 @@ def main():
                 if not args.dlc_only:
                     page.locator("#river-return-tantalus").click()
                     page.wait_for_url(base + "/")
+                    page.locator("#launch-tantalus").click()
                     page.locator("#title-start").wait_for(state="visible", timeout=60000)
                     check("Return opens native host title", page.locator("#title-screen").is_visible())
                     check("Host return preserves non-DLC storage", storage(page) == baseline)

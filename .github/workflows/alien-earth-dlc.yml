@@ -45,6 +45,8 @@ jobs:
             src
             scripts
             modules/alien-earth
+            assets/openai/pwa/tantalus-frontier-icon-192-v68.png
+            dlc/expedition-english/alien-earth
             docs/development/alien-earth-v12
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -56,15 +58,24 @@ jobs:
       - name: Build the scoped public Earth module
         env:
           ATF_BUILD_OUTPUT: '${{ runner.temp }}/earth-public'
-        run: node scripts/build-alien-earth-dlc.mjs
+        run: |
+          node scripts/build-alien-earth-dlc.mjs > "$RUNNER_TEMP/earth-scoped-manifest.json"
+          cat "$RUNNER_TEMP/earth-scoped-manifest.json"
       - name: Build the portable edition and public ZIP
         run: |
           node scripts/build-alien-earth-dlc.mjs --standalone --output="$RUNNER_TEMP/earth-export/JOUER_ALIEN_EARTH_V12.html"
           python3 - <<'PY'
-          import os, shutil
+          import json, os, zipfile
           from pathlib import Path
           work = Path(os.environ['RUNNER_TEMP'])
-          shutil.make_archive(str(work / 'earth-export/ALIEN_EARTH_V12_MODULE_PUBLIC'), 'zip', work / 'earth-public', 'dlc/alien-earth/v12')
+          manifest = json.loads((work / 'earth-scoped-manifest.json').read_text())
+          files = manifest['distributionFiles']
+          assert len(files) == len(set(files)) == 86
+          with zipfile.ZipFile(work / 'earth-export/ALIEN_EARTH_V12_MODULE_PUBLIC.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+              for relative in files:
+                  path = Path(relative)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  archive.write(work / 'earth-public' / path, relative)
           PY
       - name: Prepare browser verification
         run: |
