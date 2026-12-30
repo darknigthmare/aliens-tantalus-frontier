@@ -214,10 +214,10 @@ test('40th archive admission rejects missing, modified, extra and built source m
   assert.deepEqual(await verifyFortiethRecoveryArchive20261126(root,{built:true}),{files:0,bytes:0,built:true});
 });
 
-test('main shared skills and optional sources keep 126 exact files and seven uninitialized Gitlinks outside distribution',async()=>{
+test('main shared skills and optional sources keep 127 exact files and seven uninitialized Gitlinks outside distribution',async()=>{
   const root=fileURLToPath(new URL('../',import.meta.url));
-  assert.deepEqual(await verifySharedSkills20261130(root),{files:126,gitlinks:7,built:false});
-  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,118);
+  assert.deepEqual(await verifySharedSkills20261130(root),{files:127,gitlinks:7,built:false});
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,119);
   for(const row of SHARED_SKILLS_FILES_20261130){
     const bytes=await readFile(join(root,row.path));
     assert.equal(isPublicDistributionPathV86(row.path),true,row.path);

@@ -448,6 +448,11 @@ export const SHARED_SKILLS_FILES_20261130 = Object.freeze([
     "gitBlobSha": "18f7c9c401f7baf4ea661cade92107d41fe84f07"
   },
   {
+    "path": ".claude/skills/fidelity-followers/SKILL.md",
+    "bytes": 3613,
+    "gitBlobSha": "d72ce815b7107011e6560fc796b4c468fc1cb3c4"
+  },
+  {
     "path": ".claude/skills/generate2dmap/SKILL.md",
     "bytes": 1957,
     "gitBlobSha": "3804e917c64b293504f4c7d24547d866aa0fb8fa"
