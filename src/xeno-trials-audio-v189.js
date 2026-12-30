@@ -1,4 +1,6 @@
-/** Original procedural MIRE cues, never extracted film/game recordings.
+import { createXenoReferenceSoundBankV253, getXenoReferenceCueV253 } from './xeno-trials-reference-sound-v253.js';
+
+/** Original procedural MIRE cues and original family samples.
  * Observation only: this controller owns its nodes, never gameplay, timers,
  * animation frames, a shared director's context, or a persistent music scene. */
 export const XENO_TRIALS_AUDIO_LIMITS_V189 = Object.freeze({ maxVoices: 8, maxCuesPerObservation: 3,
@@ -8,6 +10,7 @@ const level = (value, fallback) => Number.isFinite(value) ? Math.max(0, Math.min
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const gestures = new Set(['pointerdown', 'keydown', 'click', 'touchstart']);
 const recipes = Object.freeze({
+  travel: { priority: 1, cooldown: 115, tones: [] },
   fight: { priority: 65, cooldown: 60, tones: [[310, .075, 'sine', .045, 90]] },
   light: { priority: 20, cooldown: 12, tones: [[155, .045, 'triangle', .045, -75]] },
   heavy: { priority: 25, cooldown: 16, tones: [[91, .075, 'triangle', .06, -43]] },
@@ -30,7 +33,7 @@ function cueFor(event, snapshot) {
   switch (event.type) {
     case 'fight': return 'fight';
     case 'attack': return ['light', 'heavy', 'special', 'super'].includes(event.kind) ? event.kind
-      : ['signature-2', 'signature-3'].includes(event.kind) ? 'special' : event.kind === 'super-riposte' ? 'super' : null;
+      : ['signature-2', 'signature-3','air-dive-v252'].includes(event.kind) ? 'special' : event.kind === 'super-riposte' ? 'super' : null;
     case 'hit': return event.damage > 0 ? event.side === 'player' ? 'hurt' : 'hit' : null;
     case 'block': case 'parry-v208': return 'block';
     case 'guard-break': return 'guardBreak';
@@ -48,7 +51,7 @@ function identityFor(snapshot) {
     ? `${snapshot.config.matchId}:${snapshot.config.seed}:${snapshot.config.stageId}` : null;
 }
 
-export function createXenoTrialsAudioV189({ audioDirector = null, audioContext = null,
+export function createXenoTrialsAudioV189({ audioDirector = null, audioContext = null, fetchAudioV253,
   AudioContextCtor = globalThis.AudioContext || globalThis.webkitAudioContext,
   getSettings = () => ({ enabled: true, master: 1, effects: .7 }), ambience = true, initialSnapshot = null } = {}) {
   let context = audioDirector?.context || audioContext || null, ownedContext = false, bus = null;
@@ -56,6 +59,8 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   let identity = null, primed = false, consumedSerial = 0, lastTick = 0, emittedCues = 0, suppressedCues = 0;
   let generation = 0, pendingUnlock = null, cancelUnlock = null, windowTick = 0, windowCount = 0;
   const voices = new Set(), cooldowns = new Map(), counts = Object.fromEntries(Object.keys(recipes).map(key => [key, 0]));
+  const bank = createXenoReferenceSoundBankV253(fetchAudioV253);
+  let latestFighters = null, samplesAllowed = false;
 
   function settings() {
     if (audioDirector) return { enabled: audioDirector.enabled !== false && !audioDirector.disposed,
@@ -100,7 +105,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   function reap() {
     for (const voice of [...voices]) if (!voice.hum && voice.endsAt <= (context?.currentTime || 0)) release(voice);
   }
-  function tone(parameters, hum = false) {
+  function tone(parameters, hum = false, sample = null) {
     const target = output(); if (!target) return false;
     while (voices.size >= limits.maxVoices) {
       const oldest = [...voices].find(voice => !voice.hum);
@@ -110,13 +115,19 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     let source, gain;
     try {
       const [frequency, duration, type, volume, glide] = parameters, now = context.currentTime;
-      source = context.createOscillator(); gain = context.createGain();
-      source.type = type; source.frequency.setValueAtTime(frequency, now);
-      if (!hum && glide) source.frequency.exponentialRampToValueAtTime(Math.max(24, frequency + glide), now + duration);
-      gain.gain.setValueAtTime(hum ? volume : .0001, now);
-      if (!hum) {
-        gain.gain.linearRampToValueAtTime(volume, now + Math.min(.008, duration / 4));
-        gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      gain = context.createGain();
+      if (sample) {
+        source = context.createBufferSource(); source.buffer = sample;
+        gain.gain.setValueAtTime(volume,now);
+      } else {
+        source = context.createOscillator();
+        source.type = type; source.frequency.setValueAtTime(frequency, now);
+        if (!hum && glide) source.frequency.exponentialRampToValueAtTime(Math.max(24, frequency + glide), now + duration);
+        gain.gain.setValueAtTime(hum ? volume : .0001, now);
+        if (!hum) {
+          gain.gain.linearRampToValueAtTime(volume, now + Math.min(.008, duration / 4));
+          gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+        }
       }
       source.connect(gain); gain.connect(target);
       const voice = { source, gain, hum, endsAt: hum ? Infinity : now + duration };
@@ -145,6 +156,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   }
   function prime(snapshot) {
     const nextIdentity = identityFor(snapshot); if (!nextIdentity) return false;
+    latestFighters = snapshot.fighters;
     identity = nextIdentity; consumedSerial = snapshot.serial; lastTick = snapshot.tick; primed = true;
     return true;
   }
@@ -158,7 +170,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   }
   async function unlock(event) {
     if (stopped || event?.isTrusted !== true || !gestures.has(event.type)) return false;
-    if (audible()) return true;
+    if (audible()) { samplesAllowed = true; bank.warm(context,latestFighters); return true; }
     const value = settings(); if (!enabled || !value.enabled || value.master <= 0 || value.effects <= 0) return false;
     if (pendingUnlock) return pendingUnlock;
     const token = generation;
@@ -190,6 +202,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
         silence(); status = blockedStatus(); finish(false); return;
       }
       status = ready ? paused || !active || !focused ? 'paused' : 'running' : blockedStatus();
+      if (ready) { samplesAllowed = true; bank.warm(context,latestFighters); }
       finish(ready);
     }).catch(() => finish(false));
     return pending;
@@ -209,6 +222,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
       silence(); status = blockedStatus(); return false;
     }
     reap(); status = 'running'; syncHum(snapshot);
+    if (samplesAllowed) bank.warm(context,snapshot.fighters);
     if (snapshot.tick - windowTick >= limits.ticksPerSecond) { windowTick = snapshot.tick; windowCount = 0; }
     const grouped = new Map();
     for (const event of pending) {
@@ -218,14 +232,22 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
       if (grouped.has(cue)) suppressedCues++;
       else grouped.set(cue, event);
     }
+    if (!grouped.size && snapshot.phase === 'active' && !snapshot.result && snapshot.tick > 0
+      && snapshot.tick - (cooldowns.get('travel') ?? 0) >= recipes.travel.cooldown) {
+      const key = bank.travel(snapshot.fighters);
+      if (key) grouped.set('travel',{ key });
+    }
     let accepted = 0;
-    for (const [cue] of [...grouped].sort((a, b) => recipes[b[0]].priority - recipes[a[0]].priority)) {
+    for (const [cue,event] of [...grouped].sort((a, b) => recipes[b[0]].priority - recipes[a[0]].priority)) {
       const recipe = recipes[cue];
       const budget = limits.maxCuesPerSecond - (recipe.priority === 100 ? 0 : recipe.priority >= 85 ? 1 : 2);
       if (accepted >= limits.maxCuesPerObservation || windowCount >= budget
         || snapshot.tick - (cooldowns.get(cue) ?? -Infinity) < recipe.cooldown) { suppressedCues++; continue; }
-      let heard = false;
-      for (const parameters of recipe.tones) heard = tone(parameters) || heard;
+      const key = cue === 'travel' ? event.key : getXenoReferenceCueV253(snapshot.fighters,event);
+      const buffer = key && bank.buffer(key);
+      let heard = Boolean(buffer && tone([0,buffer.duration,null,cue === 'travel' ? .06 : .23],false,buffer));
+      if (heard) { bank.heard(key); cooldowns.set('travel',snapshot.tick); }
+      else for (const parameters of recipe.tones) heard = tone(parameters) || heard;
       if (heard) { accepted++; windowCount++; emittedCues++; counts[cue]++; cooldowns.set(cue, snapshot.tick); }
     }
     return accepted > 0;
@@ -236,7 +258,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
       ? audioDirector ? bus.gain.value * (audioDirector.master?.gain?.value || 0) : bus.gain.value : 0;
     const diag = { enabled, supported: Boolean(context || AudioContextCtor || audioDirector?.unlock), unlocked: context?.state === 'running',
       activeVoices: voices.size, humActive: [...voices].some(voice => voice.hum), consumedSerial, emittedCues, gain };
-    return { ...diag, diag: { ...diag }, status: stopped ? 'stopped' : status, contextState: context?.state || 'uncreated',
+    return { ...diag, diag: { ...diag }, referenceV253:bank.view(), status: stopped ? 'stopped' : status, contextState: context?.state || 'uncreated',
       usingSharedContext: Boolean(audioDirector || audioContext), lastTick, suppressedCues, counts: { ...counts }, timers: 0, animationFrames: 0 };
   }
   if (initialSnapshot) prime(initialSnapshot);
@@ -247,6 +269,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     stop() {
       if (stopped) return false;
       stopped = true; generation++; cancelUnlock?.(); silence(); status = 'stopped';
+      bank.stop(); latestFighters = null;
       if (ownedContext) { try { context?.close?.()?.catch?.(() => {}); } catch {} }
       return true;
     }

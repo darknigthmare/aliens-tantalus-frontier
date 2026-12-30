@@ -1,4 +1,7 @@
-import { getXenoTrialsBodyBoundsV105, getXenoTrialsGeometryV105 } from './xeno-trials-geometry-v105.js';
+import { getXenoTrialsBodyBoundsV105, getXenoTrialsGeometryV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
+import { getXenoTrialsArtV96 } from './xeno-trials-data-v96.js';
+import { getXenoTrialsVisualEnvelopeV119 } from './xeno-trials-scale-v110.js';
+import { hasXenoTrialsFlightV251, getXenoTrialsFlightLimitsV251 } from './xeno-trials-flight-v251.js';
 import { isXenoTrialsParryingV208, getXenoTrialsParryReceiptV208 } from './xeno-trials-defense-v208.js';
 
 // Original MIRE training architecture. These adjacent simulation sectors are
@@ -31,6 +34,10 @@ export function initializeXenoTrialsStageLinksV239(match) {
 }
 export const getXenoTrialsCurrentStageV239 = match => match?.stageLinksV239?.currentStageId || match?.config?.stageId;
 export function getXenoTrialsStageLinkSilhouetteV239(fighter) {
+  if (getXenoTrialsArtV96(fighter.id, fighter.variant)?.visualRevision === 251) {
+    const shape = getXenoTrialsVisualEnvelopeV119(fighter);
+    return { ...shape, width: shape.right - shape.left };
+  }
   const shape = getXenoTrialsGeometryV105(fighter.id, fighter.variant);
   const front = shape.front, rear = shape.visibleWidth - front, facing = fighter.facing < 0 ? -1 : 1;
   return { left: fighter.x - (facing > 0 ? rear : front), right: fighter.x + (facing > 0 ? front : rear),
@@ -48,7 +55,9 @@ function reason(match, inputs = null) {
   const portal = RULES.portals[state.currentStageId];
   if (!portal || match.fighters?.length !== 2) return 'unavailable';
   for (const fighter of match.fighters) {
-    if (fighter.hp <= 0 || fighter.stun > 0 || fighter.y !== 0 || fighter.vy !== 0) return 'ground';
+    const flight = hasXenoTrialsFlightV251(fighter) ? getXenoTrialsFlightLimitsV251(fighter, XENO_TRIALS_ARENA_V105) : null;
+    const atRest = flight ? fighter.y >= flight.minimumAltitude && fighter.y <= flight.cruiseAltitude : fighter.y === 0;
+    if (fighter.hp <= 0 || fighter.stun > 0 || !atRest || fighter.vy !== 0) return 'ground';
     if (fighter.attack || fighter.guard || fighter.movesetV207?.evade || fighter.movementV210
       || fighter.groundRecoveryV211 || isXenoTrialsParryingV208(match, fighter)
       || fighter.parryV208?.readyTick > match.tick || getXenoTrialsParryReceiptV208(match, fighter)) return 'action';
@@ -59,6 +68,8 @@ function reason(match, inputs = null) {
       || silhouette.top > RULES.height || silhouette.width > RULES.halfWidth * 2) return 'dimensions';
     if (Math.min(body.left, silhouette.left) < portal.x - RULES.halfWidth
       || Math.max(body.right, silhouette.right) > portal.x + RULES.halfWidth) return 'proximity';
+    const arrivalX = fighter.x + portal.arrivalX - portal.x;
+    if (flight && (arrivalX < flight.minimumX || arrivalX > flight.maximumX)) return 'proximity';
   }
   return null;
 }

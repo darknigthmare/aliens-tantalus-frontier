@@ -114,6 +114,8 @@ export function withNextGenRenderV188(Base) {
     loop(time) {
       const previous = this.frameStampV188; this.frameStampV188 = time;
       if (previous && this.running && !this.paused) {
+        // Custom scenes such as Bioforge own start() but still inherit this frame loop.
+        this.renderGovernorV188 ||= { average: 0, level: 0 };
         const before = this.renderGovernorV188.level; this.renderGovernorV188 = governRenderV188(this.renderGovernorV188, time - previous);
         const quality = this.renderQualityV188();
         if (quality !== this.appliedQualityV188) { this.appliedQualityV188 = quality; this.renderGovernorV188 = { average: 0, level: 0 }; this.atmosphereV188?.setQuality(quality); this.applyRenderResolutionV188(quality); }

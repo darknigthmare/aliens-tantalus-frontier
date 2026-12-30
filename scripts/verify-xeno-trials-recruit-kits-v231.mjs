@@ -109,8 +109,9 @@ test('V231 covers exact MIRE identities and preserves all historical move contra
     assert.equal(getter({ ...definition, id: 'other-model' }), null);
     assert.equal(getter({ ...definition, profileId: 'other-profile' }), null);
   }
-  assert.equal(roster.length, 202);
-  const resolved = roster.flatMap(fighter => [...signatures.map(kind => signature(fighter, kind)), superOne(fighter), superTwo(fighter)]);
+  assert.equal(roster.length, 224);
+  // V231 describes the reviewed202 kits; V251 contact adaptations do not inherit them.
+  const resolved = roster.slice(0,202).flatMap(fighter => [...signatures.map(kind => signature(fighter, kind)), superOne(fighter), superTwo(fighter)]);
   assert.ok(resolved.every(Boolean));
   assert.equal(new Set(resolved.map(move => move.id)).size, 808);
   for (const id of ['mire-v209-facehugger', 'mire-v209-chestburster']) {

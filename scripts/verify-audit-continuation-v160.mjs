@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -13,7 +14,7 @@ import { verifyAuditSuccessionV157 } from './audit-succession-v157.mjs';
 import { isPublicDistributionPathV86, isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 
 const prefix = 'docs/forge/xeno-trials/';
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const bytes = name => read(prefix + name);
 const previous = JSON.parse(bytes('progress-v159.json'));
 const current = JSON.parse(bytes('progress-v160.json'));

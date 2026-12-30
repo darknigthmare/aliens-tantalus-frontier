@@ -18,6 +18,10 @@ import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105, getXenoTrialsBodyG
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
 import { chooseXenoTrialsHardTacticsV250 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v250.js';
 import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
+import { hasXenoTrialsFlightV251, initializeXenoTrialsFlightV251, stepXenoTrialsFlightV251,
+  confineXenoTrialsFlightV251, getXenoTrialsFlightLimitsV251, validXenoTrialsFlightSnapshotV252 } from './xeno-trials-flight-v251.js';
+import { XENO_TRIALS_AIR_DIVE_V252, getXenoTrialsAirCombatV252, stepXenoTrialsAirAttackV252 } from './xeno-trials-air-combat-v252.js';
+import { chooseXenoReferenceTacticsV253, validXenoRoyalIntentV253, getXenoSerpentVaultV253 } from './xeno-trials-reference-tactics-v253.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,
   createXenoTrialsHordeStateV180, advanceXenoTrialsHordeDirectorV180 } from './xeno-trials-horde-v180.js';
@@ -85,11 +89,13 @@ function rng(match) {
 }
 function makeFighter(side, id, variant) {
   const definition = getXenoTrialsFighterV96(id);
-  return { side, id, variant: definition.variants.includes(variant) ? variant : definition.variants[0] || null,
+  const fighter = { side, id, variant: definition.variants.includes(variant) ? variant : definition.variants[0] || null,
     x: side === 'player' ? 310 : 690, y: 0, vy: 0, facing: side === 'player' ? 1 : -1,
     hp: definition.hp, stamina: definition.stamina, guard: false, stun: 0, attack: null, specialCooldown: 0,
     ...(getXenoTrialsSuperV148(definition) ? { superMeterV148: 0 } : {}),
     hitFlash: 0, previousInput: emptyInput(), rearmControls: emptyInput(), stats: { hits: 0, damage: 0, blocks: 0, specials: 0 } };
+  initializeXenoTrialsFlightV251(fighter, XENO_TRIALS_ARENA_V96);
+  return fighter;
 }
 
 /** Pure local match state. No clock, DOM, randomness source or save side effects. */
@@ -379,10 +385,33 @@ function aiInput(pair, dt, match = pair, canEngage = true) {
   const before = pair.ai?.decisions;
   const prior = pair.ai?.observation;
   const controls = stepXenoTrialsBrainV119(pair, dt, XENO_TRIALS_ATTACKS_V96, () => rng(match));
-  if (!canEngage) return controls;
-  const tactics = chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,
-    XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);
-  return tactics === controls ? controls : input(tactics);
+  const tactics = canEngage ? chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,
+    XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior) : controls;
+  const result = tactics === controls ? controls : input(tactics);
+  const [target, cpu] = pair.fighters;
+  if (hasXenoTrialsFlightV251(cpu)) {
+    const body = getXenoTrialsBodyBoundsV105(cpu), other = getXenoTrialsBodyBoundsV105(target);
+    const limits = getXenoTrialsFlightLimitsV251(cpu, XENO_TRIALS_ARENA_V96);
+    const desired = clamp(cpu.y + (other.bottom + other.top - body.bottom - body.top) / 2,
+      limits.minimumAltitude, limits.maximumAltitude);
+    result.jump = !cpu.attack && cpu.stun <= 0 && cpu.y < desired - 3;
+    result.guard = !cpu.attack && cpu.stun <= 0 && cpu.y > desired + 3;
+    if (other.bottom > body.top || body.bottom > other.top) {
+      for (const action of ['light', 'heavy', 'special', 'super']) result[action] = false;
+    }
+    const air = getXenoTrialsAirCombatV252(getXenoTrialsFighterV96(cpu.id));
+    const rules = match.config.rulesV119;
+    const gap = getXenoTrialsBodyGapV105(cpu, target, target.x >= cpu.x ? 1 : -1);
+    const canDive = air && pair.ai.decisions !== before && !rules?.noSpecial && match.config.roundSeconds - match.timeRemaining >= (rules?.specialLockSeconds || 0)
+      && !cpu.attack && cpu.stun <= 0 && cpu.specialCooldown <= 0 && cpu.stamina >= air.spec.cost
+      && gap >= 12 && gap <= air.launchGap && Math.abs(other.bottom - body.bottom) < 150;
+    result.special = Boolean(canDive && !cpu.previousInput.special);
+    if (result.special) {
+      for (const action of ['left','right','jump','guard','light','heavy','super']) result[action] = false;
+    }
+  }
+  const choice = chooseXenoReferenceTacticsV253(match,cpu,target,result,pair.ai.decisions !== before,canEngage);
+  return choice === result ? result : input(choice);
 }
 function reactToLowStrikeV207(match, fighter, target, controls) {
   const attack = target.attack;
@@ -426,8 +455,9 @@ function launchGroundGrabV212(match, fighter, definition) {
   clearXenoTrialsMovementV210(fighter);
   event(match, 'attack', { side: fighter.side, kind: XENO_TRIALS_GROUND_GRAB_KIND_V212, grabIdV212: grab.id });
 }
-function fighterStep(match, fighter, enemy, controls, dt) {
+function fighterStep(match, fighter, enemy, controls, dt, vault = null) {
   const definition = getXenoTrialsFighterV96(fighter.id);
+  const flying = hasXenoTrialsFlightV251(fighter);
   if (hasLegacyXenoTrialsSuperMeterV209(fighter, definition)) fighter.superMeterV148 = 0;
   const moves = readXenoTrialsMovesetV207(fighter, controls);
   let moveset = fighter.movesetV207;
@@ -451,7 +481,10 @@ function fighterStep(match, fighter, enemy, controls, dt) {
   if (fighter.stun === 0) fighter.guardBrokenV147 = false; fighter.hitFlash = Math.max(0, fighter.hitFlash - dt);
   fighter.specialCooldown = Math.max(0, fighter.specialCooldown - dt);
   const wasAirborne = fighter.y > 0;
-  if (wasAirborne || fighter.vy > 0) {
+  if (flying) {
+    stepXenoTrialsFlightV251(fighter, controls, dt, XENO_TRIALS_ARENA_V96,
+      fighter.stun <= 0 && !fighter.attack && !isXenoTrialsGrappledV153(match, fighter));
+  } else if (wasAirborne || fighter.vy > 0) {
     fighter.vy -= XENO_TRIALS_GRAVITY_V210 * dt; fighter.y = Math.max(0, fighter.y + fighter.vy * dt);
     if (fighter.y === 0) fighter.vy = 0;
   }
@@ -467,7 +500,7 @@ function fighterStep(match, fighter, enemy, controls, dt) {
     fighter.guard = false; fighter.attack = null; fighter.previousInput = controls;
     return releaseHoldId;
   }
-  const onGround = fighter.y === 0 && fighter.stun <= 0;
+  const onGround = !flying && fighter.y === 0 && fighter.stun <= 0;
   if (moveset) {
     if (!onGround) clearXenoTrialsMovePoseV207(fighter);
     else if (moveset.evade) moveset.low = moveset.evade.variantV213 === XENO_TRIALS_LOW_RETREAT_V213.id;
@@ -535,8 +568,11 @@ function fighterStep(match, fighter, enemy, controls, dt) {
         if (short) moveset.low = moves.low;
       }
     } else {
-      fighter.x += axis * definition.speed * (moveset?.low ? .55 : 1) * dt;
-      if (jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) { fighter.vy = definition.jump; fighter.y = .001; }
+      fighter.x += axis * (vault && fighter.y > 0 ? vault.speed : definition.speed) * (moveset?.low ? .55 : 1) * dt;
+      if (!flying && jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) {
+        fighter.vy = vault?.jump ?? definition.jump;
+        fighter.y = .001;
+      }
     }
     const freshLight = controls.light && !fighter.previousInput.light;
     const airHit = freshLight && fighter.y > 0 && fighter.vy < 0 && getXenoTrialsAirHitV211(definition);
@@ -545,13 +581,15 @@ function fighterStep(match, fighter, enemy, controls, dt) {
     ];
     const actions = evade ? (advance && freshLight ? ['advance'] : []) : ['super', ...signatures, 'special', 'heavy',
       ...(moves.antiAir ? ['anti-air'] : []), ...(airHit ? [XENO_TRIALS_AIR_HIT_V211] : moveset?.low && freshLight ? ['low'] : ['light'])];
-    for (const action of actions) {
+    for (const requestedAction of actions) {
+      // A reserve executes the explicit attack named by its existing support contract.
+      const action = flying && !fighter.assistV232 && requestedAction === 'special' ? XENO_TRIALS_AIR_DIVE_V252 : requestedAction;
       const spec = getXenoTrialsAttackV147(definition, action, XENO_TRIALS_ATTACKS_V96[action]);
       const signature = getXenoTrialsAlternateSignatureV208(definition, action);
       const requested = signature || ['advance', 'anti-air', 'low', XENO_TRIALS_AIR_HIT_V211].includes(action)
-        || controls[action] && !fighter.previousInput[action];
+        || controls[requestedAction] && !fighter.previousInput[requestedAction];
       if (!spec || !requested || spec.groundedOnly && fighter.y > 0 || fighter.stamina < spec.cost
-        || (signature || ['special', 'super'].includes(action)) && fighter.specialCooldown > 0
+        || (signature || ['special', 'super', XENO_TRIALS_AIR_DIVE_V252].includes(action)) && fighter.specialCooldown > 0
         || action === 'super' && !getXenoTrialsSuperReadinessV148(match, fighter, definition).ready) continue;
       fighter.attack = { kind: action, age: 0, hit: false, emitted: false, facing: fighter.facing, id: ++match.serial };
       clearXenoTrialsMovementV210(fighter);
@@ -564,7 +602,7 @@ function fighterStep(match, fighter, enemy, controls, dt) {
         if (getXenoTrialsAttackStyleV147(definition, action) !== 'physical')
           fighter.attack.targetBodyV148 = { ...getXenoTrialsBodyBoundsV105(enemy) };
       }
-      if (action === 'special' || signature) { fighter.specialCooldown = spec.cooldown || XENO_TRIALS_SPECIAL_COOLDOWN_V96; fighter.stats.specials++; }
+      if (action === 'special' || action === XENO_TRIALS_AIR_DIVE_V252 || signature) { fighter.specialCooldown = spec.cooldown || XENO_TRIALS_SPECIAL_COOLDOWN_V96; fighter.stats.specials++; }
       event(match, 'attack', { side: fighter.side, kind: action,
         ...(match.hordeV180 ? { attackerInstanceV180: fighter.instanceIdV180 || 'player' } : {}),
         ...(signature ? { signatureIdV208: signature.id } : {}),
@@ -576,6 +614,7 @@ function fighterStep(match, fighter, enemy, controls, dt) {
     const attack = fighter.attack, spec = getXenoTrialsAttackV147(definition, attack.kind, XENO_TRIALS_ATTACKS_V96[attack.kind]);
     const style = getXenoTrialsAttackStyleV147(definition, attack.kind);
     attack.age += dt;
+    if (attack.kind === XENO_TRIALS_AIR_DIVE_V252) stepXenoTrialsAirAttackV252(fighter, definition, dt);
     const endOfContact = spec.startup + spec.active;
     if (spec.approachV208 && attack.age >= spec.startup && attack.age < endOfContact) {
       if (spec.liftV208 && !attack.launchedV147) { attack.launchedV147 = true; fighter.vy = spec.liftV208; fighter.y = .001; }
@@ -600,6 +639,7 @@ function fighterStep(match, fighter, enemy, controls, dt) {
     if (attack.age >= spec.startup + spec.active + spec.recovery) fighter.attack = null;
   }
   fighter.x = clamp(fighter.x, XENO_TRIALS_ARENA_V96.left, XENO_TRIALS_ARENA_V96.right);
+  if (flying) confineXenoTrialsFlightV251(fighter, XENO_TRIALS_ARENA_V96);
   fighter.previousInput = controls;
 }
 function collectAttack(match, fighter, enemy, impacts) {
@@ -936,12 +976,12 @@ function fixedHordeStepV180(match, playerControls, opponentControls, dt) {
       controls = aiInput(pair, dt, match, canEngage);
       enemy.aiV180 = pair.ai;
       controls = reactToLowStrikeV207(match, enemy, player, controls);
-    }
+    } else delete enemy.aiV180.intentV253;
     if (!canEngage)
       controls = { ...controls, light: false, heavy: false, special: false, super: false, antiAir: false,
         signature2: false, signature3: false };
     const previousAttackId = enemy.attack?.id;
-    fighterStep(match, enemy, player, controls, dt);
+    fighterStep(match, enemy, player, controls, dt, opponentControls ? null : getXenoSerpentVaultV253(match,enemy,controls));
     if (enemy.enemyRankV186 === 'boss' && enemy.attack && enemy.attack.id !== previousAttackId) {
       const definition = getXenoTrialsFighterV96(enemy.id), spec = getXenoTrialsAttackV147(definition, enemy.attack.kind, XENO_TRIALS_ATTACKS_V96[enemy.attack.kind]);
       event(match, 'horde-boss-telegraph-v186', { fighterId: enemy.id, instanceId: enemy.instanceIdV180,
@@ -1251,6 +1291,8 @@ export function stepXenoTrialsMatchV96(match, dt, playerInput = {}, opponentInpu
   while (match.accumulator + 1e-10 >= XENO_TRIALS_STEP_V96) {
     match.accumulator = Math.max(0, match.accumulator - XENO_TRIALS_STEP_V96);
     fixedStep(match, a, b, XENO_TRIALS_STEP_V96);
+    for (const fighter of match.fighters) if (hasXenoTrialsFlightV251(fighter))
+      confineXenoTrialsFlightV251(fighter, XENO_TRIALS_ARENA_V96);
     if (match.phase === 'match-over') { match.accumulator = 0; break; }
   }
   // The fixed-step loop already uses this tolerance; discard only its floating
@@ -1311,7 +1353,9 @@ export function restoreXenoTrialsHordeMatchV180(snapshot) {
       || fighter.hp > maxHp
       || ![fighter.x, fighter.y, fighter.vy, fighter.stamina, fighter.stun, fighter.specialCooldown].every(Number.isFinite)
       || fighter.x < XENO_TRIALS_ARENA_V96.left || fighter.x > XENO_TRIALS_ARENA_V96.right
-      || fighter.y < 0 || fighter.stamina < 0 || fighter.stamina > getXenoTrialsFighterV96(fighter.id).stamina
+      || fighter.y < 0 || !validXenoTrialsFlightSnapshotV252(fighter, XENO_TRIALS_ARENA_V96)
+      || !validXenoRoyalIntentV253(value, fighter)
+      || fighter.stamina < 0 || fighter.stamina > getXenoTrialsFighterV96(fighter.id).stamina
       || fighter.attack?.kind === XENO_TRIALS_GROUND_GRAB_KIND_V212
       || !fighter.previousInput || !fighter.rearmControls || !fighter.stats || !validXenoTrialsMovesetV207(fighter, value)
       || !validXenoTrialsMovementV210(value, fighter, getXenoTrialsFighterV96(fighter.id))
@@ -1335,5 +1379,10 @@ export function restoreXenoTrialsHordeMatchV180(snapshot) {
   value.paused = true; value.accumulator = 0;
   if (bossMetadata) state.bossFinaleV186 = { ...bossMetadata };
   value.config = canonical.config;
+  for (const fighter of value.fighters) {
+    const vy = fighter.vy;
+    confineXenoTrialsFlightV251(fighter,XENO_TRIALS_ARENA_V96);
+    fighter.vy = vy;
+  }
   return value;
 }

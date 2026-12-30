@@ -1,0 +1,631 @@
+{
+  "revision": 253,
+  "baseline": "51ee6c4abed480ec572b3682ee4b3423e3a36ef5",
+  "operations": [
+    "xto253-bioforge-sabotage-core",
+    "xto253-bioforge-sabotage-grid",
+    "xto253-bioforge-rescue-medical",
+    "xto253-bioforge-rescue-cryo",
+    "xto253-bioforge-extraction-shuttle",
+    "xto253-bioforge-extraction-pods"
+  ],
+  "entry": "Xeno Trials → Opérations → BIOFORGE. Six itinéraires et deux évasions. Les 22 sujets sont prêtés pendant ces opérations.",
+  "tests": [
+    "npm run test:xeno:references:v253",
+    "npm run qa:xeno:controls:v253",
+    "npm run qa:xeno:actions:v253",
+    "npm run qa:xeno:lab:v253",
+    "npm run qa:xeno:routes:v253",
+    "npm run measure:xeno:loading:v253",
+    "BASELINE_URL=http://127.0.0.1:4753/ BASE_URL=http://127.0.0.1:4756/ npm run measure:xeno:loading:v253 -- --pss"
+  ],
+  "device": {
+    "environment": "Chromium · CDP multi-touch + simulated standard Gamepad API · no physical device",
+    "physicalTested": false,
+    "physicalProcedure": [
+      "Sur téléphone, ouvrir une évasion et sélectionner Pause → Commandes → Tester le tactile et la manette.",
+      "Brancher ou jumeler la manette, appuyer sur un bouton pour que le navigateur la détecte, puis tout relâcher.",
+      "Garder deux doigts dans deux cases, glisser l’un vers la case voisine et déplacer le stick. Vérifier les surbrillances et le compteur. Le temps de jeu reste arrêté.",
+      "Revenir au jeu et utiliser le stick avec un bouton tactile. Débrancher la manette en maintenant une direction. Contrôler la pause, le retour au neutre et la reprise avec Start sans frappe résiduelle.",
+      "Réessayer les deux finales en orientation portrait et paysage. Vérifier les avertissements, le dégagement des ailes et les touches côté écran. Noter modèle, OS, navigateur et manette."
+    ],
+    "fixtures": [
+      "Chromium sur Linux. Événements multitactiles envoyés via CDP. Objet Gamepad standard simulé et événements de connexion et déconnexion synthétiques.",
+      "Sauvegardes de contrôle importées par le menu Options. Les deux reprises de boss proviennent de parties jouées par commandes dans le moteur puis enregistrées sur l’annonce de la première attaque.",
+      "Au retour dans les deux finales, Chromium retarde la silhouette du boss. Le bouton de reprise apparaît une fois le combat prêt, toujours au même pas. La première pression tactile face au King Red et la première pression sur Start face à la Queen suffisent.",
+      "Pour le test de chargement, reprise un pas de simulation avant la première élimination. Chromium interrompt le premier chargement, fournit ensuite la silhouette d’Obsidienne à la place de Couronne, puis retarde l’image correcte. Le moteur conserve la main sur le combat.",
+      "Dimensions CSS des boutons et projection des limites graphiques dans l’arène sur les 21 vues. Les captures ne mesurent ni la latence du matériel ni le ressenti en main."
+    ],
+    "checks": [
+      "Filtre des huit opérations BIOFORGE",
+      "Consigne affichée une seule fois",
+      "Nom Obsidienne sans coupure",
+      "Deux contacts dans l’arène",
+      "Glissement et annulation",
+      "Stick et touche de frappe ensemble",
+      "Reconnexion en pression sans reprise",
+      "Start après retour neutre, aucun appui fantôme",
+      "Permutation et réglages persistés",
+      "Diagnostic simultané en pause",
+      "Fermeture du diagnostic sans touche bloquée",
+      "Deux grands boutons après permutation",
+      "Son de servomoteur décodé et joué",
+      "Réglages et permutation relus après rechargement",
+      "king · chargement du point de reprise sans bouton prématuré",
+      "king · reprise disponible au même instant",
+      "king · phase visible",
+      "queen · chargement du point de reprise sans bouton prématuré",
+      "queen · reprise disponible au même instant",
+      "queen · phase visible",
+      "Trois anciens vols bloqués, une partie compatible",
+      "Prévisualisation sans écriture",
+      "Lecture terrestre 252 vérifiée",
+      "Six bruitages décodés et rendus par Web Audio",
+      "Arrêt dès l’arrivée du renfort",
+      "Renfort absent · pause et nouvelle tentative",
+      "Image de dimensions invalides · vague conservée",
+      "Téléchargement retardé · temps et positions figés",
+      "Renfort chargé · même vague et élimination conservée"
+    ],
+    "layouts": [
+      {
+        "scene": "touch",
+        "viewport": [
+          844,
+          390
+        ],
+        "canvas": [
+          517.8,
+          290
+        ],
+        "hudHeight": 87,
+        "buttons": 16,
+        "buttonSize": [
+          63.8,
+          63.8
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          358.8,
+          200.9
+        ],
+        "hudHeight": 76.1,
+        "buttons": 16,
+        "buttonSize": [
+          68.2,
+          53.8
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          568,
+          320
+        ],
+        "canvas": [
+          318.4,
+          178.3
+        ],
+        "hudHeight": 76,
+        "buttons": 16,
+        "buttonSize": [
+          48.4,
+          48.4
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          320,
+          568
+        ],
+        "canvas": [
+          292,
+          163.5
+        ],
+        "hudHeight": 76,
+        "buttons": 16,
+        "buttonSize": [
+          55.5,
+          46
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          667,
+          375
+        ],
+        "canvas": [
+          365,
+          204.4
+        ],
+        "hudHeight": 76.2,
+        "buttons": 16,
+        "buttonSize": [
+          60.5,
+          60.5
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          375,
+          667
+        ],
+        "canvas": [
+          345,
+          193.2
+        ],
+        "hudHeight": 76,
+        "buttons": 16,
+        "buttonSize": [
+          65.5,
+          51.7
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "touch",
+        "viewport": [
+          1024,
+          768
+        ],
+        "canvas": [
+          645.7,
+          361.6
+        ],
+        "hudHeight": 98.4,
+        "buttons": 16,
+        "buttonSize": [
+          64,
+          64
+        ],
+        "visible": 3
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          844,
+          390
+        ],
+        "canvas": [
+          517.8,
+          290
+        ],
+        "hudHeight": 87.7,
+        "buttons": 16,
+        "buttonSize": [
+          63.8,
+          63.8
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          358.8,
+          200.9
+        ],
+        "hudHeight": 78.1,
+        "buttons": 16,
+        "buttonSize": [
+          68.2,
+          53.8
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          568,
+          320
+        ],
+        "canvas": [
+          318.4,
+          178.3
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          48.4,
+          48.4
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          320,
+          568
+        ],
+        "canvas": [
+          292,
+          163.5
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          55.5,
+          46
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          667,
+          375
+        ],
+        "canvas": [
+          365,
+          204.4
+        ],
+        "hudHeight": 78.2,
+        "buttons": 16,
+        "buttonSize": [
+          60.5,
+          60.5
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          375,
+          667
+        ],
+        "canvas": [
+          345,
+          193.2
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          65.5,
+          51.7
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "king",
+        "viewport": [
+          1024,
+          768
+        ],
+        "canvas": [
+          645.7,
+          361.6
+        ],
+        "hudHeight": 98.4,
+        "buttons": 16,
+        "buttonSize": [
+          64,
+          64
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          844,
+          390
+        ],
+        "canvas": [
+          517.8,
+          290
+        ],
+        "hudHeight": 87.7,
+        "buttons": 16,
+        "buttonSize": [
+          63.8,
+          63.8
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          358.8,
+          200.9
+        ],
+        "hudHeight": 78.1,
+        "buttons": 16,
+        "buttonSize": [
+          68.2,
+          53.8
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          568,
+          320
+        ],
+        "canvas": [
+          318.4,
+          178.3
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          48.4,
+          48.4
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          320,
+          568
+        ],
+        "canvas": [
+          292,
+          163.5
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          55.5,
+          46
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          667,
+          375
+        ],
+        "canvas": [
+          365,
+          204.4
+        ],
+        "hudHeight": 78.2,
+        "buttons": 16,
+        "buttonSize": [
+          60.5,
+          60.5
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          375,
+          667
+        ],
+        "canvas": [
+          345,
+          193.2
+        ],
+        "hudHeight": 78,
+        "buttons": 16,
+        "buttonSize": [
+          65.5,
+          51.7
+        ],
+        "visible": 2
+      },
+      {
+        "scene": "queen",
+        "viewport": [
+          1024,
+          768
+        ],
+        "canvas": [
+          645.7,
+          361.6
+        ],
+        "hudHeight": 98.4,
+        "buttons": 16,
+        "buttonSize": [
+          64,
+          64
+        ],
+        "visible": 2
+      }
+    ]
+  },
+  "audio": {
+    "origin": "Six effets originaux générés avec Sound, montés et normalisés en PCM mono 24 kHz. Aucune musique ajoutée.",
+    "test": "Vérification du servomoteur en combat. Décodage des six fichiers et rendu Web Audio hors ligne à 48 kHz. Crête mesurée en amplitude linéaire.",
+    "levels": [
+      {
+        "key": "servo",
+        "ms": 480,
+        "peak": 0.689
+      },
+      {
+        "key": "coil",
+        "ms": 680,
+        "peak": 0.587
+      },
+      {
+        "key": "charge",
+        "ms": 620,
+        "peak": 0.315
+      },
+      {
+        "key": "royal",
+        "ms": 770,
+        "peak": 0.637
+      },
+      {
+        "key": "wing",
+        "ms": 480,
+        "peak": 0.609
+      },
+      {
+        "key": "dive",
+        "ms": 330,
+        "peak": 0.292
+      }
+    ]
+  },
+  "replay": {
+    "engine": "9414b74efaf8746e447523d19bffa6a5a146bd6eef934770bc26e1653ca739db",
+    "fixtures": [
+      "scripts/fixtures/xeno-reference-legacy-v251.json",
+      "scripts/fixtures/xeno-reference-legacy-v252.json"
+    ],
+    "result": "Trois vols V251 divergent et restent archivés, lecture désactivée. Le duel au sol V252 passe la simulation et la lecture. Le contrôle préalable conserve les enregistrements."
+  },
+  "bossResponses": {
+    "scenario": "Obsidienne contre King Red puis contre la Queen à quatre ailes. Pour chaque rencontre, le moteur mène une partie complète par commandes. Trois reprises sont conservées sur l’annonce des attaques propres à chaque phase. Aucun point de vie, placement ou délai n’est imposé.",
+    "method": "Depuis chaque reprise, comparer l’attente, la garde immobile et le recul jusqu’à l’ouverture de la riposte. Les conseils de garde tiennent compte de l’endurance nécessaire pour maintenir la défense jusqu’au contact.",
+    "columns": ["attaque", "phase", "préavis en pas de 1/120 s", "PV perdus en attendant", "PV perdus en garde", "PV perdus en reculant"],
+    "king": [["Fouet caudal", 1, 90, 15, 1, 0], ["Marteau", 2, 70, 12, 12, 0], ["Griffe éclair", 3, 48, 6, 6, 0]],
+    "queen": [["Piqué royal", 1, 98, 15, 1, 0], ["Coup d’aile", 2, 72, 10, 1, 0], ["Serres", 3, 54, 5, 5, 0]],
+    "scope": "Résultats des six situations observées. Les distances, l’endurance, la direction et les bords de l’arène influencent les autres parties."
+  },
+  "performance": {
+    "browser": "154.0.8037.57",
+    "viewport": [
+      1280,
+      800
+    ],
+    "seed": 25301,
+    "frames": 90,
+    "worker": "blocked",
+    "scenario": "xto252-bioforge-escape-king",
+    "method": "Trois contextes Chromium à froid par version de Trials autonome sur HTTP local. Même ticket et premier groupe. Le chargement inclut le décodage des images. Les délais entre images sont ceux de requestAnimationFrame sur 90 intervalles après l’introduction. Les médianes de chaque indicateur portent sur les trois essais.",
+    "scope": "Nombre et poids des images de référence chargées pendant la scène. Les octets RGBA sont estimés par largeur × hauteur × 4. La mémoire des processus est mesurée séparément sous Linux. Ces essais ne mesurent pas les performances sur téléphone.",
+    "before": {
+      "roster": [
+        "reference-v195-robot-xeno-obsidian",
+        "reference-v195-robot-xeno-obsidian",
+        "reference-v195-robot-xeno-ivory"
+      ],
+      "files": 42,
+      "readyMsByRun": [
+        916.1,
+        426.9,
+        432.5
+      ],
+      "readyMs": 432.5,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "decodedRGBABytes": 131649224,
+      "transferBytes": 30147391
+    },
+    "after": {
+      "roster": [
+        "reference-v195-robot-xeno-obsidian",
+        "reference-v195-robot-xeno-obsidian",
+        "reference-v195-robot-xeno-ivory"
+      ],
+      "files": 9,
+      "readyMsByRun": [
+        281.9,
+        168.3,
+        145
+      ],
+      "readyMs": 168.3,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "decodedRGBABytes": 28244256,
+      "transferBytes": 6004372
+    }
+  },
+  "lab": {
+    "entry": "Sauvegarde importée par les Options avec la recharge affectée à T. Ouverture du terminal par l’entrée QA de BIOFORGE. Déplacements, interactions, tirs et recharge au clavier ou au tactile simulé. Observation du texte dessiné sur le canvas et des compteurs de fin de combat.",
+    "profile": "pose-v195-robot-xeno-obsidian",
+    "result": "À trois cartouches ou moins, le texte reprend la touche affectée sur ordinateur ou le bouton R sur téléphone. L’alerte directionnelle apparaît pendant la préparation de la frappe.",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "key": "T",
+        "shots": 14,
+        "ammoReserve": 1588,
+        "kills": 1
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "key": "R",
+        "shots": 14,
+        "ammoReserve": 1588,
+        "kills": 1
+      }
+    ]
+  },
+  "processMemory": {
+    "method": "Essai indépendant sous Linux. Sept lancements de Chromium par version en alternance, scénario, version du navigateur et fenêtre identiques à la mesure à froid. Somme des PSS en octets des processus signalés par Chromium avant le lancement du combat et après 90 intervalles d’affichage. La mémoire partagée est répartie entre les processus. Les médianes de fin et des écarts sont calculées séparément. Le résultat varie avec le système et les autres processus.",
+    "browser": "154.0.8037.57",
+    "builds": [
+      "51ee6c4a",
+      "608f94db"
+    ],
+    "before": {
+      "beforeStartBytes": [
+        378652672,
+        378281984,
+        378315776,
+        372029440,
+        376456192,
+        377553920,
+        372675584
+      ],
+      "finishBytes": [
+        655267840,
+        655906816,
+        654797824,
+        649596928,
+        656576512,
+        656481280,
+        652809216
+      ],
+      "medianFinishBytes": 655267840,
+      "medianDeltaBytes": 277624832
+    },
+    "after": {
+      "beforeStartBytes": [
+        380022784,
+        378402816,
+        372982784,
+        378622976,
+        377222144,
+        380682240,
+        378596352
+      ],
+      "finishBytes": [
+        512752640,
+        511721472,
+        506322944,
+        512425984,
+        514129920,
+        512539648,
+        512299008
+      ],
+      "medianFinishBytes": 512425984,
+      "medianDeltaBytes": 133340160
+    }
+  }
+}

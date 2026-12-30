@@ -27,6 +27,7 @@ import { getXenoTrialsOperationV188, validateXenoTrialsOperationSnapshotV188,
 import { validateXenoTrialsStageHazardsV188, isXenoTrialsStageHazardsForwardV188 } from './xeno-trials-stage-hazards-v188.js';
 import { getArbiterProgramV191 } from './xeno-arbiter-protocols-v191.js';
 import { getXenoTrialsArchiveAccessV207 } from './xeno-trials-archive-access-v207.js';
+import { isXenoTrialsReferenceLoanV252 } from './xeno-trials-reference-escape-v252.js';
 
 const fighterIds = new Set(XENO_TRIALS_FIGHTERS_V96.map(f => f.id));
 const factionIds = new Set(XENO_TRIALS_FACTIONS_V96.map(f => f.id));
@@ -37,7 +38,7 @@ const record = value => value && typeof value === 'object' && !Array.isArray(val
 // A route issues a temporary evaluation specimen. Ordinary roster ownership
 // continues to come from the saved unlock list.
 const routeLoanV231 = (activity, id) => activity?.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231
-  && activity.forcedPlayerId === id;
+  && activity.forcedPlayerId === id || isXenoTrialsReferenceLoanV252(activity, id);
 
 /** This is an isolated simulation economy, never campaign money or canonical lore. */
 export function createXenoTrialsProgressV96() {

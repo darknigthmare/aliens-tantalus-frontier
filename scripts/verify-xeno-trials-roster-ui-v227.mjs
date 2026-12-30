@@ -29,11 +29,11 @@ const cards = html => [...html.matchAll(/data-xt-fighter="([^"]+)"/g)].map(match
 const powers = html => [...html.matchAll(/data-xt-power="([\d.]+)"/g)].map(match => Number(match[1]));
 const openDrawer = html => /data-xt-roster-drawer="([^"]+)" open/.exec(html)?.[1];
 
-test('classification partitions the 202 live IDs and the family filter uses the same single category', () => {
+test('classification partitions the 224 live IDs and the family filter uses the same single category', () => {
   const groups = groupXenoTrialsRosterV227(fighters);
   assert.deepEqual(groups.map(group => group.id), categories);
   const all = groups.flatMap(group => group.fighters.map(fighter => fighter.id));
-  assert.equal(new Set(all).size, 202);
+  assert.equal(new Set(all).size, 224);
   assert.equal(all.length, fighters.length);
   for (const { id, fighters: group } of groups) {
     assert.ok(group.every(fighter => getXenoTrialsSelectionFamilyV119(fighter) === id));

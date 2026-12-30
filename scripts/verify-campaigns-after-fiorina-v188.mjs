@@ -1,6 +1,7 @@
+import {reviewedCurrentPostPasse12Bytes20270102} from './post-passe12-recovery-20261205.mjs';
 // V188 — owner decision LC-3 (2026-11-28): the reviewed link that admits campaigns after Fiorina
 // (scripts/audit-campaigns-after-fiorina-v188.mjs) without rewriting the historical Fiorina receipt.
-// Fixtures: the live CAMPAIGNS catalogue and the repository bytes. Injections: mutated copies of the
+// Fixtures: the live CAMPAIGNS catalogue and exact historical source witnesses. Injections: mutated copies of the
 // catalogue (structuredClone) and a reader that flips one byte of a pinned source.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ import { TANTALUS_CAMPAIGNS_AFTER_FIORINA_V188, TANTALUS_CAMPAIGN_COUNT_V188, pr
   projectTantalusHistoricalCampaignsV188, campaignDeclarationDigestV188 } from '../scripts/audit-campaigns-after-fiorina-v188.mjs';
 import { projectFiorinaHistoricalCampaignsV188, FIORINA_HISTORICAL_CAMPAIGNS_V188, verifyTantalusFiorinaV188 } from '../scripts/audit-tantalus-priorities-v188.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
 
 test('link: the catalogue is the 527 historical rows, then exactly the reviewed added missions, in order', () => {
   const link = TANTALUS_CAMPAIGNS_AFTER_FIORINA_V188;

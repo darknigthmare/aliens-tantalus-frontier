@@ -1,0 +1,2519 @@
+{
+  "schema": 252,
+  "status": "verified-local-builds",
+  "baselineCommit": "a2b3e25541a5a9af57d04689c4d8eede71288b43",
+  "remoteMain": "09d046c0d7945585b6e6646158ee34ee342624b1",
+  "pullRequest": 94,
+  "artistic1to1Approved": false,
+  "scope": "Les cinq premières suggestions demandées : affinement visuel, animations dédiées, combat aérien, mission et équilibrage.",
+  "goals": [
+    {
+      "id": 1,
+      "title": "Affinement des références visibles",
+      "status": "visible-traits-reviewed-and-refined",
+      "exact1to1": false,
+      "sourceLimit": "Les originaux Windows des 21 autres sujets restent indisponibles. Leur vue est celle fournie dans la conversation ; aucune comparaison pixel-à-pixel avec ces octets n’est revendiquée.",
+      "corrections": {
+        "hatsune-born-xeno": "Deux appendices crâniens rendus lisses et brillants, noir/turquoise, conformément à la référence visible ; yeux rouges et griffes turquoise conservés.",
+        "robot-xeno-tactical": "Quatre tubes dorsaux à capuchon rouge visibles dans chacune des quatre poses ; armure grise et genoux ronds conservés.",
+        "robot-xeno-revenant": "Quatre tubes dorsaux rouges rétablis dans les quatre poses, cape beige déchirée et assemblage mécanique conservés.",
+        "queen-four-wings-flying": "Couronne noire en bouclier à deux lobes, corps bronze/noir, petits bras secondaires et exactement quatre ailes rouges relus depuis la référence publique ; quatre phases de battement.",
+        "robot-xeno-ivory": "Cadrage corrigé pour conserver la patte antérieure et toutes les extrémités ; quatre phases quadrupèdes, trois dérives dorsales."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Animations dédiées aux 22 variantes",
+      "status": "implemented",
+      "atlases": 22,
+      "poses": 88,
+      "framesPerAtlas": 4,
+      "coverage": [
+        "ondulation serpentine",
+        "marche quadrupède",
+        "articulation mécanique bipède/quadrupède",
+        "marche bipède",
+        "battement à deux/quatre ailes"
+      ],
+      "sourceNeutralBytesPreserved": true,
+      "baseGeometryUnchanged": true,
+      "completeActionAnimation": false
+    },
+    {
+      "id": 3,
+      "title": "Trois combats aériens distincts",
+      "status": "implemented",
+      "action": "L / spéciale aérienne",
+      "kind": "air-dive-v252",
+      "phases": [
+        "windup",
+        "dive",
+        "recovery"
+      ],
+      "source": "src/xeno-trials-air-combat-v252.js",
+      "canonExact": false
+    },
+    {
+      "id": 4,
+      "title": "Mission Évasion BIOFORGE",
+      "status": "implemented",
+      "entry": "Trials > Opérations",
+      "operations": [
+        "xto252-bioforge-escape-king",
+        "xto252-bioforge-escape-queen"
+      ],
+      "contactsPerRoute": 21,
+      "collectiveCoverage": 22,
+      "temporaryLoans": 22,
+      "permanentUnlock": false,
+      "proof": "docs/forge/xeno-trials/reference-escape-v252.json",
+      "canonExact": false,
+      "waves": 3
+    },
+    {
+      "id": 5,
+      "title": "Équilibrage mesuré",
+      "status": "measured",
+      "roundsBefore": 264,
+      "roundsAfter": 264,
+      "changedProfiles": 14,
+      "unchangedProfiles": 8,
+      "fieldsChanged": [
+        "power",
+        "speed",
+        "reach"
+      ],
+      "healthCapacityAndPricingPreserved": true,
+      "proof": "docs/forge/xeno-trials/reference-balance-v252.json"
+    }
+  ],
+  "counts": {
+    "trials": 224,
+    "bioforge": 384,
+    "referenceVariants": 22,
+    "animatedPoses": 88,
+    "newWingedCombatants": 3
+  },
+  "geometry": {
+    "neutralImagesAndPivots": "Exactement conservés depuis V251 ; les images de base ne sont pas remplacées.",
+    "animatedStature": "Échelle uniforme par pose à la hauteur native, sans étirement du dessin.",
+    "animatedEnvelopes": "Union mesurée des quatre poses, utilisée pour cadrage et confinement sans réduire le corps de contact.",
+    "saveMigration": "Les vrais snapshots251 sont admis selon leurs anciennes limites source. Seul le clone chargé peut être recentré pour la nouvelle union ; ressources, attaque et âge conservés.",
+    "legacyReplays": "Les anciennes prises251 de ces sujets dont l’empreinte native diverge sont refusées explicitement, jamais certifiées ou récompensées à tort."
+  },
+  "validation": {
+    "visual": {
+      "darkAndLightContactSheets": "inspected",
+      "transparentMargins": "measured",
+      "distinctPoseCells": "measured",
+      "sourceIdentity": "exact SHA/path/dimensions/pivot admission"
+    },
+    "nativeTests": {
+      "status": "passed",
+      "tests": 225,
+      "failures": 0,
+      "skipped": 0,
+      "scope": "V251/V252 integration and historical V156-V159 audit views"
+    },
+    "browserAnimation": {
+      "status": "passed",
+      "checks": 67,
+      "errors": 0,
+      "httpErrors": 0
+    },
+    "browserEscapeAndDives": {
+      "status": "passed",
+      "checks": 53,
+      "errors": 0,
+      "httpErrors": 0
+    },
+    "sourceAudit": {
+      "status": "passed",
+      "successionTests": 95,
+      "files": 14051,
+      "assets": 2651,
+      "privateDocuments": 0
+    },
+    "mainBuild": "passed",
+    "standaloneTrialsBuild": "passed",
+    "currentCompatibility": {
+      "status": "passed",
+      "tests": 517,
+      "failures": 0,
+      "skipped": 0
+    },
+    "operationCamera": {
+      "status": "passed",
+      "checks": 5,
+      "errors": 0
+    },
+    "operationCameraQaCommand": "npm run qa:xeno:operation-camera:v252",
+    "mainDistributionCheck": "passed",
+    "standaloneTrialsDistributionCheck": "passed"
+  },
+  "commands": [
+    "npm run test:xeno:references:v252",
+    "npm run measure:xeno:references:v252",
+    "npm run qa:xeno:animation:v252",
+    "npm run qa:xeno:escape:v252",
+    "npm run check",
+    "npm run build",
+    "npm run check:built",
+    "node scripts/build-xeno-trials-v207.mjs",
+    "npm run check:trials:built"
+  ],
+  "limitations": [
+    "Aucune certification artistique globale 1:1 ; proportions et détails restent des adaptations générées.",
+    "Les zones hors champ des références restent des reconstructions, pas des informations canoniques.",
+    "Quatre poses de locomotion/vol, pas une bibliothèque complète de toutes les actions ni un squelette 3D.",
+    "Équilibrage local sur trois étalons et deux seeds ; pas une preuve d’équilibre compétitif exhaustif.",
+    "Mission originale de simulation Trials ; rencontres automatiques de campagne désactivées.",
+    "Matériel tactile physique/manettes non testés dans ce lot."
+  ],
+  "variants": [
+    {
+      "id": "pose-v194-xeno-serpentine",
+      "fighterId": "reference-v194-xeno-serpentine",
+      "slug": "xeno-serpentine",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "84929d28947a03d2af0bb0b8eb90a6d314e0f99623e258469e4589ab9f9a75a9",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-serpentine.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9727582292849035
+      },
+      "referenceFeatures": [
+        "Dôme noir lisse allongé",
+        "Torse costal et conduits dorsaux",
+        "Corps serpentiforme annelé sans jambes",
+        "Longue queue repliée en boucles"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-serpentine.png",
+      "animationSha256": "533a0f1ae41b7f700102e8051a2dd49562f944a89dc892be2ee0c273f0c56b1f",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 455,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            88,
+            33,
+            424,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            50,
+            41,
+            462,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            46,
+            479,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            51,
+            43,
+            462,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-xeno-albino-serpentine",
+      "fighterId": "reference-v194-xeno-albino-serpentine",
+      "slug": "xeno-albino-serpentine",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "a1272a480d427edd0bddc634d5c194530185fab1aacbf1ddde829531516478aa",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-albino-serpentine.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9749478079331941
+      },
+      "referenceFeatures": [
+        "Carapace ivoire nacrée aux joints rosés",
+        "Crête recourbée nervurée",
+        "Buste costal et doigts griffus",
+        "Corps serpentin cuirassé en larges boucles"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-albino-serpentine.png",
+      "animationSha256": "e432b8260a58810e951f677b892700a7c12f55808fbe9a4b561103421be754fc",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            101,
+            24,
+            425,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            76,
+            26,
+            452,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            62,
+            39,
+            468,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            89,
+            41,
+            438,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-xeno-elephant",
+      "fighterId": "reference-v194-xeno-elephant",
+      "slug": "xeno-elephant",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "683895d2d29e0b27453dee6b94c07ea3f135b86bee0f1ccd692366fb13cd36c0",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-elephant.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.58,
+        "y": 0.9635258358662614
+      },
+      "referenceFeatures": [
+        "Quadrupède massif à quatre pieds larges",
+        "Dôme crânien noir bombé",
+        "Longue trompe annelée à extrémité buccale",
+        "Deux défenses ivoire et queue segmentée"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-elephant.png",
+      "animationSha256": "f25106aef902502fc866a6c705b7733d855dc5d62a86692c06c9abf65f0dbb34",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 283,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            44,
+            205,
+            407,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            47,
+            217,
+            404,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            33,
+            228,
+            413,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            37,
+            218,
+            411,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-queen-xeno-serpentine",
+      "fighterId": "reference-v194-queen-xeno-serpentine",
+      "slug": "queen-xeno-serpentine",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "4abdd219ce0f9b923121d51be1c9b52ca81480915d76aa4564a08cafd6bed056",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/queen-xeno-serpentine.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.46,
+        "y": 0.9770773638968482
+      },
+      "referenceFeatures": [
+        "Large crête plate en éventail gris argenté",
+        "Dôme noir sous la couronne",
+        "Bras griffus et conduits dorsaux",
+        "Long corps serpentin bouclé et pointe caudale en lame"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/queen-xeno-serpentine.png",
+      "animationSha256": "b9861070e172f9759cc88e11f26024946fd8a7835e6ee31a6e1ed5c1ceb01083",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            97,
+            24,
+            446,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            79,
+            26,
+            466,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            72,
+            43,
+            474,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            90,
+            36,
+            453,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-mother-xeno",
+      "fighterId": "reference-v194-mother-xeno",
+      "slug": "mother-xeno",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "84dd29659abce885f660584ed9005b61360585233dbfd89b6c75356d67dd9b34",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/mother-xeno.png",
+      "sourceFacing": 1,
+      "pivot": {
+        "x": 0.56,
+        "y": 0.9764474975466143
+      },
+      "referenceFeatures": [
+        "Couronne symétrique à cornes recourbées",
+        "Visage étroit osseux",
+        "Silhouette féminine biomécanique à deux jambes",
+        "Longue queue annelée en crochet"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/mother-xeno.png",
+      "animationSha256": "39ac4a45d209c57f0206d88768cd22ff431477ce8cecaa7491426d88202ad168",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            132,
+            27,
+            351,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            125,
+            51,
+            357,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            129,
+            24,
+            353,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            130,
+            36,
+            353,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-hatsune-born-xeno",
+      "fighterId": "reference-v194-hatsune-born-xeno",
+      "slug": "hatsune-born-xeno",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "929538ced528f099c4078b67e1fd8c543d5c0187b43a898810c61548130badb9",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/hatsune-born-xeno.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.9761668321747765
+      },
+      "referenceFeatures": [
+        "Carapace noire aux reflets turquoise",
+        "Deux très longs appendices crâniens latéraux",
+        "Yeux rouges et mâchoire claire",
+        "Griffes turquoise et queue dentelée"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Deux appendices crâniens rendus lisses et brillants, noir/turquoise, conformément à la référence visible ; yeux rouges et griffes turquoise conservés.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/hatsune-born-xeno.png",
+      "animationSha256": "8f75ef330dd06fb686f991ec1a0433d8d5b20b11a69ebe88d7f7f4c09d5dd89d",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            85,
+            33,
+            406,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            31,
+            392,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            81,
+            24,
+            410,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            85,
+            24,
+            406,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-xeno-praetorian-serpentine",
+      "fighterId": "reference-v194-xeno-praetorian-serpentine",
+      "slug": "xeno-praetorian-serpentine",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "561e95ba401cc7a50595975618e1675e0a6483b197d124123eaa6abd9903fa52",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-praetorian-serpentine.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9767666989351403
+      },
+      "referenceFeatures": [
+        "Haute crête noire nervurée balayée en arrière",
+        "Carapace noire brillante et cage thoracique apparente",
+        "Bras fins griffus et tubes dorsaux",
+        "Puissant corps serpentin enroulé et dard en lame"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-praetorian-serpentine.png",
+      "animationSha256": "c6c5b4393c92bc845f3001df36dd065eef577f8ecda19f7cfecb795de76734d9",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            123,
+            40,
+            402,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            78,
+            41,
+            450,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            59,
+            25,
+            470,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            99,
+            24,
+            428,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-dinho-variant",
+      "fighterId": "reference-v194-dinho-variant",
+      "slug": "dinho-variant",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "6a3bfbd999faf351ffd73cf24455064f6a49b0ca007079494e3261d8d285d3e6",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/dinho-variant.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.6,
+        "y": 0.975103734439834
+      },
+      "referenceFeatures": [
+        "Quadrupède au long cou arqué vers l’avant",
+        "Crâne xénomorphe étiré",
+        "Cage thoracique osseuse et longues épines dorsales",
+        "Quatre membres griffus et queue dentelée"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/dinho-variant.png",
+      "animationSha256": "e5b4fa02c140fe7331e97b975a6a0e0d271e8e319fa7e2626d5cb3f717eb0142",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 390,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            98,
+            400,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            99,
+            400,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            33,
+            99,
+            400,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            101,
+            400,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v194-xeno-hri",
+      "fighterId": "reference-v194-xeno-hri",
+      "slug": "xeno-hri",
+      "sourceSeries": 194,
+      "sourcePoseSha256": "64ccfcfe36db125c8ece7e63112d3658a768939cbd28b3a8eb420ee6503247cb",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-hri.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9715302491103203
+      },
+      "referenceFeatures": [
+        "Carapace gris ivoire",
+        "Crâne humain jaunâtre sous le dôme translucide",
+        "Crête élargie et appendices dorsaux ramifiés",
+        "Silhouette bipède élancée et queue à lame"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-hri.png",
+      "animationSha256": "c9c4475cd6f6a62a1e9f2df74ecaabbd6fee45b2eddf2748e85bdb8face5b312",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            84,
+            25,
+            445,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            83,
+            25,
+            445,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            74,
+            24,
+            454,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            85,
+            26,
+            445,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-obsidian",
+      "fighterId": "reference-v195-robot-xeno-obsidian",
+      "slug": "robot-xeno-obsidian",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "b03398e9e512732af565cffb53bf3d35d548993f53ad5dc2c1fd3e03f714f5a4",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-obsidian.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.51,
+        "y": 0.9659090909090909
+      },
+      "referenceFeatures": [
+        "Armure noire mate perforée",
+        "Voyant vert sur le côté gauche de la tête",
+        "Posture ramassée et griffes mécaniques"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-obsidian.png",
+      "animationSha256": "7163f9d961d1a7410d2fd0418de10db316d902864418ebacb9ccf019b059788f",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 382,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            52,
+            113,
+            452,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            33,
+            112,
+            469,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            47,
+            113,
+            457,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            36,
+            105,
+            467,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-ivory",
+      "fighterId": "reference-v195-robot-xeno-ivory",
+      "slug": "robot-xeno-ivory",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "1ada469af524b72ed6aead8142265714b09bb13eaf004b6e8d11eb0f9cbf556b",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-ivory.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.52,
+        "y": 0.9661971830985916
+      },
+      "referenceFeatures": [
+        "Armure blanche ivoire usée",
+        "Corps mécanique quadrupède",
+        "Trois longues dérives dorsales aérodynamiques"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Cadrage corrigé pour conserver la patte antérieure et toutes les extrémités ; quatre phases quadrupèdes, trois dérives dorsales.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-ivory.png",
+      "animationSha256": "eca1a94c13ff8ba243a836696a347fe8eaf0dc441bfea5c8afc87169260fc4e8",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 302,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            33,
+            187,
+            460,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            47,
+            186,
+            448,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            46,
+            187,
+            448,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            43,
+            188,
+            452,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-crown",
+      "fighterId": "reference-v195-robot-xeno-crown",
+      "slug": "robot-xeno-crown",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "aa1c11fffbbb752541da5a10e82f7e7ade7f1844d60466cdb0d053a8ecf6d5a4",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-crown.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9679572763684913
+      },
+      "referenceFeatures": [
+        "Armure noire et violette",
+        "Crête à deux grandes lames en V fourchu",
+        "Longue queue dessinant une arche"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-crown.png",
+      "animationSha256": "63a6d222f0dc8d27633a5689cb1c97d96ccfc998c650ec640d084add4186b2b0",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 462,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            89,
+            39,
+            422,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            42,
+            45,
+            471,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            46,
+            26,
+            466,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            74,
+            25,
+            440,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-tactical",
+      "fighterId": "reference-v195-robot-xeno-tactical",
+      "slug": "robot-xeno-tactical",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "1f822c2754896cab517f45dbd2bd635b3dd77aff44dab4411fca8f60bea6bb45",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-tactical.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9620853080568721
+      },
+      "referenceFeatures": [
+        "Armure gris métal et petits voyants rouges",
+        "Genoux largement cuirassés",
+        "Quatre antennes dorsales"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Quatre tubes dorsaux à capuchon rouge visibles dans chacune des quatre poses ; armure grise et genoux ronds conservés.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-tactical.png",
+      "animationSha256": "2ddab62827280be925c2c81d46baf467283068558a7992d9c200e56a17093589",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            70,
+            24,
+            442,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            50,
+            24,
+            463,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            72,
+            27,
+            441,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            68,
+            24,
+            444,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-revenant",
+      "fighterId": "reference-v195-robot-xeno-revenant",
+      "slug": "robot-xeno-revenant",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "e76295ef7808b643c1962e008504159420c801ac3e2362098218ecfa4808bd03",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-revenant.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.45,
+        "y": 0.9620253164556962
+      },
+      "referenceFeatures": [
+        "Armure noire de pièces disparates",
+        "Cape beige déchirée",
+        "Orbites rouges et quatre tubes dorsaux"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Quatre tubes dorsaux rouges rétablis dans les quatre poses, cape beige déchirée et assemblage mécanique conservés.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-revenant.png",
+      "animationSha256": "0aa5245780fdaffc6473fcac0eef08a0d9130a4eefd7a89dd6565e1ba2b57db8",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 446,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            50,
+            445,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            91,
+            62,
+            464,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            94,
+            41,
+            460,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            80,
+            44,
+            479,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-amethyst",
+      "fighterId": "reference-v195-robot-xeno-amethyst",
+      "slug": "robot-xeno-amethyst",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "1fb7725c12bb7b74fbce1d660741ac56f20d0705d34e935625b932c8b41517ad",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-amethyst.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.44,
+        "y": 0.9626168224299065
+      },
+      "referenceFeatures": [
+        "Dôme violet translucide",
+        "Voyants lumineux violets",
+        "Carapace mécanique articulée"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-amethyst.png",
+      "animationSha256": "8080dd4592c36342ac2235983cb908d642d93a3278c7cf4e0d71db53e611e2f7",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 461,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            99,
+            56,
+            463,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            107,
+            54,
+            452,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            27,
+            460,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            87,
+            29,
+            479,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-crimson",
+      "fighterId": "reference-v195-robot-xeno-crimson",
+      "slug": "robot-xeno-crimson",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "c4b2cc27e01d6ba6a4d8ee6048b2f488a6057be8862a7f14740509186bad2691",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-crimson.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.46,
+        "y": 0.9641791044776119
+      },
+      "referenceFeatures": [
+        "Exosquelette féminin fin noir et rouge",
+        "Casque et épaulières rouges",
+        "Trois conduits dorsaux"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-crimson.png",
+      "animationSha256": "fb3dc186713413d4b1354a8a07c33eedb00e30b8da683e8f0e7f07050b4b4afb",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            84,
+            27,
+            464,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            27,
+            438,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            73,
+            25,
+            476,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            102,
+            24,
+            442,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-robot-xeno-sakura",
+      "fighterId": "reference-v195-robot-xeno-sakura",
+      "slug": "robot-xeno-sakura",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "d0bac50ed3834c47e884fa16831e5ebd5be5bcf05752f4c4b4f93ef94a5cf8b9",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/robot-xeno-sakura.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.45,
+        "y": 0.9642324888226528
+      },
+      "referenceFeatures": [
+        "Armure rose et blanche et articulations noires",
+        "Très long dôme crânien et mâchoire serpentiforme",
+        "Lueurs roses"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/robot-xeno-sakura.png",
+      "animationSha256": "9aca54793981a21393614792ae58409765110cb8819a17ce4ec2665e29622910",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 464,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            97,
+            24,
+            456,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            91,
+            42,
+            461,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            106,
+            34,
+            445,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            32,
+            445,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-xeno-flying-azure",
+      "fighterId": "reference-v195-xeno-flying-azure",
+      "slug": "xeno-flying-azure",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "26fd52856827b4ce02f26967267be2d3534416ef08ad2fa1ad642c008117f062",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-flying-azure.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.52,
+        "y": 0.47
+      },
+      "referenceFeatures": [
+        "Dôme et armure bleu turquoise",
+        "Membranes alaires rouges",
+        "Corps xénomorphe suspendu sans appui au sol"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-flying-azure.png",
+      "animationSha256": "1a23e62a5925149f5c2aafabd02ce30625bd6e8237c32d35834a5fe2741764a2",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 419,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            110,
+            60,
+            391,
+            479
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            63,
+            91,
+            434,
+            444
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            49,
+            107,
+            446,
+            426
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            66,
+            86,
+            431,
+            449
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-xeno-flying-crown",
+      "fighterId": "reference-v195-xeno-flying-crown",
+      "slug": "xeno-flying-crown",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "f4e86a271af27fa50fdccb04af22972d065d5440ce1167699c3b446f99817ed4",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/xeno-flying-crown.png",
+      "sourceFacing": -1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.47
+      },
+      "referenceFeatures": [
+        "Couronne crânienne étendue",
+        "Ailes membraneuses rouges",
+        "Silhouette xénomorphe en vol"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/xeno-flying-crown.png",
+      "animationSha256": "04abf9dbc57c7f4e1d87b165b2b85bc766b13a399ed4357cac0519f48852c30b",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 419,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            56,
+            60,
+            457,
+            479
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            42,
+            62,
+            470,
+            476
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            45,
+            63,
+            468,
+            476
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            39,
+            63,
+            474,
+            475
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-red-devil-xeno",
+      "fighterId": "reference-v195-red-devil-xeno",
+      "slug": "red-devil-xeno",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "3177fbed8507af1577f0bab0a21298dc7197a0b119e257785b6e395c073273e7",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/red-devil-xeno.png",
+      "sourceFacing": 1,
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9738846572361263
+      },
+      "referenceFeatures": [
+        "Carapace rouge et posture ramassée",
+        "Deux cornes et quatre mandibules jugales ivoire",
+        "Crâne accessoire comme élément visuel"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/red-devil-xeno.png",
+      "animationSha256": "84df5157ec6fd71c09e1ab741904c176c69e6cf79df02b0a84b7567971948c78",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 449,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            58,
+            42,
+            472,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            52,
+            42,
+            478,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            63,
+            40,
+            466,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            66,
+            39,
+            463,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-king-red-xeno",
+      "fighterId": "reference-v195-king-red-xeno",
+      "slug": "king-red-xeno",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "a0976fc7908099b4bb7e9d2f662502f12c96ad1e84ee0976460d5f7dc35a56bb",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/king-red-xeno.png",
+      "sourceFacing": 1,
+      "pivot": {
+        "x": 0.43,
+        "y": 0.9773798303487277
+      },
+      "referenceFeatures": [
+        "Immense couronne rouge et or à quatre lobes en papillon",
+        "Large collerette crânienne",
+        "Silhouette royale rouge"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Structure, couleurs, crête/appendices et type de locomotion conservés dans les quatre poses.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/king-red-xeno.png",
+      "animationSha256": "17c14cdff7bc133ebf69a3b93808a31b40e2674684260f8d9fda0e7aec2ef64c",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 463,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            109,
+            31,
+            454,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            108,
+            41,
+            455,
+            488
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.953125
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            104,
+            24,
+            460,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            109,
+            37,
+            455,
+            487
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.951171875
+          }
+        }
+      ],
+      "originalReferenceSha256": null,
+      "originalReferenceUrls": [],
+      "canonExact": false
+    },
+    {
+      "id": "pose-v195-queen-four-wings-flying",
+      "fighterId": "reference-v195-queen-four-wings-flying",
+      "slug": "queen-four-wings-flying",
+      "sourceSeries": 195,
+      "sourcePoseSha256": "73739920131a8e1022112c09fb4778589f24595aa73e30627afbefeb052c3efe",
+      "sourcePath": "/assets/openai/sprites/reference-variants-v251/queen-four-wings-flying.png",
+      "sourceFacing": 1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "referenceFeatures": [
+        "Haute crête noire verticale en bouclier",
+        "Quatre ailes rouges veinées de noir",
+        "Corps bronze et noir, grands bras et petits bras secondaires"
+      ],
+      "review": "visible-traits-reviewed-not-original-pixel-approved",
+      "correction": "Couronne noire en bouclier à deux lobes, corps bronze/noir, petits bras secondaires et exactement quatre ailes rouges relus depuis la référence publique ; quatre phases de battement.",
+      "animationPath": "/assets/openai/sprites/reference-motion-v252/queen-four-wings-flying.png",
+      "animationSha256": "060041b4fde2e3a0f2508d9f3de4ece95c88b273a8725dd7aa846ee7c3d7ed3b",
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "referenceHeight": 411,
+      "frames": [
+        {
+          "id": "motion-0",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            62,
+            41,
+            451,
+            452
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-1",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            63,
+            479,
+            434
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-2",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            34,
+            76,
+            478,
+            422
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "id": "motion-3",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBounds": [
+            46,
+            57,
+            466,
+            439
+          ],
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      ],
+      "originalReferenceSha256": "8e0a3020bea960637a29a6b966dee9a128082c5f14f02f8ff5c469ef36421a9a",
+      "originalReferenceUrls": [
+        "https://fr.pinterest.com/pin/571746115185485800/",
+        "https://i.pinimg.com/originals/c2/97/87/c29787e6c05b637b434e947032e9bbb4.jpg"
+      ],
+      "canonExact": false
+    }
+  ]
+}

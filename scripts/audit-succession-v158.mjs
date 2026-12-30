@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Immutable V157 contract and explicit transitions to the current V158 sources.
  * All evidence is repository-local, including shallow release checkouts.
  */
@@ -13,7 +14,7 @@ export const AUDIT_PREDECESSOR_DOCUMENTS_V158 = Object.freeze({
 });
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const keys = value => Object.keys(value).sort();
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 

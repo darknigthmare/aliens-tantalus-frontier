@@ -1,3 +1,6 @@
+import { publicReferenceActionAdmissionV253, verifyReferenceActionAdmissionsV253 } from './public-xeno-reference-actions-v253.mjs';
+import { publicReferenceProductionPathAdmissionV252, verifyReferenceProductionAdmissionsV252 } from './public-xeno-reference-production-v252.mjs';
+import { publicXenoReferencePathAdmissionV251, verifyXenoReferenceAdmissionsV251 } from './public-xeno-reference-admissions-v251.mjs';
 import { verifyCommonLauncherBundle } from './build-common-launcher.mjs';
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
@@ -2985,6 +2988,12 @@ const SPEE_SOURCE_DIRS_V150 = new Set([
   "tools/spee-assets/models"
 ]);
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  const admissionV253 = publicReferenceActionAdmissionV253(path, { directory, built });
+  if (admissionV253 !== null) return admissionV253;
+  const productionAdmissionV252 = publicReferenceProductionPathAdmissionV252(path, { directory, built });
+  if (productionAdmissionV252 !== null) return productionAdmissionV252;
+  const referenceAdmissionV251 = publicXenoReferencePathAdmissionV251(path, { directory, built });
+  if (referenceAdmissionV251 !== null) return referenceAdmissionV251;
   if (['scripts/build-common-launcher.mjs','scripts/common-game-dev.mjs','scripts/verify-common-launcher.mjs'].includes(path)) return !built && !directory;
   if (path === 'tantalus' || path === 'uscm' || path === 'uscm/assets') return built && directory;
   if (path === 'tantalus/index.html' || path === 'uscm/game.html' || path === 'uscm/index.html' || path === 'uscm/release.json') return built && !directory;
@@ -3375,6 +3384,9 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyXenoReferencedStageAdmissionsV196(root);
   await verifyXenoPriorityStageAdmissionsV198(root);
   await verifyXenoTrialsPortAssetsV250(root);
+  await verifyXenoReferenceAdmissionsV251(root);
+  await verifyReferenceProductionAdmissionsV252(root);
+  await verifyReferenceActionAdmissionsV253(root);
   return { ok: true, version: RELEASE.version, files, assets, privateDocuments: 0 };
 }
 

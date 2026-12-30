@@ -1,4 +1,7 @@
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
+import { validXenoTrialsFlightSnapshotV252, confineXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
+import { XENO_TRIALS_AIR_DIVE_V252, validXenoTrialsAirActionV252 } from './xeno-trials-air-combat-v252.js';
+import { validXenoRoyalIntentV253 } from './xeno-trials-reference-tactics-v253.js';
 import { getXenoTrialsHordeProtocolV180, XENO_TRIALS_HORDE_LIMITS_V180 as LIMITS } from './xeno-trials-horde-v180.js';
 import { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 import { getXenoTrialsAttackV147, getXenoTrialsSignatureV147, getXenoTrialsSpecialStyleV147 } from './xeno-trials-signatures-v147.js';
@@ -71,11 +74,12 @@ function validAttack(attack, fighter, match) {
   if (attack === null) return true;
   const definition = getXenoTrialsFighterV96(fighter.id);
   const spec = getXenoTrialsAttackV147(definition, attack?.kind, XENO_TRIALS_ATTACKS_V96[attack?.kind]);
-  if (!record(attack) || !spec || !['light', 'heavy', 'special', 'super', XENO_TRIALS_RIPOSTE_KIND_V208, XENO_TRIALS_AIR_HIT_V211,
+  if (!record(attack) || !spec || !['light', 'heavy', 'special', 'super', XENO_TRIALS_AIR_DIVE_V252, XENO_TRIALS_RIPOSTE_KIND_V208, XENO_TRIALS_AIR_HIT_V211,
     ...XENO_TRIALS_MOVE_ATTACKS_V207, ...XENO_TRIALS_SIGNATURE_KINDS_V208].includes(attack.kind)
     || !integer(attack.id, 1, match.serial) || !number(attack.age, 0, spec.startup + spec.active + spec.recovery)
     || ![-1, 1].includes(attack.facing) || typeof attack.hit !== 'boolean' || typeof attack.emitted !== 'boolean'
     || !validXenoTrialsAirAttackV211(match, fighter, attack, spec)
+    || !validXenoTrialsAirActionV252(fighter, definition, match)
     || match.config.rulesV119.noSpecial && attack.kind === XENO_TRIALS_RIPOSTE_KIND_V208
     || !validXenoTrialsRiposteAttackV208(attack, fighter, match, getXenoTrialsRiposteV208(definition))) return false;
   if (attack.kind === 'super') {
@@ -226,7 +230,8 @@ function admitSnapshot(snapshot, ticket) {
       || fighter.variant !== (definition.variants.includes(index ? null : ticket.playerVariant) ? ticket.playerVariant : definition.variants[0] || null)
       || !number(fighter.hp, .00000001, index ? slot?.hp || 0 : definition.hp)
       || !number(fighter.stamina, 0, definition.stamina) || !number(fighter.x, ARENA.left, ARENA.right)
-      || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stun, 0, 5)
+      || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !validXenoTrialsFlightSnapshotV252(fighter, ARENA)
+      || !number(fighter.stun, 0, 5) || !validXenoRoyalIntentV253(raw, fighter)
       || !number(fighter.specialCooldown, 0, 60) || !number(fighter.hitFlash, 0, 1)
       || typeof fighter.guard !== 'boolean' || !controls(fighter.previousInput) || !controls(fighter.rearmControls)
       || !validXenoTrialsMovesetV207(fighter, raw) || raw.phase !== 'active' && xenoTrialsMovePoseV207(fighter)
@@ -265,6 +270,11 @@ function admitSnapshot(snapshot, ticket) {
       || !number(effect.y, 0, 5000) || !number(effect.radius, 0, 1000)))) return null;
   const admitted = Object.fromEntries(coreKeys.filter(key => Object.hasOwn(raw, key)).map(key => [key, raw[key]]));
   admitted.paused = true; admitted.accumulator = 0;
+  for (const fighter of admitted.fighters) {
+    const vy = fighter.vy;
+    confineXenoTrialsFlightV251(fighter,ARENA);
+    fighter.vy = vy;
+  }
   return admitted;
 }
 

@@ -1379,6 +1379,15 @@ import { PAINTED_RETURNS_BASELINE_20270101, PAINTED_RETURNS_SUCCESSORS_20270101,
 // BEGIN POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270102
 import { CONTROL_ARCH_BASELINE_20270102, CONTROL_ARCH_SUCCESSORS_20270102, reviewedControlArch20270102 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT CONTROL_ARCH_SUCCESSORS_20270102
+// BEGIN POST-PASSE-12 IMPORT XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+import { XENO_REFERENCE_BIOFORGE_V251_BASELINE_20261227, XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227, reviewedXenoReferenceBioforgeV25120261227 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+// BEGIN POST-PASSE-12 IMPORT XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+import { XENO_REFERENCE_PRODUCTION_V252_BASELINE_20261227, XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227, reviewedXenoReferenceProductionV25220261227 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+// BEGIN POST-PASSE-12 IMPORT XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228
+import { XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228, XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228, reviewedXenoReferenceActionsV25320261228 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -1738,6 +1747,28 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
     "scripts/qa-hub-navigation-v133.mjs",
     "scripts/verify-release-artifact-v143.mjs",
     "scripts/verify-river-of-pain-succession.mjs",
+    "scripts/qa-bioforge-mobile-view-v251.mjs",
+    "scripts/qa-xeno-operation-camera-v252.mjs",
+    "scripts/qa-xeno-reference-actions-v253.mjs",
+    "scripts/qa-xeno-reference-animation-v252.mjs",
+    "scripts/qa-xeno-reference-controls-v253.mjs",
+    "scripts/qa-xeno-reference-escape-v252.mjs",
+    "scripts/qa-xeno-reference-lab-v253.mjs",
+    "scripts/qa-xeno-reference-port-v251.mjs",
+    "scripts/verify-audit-continuation-v157.mjs",
+    "scripts/verify-audit-continuation-v158.mjs",
+    "scripts/verify-campaigns-after-fiorina-v188.mjs",
+    "scripts/verify-bibles-continuation-20261202.mjs",
+    "scripts/verify-bibles-continuation-pass2-20261202.mjs",
+    "scripts/verify-bibles-continuation-pass3-20261202.mjs",
+    "scripts/verify-bibles-continuation-pass4-20261203.mjs",
+    "scripts/verify-bibles-continuation-pass5-20261203.mjs",
+    "scripts/verify-bibles-continuation-pass6-20261203.mjs",
+    "scripts/verify-bibles-continuation-pass7-20261203.mjs",
+    "scripts/verify-i18n-audit-v186.mjs",
+    "scripts/verify-intro-v188.mjs",
+    "scripts/verify-native-qa-resources-v187.mjs",
+    "scripts/verify-xeno-trials-completion-audit-v186.mjs",
   ];
   for(const path of paths){
     const raw=readFileSync(new URL('../'+path,import.meta.url)),fixture=readHead(path);
@@ -1750,9 +1781,9 @@ test('reviewed launcher host fixtures retain exact historical bytes and reject a
 
 test('shared launcher fixtures choose only a reviewed incoming profile and reject arbitrary identity targets', () => {
   const profiles={
-    'scripts/build-asset-filter.mjs':['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb'],
+    'scripts/build-asset-filter.mjs':['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb','018875ddaaae73983d49ab5a1d1c3b1af40f92c4fbf677e933e3627c0f762004'],
     'scripts/verify-public-release-v86.mjs':['81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f',
-      '97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b']
+      '97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b','3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24']
   };
   for(const [path,targets] of Object.entries(profiles)){
     const raw=readFileSync(new URL('../'+path,import.meta.url));
@@ -4049,3 +4080,93 @@ test('post-passe-12 tail link CONTROL_ARCH_SUCCESSORS_20270102 admits exactly it
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST CONTROL_ARCH_SUCCESSORS_20270102
+
+// BEGIN POST-PASSE-12 TEST XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+test('post-passe-12 tail link XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227 admits exactly its reviewed bytes', () => {
+  assert.equal(XENO_REFERENCE_BIOFORGE_V251_BASELINE_20261227, '09d046c0d7945585b6e6646158ee34ee342624b1');
+  assert.deepEqual(Object.keys(XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227), ["package.json", "scripts/build-asset-filter.mjs", "scripts/verify-audit-continuation-roster-v250.mjs", "scripts/verify-bioforge-admissions-v132.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-xeno-arbiter-protocols-v191.mjs", "scripts/verify-xeno-trials-assist-counterplay-v239.mjs", "scripts/verify-xeno-trials-assist-profiles-v233.mjs", "scripts/verify-xeno-trials-assists-v232.mjs", "scripts/verify-xeno-trials-character-routes-v232.mjs", "scripts/verify-xeno-trials-character-routes-v233.mjs", "scripts/verify-xeno-trials-character-routes-v234.mjs", "scripts/verify-xeno-trials-character-routes-v235.mjs", "scripts/verify-xeno-trials-character-routes-v236.mjs", "scripts/verify-xeno-trials-character-routes-v238.mjs", "scripts/verify-xeno-trials-character-routes-v244.mjs", "scripts/verify-xeno-trials-character-routes-v245.mjs", "scripts/verify-xeno-trials-controls-v150.mjs", "scripts/verify-xeno-trials-duo-v236.mjs", "scripts/verify-xeno-trials-presentation-v230.mjs", "scripts/verify-xeno-trials-recruit-kits-v231.mjs", "scripts/verify-xeno-trials-recruits-v230.mjs", "scripts/verify-xeno-trials-rig-v154.mjs", "scripts/verify-xeno-trials-selection-motion-v230.mjs", "scripts/verify-xeno-trials-signatures-v147.mjs", "scripts/verify-xeno-trials-stage-hazards-v188.mjs", "specs/013-bioforge/tasks.md", "src/bioforge-lab-render-v188.js", "src/bioforge-lab-runtime-v188.js", "src/bioforge-runtime-v80.js", "src/catalog-ui-v62.js", "src/enemy-behavior-registry-v119.js", "src/enemy-static-poses-v96.js", "src/enemy-user-campaign-v88.js", "src/enemy-user-pose-runtime-v87.js", "src/mission-input-v77.js", "src/next-gen-render-v188.js", "src/xeno-trials-ai-v119.js", "src/xeno-trials-assists-v232.js", "src/xeno-trials-data-v96.js", "src/xeno-trials-duel-checkpoint-v197.js", "src/xeno-trials-engine-v96.js", "src/xeno-trials-geometry-v105.js", "src/xeno-trials-horde-checkpoint-v186.js", "src/xeno-trials-operation-presentation-v188.js", "src/xeno-trials-operations-v188.js", "src/xeno-trials-runtime-v96.js", "src/xeno-trials-stage-links-v239.js", "src/xeno-trials-tag-v232.js", "src/xeno-trials-ui-v96.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedXenoReferenceBioforgeV25120261227(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoReferenceBioforgeV25120261227(path, digest), /Broken xeno\-reference\-bioforge\-v251 source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+
+// BEGIN POST-PASSE-12 TEST XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+test('post-passe-12 tail link XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227 admits exactly its reviewed bytes', () => {
+  assert.equal(XENO_REFERENCE_PRODUCTION_V252_BASELINE_20261227, 'a2b3e25541a5a9af57d04689c4d8eede71288b43');
+  assert.deepEqual(Object.keys(XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227), ["package.json", "scripts/audit-xeno-reference-port-v251.mjs", "scripts/build-asset-filter.mjs", "scripts/build-xeno-trials-v207.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-xeno-flight-v251.mjs", "scripts/verify-xeno-reference-variants-v251.mjs", "scripts/verify-xeno-trials-artifact-v207.mjs", "specs/013-bioforge/tasks.md", "src/catalog-ui-v62.js", "src/enemy-reference-variants-v251.js", "src/enemy-user-pose-runtime-v87.js", "src/xeno-trials-character-route-ui-v231.js", "src/xeno-trials-duel-checkpoint-v197.js", "src/xeno-trials-engine-v96.js", "src/xeno-trials-flight-v251.js", "src/xeno-trials-horde-checkpoint-v186.js", "src/xeno-trials-horde-v180.js", "src/xeno-trials-operation-presentation-v188.js", "src/xeno-trials-operations-v188.js", "src/xeno-trials-progress-v96.js", "src/xeno-trials-runtime-v96.js", "src/xeno-trials-scale-v110.js", "src/xeno-trials-signatures-v147.js", "src/xeno-trials-ui-v96.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedXenoReferenceProductionV25220261227(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoReferenceProductionV25220261227(path, digest), /Broken xeno\-reference\-production\-v252 source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+
+// BEGIN POST-PASSE-12 TEST XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228
+test('post-passe-12 tail link XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 admits exactly its reviewed bytes', () => {
+  assert.equal(XENO_REFERENCE_ACTIONS_V253_BASELINE_20261228, '51ee6c4abed480ec572b3682ee4b3423e3a36ef5');
+  assert.deepEqual(Object.keys(XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228), ["package.json", "scripts/audit-xeno-reference-production-v252.mjs", "scripts/build-asset-filter.mjs", "scripts/build-xeno-trials-v207.mjs", "scripts/qa-native-rig-catalog-v163.py", "scripts/qa-native-rig-catalog-v165.py", "scripts/qa-trials-continuity-v163.py", "scripts/qa-xeno-reference-escape-v252.mjs", "scripts/qa-xeno-trials-capture-v163.py", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-xeno-reference-animation-runtime-v252.mjs", "scripts/verify-xeno-trials-animation-audio-i18n-v189.mjs", "scripts/verify-xeno-trials-animation-coverage-v189.mjs", "scripts/verify-xeno-trials-animation-coverage-v191.mjs", "scripts/verify-xeno-trials-animation-ui-v189.mjs", "scripts/verify-xeno-trials-artifact-v207.mjs", "scripts/verify-xeno-trials-finishers-v211.mjs", "scripts/verify-xeno-trials-model-training-v240.mjs", "scripts/verify-xeno-trials-painted-atlas-v248.mjs", "scripts/verify-xeno-trials-painted-atlas-v249.mjs", "scripts/verify-xeno-trials-painted-atlas-v250.mjs", "scripts/verify-xeno-trials-pilot-sequences-v197.mjs", "scripts/verify-xeno-trials-roster-ui-v227.mjs", "scripts/verify-xeno-trials-spatial-outro-v224.mjs", "specs/013-bioforge/tasks.md", "src/app.js", "src/bioforge-lab-runtime-v188.js", "src/bioforge-runtime-v80.js", "src/catalog-ui-v62.js", "src/enemy-reference-variants-v251.js", "src/enemy-user-pose-runtime-v87.js", "src/group-glossary-v188.js", "src/xeno-reference-animation-v252.js", "src/xeno-trials-advanced-training-v235.js", "src/xeno-trials-animation-coverage-v199.js", "src/xeno-trials-audio-v189.js", "src/xeno-trials-engine-v96.js", "src/xeno-trials-exhibition-ui-v232.js", "src/xeno-trials-gamepad-v186.js", "src/xeno-trials-horde-checkpoint-v186.js", "src/xeno-trials-horde-v180.js", "src/xeno-trials-model-training-ui-v240.js", "src/xeno-trials-model-training-v240.js", "src/xeno-trials-offline-v223.js", "src/xeno-trials-operation-presentation-v188.js", "src/xeno-trials-operations-v188.js", "src/xeno-trials-reference-escape-v252.js", "src/xeno-trials-replay-v232.js", "src/xeno-trials-runtime-v96.js", "src/xeno-trials-sequences-v155.js", "src/xeno-trials-signature-kit-v208.js", "src/xeno-trials-ui-v96.js", "sw.js", "xeno-trials-v96.css"]);
+  for (const [path, receipt] of Object.entries(XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedXenoReferenceActionsV25320261228(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoReferenceActionsV25320261228(path, digest), /Broken xeno\-reference\-actions\-v253 source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228

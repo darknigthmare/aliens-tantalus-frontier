@@ -223,7 +223,22 @@
     "test:trials:v247": "node --test scripts/verify-xeno-trials-painted-xeno-v247.mjs scripts/verify-xeno-trials-painted-synth-v247.mjs scripts/verify-xeno-trials-painted-humanoid-v247.mjs scripts/verify-xeno-trials-painted-retries-v247.mjs scripts/verify-xeno-trials-painted-atlas-v247.mjs scripts/verify-xeno-trials-runtime-v247.mjs scripts/verify-xeno-trials-projectile-defense-training-v247.mjs scripts/verify-xeno-trials-projectile-defense-runtime-v247.mjs",
     "test:trials:v248": "node --test scripts/verify-xeno-trials-painted-xeno-v248.mjs scripts/verify-xeno-trials-painted-synth-v248.mjs scripts/verify-xeno-trials-painted-humanoid-v248.mjs scripts/verify-xeno-trials-painted-retries-v248.mjs scripts/verify-xeno-trials-painted-atlas-v248.mjs scripts/verify-xeno-trials-runtime-v248.mjs scripts/verify-xeno-trials-ai-v248.mjs",
     "test:trials:v249": "node --test scripts/verify-xeno-trials-painted-xeno-v249.mjs scripts/verify-xeno-trials-painted-synth-v249.mjs scripts/verify-xeno-trials-painted-humanoid-v249.mjs scripts/verify-xeno-trials-painted-retries-v249.mjs scripts/verify-xeno-trials-painted-atlas-v249.mjs scripts/verify-xeno-trials-runtime-v249.mjs scripts/verify-xeno-trials-ai-v249.mjs scripts/verify-xeno-trials-inactive-menu-v249.mjs",
-    "test:trials:v250": "node --test scripts/verify-xeno-trials-painted-xeno-v250.mjs scripts/verify-xeno-trials-painted-synth-v250.mjs scripts/verify-xeno-trials-painted-humanoid-v250.mjs scripts/verify-xeno-trials-painted-retries-v250.mjs scripts/verify-xeno-trials-painted-atlas-v250.mjs scripts/verify-xeno-trials-runtime-v250.mjs scripts/verify-xeno-trials-ai-v250.mjs"
+    "test:trials:v250": "node --test scripts/verify-xeno-trials-painted-xeno-v250.mjs scripts/verify-xeno-trials-painted-synth-v250.mjs scripts/verify-xeno-trials-painted-humanoid-v250.mjs scripts/verify-xeno-trials-painted-retries-v250.mjs scripts/verify-xeno-trials-painted-atlas-v250.mjs scripts/verify-xeno-trials-runtime-v250.mjs scripts/verify-xeno-trials-ai-v250.mjs",
+    "test:xeno:references:v251": "node --test scripts/verify-xeno-reference-variants-v251.mjs scripts/verify-xeno-reference-compatibility-v251.mjs scripts/verify-xeno-flight-v251.mjs scripts/verify-xeno-reference-port-provenance-v251.mjs scripts/verify-xeno-flight-assists-v251.mjs scripts/verify-xeno-flight-stage-links-v251.mjs",
+    "test:bioforge:mobile:v251": "node --test scripts/verify-bioforge-mobile-view-v251.mjs",
+    "qa:bioforge:mobile:v251": "node scripts/qa-bioforge-mobile-view-v251.mjs",
+    "qa:xeno:references:v251": "node scripts/qa-xeno-reference-port-v251.mjs",
+    "test:xeno:references:v252": "node --test scripts/verify-xeno-reference-animation-v252.mjs scripts/verify-xeno-reference-animation-runtime-v252.mjs scripts/verify-xeno-air-combat-v252.mjs scripts/verify-xeno-reference-escape-v252.mjs scripts/verify-xeno-reference-production-v252.mjs scripts/verify-xeno-reference-production-provenance-v252.mjs scripts/verify-xeno-reference-motion-bounds-v252.mjs scripts/verify-xeno-operation-camera-v252.mjs",
+    "measure:xeno:references:v252": "node scripts/measure-reference-balance-v252.mjs",
+    "qa:xeno:escape:v252": "node scripts/qa-xeno-reference-escape-v252.mjs",
+    "qa:xeno:animation:v252": "node scripts/qa-xeno-reference-animation-v252.mjs",
+    "qa:xeno:operation-camera:v252": "node scripts/qa-xeno-operation-camera-v252.mjs",
+    "test:xeno:references:v253": "node --test scripts/verify-xeno-reference-actions-v253.mjs scripts/verify-xeno-reference-tactics-v253.mjs scripts/verify-xeno-reference-access-v253.mjs scripts/verify-xeno-reference-stream-v253.mjs scripts/verify-xeno-reference-routes-v253.mjs scripts/verify-xeno-reference-replays-v253.mjs scripts/verify-xeno-reference-production-v253.mjs",
+    "measure:xeno:loading:v253": "node scripts/measure-xeno-reference-loading-v253.mjs",
+    "qa:xeno:routes:v253": "node scripts/qa-xeno-reference-escape-v252.mjs --routes",
+    "qa:xeno:actions:v253": "node scripts/qa-xeno-reference-actions-v253.mjs",
+    "qa:xeno:lab:v253": "node scripts/qa-xeno-reference-lab-v253.mjs",
+    "qa:xeno:controls:v253": "node scripts/qa-xeno-reference-controls-v253.mjs"
   },
   "engines": {
     "node": ">=22"

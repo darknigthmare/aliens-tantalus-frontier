@@ -19,6 +19,7 @@ const recovery = [];
 // The two pre-existing
 // build-filter/public-verifier drifts recover their unchanged published heads.
 // Historical reader fixtures only; no new audit receipt or production source.
+// PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
   ".github/workflows/alien-earth-dlc.yml": [
     {
@@ -69,6 +70,11 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "package.json": [
     {
+      currentSha256: "a965ce46a85eb0639805c5d282abfc22bc81128f70e67490b2947a35f71fa8c8",
+      previousSha256: "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+      edits: [[0, 205], [703, 49144]]
+    },
+    {
       currentSha256: "86cb642ccfc76bf9c7b7acefb4aed21fe607b53c4bf49aebc9ba21bd5e95f84e",
       previousSha256: "b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399",
       edits: [[0, 205], [703, 46956]]
@@ -80,6 +86,11 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/build-asset-filter.mjs": [
+    {
+      currentSha256: "2a19849174c3e5bd65d702b3b66e08ab351770bd70aebcae411ff7193cb951ac",
+      previousSha256: "018875ddaaae73983d49ab5a1d1c3b1af40f92c4fbf677e933e3627c0f762004",
+      edits: [[0, 10608], [10741, 40424]]
+    },
     {
       currentSha256: "ed4ac4c525b49eeb624cbbd174c7d05dde1f3f3fcebd10d1bd0fc858a12655f9",
       previousSha256: "4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb",
@@ -269,6 +280,11 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-trials-continuity-v163.py": [
     {
+      currentSha256: "ae6933418fc6a48031da692c047a108a292887c51485973fe39cb255037400e3",
+      previousSha256: "b387db9f56952b0975b13b3b0b25d87182cdc8632d63a42e0870a0d0102a63cc",
+      edits: [[0, 4268], "    page.goto(base, wait_until='domcontentloaded')\n", [4346, 49407]]
+    },
+    {
       currentSha256: "35f86eb1b139a2bc72973af3b12296d1ee7767c9ec39dea41c09ba3b8684a205",
       previousSha256: "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3",
       edits: [[0, 4268], "    page.goto(base, wait_until='domcontentloaded')\n", [4346, 31246], [31303, 48349]]
@@ -280,6 +296,11 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/qa-xeno-trials-capture-v163.py": [
+    {
+      currentSha256: "a8ac10c3480b9976d03838ab7736b90c1bb6527960bed4d0a23e1b6716633679",
+      previousSha256: "78c94a2e7c2775b578346110e62b90296e35d6acdbc96c7296caf45790faa89e",
+      edits: [[0, 4887], "    page.goto(base, wait_until='domcontentloaded')\n", [4965, 82657]]
+    },
     {
       currentSha256: "739d9d15616b2f9bc04cdf786f475a36cc3f2e8ce158abf15522144fadf4173d",
       previousSha256: "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf",
@@ -314,6 +335,11 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/verify-audit-v143.mjs": [
     {
+      currentSha256: "79984d0b33923e06038ae26ca15e4bbdfb7b11c55e1d93589928ad1bef6d6489",
+      previousSha256: "8a35911a1beb79b065c843a10ea8860e05d342fc7a5b3194e1a4e8510df03257",
+      edits: [[0, 38039], [39544, 50696]]
+    },
+    {
       currentSha256: "a36f2378c05526898fc8492aa3c619fbc1dad33500ee3cb828a5b2ef8f51798f",
       previousSha256: "445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc",
       edits: [[0, 37844], [39349, 50501]]
@@ -325,6 +351,11 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      currentSha256: "3a03527d7113dc583725f347a13d3cddd0f27e5fdac8f22f36ce9ca6016642ed",
+      previousSha256: "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      edits: [[0, 414], [488, 9527], "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n", [9649, 11285], [11334, 73794], "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n", [73834, 122528], [160579, 161161], [163565, 182451], [182614, 186731], [186784, 191127]]
+    },
     {
       currentSha256: "ebc383ff20ab1d0aa0a37213e4a4b15d2c4d0ec6ad51e477dd43fd68e5d23845",
       previousSha256: "81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f",
@@ -367,6 +398,11 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "sw.js": [
     {
+      currentSha256: "a7e82795e213dd939468b94701a3a00761b9d30494855e2f7a29692af2ac7be9",
+      previousSha256: "52e0c12b6e1ca5bdd2083ccfec5b796cb525f752aef0078a0f3352938a3d008d",
+      edits: [[0, 33792], [33885, 78239], "  if (path === '/' || path.endsWith('.html')) return mime === 'text/html';\n", [78339, 83688]]
+    },
+    {
       currentSha256: "3689823c20ba1f08885d08ea3e780b36f34c750f6da331b38147c25cfd75d7c4",
       previousSha256: "a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52",
       edits: [[0, 32866], [32959, 71321], [71346, 76744]]
@@ -375,6 +411,160 @@ const currentHostFixtures20270102 = Object.freeze({
       currentSha256: "4fdedc400febaf7811a758729bb85ed887a06303cbe89a98de91ef1549de8bbf",
       previousSha256: "d94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4",
       edits: [[0, 32914], [33007, 71694], [71719, 77117]]
+    },
+  ],
+  "scripts/qa-bioforge-mobile-view-v251.mjs": [
+    {
+      currentSha256: "88c6286d43f1801e56529f73956577bfdf19b416a7fb465244efe1dc2d316f19",
+      previousSha256: "81c6c430a31194313ccc19689c26611ab1f1a10a86b61f1fe20085739cc12268",
+      edits: [[0, 4512], [4729, 13962]]
+    },
+  ],
+  "scripts/qa-xeno-operation-camera-v252.mjs": [
+    {
+      currentSha256: "0094033f5dd9da9230d2302bbf4a74a41f89e5c7dc04a5a27075511e3a3a6209",
+      previousSha256: "1ec98bc07564c80189132b018478b27854f49d451ec2385efa357c274e563607",
+      edits: [[0, 1513], [1726, 5480]]
+    },
+  ],
+  "scripts/qa-xeno-reference-actions-v253.mjs": [
+    {
+      currentSha256: "a3d96c25787a52ca4fd7d9ad0dd27abeaad393aa8274dffe31a630cd84a03b7f",
+      previousSha256: "306bc9204f5fa00e1b1fb57e05d0ea8f447196687e99019ee191f98f91b90326",
+      edits: [[0, 1142], [1355, 8357]]
+    },
+  ],
+  "scripts/qa-xeno-reference-animation-v252.mjs": [
+    {
+      currentSha256: "aa0d04a141fc1b6118c5013c8e1efb9200826454cf77bc6fd22ba5eb1e997b2e",
+      previousSha256: "dfd4f573a3eecf9e569e8de343c82abc058a039d64d5c3a437c08d54626eebc7",
+      edits: [[0, 2326], [2539, 6270]]
+    },
+  ],
+  "scripts/qa-xeno-reference-controls-v253.mjs": [
+    {
+      currentSha256: "2e332b91ef9322f915e8ae767a43cc6734d4cce0d93f7c5a1b6d0f9fa8919f17",
+      previousSha256: "54aa7cbc06d42bafdd6de51f4eba3d6ae2f89614fa848dd36b1471f097217f8f",
+      edits: [[0, 3704], [3917, 20852]]
+    },
+  ],
+  "scripts/qa-xeno-reference-escape-v252.mjs": [
+    {
+      currentSha256: "8558395c688aa89699757e65b6e8db12287583f5abecc717db6763f0eee6b545",
+      previousSha256: "4f30f01ee9057d0b05c22d20417051e286b473120eb2d9c0ddb8b17c5215d7c3",
+      edits: [[0, 6339], "  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();\n", [6699, 11827], "  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click();await page.locator('#title-options').click();\n", [12187, 15900]]
+    },
+  ],
+  "scripts/qa-xeno-reference-lab-v253.mjs": [
+    {
+      currentSha256: "19e83009aa04e640ba78113073c41660bbce7e58b48a9c8ab1b1a8feda718028",
+      previousSha256: "b756fb9ba0a0643071178e3d96bdfd485ab4463b0d4c7cf78e91ae4650a6a4da",
+      edits: [[0, 2763], [2984, 6466]]
+    },
+  ],
+  "scripts/qa-xeno-reference-port-v251.mjs": [
+    {
+      currentSha256: "b40d32d25535dcf9d084415bc869ad3aeaf2459aeb13e4d04fd7c4392f8f6562",
+      previousSha256: "fd4bae14a3ad5aa8981eae987001883508823f4dd4e71753f72c9b55bb2a09f9",
+      edits: [[0, 1916], [2127, 5706]]
+    },
+  ],
+  "scripts/verify-audit-continuation-v157.mjs": [
+    {
+      currentSha256: "aed47d1b35869d03539e13a6e9c490512693142a34991b86e095747617fd30c8",
+      previousSha256: "f9e5a7b74720e8fa1bb4ccd8a82e18abba9616034a7eca582d7a626b1c5f5556",
+      edits: [[99, 2939], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [3057, 19260]]
+    },
+  ],
+  "scripts/verify-audit-continuation-v158.mjs": [
+    {
+      currentSha256: "b3d2c5c5f2551145ea6c23550776c27436f4d5ee56cf62dbd71a82cdbd38e02e",
+      previousSha256: "8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db",
+      edits: [[99, 1870], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1988, 19701]]
+    },
+  ],
+  "scripts/verify-campaigns-after-fiorina-v188.mjs": [
+    {
+      currentSha256: "da0aaf1522dc76c7609f86f2f3fab16fa5b7670222d8351373b39e1c6eaa8389",
+      previousSha256: "6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554",
+      edits: [[94, 296], "// Fixtures: the live CAMPAIGNS catalogue and the repository bytes. Injections: mutated copies of the\n", [411, 1319], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1441, 5540]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-20261202.mjs": [
+    {
+      currentSha256: "214f9dd2c994f8aedef7db5d551f63e2c49c769fd671c2ceb25c2a9bbd07450b",
+      previousSha256: "ceaf1c992a6c3a3f4632105479c4be1303d5cd73c9a6aa1c0b599073acde68ac",
+      edits: [[96, 520], [649, 887], "  assert.deepEqual(verify(), { successors: Object.keys(receipts).length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [1028, 1527], "    const bytes = readFileSync(new URL('../' + target, import.meta.url));\n", [1565, 2296]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass2-20261202.mjs": [
+    {
+      currentSha256: "bee91812912b852d3d79e6be9a2a77b5cd62f9c36ebf3991cff443397d934781",
+      previousSha256: "edf1866ee56fb891142801e95454ff2ff9f587ad1b7ec8abcc49a09c3c7765c4",
+      edits: [[96, 768], [897, 1532], "  assert.deepEqual(verify(), { successors: Object.keys(receipts).length,\n", [1615, 2387], "    const bytes = readFileSync(new URL('../' + path, import.meta.url));\n", [2423, 3203]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass3-20261202.mjs": [
+    {
+      currentSha256: "b250c1ca03fe6597807663235dbf126ffc06e18f5a02d9d44aa88e06cb9a995d",
+      previousSha256: "53b66d00ba4074f07e68492f01d56a138f63324456b5d5291cfa0b1040767aff",
+      edits: [[96, 971], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1099, 2887], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3011, 6308]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass4-20261203.mjs": [
+    {
+      currentSha256: "bbf4ea519059907fa95b4378519bdeef2c5269df5fa4b1d27bef159d8dfd5309",
+      previousSha256: "9f335caff70f473a729adeae3e72f40029bdd0210a0bfa2c1d45593c02e01670",
+      edits: [[96, 1100], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1228, 3132], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3256, 6974]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass5-20261203.mjs": [
+    {
+      currentSha256: "f7f159f6bce804bc2701a25150f8c22c101b7e92999cff5cabd280242d59e120",
+      previousSha256: "9fa97376b2dd1563a4be9d66de493263f56177d3c1b7fe88664233d6871f3211",
+      edits: [[96, 1229], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1357, 3347], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3471, 7321]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass6-20261203.mjs": [
+    {
+      currentSha256: "2776460cda86e6f9634f2fb8c956479579063fe86359cea708e554a6e4a798ad",
+      previousSha256: "24cf5888eb34cb674deec70d311df3b16f040e4298afea44c52e498bdc6c85c8",
+      edits: [[96, 1358], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1486, 3560], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3684, 7726]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass7-20261203.mjs": [
+    {
+      currentSha256: "18b68f0e1f1028c6a537c39bc0535a3b6709f63ebf7f45db3ca4c5ed5b3a49b1",
+      previousSha256: "3947e68392cf396e6ffff3746acd5d1bc35c822742ac95f83a812d488cea5c84",
+      edits: [[96, 1750], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1878, 4021], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [4145, 8340]]
+    },
+  ],
+  "scripts/verify-i18n-audit-v186.mjs": [
+    {
+      currentSha256: "a5138d63fa96cc7ca666dcf634e6d36d62d54ee56b3409497efd5539f3acde27",
+      previousSha256: "e5f7aa243560e71abc887090b4f8e1b2918ad190575737f5e596025b9fd37d02",
+      edits: [[99, 1046], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1203, 1462], "  assert.deepEqual(verifyI18nMaintenanceV186(), { successors: 5 });\n  assert.deepEqual(verifyI18nV185(), { successors: 9 });\n  assert.deepEqual(verifyAudioSlotsV184(), { successors: 6 });\n  assert.deepEqual(verifyOriginalNamesV183(), { successors: 12 });\n", [1733, 5221], "  const pkg = JSON.parse(read('package.json'));\n", [5272, 5660]]
+    },
+  ],
+  "scripts/verify-intro-v188.mjs": [
+    {
+      currentSha256: "2b40e9e29ef22892e41df524956f1039c53285b98150dab5c01f49c21f3315f9",
+      previousSha256: "2d1cb7bcd706969a484e68773407ccbb6e45ffed82a32a186c88e31ac6a013f0",
+      edits: [[0, 4040], "test('intro: wired before the first paint and onto the title screen', () => {\n  const html = read('index.html'), css = read('styles.css'), app = read('src/app.js'), sw = read('sw.js'), early = read('src/intro-boot-v188.js');\n", [4599, 5957], [6546, 17951]]
+    },
+  ],
+  "scripts/verify-native-qa-resources-v187.mjs": [
+    {
+      currentSha256: "61a97ffed22835354d19a11e8390225e35b4da84232dae60133000619afd4274",
+      previousSha256: "3d548693c1256d6768186d6f578fba9e8c2fac78211184dda9743b2216217aa9",
+      edits: [[101, 1636], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1793, 6152], "  assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });\n  assert.deepEqual(verifyI18nMaintenanceV186(), { successors: 5 });\n  assert.deepEqual(verifyI18nV185(), { successors: 9 });\n  assert.deepEqual(verifyAudioSlotsV184(), { successors: 6 });\n  assert.deepEqual(verifyOriginalNamesV183(), { successors: 12 });\n", [6511, 6592], "  assert.equal(verifyQaBranchV181(current).workbookChanged, false);\n", [6666, 10352], "  const files = collectReleaseTestsV143(JSON.parse(read('package.json')).scripts);\n", [10438, 12929], "  assert.deepEqual(verifyObscuraSources20261115(),\n", [12984, 16398], "  assert.deepEqual(Object.keys(verifyXenoTrialsTantalusJoinV206()).sort(), ['baselineCommit', 'successors']);\n", [16512, 17728]]
+    },
+  ],
+  "scripts/verify-xeno-trials-completion-audit-v186.mjs": [
+    {
+      currentSha256: "a3404e39c75ee6928ce338ddddef5f4a7619c428000a5e60f794f027c4c9a8da",
+      previousSha256: "b48b5b28ee07b2a13f826c33888a2a2a2b3bd8108c16ea53547406e611e10c51",
+      edits: [[101, 1211], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1329, 5919]]
     },
   ],
 });
@@ -2206,3 +2396,414 @@ recovery.push([CONTROL_ARCH_SUCCESSORS_20270102, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY CONTROL_ARCH_SUCCESSORS_20270102
+// BEGIN POST-PASSE-12 RECOVERY XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+import { XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227, {
+  "package.json": {
+    "f0b184f2ce8b9c1d7db34ce13137aef8557f973c3e5bf2ece37a7b25373775ba": [[0, 46011], "    \"test:trials:v250\": \"node --test scripts/verify-xeno-trials-painted-xeno-v250.mjs scripts/verify-xeno-trials-painted-synth-v250.mjs scripts/verify-xeno-trials-painted-humanoid-v250.mjs scripts/verify-xeno-trials-painted-retries-v250.mjs scripts/verify-xeno-trials-painted-atlas-v250.mjs scripts/verify-xeno-trials-runtime-v250.mjs scripts/verify-xeno-trials-ai-v250.mjs\"\n", [46970, 47079]]
+  },
+  "scripts/build-asset-filter.mjs": {
+    "4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb": [[133, 23604], [23837, 39586]]
+  },
+  "scripts/verify-audit-continuation-roster-v250.mjs": {
+    "4a11942b42cbd670bea059eb47bcbe7a4ecf4c33257a2cebc3b94caa3ba360c3": [[0, 549], "// link stripped (exact inverse edits, both digests checked). Every other\n// import stays live. The tests below tie the two views together: the live\n", [790, 1468], [2284, 2590], "assert.equal(sha(live), receipt.currentSha256, 'Unreviewed live roster bytes: ' + path);\n", [2766, 3225], [3374, 3553], [3681, 3776], "  { data: { dataUrl, query, historical, source: reviewed.toString('utf8') } });\n", [3897, 4085], [4190, 4762], "test('the live roster keeps the 189 reviewed fighters unchanged and appends only the 13 V230 recruits', () => {\n", [4905, 5008], "  assert.equal(after.length, 202);\n", [5043, 5202], "  assert.deepEqual(after.slice(189).map(f => f.id), XENO_TRIALS_RECRUITS_V230.map(f => f.id));\n", [5406, 5675]]
+  },
+  "scripts/verify-bioforge-admissions-v132.mjs": {
+    "c1cb005ae5b3e8fdedaa35837b818cd8cd7222a7e37bf9a344e1c52c230abb2e": [[0, 8634], "    admittedImports:192,totalSelectable:362,remainingCatalogue:402,newAnimatedAdmissions:38,canonExact:false,label:undefined});\n", [8762, 9918], "  assert.equal(model.coverageV132.totalSelectable,362);\n", [9974, 19351]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b": [[135, 122199], [122368, 149306], [149355, 149608]]
+  },
+  "scripts/verify-xeno-arbiter-protocols-v191.mjs": {
+    "385eae022b8d4d872180655bc0d8fcb5013144cfd9f49c602969ce21def9e017": [[0, 17154], "  assert.equal(fighters.length, 202);\n", [17192, 19196]]
+  },
+  "scripts/verify-xeno-trials-assist-counterplay-v239.mjs": {
+    "c6a8e26f4e2dd957e50608b57281701d7cfbb9c46371d2a763cacd57359f3e26": [[0, 10732], "  assert.equal(counterplay.canonExact, false); assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [10831, 14529]]
+  },
+  "scripts/verify-xeno-trials-assist-profiles-v233.mjs": {
+    "0d4d28c101d9f22461df2e052eb59afdbd4e000d9be9175dcf6ae5c68f330e5f": [[0, 4515], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [4569, 16160]]
+  },
+  "scripts/verify-xeno-trials-assists-v232.mjs": {
+    "de0d71a4b9f0ec5434240c678b95c9c238c5fd0bdf97e45a86ef73c3775d9dcf": [[0, 2662], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [2716, 15823]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v232.mjs": {
+    "b93d6c2ab00a04465ecdf5def2f05cfde304ead0d3d70f194e39291e51905616": [[0, 4043], "  assert.equal(fighters.length, 202);\n", [4081, 19624]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v233.mjs": {
+    "0efe773ad883e7ec74e23b79943610e3d7db7ec7b659de8e92a86da0da70bca0": [[0, 4249], "  assert.equal(fighters.length, 202);\n", [4287, 21623]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v234.mjs": {
+    "b159a0581b55e72a5f54ccf1f0a5df0fae30ccbd93fcbbd14e41cae3ce7670eb": [[0, 4266], "  assert.equal(fighters.length, 202);\n", [4304, 23151]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v235.mjs": {
+    "fb5d8195a9c7c2cdb7b84cf4995035d31372e78b3667f1d961fe33e0b8b7ba56": [[0, 4693], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4765, 22998]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v236.mjs": {
+    "54821afccfde1b87a9944b7f7a6aa4bfdcb13b6d88e3f0f8ff78aa4121200aa6": [[0, 4804], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4876, 24530]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v238.mjs": {
+    "b9826c0326f52a035061e24f63196f45de273c58afa3f65bcd8e4be62085f5c7": [[0, 3701], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [3773, 18428]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v244.mjs": {
+    "40a8b3832a28510bd90669b205bbcd715a211fb01dae14b545642161bf0b7e02": [[0, 5833], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [5905, 23857]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v245.mjs": {
+    "40e4e1885d7123188f2c5e4b64d47192acf24b55ae26be43d939ef66569b20fc": [[0, 6968], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [7040, 26783]]
+  },
+  "scripts/verify-xeno-trials-controls-v150.mjs": {
+    "d43e3f7544d88fb02fe063ded60ca1e9b3f8bf2e0b901ad13dfd08d0c44ef756": [[0, 12677], "  assert.equal(roster.length, 202);\n", [12713, 15638]]
+  },
+  "scripts/verify-xeno-trials-duo-v236.mjs": {
+    "7387aea62f9895f57f2a95296aacb1fd03443be3fb11c02d4542d77eae405c05": [[0, 3637], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [3691, 24968]]
+  },
+  "scripts/verify-xeno-trials-presentation-v230.mjs": {
+    "aec3161d790dd112b22d0aafcc45a6713bf3058410e9558c996dbec7301e99ff": [[0, 1354], "const roster = [...new Map([...XENO_TRIALS_FIGHTERS_V96, ...XENO_TRIALS_RESEARCH_FIGHTERS_V210].map(fighter => [fighter.id, fighter])).values()];\n", [1612, 3878], "  assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);\n", [3932, 16504]]
+  },
+  "scripts/verify-xeno-trials-recruit-kits-v231.mjs": {
+    "43342b75d9f2b8e95c2d6b08c6c110b3c5ab5ea9bf2f048cf001caf67a94de37": [[0, 6694], "  assert.equal(roster.length, 202);\n  const resolved = roster.flatMap(fighter => [...signatures.map(kind => signature(fighter, kind)), superOne(fighter), superTwo(fighter)]);\n", [6970, 19112]]
+  },
+  "scripts/verify-xeno-trials-recruits-v230.mjs": {
+    "9811a0866e453454ad482a979b4d1cd6de17fda90c4379d1a2d8810476068a02": [[0, 2421], "  assert.equal(roster.length, 202);\n", [2457, 2695], "  assert.deepEqual(roster.slice(189), XENO_TRIALS_RECRUITS_V230);\n  assert.equal(new Set(roster.map(fighter => fighter.id)).size, 202);\n", [2835, 8477]]
+  },
+  "scripts/verify-xeno-trials-rig-v154.mjs": {
+    "35c033281db5440483b62d29799ba60daccaf164a3e5944f5084e903a5a32863": [[0, 2077], " assert.equal(roster.length,202);for(const f of roster)assert.equal(Boolean(rigFor(f,art(f.id))),[...rigs,...XENO_TRIALS_RIG_DATA_V163,...XENO_TRIALS_RIG_DATA_V165].some(r=>r.fighterId===f.id),f.id);\n", [2277, 13978]]
+  },
+  "scripts/verify-xeno-trials-selection-motion-v230.mjs": {
+    "8fa60e7ef490b6d2db6f79cf2e3315a0702beb5dde716d6588f044ef3021b5bf": [[0, 1186], "  assert.equal(roster.length, 202);\n", [1222, 7840]]
+  },
+  "scripts/verify-xeno-trials-signatures-v147.mjs": {
+    "0d2d750f68f9dc24d766d4a2136f3e71a94af42cec4fb85066e7a26a7d60f69e": [[0, 4077], "  const other = fighters.filter(f => !signature(f)); assert.equal(other.length, 192);\n", [4163, 18677]]
+  },
+  "scripts/verify-xeno-trials-stage-hazards-v188.mjs": {
+    "cc57b848831be9d048808bceb45fcada6cb03cca1cf8de054d3e720cc60d967d": [[0, 5804], "  assert.equal(fighters.length, 202);\n", [5842, 13978]]
+  },
+  "specs/013-bioforge/tasks.md": {
+    "cfc35b7d521f4a0bd34746d252f914c6414bf08bd071bed93c10273e873e36e7": [[0, 3631], "- [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.\n", [3888, 4153]]
+  },
+  "src/bioforge-lab-render-v188.js": {
+    "cb329c16fd1ac52b3f85b6df9f140bfaafc4435a92129796f83363cb7749401e": [[0, 1653], "  : x + w >= view.cameraX - margin && x <= view.cameraX + VIEW_W + margin;\n", [1752, 2817], "  const left = view.span ? 0 : Math.max(0, cameraX - 40), right = view.span ? width : Math.min(width, cameraX + VIEW_W + 40);\n", [2967, 25174], "  if (view.vfx) drawVfxParticlesV188(ctx, view.vfx, { x: view.cameraX, y: 0, w: VIEW_W, h: 720 }, { reducedMotion: view.reducedMotion });\n", [25497, 29188]]
+  },
+  "src/bioforge-lab-runtime-v188.js": {
+    "5b79dd3ec9b1397113cbea25e71a3f63bfee481ea170ec67c0decfbb7a23bcbb": [[0, 1803], [1938, 3217], [3627, 19517], [19901, 20482], [20536, 20551], "        level: this.bioforgeLevelV80, cameraX: Number(this.camera?.x || 0), doors: this.doors || [], platforms: this.platforms || [],\n", [20771, 21707], "    drawBioforgeForegroundV80(ctx) {\n", [21750, 22089], "      const offset = -((Number(this.camera?.x || 0) * 1.08) % width);\n", [22172, 22250], "      for (let x = offset - width; x < VIEW_W + width; x += width) ctx.drawImage(foreground, x, 0, width, height);\n", [22382, 25500], [27493, 28261], "      const profileCount = new Set((snapshot.composition || []).map(line => line.profileId)).size;\n      const board = this.bioforgeLabDisplayCacheV188.board || [];\n      const single = profileCount === 1 ? board.find(row => row.profileId === snapshot.composition[0].profileId)?.name : null;\n      const profileLabel = single ? String(single).toUpperCase() : profileCount > 1 ? `MIXTE (${profileCount} PROFILS)` : 'AUCUN PROFIL';\n", [28261, 28739]]
+  },
+  "src/bioforge-runtime-v80.js": {
+    "89a5ff2a257f5f3c3364917c88804d2ff42793e5716b537304ca59b1c4e65f7a": [[0, 34769], [34910, 35164], "        if (provisional.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(provisional, getUserPoseHabitatV95(this, provisional))) return null;\n", [35475, 36174], "          if (test.locomotionV95 === 'aquatic' && !confineUserPoseToHabitatV95(test, getUserPoseHabitatV95(this, test))) continue;\n", [36338, 73080], [73197, 73334], "      this.drawBioforgeBackdropV80(ctx);\n", [73334, 73352], "      ctx.translate(-Number(this.camera?.x || 0), 0);\n", [73549, 73634], "      this.drawBioforgeForegroundV80(ctx);\n", [73683, 73701], "      ctx.translate(-Number(this.camera?.x || 0), 0);\n", [73735, 73924], [73945, 73981], "      if (this.bioforgeUserPoseIssueV87) {\n", [74041, 74482], "    drawBioforgeBackdropV80(ctx) {\n", [74523, 74777], "        const offset = -((Number(this.camera?.x || 0) * 0.08) % width);\n        for (let x = offset - width; x < BIOFORGE_VIEWPORT_V80.width + width; x += width) ctx.drawImage(far, x, 0, width, height);\n", [75010, 84584]]
+  },
+  "src/catalog-ui-v62.js": {
+    "53beeb30c08bb72eda6b623da54e7733e6551dfd7fa52afc00f94a9509d90cfc": [[0, 5337], [5739, 84193]]
+  },
+  "src/enemy-behavior-registry-v119.js": {
+    "7a604aea5952450586e9884cf414dd63b2a25c45a68a9a26b57bde6562cb87fe": [[0, 12708], [13745, 13780], [14008, 19200]]
+  },
+  "src/enemy-static-poses-v96.js": {
+    "c09afcf3af5c207be3583042e66953967536f7161c057dfd2046560f7031f032": [[0, 1498], [1582, 2279], "  ...ENEMY_STATIC_POSES_V95, ...ADDITIONS\n", [2355, 2359], "const EXTRA = new Map(ADDITIONS.map(d => [d.id, d]));\n", [2452, 2743], "  ...new Set([...ENEMY_STATIC_POSE_PATHS_V95, ...ADDITIONS.map(d => d.path)])\n", [2872, 4224], "  if ([106, 110, 111, 112, 113, 116, 118, 123].includes(admitted?.visualRevision)) return admitted.rangedBehavior;\n", [4344, 4627]]
+  },
+  "src/enemy-user-campaign-v88.js": {
+    "59fc83299d6a241ec46357e43aeb0a3ea317230ba99b01a031c1a1343d805cfc": [[0, 2514], "const caste = (d) => [103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? d.caste : d.combatRole === 'idle' ? 'egg' : /chestburster|juvenile/.test(d.basename) ? 'juvenile'\n", [2718, 5953], "  return Object.freeze({ ...d, name: [116, 118, 123].includes(d.visualRevision) ? d.name : `${d.name} — ${d.work}`, source: d.work, caste: caste(d),\n", [6109, 11623]]
+  },
+  "src/enemy-user-pose-runtime-v87.js": {
+    "05dd0f55bec798515815170c10e7d5b147981b517ee6a49e2d089f2312d73b28": [[0, 4413], "/** Aquatic silhouettes, including either facing, must fit without clipping at a turn. */\n", [4498, 4647], "  if (getEnemyUserCasteV87(enemy?.profileId)?.locomotion === 'aquatic') {\n", [4830, 11036], "    id: entry.id, profileId: d.id, name: d.visualRevision === 123 ? d.name : d.name + ' — ' + d.work, biology: d.biology,\n", [11264, 11358], "    ...(d.id.startsWith('pose-v95-') || [103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { locomotionV95: d.locomotion || 'ground' } : {}),\n    ...([103, 105, 106, 110, 111, 112, 113, 116, 118, 123].includes(d.visualRevision) ? { acid: d.visualRevision === 123 ? d.acid : 0, caste: d.caste } : {}),\n", [11698, 16278]]
+  },
+  "src/mission-input-v77.js": {
+    "7b468dbdf833435e751c6f9f369c6d15d1f2edfe72dd013e451b5bb38ee1a7ba": [[0, 9082], "    // The renderer scales a 1280x720 logical viewport, independent of backing-store DPR.\n    const worldX = (Number(engine.camera?.x) || 0) + (pointer.clientX - rect.left) / rect.width * 1280;\n    const worldY = (Number(engine.camera?.y) || 0) + (pointer.clientY - rect.top) / rect.height * 720;\n", [9627, 15151]]
+  },
+  "src/next-gen-render-v188.js": {
+    "22587999ebb8dc08d06ad6ffb00dcc2d1dc42a44e81164546520a6e26097ecf1": [[0, 9418], [9569, 19402]]
+  },
+  "src/xeno-trials-ai-v119.js": {
+    "77876e1a269fa8ac64b7e1c161fd98f5230265172e462fdbcaa737d0ea3bf2e8": [[0, 648], [720, 8645], "  const acidEscape = getXenoTrialsAcidEscapeV152(match, cpu, floorBody, XENO_TRIALS_ARENA_V105);\n", [8802, 9378], "    if (!acidEscape && getXenoTrialsAcidEscapeV152(match, cpu, swept, XENO_TRIALS_ARENA_V105)) {\n", [9486, 16608]]
+  },
+  "src/xeno-trials-assists-v232.js": {
+    "02a9c8dd3696d829d8b78993fc93cc4570fcd051d132c97c3343858450668c69": [[0, 1019], [1212, 2940], [3093, 6909], "  if (owner.attack || owner.guard || owner.stun > 0 || owner.y !== 0 || owner.vy !== 0\n", [6979, 7182], "  if (reserve.stun > 0 || reserve.attack || reserve.y !== 0 || reserve.vy !== 0) return answer('reserve-busy');\n", [7275, 11839], "  const origin = clamp(owner.x - direction * limits.retreatDistance, arena.left, arena.right);\n  const destination = clamp(owner.x + direction * limits.entryAdvance, arena.left, arena.right);\n", [12340, 12430], "  const instanceId = `assist-${side}-${++match.assistsV232.serial}`;\n  clearPose(actor); actor.x = origin; actor.y = 0; actor.vy = 0; actor.facing = direction;\n", [12430, 19122], [19171, 19520], [19567, 25935]]
+  },
+  "src/xeno-trials-data-v96.js": {
+    "75afd4a57805704c9ee0f523c9bb19cbe37a7ac8e96fd52e8ca493e0ed5bb401": [[0, 1454], [1544, 24113], "  ...XENO_TRIALS_RECRUITS_V230\n", [24980, 29912], "      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'rival-lab').map(entry => entry.id)]), projectOriginal: true }),\n", [30195, 31583], "      ...XENO_TRIALS_RECRUITS_V230.filter(entry => getXenoTrialsRecruitV230(entry.id).factionId === 'hive').map(entry => entry.id)]), projectOriginal: true })\n", [31855, 33730]]
+  },
+  "src/xeno-trials-duel-checkpoint-v197.js": {
+    "c8863d269e03dd16144962cdee70b2e9d0ed0a0ae49ebe094c3e9ba418129e75": [[0, 2612], [2718, 9902], "    || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stamina, 0, definition.stamina)\n", [10074, 27954], [28034, 28192], "    return fighter.x === spawns[i].x && fighter.facing === spawns[i].facing && fighter.y === 0 && fighter.vy === 0\n", [28317, 35814]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff": [[0, 2098], [2317, 8076], "  return { side, id, variant: definition.variants.includes(variant) ? variant : definition.variants[0] || null,\n", [8197, 8599], [8683, 27951], "  if (!canEngage) return controls;\n  const tactics = chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,\n    XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);\n  return tactics === controls ? controls : input(tactics);\n", [28944, 31615], [31666, 33225], "  if (wasAirborne || fighter.vy > 0) {\n", [33452, 34240], "  const onGround = fighter.y === 0 && fighter.stun <= 0;\n", [34308, 39257], "      if (jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) { fighter.vy = definition.jump; fighter.y = .001; }\n", [39399, 44140], [44215, 87626], [87773, 92359], "      || fighter.y < 0 || fighter.stamina < 0 || fighter.stamina > getXenoTrialsFighterV96(fighter.id).stamina\n", [92538, 94463]]
+  },
+  "src/xeno-trials-geometry-v105.js": {
+    "eb3ecae6a58f604a798f4ad8b7233971fca829058c3d7d4e7ea7fa38e6290076": [[0, 2292], "  const front = visibleFront;\n  const rear = Math.min(visibleRear, Math.max(bodyWidth - front, bodyWidth * .15));\n", [2510, 2715], "  const geometry = Object.freeze({ render: Object.freeze(render), front, rear, height,\n", [2976, 3682], "  return { left, right, bottom: fighter.y, top: fighter.y + body.height,\n    pushTop: fighter.y + body.pushHeight, center: (left + right) / 2, width: body.width, height: body.height };\n", [3905, 5513]]
+  },
+  "src/xeno-trials-horde-checkpoint-v186.js": {
+    "e0801c903c011bc405bb25f0bcb5444d48ea4d295d9350f381ede4a43e7f15b1": [[0, 69], [143, 19793], "      || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !number(fighter.stun, 0, 5)\n", [19949, 26868]]
+  },
+  "src/xeno-trials-operation-presentation-v188.js": {
+    "0daced2fd050c936f2976179d9d6bad24915e4745c61f70332797b2c709d2eb8": ["import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';\n", [180, 4189], "    const contact = player.y === 0 && (target.guardZone ? Math.abs(player.x - target.x) <= target.radius\n      : body.left <= target.x + target.radius && body.right >= target.x - target.radius);\n", [4351, 15790]]
+  },
+  "src/xeno-trials-operations-v188.js": {
+    "e2006ea6b3824f144b0d4a75cef230445352e858207cb759b06b5e350aa2169e": [[0, 90], "import {getXenoTrialsBodyBoundsV105} from './xeno-trials-geometry-v105.js';\n", [289, 17022], "function nearby(player,target){\n if(!player||player.hp<=0||player.y!==0||!Number.isFinite(player.x))return false;\n", [17394, 17832], " return match.fighters?.some(fighter=>fighter.side==='opponent'&&nearby(fighter,perimeter))===true;\n", [17958, 28823], " const charging=index=>interact&&nearby(player,entry.objectives[index]);\n", [28922, 29485], "  advanceXenoTrialsDeflectorCalibrationV226(state,match,target=>interact&&nearby(player,target),complete);\n", [29618, 29656], "  advanceXenoTrialsArchiveTransferV225(state,match,target=>interact&&nearby(player,target),complete);\n", [29784, 29963], "  if(interact&&nearby(player,station?entry.objectives[station]:cargo)){\n", [30061, 30417], "  if(state.elapsedTicks%120===0){const pressure=(match.fighters||[]).slice(1).filter(enemy=>enemy.hp>0&&enemy.y===0&&nearby(enemy,{x:state.cargoX,radius:65})).length;\n", [30610, 33350], "   state.depotTicks=interact&&nearby(player,entry.depot)?state.depotTicks+1:0;\n", [33455, 33697], "  if(state.delivered.every(Boolean))state.exitTicks=interact&&nearby(player,entry.exit)?Math.min(entry.exit.requiredTicks,state.exitTicks+1):0;\n", [33867, 44811], "  const touching=remaining.filter(entity=>entity.active&&nearby(player,entity));\n", [44918, 46375], "   target=entities.find(entity=>entity.kind==='supply'&&!entity.completed&&nearby(match.fighters?.[0],entity))||target;\n", [46521, 49704]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1": [[0, 5629], [5701, 36990], "  canvas.tabIndex = 0; canvas.setAttribute?.('aria-label', 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');\n", [37430, 94193], "      const family = { synthetic: 'SYNTHÉTIQUE', pathogen: 'PATHOGÈNE', xenomorph: 'XÉNOMORPHE', engineer: 'INGÉNIEUR', human: 'HUMAIN', hybrid: 'HYBRIDE' }[def.family];\n", [94415, 96088], "        text(assetFailure ? 'Rechargez le module pour réessayer.' : isPaused() ? 'P / Échap ou bouton Reprendre' : match.phase === 'match-over' ? 'Résultat transmis au terminal.' : 'J frappe • K lourd • L spécial • I super • S garde', 500, 290, 15, '#b6cbd2', 'center');\n", [96503, 134043]]
+  },
+  "src/xeno-trials-stage-links-v239.js": {
+    "eb0434d9fc9134d271158f5ad57227adec4b6dd805bfc30255afe89757416b6f": ["import { getXenoTrialsBodyBoundsV105, getXenoTrialsGeometryV105 } from './xeno-trials-geometry-v105.js';\n", [376, 2499], [2703, 3786], "    if (fighter.hp <= 0 || fighter.stun > 0 || fighter.y !== 0 || fighter.vy !== 0) return 'ground';\n", [4125, 4992], [5151, 9450]]
+  },
+  "src/xeno-trials-tag-v232.js": {
+    "45a192c55c9aeb5624a496ed889ea3bdfd753f685333fe87626ab3f2f41551b3": [[0, 95], "import { getXenoTrialsBodyBoundsV105 } from './xeno-trials-geometry-v105.js';\n", [301, 4674], "  if (actor.y !== 0 || actor.vy !== 0) return 'air';\n", [4764, 4957], [5165, 5387], "  const own = getXenoTrialsBodyBoundsV105({ ...reserve, x: actor.x, y: 0, facing: actor.facing });\n", [5530, 5583], "  return enemy.y >= own.pushTop || (actor.x <= enemy.x ? own.right + 4 <= target.left : own.left >= target.right + 4);\n", [5744, 7286], "  // A manual change keeps the exact floor pivot and cannot push the opponent\n", [7369, 7732], "  incoming.x = outgoing.x; incoming.y = 0; incoming.vy = 0; incoming.facing = outgoing.facing;\n", [7874, 8715], "    fromMemberV232: outgoing.instanceIdV232, toMemberV232: incoming.instanceIdV232, x: incoming.x, y: 0 });\n", [8832, 14806]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "e942089d1b30c462e85ce4364719f5710c9226ea5acce24f06197d6b13037d87": [[0, 220], [292, 184300], "    if (snapshot.stageLinksViewV239) this.el('stage-links-help').textContent = 'LIAISON DES SECTEURS · Rejoignez la baie ensemble, au sol et sans attaquer. Chaque opérateur confirme avec sa commande Interagir, indiquée dans Commandes. Chaque accord expire après 1,5 seconde. Les PV et les ressources restent engagés pendant le transit.';\n", [184733, 190716], [190794, 190867], "    if (this.touchModeV233 !== touchModeV233) {\n", [191008, 191050], [191494, 191660], "        .map(action => `<span>${controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');\n", [191888, 194830], [195294, 200734], "        if (this.groundTraversalV208 !== crossing) {\n", [200837, 200884], [200940, 201081], "          jumpLabel.textContent = crossing ? 'Franchir au sol' : controlLabel.jump;\n", [201464, 228263]]
+  },
+  "sw.js": {
+    "d94f3f9d2219da7f4f474fe465f6783036c23a6f2d08cb69513add399743a3e4": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes';\n", [718, 748], [2534, 78818]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_REFERENCE_BIOFORGE_V251_SUCCESSORS_20261227
+// BEGIN POST-PASSE-12 RECOVERY XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+import { XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227, {
+  "package.json": {
+    "047278dea28f6d3051d09d92761f51443eca77edee1c8a6a5371df4219a3e245": [[0, 46892], "    \"qa:xeno:references:v251\": \"node scripts/qa-xeno-reference-port-v251.mjs\"\n", [47754, 47863]]
+  },
+  "scripts/audit-xeno-reference-port-v251.mjs": {
+    "9b0d0266d4c55ea06097a23eb0ad3b68c92930317267a97f4a97404501167069": [[0, 5491], [5880, 6278], "    const bytes=readSource(path);assert.equal(sha(bytes),r.currentSha256,'Unreviewed V251 source: '+path);\n", [6386, 6678], "    assert.equal(sha(readSource(path)),digest,'Unreviewed V251 new input: '+path);\n", [6757, 6949]]
+  },
+  "scripts/build-asset-filter.mjs": {
+    "8011c66e86b9844668fd2c752bacf9ecf20832dfd5bd7e7c74fc0df130d9794d": [[141, 23745], [23989, 39971]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "864892b27878753d7fce960357579cffa28b15d8c248ec02a1af47f4b1c66140": [[0, 91], [185, 5353], [5458, 5551], "  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]);\n", [5740, 8460], "  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]\n", [8694, 14067]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "3f08c3900e5635ac694196422756d585c6d754903779f81a3ae16672c5672542": [[147, 122346], [122524, 149680], [149735, 149988]]
+  },
+  "scripts/verify-xeno-flight-v251.mjs": {
+    "a6bd0b977eb15dbe53b9bb5959e172d968fcd9b8b46dc8913f09842d597d48c7": [[0, 6142], "    const limits=getXenoTrialsFlightLimitsV251(snapshot.fighters[0],ARENA);\n", [6318, 7185]]
+  },
+  "scripts/verify-xeno-reference-variants-v251.mjs": {
+    "e2c94ef3a1dfde1a8611ab75eebbacf0713b4fe7f138526e50157b69081d6596": [[0, 7116], "    assert.equal(p.sourceSha256,null);assert.equal(p.originalPath,null);assert.equal(p.animationStatus,'missing');\n", [7244, 9679]]
+  },
+  "scripts/verify-xeno-trials-artifact-v207.mjs": {
+    "0f74a56001d479cebbdb2f519cf48074ce8502c04860c4454fa84cec2cd0f6f6": [[0, 997], [1087, 4778], [5073, 7614]]
+  },
+  "specs/013-bioforge/tasks.md": {
+    "8a3d3ab8d048eb7d1a363f982991cbc75ba82bd37e6f0877a099de4c99db93d8": [[0, 4153]]
+  },
+  "src/catalog-ui-v62.js": {
+    "24a3628a5f20f33750fa09d7f409e27cd360232f6048a129f3720329e7d2bf41": [[0, 955], [1039, 2403], "  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk;\n", [2543, 49721], "        : `${importWalkV107(record.id) ? `Aperçu fixe du dossier · ${importWalkV107(record.id).label} · cycle de marche disponible en campagne, BIOFORGE et Trials${getEnemyImportAttackV109(getEnemyStaticPoseV96(record.id)) ? ' ; frappe légère uniquement dans Xeno Trials' : ''}` : 'Pose fixe native · animations manquantes'} · ${record.visual.historicalBehaviorPreserved ? 'comportement historique conservé' : record.combatBehavior ? 'comportement spécifique documenté et adapté' : 'comportement de campagne simplifié'} · adaptation du projet, fidélité canonique non certifiée.`));\n", [50325, 84321]]
+  },
+  "src/enemy-reference-variants-v251.js": {
+    "fd44e274ae3e0c9ac0818e2474bc52966bf95f25dfce8ecf9fadd170c28100ce": [[0, 2374], "  'xeno-elephant': specimen(194, 'Xéno éléphant', 205, [146, 168], [340, 25, .45, 26, 6], ['tank', 310, 135, 1.1, 1.12, 'ram'],\n", [2505, 2726], "  'queen-xeno-serpentine': specimen(194, 'Queen xéno serpentine', 258, [104, 218], [480, 30, .4, 28, 8], ['tank', 365, 125, 1.15, 1.22, 'tail'],\n", [2871, 3111], "  'mother-xeno': specimen(194, 'Mother xéno', 218, [62, 198], [310, 23, .65, 18, 5], ['balanced', 280, 185, 1.06, 1.1, 'slash'],\n", [3241, 3819], "  'xeno-praetorian-serpentine': specimen(194, 'Xéno prétorien serpentine', 228, [94, 192], [330, 25, .55, 24, 6], ['tank', 305, 150, 1.1, 1.18, 'tail'],\n", [3972, 5187], "  'robot-xeno-ivory': robot('Robot xéno — Ivoire', 164, [270, 21, .65, 26, 4], ['balanced', 255, 180, 1.03, 1.05, 'slash'],\n", [5313, 5535], "  'robot-xeno-crown': robot('Robot xéno — Couronne', 245, [315, 24, .5, 30, 5], ['tank', 290, 150, 1.08, 1.12, 'tail'],\n", [5657, 5896], "  'robot-xeno-tactical': robot('Robot xéno — Tactique', 182, [285, 21, .65, 28, 5], ['balanced', 265, 175, 1.04, 1.06, 'slash'],\n", [6027, 6171], "  'robot-xeno-revenant': robot('Robot xéno — Revenant', 182, [280, 22, .65, 25, 4], ['balanced', 260, 180, 1.04, 1.06, 'slash'],\n", [6302, 6702], "  'robot-xeno-crimson': robot('Robot xéno — Cramoisi', 182, [290, 23, .65, 26, 5], ['balanced', 270, 180, 1.06, 1.08, 'slash'],\n", [6832, 7282], "  'xeno-flying-azure': flyer('Xéno volant — Azure', 180, [225, 18, .95, 12, 4], ['agile', 220, 240, .98, 1.04, 'slash'],\n", [7406, 7523], "  'xeno-flying-crown': flyer('Xéno volant — Couronne', 208, [290, 23, .75, 20, 5], ['balanced', 270, 200, 1.05, 1.12, 'tail'],\n", [7652, 7776], "  'red-devil-xeno': specimen(195, 'Red Devil — xéno', 205, [86, 184], [315, 25, .65, 24, 5], ['tank', 295, 165, 1.08, 1.12, 'slash'],\n", [7913, 8077], "  'king-red-xeno': specimen(195, 'King Red — xéno', 238, [100, 214], [400, 29, .45, 28, 7], ['tank', 340, 135, 1.12, 1.2, 'tail'],\n", [8211, 8468], "  'queen-four-wings-flying': flyer('Queen volante — quatre ailes', 246, [445, 29, .5, 28, 8], ['tank', 355, 145, 1.12, 1.22, 'tail'],\n", [8603, 12985], "    reviewStatus: 'reconstructed-static-adaptation', visualRevision: 251, visualMode: 'static-pose', animationStatus: 'missing', frames: 1,\n", [13186, 13829], "    referenceNote: `Reconstruction générée d’après les références visibles. ${tuning.reconstruction || ''}${tuning.sourceCredit ? ` Crédit : ${tuning.sourceCredit}.` : ''} Pose fixe, collisions et statistiques de simulation. ${flying ? 'Déplacement aérien dans un volume borné ; ailes fixes.' : 'Déplacement terrestre de contact.'} Animation complète et fidélité 1:1 non certifiées. Empreinte du dérivé généré ; aucun octet d’original joint revendiqué. Rencontres automatiques désactivées.`\n", [14490, 15549]]
+  },
+  "src/enemy-user-pose-runtime-v87.js": {
+    "5fcbc12960c8aae9fbedc5349354bbfe88fe0018f887afadc50a076d4e756761": [[0, 590], [846, 914], [989, 4485], "  return { x: enemy.x + enemy.w / 2 + Math.min(x1, x2),\n", [4549, 4749], [5129, 9502], [10428, 17923]]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "4158978d4e1842469522da8ae0bde0ceee04508caf07710f29bb12371df776c8": [[0, 275], [363, 2242], [2306, 4746]]
+  },
+  "src/xeno-trials-duel-checkpoint-v197.js": {
+    "c810a056f258c0a254e41ae3e721580fc1767f1e74e1f1b8a00d0a7d20bf2da9": [[0, 2612], "import { initializeXenoTrialsFlightV251, validXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';\n", [2863, 2992], "const attacks = ['light', 'heavy', 'special', 'super', XENO_TRIALS_RIPOSTE_KIND_V208, XENO_TRIALS_AIR_HIT_V211,\n", [3131, 8283], "    || match.config.rulesV119.noSpecial && ['special', 'super', XENO_TRIALS_RIPOSTE_KIND_V208].includes(attack.kind)\n", [8492, 10166], "    || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !validXenoTrialsFlightV251(fighter, ARENA)\n", [10291, 28037], "function fromRoundSpawn(fighters, hpLimits) {\n", [28103, 28246], "  for (const fighter of spawns) initializeXenoTrialsFlightV251(fighter, ARENA);\n", [28337, 28393], "  return fighters.every((fighter, i) => {\n", [28444, 28846], [28921, 32968], [33110, 36343]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "e4434088b0d41c39786190272c53cc84ce40803396bbac69f0325f2b97f7d9e4": [[0, 2190], "  confineXenoTrialsFlightV251, getXenoTrialsFlightLimitsV251, validXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';\n", [2460, 29066], [29829, 40895], "    for (const action of actions) {\n", [41159, 41448], "        || controls[action] && !fighter.previousInput[action];\n", [41529, 41628], "        || (signature || ['special', 'super'].includes(action)) && fighter.specialCooldown > 0\n", [41750, 42611], "      if (action === 'special' || signature) { fighter.specialCooldown = spec.cooldown || XENO_TRIALS_SPECIAL_COOLDOWN_V96; fighter.stats.specials++; }\n", [42803, 43542], [43647, 93683], "      || fighter.y < 0 || !validXenoTrialsFlightV251(fighter, XENO_TRIALS_ARENA_V96)\n", [93776, 95777], [95935, 95953]]
+  },
+  "src/xeno-trials-flight-v251.js": {
+    "89490b39382285e2683ee578ee19d47da516c5985613b7efbc70200e7b2014f9": [[0, 90], "import { getXenoTrialsVisualEnvelopeV119 } from './xeno-trials-scale-v110.js';\n", [208, 865], "export function getXenoTrialsFlightLimitsV251(fighter, arena) {\n", [949, 1013], "  const shapes = [-1, 1].map(facing => getXenoTrialsVisualEnvelopeV119({ id: fighter.id, variant: fighter.variant, facing, x: 0, y: 0 }));\n", [1234, 1441], "  const minimumAltitude = 24, maximumAltitude = arena.height - Math.max(...shapes.map(shape => shape.top)) - 16;\n", [1620, 1767], "  return { minimumX, maximumX, minimumAltitude, maximumAltitude, cruiseAltitude: Math.min(44, maximumAltitude), verticalSpeed: 170 };\n", [1913, 1915], "export function confineXenoTrialsFlightV251(fighter, arena) {\n  const limits = getXenoTrialsFlightLimitsV251(fighter, arena);\n", [2073, 2319], "export function initializeXenoTrialsFlightV251(fighter, arena) {\n", [2404, 2459], "  const limits = getXenoTrialsFlightLimitsV251(fighter, arena);\n", [2535, 2672], "  return confineXenoTrialsFlightV251(fighter, arena);\n", [2738, 3162], "export function validXenoTrialsFlightV251(fighter, arena) {\n", [3242, 3296], "  const limits = getXenoTrialsFlightLimitsV251(fighter, arena);\n", [3372, 3751]]
+  },
+  "src/xeno-trials-horde-checkpoint-v186.js": {
+    "4156396dc6088a5edd21478af21f7685f7e27eea79de4c1410c275f64ccd88b4": [[0, 69], "import { validXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';\n", [288, 6076], "  if (!record(attack) || !spec || !['light', 'heavy', 'special', 'super', XENO_TRIALS_RIPOSTE_KIND_V208, XENO_TRIALS_AIR_HIT_V211,\n", [6234, 6626], [6691, 20030], "      || !number(fighter.y, 0, 5000) || !number(fighter.vy, -5000, 5000) || !validXenoTrialsFlightV251(fighter, ARENA)\n", [20157, 23815], [23960, 27258]]
+  },
+  "src/xeno-trials-horde-v180.js": {
+    "ca16df3ed8851afabfd25316c2cb6dc202533fdd22c90d041ab7b6cd52db5bee": [[0, 472], [571, 4087], "  return getXenoTrialsHordeMinigameV213(id)\n", [4179, 6155], [6456, 8147]]
+  },
+  "src/xeno-trials-operation-presentation-v188.js": {
+    "59ed4c585778595694804ff86b7ec6acbd334a5c7f3aae7615d0abccdf9da2b2": [[0, 4189], "    const contact = target.guardZone ? player.y === 0 && Math.abs(player.x - target.x) <= target.radius\n      : isXenoTrialsOperationContactV251(player, target);\n", [4371, 5027], [5161, 10616], "      : archive && !entity.completed ? !entity.locked : deflectors && !entity.guardZone && !entity.completed ? deflectors.phase === 'ready'\n", [10777, 15965]]
+  },
+  "src/xeno-trials-operations-v188.js": {
+    "390ea9e8f3b2e96e4bbee82a5367a5b1ace17e6d93b8457c22e5f48d1e78d17b": [[0, 289], [474, 13099], "export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([XENO_TRIALS_RELAY_OPERATION_V218,XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,\n", [13344, 13603], "export const getXenoTrialsOperationV188=id=>id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226\n", [13780, 14518], " :catalogue.get(id)||getArbiterOperationV191(id)||getXenoTrialsIsolationOperationV212(id);\n", [14610, 31469], [31549, 37951], [38222, 44861], [44953, 47912], [48100, 48710], [48832, 50386], "   ...(archive?{locked:target.locked}:{}),\n", [50447, 50499], "   ...(['extraction','purge'].includes(entry.kind)||entry.isolationV212||entry.relayPressureV218||relief||bypass||gantry||grounding||archive||deflectors?{id:target.id,kind:target.kind,progress:target.progress,requiredTicks:target.requiredTicks}:{})}:null};\n", [50774, 50776]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "0551472ecb9e156c2950f5591ca6738688e7fc78d32dc382e4c9856b3ab910d6": [[0, 2992], [3080, 3806], "  && activity.forcedPlayerId === id;\n", [3890, 36541]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "f03e43a82fb06eb10c8a8c541d7fb764768a26ee2afa9592bc26366e965a13a0": [[0, 5701], [6003, 13099], [13778, 25497], [25621, 36023], [36101, 60145], [60860, 64644], "    const ordinarySpritesBlocked = spritesBlocked || Boolean(newPose);\n", [65005, 66131], "    const paintedFrameV240 = !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !captureViewV163\n", [66278, 69377], "    const swarmDrawn = !newPose && !drawnAtlas && !reactionDrawn && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !authoredCue && !captureViewV163\n", [69579, 69893], "    const rigDrawn=atlasDrawn||newPose||drawnAtlas||reactionDrawn||swarmDrawn||pose && drawXenoTrialsRigV154(context,rig,image,pose,{width,height,pivotX,bottom},drawX,ground,drawFacing);\n", [70099, 128438], [128570, 136426]]
+  },
+  "src/xeno-trials-scale-v110.js": {
+    "8785d36880dd22778f0f7f4ac463ce35b4fe2c049d0f0bd2f03e45b6ba1aaca9": [[0, 307], [399, 992], "export function getXenoTrialsVisualEnvelopeV119(fighter) {\n", [1057, 2409], [3049, 4492], "    const targetZoom = clamp(Math.min((viewport.width - 40) / (right - left), (camera.floor - 115) / highest), .08, 1.65);\n", [4964, 5755], "    camera.zoom = Math.min(camera.zoom, (camera.floor - 100) / highest,\n", [5831, 6670]]
+  },
+  "src/xeno-trials-signatures-v147.js": {
+    "6b9f54733f7d912e3505bca73948a641b4aa7fe187baf2da6528d1b16c8419c5": [[0, 650], [756, 6989], [7093, 7452], [7555, 10701]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "f292c4b3edd1345e2c1fbdf5abe5166f03c5479e375c498235bc8da8aa035a6a": [[0, 292], [371, 9519], [9607, 16407], "export const getXenoTrialsFighterSpecialLabelV147 = fighter => getXenoTrialsSignatureV147(fighter)?.label\n", [16559, 136761], [136825, 195255], [195499, 215966], [216083, 216218], "      const unlocked = state.unlocked.includes(f.id), art = getXenoTrialsArtV96(f.id, variant), cost = getXenoTrialsUnlockCostV96(f.id);\n", [216421, 217460], "        ${unlocked ? '<span class=\"xt-owned\">ACQUIS</span>' : `<button type=\"button\" class=\"xt-unlock\" data-xt-unlock=\"${f.id}\" ${locked || state.credits < cost ? 'disabled' : ''}><span class=\"xt-lock\" aria-hidden=\"true\"></span><span class=\"xt-sr-only\">Débloquer</span>${cost} <abbr title=\"Crédits de simulation\">CR</abbr></button>`}\n", [217872, 229043]]
+  },
+  "sw.js": {
+    "4f5bbe10062fed5a34f7587601c0ef95c27e960f51bc37d4f430d7ffa6f8ff35": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes-reference-variants-bioforge-v251';\n", [747, 777], [2539, 80609]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_REFERENCE_PRODUCTION_V252_SUCCESSORS_20261227
+// BEGIN POST-PASSE-12 RECOVERY XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228
+import { XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228, {
+  "package.json": {
+    "28d4923862a140435c767c73ceccb977343022782bfb3a3d6cb8b02f3619d0f3": [[0, 47668], "    \"qa:xeno:operation-camera:v252\": \"node scripts/qa-xeno-operation-camera-v252.mjs\"\n", [48537, 48646]]
+  },
+  "scripts/audit-xeno-reference-production-v252.mjs": {
+    "5969611a40f7cab93d75385adfd104bff3d08e7c131e65c8c202c39f49492af1": ["/** Current V252 evidence, separate from the byte-exact historical V251 receipts. */\n", [77, 6245], [6543, 7019], "    assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed V252 source: ' + path);\n", [7102, 7441], "    assert.equal(sha(readSource(path)), digest, 'Unreviewed V252 new input: ' + path);\n", [7523, 7744]]
+  },
+  "scripts/build-asset-filter.mjs": {
+    "fa916f9d20eaa377cf9d10a0458f3c330c6fef9c844ad6b4e95a183862b6d22a": [[113, 23858], [24065, 40291]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "3174e0734003f563dad37bfac79fdc1214f7df1b1d98e8b4fa78ecac4a936a43": [[0, 91], "import { getXenoReferenceAnimationPathsV252 } from '../src/xeno-reference-animation-v252.js';\n", [91, 2086], "export const XENO_TRIALS_BUILD_REVISION = 250;\n", [2133, 5259], "  const referenceMotionV252 = getXenoReferenceAnimationPathsV252().map(path => required(path.slice(1)));\n", [5259, 5352], "  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250, ...referenceMotionV252]);\n", [5517, 8237], "  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250, ...referenceMotionV252]\n", [8447, 13820]]
+  },
+  "scripts/qa-native-rig-catalog-v163.py": {
+    "9a9f4f2dda0926ecdec49bc14b76199aa908334b563c4698198daeb91217e2b9": [[0, 1766], "def read_terminal_admission(path):\n", [1830, 1950], " values=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TERMINAL_ADMISSION_JS' for t in n.targets)]\n if len(values)!=1:raise ValueError('Expected exactly one shared terminal admission literal')\n", [2159, 2194], " if not isinstance(value,str):raise ValueError('Terminal admission must be a JavaScript string literal')\n", [2293, 2307], "TERMINAL_ADMISSION_JS=read_terminal_admission(Path(__file__).with_name('qa-native-rig-catalog-v165.py'))\n", [2590, 6718], "   const D=await import('/src/xeno-trials-data-v96.js');\n   return C.XENO_TRIALS_RIG_DATA_V163.map(r=>{\n    const definition=D.getXenoTrialsFighterV96(r.fighterId),art=D.getXenoTrialsArtV96(r.fighterId);\n    const runtime=R.getXenoTrialsRuntimeArticulatedRig?.(definition,art)||R.getXenoTrialsRigV154(definition,art);\n    return{id:r.id,fighterId:r.fighterId,clips:Object.keys(r.poses),sourceSha256:r.sourceSha256,\n      runtimeRigId:runtime?.id,runtimeSourceSha256:runtime?.sourceSha256};\n   });\n", [6762, 9551], "   page.wait_for_function(\"r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)\",arg=rig,polling='raf')\n   frame=page.evaluate(\"()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})\")\n", [9825, 15230]]
+  },
+  "scripts/qa-native-rig-catalog-v165.py": {
+    "fad650b7add54dc9aa80dfb34abdd476864a0dcb84041323f374b1ff26bfc63e": [[0, 1379], "report={'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'schema':165,'comparisonStage':args.comparison_stage,'status':'running','releaseEvidenceEligible':not bool(args.ids) and bool(args.expect_build and args.expect_harness),'selectedIds':args.ids,'scope':'All admitted V165 source-pixel presentation fixtures and current native controller introductions; later articulated owners keep the same measured source plate. Ten explicitly selected native CPU outcomes use the public one-HP rule. No menu/unlock, complete walk, floor-capture or artistic1:1 certification.','limitations':['Before reads only local fixture identities and imports no V165 source module or new rig into the historical game. After observes the exact current articulated owner or historical V165 owner on the same measured source plate.','Native phase timing is observed, not forced to a pixel-identical clock. Fixture poses use their explicit fixed progress.','Native source pixels with small authored upper-body poses.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','Native introductions cover every selected new rig; only the ten listed representative identities run a native terminal duel. Render fixtures are not gameplay outcomes.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'nativeIntros':[],'terminalSelection':['runner','rhino','queen','xenoborg','mecha-2','albino-combat-synth','import-engineer-ceremonialsuit','import-engineer-wararmor','afe2-engineer-hybrid','import-game-afe2-harbinger'],'pageErrors':[],'requestFailures':[],'httpErrors':[]}\n", [5321, 5868], "  if(key!=='outroV155'||selected.length!==1||p.revision!==197||p.sequenceId!==`${fighterId}::${p.kind}::v197`){\n", [6026, 6134], "  const [{createXenoTrialsPilotOutroV197,getXenoTrialsPilotSequenceV197},{getXenoTrialsRigV154},{getXenoTrialsFighterV96,getXenoTrialsArtV96}]=await Promise.all([\n   import('/src/xeno-trials-pilot-sequences-v197.js'),import('/src/xeno-trials-rig-v154.js'),import('/src/xeno-trials-data-v96.js')]);\n  const fighter=state.fighters.find(f=>f.id===fighterId&&f.side===p.side),rig=getXenoTrialsRigV154(getXenoTrialsFighterV96(fighterId),getXenoTrialsArtV96(fighterId));\n  const canonicalOutro=createXenoTrialsPilotOutroV197(state,null,phase.reducedMotion===true);\n", [6884, 7719], "  const pose=exact?getXenoTrialsPilotSequenceV197(rig,state,fighter,null,phase,phase.reducedMotion===true):null;\n  const accepted=Boolean(exact&&pose?.rigId===p.rigId&&pose.sequenceIdV197===p.sequenceId);\n  checks.push({key,accepted,pending:Boolean(exact&&!pose&&phase.phase==='playing'&&Number.isFinite(phase.elapsedMs)&&phase.elapsedMs>=0&&phase.elapsedMs<phase.durationMs),reason:accepted?'exact served V197 admission and sampled native sequence':'V197 participant or current native pose not admitted',participant:p,sequenceId:pose?.sequenceIdV197||null,rigId:pose?.rigId||null});\n", [8411, 15958], "   const D=await import('/src/xeno-trials-data-v96.js');\n   return C.XENO_TRIALS_RIG_DATA_V165.map(r=>{\n    const definition=D.getXenoTrialsFighterV96(r.fighterId),art=D.getXenoTrialsArtV96(r.fighterId);\n    const runtime=R.getXenoTrialsRuntimeArticulatedRig?.(definition,art)||R.getXenoTrialsRigV154(definition,art);\n    return{id:r.id,fighterId:r.fighterId,clips:r.clips||Object.keys(r.poses),sourceSha256:r.sourceSha256,\n      runtimeRigId:runtime?.id,runtimeSourceSha256:runtime?.sourceSha256};\n   });\n", [16002, 19293], "    page.wait_for_function(\"r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)\",arg=rig,polling='raf')\n   else:page.wait_for_function(\"()=>{const s=rigRuntime.getState();return s.presentation.fighterSlot===0&&s.presentation.blocksSimulation&&s.tick===0&&!s.rigViewsV154.some(v=>v.side==='player')}\",polling='raf')\n   frame=page.evaluate(\"()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})\")\n", [19418, 19586], "   check(profile+': actual intro uses the expected rig admission',any(v['side']=='player' and v['rigId']==rig['runtimeRigId'] and v['sourceSha256']==rig['sourceSha256'] and v['drawn'] for v in frame['state']['rigViewsV154']) if args.comparison_stage=='after' else not any(v['side']=='player' for v in frame['state']['rigViewsV154']))\n", [19869, 20441], "   report['nativeIntros'].append({'fighterId':rig['fighterId'],'sourceSha256':rig['sourceSha256'],'tick':frozen['tick'],'nativePauseVerified':True,'comparisonStage':args.comparison_stage,'rigAdmitted':args.comparison_stage=='after','renderedRigId':rig.get('runtimeRigId')})\n", [20762, 26339]]
+  },
+  "scripts/qa-trials-continuity-v163.py": {
+    "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3": [[0, 31219], [31357, 31417], [31456, 34698], "    check(slug + ': both admitted identities enter a measured native spatial exit without moving the completed engine', len(views) == 2 and {v['fighterId'] for v in views} == {player_id, 'prowler'} and physical_match(frozen['match']) == physical and frozen['progress'] == settled)\n", [35876, 36969], "    # Fullscreen canvas uses object-fit:contain. Its CSS element may be much\n    # taller than the actual1000x560 image; project through that letterboxed\n    # content rectangle, not an assumed stretched element rectangle.\n", [37122, 38092], "        all(p['fullNativePlateClearsCanvas'] for p in projected) and style['objectFit'] == 'contain'\n", [38304, 49380]]
+  },
+  "scripts/qa-xeno-reference-escape-v252.mjs": {
+    "40de2f0b0194a7e9d6ac424a7022b039990719252c149fea113d1cbb6f95241a": [[0, 599], [828, 1142], "const out=process.argv[2]||'/workspace/tantalus-inventory/continuation-v252/qa/mission';\n", [1340, 1703], " limitations:['Automated Chromium journey with a real King escape victory and three native dive controls; the Queen complete victory is additionally exercised by native-engine input tests.','No physical controller or phone.']};\n", [1964, 2297], "async function completeEscape(page,entry){\n", [2367, 2450], " let s=await state(),held='',interacting=false,attack=0,lastAttack=0;\n", [2524, 2662], " const deadline=Date.now()+180000;\n", [2731, 3446], "   if(!own.attack&&own.stun<=0&&own.stamina>16&&gap<145&&Date.now()-lastAttack>180){\n", [3527, 3602], "    await page.keyboard.press(key==='KeyL'&&own.specialCooldown>0?'KeyJ':key,{delay:30});lastAttack=Date.now();\n", [3710, 3724], "   const objective=entry.objectives[m.operationV188.completed.findIndex(done=>!done)];\n   held=await heldDirection(page,held,objective&&Math.abs(body.center-objective.x)>45?(objective.x>body.center?'ArrowRight':'ArrowLeft'):'');\n   if(!interacting){await page.keyboard.down('KeyE');interacting=true;}\n", [4279, 4283], "  await page.waitForTimeout(35);\n", [4316, 4404], " s=await state();check('king: native keyboard combat and physical terminals complete the escape',s.match?.result?.winner==='player'&&s.match.result.reason==='operation-complete',s.match?.result);\n", [4753, 4857], " s=await state();check('king: native settlement records the mission and its one reward',s.progress.modesV119.operationsCleared.includes(entry.id)\n", [5008, 5150], " await page.screenshot({path:join(out,'king-completed.png')});\n", [5218, 5453], " s=await state();check('king: a real reload preserves the paid result without paying twice',s.progress.credits===credits&&s.progress.ledger.length===1&&s.progress.pending===null);\n", [5733, 5740], " for(const finale of ['king','queen']){\n", [5881, 6925], [7140, 7284], "  await page.locator(`[data-xt-activity=\"xto252-bioforge-escape-${finale}\"]`).click();\n", [7350, 8429], [8501, 8661], "   &&s.match.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.match.fighters.slice(1).every(f=>f.id.includes('robot-xeno-')),s.match.fighters.map(f=>({id:f.id,x:f.x,hp:f.hp})));\n", [8911, 9036], "  check(`${finale}: locked terminal explains its combat prerequisite`,(await page.locator('[data-xt=\"operation-instruction\"]').innerText()).includes('NEUTRALISEZ LES CONTACTS'));\n", [9256, 10332], "   &&s.progress.pending.checkpointV186.snapshot.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.progress.unlocked.length===3);\n", [10451, 10601], "  s=await state();check(`${finale}: native resume restores the same authored operation`,s.match.operationV188.operationId===`xto252-bioforge-escape-${finale}`&&s.match.tick>=checkpoint.tick);\n", [10767, 10842], "  if(finale==='king')await completeEscape(page,operations.find(entry=>entry.id.endsWith('-king')));\n", [10916, 10944], " for(const variant of variants.filter(entry=>entry.locomotion==='flying')){\n", [11157, 13085], "   if(gap<85)break;\n", [13259, 13853], [13981, 14273], "  await page.keyboard.press('KeyP');await page.waitForFunction(()=>globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.paused);\n  const paused=await state();await page.waitForTimeout(180);s=await state();check(`${variant.id}: pause freezes a real dive`,paused.match.fighters[0].attack?.kind==='air-dive-v252'\n", [14442, 15468]]
+  },
+  "scripts/qa-xeno-trials-capture-v163.py": {
+    "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf": [[0, 5783], [5921, 5981], [6020, 82630]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "182d19dee140b469914573c689910bb3429d1ef91d0ad5ef1854cf7731ac24b8": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes');\n", [20818, 49191]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "049fff5c7f39d97c3a380a2452fc962463f9cc83fb652302b417335ab5f3446b": [[132, 122478], [122618, 150007], [150058, 150311]]
+  },
+  "scripts/verify-xeno-reference-animation-runtime-v252.mjs": {
+    "034ce02d8e9fb956c195cde70cdbad062205c2ccb3adced518e7a4f3baff926a": [[0, 71], "import { readFileSync } from 'node:fs';\nimport { createXenoTrialsRuntimeV96 } from '../src/xeno-trials-runtime-v96.js';\nimport { createXenoTrialsMatchV96 } from '../src/xeno-trials-engine-v96.js';\n", [165, 595], "\n// Host fixtures only: real image headers, event/focus emitters, Canvas paint\n// spy and controlled RAF. Native resources, spawn, input and clocks are intact.\nfunction emitter(extra={}) {\n  const handlers=new Map();\n  return Object.assign({addEventListener(type,fn){if(!handlers.has(type))handlers.set(type,new Set());handlers.get(type).add(fn);},\n    removeEventListener(type,fn){handlers.get(type)?.delete(fn);},emit(type,fields={}){\n      const event={type,isTrusted:true,preventDefault(){},stopPropagation(){},...fields};\n      for(const fn of handlers.get(type)||[])fn(event);\n    }},extra);\n}\nfunction decoded(path) {\n  const bytes=readFileSync(new URL('..'+path,import.meta.url));let naturalWidth,naturalHeight;\n  if(bytes.subarray(1,4).toString()==='PNG'){naturalWidth=bytes.readUInt32BE(16);naturalHeight=bytes.readUInt32BE(20);}\n  else if(bytes.toString('ascii',12,16)==='VP8X'){naturalWidth=bytes.readUIntLE(24,3)+1;naturalHeight=bytes.readUIntLE(27,3)+1;}\n  else if(bytes.toString('ascii',12,16)==='VP8L'){\n    const bits=bytes.readUInt32LE(21);naturalWidth=(bits&0x3fff)+1;naturalHeight=((bits>>>14)&0x3fff)+1;\n  }else if(bytes.toString('ascii',12,16)==='VP8 '){naturalWidth=bytes.readUInt16LE(26)&0x3fff;naturalHeight=bytes.readUInt16LE(28)&0x3fff;}\n  else throw new Error('Unsupported fixture texture: '+path);\n  return{src:path,naturalWidth,naturalHeight,complete:true};\n}\nfunction host(playerId,{failAtlas=false,reducedMotion=false}={}) {\n  const window=emitter(),document=emitter({hidden:false,hasFocus:()=>true,documentElement:{classList:{contains:()=>false}}});\n  const queue=new Map(),draws=[],loaded=new Set(),stack=[];let serial=0,time=0;\n  const context=new Proxy({globalAlpha:1,measureText:text=>({width:String(text).length*7}),\n    createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}}),\n    save(){stack.push(this.globalAlpha);},restore(){assert.ok(stack.length);this.globalAlpha=stack.pop();},\n    drawImage(image,...args){draws.push({path:image.src,args});}\n  },{get:(target,key)=>target[key]??(()=>{})});\n  const canvas=emitter({tagName:'CANVAS',width:1000,height:560,ownerDocument:document,getContext:()=>context,\n    getBoundingClientRect:()=>({left:0,top:0,width:1000,height:560}),closest:()=>null,setAttribute(){},focus(){document.activeElement=this;}});\n  document.activeElement=canvas;const controlsRoot=emitter({contains:target=>target===canvas});\n  const requestAnimationFrame=callback=>{queue.set(++serial,callback);return serial;},cancelAnimationFrame=id=>queue.delete(id);\n  Object.assign(window,{requestAnimationFrame,cancelAnimationFrame,navigator:{getGamepads:()=>[]}});\n  const runtime=createXenoTrialsRuntimeV96({canvas,window,document,controlsRoot,audioEnabled:false,reducedMotion,recordReplayV232:false,\n    config:{playerId,opponentId:'runner',seed:252,introSeconds:0,stageId:'containment-deck',roundSeconds:180,roundsToWin:1,\n      exhibitionV232:{mode:'duel',controls:'local',assists:false}},getGamepads:()=>[],requestAnimationFrame,cancelAnimationFrame,\n    loadImage:async path=>{loaded.add(path);if(failAtlas&&path.includes('/reference-motion-v252/'))throw new Error('Declared atlas failure');return decoded(path);}});\n  const state=()=>runtime.getState(),frames=(count=1)=>{for(let i=0;i<count;i++){\n    draws.length=0;time+=1000/120;const pending=[...queue.values()];queue.clear();pending.forEach(callback=>callback(time));assert.equal(stack.length,0);\n  }};\n  const key=(code,down=true)=>window.emit(down?'keydown':'keyup',{code,target:canvas});\n  return{runtime,loaded,draws,state,frames,key,async start(){\n    assert.equal(await runtime.start(),true);await new Promise(resolve=>setImmediate(resolve));runtime.skipSequence();\n    let budget=1800;while(state().presentation.blocksSimulation&&budget-->0)frames();assert.ok(budget>0);frames(3);\n  }};\n}\nconst receipt=host=>host.state().rigViewsV154.find(view=>view.side==='player')?.referenceMotionV252;\nconst trialId=row=>'reference-v'+row.profileId.split('-')[1].slice(1)+'-'+row.slug;\nconst nativeState=host=>{\n  const state=host.state(),initial=createXenoTrialsMatchV96(state.config);\n  return Object.fromEntries(Object.keys(initial).map(key=>[key,state[key]]));\n};\n", [595, 4151], "test('all three native dive clocks select the exact anticipation, dive and recovery cells',async()=>{\n", [4258, 4327], "    const h=host(trialId(row));await h.start();\n", [4394, 5151]]
+  },
+  "scripts/verify-xeno-trials-animation-audio-i18n-v189.mjs": {
+    "ff4f4e5af55fe99b39050dba04921e024e6412485a08890fb6ab8b319857f4d1": [[0, 3701], "test('all 202 current fighter dossiers translate their visible motion label without modifying source identity or admission',()=>{\n", [3831, 4009], " assert.equal(rows.length,202);\n", [4041, 5755]]
+  },
+  "scripts/verify-xeno-trials-animation-coverage-v189.mjs": {
+    "3e0b19ebff808269f8e74d75f49f8fa805f68c1184dbd4f80ff274c85ba87c2d": [[0, 1017], "test('the coverage view resolves all 202 selectable identities once without changing the admitted roster or media',()=>{\n const before=JSON.stringify(FIGHTERS),rows=list();assert.equal(rows.length,202);assert.equal(new Set(rows.map(row=>row.id)).size,202);\n", [1274, 11881]]
+  },
+  "scripts/verify-xeno-trials-animation-coverage-v191.mjs": {
+    "9bb935f8e391023d5d45ed9daf1506dbd4b56059ce9ffbbf80614bb12f1ae620": [[0, 4244], "test('all 202 selectable identities retain the ten action capabilities alongside the V191 sources', () => {\n  assert.equal(list().length, 202); assert.deepEqual(list().map(entry => entry.id), fighters.map(fighter => fighter.id));\n  assert.equal(new Set(list().map(entry => entry.profileId)).size, 202);\n", [4547, 8880]]
+  },
+  "scripts/verify-xeno-trials-animation-ui-v189.mjs": {
+    "00915d35f169e91f08410c21e01cd6c8068b6786e1991da4ebe9e03b685b8146": [[0, 3990], "test('all 202 admitted specimens remain reachable in category batches of at most forty after returning to the complete catalog', () => {\n", [4127, 4813], "  assert.equal(new Set(seen).size, 202);\n", [4854, 7525]]
+  },
+  "scripts/verify-xeno-trials-artifact-v207.mjs": {
+    "ffe5bdd65b99af153f13a64ce1e51833c93618ebc0ea8acb5a0a55b698b212b8": [[0, 997], [1236, 5076], "  for (const atlas of XENO_REFERENCE_ANIMATIONS_V252) {\n    assert.ok(offlinePaths.has(atlas.path), `Missing offline reference motion atlas: ${atlas.path}`);\n", [5632, 8251]]
+  },
+  "scripts/verify-xeno-trials-finishers-v211.mjs": {
+    "5cac060e05131d848d27b5f4feec9765ad576a27d5280d9ff4e52f09cec4c1db": [[0, 4769], "test('an ordinary eligible terminal KO admits the neutralizing control for every historic identity', () => {\n", [4875, 4972], "  for (const { id } of XENO_TRIALS_FIGHTERS_V96) {\n", [5034, 5232], [5404, 7648]]
+  },
+  "scripts/verify-xeno-trials-model-training-v240.mjs": {
+    "d451fdc65a88d8775640aba174b30745fd2edfd837c992b7116fe681716ad241": [[0, 4085], "test('202-model projection chooses exact admitted signatures and distinguishes catalogue from completed courses', () => {\n", [4207, 4254], "  assert.equal(first.length, 202); assert.deepEqual(first, second);\n", [4322, 5002], "    assert.ok(row.exercises.some(entry => entry.observerId === 'parry-punish'));\n", [5262, 5505], "  assert.equal(signatureIds.size, 202);\n", [5545, 19310]]
+  },
+  "scripts/verify-xeno-trials-painted-atlas-v248.mjs": {
+    "e1d2183eeec5c0e98592331d24fa9d74051b1c7467b1eb2712a9b5980f220f87": [[0, 17897], "test('all202 model stats and204 variant geometry contracts stay unchanged while the independent AI graph may evolve',()=>{\n", [17989, 18123], " const contracts=XENO_TRIALS_FIGHTERS_V96.map(f=>({definition:Object.fromEntries(fields.map(k=>[k,getXenoTrialsFighterV96(f.id)[k]])),variants:[null,...f.variants].map(variant=>({variant,geometry:getXenoTrialsGeometryV105(f.id,variant),metrics:getXenoTrialsRenderMetricsV110(f.id,variant)}))}));\n", [18648, 18875]]
+  },
+  "scripts/verify-xeno-trials-painted-atlas-v249.mjs": {
+    "c9f8955611009ebc099fb3429fa66f975e0c695f58af8ae0395f2bf6e54cebcb": [[0, 18713], "test('all202 model stats and204 variant geometry contracts stay unchanged while the independent AI graph may evolve',()=>{\n", [18805, 18939], " const contracts=XENO_TRIALS_FIGHTERS_V96.map(f=>({definition:Object.fromEntries(fields.map(k=>[k,getXenoTrialsFighterV96(f.id)[k]])),variants:[null,...f.variants].map(variant=>({variant,geometry:getXenoTrialsGeometryV105(f.id,variant),metrics:getXenoTrialsRenderMetricsV110(f.id,variant)}))}));\n", [19464, 19691]]
+  },
+  "scripts/verify-xeno-trials-painted-atlas-v250.mjs": {
+    "f035fc7854ea0ae34f34ad917e87002b8a88b88be9267896e86f2a0f180a1f94": [[0, 17636], "test('all202 model stats and204 variant geometry contracts stay unchanged while the independent AI graph may evolve',()=>{\n", [17728, 17862], " const contracts=XENO_TRIALS_FIGHTERS_V96.map(f=>({definition:Object.fromEntries(fields.map(k=>[k,getXenoTrialsFighterV96(f.id)[k]])),variants:[null,...f.variants].map(variant=>({variant,geometry:getXenoTrialsGeometryV105(f.id,variant),metrics:getXenoTrialsRenderMetricsV110(f.id,variant)}))}));\n", [18387, 18614]]
+  },
+  "scripts/verify-xeno-trials-pilot-sequences-v197.mjs": {
+    "b5bb7ecff86273ccb3a9ad3d8e25f0e1c14e8ccf2c4b6808304d88fbb69f51a6": [[0, 13013], [13954, 16347]]
+  },
+  "scripts/verify-xeno-trials-roster-ui-v227.mjs": {
+    "6279cb3d7f571544dbef6a175de6a2dd58314f3fb97ca196286a5e325858820e": [[0, 1906], "test('classification partitions the 202 live IDs and the family filter uses the same single category', () => {\n", [2017, 2216], "  assert.equal(new Set(all).size, 202);\n", [2256, 8253]]
+  },
+  "scripts/verify-xeno-trials-spatial-outro-v224.mjs": {
+    "bf423685867d0c877e99caece33eb3419e1dc0578cc5389fb9d39be5756035b4": [[0, 8120], [9760, 16758]]
+  },
+  "specs/013-bioforge/tasks.md": {
+    "fe49de613a6bacff6079a8f416576dd558cbfb6459669958c3b877af4628b85b": [[0, 5286]]
+  },
+  "src/app.js": {
+    "48d2f9a771dabd2adb4fb256a88c1286a8832905accd5b8a6d57b455244244c0": [[0, 37195], [37295, 458436]]
+  },
+  "src/bioforge-lab-runtime-v188.js": {
+    "5a5458484b3e89a5894a33f740026d4a26480b3e20087a36cd550d8aeabf83c7": [[0, 1938], [2072, 2447], [3885, 4228], [4304, 27632], [28034, 28596], "          title: `BIOFORGE · ${PHASE_LABELS_V188[snapshot.phase] || String(snapshot.phase).toUpperCase()}${zone ? ` · ${zone.label}` : ''}`,\n          summary: `${profileLabel} · ${snapshot.printed}/${snapshot.quantity} IMPRIMÉS · ${snapshot.kills} NEUTRALISÉS`,\n          instruction: prompt || this.getBioforgeLabInstructionV188(snapshot), caption: this.bioforgeLabCaptionV188,\n", [29154, 30626], "      const instruction = this.getBioforgeLabInstructionV188(snapshot);\n", [30770, 30795], "        ctx.fillStyle = snapshot.phase === 'combat' ? '#df8f7d' : '#d8bd79';\n        ctx.fillText(instruction, x + 16, y + 64);\n", [31061, 31171]]
+  },
+  "src/bioforge-runtime-v80.js": {
+    "c1673da09ccf9f94d783280ad948f6f5e2836d93eb2bee7c4417911e01b1bc4e": [[0, 59], [140, 55828], "        if (getEnemyUserCasteV87(enemy.profileId)) updateUserCasteActorV87(this, enemy, delta);\n        else super.updateEnemy(enemy, delta);\n", [56331, 58527], [58724, 61036], [61115, 64246], [64304, 77309], "        if (!enemy.alive) continue;\n", [77525, 77545], [77620, 77949], [78023, 85689]]
+  },
+  "src/catalog-ui-v62.js": {
+    "78e699f19758eb380fb0c04c605d14a046d2384192140384e1dd66d6dcf453de": [[0, 2403], "  return walk && attack ? { ...walk, label: `Marche : 4 poses adaptées · ${attack.label}` } : walk || getXenoReferenceAnimationV252(art);\n", [2658, 84436]]
+  },
+  "src/enemy-reference-variants-v251.js": {
+    "5fd5aaff03ae94c573ff298cc5937990a7819968e764914e3852479a9636604f": [[0, 13138], "    animationRevision: 252, animationFrames: 4,\n", [13225, 13868], "    referenceNote: `Reconstruction générée d’après les références visibles. ${tuning.reconstruction || ''}${tuning.sourceCredit ? ` Crédit : ${tuning.sourceCredit}.` : ''} Source fixe conservée ; quatre poses adaptées pour le déplacement en jeu, avec repli sur la source si l’atlas est indisponible. Collisions et statistiques de simulation. ${flying ? 'Déplacement aérien dans un volume borné ; quatre poses alaires.' : 'Déplacement terrestre de contact.'} Animation complète et fidélité 1:1 non certifiées. Empreinte du dérivé généré ; aucun octet d’original joint revendiqué. Rencontres automatiques de campagne désactivées.`\n", [14383, 15442]]
+  },
+  "src/enemy-user-pose-runtime-v87.js": {
+    "7d37e35ed9d5b7b13598fff4ed771d04044170bda816c572361491359ff51069": [[0, 703], "  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252, getXenoReferenceAnimationEnvelopeV252 } from './xeno-reference-animation-v252.js';\n", [1068, 3962], "export function getUserPoseVisibleBoundsV95(enemy, facing = enemy?.facing) {\n", [4092, 5210], "  const x = Math.min(source.x,motion.left), y = Math.min(source.y,motion.top);\n  return {x,y,w:Math.max(source.x + source.w,motion.right) - x,h:Math.max(source.y + source.h,motion.bottom) - y};\n", [5706, 6162], "      const visible = getUserPoseVisibleBoundsV95({ ...enemy, x: 0, y: 0 }, facing);\n", [6273, 6944], [7461, 7817], [7850, 8778], [8854, 9086], "  if (!isUserPoseInsideHabitatV95(enemy, volume)) return false;\n", [9275, 9581], "      if (isUserPoseInsideHabitatV95(next, volume) && !blocks.some(block => overlapV95(next, block))) enemy[axis] = next[axis];\n", [9773, 9783], [9816, 9831], [11174, 12090], "  if (!definition || !enemy.alive || !isUserCasteImageReadyV87(image, definition)) return false;\n", [13623, 13884], [14285, 14842], "    if (drawXenoReferenceFrameV252(ctx,definition,options.imageStore,frame,{ x:enemy.x + enemy.w / 2,\n", [14922, 16564], "  ctx.translate(enemy.x + enemy.w / 2, enemy.y + enemy.h * (definition.groundContact === false ? .5 : 1));\n", [16651, 19511], [19742, 21269], "    const dx = Math.abs(distance) > stop ? enemy.facing * Math.min(enemy.speed * dt, Math.abs(distance) - stop) : 0;\n    moveUserPoseWithinHabitatV95(engine, enemy, volume, dx, clampV95(desiredY - enemy.y, -enemy.speed * .7 * dt, enemy.speed * .7 * dt));\n", [21706, 21808], "  } else if (Math.abs(distance) > stop) {\n", [22154, 22185], "    enemy.x += enemy.facing * enemy.speed * dt;\n", [22347, 23109], [23507, 23664], [23732, 23809]]
+  },
+  "src/group-glossary-v188.js": {
+    "bcddc7695a0457540c0ab9e8cb841806ee61f53f08e5b1d6ea69999c89d1bed8": [[0, 8016], [8349, 9878], "    'user-provided-reference-openai-integrated': entry('Référence fournie, illustration générée', 'Supplied reference, generated illustration')\n", [10015, 13070], "    'sha256-dimensions-alpha-verified': entry('Fichier, dimensions et transparence vérifiés ; fidélité canonique non certifiée', 'File, dimensions and transparency verified; canonical fidelity not certified')\n", [13202, 21750]]
+  },
+  "src/xeno-reference-animation-v252.js": {
+    "b00e4cd8b4b31f57d04f637a4936d7eeadac479293288f3744d93f94b0f82624": [[0, 8550], "  const animation = getXenoReferenceAnimationV252(definition);\n", [8773, 12228]]
+  },
+  "src/xeno-trials-advanced-training-v235.js": {
+    "e3594687ab1ab34ad1f564c87e45eb957a2d13357ea1f0f608637022397c9e47": [[0, 3333], [3515, 6879], "function matches(entry, match) {\n", [6935, 7546], "  return Boolean(player && other && player.id === other.id && player.variant === other.variant\n    && capability(entry.id, getXenoTrialsFighterV96(player.id), getXenoTrialsFighterV96(other.id)) === null);\n", [7867, 16505]]
+  },
+  "src/xeno-trials-animation-coverage-v199.js": {
+    "e0dd00becfc2edfa10d29b135d4b01df04b31f6d8053c40fde9faf68c54f266f": [[0, 524], [688, 1844], "  if (!atlases.length && !rig && !defense && !paintedActions.length) return base;\n", [2005, 4685], [5512, 5812], "  const revision = Math.max(199, rig?.presentationRevision ?? 0, defense?.defenseRevision ?? 0,\n", [5926, 6383]]
+  },
+  "src/xeno-trials-audio-v189.js": {
+    "32627b715eba949a7e659aa26a70378d07d0943f06b8af7e255ac8e9b8e39451": ["/** Original procedural MIRE cues, never extracted film/game recordings.\n", [179, 833], [886, 2605], "      : ['signature-2', 'signature-3'].includes(event.kind) ? 'special' : event.kind === 'super-riposte' ? 'super' : null;\n", [2744, 3846], "export function createXenoTrialsAudioV189({ audioDirector = null, audioContext = null,\n", [3949, 4680], [4798, 6804], "  function tone(parameters, hum = false) {\n", [6862, 7214], "      source = context.createOscillator(); gain = context.createGain();\n      source.type = type; source.frequency.setValueAtTime(frequency, now);\n      if (!hum && glide) source.frequency.exponentialRampToValueAtTime(Math.max(24, frequency + glide), now + duration);\n      gain.gain.setValueAtTime(hum ? volume : .0001, now);\n      if (!hum) {\n        gain.gain.linearRampToValueAtTime(volume, now + Math.min(.008, duration / 4));\n        gain.gain.exponentialRampToValueAtTime(.0001, now + duration);\n", [7899, 9151], [9191, 9795], "    if (audible()) return true;\n", [9889, 11523], [11602, 12819], [12881, 13383], [13665, 13687], "    for (const [cue] of [...grouped].sort((a, b) => recipes[b[0]].priority - recipes[a[0]].priority)) {\n", [13797, 14130], "      let heard = false;\n      for (const parameters of recipe.tones) heard = tone(parameters) || heard;\n", [14548, 15214], "    return { ...diag, diag: { ...diag }, status: stopped ? 'stopped' : status, contextState: context?.state || 'uncreated',\n", [15365, 16147], [16189, 16306]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "3f94afb7fa9e959121618570fcd6c039860f3c6445f0a68696fb7425d4aad2c7": [[0, 2460], [2601, 29974], "  return result;\n", [30140, 32693], "function fighterStep(match, fighter, enemy, controls, dt) {\n", [32767, 40391], "      fighter.x += axis * definition.speed * (moveset?.low ? .55 : 1) * dt;\n      if (!flying && jumpPressed && !groundTraversal && fighter.y === 0 && !moveset?.low) { fighter.vy = definition.jump; fighter.y = .001; }\n", [40687, 67918], "    }\n", [67961, 68182], "    fighterStep(match, enemy, player, controls, dt);\n", [68308, 94268], [94319, 96496]]
+  },
+  "src/xeno-trials-exhibition-ui-v232.js": {
+    "424775ff2fb48042aaccb2417fe97ac126c0647a6cf7184b91291afecd28bc57": [[0, 11858], "      return `<li data-xt-replay-id=\"${escapeHtml(record.id)}\"><div><strong>${escapeHtml(label(config.playerId, config.playerVariant))} / ${escapeHtml(label(config.coopV234?.partnerId || config.opponentId, config.coopV234?.partnerVariant ?? config.opponentVariant))}</strong><p>${format} · ${escapeHtml(stage?.label || 'Environnement non identifié')} · ${duration} · ${record.complete === true ? 'Combat terminé' : 'Observation interrompue'}</p></div><div class=\"xt-actions\"><button type=\"button\" class=\"button\" data-xt-replay-play=\"${escapeHtml(record.id)}\">REVOIR</button><button type=\"button\" class=\"button danger-outline\" data-xt-replay-delete=\"${escapeHtml(record.id)}\">EFFACER</button></div></li>`;\n", [12650, 12906]]
+  },
+  "src/xeno-trials-gamepad-v186.js": {
+    "926fd32a8642bf024441c508771ef7b2f51e40c1bdabc8fb05ed59cb1085d007": [[0, 2759], [2930, 2979], "    if (disconnected) { owner = null; reset(); }\n", [3045, 3581], "    if (preference && identity !== String(pad.id || '')) { identity = String(pad.id || ''); reset(); }\n", [3670, 5924]]
+  },
+  "src/xeno-trials-horde-checkpoint-v186.js": {
+    "ab959b88a053cb4027be5799a39a2170f0fbf5493bba9ff0d41a18599bb4baac": [[0, 288], [372, 20241], "      || !number(fighter.stun, 0, 5)\n", [20321, 27385]]
+  },
+  "src/xeno-trials-horde-v180.js": {
+    "b9a5f7343ec97a8448d01612da38b2d5e0f19a77adaa0ce3ea61349923d58afb": [[0, 472], [563, 4178], "  return getXenoTrialsReferenceEscapeProtocolV252(id) || getXenoTrialsHordeMinigameV213(id)\n", [4310, 8278]]
+  },
+  "src/xeno-trials-model-training-ui-v240.js": {
+    "e497aed4bbfb7ec85bcd8bfb5199cd511cd22dc39962e0f45270febcf7d4fd64": [[0, 2601], "    ${course ? `<p>Signature propre au modèle : ${escape(course.exercises.find(exercise => exercise.id === 'model-signature').title)}. ${answer.selection.modelDummy === 'local' ? 'Le second opérateur contrôle le miroir et prépare la lourde de défense.' : 'Le miroir reste une cible de contact puis approche et prépare sa lourde pendant l’exercice de défense.'}</p>` : ''}\n", [3194, 4735]]
+  },
+  "src/xeno-trials-model-training-v240.js": {
+    "d6053c71cc82229d7a0ad8cfe547187b423c2b6a5b6d9483a4bfab8006c6b8cc": [[0, 343], [449, 789], "  createXenoTrialsAdvancedTrainingObserverV235 } from './xeno-trials-advanced-training-v235.js';\n", [918, 2503], "/** A capability projection, not 202 authored or completed courses. The chosen\n", [2577, 3006], [3060, 3916], "  const neutral = { id: 'neutral-return', title: 'Récupérer les appuis',\n", [4019, 4116], "  const exercises = sacrificial ? [contact, defense, signatureExercise] : [contact, signatureExercise, defense, neutral];\n", [4445, 4735], "    briefing: `Le miroir conserve les capacités et les ressources ordinaires de ${definition.label}. Approchez par vos déplacements, pratiquez sa propre signature et répondez à une lourde réelle.${sacrificial\n", [5100, 8957], "  if (!getXenoTrialsAdvancedTrainingSelectionV235('parry-punish', state, selection).available)\n", [9107, 10477], "  // Reuse V235's strict ordinary exhibition admission, including HP, resources,\n  // mirror, forbidden practice/operation fields and genuine parry capability.\n  if (!curriculum || !player || !other || player.variant !== other.variant\n    || !createXenoTrialsAdvancedTrainingObserverV235('parry-punish', match, { coach: false })) return null;\n", [10875, 14383], "      const neutral = released(input) && !player.attack && !player.guard && player.stun <= 0 && player.y === 0\n", [14547, 15957], "        fail(exercise.id === 'light-contact' ? 'Légère sans contact : rapprochez le modèle puis recommencez.'\n", [16175, 17442], [17571, 19134]]
+  },
+  "src/xeno-trials-offline-v223.js": {
+    "ff518da48d044adb68180948aa6ece43f1bfb53827276a286c9226798257b14c": [[0, 528], [789, 2269], [2397, 5818]]
+  },
+  "src/xeno-trials-operation-presentation-v188.js": {
+    "4da3912665e3721a0f22148f60da632462be35cdc02110decaa358099e887ca5": [[0, 2674], [3030, 12914], "    const height = entity.kind === 'terminal' || entity.kind === 'beacon' ? 62 : 32;\n", [13081, 13246], "    if (entity.kind === 'cargo' || entity.kind === 'supply') {\n", [14018, 17112]]
+  },
+  "src/xeno-trials-operations-v188.js": {
+    "28023f1f5479147b5abd6c2500f4f5781bbec0f0a32ddb059ea100fa93fae9df": [[0, 289], [411, 13221], "export const XENO_TRIALS_OPERATION_BOARD_V213=Object.freeze([...XENO_TRIALS_REFERENCE_ESCAPE_OPERATIONS_V252,XENO_TRIALS_RELAY_OPERATION_V218,XENO_TRIALS_BEACON_OPERATION_V219,XENO_TRIALS_RELIEF_OPERATION_V220,XENO_TRIALS_BYPASS_OPERATION_V221,\n", [13468, 13582], " XENO_TRIALS_ARCHIVE_OPERATION_V225,XENO_TRIALS_DEFLECTOR_OPERATION_V226,XENO_TRIALS_CARGO_OPERATION_V213,...XENO_TRIALS_OPERATION_BOARD_V212]);\nexport const getXenoTrialsOperationV188=id=>getXenoTrialsReferenceEscapeOperationV252(id)|| (id===XENO_TRIALS_DEFLECTOR_OPERATION_V226.id ? XENO_TRIALS_DEFLECTOR_OPERATION_V226\n", [13978, 20688], " const state=match?.operationV188,entry=XENO_TRIALS_GANTRY_OPERATION_V222;\n if(state?.operationId!==entry.id)return null;\n", [20817, 48117], [48169, 51033]]
+  },
+  "src/xeno-trials-reference-escape-v252.js": {
+    "0783ef36f5e8cc48f68c03a62f7a4ffd1799d0dec1b48eb39175bbdc23df12a1": [[90, 4284], "  return activity?.branch === 'operations' && Boolean(getXenoTrialsReferenceEscapeOperationV252(activity.id))\n", [4442, 4700]]
+  },
+  "src/xeno-trials-replay-v232.js": {
+    "ef88be7347ce4fb637e05080eeac7c88c4f59a19ae129c3338a2060952c8cf50": [[0, 1496], "export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7';\n", [2056, 10511], "      || value.sourceHash !== XENO_TRIALS_REPLAY_SOURCE_HASH_V232\n", [10558, 29474], "        && HEX.test(row.sourceHash) && row.sourceHash !== XENO_TRIALS_REPLAY_SOURCE_HASH_V232) {\n", [29552, 31721], "    const replays = [replay, ...archive.replays.filter(entry => entry.id !== replay.id)].slice(0, LIMITS.stored);\n", [32144, 33018], [35395, 35397]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "89a5892b040a08f8a2d0787379a354bdc3ffb3f62ec1708c24e9c7d8375a10ea": [[0, 2235], "import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';\n", [2459, 2721], "import { createXenoTrialsReplayRecorderV232, createXenoTrialsReplayPlayerV232 } from './xeno-trials-replay-v232.js';\n", [2845, 5898], [6260, 6374], "  sampleXenoReferenceFrameV252, drawXenoReferenceFrameV252 } from './xeno-reference-animation-v252.js';\n", [6513, 17935], "  const replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;\n", [18051, 23863], [23925, 26645], [27107, 29736], "  const reduceMotion = () => options.reducedMotion === true || host?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true\n", [30076, 32545], [32683, 33387], "    gamepadV186: gamepadView ? { connected: gamepadView.connected, index: gamepadView.index, needsNeutral: gamepadView.needsNeutral } : null,\n", [33593, 33710], [33757, 37517], [37598, 37977], "  const pointerOwners = new Map();\n", [38040, 38479], [38571, 39281], "  let lastPlayerParryCue = '';\n", [39336, 41837], "    const captures = [...pointerOwners]; pointerOwners.clear();\n", [41925, 44570], "    return match.result ? bodies.map(ghost => ({ ...ghost, cue: { ...ghost.cue, progress: 1 } })) : bodies;\n", [44718, 44722], "  function pollGamepad() {\n", [45679, 45915], [46042, 46422], [46567, 47374], [47840, 48012], "    if (assetFailure) return 'Combat suspendu : visuel dédié indisponible. Rechargez pour réessayer.';\n", [48012, 51540], "    if (stopped || !force && groundBreakState === lastGroundBreakState && groundRecoveryHint === lastGroundRecoveryHint\n", [52012, 52136], [52171, 57418], [57531, 58838], "      if (fighter.hitFlash > 0) context.globalAlpha *= .65;\n", [58916, 67212], "    if(fighter.hitFlash>0) context.globalAlpha*=.65;\n", [67283, 68525], "    const referenceDrawV252 = !spritesBlocked && !newPose && referenceFrameV252\n      && drawXenoReferenceFrameV252(context,art,images,referenceFrameV252,{ x:drawX,y:ground,height,\n        anchor:'opaque-bottom',facing:fighter.attack?.facing ?? drawFacing });\n", [69210, 76890], "      if (fighter.hitFlash > 0) context.globalAlpha = .65;\n", [76967, 84596], [84698, 85336], "    if(!exitV157)cameraView = camera.update([...match.fighters.filter(f => !f.eliminatedV234), ...getXenoTrialsAssistActorsV232(match), ...(reserveV238 ? [reserveV238] : [])], frameDelta); frameDelta = 0;\n", [85713, 102248], "    if (!loaded || assetFailure || (isPaused() ? options.htmlHud !== true : match.phase !== 'active' && !outroPlaying())) {\n", [103204, 107372], "    if (stopped || !isPaused() || !loaded || assetFailure || !windowAvailable()\n", [107436, 107588], [107699, 115413], "      pointerOwners.delete(event.pointerId);\n", [115498, 115861], [116061, 116172], "      const target = event.target, control = target?.closest?.('[data-xeno-action]');\n", [116305, 117672], "        const bounds = canvas.getBoundingClientRect();\n        if (!bounds.width || !bounds.height) return;\n        const column = clamp(Math.floor(4 * (event.clientX - bounds.left) / bounds.width), 0, 3);\n        const row = clamp(Math.floor(4 * (event.clientY - bounds.top) / bounds.height), 0, 3);\n        const action = getXenoTrialsTouchZonesV233(match.config, XENO_TRIALS_TOUCH_ZONES_V217)[row * 4 + column];\n", [118177, 118543], "        if (event.pointerType !== 'touch' || !acceptsControls()) return;\n", [118649, 119266], "        pointerOwners.delete(event.pointerId);\n", [119353, 119608], "      const button = event.target?.closest?.('[data-xeno-action]');\n      const action = button?.getAttribute('data-xeno-action');\n", [119840, 121055], "      const button = event.target?.closest?.('[data-xeno-action]');\n      const action = button?.getAttribute('data-xeno-action');\n", [121287, 122782], [123270, 128078], [128146, 129817], [130141, 131915], [132062, 134398], "      const preloadFighters = hordeProtocol ? [...(coopV234 ? match.fighters.slice(0, 2) : [match.fighters[0]]), ...hordeProtocol.opponentIds.map(id => ({ id }))] : teamFightersV232();\n      const paths = [...new Set(preloadFighters.map(f => getXenoTrialsArtV96(f.id, f.variant).path))];\n", [134817, 135905], [136034, 136509], [136717, 139581], [139605, 142029], [142332, 144425]]
+  },
+  "src/xeno-trials-sequences-v155.js": {
+    "185007daf80db9d232f66ffb8c6d5d2dadf408870cf59ca9f601e582c4ec41b5": [[0, 29219], " const travel=omitted?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);\n", [29482, 30051]]
+  },
+  "src/xeno-trials-signature-kit-v208.js": {
+    "eaf1bd7ab02ff5dec2e774bb169c2c63ce4cd5dba76066126736c50c5f6d0bf2": [[0, 426], [526, 16296], [16340, 19906]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "18192e539a4c3d8c5a62a8009fcd802fe1aa0568ce5fcf43e197e530b6bf6264": [[0, 371], [532, 3113], "import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';\n", [3330, 4449], "  getXenoTrialsReplayArchiveStatusV237, clearXenoTrialsReplayArchiveV237 } from './xeno-trials-replay-v232.js';\n", [4623, 6340], [6397, 9923], "import { isXenoTrialsReferenceLoanV252 } from './xeno-trials-reference-escape-v252.js';\n", [10045, 21706], [21774, 25512], "      <section data-xt=\"activities\" class=\"xt-activities-v119\" hidden><div class=\"xt-activity-heading\"><button type=\"button\" class=\"button\" data-xt=\"home-return\">← PROGRAMME</button><h2><span data-xt=\"branch-title\"></span></h2><button type=\"button\" class=\"button\" data-xt=\"renew-contracts\" hidden>RENOUVELER LES CONTRATS</button></div><div class=\"xt-program-tools-v186\" data-xt=\"program-tools\"><label data-xt=\"program-filter-label\">Type de protocole<select data-xt=\"program-filter\"><option value=\"all\">Tous les protocoles</option><option value=\"standard\">Vagues standards</option><option value=\"boss\">Finales avec boss</option></select></label><nav aria-label=\"Pages des programmes\"><button type=\"button\" class=\"button\" data-xt=\"program-previous\">← PAGE PRÉCÉDENTE</button><span data-xt=\"program-page\" role=\"status\" aria-live=\"polite\"></span><button type=\"button\" class=\"button\" data-xt=\"program-next\">PAGE SUIVANTE →</button></nav></div><p class=\"xt-activity-index\" data-xt=\"activity-count\" role=\"status\"></p><details data-xt=\"practice-sandbox\" class=\"xt-practice-sandbox-v208\" hidden><summary>BANC LIBRE</summary>\n", [26744, 41881], [42076, 46208], "      </div></div>\n", [46339, 47378], [47438, 49401], [49435, 51692], "              <p>Touchez ou maintenez une zone directement dans l’arène. Cette carte reprend la position des zones à l’écran.</p>\n              <div class=\"xt-touch-map\" aria-label=\"Carte des zones tactiles\">\n", [51946, 59053], [59309, 67547], "        if (record) void this.launch(record.config, event, null, undefined, undefined, record); return;\n", [67731, 76289], [78167, 85852], [86041, 112485], [112556, 113507], "        : renderReplayArchiveV232(listXenoTrialsReplaysV232(storage)));\n", [114793, 128375], "    const entries = route ? route.chapters.map(chapter => displayXenoTrialsRouteEntryV231(chapter, currentLanguageV185())) : this.branchV119 === ARCHIVE_BRANCH_V191 ? ARBITER_PROGRAMS_V191 : this.branchV119 === 'operations' ? OPERATIONS : this.branchV119 === 'horde' ? HORDE_PROTOCOLS : this.branchV119 === 'campaign' ? CAMPAIGN : this.branchV119 === 'contracts' ? getXenoTrialsContractsV119(state.modesV119.contractCycle) : ['challenges', 'events'].includes(this.branchV119) ? CHALLENGES.filter(entry => Boolean(entry.eventV179) === (this.branchV119 === 'events')) : [];\n", [129364, 135110], "    this.el('briefing').innerHTML = activity ? `<div class=\"xt-briefing-identity\"><p class=\"eyebrow\">${escapeHtml(activity.supervisor || 'MIRE / ORDRES D’ÉVALUATION')}</p><h2>${escapeHtml(activity.title)}</h2><span>${horde?.operation ? 'OPÉRATION / OBJECTIF DE TERRAIN' : horde ? 'HORDE / CONFINEMENT CONTINU' : 'DOSSIER / ÉVALUATION COMPARATIVE'}</span></div><div class=\"xt-briefing-orders\">${!horde && activity.waveLabel ? `<h3>PASSAGE ${activity.bout + 1}/${activity.opponentIds.length} · ${escapeHtml(activity.waveLabel)}</h3>` : ''}<p>${escapeHtml(activity.briefing || activity.description || 'Cible demandée par l’opérateur.')}</p>${horde ? `${hordeStatsV180(horde)}<p class=\"xt-horde-orders\">${escapeHtml(horde.orders)}</p>` : `<strong>${escapeHtml(route ? routeRuleTextV231(getXenoTrialsRuleTextV119(activity.rules), currentLanguageV185()) : getXenoTrialsRuleTextV119(activity.rules))}</strong>`}${activity.secondary ? `<p>OBJECTIF SECONDAIRE · ${escapeHtml(activity.secondary.label)} · +50 crédits à la première validation.</p>` : ''}${activity.event && (activity.branch !== CHARACTER_ROUTES || activity.cleared) ? `<p>${escapeHtml(routeTextV231(activity, 'event', currentLanguageV185()))}</p>` : ''}</div>` : '';\n", [136532, 145250], [145479, 158495], [159813, 159840], [160014, 165806], [165871, 175063], "        if (!receipt.saved && this.active) this.message(['archive-source', 'archive-invalid'].includes(receipt.issue)\n", [175353, 175670], "      touchZonesV217: true, statusElement: null, htmlHud: true,\n", [175798, 185159], [185624, 190690], [191340, 196314], [197040, 200276], "    const touchModeV233 = exhibition?.format === 'tag' ? 'tag' : 'duel';\n", [200382, 201009], "      const map = this.root.querySelector('.xt-touch-map');\n      if (map) map.innerHTML = getXenoTrialsTouchZonesV233(snapshot.config, XENO_TRIALS_TOUCH_ZONES_V217)\n        .map(action => `<span>${flyingControlsV251 && action === 'jump' ? 'Monter' : flyingControlsV251 && action === 'guard' ? 'Descendre' : controlLabel[action] || ({tag:'Relais',assist:'Soutien'})[action]}</span>`).join('');\n", [201048, 206056], [206208, 206622], "    this.el('boss-hud').hidden = !horde?.boss;\n", [206933, 207087], "      this.el('boss-phase').textContent = horde.bossPhase;\n", [207166, 207364], [207905, 219441], "    this.el('pause').textContent = snapshot.paused ? 'REPRENDRE' : 'PAUSE';\n", [220092, 239478]]
+  },
+  "sw.js": {
+    "3afa69e8ccbc86d5294f8a4e1fdd02c107266ab0620ef47d51e68c7d322f9832": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours-decors-resine-nage-gestes-acier-membrane-visages-metal-ordre-alerte-m577-textes-reference-variants-bioforge-v251-reference-motion-escape-v252';\n", [832, 862], [1255, 1434], "  '/assets/openai/sprites/reference-motion-v252/xeno-serpentine.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-albino-serpentine.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-elephant.png',\n  '/assets/openai/sprites/reference-motion-v252/queen-xeno-serpentine.png',\n  '/assets/openai/sprites/reference-motion-v252/mother-xeno.png',\n  '/assets/openai/sprites/reference-motion-v252/hatsune-born-xeno.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-praetorian-serpentine.png',\n  '/assets/openai/sprites/reference-motion-v252/dinho-variant.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-hri.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-obsidian.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-ivory.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-crown.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-tactical.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-revenant.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-amethyst.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-crimson.png',\n  '/assets/openai/sprites/reference-motion-v252/robot-xeno-sakura.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-flying-azure.png',\n  '/assets/openai/sprites/reference-motion-v252/xeno-flying-crown.png',\n  '/assets/openai/sprites/reference-motion-v252/red-devil-xeno.png',\n  '/assets/openai/sprites/reference-motion-v252/king-red-xeno.png',\n  '/assets/openai/sprites/reference-motion-v252/queen-four-wings-flying.png',\n", [1434, 1593], "  '/assets/openai/sprites/reference-variants-v251/xeno-serpentine.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-albino-serpentine.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-elephant.png',\n  '/assets/openai/sprites/reference-variants-v251/queen-xeno-serpentine.png',\n  '/assets/openai/sprites/reference-variants-v251/mother-xeno.png',\n  '/assets/openai/sprites/reference-variants-v251/hatsune-born-xeno.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-praetorian-serpentine.png',\n  '/assets/openai/sprites/reference-variants-v251/dinho-variant.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-hri.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-obsidian.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-ivory.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-crown.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-tactical.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-revenant.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-amethyst.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-crimson.png',\n  '/assets/openai/sprites/reference-variants-v251/robot-xeno-sakura.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-flying-azure.png',\n  '/assets/openai/sprites/reference-variants-v251/xeno-flying-crown.png',\n  '/assets/openai/sprites/reference-variants-v251/red-devil-xeno.png',\n  '/assets/openai/sprites/reference-variants-v251/king-red-xeno.png',\n  '/assets/openai/sprites/reference-variants-v251/queen-four-wings-flying.png',\n", [1593, 63220], [68746, 75964], [76131, 83570]]
+  },
+  "xeno-trials-v96.css": {
+    "be19ad7cb374b22a50395d592da831503566c9e70904e24695a47d0104219fc4": [[0, 58275]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_REFERENCE_ACTIONS_V253_SUCCESSORS_20261228

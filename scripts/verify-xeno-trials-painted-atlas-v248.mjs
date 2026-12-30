@@ -198,9 +198,12 @@ test('logical neutral references and the BigChap physical WebP atlas remain sepa
  for(const f of added.filter(f=>f.fighterId==='mire-v209-bigchap')){assert.deepEqual(f.referenceSource.rect,[0,0,256,256]);assert.deepEqual([f.referenceSource.textureWidth,f.referenceSource.textureHeight],[1024,2048]);}
 });
 
-test('all202 model stats and204 variant geometry contracts stay unchanged while the independent AI graph may evolve',()=>{
+test('202 historical models and 22 added references keep separate geometry contracts',()=>{
  const fields=['id','profileId','role','hp','speed','power','reach','special','stamina','jump','width','height','family','variants'];
- const contracts=XENO_TRIALS_FIGHTERS_V96.map(f=>({definition:Object.fromEntries(fields.map(k=>[k,getXenoTrialsFighterV96(f.id)[k]])),variants:[null,...f.variants].map(variant=>({variant,geometry:getXenoTrialsGeometryV105(f.id,variant),metrics:getXenoTrialsRenderMetricsV110(f.id,variant)}))}));
+ const allModels=XENO_TRIALS_FIGHTERS_V96.map(f=>({definition:Object.fromEntries(fields.map(k=>[k,getXenoTrialsFighterV96(f.id)[k]])),variants:[null,...f.variants].map(variant=>({variant,geometry:getXenoTrialsGeometryV105(f.id,variant),metrics:getXenoTrialsRenderMetricsV110(f.id,variant)}))}));
+ const contracts=allModels.slice(0,202), references=allModels.slice(202);
+ assert.equal(references.length,22);
+ assert.equal(digest(JSON.stringify(references)),'5d0c4f11b5904654d200a4fc82ef9553fe414dc6e7e3820694aa5141957ac400');
  assert.equal(contracts.length,202);assert.equal(contracts.reduce((sum,c)=>sum+c.variants.length,0),204);
  assert.equal(digest(JSON.stringify(contracts)),'39cbd07cb3261b802783d61ff9bdabcbb4f709dada95e51cf5cf9adb49068ff8');
 });

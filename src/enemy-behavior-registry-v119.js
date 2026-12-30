@@ -130,7 +130,23 @@ function compatibleIdentity(id, family, token = '') {
     || /^synth_/.test(token) && ['guardian', 'explosive'].includes(id);
   return true;
 }
+const REFERENCE_PROFILES_V251 = freeze({
+  'pose-v194-xeno-serpentine': 'safe-contact', 'pose-v194-xeno-albino-serpentine': 'safe-contact',
+  'pose-v194-xeno-elephant': 'guardian', 'pose-v194-queen-xeno-serpentine': 'guardian',
+  'pose-v194-mother-xeno': 'safe-contact', 'pose-v194-hatsune-born-xeno': 'safe-contact',
+  'pose-v194-xeno-praetorian-serpentine': 'guardian', 'pose-v194-dinho-variant': 'guardian', 'pose-v194-xeno-hri': 'safe-contact',
+  'pose-v195-robot-xeno-obsidian': 'automaton', 'pose-v195-robot-xeno-ivory': 'automaton',
+  'pose-v195-robot-xeno-crown': 'automaton', 'pose-v195-robot-xeno-tactical': 'automaton',
+  'pose-v195-robot-xeno-revenant': 'automaton', 'pose-v195-robot-xeno-amethyst': 'automaton',
+  'pose-v195-robot-xeno-crimson': 'automaton', 'pose-v195-robot-xeno-sakura': 'automaton',
+  'pose-v195-xeno-flying-azure': 'flying', 'pose-v195-xeno-flying-crown': 'flying',
+  'pose-v195-red-devil-xeno': 'safe-contact', 'pose-v195-king-red-xeno': 'guardian',
+  'pose-v195-queen-four-wings-flying': 'flying'
+});
 function identify(entry, family) {
+  const reference = ownValue(REFERENCE_PROFILES_V251, entry.profileId || entry.id);
+  if (reference && (reference === 'automaton' ? family === 'automaton' : family === 'xenomorph'))
+    return { id: reference, explicit: true };
   // Reviewed V123 cutouts without an authored weapon keep contact AI. The
   // historical Combat Synthetic name must not supply a gun to its unarmed art.
   if (entry.visualRevision === 123 && family === 'synthetic' && entry.combatRole === 'melee')

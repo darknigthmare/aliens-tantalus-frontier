@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {USCM_EXPEDITIONS_21,EXPEDITION_HAZARDS,EXPEDITION_3D_PROFILES_21,getExpedition3dProfile,validateExpeditionsCatalog,createExpeditionBoardSession} from '../src/spee/core/expeditions.mjs';
 import {CANONICAL_ASSET_SPECS_V184} from '../src/spee/core/glb-builder.mjs';
 import {auditAlienBaseSnapshotBundle} from './audit-spee-h01-alien-base-v180.mjs';
@@ -71,15 +72,43 @@ test('H01 offline bundle validator and main-integration readiness audit preserve
   fs.rmSync(tmpDir,{recursive:true,force:true});
  }
 
- // Branch classification & real repository main-readiness diagnostic
+ // Branch classification & actual Git main-readiness boundaries
  const cls=classifyBranchDiffPaths(['docs/spee/V188.md','src/spee/core/arsenal-1to1.mjs','scripts/verify-public-release-v86.mjs','src/app.js']);
  assert.equal(cls.speeIsolated.length,2);
  assert.deepEqual(cls.legacyReleasePlumbing,['scripts/verify-public-release-v86.mjs']);
  assert.deepEqual(cls.unexpectedLegacyRuntime,['src/app.js']);
 
- const live=runMainIntegrationReadinessAudit();
- assert.equal(live.ok,true);
- assert.deepEqual(live.unexpectedLegacyRuntime,[]);
- assert.equal(live.h01Summary.frozenRegistryTotal,720);
- assert.equal(live.h01Summary.verified1To1Count,0);
+ // A mixed integration branch is not an isolated SPEE branch. Exercise the
+ // readiness boundary in a real, explicitly synthetic Git history instead of
+ // asserting that whichever checkout runs this test has no legacy changes.
+ const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'spee-main-readiness-'));
+ try{
+  fs.symlinkSync(path.join(process.cwd(),'docs'),path.join(fixture,'docs'),'dir');
+  const git=(...args)=>execFileSync('git',args,{cwd:fixture,stdio:'pipe'});
+  const commit=()=>git('-c','user.name=H01 fixture','-c','user.email=h01-fixture@example.invalid',
+   '-c','commit.gpgsign=false','commit','--no-verify','-qm','Synthetic readiness fixture');
+  git('init','--initial-branch=main');
+  fs.writeFileSync(path.join(fixture,'baseline.txt'),'Synthetic Git fixture; H01 documents are read-only project sources.\n');
+  git('add','baseline.txt');commit();git('checkout','-qb','spee-fixture');
+  fs.mkdirSync(path.join(fixture,'src','spee'),{recursive:true});
+  fs.writeFileSync(path.join(fixture,'src','spee','fixture.mjs'),'export const fixture=true;\n');
+  git('add','src/spee/fixture.mjs');commit();
+  const isolated=runMainIntegrationReadinessAudit({repoRoot:fixture});
+  assert.equal(isolated.ok,true);
+  assert.equal(isolated.diffBaseUsed,'main');
+  assert.deepEqual(isolated.unexpectedLegacyRuntime,[]);
+  assert.equal(isolated.speeIsolatedCount,1);
+  assert.equal(isolated.h01Summary.frozenRegistryTotal,720);
+  assert.equal(isolated.h01Summary.alienBaseMounted,false);
+  assert.equal(isolated.h01Summary.verified1To1Count,0);
+  fs.writeFileSync(path.join(fixture,'src','app.js'),'// Explicit synthetic legacy-runtime change.\n');
+  git('add','src/app.js');commit();
+  const mixed=runMainIntegrationReadinessAudit({repoRoot:fixture});
+  assert.equal(mixed.ok,false,'legacy runtime changes must still prevent an isolated SPEE readiness claim');
+  assert.deepEqual(mixed.unexpectedLegacyRuntime,['src/app.js']);
+  assert.equal(mixed.h01Summary.alienBaseMounted,false);
+  assert.equal(mixed.h01Summary.verified1To1Count,0);
+ }finally{
+  fs.rmSync(fixture,{recursive:true,force:true});
+ }
 });

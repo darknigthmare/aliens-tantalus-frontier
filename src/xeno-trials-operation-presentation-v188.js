@@ -1,4 +1,4 @@
-import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';
+import { getXenoTrialsOperationV188, getXenoTrialsOperationViewV188, isXenoTrialsOperationContactV251, XENO_TRIALS_OPERATION_LIMITS_V188 } from './xeno-trials-operations-v188.js';
 import { getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
 import { drawXenoTrialsExtractionV203 } from './xeno-trials-extraction-presentation-v203.js';
 import { drawXenoTrialsPurgeV204, getXenoTrialsPurgeTelemetryV204 } from './xeno-trials-purge-presentation-v204.js';
@@ -36,6 +36,10 @@ export function getXenoTrialsOperationHudV188(match) {
   if (bypass) phase = bypassPhases[bypass.phase];
   const gantry = view.status === 'active' ? view.gantryV222 : null;
   if (gantry) phase = gantry.stationIndex === null ? 'CONVOI EN TRANSIT' : 'CONTRÔLE DU PORTIQUE';
+  if (gantry && view.referenceV253) phase = gantry.stationIndex === null ? 'CAPSULE EN TRANSIT'
+    : gantry.stationIndex === 1 ? 'RÉANIMATION' : 'MISE EN SÉCURITÉ';
+  if (view.referenceV253 && view.kind === 'extraction' && view.status === 'active' && view.timeRemaining <= 15)
+    phase = 'FERMETURE DU SAS · ' + Math.ceil(view.timeRemaining) + ' s';
   const grounding = view.status === 'active' ? view.groundingV223 : null;
   if (grounding) phase = groundingPhases[grounding.phase];
   const collector = view.status === 'active' ? view.decompressionV224 : null;
@@ -58,8 +62,8 @@ export function getXenoTrialsOperationHudV188(match) {
   let extractionWorkV203 = null;
   const purgeV204 = getXenoTrialsPurgeTelemetryV204(match, view, XENO_TRIALS_ARENA_V105);
   if (target && body) {
-    const contact = player.y === 0 && (target.guardZone ? Math.abs(player.x - target.x) <= target.radius
-      : body.left <= target.x + target.radius && body.right >= target.x - target.radius);
+    const contact = !target.locked && (target.guardZone ? player.y === 0 && Math.abs(player.x - target.x) <= target.radius
+      : isXenoTrialsOperationContactV251(player, target));
     const label = contact ? target.label : target.x < body.center ? `← ${target.label}` : `${target.label} →`;
     if (view.kind === 'beacon') {
       const open = target.windowOpen;
@@ -69,6 +73,7 @@ export function getXenoTrialsOperationHudV188(match) {
       beaconWindow = { id: target.id, open, contact, remainingTicks: target.windowRemainingTicks, seconds };
     } else {
       instruction = contact ? `${label} · MAINTENEZ INTERAGIR` : label;
+      if (view.escapeV252 && target.locked) instruction = `${label} · NEUTRALISEZ LES CONTACTS DE LA VAGUE ${view.escapeV252.wave}`;
       if (contact && view.isolationV212) instruction += ` · ${Math.floor(target.progress * 100 / target.requiredTicks)} %`;
       if (view.relayPressureV218) {
         if (target.contested) instruction = `${label} · PÉRIMÈTRE CONTESTÉ`;
@@ -154,7 +159,7 @@ export function drawXenoTrialsOperationV188(ctx, match, arena, { plane = 'rear',
     if (!Number.isFinite(entity.x) || !Number.isFinite(entity.radius)) continue;
     if (entity.kind === 'supply' && (entity.carried || entity.delivered)) continue;
     const access = collector && entity.kind === 'terminal' && !entity.completed ? collector.phase === 'open'
-      : archive && !entity.completed ? !entity.locked : deflectors && !entity.guardZone && !entity.completed ? deflectors.phase === 'ready'
+      : (archive || view.escapeV252) && !entity.completed ? !entity.locked : deflectors && !entity.guardZone && !entity.completed ? deflectors.phase === 'ready'
       : !entity.active ? null : relief ? relief.open : bypass ? bypass.phase === 'ready' || bypass.phase === 'open'
       : grounding ? grounding.phase === 'manual' || grounding.phase === 'open' : null;
     const color = entity.contested ? '#ed997c' : entity.kind === 'beacon' ? beaconColor(entity)
@@ -180,11 +185,24 @@ export function drawXenoTrialsOperationV188(ctx, match, arena, { plane = 'rear',
     }
     if (entity.kind === 'beacon' && view.status === 'active') beacons.push(drawBeaconWindow(ctx, entity, floor, reducedMotion));
     ctx.globalAlpha = entity.completed ? .6 : 1;
-    const height = entity.kind === 'terminal' || entity.kind === 'beacon' ? 62 : 32;
+    const capsule = view.referenceV253 && entity.kind === 'cargo';
+    const height = entity.kind === 'terminal' || entity.kind === 'beacon' ? 62 : capsule ? 44 : 32;
     ctx.fillRect(x - width / 2, floor - height, width, height - 2);
     ctx.strokeRect(x - width / 2, floor - height, width, height - 2);
     ctx.fillStyle = color;
-    if (entity.kind === 'cargo' || entity.kind === 'supply') {
+    if (capsule) {
+      // The window, restraint bands and monitor follow the physical capsule.
+      ctx.fillStyle = '#081719'; ctx.fillRect(x-39,floor-41,78,32);
+      ctx.fillStyle = view.entities[1].completed ? '#95e3cb' : '#81a8b7';
+      ctx.fillRect(x-33,floor-30,11,11); ctx.fillRect(x-20,floor-29,46,10);
+      ctx.fillRect(x+24,floor-24,8,5);
+      ctx.fillStyle = '#43575b';
+      for (const offset of [-21,7,30]) ctx.fillRect(x+offset,floor-43,4,36);
+      ctx.fillStyle = '#ccdeda';
+      ctx.fillRect(x-9,floor-40,9,3); ctx.fillRect(x-6,floor-43,3,9);
+      ctx.fillStyle = entity.integrity <= 30 ? '#ff995e' : '#9cecc4';
+      ctx.fillRect(x-35,floor-14,70 * entity.integrity / 100,3);
+    } else if (entity.kind === 'cargo' || entity.kind === 'supply') {
       ctx.fillRect(x - width / 2 + 7, floor - height + 6, 5, height - 14);
       ctx.fillRect(x + width / 2 - 12, floor - height + 6, 5, height - 14);
     } else {

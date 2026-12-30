@@ -1,3 +1,4 @@
+import { reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -13,6 +14,8 @@ import {
   avpHostRuntimeSources20261125 as runtimeView
 } from './audit-dlc-avp-2004-20261125.mjs';
 
+const readSource = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
+
 test('pass 2 preserves all first-pass receipts and pins its own exact published baseline', () => {
   assert.equal(baseline, '2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a');
   assert.equal(Object.keys(first).length, 69);
@@ -22,7 +25,7 @@ test('pass 2 preserves all first-pass receipts and pins its own exact published 
   assert.ok(Object.isFrozen(receipts));
   assert.ok(!Object.hasOwn(receipts, 'scripts/audit-dlc-avp-2004-20261125.mjs'));
   assert.ok(!Object.hasOwn(receipts, 'scripts/verify-bibles-continuation-pass2-20261202.mjs'));
-  assert.deepEqual(verify(), { successors: Object.keys(receipts).length,
+  assert.deepEqual(verify(readSource), { successors: Object.keys(receipts).length,
     historicalEvidenceTransferred: false, approved1to1: 0 });
 });
 
@@ -39,7 +42,7 @@ test('pass 2 refuses invented ancestry and detects altered source bytes', () => 
   assert.equal(reviewed('unlisted.js', 'historical'), 'historical');
   assert.ok(receipts['sw.js']);
   assert.throws(() => verify(path => {
-    const bytes = readFileSync(new URL('../' + path, import.meta.url));
+    const bytes = readSource(path);
     return path === 'sw.js' ? Buffer.concat([bytes, Buffer.from('\n/* unreviewed */')]) : bytes;
   }), /Unreviewed bibles pass 2/);
 });

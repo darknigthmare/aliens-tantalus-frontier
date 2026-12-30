@@ -13,14 +13,28 @@ const freeze = value => {
   return value;
 };
 const shared = freeze({
-  'scripts/build-asset-filter.mjs': ['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb'],
+  "scripts/verify-native-qa-resources-v187.mjs": ["3d548693c1256d6768186d6f578fba9e8c2fac78211184dda9743b2216217aa9"],
+  "scripts/verify-xeno-trials-completion-audit-v186.mjs": ["b48b5b28ee07b2a13f826c33888a2a2a2b3bd8108c16ea53547406e611e10c51"],
+  "scripts/verify-i18n-audit-v186.mjs": ["e5f7aa243560e71abc887090b4f8e1b2918ad190575737f5e596025b9fd37d02"],
+  "scripts/verify-intro-v188.mjs": ["2d1cb7bcd706969a484e68773407ccbb6e45ffed82a32a186c88e31ac6a013f0"],
+  "scripts/verify-audit-continuation-v157.mjs": ["f9e5a7b74720e8fa1bb4ccd8a82e18abba9616034a7eca582d7a626b1c5f5556"],
+  "scripts/verify-audit-continuation-v158.mjs": ["8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db"],
+  "scripts/verify-campaigns-after-fiorina-v188.mjs": ["6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554"],
+  "scripts/verify-bibles-continuation-20261202.mjs": ["ceaf1c992a6c3a3f4632105479c4be1303d5cd73c9a6aa1c0b599073acde68ac"],
+  "scripts/verify-bibles-continuation-pass2-20261202.mjs": ["edf1866ee56fb891142801e95454ff2ff9f587ad1b7ec8abcc49a09c3c7765c4"],
+  "scripts/verify-bibles-continuation-pass3-20261202.mjs": ["53b66d00ba4074f07e68492f01d56a138f63324456b5d5291cfa0b1040767aff"],
+  "scripts/verify-bibles-continuation-pass4-20261203.mjs": ["9f335caff70f473a729adeae3e72f40029bdd0210a0bfa2c1d45593c02e01670"],
+  "scripts/verify-bibles-continuation-pass5-20261203.mjs": ["9fa97376b2dd1563a4be9d66de493263f56177d3c1b7fe88664233d6871f3211"],
+  "scripts/verify-bibles-continuation-pass6-20261203.mjs": ["24cf5888eb34cb674deec70d311df3b16f040e4298afea44c52e498bdc6c85c8"],
+  "scripts/verify-bibles-continuation-pass7-20261203.mjs": ["3947e68392cf396e6ffff3746acd5d1bc35c822742ac95f83a812d488cea5c84"],
+  'scripts/build-asset-filter.mjs': ['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb', '018875ddaaae73983d49ab5a1d1c3b1af40f92c4fbf677e933e3627c0f762004'],
   'scripts/verify-river-of-pain-succession.mjs': ['c9c18b89c9d5da3d6e3d0b8ce38c71e6f3810182dec09eb22b1d71a08c52017a'],
   'scripts/verify-aliens1986-dlc-integration.mjs': ['d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a'],
   'scripts/verify-aliens1986-main-succession-v116.mjs': ['482255b7e01450ba7be617e701acb09e0fc04e8611ef6afd1e7f66e61ab8c291'],
-  'scripts/verify-public-release-v86.mjs': ['81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f', '97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b']
+  'scripts/verify-public-release-v86.mjs': ['81d6f1afcba71aefa00a9d0777c2f8942bfea191cbc4dc1b0603cf51156f417f', '97ebce389bb9d86bfca24925e8f9f20b4dd2f64e2f0b8c7b7ed37d597353972b', '3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24']
 });
 
-// Current profiles: reviewed worktree, PR93 head4cad6c5 and merge4cadd17.
+// Exact incoming profiles include PR93 witnesses and the reviewed PR94 integration.
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
@@ -238,6 +252,12 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "package.json": {
     "fixtureSha256": "b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399",
     "variants": [
+      {
+        "currentSha256": "a965ce46a85eb0639805c5d282abfc22bc81128f70e67490b2947a35f71fa8c8",
+        "fixtureSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [[0, 205], [703, 49144]]
+      },
       {
         "currentSha256": "86cb642ccfc76bf9c7b7acefb4aed21fe607b53c4bf49aebc9ba21bd5e95f84e",
         "fixtureSha256": "b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399",
@@ -1438,6 +1458,12 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3",
     "variants": [
       {
+        "currentSha256": "ae6933418fc6a48031da692c047a108a292887c51485973fe39cb255037400e3",
+        "fixtureSha256": "b387db9f56952b0975b13b3b0b25d87182cdc8632d63a42e0870a0d0102a63cc",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [[0, 4268], "    page.goto(base, wait_until='domcontentloaded')\n", [4346, 49407]]
+      },
+      {
         "currentSha256": "35f86eb1b139a2bc72973af3b12296d1ee7767c9ec39dea41c09ba3b8684a205",
         "fixtureSha256": "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -1546,6 +1572,12 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-xeno-trials-capture-v163.py": {
     "fixtureSha256": "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf",
     "variants": [
+      {
+        "currentSha256": "a8ac10c3480b9976d03838ab7736b90c1bb6527960bed4d0a23e1b6716633679",
+        "fixtureSha256": "78c94a2e7c2775b578346110e62b90296e35d6acdbc96c7296caf45790faa89e",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [[0, 4887], "    page.goto(base, wait_until='domcontentloaded')\n", [4965, 82657]]
+      },
       {
         "currentSha256": "739d9d15616b2f9bc04cdf786f475a36cc3f2e8ce158abf15522144fadf4173d",
         "fixtureSha256": "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf",
@@ -1772,6 +1804,12 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc",
     "variants": [
       {
+        "currentSha256": "79984d0b33923e06038ae26ca15e4bbdfb7b11c55e1d93589928ad1bef6d6489",
+        "fixtureSha256": "8a35911a1beb79b065c843a10ea8860e05d342fc7a5b3194e1a4e8510df03257",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [[0, 38039], [39544, 50696]]
+      },
+      {
         "currentSha256": "a36f2378c05526898fc8492aa3c619fbc1dad33500ee3cb828a5b2ef8f51798f",
         "fixtureSha256": "445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -1827,6 +1865,12 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "sw.js": {
     "fixtureSha256": "a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52",
     "variants": [
+      {
+        "currentSha256": "a7e82795e213dd939468b94701a3a00761b9d30494855e2f7a29692af2ac7be9",
+        "fixtureSha256": "52e0c12b6e1ca5bdd2083ccfec5b796cb525f752aef0078a0f3352938a3d008d",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [[0, 33792], [33885, 78239], "  if (path === '/' || path.endsWith('.html')) return mime === 'text/html';\n", [78339, 83688]]
+      },
       {
         "currentSha256": "3689823c20ba1f08885d08ea3e780b36f34c750f6da331b38147c25cfd75d7c4",
         "fixtureSha256": "a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52",

@@ -1,5 +1,6 @@
 import { XENO_TRIALS_FIGHTERS_V96, getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
-import { getXenoTrialsBodyBoundsV105 } from './xeno-trials-geometry-v105.js';
+import { getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
+import { hasXenoTrialsFlightV251, initializeXenoTrialsFlightV251 } from './xeno-trials-flight-v251.js';
 import { createXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
 import { isXenoTrialsParryingV208 } from './xeno-trials-defense-v208.js';
 
@@ -76,17 +77,25 @@ function busyReason(match, side) {
   if (team.cooldownUntilTick > match.tick) return 'cooldown';
   if (match.grappleV153) return 'grapple';
   if (actor.hp <= 0 || actor.stun > 0) return 'stun';
-  if (actor.y !== 0 || actor.vy !== 0) return 'air';
+  if ((actor.y !== 0 && !hasXenoTrialsFlightV251(actor)) || actor.vy !== 0) return 'air';
   if (actor.guard || actor.attack || actor.movesetV207?.evade || isXenoTrialsParryingV208(match, actor) || actor.groundRecoveryV211
     || actor.movementV210) return 'action';
   return null;
 }
+function entryPose(actor, reserve) {
+  const incoming = { ...reserve, x: actor.x, y: 0, vy: 0, facing: actor.facing };
+  initializeXenoTrialsFlightV251(incoming, XENO_TRIALS_ARENA_V105);
+  return incoming;
+}
 function hasRoom(match, side) {
   const team = match.tagV232.teams[side], actor = match.fighters[sides.indexOf(side)], enemy = match.fighters[1 - sides.indexOf(side)];
   const reserve = team.members[1 - team.activeIndex];
-  const own = getXenoTrialsBodyBoundsV105({ ...reserve, x: actor.x, y: 0, facing: actor.facing });
+  const incoming = entryPose(actor, reserve);
+  if (incoming.x !== actor.x) return false;
+  const own = getXenoTrialsBodyBoundsV105(incoming);
   const target = getXenoTrialsBodyBoundsV105(enemy);
-  return enemy.y >= own.pushTop || (actor.x <= enemy.x ? own.right + 4 <= target.left : own.left >= target.right + 4);
+  return target.bottom >= own.pushTop || own.bottom >= target.pushTop
+    || (actor.x <= enemy.x ? own.right + 4 <= target.left : own.left >= target.right + 4);
 }
 export function requestXenoTrialsTagV232(match, side, native) {
   const team = match?.tagV232?.teams[side];
@@ -113,7 +122,7 @@ function exchange(match, side, automatic, native) {
   const slot = sides.indexOf(side), team = match.tagV232.teams[side], outgoing = match.fighters[slot];
   const targetIndex = 1 - team.activeIndex, incoming = team.members[targetIndex];
   if (incoming.hp <= 0) return false;
-  // A manual change keeps the exact floor pivot and cannot push the opponent
+  // A manual change keeps the exact horizontal pivot and cannot push the opponent
   // with a larger replacement. If the opponent closes the gap, the change fails.
   if (!automatic && !hasRoom(match, side)) {
     team.transition = null; team.status = 'space';
@@ -121,7 +130,8 @@ function exchange(match, side, automatic, native) {
   }
   retireEffects(match, outgoing);
   outgoing.attack = null; outgoing.guard = false; outgoing.stun = 0;
-  incoming.x = outgoing.x; incoming.y = 0; incoming.vy = 0; incoming.facing = outgoing.facing;
+  const entry = entryPose(outgoing, incoming);
+  incoming.x = entry.x; incoming.y = entry.y; incoming.vy = 0; incoming.facing = entry.facing;
   incoming.attack = null; incoming.guard = false;
   native.clearFighter(outgoing); native.clearFighter(incoming);
   native.gateFighter(incoming, team.lastControls);
@@ -133,7 +143,7 @@ function exchange(match, side, automatic, native) {
     from: 1 - targetIndex, to: targetIndex, bornTick: match.tick, automatic };
   team.status = 'changing';
   native.event(automatic ? 'tag-auto-v232' : 'tag-change-v232', { side,
-    fromMemberV232: outgoing.instanceIdV232, toMemberV232: incoming.instanceIdV232, x: incoming.x, y: 0 });
+    fromMemberV232: outgoing.instanceIdV232, toMemberV232: incoming.instanceIdV232, x: incoming.x, y: incoming.y });
   return true;
 }
 function aiWantsTag(match) {

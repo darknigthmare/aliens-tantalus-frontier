@@ -148,6 +148,34 @@ for (const route of routes) {
   });
 }
 
+test('Guardian against Prowler: a fractional walk ends on the same frame as the exit clock', () => {
+  const match = createXenoTrialsMatchV96(config(['prowler', 'opponent', 'hard', 6], {
+    playerId: 'import-game-dd-guardian', stageId: 'tantalus-cargo', roundSeconds: 30, rulesV119: { initialHp: 1 }
+  }));
+  const [player, cpu] = match.fighters, camera = createXenoTrialsCameraV119(match.fighters), images = textures();
+  for (let tick = 0; tick < 650 && match.phase === 'active'; tick++) {
+    const approach = player.x < cpu.x ? 'right' : 'left';
+    stepXenoTrialsMatchV96(match, dt, tick < 6 ? {} : { [approach]: true });
+    camera.update(match.fighters, dt);
+  }
+  assert.equal(match.result?.winner, 'opponent');
+  const verdict = structuredClone(match);
+  let landing = createXenoTrialsLandingV157(match, false, images);
+  while (landing.phase === 'playing') landing = advanceXenoTrialsOutroV155(landing, 20);
+  let exit = createXenoTrialsExitV157(match, null, camera.getState(), false, landing, images);
+  assert.deepEqual(exit.participants.map(row => row.fighterId), ['prowler']);
+  assert.ok(exit.participants[0].fromLandingV224);
+  while (exit.elapsedMs + 20 < exit.durationMs) exit = advanceXenoTrialsOutroV155(exit, 20);
+  assert.equal(getXenoTrialsExitViewV157(match, cpu, exit).visible, true);
+  exit = advanceXenoTrialsOutroV155(exit, 20);
+  const end = getXenoTrialsExitViewV157(match, cpu, exit);
+  assert.equal(exit.phase, 'complete');
+  assert.equal(end.visible, false);
+  assert.equal(end.complete, true);
+  assert.equal(getXenoTrialsExitViewV157(match, player, exit), null);
+  assert.deepEqual(match, verdict);
+});
+
 test('airborne admission requires a decisive signed terminal KO and the exact loaded sprites', () => {
   const route = routes[0], match = duel(route), winner = match.fighters[0], images = textures();
   const landing = createXenoTrialsLandingV157(match, false, images);

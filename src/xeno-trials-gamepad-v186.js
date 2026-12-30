@@ -38,8 +38,10 @@ export function createXenoTrialsGamepadV186(options = {}) {
     synchronizePreferences();
     const pads = Array.from(gamepads || []).filter(compatible);
     let pad = !preferenceValid || owner === null ? null : pads.find(pad => pad.index === owner);
+    // Some hosts reuse a standard port before emitting an empty sample.
+    if (pad && !preference && identity !== null && identity !== String(pad.id || '')) pad = null;
     const disconnected = owner !== null && !pad;
-    if (disconnected) { owner = null; reset(); }
+    if (disconnected) { owner = null; identity = null; reset(); }
     // A disconnect is delivered before another controller can become owner.
     // New ownership always requires a neutral sample, even on the same index.
     if (!pad && !disconnected) {
@@ -48,7 +50,7 @@ export function createXenoTrialsGamepadV186(options = {}) {
     }
     if (!pad) return { input: empty(allowMoves, allowAdvanced), pauseToggle: false, connected: false, disconnected,
       index: null, needsNeutral: true };
-    if (preference && identity !== String(pad.id || '')) { identity = String(pad.id || ''); reset(); }
+    if (identity !== String(pad.id || '')) { identity = String(pad.id || ''); reset(); }
     const horizontal = axis(pad.axes?.[0]);
     const rightX = axis(pad.axes?.[2]), rightY = axis(pad.axes?.[3]);
     const verticalCommand = !allowAdvanced || Math.abs(rightY) >= Math.abs(rightX);

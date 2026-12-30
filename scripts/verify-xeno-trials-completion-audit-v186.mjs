@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import { verifyNativeQaResourcesV187 } from './audit-native-qa-resources-v187.mj
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { reviewedStageOperationsDigestV188 } from './audit-xeno-stage-operations-v188.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('completion keeps the MainN language/QA baseline and restored Trials branches explicitly separate', () => {

@@ -5,6 +5,7 @@ import { getSynthTrialAttackV110 } from './synth-combat-v110.js';
 import { getXenoTrialsAlternateSignatureV208, XENO_TRIALS_SIGNATURE_KINDS_V208 } from './xeno-trials-signature-kit-v208.js';
 import { getXenoTrialsAirHitV211, XENO_TRIALS_AIR_HIT_V211 } from './xeno-trials-defense-v211.js';
 import { getXenoTrialsGroundGrabV212, XENO_TRIALS_GROUND_GRAB_KIND_V212 } from './xeno-trials-grapple-v212.js';
+import { getXenoTrialsAirCombatV252, XENO_TRIALS_AIR_DIVE_V252 } from './xeno-trials-air-combat-v252.js';
 
 /** Capability references, not motion capture or canonical balance.
  * Exact IDs + admitted profile IDs prevent accidental inheritance by a namesake,
@@ -83,12 +84,14 @@ export function getXenoTrialsSpecialStyleV147(definition) {
   return getXenoTrialsSignatureV147(definition)?.style || definition?.special;
 }
 export function getXenoTrialsAttackStyleV147(definition, kind) {
+  if (kind === XENO_TRIALS_AIR_DIVE_V252) return getXenoTrialsAirCombatV252(definition)?.style || null;
   const alternate = getXenoTrialsAlternateSignatureV208(definition, kind);
   if (alternate?.spec.detonationV210) return 'detonation';
   return alternate?.style || (kind === 'super' ? getXenoTrialsSuperV148(definition)?.styleV209 : null)
     || getXenoTrialsSpecialStyleV147(definition);
 }
 export function getXenoTrialsAttackV147(definition, kind, fallback) {
+  if (kind === XENO_TRIALS_AIR_DIVE_V252) return getXenoTrialsAirCombatV252(definition)?.spec || null;
   if (kind === XENO_TRIALS_GROUND_GRAB_KIND_V212) return getXenoTrialsGroundGrabV212(definition)?.spec || null;
   if (kind === XENO_TRIALS_AIR_HIT_V211) return getXenoTrialsAirHitV211(definition);
   if (kind === 'super') return getXenoTrialsSuperV148(definition)?.spec || null;

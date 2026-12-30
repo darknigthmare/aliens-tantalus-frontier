@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import { TANTALUS_PRIORITIES_LEAD_CONTINUATION_V188, TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 } from './audit-tantalus-priorities-v188.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +22,8 @@ import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 import { AVP_HOST_SUCCESSORS_20261125, reviewedAvpHostDigest20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRaw = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readRaw(path));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // An exact reversible workflow successor; no historical V187 receipt changes.
@@ -49,13 +51,13 @@ test('parallel reload workflow has an exact idempotent inverse and rejects chang
 
 test('V187 verifies its exact QA sources, preserved scenario engine and historical V163 bytes', () => {
   assert.equal(NATIVE_QA_RESOURCES_BASELINE_V187, '8219837892fc8c5ede58f2c500a934192fea1ae0');
-  assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });
-  assert.deepEqual(verifyI18nMaintenanceV186(), { successors: 5 });
-  assert.deepEqual(verifyI18nV185(), { successors: 9 });
-  assert.deepEqual(verifyAudioSlotsV184(), { successors: 6 });
-  assert.deepEqual(verifyOriginalNamesV183(), { successors: 12 });
+  assert.deepEqual(verifyNativeQaResourcesV187(read), { successors: 8, preserved: 7 });
+  assert.deepEqual(verifyI18nMaintenanceV186(read), { successors: 5 });
+  assert.deepEqual(verifyI18nV185(read), { successors: 9 });
+  assert.deepEqual(verifyAudioSlotsV184(read), { successors: 6 });
+  assert.deepEqual(verifyOriginalNamesV183(read), { successors: 12 });
   const current = JSON.parse(read('docs/forge/xeno-trials/progress-v163.json'));
-  assert.equal(verifyQaBranchV181(current).workbookChanged, false);
+  assert.equal(verifyQaBranchV181(current, read).workbookChanged, false);
 });
 
 test('V187 rejects mutated QA sources, changed historical bytes and unreviewed predecessor endpoints', () => {
@@ -110,7 +112,7 @@ test('V187 audit and documentation stay source-only and the new audit test enter
   }
   for (const path of ['scripts/audit-native-qa-unreviewed-v187.mjs',
     'docs/development/NATIVE_QA_UNREVIEWED_V187.md']) assert.equal(isPublicDistributionPathV86(path), false);
-  const files = collectReleaseTestsV143(JSON.parse(read('package.json')).scripts);
+  const files = collectReleaseTestsV143(JSON.parse(readRaw('package.json')).scripts);
   assert.equal(files.filter(path => path === 'scripts/verify-native-qa-resources-v187.mjs').length, 1);
   const relay = read('scripts/audit-native-qa-resources-v187.mjs').toString();
   assert.match(relay, /from '\.\/audit-xeno-trials-completion-v186\.mjs'/);
@@ -147,7 +149,7 @@ test('Obscura admits only its exact source directories and files, never a public
 });
 
 test('Obscura binds every skill, licence and guide byte without transferring old test receipts', () => {
-  assert.deepEqual(verifyObscuraSources20261115(),
+  assert.deepEqual(verifyObscuraSources20261115(read),
     { sources: 6, runtimeChanged: false, historicalEvidenceTransferred: false });
   for (const path of Object.keys(OBSCURA_SOURCE_SHA256_20261115)) {
     assert.throws(() => verifyObscuraSources20261115(candidate => candidate === path
@@ -191,7 +193,7 @@ test('The Xeno Trials join resolves both V187 successor chains to the same merge
   }
   assert.ok(shared > 0, 'at least one V187 successor is pinned by both chains');
   assert.equal(reviewedAfterNativeQaResourcesV187('src/unreviewed.js', 'unchanged'), 'unchanged');
-  assert.deepEqual(Object.keys(verifyXenoTrialsTantalusJoinV206()).sort(), ['baselineCommit', 'successors']);
+  assert.deepEqual(Object.keys(verifyXenoTrialsTantalusJoinV206(read)).sort(), ['baselineCommit', 'successors']);
   for (const [path, receipt] of Object.entries(xenoJoin)) {
     assert.equal(sha(read(path)), reviewedAvpHostDigest20261125(path, receipt.currentSha256), path);
     for (const forged of ['0'.repeat(64), receipt.currentSha256])

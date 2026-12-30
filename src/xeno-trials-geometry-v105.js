@@ -34,11 +34,14 @@ export function getXenoTrialsGeometryV105(id, variant = null) {
   const visibleFront = Math.max(0, render.sourceFacing > 0 ? right : -left);
   const visibleRear = Math.max(0, render.sourceFacing > 0 ? -left : right);
   // The front includes the head/torso rather than centering a generic box at the feet.
-  const front = visibleFront;
-  const rear = Math.min(visibleRear, Math.max(bodyWidth - front, bodyWidth * .15));
+  const reference = art.visualRevision === 251;
+  const front = reference ? bodyWidth / 2 : visibleFront;
+  const rear = reference ? bodyWidth / 2 : Math.min(visibleRear, Math.max(bodyWidth - front, bodyWidth * .15));
   const height = Math.min(visibleHeight, Number.isFinite(nativeScale) && nativeScale > 0 && Number.isFinite(art.bodyHeight) && art.bodyHeight > 0
     ? art.bodyHeight * nativeScale : visibleHeight * .85);
-  const geometry = Object.freeze({ render: Object.freeze(render), front, rear, height,
+  const bottomOffset = reference && art.groundContact === false
+    ? (render.bottom - art.pivot.y) * render.height - height / 2 : 0;
+  const geometry = Object.freeze({ render: Object.freeze(render), front, rear, height, ...(reference ? { bottomOffset } : {}),
     // Lower-body push band permits deliberate jump-overs; full height remains hittable.
     pushHeight: height * .6, width: front + rear,
     visibleHeight, visibleWidth: right - left,
@@ -51,8 +54,9 @@ export function getXenoTrialsBodyBoundsV105(fighter) {
   const body = getXenoTrialsGeometryV105(fighter.id, fighter.variant), facing = fighter.facing < 0 ? -1 : 1;
   const left = fighter.x - (facing > 0 ? body.rear : body.front);
   const right = fighter.x + (facing > 0 ? body.front : body.rear);
-  return { left, right, bottom: fighter.y, top: fighter.y + body.height,
-    pushTop: fighter.y + body.pushHeight, center: (left + right) / 2, width: body.width, height: body.height };
+  const bottom = fighter.y + (body.bottomOffset || 0);
+  return { left, right, bottom, top: bottom + body.height,
+    pushTop: bottom + body.pushHeight, center: (left + right) / 2, width: body.width, height: body.height };
 }
 
 export function getXenoTrialsBodyGapV105(a, b, direction = b.x >= a.x ? 1 : -1) {

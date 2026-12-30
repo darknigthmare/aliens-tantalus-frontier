@@ -164,7 +164,7 @@ test('V239 a guarded support hit cannot manufacture a counter opening', () => {
   const guarded = fixture(); guarded.invoke({ guard: true }, { assist: true }); guarded.advance(150, { guard: true });
   assert.equal(guarded.defender.parryV208?.openingId || 0, 0);
   assert.equal(guarded.match.events.some(row => row.type === 'assist-counter-window-v239'), false);
-  assert.equal(counterplay.canonExact, false); assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 202);
+  assert.equal(counterplay.canonExact, false); assert.equal(XENO_TRIALS_FIGHTERS_V96.length, 224);
 });
 
 test('V239 a normal active-member parry retains its original side target and contract', () => {

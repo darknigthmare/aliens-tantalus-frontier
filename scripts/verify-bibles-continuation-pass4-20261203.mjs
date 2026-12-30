@@ -1,3 +1,4 @@
+import { reviewedCurrentPostPasse12Bytes20270102 } from './post-passe12-recovery-20261205.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,7 @@ import {
 } from './audit-dlc-avp-2004-20261125.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
-const readSource = path => readFileSync(new URL('../' + path, import.meta.url));
+const readSource = path => reviewedCurrentPostPasse12Bytes20270102(path, readFileSync(new URL('../' + path, import.meta.url)));
 const entries = () => {
   const rows = Object.entries(receipts);
   assert.ok(rows.length > 0, 'Pass 4 must freeze its real source successors before verification.');
@@ -57,7 +58,7 @@ test('pass 4 verifies current bytes without self-admission, transferred executio
     assert.notEqual(receipt.previousSha256, receipt.currentSha256, path);
     assert.equal(digest(readSource(path)), reviewedNext(path, receipt.currentSha256), 'Current bytes differ from the composed frozen receipts: ' + path);
   }
-  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });
+  assert.deepEqual(verify(readSource), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });
 });
 
 test('pass 4 requires the exact published predecessor and rejects forged, older and repeated single-link ancestry', () => {

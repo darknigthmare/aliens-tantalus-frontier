@@ -73,12 +73,18 @@ test('V211 enables 23 new mesh-measured contact pairings without replacing origi
   }
 });
 
-test('an ordinary eligible terminal KO admits the neutralizing control for every historic identity', () => {
+test('a neutralizing control requires ground support, including after a native airborne victory', () => {
   // Use the native match loop for each verdict. Instance roots, time, result and HP are earned.
-  for (const { id } of XENO_TRIALS_FIGHTERS_V96) {
+  for (const { id,flightV251 } of XENO_TRIALS_FIGHTERS_V96) {
     const match = duel(id, id === 'warrior' ? 'runner' : 'warrior');
     const result = structuredClone(match.result);
     const offer = createXenoTrialsFinisherV207(match, new Map(), false, true);
+    if (flightV251) {
+      assert.ok(match.fighters[0].y > 0, id);
+      assert.equal(offer, null, id);
+      assert.deepEqual(match.result,result);
+      continue;
+    }
     assert.equal(offer.id, `${id}::fin1`);
     assert.equal(offer.kind, 'seal');
     const running = activateXenoTrialsFinisherV207(offer);

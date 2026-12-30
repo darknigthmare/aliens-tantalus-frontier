@@ -56,9 +56,9 @@ function launch(id = 'warrior', supplied = {}, options = {}) {
   return { profile, match, teacher, player, opponent, course, initial, receipts, stages, step, control, until };
 }
 
-test('202-model projection chooses exact admitted signatures and distinguishes catalogue from completed courses', () => {
+test('224-model projection chooses exact admitted signatures and distinguishes catalogue from completed courses', () => {
   const first = catalog(), second = catalog();
-  assert.equal(first.length, 202); assert.deepEqual(first, second);
+  assert.equal(first.length, 224); assert.deepEqual(first, second);
   assert.deepEqual(first.map(row => row.modelId), XENO_TRIALS_FIGHTERS_V96.map(row => row.id));
   const signatureIds = new Set(), sacrificial = [];
   for (const row of first) {
@@ -68,12 +68,15 @@ test('202-model projection chooses exact admitted signatures and distinguishes c
     assert.equal(exercise.signatureId, native.id); assert.deepEqual(exercise.spec, native.spec);
     signatureIds.add(exercise.signatureId);
     assert.equal(row.exercises.length, row.sacrificial ? 3 : 4);
-    assert.ok(row.exercises.some(entry => entry.observerId === 'parry-punish'));
+    if (getXenoTrialsFighterV96(row.modelId).flightV251) {
+      assert.equal(row.exercises[2].kind,'air-dive-v252');
+      assert.equal(row.exercises[2].input,'special');
+    } else assert.ok(row.exercises.some(entry => entry.observerId === 'parry-punish'));
     assert.equal(exercise.spec.projectileStyleV211, undefined); assert.notEqual(exercise.spec.contactBandV207, 'anti-air');
     assert.equal(row.credits, 0); assert.equal(row.xp, 0);
     if (row.sacrificial) sacrificial.push(row.modelId);
   }
-  assert.equal(signatureIds.size, 202);
+  assert.equal(signatureIds.size, 224);
   assert.deepEqual(sacrificial, ['import-game-afe2-exploder', 'synth-detonator']);
   assert.equal(curriculum('unknown'), null);
   assert.equal(curriculum({ id: 'warrior', profileId: 'another-body' }), null);
@@ -257,3 +260,20 @@ test('board shows one selected native course, seven existing workshops and exact
   assert.deepEqual(read({ player0: 'runner::', player1: 'arachnoid::grey', clash: 'auto', modelDummy: 'local', opponent0: 'queen::' }),
     { player0: 'runner::', player1: 'arachnoid::grey', clash: 'auto', modelDummy: 'local' });
 });
+
+for (const model of XENO_TRIALS_FIGHTERS_V96.filter(f=>f.importRevision===251)) {
+  test(model.id+' completes its four exercises from the native mirror spawns',()=>{
+    const f=launch(model.id);
+    f.until(()=>f.teacher.view().state!=='active',()=>{
+      const next=f.control();
+      return next.special && f.player.specialCooldown>0 ? {} : next;
+    });
+    assert.equal(f.teacher.view().state,'complete',JSON.stringify(f.teacher.view()));
+    assert.ok(validCompletion(f.teacher.completion(),f.profile));
+    assert.equal(f.receipts.filter(e=>e.type==='hit' && e.attacker==='player').length,3);
+    if(model.flightV251) {
+      assert.ok(f.receipts.some(e=>e.type==='attack' && e.kind==='air-dive-v252'));
+      assert.ok(f.player.y>0 && !f.player.vy);
+    } else assert.ok(f.receipts.some(e=>e.type==='parry-v208'));
+  });
+}
