@@ -1,6 +1,7 @@
 /** Exact main-only shared skill adapters. These are development source,
  * not playable assets, not an installed upstream toolchain.
  * Source inventory is pinned to Git tree ccb017a4b9b3207677fb30f859c7d8debce573b7 at a7849151ec28fac1033a7ccf8940bac00761d16a.
+ * Contextual adapters added on 2026-12-30 are also pinned below, with the updated .gitmodules.
  * Existing V188 upstream adoption entries remain untouched.
  * Optional external source inventory extends the exact Git tree from
  * main commit 411ecc7461f4b2da09c02cc3dffc090126851db7.
@@ -218,13 +219,428 @@ export const SHARED_SKILLS_FILES_20261130 = Object.freeze([
   },
   {
     "path": ".gitmodules",
-    "bytes": 908,
-    "gitBlobSha": "074e33a95e761a4b5848fc14162665f00f7933ce"
+    "bytes": 1065,
+    "gitBlobSha": "c5940aa8e8ea51f5f9257e8b2a52d991fe632ebe"
   },
   {
     "path": ".external-sources/README.md",
     "bytes": 1204,
     "gitBlobSha": "ee21b236bd79b305296f082c2a74ab31f09290da"
+  },
+  {
+    "path": ".agents/skills/codeart2d/SKILL.md",
+    "bytes": 1979,
+    "gitBlobSha": "18f7c9c401f7baf4ea661cade92107d41fe84f07"
+  },
+  {
+    "path": ".agents/skills/generate2dmap/SKILL.md",
+    "bytes": 1957,
+    "gitBlobSha": "3804e917c64b293504f4c7d24547d866aa0fb8fa"
+  },
+  {
+    "path": ".agents/skills/generate2dmedia/SKILL.md",
+    "bytes": 1936,
+    "gitBlobSha": "bbf6676316ee525ace15e3adc0c2cce332810a59"
+  },
+  {
+    "path": ".agents/skills/generate2dsprite/SKILL.md",
+    "bytes": 1984,
+    "gitBlobSha": "c07119555e44aeaed5df811da388233e20dd9378"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/SKILL.md",
+    "bytes": 5663,
+    "gitBlobSha": "1349867d92c863e85fd42dd93359432764ee3999"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/UPSTREAM.md",
+    "bytes": 256,
+    "gitBlobSha": "2c0dfcab5e63dffc606c38b36333fa6a3a497ca4"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/assets/audit.schema.json",
+    "bytes": 1165,
+    "gitBlobSha": "faee7ba2c71c7660060fbb3013553adf646951af"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/assets/technology-registry.json",
+    "bytes": 7429,
+    "gitBlobSha": "7b3ac4c4073c23442b24757c3686bffd63050312"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/aaa-audit.md",
+    "bytes": 826,
+    "gitBlobSha": "c020f3072774fdacb3374b01ce9996ee0cdbf162"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/activation-tests.md",
+    "bytes": 648,
+    "gitBlobSha": "18734a36378c7e75ea51ace458c934a393313d5e"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/adaptive-quality.md",
+    "bytes": 498,
+    "gitBlobSha": "011d89dee16b91342937edeeaefeb1feb2e90d3b"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/advanced-discovery.md",
+    "bytes": 739,
+    "gitBlobSha": "50a21240b3e93c4829da78a3eefca4109ce02094"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/asset-pipeline.md",
+    "bytes": 640,
+    "gitBlobSha": "74dd765d41fce45274a5ebb73d6cbc75b73468e7"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/catalog.md",
+    "bytes": 2763,
+    "gitBlobSha": "f77ed936615b3586d160292fc9e78206e4c73c70"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/dependencies.md",
+    "bytes": 853,
+    "gitBlobSha": "192e766fb80723432db64de5c1dba8d9deaaeaea"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/deployment.md",
+    "bytes": 660,
+    "gitBlobSha": "c127578a8831205b5240340e450dfaa0c5208625"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/discovery-matrix.md",
+    "bytes": 674,
+    "gitBlobSha": "e810c80dc14345775ee933d83e2b8ca12c1f597c"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/engines.md",
+    "bytes": 1608,
+    "gitBlobSha": "fb7a238b84f2b29f1c0752fc8c36c5c992feafd4"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/genres.md",
+    "bytes": 1447,
+    "gitBlobSha": "5583b0b960ed717d3c5b2a982f6d44cba74e9ae2"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/knowledge-feedback.md",
+    "bytes": 526,
+    "gitBlobSha": "4b72f8b732962e1bf778b3ef9c77780fbd29fe49"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/modernization.md",
+    "bytes": 565,
+    "gitBlobSha": "f91f6668cbc471973fc24659cce7ce5139719fd8"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/platforms.md",
+    "bytes": 986,
+    "gitBlobSha": "cc7f8815573aa4701bac4b845fd261f2d3d2cea8"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/quality-gates.md",
+    "bytes": 720,
+    "gitBlobSha": "2e82b4cc71bfc378a691ca0e69185daf07f532e0"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/regression.md",
+    "bytes": 523,
+    "gitBlobSha": "f1b77c9c4ae172061560d142dcdf4dcf3ed162e9"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/reuse.md",
+    "bytes": 812,
+    "gitBlobSha": "af3a7ff00a4f24a0853d37c6685d7b12e7353ae6"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/runtime.md",
+    "bytes": 653,
+    "gitBlobSha": "e0737187f7a5ab1a13cfda20eed8e6fc659d270d"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/technology-watch.md",
+    "bytes": 623,
+    "gitBlobSha": "4c673bb6a28223dd2839e76c942cd6652befc838"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/references/validation.md",
+    "bytes": 1421,
+    "gitBlobSha": "8384d82b0626ebad1c5810c89b06fd3fa662cbe4"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/audit_technologies.py",
+    "bytes": 2151,
+    "gitBlobSha": "1f2ca89c0f5f43a3094ab1918dc7915729c69011"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/compare_benchmarks.py",
+    "bytes": 1781,
+    "gitBlobSha": "a08bab7af874bfe81c0bfca5f663823ce17f6e01"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/detect_project.py",
+    "bytes": 1508,
+    "gitBlobSha": "463d486dc2a679e2d2ceb9e9c0d8c19edd72c0a9"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/install.py",
+    "bytes": 1103,
+    "gitBlobSha": "ac0703f2286aa0bb73f41752aa8e3dade41e8ef8"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/plan_update.py",
+    "bytes": 1516,
+    "gitBlobSha": "fe7a58401c2d6fa189f79c0c87a79087da2846b6"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/recommend.py",
+    "bytes": 1504,
+    "gitBlobSha": "424c26b4d6b095a9eda74a619ad31be2f2f561e2"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/report.py",
+    "bytes": 934,
+    "gitBlobSha": "23fd357bbd8485f017e7e03ee12e41a556c40899"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/scan_projects.py",
+    "bytes": 824,
+    "gitBlobSha": "664f410e14a6a9aaa5bde471e8515795a1bce9f3"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/stage_update.py",
+    "bytes": 2009,
+    "gitBlobSha": "df5f8f80ce1beecf86af9f7a379836d8d77df68f"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/validate_registry.py",
+    "bytes": 1919,
+    "gitBlobSha": "ce03a00ddbf7fd906b6f61bc50ccca946c5fbc2a"
+  },
+  {
+    "path": ".agents/skills/nextgen-contextual-tech/scripts/validate_skill.py",
+    "bytes": 1257,
+    "gitBlobSha": "ee9769dbc191eeac2007e173a958192a50b49858"
+  },
+  {
+    "path": ".agents/skills/video2dsprite/SKILL.md",
+    "bytes": 1938,
+    "gitBlobSha": "387b6f2c8ee6aedb8025bc76b663ffda2f565467"
+  },
+  {
+    "path": ".ai-tools/agent-sprite-forge/README.md",
+    "bytes": 2003,
+    "gitBlobSha": "0d3bad92867aae2cac9d9912f0641b0f23eed8dc"
+  },
+  {
+    "path": ".ai-tools/agent-sprite-forge/UPSTREAM-LICENSE.txt",
+    "bytes": 1065,
+    "gitBlobSha": "5c7720b24e8d24177847e32f8fa498328167f6ba"
+  },
+  {
+    "path": ".ai-tools/agent-sprite-forge/source.json",
+    "bytes": 414,
+    "gitBlobSha": "29e0c436636baac25724929f21b06317b8a77a7a"
+  },
+  {
+    "path": ".claude/skills/codeart2d/SKILL.md",
+    "bytes": 1979,
+    "gitBlobSha": "18f7c9c401f7baf4ea661cade92107d41fe84f07"
+  },
+  {
+    "path": ".claude/skills/generate2dmap/SKILL.md",
+    "bytes": 1957,
+    "gitBlobSha": "3804e917c64b293504f4c7d24547d866aa0fb8fa"
+  },
+  {
+    "path": ".claude/skills/generate2dmedia/SKILL.md",
+    "bytes": 1936,
+    "gitBlobSha": "bbf6676316ee525ace15e3adc0c2cce332810a59"
+  },
+  {
+    "path": ".claude/skills/generate2dsprite/SKILL.md",
+    "bytes": 1984,
+    "gitBlobSha": "c07119555e44aeaed5df811da388233e20dd9378"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/SKILL.md",
+    "bytes": 5663,
+    "gitBlobSha": "1349867d92c863e85fd42dd93359432764ee3999"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/UPSTREAM.md",
+    "bytes": 256,
+    "gitBlobSha": "2c0dfcab5e63dffc606c38b36333fa6a3a497ca4"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/assets/audit.schema.json",
+    "bytes": 1165,
+    "gitBlobSha": "faee7ba2c71c7660060fbb3013553adf646951af"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/assets/technology-registry.json",
+    "bytes": 7429,
+    "gitBlobSha": "7b3ac4c4073c23442b24757c3686bffd63050312"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/aaa-audit.md",
+    "bytes": 826,
+    "gitBlobSha": "c020f3072774fdacb3374b01ce9996ee0cdbf162"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/activation-tests.md",
+    "bytes": 648,
+    "gitBlobSha": "18734a36378c7e75ea51ace458c934a393313d5e"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/adaptive-quality.md",
+    "bytes": 498,
+    "gitBlobSha": "011d89dee16b91342937edeeaefeb1feb2e90d3b"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/advanced-discovery.md",
+    "bytes": 739,
+    "gitBlobSha": "50a21240b3e93c4829da78a3eefca4109ce02094"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/asset-pipeline.md",
+    "bytes": 640,
+    "gitBlobSha": "74dd765d41fce45274a5ebb73d6cbc75b73468e7"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/catalog.md",
+    "bytes": 2763,
+    "gitBlobSha": "f77ed936615b3586d160292fc9e78206e4c73c70"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/dependencies.md",
+    "bytes": 853,
+    "gitBlobSha": "192e766fb80723432db64de5c1dba8d9deaaeaea"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/deployment.md",
+    "bytes": 660,
+    "gitBlobSha": "c127578a8831205b5240340e450dfaa0c5208625"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/discovery-matrix.md",
+    "bytes": 674,
+    "gitBlobSha": "e810c80dc14345775ee933d83e2b8ca12c1f597c"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/engines.md",
+    "bytes": 1608,
+    "gitBlobSha": "fb7a238b84f2b29f1c0752fc8c36c5c992feafd4"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/genres.md",
+    "bytes": 1447,
+    "gitBlobSha": "5583b0b960ed717d3c5b2a982f6d44cba74e9ae2"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/knowledge-feedback.md",
+    "bytes": 526,
+    "gitBlobSha": "4b72f8b732962e1bf778b3ef9c77780fbd29fe49"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/modernization.md",
+    "bytes": 565,
+    "gitBlobSha": "f91f6668cbc471973fc24659cce7ce5139719fd8"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/platforms.md",
+    "bytes": 986,
+    "gitBlobSha": "cc7f8815573aa4701bac4b845fd261f2d3d2cea8"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/quality-gates.md",
+    "bytes": 720,
+    "gitBlobSha": "2e82b4cc71bfc378a691ca0e69185daf07f532e0"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/regression.md",
+    "bytes": 523,
+    "gitBlobSha": "f1b77c9c4ae172061560d142dcdf4dcf3ed162e9"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/reuse.md",
+    "bytes": 812,
+    "gitBlobSha": "af3a7ff00a4f24a0853d37c6685d7b12e7353ae6"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/runtime.md",
+    "bytes": 653,
+    "gitBlobSha": "e0737187f7a5ab1a13cfda20eed8e6fc659d270d"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/technology-watch.md",
+    "bytes": 623,
+    "gitBlobSha": "4c673bb6a28223dd2839e76c942cd6652befc838"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/references/validation.md",
+    "bytes": 1421,
+    "gitBlobSha": "8384d82b0626ebad1c5810c89b06fd3fa662cbe4"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/audit_technologies.py",
+    "bytes": 2151,
+    "gitBlobSha": "1f2ca89c0f5f43a3094ab1918dc7915729c69011"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/compare_benchmarks.py",
+    "bytes": 1781,
+    "gitBlobSha": "a08bab7af874bfe81c0bfca5f663823ce17f6e01"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/detect_project.py",
+    "bytes": 1508,
+    "gitBlobSha": "463d486dc2a679e2d2ceb9e9c0d8c19edd72c0a9"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/install.py",
+    "bytes": 1103,
+    "gitBlobSha": "ac0703f2286aa0bb73f41752aa8e3dade41e8ef8"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/plan_update.py",
+    "bytes": 1516,
+    "gitBlobSha": "fe7a58401c2d6fa189f79c0c87a79087da2846b6"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/recommend.py",
+    "bytes": 1504,
+    "gitBlobSha": "424c26b4d6b095a9eda74a619ad31be2f2f561e2"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/report.py",
+    "bytes": 934,
+    "gitBlobSha": "23fd357bbd8485f017e7e03ee12e41a556c40899"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/scan_projects.py",
+    "bytes": 824,
+    "gitBlobSha": "664f410e14a6a9aaa5bde471e8515795a1bce9f3"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/stage_update.py",
+    "bytes": 2009,
+    "gitBlobSha": "df5f8f80ce1beecf86af9f7a379836d8d77df68f"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/validate_registry.py",
+    "bytes": 1919,
+    "gitBlobSha": "ce03a00ddbf7fd906b6f61bc50ccca946c5fbc2a"
+  },
+  {
+    "path": ".claude/skills/nextgen-contextual-tech/scripts/validate_skill.py",
+    "bytes": 1257,
+    "gitBlobSha": "ee9769dbc191eeac2007e173a958192a50b49858"
+  },
+  {
+    "path": ".claude/skills/video2dsprite/SKILL.md",
+    "bytes": 1938,
+    "gitBlobSha": "387b6f2c8ee6aedb8025bc76b663ffda2f565467"
   }
 ].map(row => Object.freeze(row)));
 export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
@@ -251,6 +667,10 @@ export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
   {
     "path": ".external-sources/recastnavigation",
     "commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1"
+  },
+  {
+    "path": ".ai-tools/agent-sprite-forge/upstream",
+    "commit": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8"
   }
 ].map(row => Object.freeze(row)));
 const modulePath='scripts/public-shared-skills-admission-20261130.mjs';
@@ -262,7 +682,7 @@ for(const path of [...files.keys(),...gitlinks]){
   for(let i=1;i<segments.length;i++) directories.add(segments.slice(0,i).join('/'));
 }
 const ownedRoots=[...new Set([...files.keys()].filter(path=>/^\.(agents|claude)\/skills\//.test(path)).map(path=>path.slice(0,path.lastIndexOf('/')))),
-  '.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];
+  '.ai-tools/agent-sprite-forge','.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];
 export function sharedSkillsPathAdmission20261130(path,{directory=false,built=false}={}){
   if(typeof path!=='string'||!path||path.startsWith('/')||path.includes('\\')||path.includes('\0')||path.split('/').some(part=>!part||part==='.'||part==='..'))return false;
   if(path===modulePath||files.has(path))return !built&&!directory;
