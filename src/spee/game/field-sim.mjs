@@ -163,7 +163,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   enemies.push(e);return e;
  }
  // A nest is alive: eggs feel footsteps, and the missing hang in the walls.
- const roomAt=(x,z)=>site.rooms.find(m=>Math.abs(m.x-x)<=5&&Math.abs(m.z-z)<=5);
+ const roomAt=(x,z)=>site.roomAt?site.roomAt(x,z):site.rooms.find(m=>Math.abs(m.x-x)<=5&&Math.abs(m.z-z)<=5);
+ const roofAt=(x,z)=>{if(site.ceilingAt)return site.ceilingAt(x,z);const room=site.indoor&&roomAt(x,z);return room&&!room.open?(room.tall??site.height):Infinity;};
  if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}
  const spare=(x,z,k=.55)=>!site.doors.some(d=>Math.hypot(d.x-x,d.z-z)<2.6)&&!site.points.some(q=>Math.hypot(q.x-x,q.z-z)<1.6)&&!near(x,z,k).some(b=>x>b.min[0]-k&&x<b.max[0]+k&&z>b.min[2]-k&&z<b.max[2]+k);
  if(mission.env==='hive'&&!mission.archiveIsolated)for(const m of site.rooms){if(m.kind!=='nest'&&m.kind!=='queen')continue;for(let i=0;i<3&&eggs.length<20;i++){const a=r()*6.28,x=m.x+Math.sin(a)*3,z=m.z+Math.cos(a)*3;if(spare(x,z,.5))eggs.push({id:'g'+eggs.length,x,z,y:0,state:'closed',left:0,hp:20,seed:eggs.length,loose:true});}}
@@ -280,7 +281,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  function flameDistance(o,d,max){
   if(!clearLine(site,{x:o[0],z:o[2]},{x:o[0],z:o[2]},{y0:o[1],y1:o[1]}))return 0;
   let end=rayDistance(site,o,d,max);
-  const free=t=>{const x=o[0]+d[0]*t,y=o[1]+d[1]*t,z=o[2]+d[2]*t,room=site.indoor&&site.rooms.find(q=>Math.abs(q.x-x)<=5&&Math.abs(q.z-z)<=5),roof=room&&!room.open?(room.tall??site.height):Infinity;return y>floor(x,z)+.015&&y<roof-.015;};
+  const free=t=>{const x=o[0]+d[0]*t,y=o[1]+d[1]*t,z=o[2]+d[2]*t;return y>floor(x,z)+.015&&y<roofAt(x,z)-.015;};
   if(!free(0))return 0;
   for(let a=0;a<end;){const b=Math.min(end,a+.15);if(!free(b)){let lo=a,hi=b;for(let n=0;n<18;n++){const m=(lo+hi)/2;if(free(m))lo=m;else hi=m;}end=lo;break;}a=b;}
   return end;
@@ -366,7 +367,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  function stepProjectiles(dt){
   if(!projectiles.length)return;
   const n=Math.ceil(dt*120),h=dt/n,gravity=site.zeroG?0:GRENADE_FLIGHT.gravity;
-  const ceiling=(x,z)=>{const room=site.indoor&&site.rooms.find(q=>Math.abs(q.x-x)<=5&&Math.abs(q.z-z)<=5);return room&&!room.open?(room.tall??site.height):Infinity;};
+  const ceiling=roofAt;
   for(let i=projectiles.length;i--;){const p=projectiles[i];let impact=false;
    for(let k=0;k<n&&!impact;k++){
     const o=[p.x,p.y,p.z],delta=[p.vx*h,p.vy*h-gravity*h*h/2,p.vz*h],L=Math.hypot(...delta);if(L<1e-12){p.vy-=gravity*h;p.age+=h;continue;}const d=delta.map(v=>v/L);let stop=rayDistance(site,o,d,L+.001);
@@ -434,7 +435,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
      turretDetected:turrets.some(q=>q.rounds>0&&Math.hypot(q.x-e.x,q.z-e.z)<14),underHeavyFire:time-(e.hurtAt??-9)<.6,alliesNearby:enemies.filter(o=>o!==e&&o.hp>0&&!o.hidden&&Math.hypot(o.x-e.x,o.z-e.z)<12).length,ventAvailable:site.vents.length>0});
    else{e.ai={...stepEnemyUnit(e.ai,.25,{visibleTarget:e.visible,coverAvailable:true}),hp:Math.max(1,e.hp)};if(e.visible||heard)e.memory={x:(heard?.[0]??t.x),z:(heard?.[2]??t.z),until:time+14};}
   }
-  if(CLIMBERS.has(e.kind)){const can=site.indoor&&!site.zeroG&&!site.underwater&&e.awake&&t&&td>4.4&&td<24&&e.attack<=0&&Number(e.id.slice(1))%2===0&&!site.doors.some(d=>Math.hypot(d.x-e.x,d.z-e.z)<2.3)&&!roomAt(e.x,e.z)?.open;
+  if(CLIMBERS.has(e.kind)){const can=site.indoor&&!site.zeroG&&!site.underwater&&e.awake&&t&&td>4.4&&td<24&&e.attack<=0&&Number(e.id.slice(1))%2===0&&!site.doors.some(d=>Math.hypot(d.x-e.x,d.z-e.z)<2.3)&&(site.authored?Number.isFinite(roofAt(e.x,e.z)):!roomAt(e.x,e.z)?.open);
    const was=e.climb;e.climb=clamp(e.climb+(can?dt*2:-dt*3.4),0,1);if(was>.6&&e.climb<=.6&&td<8)emit('drop',{x:e.x,z:e.z});if(e.climb>.35&&td<p.reach*1.2){e.moving=0;return;}}
   if(p.cloak)e.cloak=clamp(e.cloak+(td<5?-dt*1.5:dt*.4),0,1);
   if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}
@@ -738,7 +739,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  return {
   mission,rig,site,nav,player,enemies,mates,civilians,pools,flares,projectiles,turrets,eggs,cocoons,loot,traces,syncM577Cargo,get solved(){return solved;},get pressure(){return pressure;},get sulaco(){return sulaco?{...sulaco.state,completed:sulaco.state.airlockFlushed&&airlockAge>=2.6,airlockAge}:null;},vehicle,get arsenal(){return gun;},medical:med,body,armed,allowed,
   get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},
-  get waypoint(){const t=this.target;if(!site.deckAt||!t)return t;const w=wellToward(site,site.deckAt(player.x),site.deckAt(t.x));return w?{x:w.x,z:w.z,well:true}:t;},
+  get waypoint(){const t=this.target;if(!site.deckAt||!t)return t;const w=site.authored?nav.firstWell(fieldTo('waypoint',t.x,t.z),player.x,player.z):wellToward(site,site.deckAt(player.x),site.deckAt(t.x));return w?{x:w.x,z:w.z,well:true}:t;},
   get specimens(){return specimens;},get scanTarget(){return nextSpecimen()?.scan??null;},
   get objectiveIndex(){return objective;},get objective(){return current();},get target(){const o=current(),specimen=nextSpecimen();if(specimen)return specimen.approach;if(o?.type==='escort'&&joined)return site.exit;if(o?.type==='clear'){const e=enemies.filter(q=>q.tag==='obj'+objective&&q.hp>0&&!q.surrendered).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(e&&!e.hidden&&dist(e,player)<30)return {x:e.x,z:e.z};}return pointOf(objective);},
   get holdLeft(){return holdLeft;},get seized(){return seized;},get joined(){return joined;},

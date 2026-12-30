@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "subject": "hadley-rpg",
+  "revision": 1,
+  "status": "REFERENCE_BASELINE_NOT_1_TO_1_APPROVAL",
+  "reference": {
+    "url": "https://freeleaguepublishing.com/wp-content/uploads/2023/09/AL_HADLEYS_HOPE_map_PRINT.pdf",
+    "pages": 2,
+    "sha256": "c21dc4995422e4f5dd6babcd64c9d646598c82dbff4bdee65c9987adafe76d92",
+    "edition": "PDF metadata 2019-08-28",
+    "scale": {
+      "unitMetres": 5,
+      "squarePdfPoints": 8.16,
+      "squareUncertaintyPdfPoints": 0.3,
+      "coordinateReadUncertaintyPdfPoints": 1,
+      "method": "Printed 5x5 METERS square; bridge striae are not the scale grid."
+    },
+    "levels": [
+      {
+        "id": "L1",
+        "page": 1,
+        "originPdf": [
+          369,
+          300
+        ]
+      },
+      {
+        "id": "L2",
+        "page": 2,
+        "originPdf": [
+          357.8,
+          304.8
+        ]
+      },
+      {
+        "id": "S1",
+        "page": 2,
+        "originPdf": [
+          323,
+          637
+        ]
+      }
+    ],
+    "unknown": [
+      "vertical dimensions",
+      "wall thickness",
+      "door type/state/height",
+      "ladder destinations/directions",
+      "precise basement alignment",
+      "overview inset scale",
+      "atmosphere processor interior"
+    ],
+    "status": "OFFICIAL_RPG_PLAN_WITH_RASTER_MEASUREMENT",
+    "scope": "Named footprints, visible wall fragments, openings and markers traced from the original underlay. Raster icon masks, heights and hidden connections remain unknown."
+  },
+  "scope": "Separate RPG missions; film coordinates and checkpoints remain unchanged.",
+  "adaptations": [
+    "Room height, wall thickness and furniture are project choices.",
+    "Ladder destinations and basement alignment are not certified by the PDF.",
+    "Detached charts use native SPEE shafts."
+  ]
+}

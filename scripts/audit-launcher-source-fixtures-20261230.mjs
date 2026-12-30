@@ -253,6 +253,21 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "b10a6b791c1a2a0766f6fba664178202055cafd871e3299bbcbe1dcb9ce7b399",
     "variants": [
       {
+        "currentSha256": "a809a11d3dd18b6c5f41a38469a950ceeecc4c76019a7ef254c4cd6384420adc",
+        "fixtureSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+        "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",
+        "segments": [
+          [
+            0,
+            205
+          ],
+          [
+            1181,
+            49622
+          ]
+        ]
+      },
+      {
         "currentSha256": "fa3dbbe0eff8792589ae3577f3c7834c7eeec2ed9d852753a032757b24240c1d",
         "fixtureSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
         "fixtureCommit": "9912b7dd223978e6f1754840dabc4e4267a78daa",

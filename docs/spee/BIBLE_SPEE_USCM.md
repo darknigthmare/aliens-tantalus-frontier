@@ -401,3 +401,7 @@ Le Derelict conserve ses onze cellules et ses ancres. Une aire extérieure plane
 Aliens 1986 2D utilise les 40 faces de passage et les 25 portes internes de la présentation V132. Neuf PNG existants de la PR 92 sont repris à octets exacts ; les 174 précédents et la simulation V114 sont préservés. Les vrais états ouvert/fermé commandent le rendu, avec les mêmes ouvertures et collisions. Les autres modifications de cette PR ne sont pas importées.
 
 La fidélité globale 1:1 reste à établir. Sont encore à traiter : faux plafond et accès vertical des opérations, dimensions intérieures manquantes du Derelict, inertie et encombrement complets du M56, équipements mobiles intérieurs du M577. Les plans Hadley RPG de 5 m restent distincts du parcours existant de 10 m. Le suivi des modèles précise observations, adaptations et validations.
+
+## Deux références sélectionnables pour LV-426
+
+Hadley, sa défense UA-571-C et le Derelict ont des choix **Films / RPG** dans le tableau des hommages, en français et en anglais. Les anciens identifiants restent ceux des parcours films. Hadley RPG suit le plan Free League de 5 m ; Derelict RPG associe repères filmés et extrapolation cohérente autorisée. Les sauvegardes sont séparées par mission. Voir [références, parcours et limites](SPEE_USCM_VARIANTES_FILMS_RPG.md).

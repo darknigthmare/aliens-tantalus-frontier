@@ -36,6 +36,13 @@ export function deviceKind(o){
 }
 export function placeDevices(site,mission){
  if(mission.id==='homage-hadley'){const index=mission.objectives.findIndex(o=>o.stage==='hh_barricade'),door=site.doors.find(d=>d.id===site.points[index]?.doorId);if(!door)throw Error('Missing Hadley barricade door');return [{index,kind:'seam',doorId:door.id,x:door.x,z:door.z+.13,yaw:0}];}
+ if(['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)){
+  const list=[],weld=mission.objectives.findIndex(o=>o.stage==='hh_barricade');
+  if(weld>=0){const d=site.doors.find(d=>d.id===site.points[weld]?.doorId);if(!d)throw Error('Missing RPG barricade door');const cross=d.axis==='x';list.push({index:weld,kind:'seam',doorId:d.id,x:d.x+(cross?.13:0),z:d.z+(cross?0:.13),yaw:cross?Math.PI/2:0});}
+  const index=mission.objectives.findIndex(o=>o.stage==='hh_sentry_relay'),p=site.points[index];
+  if(p){const room=site.roomAt?.(p.x,p.z)??site.rooms.find(q=>q.id===p.room),to=room??site.spawn,yaw=Math.round(Math.atan2(to.x-p.x,to.z-p.z)/(Math.PI/2))*Math.PI/2;list.push({index,kind:'breaker',x:p.x,z:p.z,yaw});}
+  return list;
+ }
  if(mission.archiveIsolated||mission.kind==='homage'||mission.kind==='archive'||mission.homageSite)return [];
  const list=[],hit=(x,z)=>site.boxes.some(b=>b.min[1]<1.2&&x>b.min[0]-.34&&x<b.max[0]+.34&&z>b.min[2]-.34&&z<b.max[2]+.34);
  mission.objectives.forEach((o,index)=>{const kind=deviceKind(o),p=site.points[index];if(!kind||!p)return;

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "subject": "derelict-rpg",
+  "revision": 2,
+  "previousRevision": "001-reference-baseline.json",
+  "previousRevisionSha256": "5e6976a013230c7b33d677161a13625d74b03691d901a10729795de36236200b",
+  "baseCommit": "cb1b4e61e77e9a6ae59cd99181b961091b9075f5",
+  "status": "OWNER_AUTHORIZED_EXTRAPOLATION_IMPLEMENTED_AND_TESTED",
+  "missions": [
+    "homage-derelict-rpg"
+  ],
+  "changes": [
+    "The film hull and eleven upper footprints stay in place, with RPG-specific room and mission identifiers.",
+    "A native paired shaft connects the pilot route to a separate lower egg hold and a return loop.",
+    "Both exterior circuits remain MID; barriers prevent walking into the detached LOW chart.",
+    "Four native Three clipping planes retain only the active chart; other-chart actors are hidden while FPS arms and weapon remain visible."
+  ],
+  "adaptations": [
+    "This is film-inspired, owner-authorized SPEE extrapolation, not an official RPG ship plan.",
+    "Unseen connections and the lower egg hold are authored for this variant.",
+    "The 2H lower-deck sensor-frame separation is a project convention, not a measured ship dimension."
+  ],
+  "nativeCoverage": [
+    "Actual FIELD route descends, surveys the biological hold, resumes a LOW JSON checkpoint and returns to extraction.",
+    "Both exterior circuits run from spawn on foot and still reach the paired shaft.",
+    "Film mission anchors and checkpoints remain separate; cross-variant resumes are refused."
+  ],
+  "subjectShaftOpenings": 2,
+  "files": [
+    {
+      "path": "src/spee/game/derelict-rpg-site.mjs",
+      "sha256": "8cb7181566ccf2ad466150d9cb4942c60b9b393c6a3ce6f2a1989c648a09b9d3",
+      "bytes": 6359
+    },
+    {
+      "path": "src/spee/rendering/deck-clip-view.mjs",
+      "sha256": "53a72ef4b7501f9ffc0928e3042db7e6b85085d190db101cc37a22d61031b485",
+      "bytes": 2873
+    },
+    {
+      "path": "src/spee/rendering/rpg-floor-view.mjs",
+      "sha256": "254b89b76908dfeb39cfa4533b3b3d14a87848d9e673c9bed61311a03704997f",
+      "bytes": 1299
+    },
+    {
+      "path": "src/spee/rendering/game-view.mjs",
+      "sha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
+      "bytes": 46254
+    },
+    {
+      "path": "scripts/verify-spee-derelict-rpg.mjs",
+      "sha256": "29290495b9ee0c008a981e96aa52e138a3e23af2a4f53b5a8d949c313830c501",
+      "bytes": 9192
+    }
+  ],
+  "captures": [
+    {
+      "browserCaptureName": "derelict-rpg-low-eggs.jpg",
+      "path": "docs/spee/reviews-variants/derelict-low.jpg",
+      "sha256": "641dc4a44eb13e90cf32e74737935a9093ed88f35f0f10b31312b0d83f7d3f97",
+      "bytes": 48560
+    }
+  ],
+  "verification": {
+    "node": {
+      "command": "npm run test:spee",
+      "tests": 682,
+      "pass": 682,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 94757.801208,
+      "sourceLog": "/tmp/atf-rpg-all-spee-final.log",
+      "sourceLogSha256": "1652f7e2b715213441f646a19e05c397809da1d5745860bfc6fb4aa41d4304b6",
+      "sourceLogBytes": 63922,
+      "scope": "Full SPEE Node suite, not repository-wide test:all and not an FPS benchmark."
+    },
+    "browser": {
+      "report": {
+        "path": "docs/spee/reviews-variants/browser.json",
+        "sha256": "97c0695810a3c8b14f488667682df6d49e47c1aef7beb4ce99bd8552194a23b8",
+        "bytes": 158161
+      },
+      "ok": true,
+      "nativeMenuTransitions": 18,
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "careerAndStorageUnchanged": true,
+      "captures": 7,
+      "shaftOpenings": 26,
+      "errors": [],
+      "failures": [],
+      "htmlSha256": "1d81ccdc5cc4bc89f8842f000a60e8a3d9d29245331e49c3cf6c90fce21e9f78",
+      "entryScripts": [
+        {
+          "url": "http://127.0.0.1:5183/assets/game-6iYlAqji.js",
+          "sha256": "251f0cb8bb17930f4f701094a16a20774f893b97e4d6b52a4008c4450945e349"
+        }
+      ],
+      "tool": {
+        "path": "tools/spee-preview/verify-scenario-variants-browser.mjs",
+        "sha256": "024b27e4f4cd8225f417a631fb3f75f76d5d35b25bf7b924a27cb2ae9755e14b",
+        "bytes": 12406
+      }
+    },
+    "fixtures": {
+      "simulationFrozen": true,
+      "quality": 0,
+      "pixelRatio": 0.75,
+      "shadows": false,
+      "chapterOne": "Real campaign completeChapterStage API applied before the menu checks; no career.s field is created or modified.",
+      "fieldStart": "Actual startField({mission,seed:2179,squad:[]}); no native traversal is claimed by the browser camera fixtures.",
+      "camera": "Explicit review player/camera poses recorded per capture; relay camera is 1.5 m in front of the real breaker.",
+      "enemies": "Enemy hp set to 0 for render review.",
+      "sentinels": "Separate localStorage sentinel and valid saved profile; whole storage and career.save() compared byte-for-byte across all menu selections.",
+      "gpu": "Chromium WebGL through SwiftShader; real renderer calls and pixels, no hardware-performance claim."
+    },
+    "limits": [
+      "No global 1:1 dimensional or visual approval.",
+      "No calibrated film-camera or pixel-match comparison.",
+      "No frame-rate or FPS benchmark.",
+      "Browser fixtures complement the native FIELD route and checkpoint tests."
+    ]
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}

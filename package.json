@@ -8,6 +8,7 @@
     "build": "node scripts/build-release-v143.mjs",
     "test:launcher": "node --test scripts/verify-common-launcher.mjs",
     "test:spee": "node --test scripts/verify-spee-*.mjs",
+    "test:spee:variants": "node --test scripts/verify-spee-scenario-variants.mjs scripts/verify-spee-hadley-rpg.mjs scripts/verify-spee-derelict-rpg.mjs tools/spee-preview/verify-rpg-deck-clip.mjs tools/spee-preview/verify-rpg-floor-view.mjs",
     "test:spee:cargo": "node --test scripts/verify-spee-dropship-cargo.mjs scripts/verify-spee-cargo-field.mjs tools/spee-preview/verify-dropship-cargo-view.mjs tools/spee-preview/verify-cargo-mode.mjs",
     "test:spee:lv426": "node --test scripts/verify-spee-lv426-sites.mjs scripts/verify-spee-smartgun-sentry-operations.mjs scripts/verify-spee-field-equipment.mjs scripts/verify-spee-sentry-command.mjs scripts/verify-spee-existing-level-traversal.mjs scripts/verify-spee-derelict-hull-envelope.mjs",
     "test:aliens1986:frames:v132": "node --test scripts/verify-aliens1986-raster-frames-v132.mjs",

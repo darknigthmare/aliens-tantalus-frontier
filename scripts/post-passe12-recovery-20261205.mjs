@@ -138,6 +138,20 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "package.json": [
     {
+      "currentSha256": "a809a11d3dd18b6c5f41a38469a950ceeecc4c76019a7ef254c4cd6384420adc",
+      "previousSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+      "edits": [
+        [
+          0,
+          205
+        ],
+        [
+          1181,
+          49622
+        ]
+      ]
+    },
+    {
       "currentSha256": "fa3dbbe0eff8792589ae3577f3c7834c7eeec2ed9d852753a032757b24240c1d",
       "previousSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
       "edits": [
@@ -513,6 +527,94 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "7057706ca4b3b662790a90a2804b4a83be4b41b3a9a60d544292a08ba8d66c29",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          166080,
+          184966
+        ],
+        [
+          185129,
+          189246
+        ],
+        [
+          189299,
+          193642
+        ]
+      ]
+    },
+    {
+      "currentSha256": "3ac49719df09661f97b97f076b466b077b529f81aea8938014b168247e6582c0",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          165926,
+          184812
+        ],
+        [
+          184975,
+          189092
+        ],
+        [
+          189145,
+          193488
+        ]
+      ]
+    },
     {
       "currentSha256": "4900e9ea924bc90389bd78fab7c3cd0df22a46b12e4e31fabdc8751e0e67ddb5",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

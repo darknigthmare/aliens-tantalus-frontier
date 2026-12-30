@@ -7,6 +7,8 @@ import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 import {deckedShip} from './wells.mjs';
 import {DERELICT_HULL_ENVELOPE,derelictHullBoxes} from './derelict-hull-envelope.mjs';
+import {createHadleyRpgSite} from './hadley-rpg-site.mjs';
+import {createDerelictRpgSite} from './derelict-rpg-site.mjs';
 
 export const CELL=10;
 export const SURFACE_LANDING=Object.freeze({x:0,z:-58});
@@ -303,7 +305,7 @@ export function createPostSite(mission,seed=2179){
 }
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
@@ -405,6 +407,18 @@ export function createNav(site,radius=.42){
   field(x,z){const dist=new Int32Array(w*h).fill(-1),g=snap(x,z);if(g<0)return dist;const q=new Int32Array(w*h);let a=0,b=0;q[b++]=g;dist[g]=0;
    while(a<b){const c=q[a++],i=c%w,j=(c-i)/w,d=dist[c]+1,g2=gate.get(c)?.to;if(g2!==undefined&&dist[g2]<0&&free(g2)){dist[g2]=d;q[b++]=g2;}if(i>0&&dist[c-1]<0&&free(c-1)){dist[c-1]=d;q[b++]=c-1;}if(i<w-1&&dist[c+1]<0&&free(c+1)){dist[c+1]=d;q[b++]=c+1;}if(j>0&&dist[c-w]<0&&free(c-w)){dist[c-w]=d;q[b++]=c-w;}if(j<h-1&&dist[c+w]<0&&free(c+w)){dist[c+w]=d;q[b++]=c+w;}}
    return dist;},
+  // Follow an already computed spatial distance field to its first usable shaft.
+  // A deck name alone cannot distinguish detached components on the same plan.
+  firstWell(field,x,z){
+   let c=snap(x,z);if(c<0||field[c]<0)return null;
+   for(let left=field[c]+1;field[c]>0&&left-->0;){
+    const g=gate.get(c);if(g&&free(g.to)&&field[g.to]>=0&&field[g.to]<field[c])return g.well;
+    const i=c%w,j=(c-i)/w;let next=c;
+    for(const k of [i>0?c-1:-1,i<w-1?c+1:-1,j>0?c-w:-1,j<h-1?c+w:-1])if(free(k)&&field[k]>=0&&field[k]<field[next])next=k;
+    if(next===c)return null;c=next;
+   }
+   return null;
+  },
   // Direction to walk from (x,z) down a field; null when there is no route.
   toward(field,x,z){const c=snap(x,z);if(c<0||field[c]<0)return null;if(field[c]===0)return {x:0,z:0,left:0};{const g=gate.get(c);if(g&&field[g.to]>=0&&field[g.to]<field[c])return {x:0,z:0,left:field[c]*step,well:g.well};}let best=c;const i=c%w,j=(c-i)/w;
    for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=w||nj>=h)continue;const k=nj*w+ni;if(field[k]<0||!free(k))continue;if(di&&dj&&(!free(c+di)||!free(c+dj*w)))continue;if(field[k]<field[best])best=k;}

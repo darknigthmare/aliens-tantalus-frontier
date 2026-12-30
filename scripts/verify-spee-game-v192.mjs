@@ -20,9 +20,9 @@ const graduate=c=>{for(const s of ['briefing_koury','armory_prep','ftl_hyperslee
 // Settles chapters from their real objectives; the walk itself is covered by the mission tests.
 const settle=(c,upTo,pick={})=>{while(c.state.completed<upTo){const m=c.missions().find(e=>e.mission.kind==='main'&&e.available&&!e.done).mission,choices={};for(const o of m.objectives)if(o.type==='choice')choices[o.stage]=pick[o.stage]??o.options[0][0];c.finish({missionId:m.id,ok:true,kills:4,shots:20,hits:12,civiliansSaved:3,civiliansLost:0,choices,squadHurt:[],health:80,arsenal:c.arsenal.checkpoint(),medical:c.medical.checkpoint()});}};
 
-test('V192 catalogue: 58 missions, all kinds, known places never in the campaign',()=>{
- const v=validateGameCatalog();assert.equal(v.count,58);
- const n=k=>MISSIONS.filter(m=>m.kind===k).length;assert.deepEqual([n('main'),n('loyalty'),n('faction'),n('expedition'),n('homage'),n('archive')],[12,7,5,21,10,3]);
+test('V192 catalogue plus RPG variants: 61 missions, all kinds, known places never in the campaign',()=>{
+ const v=validateGameCatalog();assert.equal(v.count,61);assert.equal(MISSIONS.filter(m=>m.referenceVariant==='rpg').length,3);
+ const n=k=>MISSIONS.filter(m=>m.kind===k).length;assert.deepEqual([n('main'),n('loyalty'),n('faction'),n('expedition'),n('homage'),n('archive')],[12,7,5,21,13,3]);
  for(const m of MISSIONS.filter(q=>q.kind==='main'))assert.ok(m.worldId.startsWith('OR-')&&!m.homageSite);
  assert.ok(!MISSIONS.includes(AVP_MISSION));
 });
