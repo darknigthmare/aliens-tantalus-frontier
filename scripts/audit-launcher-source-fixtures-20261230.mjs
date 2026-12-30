@@ -13,6 +13,16 @@ const freeze = value => {
   return value;
 };
 const shared = freeze({
+  "scripts/verify-audit-continuation-v157.mjs": ["f9e5a7b74720e8fa1bb4ccd8a82e18abba9616034a7eca582d7a626b1c5f5556"],
+  "scripts/verify-audit-continuation-v158.mjs": ["8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db"],
+  "scripts/verify-campaigns-after-fiorina-v188.mjs": ["6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554"],
+  "scripts/verify-bibles-continuation-20261202.mjs": ["ceaf1c992a6c3a3f4632105479c4be1303d5cd73c9a6aa1c0b599073acde68ac"],
+  "scripts/verify-bibles-continuation-pass2-20261202.mjs": ["edf1866ee56fb891142801e95454ff2ff9f587ad1b7ec8abcc49a09c3c7765c4"],
+  "scripts/verify-bibles-continuation-pass3-20261202.mjs": ["53b66d00ba4074f07e68492f01d56a138f63324456b5d5291cfa0b1040767aff"],
+  "scripts/verify-bibles-continuation-pass4-20261203.mjs": ["9f335caff70f473a729adeae3e72f40029bdd0210a0bfa2c1d45593c02e01670"],
+  "scripts/verify-bibles-continuation-pass5-20261203.mjs": ["9fa97376b2dd1563a4be9d66de493263f56177d3c1b7fe88664233d6871f3211"],
+  "scripts/verify-bibles-continuation-pass6-20261203.mjs": ["24cf5888eb34cb674deec70d311df3b16f040e4298afea44c52e498bdc6c85c8"],
+  "scripts/verify-bibles-continuation-pass7-20261203.mjs": ["3947e68392cf396e6ffff3746acd5d1bc35c822742ac95f83a812d488cea5c84"],
   'scripts/build-asset-filter.mjs': ['4a9da0d050ec934ef049aeb898f848909f3e200883e3ece6a1779e42c2034eeb', '018875ddaaae73983d49ab5a1d1c3b1af40f92c4fbf677e933e3627c0f762004'],
   'scripts/verify-river-of-pain-succession.mjs': ['c9c18b89c9d5da3d6e3d0b8ce38c71e6f3810182dec09eb22b1d71a08c52017a'],
   'scripts/verify-aliens1986-dlc-integration.mjs': ['d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a'],

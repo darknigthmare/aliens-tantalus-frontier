@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -34,7 +35,7 @@ const gameCatalogueCounts = { ...liveCatalogueCounts, weapons: liveCatalogueCoun
   total: liveCatalogueCounts.total - WEAPON_ADDITION_IDS_V188.length - ENEMY_CATALOG_ADDITIONS_V188.length };
 
 const prefix = 'docs/forge/xeno-trials/';
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const bytes = name => read(prefix + name);
 const current = JSON.parse(bytes('progress-v157.json'));
 const previous = JSON.parse(bytes('progress-v156.json'));

@@ -469,6 +469,76 @@ const currentHostFixtures20270102 = Object.freeze({
       edits: [[0, 1916], [2127, 5706]]
     },
   ],
+  "scripts/verify-audit-continuation-v157.mjs": [
+    {
+      currentSha256: "aed47d1b35869d03539e13a6e9c490512693142a34991b86e095747617fd30c8",
+      previousSha256: "f9e5a7b74720e8fa1bb4ccd8a82e18abba9616034a7eca582d7a626b1c5f5556",
+      edits: [[99, 2939], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [3057, 19260]]
+    },
+  ],
+  "scripts/verify-audit-continuation-v158.mjs": [
+    {
+      currentSha256: "b3d2c5c5f2551145ea6c23550776c27436f4d5ee56cf62dbd71a82cdbd38e02e",
+      previousSha256: "8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db",
+      edits: [[99, 1870], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1988, 19701]]
+    },
+  ],
+  "scripts/verify-campaigns-after-fiorina-v188.mjs": [
+    {
+      currentSha256: "da0aaf1522dc76c7609f86f2f3fab16fa5b7670222d8351373b39e1c6eaa8389",
+      previousSha256: "6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554",
+      edits: [[94, 296], "// Fixtures: the live CAMPAIGNS catalogue and the repository bytes. Injections: mutated copies of the\n", [411, 1319], "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1441, 5540]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-20261202.mjs": [
+    {
+      currentSha256: "214f9dd2c994f8aedef7db5d551f63e2c49c769fd671c2ceb25c2a9bbd07450b",
+      previousSha256: "ceaf1c992a6c3a3f4632105479c4be1303d5cd73c9a6aa1c0b599073acde68ac",
+      edits: [[96, 520], [649, 887], "  assert.deepEqual(verify(), { successors: Object.keys(receipts).length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [1028, 1527], "    const bytes = readFileSync(new URL('../' + target, import.meta.url));\n", [1565, 2296]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass2-20261202.mjs": [
+    {
+      currentSha256: "bee91812912b852d3d79e6be9a2a77b5cd62f9c36ebf3991cff443397d934781",
+      previousSha256: "edf1866ee56fb891142801e95454ff2ff9f587ad1b7ec8abcc49a09c3c7765c4",
+      edits: [[96, 768], [897, 1532], "  assert.deepEqual(verify(), { successors: Object.keys(receipts).length,\n", [1615, 2387], "    const bytes = readFileSync(new URL('../' + path, import.meta.url));\n", [2423, 3203]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass3-20261202.mjs": [
+    {
+      currentSha256: "b250c1ca03fe6597807663235dbf126ffc06e18f5a02d9d44aa88e06cb9a995d",
+      previousSha256: "53b66d00ba4074f07e68492f01d56a138f63324456b5d5291cfa0b1040767aff",
+      edits: [[96, 971], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1099, 2887], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3011, 6308]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass4-20261203.mjs": [
+    {
+      currentSha256: "bbf4ea519059907fa95b4378519bdeef2c5269df5fa4b1d27bef159d8dfd5309",
+      previousSha256: "9f335caff70f473a729adeae3e72f40029bdd0210a0bfa2c1d45593c02e01670",
+      edits: [[96, 1100], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1228, 3132], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3256, 6974]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass5-20261203.mjs": [
+    {
+      currentSha256: "f7f159f6bce804bc2701a25150f8c22c101b7e92999cff5cabd280242d59e120",
+      previousSha256: "9fa97376b2dd1563a4be9d66de493263f56177d3c1b7fe88664233d6871f3211",
+      edits: [[96, 1229], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1357, 3347], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3471, 7321]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass6-20261203.mjs": [
+    {
+      currentSha256: "2776460cda86e6f9634f2fb8c956479579063fe86359cea708e554a6e4a798ad",
+      previousSha256: "24cf5888eb34cb674deec70d311df3b16f040e4298afea44c52e498bdc6c85c8",
+      edits: [[96, 1358], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1486, 3560], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [3684, 7726]]
+    },
+  ],
+  "scripts/verify-bibles-continuation-pass7-20261203.mjs": [
+    {
+      currentSha256: "18b68f0e1f1028c6a537c39bc0535a3b6709f63ebf7f45db3ca4c5ed5b3a49b1",
+      previousSha256: "3947e68392cf396e6ffff3746acd5d1bc35c822742ac95f83a812d488cea5c84",
+      edits: [[96, 1750], "const readSource = path => readFileSync(new URL('../' + path, import.meta.url));\n", [1878, 4021], "  assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });\n", [4145, 8340]]
+    },
+  ],
 });
 const currentHostRows20270102 = path => Object.hasOwn(currentHostFixtures20270102,path)?currentHostFixtures20270102[path]:undefined;
 const currentHostTarget20270102 = path => [...recovery].reverse().find(([links]) => Object.hasOwn(links,path))?.[0][path].currentSha256??currentHostRows20270102(path)?.[0].previousSha256;

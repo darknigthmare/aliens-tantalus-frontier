@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -21,7 +22,7 @@ import { SPECIAL_OPERATION_COUNTS_V131 as operationCounts, SPECIAL_OPERATIONS_V1
 import { PLAYER_APPEARANCE_IMAGE_LIMIT_V129 as appearanceImageLimit } from '../src/player-appearance-runtime-v126.js';
 
 const prefix = 'docs/forge/xeno-trials/';
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const bytes = name => read(prefix + name);
 const current = JSON.parse(bytes('progress-v158.json'));
 const previous = JSON.parse(bytes('progress-v157.json'));

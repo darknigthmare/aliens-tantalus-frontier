@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Explicit, read-only succession of the immutable V156 audit to V157.
  * No git history is needed: the predecessor documents are anchored here and
  * every changed predecessor source needs a declared old/new transition.
@@ -15,7 +16,7 @@ export const AUDIT_PREDECESSOR_DOCUMENTS_V157 = Object.freeze({
 });
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sortedKeys = value => Object.keys(value).sort();
 const validHash = hash => typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash);
 
