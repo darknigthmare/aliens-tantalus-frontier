@@ -21,6 +21,151 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/verify-alien-earth-integration-v12.mjs": [
+    {
+      "currentSha256": "c969deddb38d065612bf105e85b6aa22e878f06f40efcbfee2b145352cbe58ef",
+      "previousSha256": "af709599770386ed2bb8fab815bf9d18c7d8d96426531ecd6df8c5cf5e5ed6a9",
+      "edits": [
+        [
+          0,
+          354
+        ],
+        [
+          396,
+          690
+        ],
+        [
+          798,
+          17170
+        ],
+        [
+          17299,
+          19588
+        ],
+        [
+          19716,
+          20722
+        ],
+        [
+          21143,
+          21303
+        ],
+        [
+          24922,
+          25313
+        ],
+        [
+          25709,
+          26825
+        ]
+      ]
+    },
+  ],
+  "scripts/public-alien-earth-dlc-admissions.mjs": [
+    {
+      "currentSha256": "f18a99043576ec967a9835a1b543bd5f83fe8c0e262f3b901d41d179c04cba99",
+      "previousSha256": "46104ee99825380a806ec0c2c3f42175827755ed76ad15abb45917a11fcfb967",
+      "edits": [
+        [
+          0,
+          3001
+        ],
+        [
+          3829,
+          3962
+        ],
+        [
+          11678,
+          16196
+        ],
+        [
+          16280,
+          17971
+        ]
+      ]
+    },
+  ],
+  "scripts/build-alien-earth-dlc.mjs": [
+    {
+      "currentSha256": "96105a3ad5eceed02c29d2bc308aa717f298970e3363585ee130039fc7a57b83",
+      "previousSha256": "3363fa1b037711ed0d4f878dbac49aa6f6afbfb14d01f0b1637fd0f675dc2635",
+      "edits": [
+        [
+          0,
+          312
+        ],
+        "  EARTH_RASTER_FILES_V12 } from './public-alien-earth-dlc-admissions.mjs';\n",
+        [
+          496,
+          2707
+        ],
+        [
+          2766,
+          3056
+        ],
+        "  const bodies = graph.map(({ path, code, dependencies }) => {\n",
+        [
+          3838,
+          4508
+        ],
+        "    + 'globalThis.EARTH_RASTER_INLINE_V12 = ' + JSON.stringify(inline) + ';\\n' + bodies.join('\\n');\n",
+        [
+          4727,
+          5114
+        ],
+        "  const html = template.replace('<link rel=\"stylesheet\" href=\"earth.css\">', () => '<style>\\n' + css + '\\n</style>')\n",
+        [
+          5877,
+          6297
+        ],
+        [
+          6414,
+          6819
+        ],
+        "  let ancestor = target;\n  while (true) {\n    try { assert.equal((await lstat(ancestor)).isSymbolicLink(), false, 'Earth output symlink'); }\n    catch (error) { if (error.code !== 'ENOENT') throw error; }\n    const parent = dirname(ancestor); if (parent === ancestor) break; ancestor = parent;\n",
+        [
+          7250,
+          7254
+        ],
+        "  const files = await Promise.all(paths.map(async path => [path, await regularFile(source, path)]));\n",
+        [
+          7545,
+          7652
+        ],
+        "  for (const [path, bytes] of files) {\n    await mkdir(dirname(join(target, path)), { recursive: true });\n    await writeFile(join(target, path), bytes);\n",
+        [
+          7813,
+          7817
+        ],
+        "  return { runtimeRoot: EARTH_RUNTIME_ROOT_V12, files: paths.length, modules: graph.length,\n    images: EARTH_RASTER_FILES_V12.length, saveNamespace: 'atf.dlc.alien-earth.s1.profile-1' };\n",
+        [
+          8057,
+          8886
+        ]
+      ]
+    },
+  ],
+  "scripts/qa-river-of-pain.py": [
+    {
+      "currentSha256": "24379310f27bcedea9f0da6c1e7aa6506864f0b89befa4c31de946597f42d93c",
+      "previousSha256": "d28119f9cdbad01eddd61976d8356d55500f1d6a28f63cc991ddf6171cf9ca76",
+      "edits": [
+        [
+          0,
+          8393
+        ],
+        [
+          8471,
+          8546
+        ],
+        "                      page.locator('script[type=\"module\"]').evaluate(\"(el)=>el.src\")==base+ROUTE+\"integration.js\")\n",
+        [
+          8698,
+          18886
+        ]
+      ]
+    },
+  ],
   "scripts/public-aliens1986-dlc-admissions.mjs": [
     {
       "currentSha256": "37f4398ed6770990962051645b103719027c6ba91d571bc6b6d60a98cc7d3be8",
@@ -90,6 +235,39 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   ".github/workflows/alien-earth-dlc.yml": [
+    {
+      "currentSha256": "5a118fc5639df6e5df75507e8c5cc86526ea93619832d4e928f3d7537e109eff",
+      "previousSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
+      "edits": [
+        [
+          0,
+          1184
+        ],
+        [
+          1296,
+          1850
+        ],
+        "        run: node scripts/build-alien-earth-dlc.mjs\n",
+        [
+          2014,
+          2238
+        ],
+        "          import os, shutil\n",
+        [
+          2273,
+          2357
+        ],
+        "          shutil.make_archive(str(work / 'earth-export/ALIEN_EARTH_V12_MODULE_PUBLIC'), 'zip', work / 'earth-public', 'dlc/alien-earth/v12')\n",
+        [
+          2892,
+          5204
+        ],
+        [
+          5355,
+          7064
+        ]
+      ]
+    },
     {
       currentSha256: "46741e599bf9873a3d9d2cabd827b95f758167757134200dca3687b3de23b789",
       previousSha256: "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
@@ -209,6 +387,48 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-alien-earth-integration-v12.py": [
     {
+      "currentSha256": "aa3924151ced7fe0c6a1fc915b947af748f204e567c27e83ccb818b1d9b05ed5",
+      "previousSha256": "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
+      "edits": [
+        [
+          0,
+          19364
+        ],
+        "                page.goto(host_url, wait_until=\"networkidle\")\n",
+        [
+          19439,
+          19492
+        ],
+        [
+          19617,
+          20167
+        ],
+        "            assert \"12.0.0\" in page.locator(\"#panel\").inner_text(), \"Title version is not 12.0.0\"\n",
+        [
+          20941,
+          31274
+        ],
+        "            page.goto(host_url, wait_until=\"networkidle\")\n",
+        [
+          31345,
+          31378
+        ],
+        "                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()\n",
+        [
+          31496,
+          31615
+        ],
+        [
+          31813,
+          33183
+        ],
+        [
+          33365,
+          42286
+        ]
+      ]
+    },
+    {
       currentSha256: "e560d6e90b4a114ccb63ca731cbbf59e85c108b2f58afa2deffaa32a2f85ccfb",
       previousSha256: "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
       edits: [[0, 19364], "                page.goto(host_url, wait_until=\"networkidle\")\n", [19439, 19492], [19617, 30598], "            page.goto(host_url, wait_until=\"networkidle\")\n", [30669, 30702], "                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()\n", [30820, 30939], [31137, 32507], [32689, 41610]]
@@ -256,6 +476,29 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-campaign-lethe-v163.py": [
     {
+      "currentSha256": "4d27f27ab6a9916bdda7cf990ad486fa2d58bd776f60ec8e9f782a4fc468f5b8",
+      "previousSha256": "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
+      "edits": [
+        [
+          0,
+          27096
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          27183,
+          28436
+        ],
+        [
+          29681,
+          36408
+        ],
+        [
+          37180,
+          38769
+        ]
+      ]
+    },
+    {
       currentSha256: "62fb10cc8baf53cb236ca74799d9897050f6e1aec8c104a8a1e5775f766d469e",
       previousSha256: "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
       edits: [[0, 27123], [27150, 36752]]
@@ -293,6 +536,30 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/qa-fiorina-native-v114.mjs": [
+    {
+      "currentSha256": "02b62a1c1ef92c82c1aceebb096747e89faba66a23922c4b63c6b71b7b58f723",
+      "previousSha256": "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
+      "edits": [
+        [
+          0,
+          9864
+        ],
+        "    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });\n",
+        [
+          9957,
+          10566
+        ],
+        "    check(`${cut}: briefing identifies Ripley and the partial adaptation`, brief.includes('RIPLEY') && brief.includes('adaptation reste partielle') && brief.includes('FUSÉES DE DIVERSION'), brief);\n",
+        [
+          11182,
+          11301
+        ],
+        [
+          12520,
+          17100
+        ]
+      ]
+    },
     {
       currentSha256: "6dd4fe42de6dd227c7c9901d6c2cbc5e3160dbffe4725e426517005a950516c4",
       previousSha256: "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
