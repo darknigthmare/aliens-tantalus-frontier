@@ -42,6 +42,40 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
     "variants": [
       {
+        "currentSha256": "5a118fc5639df6e5df75507e8c5cc86526ea93619832d4e928f3d7537e109eff",
+        "fixtureSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            1184
+          ],
+          [
+            1296,
+            1850
+          ],
+          "        run: node scripts/build-alien-earth-dlc.mjs\n",
+          [
+            2014,
+            2238
+          ],
+          "          import os, shutil\n",
+          [
+            2273,
+            2357
+          ],
+          "          shutil.make_archive(str(work / 'earth-export/ALIEN_EARTH_V12_MODULE_PUBLIC'), 'zip', work / 'earth-public', 'dlc/alien-earth/v12')\n",
+          [
+            2892,
+            5204
+          ],
+          [
+            5355,
+            7064
+          ]
+        ]
+      },
+      {
         "currentSha256": "46741e599bf9873a3d9d2cabd827b95f758167757134200dca3687b3de23b789",
         "fixtureSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -680,6 +714,49 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
     "variants": [
       {
+        "currentSha256": "aa3924151ced7fe0c6a1fc915b947af748f204e567c27e83ccb818b1d9b05ed5",
+        "fixtureSha256": "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            19364
+          ],
+          "                page.goto(host_url, wait_until=\"networkidle\")\n",
+          [
+            19439,
+            19492
+          ],
+          [
+            19617,
+            20167
+          ],
+          "            assert \"12.0.0\" in page.locator(\"#panel\").inner_text(), \"Title version is not 12.0.0\"\n",
+          [
+            20941,
+            31274
+          ],
+          "            page.goto(host_url, wait_until=\"networkidle\")\n",
+          [
+            31345,
+            31378
+          ],
+          "                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()\n",
+          [
+            31496,
+            31615
+          ],
+          [
+            31813,
+            33183
+          ],
+          [
+            33365,
+            42286
+          ]
+        ]
+      },
+      {
         "currentSha256": "e560d6e90b4a114ccb63ca731cbbf59e85c108b2f58afa2deffaa32a2f85ccfb",
         "fixtureSha256": "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -857,6 +934,30 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-campaign-lethe-v163.py": {
     "fixtureSha256": "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
     "variants": [
+      {
+        "currentSha256": "4d27f27ab6a9916bdda7cf990ad486fa2d58bd776f60ec8e9f782a4fc468f5b8",
+        "fixtureSha256": "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            27096
+          ],
+          "        page.goto(args.base, wait_until='domcontentloaded')\n",
+          [
+            27183,
+            28436
+          ],
+          [
+            29681,
+            36408
+          ],
+          [
+            37180,
+            38769
+          ]
+        ]
+      },
       {
         "currentSha256": "62fb10cc8baf53cb236ca74799d9897050f6e1aec8c104a8a1e5775f766d469e",
         "fixtureSha256": "0e1f4f82d76611b55609c215a0d2457340cc168e9321bdce2af3a4a8164645a5",
@@ -1089,6 +1190,31 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-fiorina-native-v114.mjs": {
     "fixtureSha256": "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
     "variants": [
+      {
+        "currentSha256": "02b62a1c1ef92c82c1aceebb096747e89faba66a23922c4b63c6b71b7b58f723",
+        "fixtureSha256": "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            9864
+          ],
+          "    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });\n",
+          [
+            9957,
+            10566
+          ],
+          "    check(`${cut}: briefing identifies Ripley and the partial adaptation`, brief.includes('RIPLEY') && brief.includes('adaptation reste partielle') && brief.includes('FUSÉES DE DIVERSION'), brief);\n",
+          [
+            11182,
+            11301
+          ],
+          [
+            12520,
+            17100
+          ]
+        ]
+      },
       {
         "currentSha256": "6dd4fe42de6dd227c7c9901d6c2cbc5e3160dbffe4725e426517005a950516c4",
         "fixtureSha256": "5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead",
