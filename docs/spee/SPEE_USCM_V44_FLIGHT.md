@@ -1,0 +1,2 @@
+# V44 — Vol local
+Translation inertielle, poussée normalisée, gravité injectée, carburant abstrait, intégrité, amarrage par distance/vitesse relative, désamarrage. Valeurs originales provisoires. Pas de rotation 6DOF, orientation port, suivi port mobile, collision, atmosphère, FTL, coordonnées V23, cockpit ou renderer. Tests écrits non exécutés. Aucun merge/deploy.

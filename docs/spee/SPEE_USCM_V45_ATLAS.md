@@ -1,0 +1,2 @@
+# V45 — Atlas et FTL
+Graphe de systèmes avec provenance, Dijkstra, routes fermées, transit abstrait, carburant débité au départ, hypersommeil indicateur, arrivée et temps restant. Aucun catalogue canon importé, coordonnées, événements, escales simulées, sauvegarde durable, horloge globale, flotte ou UI raccordés. Route fournie à beginTransit doit provenir du planificateur fiable; pas de validation cryptographique ni réservation ledger. Valeurs originales provisoires. Tests écrits non exécutés. Aucun merge/deploy.

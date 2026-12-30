@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund && npm ci --prefix tools/spee-preview --ignore-scripts --no-audit --no-fund",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
@@ -20,8 +21,10 @@
     }
   ],
   "rewrites": [
+    { "source": "/tantalus", "destination": "/tantalus/index.html" },
+    { "source": "/uscm", "destination": "/uscm/game.html" },
     { "source": "/depth-lab-v97", "destination": "/depth-lab-v97.html" },
     { "source": "/xeno-trials", "destination": "/xeno-trials.html" },
-    { "source": "/((?!assets/|src/|dlc(?:/|$)|archives(?:/|$)|docs?(?:/|$)|tests?(?:/|$)|scripts(?:/|$)|references?(?:/|$)|exports?(?:/|$)|captures?(?:/|$)|screenshots?(?:/|$)|\\.git(?:/|$)|\\.env[^/]*(?:/|$)|\\.qa[^/]*(?:/|$)|\\.vercel(?:/|$)|depth-lab-v97(?:\\.html)?(?:/|$)|xeno-trials(?:\\.html)?(?:/|$)|.*\\.css$|manifest\\.webmanifest$|sw\\.js$|build-info\\.json$|LICENSE_NOTICE\\.md$).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|uscm(?:/|$)|tantalus(?:/|$)|src/|dlc(?:/|$)|archives(?:/|$)|docs?(?:/|$)|tests?(?:/|$)|scripts(?:/|$)|references?(?:/|$)|exports?(?:/|$)|captures?(?:/|$)|screenshots?(?:/|$)|\\.git(?:/|$)|\\.env[^/]*(?:/|$)|\\.qa[^/]*(?:/|$)|\\.vercel(?:/|$)|depth-lab-v97(?:\\.html)?(?:/|$)|xeno-trials(?:\\.html)?(?:/|$)|.*\\.css$|manifest\\.webmanifest$|sw\\.js$|build-info\\.json$|LICENSE_NOTICE\\.md$).*)", "destination": "/index.html" }
   ]
 }

@@ -623,7 +623,7 @@ try:
                         page.on('requestfailed', lambda request, name=scenario_id: report['requestFailures'].append(dict(id=name, url=request.url, failure=request.failure)))
                         page.on('response', lambda response, name=scenario_id: report['httpErrors'].append(dict(id=name, url=response.url, status=response.status)) if response.status >= 400 else None)
                         page.on('dialog', lambda dialog: dialog.accept())
-                        page.goto(args.base, wait_until='domcontentloaded')
+                        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
                         page.locator('#title-start').click()
                         page.locator('#title-options').click()
                         page.locator('#save-import').set_input_files(dict(name=scenario_id + '.json', mimeType='application/json', buffer=raw))

@@ -1,0 +1,65 @@
+// Controls and readouts use the operation's accepted equipment state.
+export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project}){
+ let pending=null;
+ const queue=(op,action)=>{pending={op,action};hide();};
+ function open(){
+  const op=G.op,q=op?.sentryNear;
+  if(G.mode!=='field'||!q||G.panel)return;
+  sheet('UA-571-C',[
+   h('p',{},`${q.rounds} / 500 · ${L(q.enabled?'ua_ready':'ua_standby')}`),
+   h('p',{},L('ua_sectorHint')),
+   h('div',{cls:'list'},
+    btn(L(q.enabled?'ua_disable':'ua_enable'),()=>queue(op,'toggle')),
+    btn(L('ua_orient'),()=>queue(op,'orient')),
+    btn(`${L('ua_reload')} (${q.reserve??0})`,()=>queue(op,'reload'),{disabled:q.rounds>=500||!(q.reserve>0)}),
+    btn(L('ua_recover'),()=>queue(op,'recover')))
+  ],[],460,hide);
+ }
+ return {
+  input(i,hit){
+   if(G.mode!=='field'){pending=null;return;}
+   i.smartgunMode=Boolean(i.smartgunMode||hit('KeyJ'));
+   if(pending){if(pending.op===G.op)i.sentryAction=pending.action;pending=null;}
+   if(G.op.sentryNear){
+    if(hit('KeyO'))i.sentryAction='orient';
+    if(hit('KeyK'))i.sentryAction='recover';
+    if(hit('KeyY'))i.sentryAction='toggle';
+    if(i.reload){i.sentryAction='reload';i.reload=false;}
+    if(i.turret){i.turret=false;queueMicrotask(open);}
+   }
+   if(i.sentryAction){i.fire=false;i.use=false;i.usePressed=false;}
+  },
+  update(){
+   const op=G.mode==='field'?G.op:null,s=op?.smartgun,q=op?.sentryNear;
+   const visible=s&&op.armed&&op.arsenal.state.activeWeapon==='m56_smartgun'&&!op.player.vehicle&&!op.player.loader&&!op.player.tracker&&!op.player.welding;
+   const sg=document.getElementById('smartgun'),lock=document.getElementById('smartgun-lock'),sentry=document.getElementById('sentry');
+   sg.hidden=!visible;sentry.hidden=!q;lock.hidden=true;
+   const modeButton=document.querySelector('[data-control="KeyJ"]'),sentryButton=document.querySelector('[data-control="KeyT"]');
+   if(modeButton)modeButton.hidden=!visible;
+   if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
+   if(visible){
+    sg.dataset.phase=s.phase;
+    put('smartgun',[s.mode,s.phase,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
+     h('b',{},`M56 · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
+     h('div',{},L('sg_'+s.phase)),
+     s.phase==='acquiring'?h('progress',{value:s.progress??0,max:1,'aria-label':L('sg_acquiring')}):null,
+     h('small',{},`${keyName('KeyJ')} / L3 + Y (△) · ${L('sg_switch')}`)
+    ]);
+    if(s.target&&['acquiring','locked'].includes(s.phase)){
+     const at=project(s.target);
+     if(at.z>-1&&at.z<1&&Math.abs(at.x)<1&&Math.abs(at.y)<1){
+      lock.hidden=false;lock.dataset.phase=s.phase;lock.style.left=`${(at.x*.5+.5)*100}%`;lock.style.top=`${(-at.y*.5+.5)*100}%`;
+     }
+    }
+   }
+   if(q){
+    const state=({hold:'standby',searching:'ready',friendly:'iff',servicing:({reload:'reloading',recover:'recovering',orient:'orienting'})[q.task?.kind]??'standby'})[q.state]??q.state;
+    put('sentry',[q.id,q.rounds,state,q.task?.kind,Math.round((q.task?.progress??0)*20),L('sg_switch')].join(),()=>[
+     h('b',{},`UA-571-C · ${q.rounds} / 500`),h('div',{},L('ua_'+state)),
+     q.task?h('progress',{value:q.task.progress??0,max:1,'aria-label':L('ua_'+q.task.kind)}):null,
+     h('small',{},`${keyName('KeyT')} · ${L('ua_manage')} / ${keyName('KeyR')} · ${L('kReload')}`)
+    ]);
+   }
+  }
+ };
+}

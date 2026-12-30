@@ -1,3 +1,4 @@
+import { buildCommonLauncher } from './build-common-launcher.mjs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -84,7 +85,9 @@ export async function stampReleaseV143(root, output, { env = process.env } = {})
   if (!/^const CACHE = 'atf-v143-[a-z0-9-]+';$/m.test(worker)) throw new Error('Unrecognized service worker cache declaration.');
   await writeFile(join(output, 'sw.js'), worker.replace(/^const CACHE = 'atf-v143-[a-z0-9-]+';$/m, `const CACHE = '${cacheName}';`));
   const html = await readFile(join(output, 'index.html'), 'utf8');
-  await writeFile(join(output, 'index.html'), stampReleaseHtmlV143(html, release));
+  const stampedHtml = stampReleaseHtmlV143(html, release);
+  await writeFile(join(output, 'index.html'), stampedHtml);
+  try { await readFile(join(output, 'tantalus/index.html')); await writeFile(join(output, 'tantalus/index.html'), stampedHtml); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const trialsHtml = await readFile(join(output, 'xeno-trials.html'), 'utf8');
   await writeFile(join(output, 'xeno-trials.html'), stampXenoTrialsHtmlV207(trialsHtml, release));
   // Spec 012: the hidden developer tools are fingerprinted by file name only; their directory
@@ -116,6 +119,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   // Spec 012 (owner decision 2026-11-23): hidden developer tools and their inline isolation bootstrap.
   const devTools = await shipDevToolsV188(root, output);
   console.log(`Developer tools shipped hidden: ${devTools.files} files under a ${devTools.path.length}-character path (${process.env.ATF_DEV_TOOLS_PATH ? 'ATF_DEV_TOOLS_PATH' : 'documented default'}).`);
+  await buildCommonLauncher(root, output);
   const result = await stampReleaseV143(root, output);
   console.log(`Release ${result.buildId}: ${result.files.length} fingerprinted files; save schema ${result.saveSchema}.`);
 }

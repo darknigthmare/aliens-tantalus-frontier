@@ -1,0 +1,16 @@
+{
+  "name": "tantalus-spee-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test:film-pose": "node --test verify-xeno-film-pose.mjs verify-iconic-equipment.mjs verify-iconic-vehicles.mjs verify-iconic-hands.mjs verify-dropship-flight.mjs verify-hangar-models.mjs verify-dropship-cargo-view.mjs verify-cargo-mode.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "7.2.2"
+  }
+}

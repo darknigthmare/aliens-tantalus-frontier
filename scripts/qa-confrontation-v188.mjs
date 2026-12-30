@@ -60,7 +60,7 @@ async function navigate(page, view) {
   await page.locator(`[data-view="${view}"]`).click();
 }
 async function importProfile(page, save, name) {
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
   await page.locator('#title-options').click();
   await page.locator('#save-import').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(save)) });
   await page.waitForFunction(() => document.querySelector('#save-import').value === '');
@@ -89,7 +89,7 @@ const hearing = page => page.locator('dialog[data-confrontation-v188]');
   check('A: touch · silence costs nothing', /ÉCHANGE 4\/8 · TERRAIN 2\/10 · CRÉDIBILITÉ 2\/3/.test(await statusText(page)), await statusText(page));
   const before = (await stored(page)).storyCampaignV188.confrontationsV188?.['act5-halloran-quay'];
   check('A: each exchange is saved', before?.round === 3 && before?.ground === 2 && before?.credibility === 2, before);
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
+  await page.goto(new URL('/tantalus/', baseUrl).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
   await page.locator('#title-continue').click(); await page.waitForTimeout(800);
   // The save reopens on the command view, whose table reopens the hearing by itself (modal); navigate only otherwise.
   if (!(await hearing(page).isVisible())) await navigate(page, 'command');

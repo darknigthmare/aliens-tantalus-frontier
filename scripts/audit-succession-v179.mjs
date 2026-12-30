@@ -1,3 +1,4 @@
+import {reviewedLauncherSourceBytes20261230} from './audit-launcher-source-fixtures-20261230.mjs';
 /** Exact V178 -> V179 source continuation. No historical receipt is rewritten.
  * This development-only module pins the changed bridges/verifiers separately,
  * avoiding self-referential hashes inside those files. Receipts attest bytes,
@@ -10,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { reviewedDigestV180 } from './audit-succession-v180.mjs';
 const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 export const V179_BASELINE_COMMIT = 'd41b5fc120da2e7a5938308f9d3c852d20e53cc5';
 

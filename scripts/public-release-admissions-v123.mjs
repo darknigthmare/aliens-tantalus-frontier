@@ -523,6 +523,9 @@ const aliensDocs='docs/development/aliens-1986-sprites-v123';
 export function publicReleasePathAdmissionV123(path,{directory=false,built=false}={}) {
   if(typeof path!=='string' || !path || path.includes('\\') || path.startsWith('/')
     || path.split('/').some(part=>!part || part==='.' || part==='..')) return false;
+  // SPEE V123 is unrelated to the historical media import; the exact
+  // source admission remains enforced by verify-public-release-v86.
+  if(path==='docs/spee/SPEE_USCM_V123_INTERFACES_TERMINAUX.md') return built || directory ? false : null;
   // The DLC's V123 is an independent namespace. Its exact source-only list
   // also governs the strict tree walk, before the main V123 naming guard.
   if(path===aliensDocs || path.startsWith(aliensDocs+'/') || aliensSources.has(path))

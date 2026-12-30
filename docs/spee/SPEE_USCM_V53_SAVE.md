@@ -1,0 +1,2 @@
+# V53 — Checkpoint opérationnel
+CI V52 run 51648650486 success. Codec JSON versionné, stockage injecté clé isolée, validation structure minimale et identités événements, reprise transit/production/ruche/escouade. Limite 2 Mi caractères (pas octets). Pas de validation exhaustive des sous-modules, migration, checksum, sauvegarde atomique multi-écrivain, véhicules/construction non raccordés à V50, UI ou cloud. Cinq nouveaux tests écrits, résultats à vérifier. Aucun merge/deploy.

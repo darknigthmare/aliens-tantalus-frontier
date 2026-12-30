@@ -255,7 +255,7 @@ with sync_playwright() as pw:
     page.route('**/assets/audio/music/menu.ogg*', delayed_menu)
     try:
         step('native gesture unlock, real bank loading and mute during a disclosed pending music transfer')
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         open_title_settings(page)
         # The menu transfer is deliberately held only until the native mute.
         # Waiting for every effect here would spend its real network timeout.
@@ -372,7 +372,7 @@ with sync_playwright() as pw:
         fallback_context = browser.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
         fallback = fallback_context.new_page(); fallback.set_default_timeout(30000); watch(fallback, 'missing-manifest-404')
         fallback.route('**/assets/audio/manifest.json', lambda route: route.fulfill(status=404, content_type='application/json', body='{}'))
-        fallback.goto(args.base, wait_until='domcontentloaded')
+        fallback.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         open_title_settings(fallback)
         fallback.wait_for_function('()=>__ATF_AUDIO_V77__.manifestStatus==="unavailable"&&__ATF_AUDIO_V77__.context?.state==="running"&&__ATF_AUDIO_V77__.musicStatus==="silent-missing"')
         state = observed(fallback)

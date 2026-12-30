@@ -68,7 +68,7 @@ async function main(){
   browser=await chromium.launch({headless:true,...(process.env.ATF_CHROMIUM_EXECUTABLE?{executablePath:process.env.ATF_CHROMIUM_EXECUTABLE}:{})});
   const context=await browser.newContext({viewport:{width:1600,height:1000},serviceWorkers:'block'});page=await context.newPage();page.setDefaultTimeout(25000);
   page.on('pageerror',error=>report.pageErrors.push(error.message));page.on('requestfailed',request=>report.requestFailures.push({url:request.url(),error:request.failure()?.errorText}));
-  await page.goto(baseUrl,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click({timeout:45000});await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', baseUrl).href,{waitUntil:'domcontentloaded'});await page.locator('#title-start').click({timeout:45000});await page.locator('#title-options').click();
   const save=createDefaultSave();save.needsPlayerCreationV84=false;save.scene='command';save.settings.coop=true;
   await page.locator('#save-import').setInputFiles({name:'human-gait-idle-profile.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});
   await page.getByText('Sauvegarde importée et migrée.',{exact:true}).waitFor();await page.locator('[data-view="hub"]').click();

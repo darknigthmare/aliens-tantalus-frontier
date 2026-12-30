@@ -403,7 +403,7 @@ def native_loadout_matches(initial, data):
 def import_disclosed_loadout(page, feed):
     data, raw = fixtures[feed]
     phase(feed + ': import disclosed native catalogue loadout and deploy QZ18')
-    page.goto(args.base, wait_until='domcontentloaded')
+    page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     page.locator('#title-start').click(timeout=45000)
     page.locator('#title-options').click()
     page.locator('#save-import').set_input_files({'name': 'reload-' + feed + '.json', 'mimeType': 'application/json', 'buffer': raw})

@@ -5,6 +5,7 @@ import argparse
 import base64
 import json
 import mimetypes
+import os
 from pathlib import Path
 import re
 import threading
@@ -38,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             body, mime = png, 'image/png'
             if self.path.endswith('private.png'):
                 headers['Cache-Control'] = 'private, no-store'
-        elif self.path in ['/', '/index.html']:
+        elif self.path in ['/', '/index.html', '/tantalus/', '/tantalus/index.html']:
             body, mime = b'<!doctype html><title>Worker fixture only</title>', 'text/html'
         elif self.path.endswith('.js'):
             body, mime = b'/* synthetic shell module */', 'application/javascript'
@@ -67,7 +68,7 @@ def checked(label, condition):
 
 try:
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(**({'executable_path': os.environ['ATF_CHROMIUM_EXECUTABLE']} if os.environ.get('ATF_CHROMIUM_EXECUTABLE') else {}))
         context = browser.new_context()
         page = context.new_page()
         page.goto(base)

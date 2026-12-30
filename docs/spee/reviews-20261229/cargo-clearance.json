@@ -1,0 +1,4294 @@
+{
+  "status": "GEOMETRY_CLEAR",
+  "cargoFitValidated": true,
+  "scope": "Unchanged full-scale M577 with door closed and turret deployed. Common-frame exterior/liner/platform. Conservative swept-body obstruction test and sampled real wheel supports over reversible entry/lift path.",
+  "sources": {
+    "apc": {
+      "sha256": "64e1081eea531530c511a4d176ea161cb20e01778250f3d3d3c5351818a7a20e",
+      "bytes": 863396
+    },
+    "exterior": {
+      "sha256": "eeb17ef69fba284a33c29ee58fb119d81efffe77db2f6a8794a18594a7c7211a",
+      "bytes": 1452396
+    },
+    "interior": {
+      "sha256": "6801a2a10cac81b5c43af3335cf4d43d9b26c7580a98d5023a3d02bcc240f637",
+      "bytes": 859920
+    }
+  },
+  "geometry": {
+    "apc": {
+      "min": [
+        -1.6,
+        -0.011925,
+        -3.25
+      ],
+      "max": [
+        1.585,
+        2.748485,
+        4.174
+      ],
+      "size": [
+        3.185,
+        2.76041,
+        7.424001
+      ]
+    },
+    "dropship": {
+      "min": [
+        -6.348,
+        -0.000001,
+        -14.425975
+      ],
+      "max": [
+        6.348,
+        7.64,
+        10.100933
+      ],
+      "size": [
+        12.695999,
+        7.640001,
+        24.526908
+      ]
+    },
+    "interior": {
+      "min": [
+        -2.25,
+        1.96,
+        -4.31
+      ],
+      "max": [
+        2.25,
+        5.52,
+        4.598001
+      ],
+      "size": [
+        4.5,
+        3.560001,
+        8.908002
+      ]
+    }
+  },
+  "frame": {
+    "width": 3.8,
+    "length": 9.2,
+    "centerZ": 0.15,
+    "openRear": 0.72,
+    "openFront": 0.1,
+    "closedDeck": 2.1,
+    "apcTranslation": [
+      0,
+      2.1,
+      -0.312
+    ],
+    "cockpitTranslation": [
+      0,
+      1.5,
+      2.549999952316284
+    ],
+    "projectReconstruction": true
+  },
+  "exterior": {
+    "openPlatform": {
+      "min": [
+        -1.905,
+        0.001936,
+        -4.445306
+      ],
+      "max": [
+        1.905,
+        0.798446,
+        5.093668
+      ],
+      "size": [
+        3.81,
+        0.79651,
+        9.538974
+      ]
+    },
+    "platform": {
+      "min": [
+        -1.905,
+        1.999999,
+        -4.450001
+      ],
+      "max": [
+        1.905,
+        2.180001,
+        5.106601
+      ],
+      "size": [
+        3.81,
+        0.180002,
+        9.556602
+      ]
+    },
+    "carriedApc": {
+      "min": [
+        -1.6,
+        2.114974,
+        -3.560353
+      ],
+      "max": [
+        1.585,
+        4.88607,
+        3.86583
+      ],
+      "size": [
+        3.185,
+        2.771097,
+        7.426183
+      ]
+    },
+    "wheels": [
+      {
+        "name": "wheel_fl",
+        "axle": [
+          1.22,
+          2.786925,
+          1.83991
+        ],
+        "surface": "platform",
+        "supported": true,
+        "gapM": 0.002974,
+        "platformHit": [
+          1.22,
+          2.112,
+          1.83991
+        ]
+      },
+      {
+        "name": "wheel_fr",
+        "axle": [
+          -1.22,
+          2.786925,
+          1.83991
+        ],
+        "surface": "platform",
+        "supported": true,
+        "gapM": 0.002974,
+        "platformHit": [
+          -1.22,
+          2.112,
+          1.83991
+        ]
+      },
+      {
+        "name": "wheel_rl",
+        "axle": [
+          1.22,
+          2.799425,
+          -2.460072
+        ],
+        "surface": "platform",
+        "supported": true,
+        "gapM": 0.002973,
+        "platformHit": [
+          1.22,
+          2.1245,
+          -2.460072
+        ]
+      },
+      {
+        "name": "wheel_rr",
+        "axle": [
+          -1.22,
+          2.799425,
+          -2.460072
+        ],
+        "surface": "platform",
+        "supported": true,
+        "gapM": 0.002973,
+        "platformHit": [
+          -1.22,
+          2.1245,
+          -2.460072
+        ]
+      }
+    ],
+    "cavityWidthProbes": [
+      {
+        "at": [
+          0,
+          3.8,
+          -3.5
+        ],
+        "left": -2.0325,
+        "right": 2.0325,
+        "width": 4.065,
+        "slots": [
+          "interior",
+          "interior"
+        ]
+      },
+      {
+        "at": [
+          0,
+          3.8,
+          -1.7
+        ],
+        "left": -2.0325,
+        "right": 2.0325,
+        "width": 4.065,
+        "slots": [
+          "interior",
+          "interior"
+        ]
+      },
+      {
+        "at": [
+          0,
+          3.8,
+          0.15
+        ],
+        "left": -2.0325,
+        "right": 2.0325,
+        "width": 4.065,
+        "slots": [
+          "interior",
+          "interior"
+        ]
+      },
+      {
+        "at": [
+          0,
+          3.8,
+          2
+        ],
+        "left": -2.0325,
+        "right": 2.0325,
+        "width": 4.065,
+        "slots": [
+          "interior",
+          "interior"
+        ]
+      },
+      {
+        "at": [
+          0,
+          3.8,
+          4
+        ],
+        "left": -2.0325,
+        "right": 2.0325,
+        "width": 4.065,
+        "slots": [
+          "interior",
+          "interior"
+        ]
+      }
+    ],
+    "ceilingY": 5.320001,
+    "contacts": {
+      "contactToleranceM": 0.000001,
+      "trianglePairs": 0,
+      "testedPairs": 0,
+      "byVehiclePart": {},
+      "byHoldSlot": {},
+      "clusters": 0,
+      "examples": []
+    }
+  },
+  "interior": {
+    "alignment": {
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "frame": "Same authored +Z/Y-up exterior frame; no fitting translation or interior scale"
+    },
+    "treadY": 2.133178,
+    "contacts": {
+      "contactToleranceM": 0.000001,
+      "trianglePairs": 0,
+      "testedPairs": 0,
+      "byVehiclePart": {},
+      "byHoldSlot": {},
+      "clusters": 0,
+      "examples": []
+    }
+  },
+  "path": {
+    "entrySteps": 41,
+    "liftSteps": 12,
+    "poses": [
+      {
+        "phase": "entry",
+        "z": 14,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          14
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              16.15
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              16.15
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.85
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.85
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 13.650927,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          13.650927
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              15.800927
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              15.800927
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.500927
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.500927
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 13.301854,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          13.301854
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              15.451854
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              15.451854
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.151854
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.151854
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 12.95278,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          12.95278
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              15.102781
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              15.102781
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.80278
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.80278
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 12.603707,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          12.603707
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              14.753707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              14.753707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.453707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.453707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 12.254634,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          12.254634
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              14.404634
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              14.404634
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.104634
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.104634
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 11.905561,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          11.905561
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              14.055561
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              14.055561
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.755561
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.755561
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 11.556488,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          11.556488
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              13.706488
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              13.706488
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.406488
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.406488
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 11.207415,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          11.207415
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              13.357415
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              13.357415
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.057415
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.057415
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 10.858341,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          10.858341
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              13.008342
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              13.008342
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.708341
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.708341
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 10.509268,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          10.509268
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              12.659268
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              12.659268
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.359268
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.359268
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 10.160195,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          10.160195
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              12.310195
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              12.310195
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.010195
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.010195
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 9.811122,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          9.811122
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.961122
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.961122
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              7.661122
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              7.661122
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 9.462049,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          9.462049
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.612049
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.612049
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              7.312049
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              7.312049
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 9.112976,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          9.112976
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              11.262976
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              11.262976
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.962976
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.962976
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 8.763902,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          8.763902
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.913903
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.913903
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.613902
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.613902
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 8.414829,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          8.414829
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.564829
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.564829
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.264829
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.264829
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 8.065756,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          8.065756
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              10.215756
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              10.215756
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              5.915756
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              5.915756
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 7.716683,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          7.716683
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.866683
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.866683
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              5.566683
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              5.566683
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 7.36761,
+        "closed": 0,
+        "translation": [
+          0,
+          0.014925,
+          7.36761
+        ],
+        "pitch": 0,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.51761
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.51761
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.674925,
+              5.21761
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.674925,
+              5.21761
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003,
+            "platformHit": null
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 7.018537,
+        "closed": 0,
+        "translation": [
+          0,
+          0.054734,
+          7.018537
+        ],
+        "pitch": 0.018465,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              9.180356
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002929,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              9.180356
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002929,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.754318,
+              4.881089
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002929,
+            "platformHit": [
+              1.22,
+              0.079394,
+              4.881089
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.754318,
+              4.881089
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002929,
+            "platformHit": [
+              -1.22,
+              0.079394,
+              4.881089
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000201,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 6.669463,
+        "closed": 0,
+        "translation": [
+          0,
+          0.078307,
+          6.669463
+        ],
+        "pitch": 0.029352,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.837907
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002994,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.837907
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002994,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.80112,
+              4.539759
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002994,
+            "platformHit": [
+              1.22,
+              0.126195,
+              4.539759
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.80112,
+              4.539759
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002994,
+            "platformHit": [
+              -1.22,
+              0.126195,
+              4.539759
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000077,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 6.32039,
+        "closed": 0,
+        "translation": [
+          0,
+          0.096312,
+          6.32039
+        ],
+        "pitch": 0.037646,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.493707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003098,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.493707
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003098,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.836764,
+              4.196754
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003097,
+            "platformHit": [
+              1.22,
+              0.161839,
+              4.196754
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.836764,
+              4.196754
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003097,
+            "platformHit": [
+              -1.22,
+              0.161839,
+              4.196754
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000049,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 5.971317,
+        "closed": 0,
+        "translation": [
+          0,
+          0.101812,
+          5.971317
+        ],
+        "pitch": 0.040176,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              8.146091
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003138,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              8.146091
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003138,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.847633,
+              3.849561
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003138,
+            "platformHit": [
+              1.22,
+              0.172708,
+              3.849561
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.847633,
+              3.849561
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003138,
+            "platformHit": [
+              -1.22,
+              0.172708,
+              3.849561
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 5.622244,
+        "closed": 0,
+        "translation": [
+          0,
+          0.119669,
+          5.622244
+        ],
+        "pitch": 0.048378,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              7.801645
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003216,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              7.801645
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003216,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.882868,
+              3.506676
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003215,
+            "platformHit": [
+              1.22,
+              0.207943,
+              3.506676
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.882868,
+              3.506676
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003215,
+            "platformHit": [
+              -1.22,
+              0.207943,
+              3.506676
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000048,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 5.273171,
+        "closed": 0,
+        "translation": [
+          0,
+          0.125386,
+          5.273171
+        ],
+        "pitch": 0.051,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              7.454021
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003166,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              7.454021
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003166,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.89413,
+              3.159612
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003166,
+            "platformHit": [
+              1.22,
+              0.219205,
+              3.159612
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.89413,
+              3.159612
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003166,
+            "platformHit": [
+              -1.22,
+              0.219205,
+              3.159612
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 4.924098,
+        "closed": 0,
+        "translation": [
+          0,
+          0.137198,
+          4.924098
+        ],
+        "pitch": 0.056413,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              7.10789
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003079,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              7.10789
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.003079,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.917372,
+              2.81473
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              1.22,
+              0.242447,
+              2.81473
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.917372,
+              2.81473
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              -1.22,
+              0.242447,
+              2.81473
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000026,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 4.575024,
+        "closed": 0,
+        "translation": [
+          0,
+          0.155336,
+          4.575024
+        ],
+        "pitch": 0.06471,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.763203
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002983,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.763203
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002983,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.952984,
+              2.472203
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002982,
+            "platformHit": [
+              1.22,
+              0.278059,
+              2.472203
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.952984,
+              2.472203
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002982,
+            "platformHit": [
+              -1.22,
+              0.278059,
+              2.472203
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000049,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 4.225951,
+        "closed": 0,
+        "translation": [
+          0,
+          0.160876,
+          4.225951
+        ],
+        "pitch": 0.067241,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.415438
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.415438
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.963843,
+              2.125155
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.288919,
+              2.125155
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.963843,
+              2.125155
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.288919,
+              2.125155
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 3.876878,
+        "closed": 0,
+        "translation": [
+          0,
+          0.17274,
+          3.876878
+        ],
+        "pitch": 0.072656,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              6.069117
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002934,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              6.069117
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002934,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              0.987073,
+              1.780461
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002934,
+            "platformHit": [
+              1.22,
+              0.312148,
+              1.780461
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              0.987073,
+              1.780461
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002934,
+            "platformHit": [
+              -1.22,
+              0.312148,
+              1.780461
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000026,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 3.527805,
+        "closed": 0,
+        "translation": [
+          0,
+          0.190957,
+          3.527805
+        ],
+        "pitch": 0.080958,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              5.724137
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002928,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              5.724137
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002928,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.022665,
+              1.438221
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002928,
+            "platformHit": [
+              1.22,
+              0.34774,
+              1.438221
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.022665,
+              1.438221
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002928,
+            "platformHit": [
+              -1.22,
+              0.34774,
+              1.438221
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000049,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 3.178732,
+        "closed": 0,
+        "translation": [
+          0,
+          0.196521,
+          3.178732
+        ],
+        "pitch": 0.083491,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.674925,
+              5.376283
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002936,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.674925,
+              5.376283
+            ],
+            "surface": "ground",
+            "supported": true,
+            "gapM": 0.002936,
+            "platformHit": null
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.033519,
+              1.091261
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002936,
+            "platformHit": [
+              1.22,
+              0.358594,
+              1.091261
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.033519,
+              1.091261
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002936,
+            "platformHit": [
+              -1.22,
+              0.358594,
+              1.091261
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 2.829659,
+        "closed": 0,
+        "translation": [
+          0,
+          0.244862,
+          2.829659
+        ],
+        "pitch": 0.077765,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.735842,
+              5.024434
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              1.22,
+              0.060917,
+              5.024434
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.735842,
+              5.024434
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              -1.22,
+              0.060917,
+              5.024434
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.069893,
+              0.737429
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              1.22,
+              0.394968,
+              0.737429
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.069893,
+              0.737429
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              -1.22,
+              0.394968,
+              0.737429
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 2.480585,
+        "closed": 0,
+        "translation": [
+          0,
+          0.272382,
+          2.480585
+        ],
+        "pitch": 0.07008,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.780213,
+              4.671523
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002945,
+            "platformHit": [
+              1.22,
+              0.105288,
+              4.671523
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.780213,
+              4.671523
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002945,
+            "platformHit": [
+              -1.22,
+              0.105288,
+              4.671523
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.081312,
+              0.382078
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002945,
+            "platformHit": [
+              1.22,
+              0.406387,
+              0.382078
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.081312,
+              0.382078
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002945,
+            "platformHit": [
+              -1.22,
+              0.406387,
+              0.382078
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000043,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 2.131512,
+        "closed": 0,
+        "translation": [
+          0,
+          0.301918,
+          2.131512
+        ],
+        "pitch": 0.06729,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.815861,
+              4.321024
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.140936,
+              4.321024
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.815861,
+              4.321024
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.140936,
+              4.321024
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.104988,
+              0.030755
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.430063,
+              0.030755
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.104988,
+              0.030755
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.430063,
+              0.030755
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 1.782439,
+        "closed": 0,
+        "translation": [
+          0,
+          0.325443,
+          1.782439
+        ],
+        "pitch": 0.06729,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.839385,
+              3.971951
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.16446,
+              3.971951
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.839385,
+              3.971951
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.16446,
+              3.971951
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.128513,
+              -0.318318
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.453588,
+              -0.318318
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.128513,
+              -0.318318
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.453588,
+              -0.318318
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.00001,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 1.433366,
+        "closed": 0,
+        "translation": [
+          0,
+          0.355234,
+          1.433366
+        ],
+        "pitch": 0.064383,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.87554,
+              3.621375
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.200615,
+              3.621375
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.87554,
+              3.621375
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.200615,
+              3.621375
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.152194,
+              -0.669717
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.477269,
+              -0.669717
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.152194,
+              -0.669717
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.477269,
+              -0.669717
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000015,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 1.084293,
+        "closed": 0,
+        "translation": [
+          0,
+          0.378759,
+          1.084293
+        ],
+        "pitch": 0.070197,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.886334,
+              3.27529
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              1.22,
+              0.211409,
+              3.27529
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.886334,
+              3.27529
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              -1.22,
+              0.211409,
+              3.27529
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.187932,
+              -1.014121
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              1.22,
+              0.513007,
+              -1.014121
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.187932,
+              -1.014121
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              -1.22,
+              0.513007,
+              -1.014121
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000029,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 0.73522,
+        "closed": 0,
+        "translation": [
+          0,
+          0.402283,
+          0.73522
+        ],
+        "pitch": 0.064383,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.922589,
+              2.923228
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.247664,
+              2.923228
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.922589,
+              2.923228
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.247664,
+              2.923228
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.199243,
+              -1.367863
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.524318,
+              -1.367863
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.199243,
+              -1.367863
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.524318,
+              -1.367863
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000029,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 0.386146,
+        "closed": 0,
+        "translation": [
+          0,
+          0.425808,
+          0.386146
+        ],
+        "pitch": 0.070197,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.933384,
+              2.577143
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              1.22,
+              0.258458,
+              2.577143
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.933384,
+              2.577143
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              -1.22,
+              0.258458,
+              2.577143
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.234981,
+              -1.712267
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              1.22,
+              0.560056,
+              -1.712267
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.234981,
+              -1.712267
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002944,
+            "platformHit": [
+              -1.22,
+              0.560056,
+              -1.712267
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000029,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": 0.037073,
+        "closed": 0,
+        "translation": [
+          0,
+          0.443065,
+          0.037073
+        ],
+        "pitch": 0.06729,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.957008,
+              2.226585
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.282083,
+              2.226585
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.957008,
+              2.226585
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.282083,
+              2.226585
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.246135,
+              -2.063684
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              1.22,
+              0.571211,
+              -2.063684
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.246135,
+              -2.063684
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002962,
+            "platformHit": [
+              -1.22,
+              0.571211,
+              -2.063684
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000015,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "entry",
+        "z": -0.312,
+        "closed": 0,
+        "translation": [
+          0,
+          0.472857,
+          -0.312
+        ],
+        "pitch": 0.064383,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              0.993162,
+              1.876009
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.318237,
+              1.876009
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              0.993162,
+              1.876009
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.318237,
+              1.876009
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.269817,
+              -2.415082
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              1.22,
+              0.594892,
+              -2.415082
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.269817,
+              -2.415082
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002985,
+            "platformHit": [
+              -1.22,
+              0.594892,
+              -2.415082
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000015,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.08333333333333333,
+        "translation": [
+          0,
+          0.611322,
+          -0.312
+        ],
+        "pitch": 0.058775,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.143888,
+              1.873057
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003047,
+            "platformHit": [
+              1.22,
+              0.468963,
+              1.873057
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.143888,
+              1.873057
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003047,
+            "platformHit": [
+              -1.22,
+              0.468963,
+              1.873057
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.396476,
+              -2.419518
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003046,
+            "platformHit": [
+              1.22,
+              0.721551,
+              -2.419518
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.396476,
+              -2.419518
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003046,
+            "platformHit": [
+              -1.22,
+              0.721551,
+              -2.419518
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.16666666666666666,
+        "translation": [
+          0,
+          0.749755,
+          -0.312
+        ],
+        "pitch": 0.053174,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.294552,
+              1.870039
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003129,
+            "platformHit": [
+              1.22,
+              0.619627,
+              1.870039
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.294552,
+              1.870039
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003129,
+            "platformHit": [
+              -1.22,
+              0.619627,
+              1.870039
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.523092,
+              -2.423883
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003128,
+            "platformHit": [
+              1.22,
+              0.848167,
+              -2.423883
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.523092,
+              -2.423883
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003128,
+            "platformHit": [
+              -1.22,
+              0.848167,
+              -2.423883
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.25,
+        "translation": [
+          0,
+          0.882019,
+          -0.312
+        ],
+        "pitch": 0.050474,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.432707,
+              1.86856
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003176,
+            "platformHit": [
+              1.22,
+              0.757782,
+              1.86856
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.432707,
+              1.86856
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003176,
+            "platformHit": [
+              -1.22,
+              0.757782,
+              1.86856
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.649651,
+              -2.425964
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003175,
+            "platformHit": [
+              1.22,
+              0.974726,
+              -2.425964
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.649651,
+              -2.425964
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003175,
+            "platformHit": [
+              -1.22,
+              0.974726,
+              -2.425964
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000014,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.3333333333333333,
+        "translation": [
+          0,
+          1.020345,
+          -0.312
+        ],
+        "pitch": 0.04486,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.583265,
+              1.865435
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003225,
+            "platformHit": [
+              1.22,
+              0.90834,
+              1.865435
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.583265,
+              1.865435
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003225,
+            "platformHit": [
+              -1.22,
+              0.90834,
+              1.865435
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.776097,
+              -2.43024
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003225,
+            "platformHit": [
+              1.22,
+              1.101172,
+              -2.43024
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.776097,
+              -2.43024
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003225,
+            "platformHit": [
+              -1.22,
+              1.101172,
+              -2.43024
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.4166666666666667,
+        "translation": [
+          0,
+          1.158736,
+          -0.312
+        ],
+        "pitch": 0.039252,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.733857,
+              1.862244
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003123,
+            "platformHit": [
+              1.22,
+              1.058932,
+              1.862244
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.733857,
+              1.862244
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003123,
+            "platformHit": [
+              -1.22,
+              1.058932,
+              1.862244
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              1.902598,
+              -2.434444
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003123,
+            "platformHit": [
+              1.22,
+              1.227674,
+              -2.434444
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              1.902598,
+              -2.434444
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003123,
+            "platformHit": [
+              -1.22,
+              1.227674,
+              -2.434444
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.5,
+        "translation": [
+          0,
+          1.302954,
+          -0.312
+        ],
+        "pitch": 0.036337,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              1.884412,
+              1.860558
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              1.22,
+              1.209486,
+              1.860558
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              1.884412,
+              1.860558
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              -1.22,
+              1.209486,
+              1.860558
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.040625,
+              -2.436604
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              1.22,
+              1.3657,
+              -2.436604
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.040625,
+              -2.436604
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003078,
+            "platformHit": [
+              -1.22,
+              1.3657,
+              -2.436604
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000015,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.5833333333333334,
+        "translation": [
+          0,
+          1.441687,
+          -0.312
+        ],
+        "pitch": 0.030931,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.03488,
+              1.857383
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003011,
+            "platformHit": [
+              1.22,
+              1.359955,
+              1.857383
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.03488,
+              1.857383
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.003011,
+            "platformHit": [
+              -1.22,
+              1.359955,
+              1.857383
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.167862,
+              -2.44056
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.00301,
+            "platformHit": [
+              1.22,
+              1.492937,
+              -2.44056
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.167862,
+              -2.44056
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.00301,
+            "platformHit": [
+              -1.22,
+              1.492937,
+              -2.44056
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000026,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.6666666666666666,
+        "translation": [
+          0,
+          1.580047,
+          -0.312
+        ],
+        "pitch": 0.025337,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.185367,
+              1.854031
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002961,
+            "platformHit": [
+              1.22,
+              1.510442,
+              1.854031
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.185367,
+              1.854031
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002961,
+            "platformHit": [
+              -1.22,
+              1.510442,
+              1.854031
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.294304,
+              -2.444589
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002961,
+            "platformHit": [
+              1.22,
+              1.619379,
+              -2.444589
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.294304,
+              -2.444589
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002961,
+            "platformHit": [
+              -1.22,
+              1.619379,
+              -2.444589
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.75,
+        "translation": [
+          0,
+          1.71836,
+          -0.312
+        ],
+        "pitch": 0.01973,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.335816,
+              1.850602
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002933,
+            "platformHit": [
+              1.22,
+              1.660891,
+              1.850602
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.335816,
+              1.850602
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002933,
+            "platformHit": [
+              -1.22,
+              1.660891,
+              1.850602
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.420647,
+              -2.448561
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002932,
+            "platformHit": [
+              1.22,
+              1.745722,
+              -2.448561
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.420647,
+              -2.448561
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002932,
+            "platformHit": [
+              -1.22,
+              1.745722,
+              -2.448561
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.8333333333333334,
+        "translation": [
+          0,
+          1.856652,
+          -0.312
+        ],
+        "pitch": 0.014122,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.486225,
+              1.847106
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              1.22,
+              1.8113,
+              1.847106
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.486225,
+              1.847106
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              -1.22,
+              1.8113,
+              1.847106
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.546948,
+              -2.452465
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              1.22,
+              1.872023,
+              -2.452465
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.546948,
+              -2.452465
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002925,
+            "platformHit": [
+              -1.22,
+              1.872023,
+              -2.452465
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 0,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 0.9166666666666666,
+        "translation": [
+          0,
+          1.994925,
+          -0.312
+        ],
+        "pitch": 0.008515,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.636595,
+              1.843542
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002939,
+            "platformHit": [
+              1.22,
+              1.96167,
+              1.843542
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.636595,
+              1.843542
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002939,
+            "platformHit": [
+              -1.22,
+              1.96167,
+              1.843542
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.673207,
+              -2.456303
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002939,
+            "platformHit": [
+              1.22,
+              1.998282,
+              -2.456303
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.673207,
+              -2.456303
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002939,
+            "platformHit": [
+              -1.22,
+              1.998282,
+              -2.456303
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 380,
+        "hits": []
+      },
+      {
+        "phase": "lift",
+        "z": -0.312,
+        "closed": 1,
+        "translation": [
+          0,
+          2.133178,
+          -0.312
+        ],
+        "pitch": 0.002907,
+        "wheels": [
+          {
+            "name": "wheel_fl",
+            "axle": [
+              1.22,
+              2.786925,
+              1.83991
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002974,
+            "platformHit": [
+              1.22,
+              2.112,
+              1.83991
+            ]
+          },
+          {
+            "name": "wheel_fr",
+            "axle": [
+              -1.22,
+              2.786925,
+              1.83991
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002974,
+            "platformHit": [
+              -1.22,
+              2.112,
+              1.83991
+            ]
+          },
+          {
+            "name": "wheel_rl",
+            "axle": [
+              1.22,
+              2.799425,
+              -2.460072
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002973,
+            "platformHit": [
+              1.22,
+              2.1245,
+              -2.460072
+            ]
+          },
+          {
+            "name": "wheel_rr",
+            "axle": [
+              -1.22,
+              2.799425,
+              -2.460072
+            ],
+            "surface": "platform",
+            "supported": true,
+            "gapM": 0.002973,
+            "platformHit": [
+              -1.22,
+              2.1245,
+              -2.460072
+            ]
+          }
+        ],
+        "clear": true,
+        "angularPaddingM": 0.000028,
+        "candidates": 380,
+        "hits": []
+      }
+    ],
+    "sweptIntervals": 53,
+    "obstructedIntervals": 0,
+    "unsupportedPoses": 0,
+    "supportToleranceM": 0.015,
+    "rotationRadiusM": 4.48984574590125,
+    "method": "Per-part endpoint bounds union, enlarged by r*(1-cos(deltaPitch/2)) plus 10 micrometres; against actual fixed triangles. World-ground plane and exact platform ray supports. Reverse reuses the same path."
+  },
+  "blockers": [],
+  "limits": [
+    "Project reconstruction guided by licensed views, not an authenticated cargo-volume drawing.",
+    "Geometric clearance does not supply a playable loading controller, suspension dynamics, restraint locks or flight certification.",
+    "Wheel support is sampled within 15 mm; obstruction sweeps are conservative and can report a false positive instead of accepting an uncertain passage.",
+    "The APC, turret and wheels are never hidden, removed or reduced."
+  ]
+}

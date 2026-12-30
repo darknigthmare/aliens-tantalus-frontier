@@ -48,7 +48,7 @@ def open_system(p, reload=False):
     if reload:
         p.reload(wait_until='domcontentloaded')
     else:
-        p.goto(a.base, wait_until='domcontentloaded')
+        p.goto(a.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     p.locator('#title-start').click(timeout=45000)
     p.locator('#title-options').click()
     p.wait_for_timeout(350)
@@ -166,7 +166,7 @@ class AudioGraph:
 def setup(browser,label,mobile=False,language='en',audio_graph=False):
     c=browser.new_context(viewport={'width':390,'height':844} if mobile else {'width':1440,'height':1000},is_mobile=mobile,has_touch=True,service_workers='block')
     c.add_init_script(PAD);p=c.new_page();hook(p);graph=AudioGraph(p) if audio_graph else None
-    p.goto(a.base,wait_until='domcontentloaded');p.locator('#title-start').wait_for(state='visible',timeout=45000)
+    p.goto(a.base.rstrip('/') + '/tantalus/',wait_until='domcontentloaded');p.locator('#title-start').wait_for(state='visible',timeout=45000)
     if graph:
         p.wait_for_timeout(200);check('Native WebAudio creates no context or node before the first user gesture',not graph.events,list(graph.events))
     p.locator('#title-start').click();p.locator('#title-options').click();p.wait_for_timeout(350);fixture(p)

@@ -390,7 +390,7 @@ with sync_playwright() as pw:
     try:
         check('The served source pipeline has the declared Git baseline' if args.source_tree else 'The served build has the exact declared source identity',
               not args.expect_source or report['identityBefore']['sourceCommit'] == args.expect_source)
-        page.goto(args.base, wait_until='domcontentloaded')
+        page.goto(args.base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
         page.locator('#title-forge').click()
         plan = {'schema': 2, 'kind': 'mission', 'name': 'Sol de comparaison des appuis V165', 'size': [64, 18],

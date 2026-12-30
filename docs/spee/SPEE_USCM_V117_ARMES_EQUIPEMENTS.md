@@ -1,0 +1,12 @@
+# V117 — Arsenal fictif et armurerie — USCM : THE PERPETUAL CONQUEST
+V05/V71 relues; appliquer V82/V83/V85/V116. Références candidates: M41A Pulse Rifle, M56 Smartgun, M240 Incinerator, M314 Motion Tracker, Maintenance Jack, Security Access Tuner, PUPS, X-Ray Torch. Vérifier désignations et variantes par œuvre via Alien_Base, films, jeux, RPG, comics et romans. Aucun nouveau dépouillement primaire. Aucun procédé de fabrication ou fonctionnement réel; représentation audiovisuelle et gameplay fictifs.
+## Catalogue
+Armes fictives, outils, protections, détecteurs, communications, soins, EVA, équipements scientifiques, accessoires et props. Séparer identité, variante, cosmétique, exemplaire, source, continuité et époque. Ne pas fusionner statistiques de jeux différents. Les chiffres de V05 sont notices documentaires et non assets certifiés.
+## Production visuelle
+Références autorisées multi-vues, silhouette, proportions, matériaux, inscriptions, textures, rig et sockets de jeu, LOD, sprites et pivots. Animations de prise en main, rangement, inspection, utilisation fictive et transitions; VFX/SFX sourcés ou originaux identifiés. Pas de reproduction de mécanismes internes réels. Dossier de preuve par variante, revue humaine avant certification.
+## Armurerie incarnée
+Console physique, casiers, présentoirs, inventaire, affectation selon mandat, qualification et mission; équipement personnel distinct des stocks de vaisseau. Inspection visuelle, personnalisation cosmétique attestée, état, entretien abstrait, restitution, transfert atomique. Outils civils disponibles selon contexte; pas de déblocage universel par grade. Même état FPS/TPS/RTS, sauvegarde et reprise.
+## Contrats proposés
+EquipmentRef {id,sourceRef,continuity,epoch,variantIds}; VisualVariant {id,assetRefs,evidence,rights}; EquipmentInstance {id,refId,holderId,condition,revision}; IssueRecord {id,instanceId,issuerId,recipientId,mandateId,state}; PresentationProfile {id,animationRefs,audioRefs,vfxRefs,uiRefs}. Gameplay équilibré localement, pas de paramètres réels ni de recettes. 
+## Prompts
+EQ117-01 audit sources; 02 identités/variantes; 03 silhouettes; 04 sprites; 05 modèles 3D; 06 matériaux et marquages; 07 animations; 08 VFX/SFX; 09 outils et protections; 10 armurerie; 11 inventaire et persistance; 12 QA. Addenda EQ71/EQP/2D82/3D83/GP84/CERT85, pas nouveaux tickets V99/V115. Tests provenance, identité unique, affectation/refus, transfert, sauvegarde, animation, budgets V06 et non-régression 2D. Aucun asset/runtime/test/merge/déploiement.

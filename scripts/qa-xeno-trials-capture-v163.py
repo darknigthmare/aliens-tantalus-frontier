@@ -86,7 +86,7 @@ def observed(page):
     return page.evaluate(READ)
 
 def setup(page, base, raw, name, player_id, opponent_id, roster):
-    page.goto(base, wait_until='domcontentloaded')
+    page.goto(base.rstrip('/') + '/tantalus/', wait_until='domcontentloaded')
     page.locator('#title-start').click(timeout=45000)
     page.locator('#title-options').click()
     page.locator('#save-import').set_input_files({'name': name + '.json', 'mimeType': 'application/json', 'buffer': raw})
@@ -100,6 +100,7 @@ def setup(page, base, raw, name, player_id, opponent_id, roster):
     form.locator('[name="opponentId"]').select_option(opponent_id)
     form.locator('[name="requestedRules"]').select_option('standard')
     page.locator('[data-xt="confirm-target"]').click()
+    page.locator('.xt-roster-filters > summary').click()
     page.locator('[data-xt="family"]').select_option('all')
     page.locator('[data-xt="search"]').fill(next(f['label'] for f in roster if f['id'] == player_id))
     page.locator('[data-xt-fighter="' + player_id + '"]').click()

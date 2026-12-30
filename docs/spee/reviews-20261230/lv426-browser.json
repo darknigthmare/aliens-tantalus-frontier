@@ -1,0 +1,609 @@
+{
+  "records": [
+    {
+      "draws": 1,
+      "triangles": 40460,
+      "materials": [
+        {
+          "color": "48463f",
+          "map": true,
+          "roughness": 1,
+          "metalness": 0
+        }
+      ],
+      "expected": "derelict_hull",
+      "turrets": 0,
+      "fixture": {
+        "name": "derelict-exterior",
+        "mission": "homage-derelict",
+        "x": -30,
+        "z": -32,
+        "yaw": 0.53,
+        "pitch": 0.14,
+        "fov": 100,
+        "expect": "derelict_hull",
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    },
+    {
+      "draws": 2,
+      "triangles": 17922,
+      "materials": [
+        {
+          "color": "48463f",
+          "map": true,
+          "roughness": 1,
+          "metalness": 0
+        },
+        {
+          "color": "242622",
+          "map": true,
+          "roughness": 1,
+          "metalness": 0
+        }
+      ],
+      "expected": "derelict_pilot",
+      "turrets": 0,
+      "fixture": {
+        "name": "derelict-pilot",
+        "mission": "homage-derelict",
+        "x": -26.4,
+        "z": 13.5,
+        "yaw": -2.342,
+        "pitch": 0.24,
+        "expect": "derelict_pilot",
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "fov": 68,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    },
+    {
+      "draws": 1,
+      "triangles": 1421672,
+      "materials": [
+        {
+          "color": "48463f",
+          "map": true,
+          "roughness": 1,
+          "metalness": 0
+        }
+      ],
+      "expected": "derelict_wall",
+      "turrets": 0,
+      "fixture": {
+        "name": "derelict-egg-hold",
+        "mission": "homage-derelict",
+        "x": -30,
+        "z": 26,
+        "yaw": 0,
+        "pitch": -0.12,
+        "expect": "derelict_wall",
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "fov": 68,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    },
+    {
+      "draws": 12,
+      "triangles": 5564,
+      "materials": [
+        {
+          "color": "5f6463",
+          "map": false,
+          "roughness": 0.6,
+          "metalness": 0.32
+        },
+        {
+          "color": "1f2221",
+          "map": false,
+          "roughness": 0.72,
+          "metalness": 0.3
+        },
+        {
+          "color": "b9bab2",
+          "map": false,
+          "roughness": 0.66,
+          "metalness": 0
+        },
+        {
+          "color": "85898a",
+          "map": false,
+          "roughness": 0.38,
+          "metalness": 0.82
+        },
+        {
+          "color": "85898a",
+          "map": false,
+          "roughness": 0.38,
+          "metalness": 0.82
+        },
+        {
+          "color": "1f2221",
+          "map": false,
+          "roughness": 0.72,
+          "metalness": 0.3
+        },
+        {
+          "color": "85898a",
+          "map": false,
+          "roughness": 0.38,
+          "metalness": 0.82
+        },
+        {
+          "color": "1f2221",
+          "map": false,
+          "roughness": 0.72,
+          "metalness": 0.3
+        },
+        {
+          "color": "474d4d",
+          "map": false,
+          "roughness": 0.64,
+          "metalness": 0.32
+        },
+        {
+          "color": "85898a",
+          "map": false,
+          "roughness": 0.38,
+          "metalness": 0.82
+        },
+        {
+          "color": "92b9c9",
+          "map": false,
+          "roughness": 0.3,
+          "metalness": 0
+        },
+        {
+          "color": "c5d5d4",
+          "map": false,
+          "roughness": 0.22,
+          "metalness": 0.05
+        }
+      ],
+      "expected": "hh_medlab_tank_01",
+      "turrets": 0,
+      "fixture": {
+        "name": "hadley-medlab",
+        "mission": "homage-hadley",
+        "x": 20,
+        "z": 56,
+        "yaw": -0.3,
+        "pitch": -0.08,
+        "expect": "hh_medlab_tank_01",
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "fov": 68,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    },
+    {
+      "draws": 9,
+      "triangles": 16982,
+      "materials": [
+        {
+          "color": "4b5151",
+          "map": false,
+          "roughness": 0.66,
+          "metalness": 0.32
+        },
+        {
+          "color": "5c6868",
+          "map": false,
+          "roughness": 0.55,
+          "metalness": 0.35
+        },
+        {
+          "color": "646967",
+          "map": false,
+          "roughness": 0.62,
+          "metalness": 0.32
+        },
+        {
+          "color": "1f221e",
+          "map": false,
+          "roughness": 0.72,
+          "metalness": 0.3
+        },
+        {
+          "color": "ffdca0",
+          "map": false,
+          "roughness": 0.5,
+          "metalness": 0
+        },
+        {
+          "color": "6f6e64",
+          "map": false,
+          "roughness": 0.9,
+          "metalness": 0
+        },
+        {
+          "color": "85898a",
+          "map": false,
+          "roughness": 0.38,
+          "metalness": 0.82
+        },
+        {
+          "color": "c08a1c",
+          "map": false,
+          "roughness": 0.6,
+          "metalness": 0.1
+        },
+        {
+          "color": "ffffff",
+          "map": false,
+          "roughness": 0.4,
+          "metalness": 0
+        }
+      ],
+      "expected": "hh_operations",
+      "turrets": 0,
+      "fixture": {
+        "name": "hadley-street",
+        "mission": "homage-hadley",
+        "x": 0,
+        "z": -1,
+        "yaw": 0,
+        "pitch": 0.07,
+        "expect": "hh_operations",
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "fov": 68,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    },
+    {
+      "draws": 0,
+      "triangles": 0,
+      "materials": [],
+      "expected": null,
+      "turrets": 1,
+      "fixture": {
+        "name": "hadley-sentry-defence",
+        "mission": "homage-hadley-sentries",
+        "x": -30,
+        "z": 39,
+        "yaw": 0,
+        "pitch": -0.05,
+        "deploy": true,
+        "seed": 2179,
+        "squad": [],
+        "enemiesNeutralised": true,
+        "cameraInjected": true,
+        "quality": 0,
+        "pixelRatio": 0.65,
+        "fov": 68,
+        "shadows": false,
+        "deferredLoop": true
+      }
+    }
+  ],
+  "native": {
+    "fixture": {
+      "seed": 2179,
+      "mission": "homage-hadley-sentries",
+      "injectedCamera": [
+        -30,
+        0,
+        39
+      ],
+      "enemiesNeutralised": true,
+      "squad": [],
+      "kit": {
+        "version": 1,
+        "activeWeapon": "m56_smartgun",
+        "carriedWeapons": [
+          "m41a_pulse_rifle",
+          "m56_smartgun"
+        ],
+        "loaded": {
+          "m41a_pulse_rifle": 95,
+          "m56_smartgun": 500,
+          "m37a2_shotgun": 0,
+          "m240_incinerator": 100,
+          "m4a3_service_pistol": 12
+        },
+        "reserve": {
+          "m41a_pulse_rifle": 285,
+          "m56_smartgun": 1000,
+          "m37a2_shotgun": 16,
+          "m240_incinerator": 100,
+          "m4a3_service_pistol": 24
+        },
+        "grenades30mm": 4,
+        "flares": 4,
+        "torchBatteryPct": 100,
+        "m314BatteryPct": 100,
+        "welderCartridges": 2,
+        "welderFuelPct": 100,
+        "armoryResupplyCount": 0
+      },
+      "assignedSentries": 2,
+      "serviceTiming": "native RAF at real elapsed time, WebGL submissions paused during controls"
+    },
+    "manual": {
+      "mode": "manual",
+      "hud": "M56 · MANUEL\nMANUEL\nJ / L3 + Y (△) · Changer de mode",
+      "near": null,
+      "work": null,
+      "turrets": [],
+      "inventory": [
+        500,
+        500
+      ],
+      "reserve": 1000,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "automatic": {
+      "mode": "auto",
+      "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+      "near": null,
+      "work": null,
+      "turrets": [],
+      "inventory": [
+        500,
+        500
+      ],
+      "reserve": 1000,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "reloaded": {
+      "mode": "auto",
+      "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+      "near": {
+        "id": "sentry-1",
+        "rounds": 500,
+        "enabled": false,
+        "state": "hold",
+        "yaw": 0,
+        "reserve": 541,
+        "task": null
+      },
+      "work": null,
+      "turrets": [
+        {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": false,
+          "yaw": 0
+        }
+      ],
+      "inventory": [
+        500
+      ],
+      "reserve": 541,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "recovered": {
+      "mode": "auto",
+      "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+      "near": null,
+      "work": null,
+      "turrets": [],
+      "inventory": [
+        500,
+        500
+      ],
+      "reserve": 541,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "redeployed": {
+      "mode": "auto",
+      "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+      "near": {
+        "id": "sentry-1",
+        "rounds": 500,
+        "enabled": true,
+        "state": "searching",
+        "yaw": 0,
+        "reserve": 541,
+        "task": null
+      },
+      "work": null,
+      "turrets": [
+        {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": true,
+          "yaw": 0
+        }
+      ],
+      "inventory": [
+        500
+      ],
+      "reserve": 541,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "oriented": {
+      "mode": "auto",
+      "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+      "near": {
+        "id": "sentry-1",
+        "rounds": 500,
+        "enabled": true,
+        "state": "searching",
+        "yaw": 0.4,
+        "reserve": 541,
+        "task": null
+      },
+      "work": null,
+      "turrets": [
+        {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": true,
+          "yaw": 0.4
+        }
+      ],
+      "inventory": [
+        500
+      ],
+      "reserve": 541,
+      "loaded": 500,
+      "reloading": 0
+    },
+    "pad": {
+      "fixture": "software standard gamepad via getGamepads, L3+Y on press only",
+      "manual": {
+        "mode": "manual",
+        "hud": "M56 · MANUEL\nMANUEL\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 540,
+        "loaded": 500,
+        "reloading": -0.01636799999999258
+      },
+      "auto": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 540,
+        "loaded": 500,
+        "reloading": -0.01636799999999258
+      }
+    },
+    "gunReload": {
+      "fired": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 541,
+        "loaded": 499,
+        "reloading": 0
+      },
+      "changing": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nChangement de bande\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 541,
+        "loaded": 499,
+        "reloading": 2.4668320000000135
+      },
+      "reloaded": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 540,
+        "loaded": 500,
+        "reloading": -0.01636799999999258
+      },
+      "captures": [
+        {
+          "name": "m56-belt-change-fps.jpg",
+          "third": false,
+          "hms": {
+            "present": false,
+            "draws": 0,
+            "cable": false
+          },
+          "remaining": 2.4668320000000135
+        },
+        {
+          "name": "m56-belt-change-tps.jpg",
+          "third": true,
+          "hms": {
+            "present": true,
+            "draws": 3,
+            "cable": true
+          },
+          "remaining": 2.4668320000000135,
+          "inspectionCamera": "front-left view of the real TPS rig, same held reload progress"
+        }
+      ]
+    },
+    "pausedDraws": 700
+  },
+  "errors": []
+}

@@ -48,7 +48,7 @@ export async function verifyReleaseArtifactV143(root) {
   assert.equal(context.checked.CACHE, info.cacheName);
   const paths = new Set(actual.map(entry => '/' + entry.path));
   const shell = new Set(context.checked.SHELL);
-  for (const path of shell) assert.ok(path === '/' || paths.has(path), `Missing shell resource: ${path}`);
+  for (const path of shell) assert.ok(path === '/' || paths.has(path) || path === '/tantalus/' && paths.has('/tantalus/index.html'), `Missing shell resource: ${path}`);
   for (const path of shell) assert.equal(path.startsWith(`/${devPath}/`) || path === `/${devPath}`, false, 'The developer tools must stay out of the offline shell.');
   // Every local module import in the actual shipped sources must resolve and be
   // available offline. Dynamic literal imports are included; remote URLs aren't.

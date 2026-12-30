@@ -1,0 +1,2 @@
+# V56 — Prototype spatial
+Réutilise deck V32 comme bloc original de colonie, session V55, interactions par proximité, contact fixe, extraction au spawn. Pas de rendu nouveau, visée, collision projectile, cadence temps réel, IA adverse, six zones, assets canon, sauvegarde position ou browser raccordé. Deux tests écrits, CI à vérifier. Aucun merge/deploy.

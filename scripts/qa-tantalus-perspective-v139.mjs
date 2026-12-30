@@ -485,7 +485,7 @@ async function main() {
   browser = await chromium.launch({ headless: true, executablePath: process.env.ATF_CHROMIUM_EXECUTABLE || '/usr/bin/chromium' });
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block' }); page = await context.newPage(); page.setDefaultTimeout(30000);
   page.on('pageerror', error => report.pageErrors.push(error.message)); page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
+  await page.goto(new URL('/tantalus/', base).href, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click(); await page.locator('#title-options').click();
   for (const [id, journey] of [['parents', parentLaddersJourney], ['engine', engineLadderJourney], ['moved', movedLaddersJourney], ['props', propsJourney], ['annexes', annexFixtureJourney], ['projection', projectionJourney]]) if (scope === 'all' || scope === id) await journey();
   assert.ok(report.routes.length > 0); const after = await sourceManifest(); report.sourceSignatureAtEnd = hash(JSON.stringify(after)); report.sourceChangedFiles = Object.keys(after).filter(path => before[path] !== after[path]);
   assert.deepEqual(report.sourceChangedFiles, []); assert.equal(report.sourceSignatureAtStart, report.sourceSignatureAtEnd); assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.requestFailures, []);
