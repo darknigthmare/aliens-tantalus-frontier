@@ -2130,6 +2130,9 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  // Only the two Level Design Master pointers belong in the source checkout.
+  if (path === '.agents/skills/level-design-master' || path === '.claude/skills/level-design-master') return !built && directory;
+  if (path === '.agents/skills/level-design-master/SKILL.md' || path === '.claude/skills/level-design-master/SKILL.md') return !built && !directory;
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
