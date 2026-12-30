@@ -212,6 +212,15 @@ with sync_playwright() as pw:
               and manifest_choice == {'containers': 0, 'colonists': 6, 'resolved': False})
         capture(page, '00-native-m577-manifest.png', 'dialog.m577-manifest-v188')
         manifest_dialog.locator('[data-m577-confirm]').click()
+        # The shared dialog becomes Velez's reminder and retains its manifest
+        # class until that real departure choice has been answered.
+        reminder = page.locator('dialog.content-scene-v188[open]')
+        reminder.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True).wait_for(state='visible')
+        check('Signing the first convoy manifest presents the native Velez reminder',
+              reminder.locator('h2').inner_text() == 'Sergent Velez · avant le départ'
+              and reminder.locator('[data-content-choice-v188="depart"]').inner_text() == 'PARTIR AINSI')
+        reminder.get_by_role('button', name='PARTIR AINSI', exact=True).click()
+        reminder.wait_for(state='detached')
         manifest_dialog.wait_for(state='hidden')
         page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible')
         check('signing the unchanged displayed manifest persists its choice and launches the native convoy',

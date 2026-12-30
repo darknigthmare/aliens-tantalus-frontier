@@ -825,6 +825,31 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
     "variants": [
       {
+        "currentSha256": "c67a7412ddab666d4e8e49fadd9e0975fbf45f0bc7ab781968ba6cf7d246f475",
+        "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            14454
+          ],
+          "        page.goto(args.base, wait_until='domcontentloaded')\n",
+          [
+            14541,
+            17662
+          ],
+          [
+            18330,
+            23018
+          ],
+          "        fallback.goto(args.base, wait_until='domcontentloaded')\n",
+          [
+            23109,
+            25932
+          ]
+        ]
+      },
+      {
         "currentSha256": "82462a6649588c87407f2b3cf9d1181fee4fa30494ad298a6be54e460dc7ac05",
         "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -914,6 +939,26 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "16cb29a0aed50b4bdb10045b91ae49ccf352383867a960406c8855988f06e26c",
     "variants": [
       {
+        "currentSha256": "fe74c7b899d050b0dccf6610e860d80d8518e5e5833f0d16f0fb90bf1394fb1b",
+        "fixtureSha256": "16cb29a0aed50b4bdb10045b91ae49ccf352383867a960406c8855988f06e26c",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            9923
+          ],
+          "        page.goto(args.base, wait_until='domcontentloaded')\n",
+          [
+            10010,
+            11316
+          ],
+          [
+            12054,
+            22149
+          ]
+        ]
+      },
+      {
         "currentSha256": "bbcf3d31f5b468017e8e6b81f879d5b11d5d42b3358c619617811581fc150d74",
         "fixtureSha256": "16cb29a0aed50b4bdb10045b91ae49ccf352383867a960406c8855988f06e26c",
         "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
@@ -1000,6 +1045,44 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-covenant-v011.py": {
     "fixtureSha256": "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8",
     "variants": [
+      {
+        "currentSha256": "fef6bdef7a701647adecc915ae72726901899f0a720cef293ad0dd650ff73fe1",
+        "fixtureSha256": "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8",
+        "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+        "segments": [
+          [
+            0,
+            2190
+          ],
+          [
+            2426,
+            35428
+          ],
+          "                  rows.push({id:entry.id,width:canvas.width,height:canvas.height,sha256,\n",
+          [
+            35533,
+            37976
+          ],
+          [
+            38033,
+            38157
+          ],
+          [
+            38282,
+            38535
+          ],
+          "                page.wait_for_url(\"**/dlc/covenant/?from=tantalus\")\n                page.locator(\"#resume\").wait_for(state=\"visible\")\n",
+          [
+            38921,
+            49882
+          ],
+          "                missing_path = page.evaluate(\"id=>CovenantSpritesV011.entries().find(row=>row.id===id).path\", missing_phase)\n",
+          [
+            50186,
+            61110
+          ]
+        ]
+      },
       {
         "currentSha256": "4f17e18992190ea6928d05a2c760a84b33a02d82d07db15e721b47b5f5dcde5a",
         "fixtureSha256": "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8",
