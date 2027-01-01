@@ -2136,6 +2136,18 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "src/spee/rendering/planet-shadows.mjs",
+  "docs/spee/V226_OPERATIONS_PLANETAIRES.md",
+  "scripts/verify-spee-planet-operations-v226.mjs",
+  "src/spee/game/planet-defence.mjs",
+  "src/spee/game/planet-dispatch.mjs",
+  "src/spee/game/planet-operations.mjs",
+  "src/spee/game/planet-transfer.mjs",
+  "src/spee/rendering/planet-fauna.mjs",
+  "src/spee/rendering/planet-operation-view.mjs",
+  "tools/spee-preview/planet-operation-panel.mjs",
+  "tools/spee-preview/verify-planet-operations-browser.mjs",
+  "tools/spee-preview/verify-planet-operations-ui.mjs",
   "docs/spee/V226_INTERIEURS_PATROUILLE.md",
   "scripts/verify-spee-interiors-v226.mjs",
   "src/spee/game/patrol-interior-labels.mjs",

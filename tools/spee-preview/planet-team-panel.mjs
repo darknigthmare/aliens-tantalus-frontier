@@ -1,4 +1,5 @@
 // The flight menu already routes keys, pad and touch through site.command.
+import {CREW_ROUNDS} from '../../src/spee/game/planet-team-state.mjs';
 export const crewNames={
  crewMenu:['Escouade','Squad'],crewExit:['Retour au terrain','Back to ground'],crewNext:['Sélection','Select'],
  crewFollow:['Suivez-moi','Follow me'],crewHold:['Tenez la position','Hold position'],crewCover:['Couvrez les abords','Cover perimeter'],
@@ -62,7 +63,8 @@ export function crewReport(c,lines,fr,direction,quiet=lines){
    const activity=m.travel==='crossing'?l('crossing',fr):
     m.unit?(m.unit==='main'?(fr?'Soute':'Bay'):'M577')+' '+(m.seat+1):
     l(['blocked','down','carry'].includes(m.travel)?m.travel:m.order,fr)+' · '+direction(m);
-   lines.push((m.selected?'› ':'')+name(m)+' · '+l(m.cls,fr)+' · '+condition+' · '+activity);
+   const ammo=m.rifle&&m.rifle.rounds+m.rifle.reserve<3*CREW_ROUNDS?' · '+m.rifle.rounds+'/'+m.rifle.reserve:'';
+   lines.push((m.selected?'› ':'')+name(m)+' · '+l(m.cls,fr)+' · '+condition+' · '+activity+ammo);
   }
  }else{
   const warning=c.members.find(m=>m.down&&!m.unit)??c.members.find(m=>m.travel==='blocked')??

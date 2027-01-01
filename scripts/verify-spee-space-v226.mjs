@@ -335,3 +335,21 @@ test('flight · a post log stores its position, serial and result separately fro
  assert.throws(()=>b.log.operation(b.s,{...done,task:'other'}));
  a.post.serial=0;assert.throws(()=>reload(b));
 });
+
+test('flight · a post cannot issue the same recovery at another landing or after site eviction',()=>{
+ const j=createSurveyLog();
+ const p={systemId:'OR-17',bodyId:'OR-17',stamp:t0};
+ const site={bodyId:p.bodyId,siteId:'a',journal:true,origin:{lat:.2,lon:-1}};
+ const finished={id:'ophir:OR-17',task:'recover',action:'success'};
+ for(const id of ['a','b'])j.depart(p,{...site,siteId:id,facilities:{records:[{operations:[finished]}]}});
+ assert.deepEqual(j.postHistory(p),[finished]);assert.equal(j.book.posts.length,1);
+ const old=j.checkpoint();delete old.posts;
+ assert.deepEqual(createSurveyLog(old).postHistory(p),[finished]);
+ for(let i=0;i<38;i++)j.depart(p,{...site,siteId:String(i)});
+ const next=createSurveyLog(clone(j.checkpoint()));
+ assert.equal(next.book.sites.length,32);assert.ok(!next.book.sites.some(q=>q.data.facilities));
+ assert.deepEqual(next.postHistory(p),[finished]);
+ assert.equal(next.postHistory({...p,systemId:'sol'}).length,0);
+ const cp=next.checkpoint();cp.posts[0][3]='invented';
+ assert.throws(()=>createSurveyLog(cp));
+});

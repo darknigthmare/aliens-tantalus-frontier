@@ -66,6 +66,8 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   if(!q.control.powered)return 'power';
   if(!q.control.opened&&!moving)return null;
   if(s.role==='marine'&&!doorFree(p,q)||s.crew.some(m=>!m.aboard&&!doorFree(m,q))||s.survey.beacons.some(b=>!doorFree(b,q))||
+   s.post?.active?.task==='evacuate'&&s.post.active.stage!=='transit'&&!doorFree(s.post.active.subject,q)||
+   field.enemies.some(e=>e.post&&e.hp>0&&!e.hidden&&!doorFree(e,q))||
    field.instrumentRig.items.some(a=>!doorFree(a.point,q))||field.arsenal.dropped.some(d=>!doorFree(d,q)))return 'threshold';
   return null;
  }

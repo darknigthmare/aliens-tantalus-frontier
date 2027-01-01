@@ -102,6 +102,7 @@ export function createApcTurret({s,chart,field,drive,emit}){
   }
   if(s.drill)for(const drone of s.drones)candidate(drone,'drone',Math.cos(s.time*3)*.075,.62);
   for(const plate of field?.enemies??[])if(plate.range)candidate(plate,'plate',1.27,.33);
+  else if(field.site?.planetary&&plate.post&&!plate.hidden&&!plate.gone)candidate(plate,'wildlife',plate.mid-plate.y,.54);
   const dir=chosen?normal(from,chosen.body):direction;
   const range=chosen?.dist??floorHit(chart,from,dir,m.reach),end=chosen?.body??add(from,dir,range);
   const friend=s.crew.find(m=>!m.aboard&&screens({...m,y:m.y+(m.down?.35:1.03)},from,dir,range,.82));
@@ -141,7 +142,8 @@ export function createApcTurret({s,chart,field,drive,emit}){
    const {entity,kind}=r.chosen;
    if(kind==='drone'){
     entity.hp=Math.max(0,entity.hp-m.damage);if(!entity.hp)s.exercises++;
-   }else field.strikePlate(entity.range.index,m.plate);
+   }else if(kind==='wildlife'&&field.site.planetary)field.postCombat.strike(entity,m.plate,'vehicle','impact');
+   else field.strikePlate(entity.range.index,m.plate);
    d.confirm=.26;s.hits++;
   }
   // Fire events never pass through the two-second duplicate filter for radio messages.

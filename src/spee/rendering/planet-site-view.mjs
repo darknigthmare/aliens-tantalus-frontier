@@ -6,11 +6,13 @@ import {suspension} from './apc-dashboard.mjs';
 import {createDropshipCargoView} from './dropship-cargo-view.mjs';
 import {createGameView} from './game-view.mjs';
 import {createSurfaceTeamView} from './planet-team-view.mjs';
+import {createOperationView} from './planet-operation-view.mjs';
 import {createFacilityView} from './planet-facilities-view.mjs';
 import {createPlanetScatterView} from './planet-scatter-view.mjs';
 import {createEffectBatch,SHAPE as S} from './effect-batch.mjs';
 import {shared} from './surface-maps.mjs';
 import {at} from '../game/patrol-chart.mjs';
+import {footLight,actorShade} from './planet-shadows.mjs';
 
 function surfaceEffects(K,parent,site){
  const {T}=K,batch=createEffectBatch(T,120),items=[],up=new T.Vector3(0,1,0),point=new T.Vector3();
@@ -60,9 +62,9 @@ function surfaceEffects(K,parent,site){
 
 // A soft contact shadow drapes over the actual tread surface. This pass is
 // independent of optional shadow maps used for directional light.
-function contact(K,root,site,width,length){
- const {T,keep}=K;
- const g=keep(new T.PlaneGeometry(width,length,10,16)),p=g.attributes.position;
+function contact(K,root,site,width,length,light=null){
+ const {T,keep}=K,n=light?6:10,d=light?8:16;
+ const g=keep(new T.PlaneGeometry(width,length,n,d)),p=g.attributes.position;
  const colors=new Float32Array(p.count*4);
  for(let i=0;i<p.count;i++){
   const radius=Math.hypot(p.getX(i)*2/width,p.getY(i)*2/length);
@@ -71,13 +73,18 @@ function contact(K,root,site,width,length){
  g.setAttribute('color',new T.BufferAttribute(colors,4));
  const m=keep(new T.MeshBasicMaterial({color:0,depthWrite:false,vertexColors:true,transparent:true,side:T.DoubleSide}));
  const shape=K.mesh(root,g,m);shape.renderOrder=1;shape.name='hold-contact';
- let ox,oz,angle,deck;
+ let ox,oz,angle,deck,projection;
  return (v,visible=true)=>{
   shape.visible=visible;
-  if(!visible||ox===v.x&&oz===v.z&&angle===v.yaw&&deck===site.land.deck.active)return;
-  ox=v.x;oz=v.z;angle=v.yaw;deck=site.land.deck.active;
+  if(!visible)return;
+  const {yaw,reach}=actorShade(v,light,length);
+  m.opacity=light?1-.36*reach/(reach+length):.78;
+  if(ox===v.x&&oz===v.z&&angle===yaw&&projection===reach&&deck===site.land.deck.active)return;
+  ox=v.x;oz=v.z;angle=yaw;projection=reach;deck=site.land.deck.active;
+  const anchor={x:ox,y:v.y,z:oz,yaw};
   for(let i=0;i<p.count;i++){
-   const q=at(v,(i%11/10-.5)*width,0,(Math.floor(i/11)/16-.5)*length);
+   const u=i%(n+1)/n,t=Math.floor(i/(n+1))/d;
+   const q=at(anchor,(u-.5)*width,0,(t-.5)*length+t*reach);
    p.setXYZ(i,q.x,site.land.ground(q.x,q.z)+.037,q.z);
   }
   p.needsUpdate=true;g.computeBoundingSphere();
@@ -114,13 +121,18 @@ function activeView(T,scene,site,frame,options){
  const quality=frame.quality===0?.34:frame.quality===1?.64:1;
  const lang=typeof options.lang==='function'?options.lang:()=>options.lang??'fr';
  const offices=createFacilityView(K,root,site,lang);
- const marines=createSurfaceTeamView(K,root,site,contact,eye);
+ const light=new T.Vector3(),basis=new T.Matrix3(),toFrame=new T.Matrix4();
+ const cast=(...args)=>contact(...args,light);
+ const marines=createSurfaceTeamView(K,root,site,cast,eye);
+ const incidents=createOperationView(T,root,site,cast,eye);
  let oldTime=s.time,foot=null;
  function update(f){
   const dt=Math.max(.0001,Math.min(.1,s.time-oldTime));oldTime=s.time;root.visible=true;
   const walking=s.role==='marine',c=site.motors.liftState;
   // The bay and firearm rigs use local-world probes. Solve those in the
   // original frame, then hand the transformed hierarchy to the renderer.
+  toFrame.set(...site.land.relative(f));
+  footLight(light,f,basis.setFromMatrix4(toFrame).transpose());
   root.matrix.identity();root.updateMatrixWorld(true);
   main.update(s.main,dt,s.time,{cargo:!!c});
   if(apc){
@@ -145,8 +157,8 @@ function activeView(T,scene,site,frame,options){
    eye.aspect=camera.aspect;eye.near=camera.near;eye.far=camera.far;
    foot.update(dt,{aim:s.aim,fov:64,third:false,time:s.time,calmOn:!!f.calm,shakeOn:!f.calm,goreOn:options.gore!==false});
   }
-  scatter.update(s.time,eye);offices?.update();marines?.update(dt);effects.update(f.calm);
-  root.matrix.set(...site.land.relative(f));
+  scatter.update(s.time,eye);offices?.update();marines?.update(dt);incidents?.update(dt,!!f.calm);effects.update(f.calm);
+  root.matrix.copy(toFrame);
   if(walking){
    // f.camera remains owned by the flight controller, including its FOV,
    // zoom and floating origin. Match the firearm and optic axes to it.
@@ -158,7 +170,7 @@ function activeView(T,scene,site,frame,options){
   root.updateMatrixWorld(true);
  }
  function dispose(){
-  stores?.dispose();offices?.dispose();marines?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
+  stores?.dispose();offices?.dispose();marines?.dispose();incidents?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
  }
  return {site,root,update,dispose,get foot(){return foot;},main,apc};
 }

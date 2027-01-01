@@ -159,7 +159,8 @@ export function createSpaceFlight(options={},saved=null){
  }
  function createSite(data=null){
   const o=s.target??place(),memo=data??log.find(s,body,o);
-  const scene=createPlanetSite({body,...o,checkpoint:memo,id:spec.id,ship:s.main,apc:s.apc,
+  const postHistory=log.postHistory(s);
+  const scene=createPlanetSite({body,...o,postHistory,checkpoint:memo,id:spec.id,ship:s.main,apc:s.apc,
    crew:s.crew,crewSeats:s.crewSeats,apcId:s.apcId,hasAPC:s.hasAPC,cargo:s.cargo,paint:options.paint,apcPaint:options.apcPaint,
    arsenal:s.kit.arsenal,medical:s.kit.medical,perks:s.kit.perks,profile:options.profile,
    wardrobe:options.wardrobe,difficulty:options.difficulty,avp:options.avp,seed:options.seed??2179});

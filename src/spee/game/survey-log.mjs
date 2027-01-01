@@ -2,13 +2,20 @@
 // and terrain caches live outside the save and are rebuilt lazily on demand.
 import {measureSurface} from './flight-corridor.mjs';
 
-export const SURVEY_LIMITS=Object.freeze({recent:8,log:64,seen:256,sites:32});
+export const SURVEY_LIMITS=Object.freeze({recent:8,log:64,seen:256,sites:32,posts:4096});
 const TASKS=new Set(['recover','seal','evacuate','defend']);
 const PHASES=new Set(['started','success','failed','withdrawn']);
 const copy=structuredClone;
 const postResult=m=>m&&TASKS.has(m.task)&&PHASES.has(m.action)&&Number.isSafeInteger(m.serial)&&m.serial>0&&
  Number.isInteger(m.danger)&&m.danger>=1&&m.danger<=3&&Number.isFinite(m.elapsed)&&m.elapsed>=0&&id(m.id);
 const counts=()=>({success:0,failed:0,withdrawn:0});
+// A settlement may be approached from multiple landing clearings. Retain
+// its final, small work orders when the heavy terrain/site entry expires.
+function closedTasks(q){return (q.data.facilities?.records??[]).flatMap(r=>r.operations??[]);}
+function compact(q,outcome){
+ return [q.systemId,q.bodyId,outcome.id,outcome.task,outcome.action];
+}
+function keyFor(row){return JSON.stringify(row.slice(0,4));}
 function addResult(totals,op){
  if(op?.action!=='started'&&PHASES.has(op?.action))totals[op.action]++;
 }
@@ -30,10 +37,39 @@ const valid=p=>Number.isFinite(p?.lat)&&Math.abs(p.lat)<=Math.PI*.5&&Number.isFi
 export function createSurveyLog(saved=null){
  if(saved)check(saved.version===1);
  const book=saved?copy(saved):{version:1,recent:[],log:[],seen:[],sites:[]};
+ const migrate=book.posts===undefined;
+ book.posts??=[];
  for(const [k,n] of Object.entries(SURVEY_LIMITS))check(Array.isArray(book[k])&&book[k].length<=n);
  check(book.seen.every(id)&&book.recent.every(location));
  check(book.log.every(q=>location(q)&&Number.isFinite(q.stamp)&&valid(q)&&id(q.event)&&typeof q.note==='string'&&q.note.length<=96&&(q.event!=='postMission'||postResult(q.post))));
  check(book.sites.every(q=>location(q)&&q.data?.journal&&valid(q.data.origin)&&q.data.bodyId===q.bodyId&&Number.isFinite(q.stamp)));
+ const archived=new Set();
+ for(const a of book.posts){
+  check(Array.isArray(a)&&a.length===5&&a.slice(0,3).every(id)&&TASKS.has(a[3])&&a[4]!=='started'&&PHASES.has(a[4]));
+  const k=keyFor(a);check(!archived.has(k));archived.add(k);
+ }
+ function remember(q){
+  for(const a of closedTasks(q)){
+   const row=compact(q,a),key=keyFor(row);
+   if(archived.has(key))continue;
+   check(id(a.id)&&TASKS.has(a.task)&&a.action!=='started'&&PHASES.has(a.action));
+   archived.add(key);book.posts.push(row);
+   if(book.posts.length>SURVEY_LIMITS.posts)archived.delete(keyFor(book.posts.shift()));
+  }
+ }
+ if(migrate)for(const q of book.sites.slice().reverse())remember(q);
+ function postHistory(p){
+  const known=new Map();
+  for(const q of book.sites){
+   if(here(q,p))for(const a of closedTasks(q))known.set(keyFor(compact(q,a)),copy(a));
+  }
+  for(const row of book.posts){
+   if(row[0]!==p.systemId||row[1]!==p.bodyId)continue;
+   const k=keyFor(row);
+   if(!known.has(k))known.set(k,{id:row[2],task:row[3],action:row[4]});
+  }
+  return [...known.values()];
+ }
  function push(key,x,matches){
   const a=book[key],i=matches?a.findIndex(matches):-1;
   if(i>=0)a.splice(i,1);
@@ -64,6 +100,7 @@ export function createSurveyLog(saved=null){
  function depart(p,data){
   const q={systemId:p.systemId,bodyId:p.bodyId,stamp:p.stamp,data};
   check(data.journal&&data.bodyId===p.bodyId);
+  remember(q);
   push('sites',q,r=>here(q,r)&&r.data.siteId===data.siteId);
  }
  function find(p,body,point){
@@ -74,5 +111,5 @@ export function createSurveyLog(saved=null){
   return book.sites.filter(q=>here(q,p)).map(({data,stamp})=>({...data.origin,stamp,id:data.siteId,
     specimens:data.survey.samples.filter(q=>q.place==='ship').length,beacons:data.survey.beacons.length}));
  }
- return {book,visit,sight,record,operation,depart,find,history,checkpoint:()=>copy(book)};
+ return {book,visit,sight,record,operation,depart,find,history,postHistory,checkpoint:()=>copy(book)};
 }

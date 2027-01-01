@@ -381,6 +381,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     stores.ground(op.arsenal.feeds,op.time,finishFor,p,op.arsenal.service);looseArms.update();
     stores.pointer(p,visibleWeapon(),handId===activeWeapon&&mods?.pointer&&!action);
     for(const e of op.enemies){
+     if(site.planetary&&e.post)continue;
      if(e.range){stores.plate(e,op.time);continue;}
      if(e.hidden&&!(p.latched&&p.latched.id===e.id))continue;if(e.hp<=0&&op.time-e.diedAt>16)continue;
      const h=actor(e.id,()=>e.kind==='facehugger'?buildFacehugger(e.id.length):e.kind==='chestburster'?buildChestburster(e.id.length):UNITS[e.kind]?buildHuman({outfit:e.unit==='upp'?'merc':UNITS[e.kind],seed:Number(e.id.slice(1)),skin:Number(e.id.slice(1))%5,hair:Number(e.id.slice(1))%6,scale:e.kind==='yautja'?1.18:e.kind==='joe'?1.03:1}):buildXeno(e.kind,Number(e.id.slice(1))));

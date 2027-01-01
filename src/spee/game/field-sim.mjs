@@ -41,7 +41,8 @@ import {createRig,parkSpot} from './vehicles.mjs';
 import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';
 import {aimedWell,twinOf,wellToward,climbStep,WELL_SECONDS,physicalPoint} from './wells.mjs';
 
-export const ENEMIES=Object.freeze({
+export {FIELD_ENEMIES as ENEMIES};
+const FIELD_ENEMIES=Object.freeze({
  drone:{hp:75,speed:4.7,damage:15,reach:1.7,family:'xeno',caste:'drone',acid:1,height:2},
  warrior:{hp:120,speed:4.5,damage:20,reach:1.8,family:'xeno',caste:'warrior',acid:1.2,height:2.2},
  runner:{hp:60,speed:6.2,damage:13,reach:1.6,family:'xeno',caste:'runner',acid:.8,height:1.2},
@@ -96,6 +97,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(resume&&(resume.version!==1||resume.missionId!==mission.id||!Number.isSafeInteger(resume.objective)||resume.objective<0||resume.objective>mission.objectives.length))throw Error('Invalid field resume');
  if(resume)seed=resume.seed;
  const site=mission.id==='patrol-surface'&&patrolSite?patrolSite:createMissionSite(mission,seed),nav=createNav(site),devices=placeDevices(site,mission),r=rng('sim'+mission.id+seed+(resume?.objective??0));
+ // Optional wildlife profiles stay local to the landing, outside the campaign bestiary.
+ const ENEMIES=site.planetary&&site.wildlife?{...FIELD_ENEMIES,...site.wildlife}:FIELD_ENEMIES;
  const pressureSuit=issuePressureSuit(site,mission,resume?.objective??0);
  const keptLanding=resume?resume.landingPose:landingPose;
  if(keptLanding!==undefined&&keptLanding!==null){
@@ -879,6 +882,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    return;
   }
   if(e.chill>0){e.chill-=dt;dt*=.42;}
+  if(site.planetary&&e.post)return site.trackWildlife(e,dt,noise);
   if(e.range){
    if(course)return course.move(e,dt,hurtPlayer);
    const {x,travel,index}=e.range;e.x=x+Math.sin(time*(1+index*.17))*travel;e.moving=0;e.mid=1.29;return;
@@ -971,7 +975,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(r()<chance)hitEnemy(best,damage,by);return best;
  }
  function friendlyInBore(from,direction,end,except=null){
-  return [player,...mates,...civilians].some(a=>{
+  return [player,...mates,...civilians,...(site.planetary?site.friends?.()??[]:[])].some(a=>{
    if(a===except||(a.health??a.hp??0)<=0||a.hidden||a.aboard||a.extracted||a.gone||a.safe)return false;
    const height=a.down?.45:a.crouch?1.1:1.75,dx=a.x-from[0],dy=(a.y??0)+height*.5-from[1],dz=a.z-from[2],along=dx*direction[0]+dy*direction[1]+dz*direction[2];
    return along>0&&along<end+.35&&Math.hypot(dx-direction[0]*along,Math.max(0,Math.abs(dy-direction[1]*along)-height*.5),dz-direction[2]*along)<.4;
@@ -1368,7 +1372,9 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  return {
   // A ground sortie can return an incapacitated Marine to the landed craft.
   // Normal campaign failures and training results keep their existing outcome.
-  ...(site.planetary&&mission.id==='patrol-surface'?{recoverMarine(){
+  ...(site.planetary&&mission.id==='patrol-surface'?{
+   postCombat:{strike:hitEnemy,harm:hurtPlayer,blocked:friendlyInBore},
+   recoverMarine(){
    if(player.health>0)return false;status='active';fail=null;player.health=25;player.down=0;emit('revived');return true;
   }}:{}),
   strikePlate(index,amount){const e=enemies.find(q=>q.range?.index===index&&q.hp>0);if(!e||!Number.isFinite(amount)||amount<=0)return false;hitEnemy(e,amount,'vehicle','impact');return true;},
