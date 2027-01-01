@@ -1,6 +1,7 @@
 // Primitive machinery for the temporary pool. All poses share the simulation's +Z
 // forward, +X port frame. Measured mounts on the existing M577 and UD-4L stay intact.
 import {buildApc,buildDropship,buildLoader,animateApc,animateDropship,animateLoader,initFigures} from './figures.mjs';
+import {createLoaderMechanism} from './loader-mechanics.mjs';
 import {machineReady,buildMachine} from './machine-models.mjs';
 
 export function makeYardSet(T){
@@ -290,7 +291,7 @@ function edition(K,q,g,M,parts){
   if(q.fit==='Rescue')for(const [x,z] of [[.11,.02],[.025,.074]])B(g,0xad2d18,w*x,.038,l*z,a*w*.23,h*.999,-l*.29);
  }
 }
-export function buildMotor(K,q){
+export function buildMotor(K,q,arms=null){
  const {T,node,box:B}=K;initFigures(T);
  const M=baseColors(K,q),[w,h,l]=q.size,parts={wheels:[],wings:[],lights:[],gear:[],jets:[],rings:[]};
  const asset=({sulaco:'uss_sulaco',nostromo:'uscss_nostromo',lv426:'derelict_hull'})[q.key];
@@ -315,6 +316,10 @@ export function buildMotor(K,q){
   parts.turret=g.userData.turret;
   for(const a of [-1,1])parts.lights.push(B(g,M.head,.198,.046,.09,a*.82,.446,3.98));
  }
+ if(q.shape==='loader'&&arms){
+  const base=q.base,serial=q.serialLabel;
+  parts.linkage=createLoaderMechanism(K,g,arms,{base,serial});
+ }
  edition(K,q,g,M,parts);
  if(q.shape!=='loader'&&q.shape!=='probe'&&!['station','wreck','arc'].includes(q.shape)){
   for(const a of [-1,1]){
@@ -335,7 +340,10 @@ export function buildMotor(K,q){
   }else if(q.shape==='apc'){
    g.userData.doorOpen=v.door;animateApc(g,0);
    if(!cargo)for(const wheel of g.userData.wheels??[]){wheel.rotation.x=v.rotor;wheel.rotation.y=wheel.name.includes('_f')?v.steer*.47:0;}
-  }else if(q.shape==='loader')animateLoader(g,dt,{speed:v.speed,distance:v.rotor,velocity:v.speed,punchAge:v.firing>0?.11-v.firing:Infinity});
+  }else if(q.shape==='loader'){
+   animateLoader(g,dt,{speed:Math.abs(v.speed),distance:Math.abs(v.speed)*dt,velocity:[0,v.speed]});
+   parts.linkage?.update(time,{powered:!v.lost&&v.fuel>0&&v.systems.sensors>7,lights:v.lights,jet:!!v.jet});
+  }
   for(const {o,ax,front} of parts.wheels){o.rotation.x=v.rotor;ax.rotation.y=front?v.steer:0;}
   for(const {o,a} of parts.wings)o.rotation.z=a*(v.flaps*.3-.04);
   for(const {o,a} of parts.gear)o.rotation.z=a*(1-v.gear)*1.32;

@@ -9,6 +9,9 @@ import {freightControl,manifestPosition} from './patrol-cargo.mjs';
 import {crewDeck,muster,checkRoster,occupant,admitRider} from './patrol-crew.mjs';
 import {createPatrolSurface,stowSurface,hatchOf,inHull,sightedTarget,watchContacts} from './patrol-surface.mjs';
 
+import {createLoaderYard} from './loader-yard.mjs';
+import {loaderFit} from '../core/loader-kit.mjs';
+
 export const PATROL_SEATS=Object.freeze(['driver','gunner','commander','passenger']);
 const copy=v=>structuredClone(v),ok=(data={})=>({ok:true,...data}),refuse=reason=>({ok:false,reason});
 const defaultTeam=['lindholm','mensah','marceau','deshmukh'].map(id=>({id,name:CREW[id].name}));
@@ -80,6 +83,7 @@ export function createPatrol(options={},resume=null){
  if(kernel&&resume?.cargo&&JSON.stringify(resume.cargo)!==JSON.stringify(kernel.checkpoint()))throw Error('Cargo ownership mismatch');
  const s=resume?copy(resume.state):newPatrol(chart,card,q,{...options,seed},kernel);
  if(resume&&(resume.version!==1||s.id!==id||s.world!==world||s.seed!==seed))throw Error('Invalid patrol scope');
+ if(q.shape==='loader'&&s.main.cartridge===undefined)s.main.cartridge=100;
  validatePatrol(s,q,chart,spec,kernel);
  const field=createPatrolSurface(chart,{...options,seed},resume?.field);
  let probe=null,events=[];
@@ -107,7 +111,13 @@ export function createPatrol(options={},resume=null){
  const hit=(v,unit,zone,amount)=>{
   if(strikeCraft(v,unit,zone,amount*(.68+s.difficulty*.32),{security:s.effects.security,tough:s.tough})>0)signal(v.lost?'lost':'impact',{zone});
  };
+ if(resume?.loader&&q.shape!=='loader')throw Error('Unexpected loader');
+ const clothes=q.shape==='loader'?loaderFit(q.base,options.loaderFit??resume?.loader?.fit??{}):null;
+ if(resume?.loader&&JSON.stringify(loaderFit(q.base,resume.loader.fit))!==JSON.stringify(clothes))throw Error('Mismatched loader fitting');
+ const loader=q.shape==='loader'?createLoaderYard({q,v:s.main,chart,field,fit:clothes,training:!!options.worksite,
+  hit,crew:s.crew,emit:(key,extra)=>{if(events.length<128)events.push({key,t:s.time,...extra});}},resume?.loader):null;
  const obstacle=(v,p,r)=>{
+  if(loader?.occupied(p))return true;
   if(v===s.apc&&Math.abs(p.y-s.main.y)<4&&inHull(p,s.main,{...q,shape:'drop',size:q.size},r*.62)){
    // The flared nose sits above the tyre line. The final eight metres belong to the lift.
    return planar(p,s.main)<7.8;
@@ -143,6 +153,7 @@ export function createPatrol(options={},resume=null){
  }
  function navigate(unit,target,forced=false){
   const v=s[unit];
+  if(loader?.arms.busy)return 'busy';
   if(!v||s.transfer||s.launch||s.checks)return 'busy';
   if(!s.seat&&!forced)return 'seat';
   if(unit==='apc'&&!cargo?.ready)return 'clearBay';
@@ -198,7 +209,7 @@ export function createPatrol(options={},resume=null){
   const v=body(),p=zone();
   if(!p||s.launch||s.checks)return 'dock';
   if(s.service.includes(p.id))return 'stock';
-  s.service.push(p.id);fieldPatch(v,model(),true);
+  s.service.push(p.id);fieldPatch(v,model(),true);loader?.replenish();
   if(cargo?.state.locked&&active()==='main')fieldPatch(s.apc,M577,true);
   signal('serviced');return null;
  }
@@ -232,7 +243,9 @@ export function createPatrol(options={},resume=null){
     return deck.enter('seat',u,index);
    }
    case 'cabin':if(!seat||deck.cabs[u].slim||q.remote)return 'seat';return deck.enter('seat',u,-1);
+   case 'worksite':return loader&&seat&&!s.path?loader.restart():'seat';
    case 'leave':{
+    if(loader?.arms.busy)return 'busy';
     if(!seat||s.checks||s.launch||q.remote)return 'seat';
     if(!nearStop(v)||v.airborne)return 'stop';
     v.on=false;s[pathName(u)]=null;s.brake=false;
@@ -342,6 +355,7 @@ export function createPatrol(options={},resume=null){
 
  function iterate(dt,i){
   s.time+=dt;
+  const previous=loader?{x:s.main.x,y:s.main.y,z:s.main.z,yaw:s.main.yaw}:null;
   for(const name of ['main','apc']){
    const v=s[name];if(!v)continue;
    tickEquipment(v,dt);reloadMount(v,spec(name),dt);
@@ -368,7 +382,7 @@ export function createPatrol(options={},resume=null){
   for(const unit of ['main','apc']){
    const v=s[unit];if(!v||unit==='apc'&&!cargo.ready||unit==='main'&&chart.air&&!v.airborne)continue;
    const control=s.seat?.unit===unit&&!s.transfer&&pilot(),m=spec(unit),route=pathName(unit);
-   const live=control&&!s.brake?i:{brake:true};
+   const live=control&&!s.brake?loader?loader.motion(i,true):i:{brake:true};
    if(!v.airborne&&!s[route]&&(!control||(!i.forward&&!i.side&&!i.vertical&&!i.lateral))&&nearStop(v)&&!v.on)continue;
    if(control&&(i.forward||i.side||i.vertical||i.lateral)&&!s.brake&&!v.doorOpen&&!v.lost){
     v.on=true;
@@ -384,7 +398,9 @@ export function createPatrol(options={},resume=null){
    if(unit==='main'&&distance(v,home())>18)s.departed=true;
   }
   if(cargo?.ready){if(Math.abs(s.apc.speed)>.36)s.apcMoved=true;cargo.update();}
-  updateWeapon(dt,i);updateDrill(dt);
+  loader?.step(dt,i,!!s.seat&&!s.transfer,previous,!!s.path);
+  if(!loader)updateWeapon(dt,i);
+  updateDrill(dt);
   if(s.rate>1&&!s.launch&&!s.checks&&!s.transfer&&!s.path&&!s.apcPath&&!cargo?.state.controlled&&s.order!=='rally'&&!s.walkTo)s.rate=1;
  }
  function endCondition(){
@@ -396,14 +412,14 @@ export function createPatrol(options={},resume=null){
  function report(emergency=false){
   if(!emergency&&endCondition())return refuse(endCondition());
   return ok({id:s.id,emergency,world:s.world,visited:[...s.visited],surveyed:[...s.surveyed],delivered:[...s.delivered],rescued:[...s.rescued],
-   condition:unitCondition(q,s.main),apcCondition:s.apc?unitCondition(M577,s.apc):null,
+   ...(loader?{loader:loader.report()}:{}),condition:unitCondition(q,s.main),apcCondition:s.apc?unitCondition(M577,s.apc):null,
    flightTime:s.time,shots:s.shots,hits:s.hits,exercises:s.exercises,crew:s.crew.map(m=>({id:m.id,hp:m.hp})),field:field?.result()??null});
  }
  function checkpoint(){
   const carried=cargo?.checkpoint()??null;
-  return {version:1,id:s.id,world:s.world,seed:s.seed,state:copy(s),cargo:carried,field:stowSurface(field)};
+  return {version:1,id:s.id,world:s.world,seed:s.seed,state:copy(s),cargo:carried,...(loader?{loader:loader.checkpoint()}:{}),field:stowSurface(field)};
  }
- return {s,chart,field,card,spec,model,body,deck,cargo,active,role,pilot,destination,zone,atHome:()=>zone(s.main)?.id===home().id,
+ return {s,chart,field,card,spec,model,body,deck,cargo,loader,active,role,pilot,destination,zone,atHome:()=>zone(s.main)?.id===home().id,
   get activity(){return activityName(s,chart);},
   get contacts(){return watchContacts(s,chart,field);},
   get available(){return {here:zone(),role:role(),pilot:pilot(),fire:!!can('fire'),foot:deck.exposed(),end:endCondition(),boarding:!s.seat?deck.nearest():null};},
@@ -415,7 +431,7 @@ export function createPatrol(options={},resume=null){
    const elapsed=dt*s.rate,n=Math.ceil(elapsed*45),h=elapsed/n,one={...i,lookX:clamp(i.lookX||0,-2,2)/n,lookY:clamp(i.lookY||0,-2,2)/n};
    for(let j=0;j<n;j++){
     iterate(h,one);
-    if(!j)for(const k of ['inspect','checkAmmo','holster','dropMag','reload','usePressed','flare','turret','jump','torch','melee','heal','switchWeapon'])one[k]=false;
+    if(!j)for(const k of ['inspect','checkAmmo','holster','dropMag','reload','usePressed','flare','turret','jump','torch','melee','heal','switchWeapon','gripL','gripR','openL','openR','closeL','closeR'])one[k]=false;
    }
   }
  };

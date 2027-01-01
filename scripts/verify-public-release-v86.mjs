@@ -2136,6 +2136,17 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-loader-v226.mjs",
+  "src/spee/core/loader-kit.mjs",
+  "src/spee/game/loader-arms.mjs",
+  "src/spee/game/loader-yard.mjs",
+  "src/spee/rendering/loader-mechanics.mjs",
+  "src/spee/rendering/loader-yard-view.mjs",
+  "tools/spee-preview/loader-controls.mjs",
+  "tools/spee-preview/loader-dash.mjs",
+  "tools/spee-preview/loader.css",
+  "tools/spee-preview/verify-loader-browser.mjs",
+  "tools/spee-preview/verify-loader-view.mjs",
   "scripts/verify-spee-sight-v226.mjs",
   "src/spee/game/helmet-sight.mjs",
   "tools/spee-preview/sight-overlay.mjs",

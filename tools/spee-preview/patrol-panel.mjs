@@ -24,6 +24,8 @@ const names={
  flat:['Aire plane requise','Flat pad required'],sink:['Réduire la descente','Reduce sink rate'],perimeter:['Limite du secteur','Edge of sector'],
  home:['Rejoindre la base','Return to base'],disembark:['Sortir du véhicule','Leave the vehicle'],unknown:['Indisponible','Unavailable']
 };
+import {createLoaderDash} from './loader-dash.mjs';
+import {loaderCodes} from './loader-controls.mjs';
 export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,title,options,storage,touchDevice,touchKey}){
  const {s,cargo,chart}=sim;
  const l=(fr,en)=>opt.lang==='en'?en:fr,t=k=>names[k]?names[k][+(opt.lang==='en')]:k,pad=b=>b?.[opt.lang]??b?.fr??'—';
@@ -32,6 +34,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
  const head=div('flight-heading'),meters=div('flight-meters'),hint=div('flight-hint'),keys=div('flight-keys'),alert=div('flight-alert');
  const status=div('flight-band'),aim=div('flight-sight');
  status.append(id,detail);aim.textContent='＋';root.append(status,radio,marker,head,meters,hint,keys,alert,aim);
+ const instrument=sim.loader?createLoaderDash({h,opt,keyName,root,touchDevice,touchKey}):null;
  let signature='',last=-1;
  const hot=(label,action,arg=null,code=null)=>({label,action,arg,code});
  function primary(){
@@ -39,7 +42,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
   if(s.transfer||s.walkTo||s.checks||s.launch||c?.controlled&&!c.paused||s.path||s.apcPath||s.order==='rally')return hot('×'+s.rate,'speed',null,'KeyY');
   if(c?.controlled)return hot(l('Reprendre','Continue'),'cargo',null,'KeyK');
   if(!s.seat){
-   if(sim.atHome()&&s.departed&&!sim.available.end)return hot(l('Clore la patrouille','End patrol'),'finish');
+   if(sim.atHome()&&(s.departed||sim.loader?.s.completed!==null&&sim.loader?.s.completed!==undefined)&&!sim.available.end)return hot(l('Clore la patrouille','End patrol'),'finish');
    if(cargo?.present&&c.phase==='parked'&&!s.detached)return hot(l('Charger le M577','Load M577'),'cargo',null,'KeyK');
    if(cargo?.ready&&cargo.present&&c.vehicle.hp>0){
     const returnTrip=s.crew.some(m=>m.mount?.unit==='apc')||s.apcMoved;
@@ -50,6 +53,15 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
    if(distance(s.player,b.at)<3.05)return hot(l('Monter','Board')+' · '+sim.spec(b.unit).serialLabel,'board',b.unit,'KeyE');
    if(distance(s.player,b.at)<42)return hot(l('Rejoindre','Walk to')+' '+sim.spec(b.unit).serialLabel,'walkTo',b.unit);
    return hot(l('Scanner','Scan'),'scan');
+  }
+  if(sim.loader){
+   const work=sim.loader,r=work.sensor(),j=r.readings;
+   if(r.step==='complete')return hot(l('Descendre','Disembark'),'leave',null,'KeyE');
+   if(r.step==='gate'&&!work.s.unlocked)return hot(l('Pousser','Push'),'claws','shove');
+   if(r.step==='arena')return hot(l('Frappe double','Twin strike'),'claws','press');
+   if(j.some(q=>q.target&&!q.locked))return hot(l('Prendre','Lift cargo'),'claws','close');
+   if(j.some(q=>q.locked||q.closing||q.shut))return hot(l('Relâcher','Release'),'claws','open');
+   return hot(l('Descendre','Disembark'),'leave',null,'KeyE');
   }
   if(role==='cabin')return hot(l('Siège pilote','Pilot seat'),'seat',0,'KeyE');
   if(sim.active()==='apc'){
@@ -74,9 +86,16 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
   if(stop&&stop.id!==chart.pads[0].id)return hot(l('Rentrer','Return'),'return',null,'KeyR');
   return hot((chart.air?l('Vol vers ','Fly to '):l('Vers ','Go to '))+pad(sim.destination()),'go',null,'KeyO');
  }
- function perform(a){
+ function perform(a,input=null){
   if(!a)return;
-  if(a.action==='finish')finish(false);
+  if(a.action==='claws'){
+   const codes=a.arg==='shove'?['shove']:a.arg==='press'?['hitL','hitR']:[a.arg+'L',a.arg+'R'];
+   for(const k of codes){
+    if(input)input[k]=true;
+    else{touchKey('ld-'+k,true);touchKey('ld-'+k,false);}
+   }
+  }
+  else if(a.action==='finish')finish(false);
   else if(a.action==='menu')menu();
   else if(a.action==='seat'&&a.arg===2&&cargo?.ready){
    if(s.camera!=='cockpit')s.camera='cockpit';send('seat',2);
@@ -127,13 +146,30 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
   ]);
   const targets=[...s.shipments,...s.evacuees].filter(o=>o.location!=='done'&&(o.location===sim.active()||o.from===sim.zone()?.id));
   const jobs=h('div',{cls:'flight-jobs'},targets.map(p=>h('p',{},(p.units?l('Caisse','Crate'):l('Civil','Civilian'))+' · '+pad(chart.byId(p.from))+' → '+pad(chart.byId(p.to)))));
-  const hints=h('div',{cls:'flight-guide'},h('b',{},l('Commandes','Controls')),
+  const codes=loaderCodes(opt),kbd=a=>keyName(codes.get(a));
+  const loaderGuide=sim.loader?h('section',{cls:'flight-guide'},
+   h('h3',{},l('P-5000 · Manutention','P-5000 · Handling')),
+   h('p',{},l('Fermer / ouvrir','Close / open')+'  ·  '+l('G','L')+'  '+kbd('closeL')+' / '+kbd('openL')+'  ·  '+l('D','R')+'  '+kbd('closeR')+' / '+kbd('openR')),
+   h('p',{},l('Lever / baisser','Raise / lower')+'  ·  '+l('G','L')+'  '+kbd('upL')+' / '+kbd('downL')+'  ·  '+l('D','R')+'  '+kbd('upR')+' / '+kbd('downR')),
+   h('p',{},kbd('up')+' / '+kbd('down')+'  ·  '+l('Les deux bras','Both arms')),
+   h('p',{},l('Clic gauche ou droit pour frapper. Alterner les coups ou frapper ensemble.',
+    'Left and right click strike. Alternate or hit with both.')),
+   h('p',{},kbd('shove')+'  ·  '+l('Pousser ou projeter','Push or throw')+'   /   '+kbd('tool')+'  ·  '+l('Outil','Tool')),
+   h('p',{},l('LB / RB changent la prise. Croix haut / bas pour lever et baisser, en diagonale pour isoler un bras.',
+    'LB / RB toggle grip. D-pad up / down lifts, diagonal selects one arm.')),
+   h('p',{},l('LT / RT frappes, A poussée, Y outil, X descendre, R3 caméra.',
+    'LT / RT blows, A push, Y tool, X disembark, R3 camera.')),
+   h('p',{},l('À l’arrêt devant les deux poignées, fermez les pinces. Après la prise, soulevez et suivez le marquage. Relâchez après la descente. Le bâti D demande des vérins de force sur le P-5000.',
+    'Stop before the lugs, close the claws and wait for contact. Hoist and follow the marks. Lower before releasing. Frame D needs the high-torque rams on the P-5000.')),
+   aboard?act(l('Recommencer le parcours','Restart course'),'worksite'):null
+  ):null;
+  const hints=h('div',{cls:'flight-guide'} ,h('b',{},l('Commandes','Controls')),
    h('p',{},[...'WASD'].map(k=>keyName('Key'+k)).join(' ')+' · '+l('mouvement','move')+'   /   '+l('Espace et Ctrl · montée et descente','Space and Ctrl · climb and descend')),
    h('p',{},'E · '+l('accès','access')+'   /   T · '+l('poste','seat')+'   /   B · '+l('vue','camera')+'   /   K · '+l('soute','bay')+'   /   Y · '+l('vitesse du temps','time rate')),
    h('p',{},'V · '+l('destination','destination')+'   /   O · '+l('autopilote','autopilot')+'   /   R · '+l('retour','return')+'   /   '+keyName('ShiftLeft')+' · '+l('poussée','boost')),
    h('p',{},l('Passer au poste de commandement du M577 puis ordonner une reconnaissance pour voir les casques.','Take the APC command seat and order a sweep to see helmet feeds.')));
   sheet(l('Poste de bord','Operations panel')+' · '+q.serialLabel,h('div',{cls:'flight-board'},[
-   h('div',{},nav,bay,utility,jobs),h('div',{},stations,squad,hints)
+   h('div',{},loaderGuide,nav,bay,utility,jobs),h('div',{},stations,squad,sim.loader?null:hints)
   ]),[btn(head.label,()=>{hide();perform(head);},{cls:'main','data-guided':''}),btn(l('Options','Options'),options),
     !b.end?btn(l('Clore la patrouille','End patrol'),()=>finish(false),{'data-end':''}):btn(storage?l('Appeler les secours','Request rescue'):l('Arrêter l’exercice','End drill'),confirmAbort,{cls:'bad','data-abort':''}),
     storage?btn(l('Sauver et quitter','Save and quit'),title,{'data-save-patrol':''}):btn(l('Menu principal','Main menu'),title)],960);
@@ -153,6 +189,8 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
  function update(force=false){
   if(!force&&s.time-last<.084)return;last=s.time;
   const q=sim.model(),v=sim.body(),c=cargo?.state,zone=sim.zone(),foot=sim.deck.exposed(),role=sim.role(),b=sim.destination(),anchor=s.seat?v:s.player;
+  const seated=!!s.seat&&!s.transfer;
+  if(instrument){if(seated)instrument.show(sim.loader,v);else instrument.hide();}
   const ground=chart.depth?-v.altitude:sim.active()==='main'&&chart.air?v.altitude:v.y;
   const health=q===sim.spec('apc')?v.hp/3:v.systems.hull;
   const step=c?.controlled?' · '+Math.round((c.securing?c.lockProgress:c.phase==='lifting'?c.lift:c.progress)*100)+' %':'';
@@ -174,7 +212,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
   setText(alert,a);alert.hidden=!a;aim.hidden=role!=='gunner'&&!(foot&&s.camera==='cockpit');
   const log=s.shipments.concat(s.evacuees).find(p=>p.location===sim.active());
   const guide=touchDevice?l('Glisser pour diriger','Drag to steer'):l('Entrée · action   E · accès   T · siège   Tab · pupitre','Enter · action   E · hatch   T · seat   Tab · controls');
-  setText(hint,log?(log.units?l('Fret','Cargo'):l('Secours','Rescue'))+' → '+pad(chart.byId(log.to)):guide);
+  setText(hint,sim.loader&&seated?keyName('KeyF')+' · '+l('Feux','Lights')+'   /   '+keyName('KeyH')+' · '+l('Réparer','Repair'):log?(log.units?l('Fret','Cargo'):l('Secours','Rescue'))+' → '+pad(chart.byId(log.to)):guide);
   renderKeys();
  }
  if(touchDevice){
@@ -184,6 +222,16 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,tit
    area.append(h('button',{type:'button',on:{pointerdown:e=>{e.currentTarget.setPointerCapture(e.pointerId);touchKey(code,true);},pointerup:release,pointercancel:release}},label));
   }
   root.append(area);
+  if(instrument){
+   const extra=div('flight-thumb ld-enter');
+   for(const [label,k] of [['⇉','ld-shove'],['F','KeyF'],['✳','ld-tool'],['E','KeyE']]){
+    const release=()=>touchKey(k,false);
+    extra.append(h('button',{type:'button',on:{
+     pointerdown:e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);touchKey(k,true);},
+     pointerup:release,pointercancel:release}},label));
+   }
+   root.append(extra);
+  }
  }
  update(true);
  return {menu,primary,perform,update,dispose(){root.remove();}};

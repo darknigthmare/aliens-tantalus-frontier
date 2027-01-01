@@ -3,7 +3,9 @@ import {patrolLandscape} from './patrol-landscape.mjs';
 import {createBridge} from './patrol-instruments.mjs';
 import {buildInterior} from './vehicle-interior.mjs';
 import {createDropshipCargoView} from './dropship-cargo-view.mjs';
-import {buildHuman,animateHuman} from './figures.mjs';
+import {loaderYardView,createLoaderReadout} from './loader-yard-view.mjs';
+import {rayDistance} from '../game/site.mjs';
+import {buildHuman,animateHuman,animateLoaderPilot} from './figures.mjs';
 import {createGameView} from './game-view.mjs';
 import {createSpray} from './spray.mjs';
 import {CREW} from '../game/crew.mjs';
@@ -16,8 +18,11 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const K=makeYardSet(T),{keep,node,box:B,metal:M}=K,{chart,s,cargo,field}=sim;
  const root=node(scene,'patrol'),initial={far:camera.far,near:camera.near,fov:camera.fov};
  camera.near=.04;camera.far=4600;camera.updateProjectionMatrix();
- const stage=patrolLandscape(K,scene,root,sim,quality,renderer),main=buildMotor(K,sim.spec('main')),apc=cargo?buildMotor(K,sim.spec('apc')):null;
+ const stage=patrolLandscape(K,scene,root,sim,quality,renderer),main=buildMotor(K,sim.spec('main'),sim.loader?.arms),apc=cargo?buildMotor(K,sim.spec('apc')):null;
  root.add(main.root);if(apc)root.add(apc.root);
+ const work=sim.loader?loaderYardView(K,root,sim.loader):null;
+ const readout=work?createLoaderReadout(K,main.root,sim.loader,lang):null;
+ const initialHead=camera.layers.mask&4;
  const stores=cargo?createDropshipCargoView(T,{dropship:main.root,apc:apc.root}):null;
  if(stores)sim.attachSupports((data,ground)=>stores.supportCheck(data,ground));
  const moving=new Map([['main',main]]);if(apc)moving.set('apc',apc);
@@ -31,6 +36,10 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const dress=readWardrobe(wardrobe),look=composeLook(outfitById(dress.outfit).look,dress.parts,{name:wardrobe?.name,rank:wardrobe?.rank});
  const human=buildHuman({outfit:'marine',look,skin:profile.tone??1,hair:profile.hair??1,sex:profile.body==='f'?'female':'male'});
  root.add(human.root);
+ if(work){
+  human.head.traverse(o=>o.layers.set(2));
+  human.root.traverse(o=>{if(/^(head|eyes|lashes|hair|bun|tail|bob|curls|side|swept|flight|headset|irsight|eyepiece|aviators|cigar)$/.test(o.name))o.layers.set(2);});
+ }
  const mates=new Map(s.crew.map((m,i)=>{
   const data=CREW[m.id]??{},h=buildHuman({outfit:'marine',seed:data.seed??i,skin:data.skin??i,hair:data.hair??0,sex:data.sex??'male',weapon:'m41a_pulse_rifle'});
   h.root.name='crew-'+m.id;root.add(h.root);return [m.id,h];
@@ -47,7 +56,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
     B(v.group,stage.colors.steel,.24,.31,.16,seat.x,.72,seat.z);
    }
    root.add(v.group);bridges.set(unit,{...v,root:v.group,apc:true});
-  }else if(!q.remote){
+  }else if(!q.remote&&q.shape!=='loader'){
    const v=createBridge(K,sim,unit);root.add(v.root);bridges.set(unit,v);
   }
  }
@@ -116,6 +125,10 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  }
  function updateModels(dt){
   main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked)});
+  if(work){
+   work.update(s.time);readout?.(s.time,s.seat&&s.camera==='cockpit');
+   if(main.parts.linkage.flame.spark)main.parts.linkage.flame.spark.visible=!!sim.loader.jet;
+  }
   if(apc){
    const c=cargo.state,loose=c.phase==='deployed';
    if(cargo.present||c.locked){
@@ -141,14 +154,20 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   const role=sim.role(),turret=!a&&role==='gunner'&&q?.shape==='apc';
   const cockpit=interior&&!turret;
   for(const [name,bridge] of bridges)bridge.root.visible=name===u&&cockpit;
-  main.root.visible=!(interior&&u==='main');
+  const inLoader=work&&s.seat&&!a;
+  if(work)camera.layers.mask=(camera.layers.mask&~4)|(inLoader&&interior?0:4);
+  main.root.visible=!!work||!(interior&&u==='main');
   if(apc&&interior&&u==='apc')apc.root.visible=false;
   if(foot){
    foot.root.visible=exposed;
    if(!exposed)hands.forEach(o=>o.visible=false);
   }
-  human.root.visible=!exposed&&!!(!u?position!=='cockpit':a&&!interior);
-  if(human.root.visible){
+  if(work){const frame=inLoader?main.root:root;if(human.root.parent!==frame)frame.add(human.root);}
+  human.root.visible=!!inLoader||!exposed&&!!(!u?position!=='cockpit':a&&!interior);
+  if(inLoader){
+   human.root.rotation.set(0,0,0);
+   main.root.userData.operatorEye=animateLoaderPilot(human,main.root,dt,{pitch:clamp(viewPitch,-.6,.6)});
+  }else if(human.root.visible){
    human.root.position.set(p.x,p.y,p.z);human.root.rotation.y=p.yaw;
    animateHuman(human,dt,{speed:a?2:p.moving,aim:0});
   }
@@ -169,6 +188,13 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    camera.position.copy(eye);
    if(position==='overhead')camera.lookAt(p.x,p.y,p.z);
    else camera.rotation.set(p.pitch-(position==='cockpit'?0:.18),Math.PI+p.yaw,0,'YXZ');
+  }else if(inLoader&&interior){
+   camera.position.copy(main.root.userData.operatorEye);
+   // Lean into the headrest opening, clear of the lower crossbar and the radio boom.
+   const eyeOffset=new T.Vector3(-.032,.038,.049).applyQuaternion(main.root.quaternion);
+   camera.position.add(eyeOffset);
+   camera.rotation.set(v.pitch+clamp(viewPitch,-.92,.88)-.462,Math.PI+v.yaw+clamp(viewYaw,-1.23,1.23),
+    shakeOn&&!calmOn?(v.hit+sim.loader.arms.s.blink)*.023:0,'YXZ');
   }else if(interior){
    q0.setFromEuler(e.set(v.pitch,v.yaw,v.roll,'YXZ'));
    const local=p.local??a?.path[0]??sim.deck.cabs[u].seats[0],x=local.x,y=local.y,z=local.z;
@@ -201,6 +227,16 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    }
    if(!chart.space&&!chart.nested&&!chart.rail&&v.y<20&&v.y>=0&&q.family!=='submersible')eye.y=Math.max(eye.y,.5);
    if(chart.rail&&!chart.shaft)eye.x=clamp(eye.x,-5.7,5.7);
+   if(inLoader){
+    if(position==='chase'){
+     const follow=at({...v,yaw},-1.42,4.14+lift*2.7,-3.95);
+     const target=at(v,0,1.23,1.46);
+     eye.set(follow.x,follow.y,follow.z);to.set(target.x,target.y,target.z);
+    }
+    const start=new T.Vector3(v.x,v.y+2.55,v.z),ray=eye.clone().sub(start),d=ray.length();
+    const free=rayDistance(field.site,start.toArray(),ray.normalize().toArray(),d+.26)-.23;
+    if(free<d)eye.copy(start).addScaledVector(ray,Math.max(.5,free));
+   }
    camera.position.copy(eye);camera.lookAt(to);
   }
   if(transition<1){
@@ -225,6 +261,13 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    const t=at(v,k,h,z),b=at(v,k,h-.93,z+25);
    L.position.set(t.x,t.y,t.z);L.target.position.set(b.x,b.y,b.z);
    L.intensity=service||!power?0:210;
+   if(work){
+    const type=sim.loader.light,p=sim.loader.arms.pose(i?'r':'l'),spot=type==='spot';
+    const a=spot?at(v,p.x+(i?-.186:.186),p.y+.289,p.wrist+.375):at(v,i?-.29:.29,2.78,.2);
+    const target=at(v,spot?p.x*2:i?-1.6:1.6,spot?p.y-.7:0,spot?10:4);
+    L.position.set(a.x,a.y,a.z);L.target.position.set(target.x,target.y,target.z);
+    L.angle=spot?.28:.65;L.distance=spot?38:14;L.intensity=type?(spot?130:79):0;
+   }
   }
   if(!v.lost&&(speed>2||v.airborne&&v.altitude<8)&&!chart.space&&!chart.isHome(v)&&!chart.rail){
    dust+=dt*Math.min(46,speed*3+(v.airborne?5:0));
@@ -260,6 +303,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    for(const h of [human,...mates.values(),...passengers]){
     h.hms?.dispose();h.weapon?.userData.dispose?.();h.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();});
    }
+   camera.layers.mask=(camera.layers.mask&~4)|initialHead;
    camera.near=initial.near;camera.far=initial.far;camera.fov=initial.fov;camera.updateProjectionMatrix();
    root.removeFromParent();K.drop();
   }

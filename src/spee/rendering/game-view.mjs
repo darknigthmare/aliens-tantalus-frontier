@@ -1,5 +1,7 @@
 // V192 — Draws the living part of a play space: people, creatures, vehicles, shots, pools, flares and the weapon in hand.
 import {armProfile,editionFor} from '../core/armory.mjs';
+import {makeYardSet} from './motor-forms.mjs';
+import {createLoaderMechanism} from './loader-mechanics.mjs';
 import {jetMaterials} from './fuel-jet.mjs';
 import {viewHandling} from './weapon-parts.mjs';
 import {createStoresView} from './stores-view.mjs';
@@ -108,14 +110,19 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
   if(!trackerDisplay){const canvas=document.createElement('canvas');canvas.width=300;canvas.height=224;const texture=keep(new T.CanvasTexture(canvas));texture.colorSpace=T.SRGBColorSpace;const plane=new T.Mesh(keep(new T.PlaneGeometry(1,1)),keep(new T.MeshBasicMaterial({map:texture,toneMapped:false})));plane.name='m314-live-display';trackerDisplay={canvas,texture,plane};}
   const {plane}=trackerDisplay;w.getObjectByName('screen')?.traverse(o=>o.visible=false);if(plane.parent!==w)w.add(plane);plane.position.set(...u.position);plane.rotation.set(...u.rotation);plane.scale.set(u.width,u.height,1);plane.visible=true;
  }
+ let loadKit=null,loaderHands=null;
  function updateLoader(dt,p,time=0){
    if(p.loader||site.airlock?.loader==='falling'){
     if(!loader){loader=buildLoader();loader.userData.controlledLoader=true;loader.userData.floorOffset=-new T.Box3().setFromObject(loader).min.y;root.add(loader);loaderPilot=buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,helmet:false,weapon:null,seed:1});loaderPilot.root.name='p5000-operator';loader.add(loaderPilot.root);loaderPilot.head.traverse(o=>o.layers.set(2));loaderPilot.root.traverse(o=>{if(/^(head|eyes|lashes|hair|bun|tail|bob|curls|side|swept|flight|headset|irsight|eyepiece|aviators|cigar)$/.test(o.name))o.layers.set(2);});}
+    if(!loaderHands&&op?.claws){
+     loadKit=makeYardSet(T);loaderHands=createLoaderMechanism(loadKit,loader,op.claws);
+    }
     loader.visible=true;
     if(p.loader){loaderFallStart=null;loader.position.set(p.x-Math.sin(p.yaw)*.25,(p.y??0)+loader.userData.floorOffset,p.z-Math.cos(p.yaw)*.25);loader.rotation.set(0,p.yaw,0);loader.userData.hasPilotPose=true;}
     else{const pit=site.airlock,age=pit.eject??0,k=Math.min(1,age/.4);loaderFallStart??=loader.userData.hasPilotPose?loader.position.clone():new T.Vector3(pit.x,0,pit.z);loader.position.set(loaderFallStart.x+(pit.x-loaderFallStart.x)*k,loaderFallStart.y-Math.max(0,age-.35)*6,loaderFallStart.z+(pit.z-loaderFallStart.z)*k);loader.rotation.x=Math.min(.65,age*.35);}
     const last=loader.userData.motion??={x:p.x,z:p.z},dx=p.x-last.x,dz=p.z-last.z,s=Math.sin(p.yaw),c=Math.cos(p.yaw);last.x=p.x;last.z=p.z;
     const stepping=p.loader&&!site.zeroG&&p.grounded;animateLoader(loader,dt,{speed:stepping?(p.moving??0)*3.5:0,distance:stepping?Math.hypot(dx,dz):0,velocity:[c*dx-s*dz,s*dx+c*dz],punchAge:(op?.time??time)-loaderPunchAt,grapple:Boolean(op?.sulaco?.queenPinned&&!op.sulaco.airlockFlushed)});
+    if(loaderHands&&!op.sulaco?.queenPinned)loaderHands.update(time);
     loaderPilot.root.visible=Boolean(p.loader);const eye=animateLoaderPilot(loaderPilot,loader,dt,{pitch:p.pitch});loader.userData.operatorEye=eye;if(p.loader)return eye;
    }else if(loader)loader.visible=false;return null;
  }
@@ -311,6 +318,6 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    panels?.update(dt,p,{third:out,calm});
    if(podView?.update(dt,time,calm)||p.grip||access?.active)held.visible=reachArm.visible=false;
   },
-  dispose(){camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;podView?.dispose();lockView?.dispose();liftView?.dispose();panels?.dispose();cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
+  dispose(){loadKit?.drop();camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;podView?.dispose();lockView?.dispose();liftView?.dispose();panels?.dispose();cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
  };
 }

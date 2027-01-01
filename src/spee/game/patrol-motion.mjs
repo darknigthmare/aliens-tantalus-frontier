@@ -15,6 +15,7 @@ export function unitCondition(spec,saved={}){
  const pct=n=>Number.isFinite(n)?clamp(n,0,100):100;
  return {hp:Number.isFinite(saved.hp)?clamp(saved.hp,0,hullOf(spec)):hullOf(spec),fuel:Number.isFinite(saved.fuel)?clamp(saved.fuel,0,spec.tank):spec.tank,
   systems:Object.fromEntries(SYSTEMS.map(k=>[k,pct(saved.systems?.[k])])),
+  ...(spec.shape==='loader'?{cartridge:pct(saved.cartridge)}:{}),
   kits:Number.isInteger(saved.kits)?clamp(saved.kits,0,spec.kits):spec.kits,rounds:Number.isInteger(saved.rounds)?clamp(saved.rounds,0,spec.charge):spec.charge,
   wheels:Array.from({length:4},(_,i)=>pct(saved.wheels?.[i])),belts:Number.isInteger(saved.belts)?clamp(saved.belts,0,3):3};
 }
@@ -32,7 +33,7 @@ export function validateUnit(v,spec){
   if(typeof x==='number'&&(!Number.isFinite(v[k])||Math.abs(v[k])>1e6)||typeof x==='boolean'&&typeof v[k]!=='boolean')throw Error('Bad vehicle channel '+k);
  }
  const c=unitCondition(spec,v);
- for(const k of ['hp','fuel','kits','rounds','belts'])if(c[k]!==v[k])throw Error('Invalid patrol supply '+k);
+ for(const k of ['hp','fuel','kits','rounds','belts','cartridge'])if(c[k]!==v[k])throw Error('Invalid patrol supply '+k);
  if(SYSTEMS.some(k=>c.systems[k]!==v.systems?.[k])||v.wheels.some((x,i)=>x!==c.wheels[i]))throw Error('Invalid vehicle damage');
  return v;
 }
@@ -319,8 +320,12 @@ export function stepMotion(v,q,chart,input,dt,path,ctx){
  const automatic=!!path?.length&&v.helm==='auto',p=automatic?path:null;
  if(v.lost&&!v.airborne)return false;
  if(q.envelope==='land'){
-  if(automatic)return driveLane(v,q,chart,dt,path,ctx);
-  landMotion(v,q,chart,input,dt,ctx);return false;
+  const arrived=automatic?driveLane(v,q,chart,dt,path,ctx):false;
+  if(!automatic)landMotion(v,q,chart,input,dt,ctx);
+  // A walking chassis keeps its cargo level. Its animated legs take the
+  // stride instead of the spring response used on wheeled vehicles.
+  if(q.shape==='loader')v.pitch=v.roll=v.pv=v.rv=0;
+  return arrived;
  }
  if(chart.rail)return railMotion(v,q,chart,input,dt,p?.[0],ctx);
  return airMotion(v,q,chart,input,dt,p,ctx);

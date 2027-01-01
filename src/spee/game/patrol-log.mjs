@@ -1,5 +1,6 @@
 // The duty book is owned by a career, including while its pilot is off the ship.
 // It posts each beacon, load and passenger once per world, independently of load/save count.
+import {createLoaderBench} from '../core/loader-kit.mjs';
 import {M577,UD4L,P5000} from '../core/motor-pool.mjs';
 import {createPatrol,patrolCard} from './patrol.mjs';
 import {unitCondition} from './patrol-motion.mjs';
@@ -19,6 +20,11 @@ export function createDutyBook(raw,ports){
  }
  let live=null,pending=raw?.patrol??null;
  const busy=()=>!!(live||pending);
+ const bench=createLoaderBench(raw?.bench??null,{trial,pay,blocked:()=>busy()||blocked()});
+ const outfit=id=>{
+  const q=patrolCard(id);
+  return q?.shape==='loader'?bench.read(q.base):null;
+ };
  const owned=id=>trial||issued.has(id)||permits.has(id);
  function offer(id){
   const q=patrolCard(id);if(!q||q.trial&&!trial||q.avp&&!yard.avp)return no('loan');
@@ -28,21 +34,21 @@ export function createDutyBook(raw,ports){
   if(!trial&&q===M577)return no('nested');
   const u=unitCondition(q,units.get(id)),missing=Math.max(0,(q===M577?300:q.hull)-u.hp);
   const cost=owned(id)?0:Math.ceil((q.hull*.22+q.armor*.58+q.cargo*2+30)*(ports.pilot?.()?.62:1));
-  const service=Math.ceil(missing*.18+(q.tank-u.fuel)*.31+Object.values(u.systems).reduce((a,v)=>a+(100-v)*.05,0)+u.wheels.reduce((a,v)=>a+(100-v)*.025,0)+(q.kits-u.kits)*4+(3-u.belts)*3+(q.charge-u.rounds)*.05);
+  const service=Math.ceil((100-(u.cartridge??100))*.13+missing*.18+(q.tank-u.fuel)*.31+Object.values(u.systems).reduce((a,v)=>a+(100-v)*.05,0)+u.wheels.reduce((a,v)=>a+(100-v)*.025,0)+(q.kits-u.kits)*4+(3-u.belts)*3+(q.charge-u.rounds)*.05);
   return ok({cost,service,unit:u,card:q});
  }
- function launch(id){
+ function launch(id,{worksite=false}={}){
   const q=offer(id);if(!q.ok)return q;
   if(q.cost)return no('license');
   if(!trial&&(q.unit.hp<=0||q.unit.fuel<3))return no('service');
   const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id)};
-  live=createPatrol({...options(),...extra,id,trial,avp:yard.avp,effects:yard.load.effects});
+  live=createPatrol({...options(),...extra,id,trial,loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects});
   return ok({patrol:live});
  }
  function resume(){
   if(!live&&pending){
    if(pending.world!==options().world)throw Error('Invalid patrol world');
-   live=createPatrol({...options(),kernel,trial,avp:yard.avp},pending);pending=null;
+   live=createPatrol({...options(),kernel,trial,loaderFit:outfit(pending.id),avp:yard.avp},pending);pending=null;
   }
   return live;
  }
@@ -79,7 +85,11 @@ export function createDutyBook(raw,ports){
    if(!emergency){
     const systems=yard.load.effects;
     const surveyed=fresh('relay',report.surveyed),parcels=fresh('goods',report.delivered),people=fresh('people',report.rescued),visited=fresh('call',report.visited.slice(1));
-    outcome={req:parcels*32+people*25+surveyed*9,xp:Math.round((surveyed*10+parcels*12+people*18+visited*6)*(1+.035*systems.research)),surveyed,parcels,people,visited};
+    const loads=report.loader?fresh('loader',report.loader.delivered):0;
+    const clearance=report.loader?.done?fresh('qualification',['P5000']):0;
+    outcome={req:parcels*32+people*25+surveyed*9+loads*9+clearance*21,
+     xp:Math.round((surveyed*10+parcels*12+people*18+visited*6+loads*4+clearance*14)*(1+.035*systems.research)),
+     surveyed,parcels,people,visited,...(report.loader?{loads,clearance}:{})};
    }else if(live.cargo){
     const c=kernel.state;
     // The tug brings the locked or half-loaded ramp back with its own craft.
@@ -95,7 +105,7 @@ export function createDutyBook(raw,ports){
   live=null;pending=null;return ok({report,...outcome});
  }
  return {
-  yard,offer,launch,resume,finish,service,tow,
+  yard,bench,offer,launch,resume,finish,service,tow,
   get active(){return busy();},get trial(){return trial;},get effects(){return yard.load.effects;},
   get parked(){return kernel.state;},
   permit(id){
@@ -119,7 +129,7 @@ export function createDutyBook(raw,ports){
    // The career already writes the cargo kernel. Never store a second authoritative sled.
    const cp=live?.checkpoint()??(pending?structuredClone(pending):null);
    if(cp&&!trial)delete cp.cargo;
-   return {version:1,permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),patrol:cp};
+   return {version:1,permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
   }
  };
 }
