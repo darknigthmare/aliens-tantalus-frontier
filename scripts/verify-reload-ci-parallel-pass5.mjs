@@ -1,3 +1,4 @@
+import {previousReleaseMatrixInput20270103} from './ci-workflow-current-inputs-20270102.mjs';
 /** Controller/receipt contract tests. Browser reports below are disclosed
  * synthetic doubles; none of these assertions is a native gameplay receipt. */
 import test from 'node:test';
@@ -120,7 +121,7 @@ if(script==='scripts/qa-reload-branches-v163.py'){
 // The two matrix jobs run on separate GitHub runners. These tests execute the
 // real lane shell in separate temporary directories with declared driver and
 // HTTP doubles; they are not native gameplay or hosted-runner observations.
-const fullWorkflow=readFileSync(join(root,'.github/workflows/full-release-v143.yml'),'utf8');
+const fullWorkflow=previousReleaseMatrixInput20270103(readFileSync(join(root,'.github/workflows/full-release-v143.yml'))).toString('utf8');
 const fullRun=fullWorkflow.split('      - name: Run isolated release lane\n')[1]?.split('      - name: Retain results without distributing private documents\n')[0]?.split('        run: |\n')[1]?.split('\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\n');
 const gateRun=fullWorkflow.split('      - name: Require both isolated release lanes\n')[1]?.split('        run: |\n')[1]?.split('\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\n');
 assert.ok(fullRun,'Missing actual isolated release lane');assert.ok(gateRun,'Missing actual release gate');

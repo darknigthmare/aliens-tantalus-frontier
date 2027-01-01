@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [node, native]
+        lane: [node-a, node-b, native]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -69,7 +69,8 @@ jobs:
           node_lane() {
             set +e
             set -o pipefail
-            npm run test:all 2>&1 | tee "$QA_DIR/node-tests.log"
+            local shard="$1"
+            ATF_RELEASE_TEST_SHARD="$shard" npm run test:all 2>&1 | tee "$QA_DIR/node-tests.log"
           }
           native_lane() {
             set +e
@@ -116,13 +117,18 @@ jobs:
           run_lane() {
             set +e
             local lane="$1" code
-            "${lane}_lane"
+            case "$lane" in
+              node-a) node_lane '1/2' ;;
+              node-b) node_lane '2/2' ;;
+              native) native_lane ;;
+              *) echo '::error title=Release QA::Unknown release lane.'; return 1 ;;
+            esac
             code=$?
             printf '%s\n' "$code" > "$QA_DIR/${lane}-exit.txt"
             return "$code"
           }
           case "$RELEASE_LANE" in
-            node|native) ;;
+            node-a|node-b|native) ;;
             *) echo '::error title=Release QA::Unknown release lane.'; exit 1 ;;
           esac
           export -f node_lane native_lane run_lane
@@ -169,12 +175,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - name: Require both isolated release lanes
+      - name: Require all three isolated release lanes
         env:
           RELEASE_LANES_RESULT: ${{ needs.release_lanes.result }}
         shell: bash
         run: |
           if [[ "$RELEASE_LANES_RESULT" != success ]]; then
-            echo "::error title=Release QA::Both isolated lanes must succeed; matrix result: ${RELEASE_LANES_RESULT}."
+            echo "::error title=Release QA::All three isolated lanes must succeed; matrix result: ${RELEASE_LANES_RESULT}."
             exit 1
           fi

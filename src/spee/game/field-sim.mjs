@@ -1,3 +1,4 @@
+import {eggHuskYScale} from './egg-husk.mjs';
 import {readHiveLife,writeHiveLife} from './hive-life-state.mjs';
 // V192 — Field simulation shared by every mission: movement, fire, creatures, soldiers, synthetics, squad, civilians,
 // objectives, vehicles, exposure and extraction. No renderer, no clock, no storage: step(dt,input) only.
@@ -186,9 +187,14 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  // A nest is alive: eggs feel footsteps, and the missing hang in the walls.
  const roomAt=(x,z)=>site.roomAt?site.roomAt(x,z):site.rooms.find(m=>Math.abs(m.x-x)<=5&&Math.abs(m.z-z)<=5);
  const roofAt=(x,z)=>{if(site.ceilingAt)return site.ceilingAt(x,z);const room=site.indoor&&roomAt(x,z);return room&&!room.open?(room.tall??site.height):Infinity;};
+ const placedEggBodies=new Map();
  if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;const g={id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length};eggs.push(g);
   // The target resolves egg impacts; its stationary box belongs only to body/navigation queries.
-  const proxy=site.boxes.find(b=>b.mat==='prop'&&Math.abs((b.min[0]+b.max[0])/2-q.x)<1e-5&&Math.abs((b.min[2]+b.max[2])/2-q.z)<1e-5);if(proxy){proxy.owner='hive-egg:'+g.id;proxy.queryRole='body';}}
+  const proxy=site.boxes.find(b=>b.mat==='prop'&&Math.abs((b.min[0]+b.max[0])/2-q.x)<1e-5&&Math.abs((b.min[2]+b.max[2])/2-q.z)<1e-5);if(proxy){proxy.owner='hive-egg:'+g.id;proxy.queryRole='body';placedEggBodies.set(g.id,proxy);}}
+ function syncPlacedEggBodies(){for(const g of eggs){if(g.loose||g.state!=='dead')continue;const proxy=placedEggBodies.get(g.id);if(proxy)proxy.max[1]=g.y+propSize('egg')[1]*eggHuskYScale(g.seed,time,g.diedAt);}}
+ // A husk supports feet descending from above; walking into it still meets its body.
+ function placedEggSupport(x,z,y,radius){let top=floor(x,z);for(const g of eggs){if(g.loose||g.state!=='dead')continue;const b=placedEggBodies.get(g.id);if(b&&y>=b.max[1]-1e-9&&x+radius>b.min[0]&&x-radius<b.max[0]&&z+radius>b.min[2]&&z-radius<b.max[2])top=Math.max(top,b.max[1]);}return top;}
+
  const spare=(x,z,k=.55)=>!site.doors.some(d=>Math.hypot(d.x-x,d.z-z)<2.6)&&!site.points.some(q=>Math.hypot(q.x-x,q.z-z)<1.6)&&!near(x,z,k).some(b=>x>b.min[0]-k&&x<b.max[0]+k&&z>b.min[2]-k&&z<b.max[2]+k);
  if(mission.env==='hive'&&!mission.archiveIsolated)for(const m of site.rooms){if(m.kind!=='nest'&&m.kind!=='queen')continue;for(let i=0;i<3&&eggs.length<20;i++){const a=r()*6.28,x=m.x+Math.sin(a)*3,z=m.z+Math.cos(a)*3;if(spare(x,z,.5))eggs.push({id:'g'+eggs.length,x,z,y:0,state:'closed',left:0,hp:20,seed:eggs.length,loose:true});}}
  if(mission.env==='hive'&&!mission.archiveIsolated&&!resume){const deep=[...site.spots].sort((a,b)=>b.depth-a.depth),want=mission.boss?3:2;
@@ -207,6 +213,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  // Loose eggs use the existing placed-egg body envelope, after saved poses are restored.
  const solidLooseEggs=eggs.filter(g=>g.loose&&g.state!=='dead');
  if(solidLooseEggs.length){const [w,h,d]=propSize('egg');for(const g of solidLooseEggs){const owner='hive-egg:'+g.id;site.boxes.push({id:owner,owner,queryRole:'body',mat:'prop',min:[g.x-w/2,g.y,g.z-d/2],max:[g.x+w/2,g.y+h,g.z+d/2]});}nav.open.set(createNav(site).open);}
+ syncPlacedEggBodies();
  // First population: rooms far from the way in, seen again only by whoever survived.
  const killedBefore=resume?.cleared??0;
  {const list=[];for(const [k,n] of Object.entries(mission.threat))for(let i=0;i<n;i++)list.push(k);
@@ -371,7 +378,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  }
  function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;
   // Preserve the formerly non-solid loose husk; do not leave its new live body behind.
-  if(g.loose){const i=site.boxes.findIndex(b=>b.owner==='hive-egg:'+g.id);if(i>=0){site.boxes.splice(i,1);nav.open.set(createNav(site).open);fields.clear();}}
+  if(g.loose){const i=site.boxes.findIndex(b=>b.owner==='hive-egg:'+g.id);if(i>=0){site.boxes.splice(i,1);nav.open.set(createNav(site).open);fields.clear();}}else syncPlacedEggBodies();
   emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}
 
  function reload(){if(player.loader||player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=weaponSpec(w).magCapacity||!(s.reserve[w]>0))return;player.reloading=handling(w)[0];emit('reload');}
@@ -655,7 +662,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   else if(site.zeroG){const up=(input.jump?1:0)-(input.crouch?1:0);player.crouch=false;player.vx+=(wx*3.6-player.vx)*Math.min(1,dt*1.1);player.vz+=(wz*3.6-player.vz)*Math.min(1,dt*1.1);player.vy+=(up*2-player.vy)*Math.min(1,dt*1.4);player.y=clamp(player.y+player.vy*dt,0,site.height-1.9);const b=slide(player,player.vx*dt,player.vz*dt,.4,1.7);if(b[0])player.vx*=-.2;if(b[2])player.vz*=-.2;}
   else{const k=Math.min(1,dt*(player.grounded?11:2.5));player.vx+=(wx*sp-player.vx)*k;player.vz+=(wz*sp-player.vz)*k;if(player.latched){player.vx*=.6;player.vz*=.6;}
    if(player.loader){const speed=Math.hypot(player.vx,player.vz);if(speed>sp){player.vx*=sp/speed;player.vz*=sp/speed;}}
-   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?LOADER_HANDLING.radius:.36,player.loader?LOADER_HANDLING.height:player.crouch?1.1:1.75);const g=floor(player.x,player.z);
+   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?LOADER_HANDLING.radius:.36,player.loader?LOADER_HANDLING.height:player.crouch?1.1:1.75);const g=placedEggSupport(player.x,player.z,y0,player.loader?LOADER_HANDLING.radius:.36);
    if(input.jump&&player.grounded&&!player.loader&&!player.crouch){player.vy=4.3;player.grounded=false;}
    player.vy-=(site.underwater?3:9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
   const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;player.running=v>4&&!site.zeroG&&!player.loader;
@@ -794,7 +801,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    const motionSamples=new Map([...enemies,...mates,...civilians].map(o=>[o,{x:o.x,y:o.y??0,z:o.z,hidden:o.hidden,well:o.well}]));
    if(!input.use)player.weldLatch=false;
    for(const d of site.doors)d.welding=order==='task'&&current()?.type==='weld'&&site.points[objective]?.doorId===d.id&&mates.some((m,i)=>i===tasked()&&!m.down&&dist(m,site.points[objective])<=1.3);
-   player.reach=Math.max(0,(player.reach??0)-dt);time+=dt;input_sprint=Boolean(input.sprint);
+   player.reach=Math.max(0,(player.reach??0)-dt);time+=dt;syncPlacedEggBodies();input_sprint=Boolean(input.sprint);
    player.cooldown=Math.max(0,player.cooldown-dt);player.recoil=Math.max(0,player.recoil-dt*4);
    if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){gun.reloadActiveWeapon();emit('reloaded');}}
    if(player.down>0){letGo();body.s.care=null;player.down-=dt;if(player.down<=0){player.health=40;player.down=0;emit('revived');}}

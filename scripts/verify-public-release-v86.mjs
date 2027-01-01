@@ -3005,6 +3005,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if ([".fidelity/subjects/uscm-weapons", ".fidelity/subjects/uscm-weapons/revisions", ".fidelity/subjects/spee-orbital-stations", ".fidelity/subjects/spee-orbital-stations/revisions"].includes(path)) return !built && directory;
   if ([".fidelity/subjects/uscm-hive/revisions/001-mesh-contacts-and-life.json", ".fidelity/subjects/uscm-hive/README.md"].includes(path)) return !built && !directory;
   if ([".fidelity/subjects/uscm-hive/revisions", ".fidelity/subjects/uscm-hive"].includes(path)) return !built && directory;
+  if ([".fidelity/subjects/uscm-dropship", ".fidelity/subjects/uscm-dropship/revisions"].includes(path)) return !built && directory;
   if (path === ".fidelity/subjects/uscm-weapons/revisions/002-field-crate-availability.json") return !built && !directory;
   if ([".fidelity/subjects/hadley-film-table/revisions/003-fitted-architectural-linework.json", "docs/spee/reviews-lv426-visual/table-v7.png"].includes(path)) return !built && !directory;
   if ([".fidelity/subjects/derelict-pilot/revisions/005-thorax-and-seat-relief.json", "docs/spee/reviews-lv426-visual/pilot-v11.png"].includes(path)) return !built && !directory;
@@ -3018,6 +3019,11 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if ([".fidelity/subjects/spee-orbital-stations/revisions/006-haven-core-structural-contacts.json"].includes(path)) return !built && !directory;
   if (["scripts/verify-spee-loose-eggs.mjs"].includes(path)) return !built && !directory;
   if ([".fidelity/subjects/uscm-hive/revisions/002-live-loose-egg-bodies.json"].includes(path)) return !built && !directory;
+  if ([".fidelity/subjects/uscm-weapons/revisions/003-head-mounted-sight.json", ".fidelity/subjects/uscm-hive/revisions/003-placed-husk-pose-and-support.json", ".fidelity/subjects/uscm-dropship/README.md", ".fidelity/subjects/uscm-dropship/revisions/001-fallback-cockpit-and-nose.json", "docs/spee/reviews-lv426-visual/hms-v2.png", "docs/spee/reviews-lv426-visual/egg-husk.png", "src/spee/game/egg-husk.mjs", "scripts/verify-spee-placed-husks.mjs", "scripts/verify-spee-dropship-fallback-frame.mjs", "tools/spee-preview/verify-dropship-fallback-frame.mjs"].includes(path)) return !built && !directory;
+  if (["src/spee/game/haven-core-beacons-data.mjs", "scripts/verify-spee-haven-core-beacons.mjs"].includes(path)) return !built && !directory;
+  if ([".fidelity/subjects/spee-orbital-stations/revisions/007-haven-core-beacon-surfaces.json"].includes(path)) return !built && !directory;
+  if (["scripts/verify-release-test-shards-v143.mjs"].includes(path)) return !built && !directory;
+  if (["scripts/public-nextgen103-review-admission.mjs", "scripts/verify-nextgen103-admission.mjs"].includes(path)) return !built && !directory;
   if (["src/spee/game/orbital-convex-mesh.mjs", "src/spee/game/haven-mast-geometry.mjs", "scripts/verify-spee-haven-mast.mjs"].includes(path)) return !built && !directory;
   if (path === "scripts/verify-spee-reference-pilot-low-targets.mjs") return !built && !directory;
   if (path === "docs/spee/SPEE_USCM_ECHELLES_ET_PHYSIQUE.md") return !built && !directory;

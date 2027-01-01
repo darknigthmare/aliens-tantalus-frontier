@@ -4,7 +4,7 @@ import {machineParts} from './machine-models.mjs';
 
 export function dropshipCockpitFrame(){
  const marker=machineParts('ud4l').find(p=>p.name==='cockpit_frame'),meta=marker?.meta??{},valid=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
- return {eye:marker?marker.pos.toArray():[0,3.16,5.3],scale:valid(meta.cockpitScale)&&meta.cockpitScale.every(x=>x>0&&x<=2)?[...meta.cockpitScale]:[1,1,1],sourceEye:valid(meta.cockpitSourceEye)?[...meta.cockpitSourceEye]:[0,3.16,5.3]};
+ return {eye:marker?marker.pos.toArray():[0,4.66,7.85],scale:valid(meta.cockpitScale)&&meta.cockpitScale.every(x=>x>0&&x<=2)?[...meta.cockpitScale]:[1,1,1],sourceEye:valid(meta.cockpitSourceEye)?[...meta.cockpitSourceEye]:[0,3.16,5.3]};
 }
 
 export function createDropshipFlightView(T,scene,camera,cockpit,landing={x:0,y:0,z:0}){
