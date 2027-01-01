@@ -125,7 +125,17 @@ export function createAboardView(T,deck,{fixtures=[],plate=()=>null,facts=()=>({
     const c=document.createElement('canvas');c.width=384;c.height=72;const x=c.getContext('2d');x.font=`600 40px ${FONT}`;x.textAlign='center';x.fillStyle='#d8fff0';const name=plate(fx)?.name??'';x.fillText(name,192,50,376);const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(keep(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,opacity:.75})));s.scale.set(.3,.056,1);s.position.y=.085;h.add(s);stars.push({fx,id,ball,halo,s});}}}
  }
  // Plates over the breakers, valves, levers and keypads drawn by the devices.
- for(const fx of fixtures.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind))){const g=grp(root,fx.x,0,fx.z);g.rotation.y=fx.yaw;const high=fx.kind==='breaker'||fx.kind==='wheel'||!!fx.pad;if(fx.kind==='keypad'||fx.kind==='wheel')add(g,cyl(.014,.014,.6,10),steel,0,1.25,-.12);add(g,slab(.72,.4,.035,.01),dark,0,high?1.72:1.66,-.09);sign(g,.67,.35,0,high?1.72:1.66,-.069,()=>plate(fx));}
+ for(const fx of fixtures.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind))){const g=grp(root,fx.x,0,fx.z);g.rotation.y=fx.yaw;const high=fx.kind==='breaker'||fx.kind==='wheel'||!!fx.pad;if(fx.kind==='keypad'||fx.kind==='wheel')add(g,cyl(.014,.014,.6,10),steel,0,1.25,-.12);add(g,slab(.72,.4,.035,.01),dark,0,high?1.72:1.66,-.09);sign(g,.67,.35,0,high?1.72:1.66,-.069,()=>plate(fx));
+  if(fx.id==='sleep1'||fx.id==='sleep5'){
+   const y=high?1.72:1.66;
+   add(g,slab(.65,.335,.04,.016),paint,0,y,-.125);
+   add(g,slab(.052,.37,.036,.005),steel,0,y-.065,-.151);
+   for(const s of [-1,1]){
+    add(g,slab(.186,.03,.004,.002),s<0?yellow:steel,s*.18,y-.078,-.147);
+    for(let i=0;i<5;i++)add(g,slab(.172,.012,.014,.002),dark,s*.18,y+.092-i*.024,-.147);
+   }
+  }
+ }
  return {root,pod,shower:s=>ward.shower(s),
   update(dt,time,{aimed=null,use=0,lying=0,route=null,goal=null,token=null}={}){
    globe?.update(dt,time,{aim:aimed===globe.fx?facts(globe.fx).place:null,use:aimed===globe.fx?use:0});if(bay)bay.userData.u.t.value=time;

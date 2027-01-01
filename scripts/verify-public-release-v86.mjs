@@ -2136,6 +2136,18 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-first-watch-v226.mjs",
+  "src/spee/game/first-watch.mjs",
+  "src/spee/rendering/first-watch-cryo.mjs",
+  "src/spee/rendering/first-watch-space.mjs",
+  "tools/spee-assets/watch-alden3.mp3",
+  "tools/spee-assets/watch-deshmukh.mp3",
+  "tools/spee-assets/watch-koury.mp3",
+  "tools/spee-preview/first-watch-audio.mjs",
+  "tools/spee-preview/first-watch-mode.mjs",
+  "tools/spee-preview/first-watch.css",
+  "tools/spee-preview/verify-first-watch-browser.mjs",
+  "tools/spee-preview/verify-first-watch-view.mjs",
   "tools/spee-preview/verify-launcher-browser.mjs",
   "scripts/verify-spee-loader-v226.mjs",
   "src/spee/core/loader-kit.mjs",
@@ -3082,6 +3094,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (['src/spee/rendering/sentry-command-view.mjs','src/spee/game/derelict-hull-envelope.mjs','scripts/verify-spee-sentry-command.mjs','scripts/verify-spee-existing-level-traversal.mjs','scripts/verify-spee-derelict-hull-envelope.mjs','tools/spee-assets/derelict_hull_form.py','tools/spee-preview/verify-existing-levels-browser.mjs'].includes(path)) return !built && !directory;
   if (path === 'tantalus' || path === 'uscm' || path === 'uscm/assets') return built && directory;
   if (path === 'tantalus/index.html' || path === 'uscm/game.html' || path === 'uscm/index.html' || path === 'uscm/release.json') return built && !directory;
+  if (/^uscm\/assets\/watch-(?:alden3|koury|deshmukh)-[a-zA-Z0-9_-]{8}\.mp3$/.test(path)) return built && !directory;
   if (/^uscm\/assets\/[a-zA-Z0-9_-]+\.(?:js|css|glb|png|jpg|webp|bin)$/.test(path)) return built && !directory;
   if (['tools/spee-preview/field-equipment.mjs','scripts/verify-spee-field-equipment.mjs','tools/spee-preview/verify-uscm-lv426-browser.mjs','scripts/verify-spee-lv426-sites.mjs','scripts/verify-spee-smartgun-sentry-operations.mjs','tools/spee-assets/build_derelict.py','tools/spee-assets/models/derelict_arch.glb','tools/spee-assets/models/derelict_pilot.glb','tools/spee-assets/models/derelict_hull.glb','tools/spee-assets/models/derelict_wall.glb'].includes(path)) return !built && !directory;
   if (['src/spee/game/dropship-cargo.mjs','scripts/verify-spee-dropship-cargo.mjs','scripts/verify-spee-cargo-field.mjs','src/spee/rendering/dropship-cargo-view.mjs','tools/spee-preview/verify-dropship-cargo-view.mjs','tools/spee-preview/cargo-mode.mjs','tools/spee-preview/verify-cargo-mode.mjs','tools/spee-preview/verify-dropship-loading-browser.mjs','tools/spee-assets/build_m56_hms.py','tools/spee-assets/models/m56_hms.glb','src/spee/rendering/smartgun-hms-view.mjs'].includes(path)) return !built && !directory;

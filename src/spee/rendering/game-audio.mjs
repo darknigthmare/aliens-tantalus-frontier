@@ -11,7 +11,7 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
  return {
   unlock,get running(){return ready();},
   // For a place that makes its own sounds: the context, the two volumes of the player and the head.
-  bench:()=>ready()?{c,fx:busF,amb:busA,noise,get pos(){return pos;}}:null,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
+  bench:()=>ready()?{c,out,fx:busF,amb:busA,noise,get pos(){return pos;}}:null,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
   // Score: a low bed that tightens with danger, and rare notes a semitone apart. Nothing is recorded; it is played as you play.
   tension(level){if(!ready()||mix.music<=0)return;const n=c.currentTime;if(!score){const g=c.createGain(),l=c.createBiquadFilter();g.gain.value=0;l.type='lowpass';l.frequency.value=160;l.connect(g);g.connect(busM);for(const [f,d] of [[36.7,0],[55,3],[55.4,-4],[73.4,2]]){const o=c.createOscillator(),k=c.createGain();o.type=f<40?'sine':'sawtooth';o.frequency.value=f;o.detune.value=d;k.gain.value=f<40?.5:.16;o.connect(k);k.connect(l);o.start();}score={g,l,next:n+2,level:0};}
    score.level+=(level-score.level)*.04;const v=score.level;score.g.gain.setTargetAtTime(level<0?0:.05+v*.13,n,.8);score.l.frequency.setTargetAtTime(120+v*v*760,n,.6);
@@ -57,6 +57,7 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'grenadeLaunch':hiss(650,.13,.2,{type:'lowpass',to:160,at:arg});tone(140,46,.12,.32,{at:arg});break;
    case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50,at:arg});tone(90,26,.8,.7,{at:arg});break;
    case'ping':tone(1080+arg*900,1040+arg*860,.07,.16,{type:'triangle'});break;
+   case'radio':hiss(1900,.064,.045,{to:1100});break;
    case'tick':tone(410,400,.03,.045,{type:'triangle'});break;
    case'step':hiss(420+(arg?180:0),.07,.09,{type:'lowpass',to:150});if(arg)tone(520,330,.05,.018,{type:'triangle'});break;
    case'door':hiss(900,.34,.13,{to:380,at:arg});tone(130,86,.3,.06,{type:'sawtooth',at:arg});break;

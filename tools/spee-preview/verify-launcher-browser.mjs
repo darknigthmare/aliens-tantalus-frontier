@@ -73,6 +73,8 @@ try{
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>window.push(15));await page.waitForSelector('#launch-uscm:focus');await page.evaluate(()=>window.lift(15));
  await page.evaluate(()=>window.push(0));await page.waitForURL(/\/uscm\/game\.html\?lang=en/);
+ await page.waitForSelector('[data-radio-start],[data-open-pool]');
+ if(await page.locator('[data-radio-start]').count())await page.locator('[data-radio-skip]').click();
  await page.waitForSelector('[data-open-pool]');await shot('05-uscm');
  await page.locator('[data-game-launcher-return]').click();
  await page.waitForURL(/\/\?lang=en/);await drawn();
