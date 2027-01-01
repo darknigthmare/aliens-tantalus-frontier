@@ -50,6 +50,8 @@ export function createFrontierWarSession(checkpoint=null){
  ];
  let convoys=[];
  let freightRoutes=[];
+ const validCarrier=id=>typeof id==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(id);
+ const occupied=id=>convoys.some(c=>c.carrier===id)||freightRoutes.some(c=>c.carrier===id);
  let resolvedCrises=0;
  if(checkpoint!==null){
   if(checkpoint?.version!==1||!Array.isArray(checkpoint.colonies)||!Array.isArray(checkpoint.fleets))throw Error('Invalid frontier-war checkpoint');
@@ -88,12 +90,14 @@ export function createFrontierWarSession(checkpoint=null){
    col.crisis={kind,severity,startedTick:tick};
    return {ok:true,worldId,crisis:{...col.crisis}};
   },
-  launchSupplyConvoy(fromWorld,toWorld,{oxygenUnits=35}={}){
+  launchSupplyConvoy(fromWorld,toWorld,{oxygenUnits=35,carrier=null}={}){
+   if(carrier!==null&&(!validCarrier(carrier)||occupied(carrier)))return {ok:false,reason:'manifest'};
    const a=findColony(fromWorld),b=findColony(toWorld);
    if(!a||!b||fromWorld===toWorld||!Number.isSafeInteger(oxygenUnits)||oxygenUnits<5||oxygenUnits>80)throw Error('Invalid convoy');
    if(uscmRequisitions<40)return {ok:false,reason:'insufficient_requisitions'};
    uscmRequisitions-=40;
    const convoy={id:'convoy-'+(convoys.length+1)+'-t'+tick,fromWorld,toWorld,oxygenUnits,etaTicks:2,delivered:false};
+   if(carrier)convoy.carrier=carrier;
    convoys.push(convoy);
    return {ok:true,convoy:{...convoy}};
   },
@@ -144,7 +148,8 @@ export function createFrontierWarSession(checkpoint=null){
    if(col.terraformingPct>=75)col.morale=Math.min(100,col.morale+6);
    return {ok:true,worldId,terraformingPct:col.terraformingPct,suitRequired:col.terraformingPct<75};
   },
-  dispatchFreightRoute(fromWorld,toWorld,{cargo='alloy',units=10}={}){
+  dispatchFreightRoute(fromWorld,toWorld,{cargo='alloy',units=10,carrier=null}={}){
+   if(carrier!==null&&(!validCarrier(carrier)||occupied(carrier)))return {ok:false,reason:'manifest'};
    const a=findColony(fromWorld),b=findColony(toWorld);
    if(!a||!b||fromWorld===toWorld||!['ore','alloy','parts'].includes(cargo)||!Number.isSafeInteger(units)||units<1||units>50)throw Error('Invalid freight route');
    if((a.industry[cargo]??0)<units)return {ok:false,reason:'insufficient_cargo'};
@@ -153,8 +158,23 @@ export function createFrontierWarSession(checkpoint=null){
    const gross=units*(cargo==='parts'?35:cargo==='alloy'?22:10);
    const netCredits=Math.round(gross*(1-tariffRate));
    const route={id:'freight-'+(freightRoutes.length+1)+'-t'+tick,fromWorld,toWorld,cargo,units,netCredits,etaTicks:2,delivered:false};
+   if(carrier)route.carrier=carrier;
    freightRoutes.push(route);
    return {ok:true,route:{...route}};
+  },
+  // V204 operators can seal the existing shipment into one real hull.
+  // Its normal two-tick port delivery starts only after the hull arrives.
+  releaseFleetLoad(id,carrier,refund=false){
+   const active=q=>q.id===id&&q.carrier===carrier&&!q.delivered&&!q.cancelled;
+   const fr=freightRoutes.find(active),line=fr??convoys.find(active);
+   if(!validCarrier(carrier)||!line)return {ok:false,reason:'manifest'};
+   if(refund){
+    if(fr)findColony(fr.fromWorld).industry[fr.cargo]+=fr.units;
+    else uscmRequisitions+=40;
+    line.cancelled=true;
+   }else if(!fr)line.waitingOxygen=line.oxygenUnits;
+   delete line.carrier;
+   return {ok:true};
   },
   setColonyJurisdiction(worldId,jurisdiction){
    const col=findColony(worldId);
@@ -210,17 +230,25 @@ export function createFrontierWarSession(checkpoint=null){
     }
     // Advance supply convoys
     for(const cv of convoys){
-     if(cv.delivered)continue;
-     cv.etaTicks-=1;
+     if(cv.delivered||cv.carrier||cv.cancelled)continue;
+     cv.etaTicks=Math.max(0,cv.etaTicks-1);
      if(cv.etaTicks<=0){
-      cv.delivered=true;
       const dest=findColony(cv.toWorld);
-      if(dest){dest.oxygenReserve=Math.min(100,dest.oxygenReserve+cv.oxygenUnits);dest.morale=Math.min(100,dest.morale+8);}
+      if(cv.waitingOxygen!==undefined){
+       // A player-loaded tank stays on the quay until room is available.
+       // Partial unloads never re-credit the crate or the morale bonus.
+       if(!dest)continue;
+       const amount=Math.max(0,Math.min(cv.waitingOxygen,100-dest.oxygenReserve));
+       dest.oxygenReserve+=amount;cv.waitingOxygen-=amount;
+       if(cv.waitingOxygen>0)continue;
+      }else if(dest)dest.oxygenReserve=Math.min(100,dest.oxygenReserve+cv.oxygenUnits);
+      cv.delivered=true;
+      if(dest)dest.morale=Math.min(100,dest.morale+8);
      }
     }
     // Advance interstellar freight trade routes (V109)
     for(const fr of freightRoutes){
-     if(fr.delivered)continue;
+     if(fr.delivered||fr.carrier||fr.cancelled)continue;
      fr.etaTicks-=1;
      if(fr.etaTicks<=0){
       fr.delivered=true;

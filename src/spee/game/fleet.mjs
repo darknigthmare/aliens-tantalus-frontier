@@ -28,13 +28,23 @@ export function createFleet(checkpoint=null){
   send(id,to,legs){const r=this.canSend(id,to);if(!r.ok)return r;if(!legs?.length||legs.at(-1)[0]!==to||legs.some(l=>!(l[1]>0)))throw Error('Invalid route');const s=find(id);s.path=legs.map(l=>[...l]);s.gone=0;return {ok:true,days:Math.max(1,Math.ceil(total(s)/FLEET_SPEED))};},
   canBuild(id){return !FLEET[id]?.yard||find(id)?{ok:false,reason:'none'}:yard?{ok:false,reason:'yard'}:{ok:true,cost:FLEET[id].yard};},
   build(id){const r=this.canBuild(id);if(!r.ok)return r;yard={id,left:YARD_DAYS};return r;},
+  // Only a carrier yard may start an early, paid refit. It still takes
+  // calendar time. Field intervention cannot bypass the 25% return rule.
+  refit(id,hooks){
+   const s=find(id);
+   if(!s||s.path||s.dock||s.at!==HOME)return {ok:false,reason:'dock'};
+   if(s.hull>=100)return {ok:false,reason:'serviceable'};
+   const points=100-s.hull;
+   if(!hooks.refit(points))return {ok:false,reason:'funds'};
+   s.dock=Math.max(1,Math.ceil(points/12));return {ok:true,days:s.dock};
+  },
   // A shift of welding by hand is worth a day of the yard; the last day belongs to the yard itself.
   weld(){if(!yard||yard.left<=1)return false;yard.left-=1;return true;},
   // One day for everyone. `hooks.arrive(ship,from,to)` does the work of the port and returns the damage taken there; `hooks.refit(points)` pays the dock.
   day(hooks={}){
    const events=[];
    for(const s of ships){
-    if(s.path){s.gone+=FLEET_SPEED;if(s.gone>=total(s)-1e-9){const from=s.at,to=s.path.at(-1)[0];s.hull=Math.max(1,s.hull-FLEET[s.id].wear*s.path.length);s.at=to;s.path=null;s.gone=0;const r=hooks.arrive?.({...s,...FLEET[s.id]},from,to)??{};s.hull=Math.max(1,s.hull-(r.damage??0));if(FLEET[s.id].role==='survey'&&!charted.includes(to)){charted.push(to);r.charted=true;}
+    if(s.path){s.gone+=FLEET_SPEED;if(s.gone>=total(s)-1e-9){const from=s.at,to=s.path.at(-1)[0];s.hull=Math.max(1,s.hull-FLEET[s.id].wear*s.path.length+(hooks.adjustWear?.(s.id)??0));s.at=to;s.path=null;s.gone=0;const r=hooks.arrive?.({...s,...FLEET[s.id]},from,to)??{};s.hull=Math.max(1,s.hull-(r.damage??0));if(FLEET[s.id].role==='survey'&&!charted.includes(to)){charted.push(to);r.charted=true;}
       events.push({kind:'arrived',id:s.id,to,...r});if(to===HOME&&s.hull<100&&(hooks.refit?.(100-s.hull)??true)){s.dock=Math.max(1,Math.ceil((100-s.hull)/12));}}}
     else if(s.dock>0){s.dock-=1;if(s.dock<=0){s.dock=0;s.hull=100;events.push({kind:'refitted',id:s.id});}}
    }

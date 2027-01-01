@@ -2136,6 +2136,19 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_FLOTTE_SERVICE.md",
+  "scripts/verify-spee-fleet-v226.mjs",
+  "src/spee/game/fleet-calls.mjs",
+  "src/spee/game/fleet-labels.mjs",
+  "src/spee/game/fleet-routes.mjs",
+  "src/spee/game/fleet-visit.mjs",
+  "src/spee/game/fleet-watch.mjs",
+  "src/spee/rendering/fleet-crew.mjs",
+  "src/spee/rendering/fleet-view.mjs",
+  "tools/spee-preview/fleet-panel.mjs",
+  "tools/spee-preview/fleet.css",
+  "tools/spee-preview/verify-fleet-browser.mjs",
+  "tools/spee-preview/verify-fleet-view.mjs",
   "docs/spee/V226_ANTICRENELAGE.json",
   "docs/spee/V226_ANTICRENELAGE.md",
   "src/spee/rendering/edge-coverage.mjs",

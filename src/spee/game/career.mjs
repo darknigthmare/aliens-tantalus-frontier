@@ -36,6 +36,7 @@ import {createOutposts,outpostMission,OUTPOSTS,GARRISON_COST} from './outposts.m
 import {SOL,SOL_DAYS,placeAt} from './sol.mjs';
 import {WATCHES,WATCH_GAIN} from './watch.mjs';
 import {createFleet,FLEET,HOME,YARD_DAYS} from './fleet.mjs';
+import {createFleetWatch} from './fleet-watch.mjs';
 import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
 import {rng} from './site.mjs';
 
@@ -83,7 +84,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  // Only what changes the table reaches the ship's log.
  const tellFront=l=>{for(const e of l)if(['war','truce','pact','broken','fell','retaken','revolt','charter','seized'].includes(e.k)||e.k==='closed'&&e.b==='uscm')note(...headline(e));};
  const park=readPark(s?.park),apcCargo=createDropshipCargo(s?.apcCargo??null);
- let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
+ let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w,{day,yard:w===HOME?fleet.yard:null}).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
  const plateLedger=readPlateLedger(s?.plateLedger,s?.armor);
  let sightIntegrity=s?.sightIntegrity??100;
  if(!Number.isFinite(sightIntegrity)||sightIntegrity<0||sightIntegrity>100)throw Error('Invalid HMS condition');
@@ -198,8 +199,20 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   population.stepRoutines(v.grid,24);
  }
  // --- The fleet at work: a port of call does something in the theatre, or nothing at all.
+ const fleetWatch=createFleetWatch(s?.fleetWatch,{
+  fleet,war,location:()=>sol?null:location,day:()=>day,advance,quote:(id,to)=>career.fleetQuote(id,to),pay,wallet,note,
+  weld(id){
+   const key='yard:'+id+':'+Math.floor(day);
+   if(sol||location!==HOME||id!==fleet.yard?.id)return 'dock';
+   if(orbits[location]?.includes(key)||!fleet.weld())return 'completed';
+   settleOrbit(key);note(FLEET[id].fr+' · Soudure de chantier',FLEET[id].fr+' · Yard welding');return null;
+  }
+ });
  const port={
+  adjustWear:fleetWatch.adjustWear,
   arrive(ship,from,to){
+   const loaded=fleetWatch.arrive(ship,from,to);
+   if(loaded)return loaded;
    const cols=war.state.colonies,here=cols.find(c=>c.worldId===to),there=cols.find(c=>c.worldId===from);
    if(ship.role==='freight'&&here&&there){const units=Math.min(20,there.industry.alloy);if(units>0&&war.dispatchFreightRoute(from,to,{cargo:'alloy',units}).ok)return {work:'freight',units};}
    if(ship.role==='relief'&&here){const src=cols.filter(c=>c.worldId!==to).sort((a,b)=>b.oxygenReserve-a.oxygenReserve)[0];if(here.oxygenReserve<100&&wallet().req>=40&&war.launchSupplyConvoy(src.worldId,to,{oxygenUnits:45}).ok)return {work:'relief',units:45};}
@@ -230,7 +243,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
     if(!op&&frontOrder(active)&&!front.live(active,standing)){active=null;note('L\'ordre au front n\'a plus d\'objet','The order at the front no longer stands');}
     // A grudge fades where nobody is shooting.
     for(const p of ['weyland_yutani','seegson','upp','colonists'])if(standing[p]<-20&&front.tie('uscm',p).state!=='war')standing={...standing,[p]:Math.min(-20,standing[p]+.25)};}
-   for(const e of fleet.day(port)){tellFleet(e);if(frontOn()&&e.kind==='arrived'){if(e.work==='relief'||e.work==='freight')front.feed(e.to,e.units);else if(FLEET[e.id].role==='escort')front.effort(e.to,'uscm',3);}}
+   fleetWatch.daily();
+   for(const e of fleet.day(port)){fleetWatch.after(e,d);tellFleet(e);if(frontOn()&&e.kind==='arrived'){if(e.work==='relief'||e.work==='freight')front.feed(e.to,e.units);else if(FLEET[e.id].role==='escort')front.effort(e.to,'uscm',3);}}
    duty.day();
    const benefits=duty.effects;
    if(!op&&!duty.active)maintainPlates(plateLedger,benefits.repair);
@@ -255,7 +269,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  let pods=null;
  const duty=createDutyBook(s?.patrolLog??null,{
   unlockContext:()=>career.unlockContext(),
-  trial:exercise,day:()=>day,sol:()=>!!sol,reactor:()=>ship.reactor,pay,kernel:apcCargo,pilot:()=>profile.specialty==='pilot',
+  trial:exercise,fleetWatch,day:()=>day,sol:()=>!!sol,reactor:()=>ship.reactor,pay,kernel:apcCargo,pilot:()=>profile.specialty==='pilot',
   blocked:()=>!!op||!!meeting?.accepted||!!(pods?pods.active:s?.pods?.visit),
   options:()=>({world:sol?'sol':location,seed:profile.seed,difficulty:profile.difficulty,crew:squad.filter(id=>!injured[id]).map(id=>career.mate(id)),
    perks:{...duty.support(kitPerks(wardrobe,perksOf(profile.specialty))),startHealth:care.health,sightIntegrity,equipment:equipmentIssue(wardrobe,plateLedger)},arsenal:career.arsenal.checkpoint(),medical:career.medical.checkpoint(),turret:turretKit}),
@@ -274,7 +288,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
     const flight=report.sortie;
     // The calendar catches up on return. A salvage tug costs the existing
     // two days of duty and leaves a wreck for the M577 workshop.
-    let days=flight.seconds/86400+2*flight.losses;
+    let days=Math.max(0,flight.seconds-(flight.credited??0))/86400+2*flight.losses;
     while(days>60){advance(60);days-=60;}
     if(days)advance(days);
     note('Reconnaissance orbitale · '+flight.landings+' posers · '+flight.rescues+' secours',
@@ -290,6 +304,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day,mains:()=>ship.reactor>=15,permitted:()=>!career.evaWhy()});
  const presets=createArmPresets(s?.presets,{weapon:()=>career.arsenal,replace:(id,gun)=>{career.arsenal=gun;},
   owns:id=>career.owns(id),unlocks:()=>career.unlockContext(),blocked:()=>!!op||duty.active});
+ if(!duty.navigation.active&&Object.keys(FLEET).some(fleetWatch.contains))throw Error('Missing signed fleet visit');
  const career={
   presets,watch:createFirstWatch(s?.watch),decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor:armorScore(wardrobe.parts,plateLedger),turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},
@@ -453,10 +468,10 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // Orders to the fleet, one ship at a time, along the same lanes as VESTA-6.
   fleet(){return {ships:fleet.ships.map(q=>({...q,place:fleet.place(q.id)})),yard:fleet.yard};},
   fleetQuote(id,to){if(!FLEET[id]||!WORLDS[to])throw Error('Unknown ship or system');const c=fleet.canSend(id,to);if(!c.ok)return c;const p=planRoute(OPHIR_ATLAS,fleet.ships.find(q=>q.id===id).at,to),legs=p.systems.slice(1).map((w,i)=>[w,dist([p.systems[i],w])]);return {ok:true,legs,systems:p.systems,days:Math.max(1,Math.ceil(legs.reduce((n,l)=>n+l[1],0)/.9))};},
-  fleetSend(id,to){const q=career.fleetQuote(id,to);return q.ok?fleet.send(id,to,q.legs):q;},
+  fleetSend(id,to){if(duty.navigation.active||fleetWatch.contains(id))return {ok:false,reason:'busy'};const q=career.fleetQuote(id,to);return q.ok?fleet.send(id,to,q.legs):q;},
   // The night watch leaves its mark on the system it was about, good or bad.
   settleWatch(kind,done){const k=WATCHES[kind]?.system;if(!k)return {ok:false};ship={...ship,[k]:Math.max(1,Math.min(100,ship[k]+(done?WATCH_GAIN:-WATCH_GAIN)))};if(done)xp+=20;note(done?'Quart de nuit : panne réglée':'Quart de nuit : panne laissée',done?'Night watch: fault cleared':'Night watch: fault left alone');return {ok:true,system:k,value:Math.round(ship[k])};},
-  fleetBuild(id){const r=fleet.canBuild(id);if(!r.ok)return r;const [credits,req]=r.cost;if(wallet().credits<credits||wallet().req<req)return {ok:false,reason:'funds'};pay(credits,'credits');pay(req);return fleet.build(id);},
+  fleetBuild(id){if(duty.navigation.active)return {ok:false,reason:'busy'};const r=fleet.canBuild(id);if(!r.ok)return r;const [credits,req]=r.cost;if(wallet().credits<credits||wallet().req<req)return {ok:false,reason:'funds'};pay(credits,'credits');pay(req);return fleet.build(id);},
   // The epilogue is owed once the last chapter is closed, until it has been walked.
   epilogue(v){if(v)flags.epilogue=v;return flags.epilogue==='owed'?campaign.state.epilogue:null;},
   heal(){return career.pods.active?{ok:false,reason:'busy'}:triage(career);},
@@ -624,8 +639,8 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   workFacility(id){return op||duty.active||pods?.active?{ok:false,reason:'deployed'}:workFacility(career,city,id);},
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];delete yard.state.shifts[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
-  save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+  save(){const manifest=fleetWatch.checkpoint();return {version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
+   presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),...(manifest?{fleetWatch:manifest}:{}),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  career.pods=pods=createMedPods(career,s?.pods,{power:()=>ship.reactor});
  radio.load();readFieldGear(op);

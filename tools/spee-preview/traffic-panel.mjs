@@ -1,3 +1,4 @@
+import {fleetPanel} from './fleet-panel.mjs';
 import {trafficRadar} from './traffic-radar.mjs';
 import {trafficWord,trafficAction,trafficCue,terminalName} from '../../src/spee/game/orbital-labels.mjs';
 import {asName,distance,speed,duration,decimal,why,lightYears} from './navigation-labels.mjs';
@@ -8,6 +9,7 @@ export function trafficPanel(m){
  const report=sim.traffic.read(),status=report.status,s=sim.s,t=sim.traffic;
  const w=id=>trafficWord(id,fr),settings=state.orbital,here=settings?.key===report.key;
  const id=(here&&settings.id)||status?.id||'port';
+ if(report.watch?.roster.length&&id.startsWith('fleet:'))return fleetPanel(m,report,id);
  const q=report.items.find(k=>k.id===id)??report.items[0];
  const current=status?.id===q.id;
  const approach=['station','berth'].includes(s.mode)||status?.phase==='hold';
@@ -22,6 +24,8 @@ export function trafficPanel(m){
  const statusLine=()=>status?ink(trafficCue(status,fr),'code'):null;
  const radarSection=h('section',{cls:'nav-section traffic-plot'},
   row(key('← '+l('Pilotage','Flight'),()=>open('flight'),'flight'),badge(l('Plan orbital local','Local orbital plot'))),
+  report.watch?.roster.length?row(key(w('service')+' · '+report.watch.units.length+' / '+report.watch.roster.length,
+   ()=>onSelect(status?.unitId?status.id:'fleet:'+(report.watch.units[0]?.unitId??report.watch.roster[0].id)),'fleet',{cls:'picked'})):null,
   canvas,ink(l('Vue dans l’axe des sas. Les distances tiennent compte de la profondeur.',
    'Looking along the docking axis. Ranges include depth.')),
   pairs([l('Altitude du port','Port altitude'),distance(report.orbit.radiusM-sim.body.radiusM,fr)],

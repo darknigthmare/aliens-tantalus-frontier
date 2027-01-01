@@ -221,7 +221,7 @@ function floor(K,group,plan,d){
   lamp.name='status-'+c.id;glows.push({lamp,c});
   mark(px,y,pz,ry,c.flush?.61:.718,c.flush?.216:.313,(lang,ship,tgt)=>{
    const r=ship.status(c),bad=r?.shed||r?.pct<65;
-   const head=c.op==='socket'?statusText(c,r,lang):controlLabel(c,lang);
+   const head=ship.label?.(c,lang)??(c.op==='socket'?statusText(c,r,lang):controlLabel(c,lang));
    const sub=r?.item?r.item.id:r?.pct!==undefined?Math.floor(r.pct)+' %   /   '+c.roomId:c.op==='socket'?'—':c.roomId+'  //  '+plan.serial;
    return [head,sub,bad?'#ff7851':r?.isolated?'#ffcd7c':color,tgt===c.id];
   });
@@ -260,7 +260,7 @@ export function createPatrolInteriorView(K,sim,bridge,lang=()=>'fr'){
   const transfer=s.transfer,sas=transfer&&transfer.kind!=='seat'&&s.player.local&&
    (transfer.kind==='board'?transfer.elapsed<transfer.duration*.78:transfer.elapsed>transfer.duration*.22);
   const moving=sas||r.transit&&r.progress>.082&&r.progress<.915;
-  const id=[state.deck,slot,name,r.power?.live,r.power?.isolated,r.power?.offline,r.failure?.pct,
+  const id=[state.deck,slot,name,ship.labelRevision?.(),r.power?.live,r.power?.isolated,r.power?.offline,r.failure?.pct,
    ...Object.values(s.main.systems).map(Math.round)].join('|');
   for(const item of decks)item.group.visible=!moving&&item===d;
   for(const {shutter,id} of d.shutters){
@@ -286,5 +286,5 @@ export function createPatrolInteriorView(K,sim,bridge,lang=()=>'fr'){
    }
   }
  }
- return {frame,decks,car,update};
+ return {frame,decks,car,overhead,update};
 }

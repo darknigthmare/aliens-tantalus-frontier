@@ -1,5 +1,7 @@
 // Shared by cockpit prompts, controls, traffic desk and physical signs.
+import {fleetCue,FLEET_ERRORS} from './fleet-labels.mjs';
 const WORDS={
+ service:['Flotte de service','Service fleet'],
  traffic:['Trafic orbital','Orbital traffic'],orbital:['Escales','Port calls'],
  port:['Station','Station'],wreck:['Épave','Wreck'],relay:['Relais','Relay'],rescue:['Naufragés','Survivors'],
  anomaly:['Anomalie','Anomaly'],idle:['Libre','Free'],course:['Rendez-vous','Rendezvous'],
@@ -19,6 +21,7 @@ const WORDS={
  convoy:['Convoi','Convoy'],barge:['Allège','Lighter'],fleet:['Ravitailleur','Supply ship'],escort:['Escorte','Escort']
 };
 export const TRAFFIC_FAILURES={
+ ...FLEET_ERRORS,
  tankFull:['Le réservoir est plein.','The tank is full.'],
  isolate:['Coupez le courant puis isolez la brèche.','Isolate power, then seal the breach.'],
  recordsFull:['Registre orbital complet. Les escales enregistrées restent accessibles.','Orbital log full. Existing ports of call remain available.'],
@@ -39,6 +42,7 @@ const controls={
 export const terminalName=(key,fr=true)=>controls[key]?.[+!fr]??trafficWord(key,fr);
 export function trafficAction(t,fr=true){
  const w=k=>trafficWord(k,fr);
+ if(t.visitor?.fleet)return t.visitor.fleet.button[+!fr];
  if(t.primary==='walkTo')return w('walkTo')+' · '+terminalName(t.visitor.next,fr);
  if(t.primary==='tune')return w('tune')+' '+(t.channel+1)+' → '+(t.desiredChannel+1);
  if(t.primary==='observe')return w('observe')+' '+(t.samples+1)+'/3';
@@ -48,6 +52,7 @@ export function trafficCue(t,fr=true){
  const w=k=>trafficWord(k,fr);
  if(!t)return '';
  if(t.durationS)return (t.to==='home'?w('home'):t.code)+'  /  '+w(t.phase)+'  ·  '+Math.ceil(t.durationS-t.elapsed)+' s'+(t.back?'  → VESTA':'');
+ if(t.visitor?.fleet)return fleetCue(t,fr);
  if(t.visitor){
   const suffix=t.id==='wreck'?'  /  O₂ '+Math.ceil(t.visitor.air)+' s':'';
   return w(t.id)+'  /  '+terminalName(t.visitor.guide??t.visitor.focus??t.visitor.next,fr)+suffix;

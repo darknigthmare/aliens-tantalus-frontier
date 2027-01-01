@@ -1,6 +1,7 @@
 // GAL-05/06 near pass. All matrices here are local (max. 17.4 km) and
 // independent of the depth range used by the planet and its neighbours.
 import {buildOrbitalContact} from './orbit-view.mjs';
+import {createFleetView} from './fleet-view.mjs';
 import {makeTrafficRoom} from './traffic-room.mjs';
 import {walkOrigin} from '../game/orbital-walk.mjs';
 import {randomSky} from '../core/cosmic-grid.mjs';
@@ -156,14 +157,16 @@ export function createTrafficView(T,scene,options={}){
  const group=new T.Group();group.name='traffic-local';scene.add(group);
  const buffers=new Map(),basis=new T.Matrix4(),v=new T.Vector3(),a=new T.Vector3();
  const r=new T.Quaternion(),m=new T.Matrix4(),e=new T.Euler(0,0,0,'YXZ');
- let closed=false,where=null,room=null,roomKey=null,count=0,hoist=null;
+ let closed=false,where=null,room=null,roomKey=null,count=0,hoist=null,military=null;
  function clear(){
+  military?.dispose();military=null;
   for(const data of buffers.values())release(data.o);
   buffers.clear();release(hoist?.cables);hoist=null;release(room?.group);room=null;roomKey=where=null;count=0;
  }
  function eye(f,cameraLocal,cameraAngles){
   const u=f.traffic,w=u.walk,k=u.axes;
-  basis.makeBasis(a.copy(k.z).negate(),k.y,k.x);
+  if(w.military)basis.makeBasis(k.x,k.y,k.z);
+  else basis.makeBasis(a.copy(k.z).negate(),k.y,k.x);
   cameraLocal.setFromRotationMatrix(basis).multiply(r.setFromEuler(e.set(w.pitch,Math.PI+w.yaw,0,'YXZ')));
   cameraAngles.setFromQuaternion(cameraLocal,'YXZ');
  }
@@ -174,6 +177,10 @@ export function createTrafficView(T,scene,options={}){
   if(where!==u.key){clear();where=u.key;}
   const t=f.stamp,w=u.walk,k=u.axes;
   basis.makeBasis(k.x,k.y,k.z);r.setFromRotationMatrix(basis);
+  if(u.fleet?.length){
+   military??=createFleetView(T,group,options);
+   military.update(f,offset,r);
+  }else if(military){military.dispose();military=null;}
   const rows=u.contacts.slice().sort((x,y)=>Number(y.id===u.active)-Number(x.id===u.active)||x.distanceM-y.distanceM);
   const pod=u.tow!==null;
   if(pod)rows.unshift({id:'rescue',kind:'rescue',skin:'distress',distanceM:0,towed:true});
@@ -223,7 +230,7 @@ export function createTrafficView(T,scene,options={}){
   }
   if(!pulling&&hoist){release(hoist.cables);hoist=null;}
   for(const [id,d] of buffers)if(!visible.has(id)){release(d.o);buffers.delete(id);}
-  const lang=options.lang?.()??'fr',key=w?u.key+'/'+u.active+'/'+lang:null;
+  const lang=options.lang?.()??'fr',key=w&&!w.military?u.key+'/'+u.active+'/'+lang:null;
   if(roomKey!==key){
    release(room?.group);room=null;roomKey=key;
    if(key){
@@ -240,6 +247,6 @@ export function createTrafficView(T,scene,options={}){
   }
  }
  return {group,eye,update,get room(){return room;},stats:()=>({resident:buffers.size,
-  detail:[...buffers.values()].filter(q=>q.detail).length,area:where,room:roomKey,closed}),
+  detail:[...buffers.values()].filter(q=>q.detail).length,area:where,room:roomKey,closed,...(military?{fleet:military.stats()}:{})}),
   dispose(){if(!closed){clear();group.removeFromParent();closed=true;}}};
 }

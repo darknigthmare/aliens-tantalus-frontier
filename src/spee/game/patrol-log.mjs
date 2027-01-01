@@ -32,7 +32,7 @@ export function createDutyBook(raw,ports){
  const receipts=createReceipts(raw?.freight,paid,patrolCard);
  let live=null,pending=raw?.patrol??null;
  const busy=()=>!!(live||pending);
- const navigation=createDutyNavigation(raw?.navigation??null,{trial,day:ports.day??(()=>1),options,resume,
+ const navigation=createDutyNavigation(raw?.navigation??null,{trial,fleetWatch:ports.fleetWatch,day:ports.day??(()=>1),options,resume,
   replace(p,cp,receipt,hasAPC){
    if(live!==p)throw Error('Pilot changed during flight');
    const cfg={...options(),trial,colours:paintFor(cp.id),avp:yard.avp};

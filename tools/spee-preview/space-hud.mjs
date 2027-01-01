@@ -122,13 +122,13 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    metric(0,l('Distance','Distance'),distance(orbital.meters.rangeM,fr));
    metric(1,l('Écart','Relative'),speed(orbital.meters.speedMps,fr));
    const bay=orbital.meters.collarM;
-   metric(2,orbital.id==='port'||orbital.id==='wreck'?l('Sas','Airlock'):l('Veille','Hold'),
-    distance(orbital.id==='port'||orbital.id==='wreck'?bay:orbital.meters.holdM,fr));
+   metric(2,orbital.unitId||orbital.id==='port'||orbital.id==='wreck'?l('Sas','Airlock'):l('Veille','Hold'),
+    distance(orbital.unitId||orbital.id==='port'||orbital.id==='wreck'?bay:orbital.meters.holdM,fr));
    gauge(0,l('Carb.','Fuel'),pct,pct<.25);
    gauge(1,l('Coque','Hull'),hull,hull<.4);
    gauge(2,l('Chaleur','Heat'),s.thermal,s.thermal>.72);
-   set(specs,orbital.visitor?'':(orbital.known||orbital.id==='port'?trafficWord(orbital.id,fr):'')+'  ·  '+(orbital.to==='home'?'VESTA':orbital.code));
-   set(report,orbital.visitor?l('X  /  Rejoindre le sas','X  /  Go to airlock'):
+   set(specs,orbital.visitor?'':(orbital.known||orbital.id==='port'?trafficWord(orbital.unitId?'service':orbital.id,fr):'')+'  ·  '+(orbital.to==='home'?'VESTA':orbital.code));
+   set(report,orbital.visitor?.fleet?l('U  /  Postes  ·  X  /  Sas','U  /  Stations  ·  X  /  Airlock'):orbital.visitor?l('X  /  Rejoindre le sas','X  /  Go to airlock'):
     orbital.tow!==null?l('Secours · remorque','Rescue · towing'):l('R  /  Retour au Vesta','R  /  Return to Vesta'));
    report.classList.toggle('alert',!!orbital.visitor&&orbital.visitor.air<30);
   }else if(!surface){
@@ -159,7 +159,7 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    else gauge(2,l('Carb.','Fuel'),pct,pct<.25);
    set(specs,caption.status);set(report,caption.warning||caption.lines[0]||'');report.classList.toggle('alert',!!caption.warning);
   }
-  const crossing=orbital?.durationS?orbital.elapsed/orbital.durationS:r?.cabin?.progress;
+  const crossing=orbital?.durationS?orbital.elapsed/orbital.durationS:orbital?.visitor?.fleet?.progress??r?.cabin?.progress;
   bar.hidden=!g&&!crossing;
   if(g||crossing)ramp.style.width=(100*(g?g.elapsed/g.durationS:crossing))+'%';
   const jump=s.drive?.passage;

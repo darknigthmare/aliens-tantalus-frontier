@@ -88,6 +88,7 @@ function settlement(p,flight){
  Object.assign(s.player,{health:r.health,armor:r.armor});
  const q=s.sortie??={landings:0,rescues:0,seconds:0,shots:0,hits:0,losses:0,distance:0,returned:[]};
  for(const k of ['landings','rescues','seconds','shots','hits'])q[k]+=r[k];
+ if(flight.s.traffic?.credited)q.credited=(q.credited??0)+flight.s.traffic.credited;
  q.geology=geologyTotals(q.geology,r.geology);
  const counts=q.operations??={success:0,failed:0,withdrawn:0};
  for(const k of ['success','failed','withdrawn'])counts[k]+=r.operations[k];
@@ -103,7 +104,10 @@ export function createDutyNavigation(raw,ports){
  const active=()=>!!(pending||live);
  function detail(p,extra){
   const cfg=options(),s=p.s;
-  return {...extra,cockpit:copyStation(s.cockpit),systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
+  const fleetWatch=!trial&&s.world!=='sol'?ports.fleetWatch:null;
+  const owed=(s.sortie?.seconds??0)-(s.sortie?.credited??0);
+  check(Number.isFinite(owed)&&owed>=-.0001);
+  return {...extra,watch:fleetWatch?{book:fleetWatch,owed}:null,cockpit:copyStation(s.cockpit),systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
    localOnly:!trial,seed:cfg.seed,difficulty:cfg.difficulty,crew:crewManifest(s),
    crewSeats:s.evacuees.map(m=>m.mount).filter(Boolean)};
  }

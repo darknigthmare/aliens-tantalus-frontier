@@ -14,7 +14,7 @@ const fault=()=>{throw Error('Invalid patrol interior');};
 const isRepair=key=>key==='restore'||SYSTEMS.includes(key);
 const posture=p=>p.crouch?prone:upright;
 const pct=(v,key)=>key==='gear'?Math.min(v.systems.gear,...v.wheels):v.systems[key];
-function canWalk(deck,doors,p,crouch){
+export function canWalk(deck,doors,p,crouch){
  for(const wall of deck.walls)if(wall.base<=(crouch?.89:1.75)&&near(p,wall,radius))return false;
  for(const f of deck.fixtures)if(f.solid!==false&&near(p,f,radius))return false;
  for(const d of deck.doors){
@@ -24,7 +24,7 @@ function canWalk(deck,doors,p,crouch){
  }
  return true;
 }
-export function createPatrolInterior({s,q,trial=false,board=null,signal,wheel,survey}){
+export function createPatrolInterior({s,q,trial=false,board=null,signal,wheel,survey,service=null}){
  const plan=patrolPlan(q);
  if(!plan){if(s.interior!==undefined)fault();return null;}
  const p=s.player,v=s.main,raw=s.interior;
@@ -160,6 +160,7 @@ export function createPatrolInterior({s,q,trial=false,board=null,signal,wheel,su
   .sort((a,b)=>(a.hp??a.health)-(b.hp??b.health));
  function allowed(c,key){
   if(v.lost)return 'lost';
+  if(service&&!vertical.includes(c.op))return null;
   if(isRepair(c.op)){
    if(!key||pct(v,key)>=99.999999)return key==='sensors'&&c.op==='sensors'?null:'deckIntact';
    return v.kits<1?'deckParts':null;
@@ -182,6 +183,7 @@ export function createPatrolInterior({s,q,trial=false,board=null,signal,wheel,su
  }
  function activate(c,key){
   const why=allowed(c,key);if(why)return why;
+  if(service)return service(c);
   if(isRepair(c.op)){
    if(key==='sensors'&&pct(v,key)>=99.999999)return survey(range());
    v.kits--;v.systems[key]=100;
@@ -229,7 +231,7 @@ export function createPatrolInterior({s,q,trial=false,board=null,signal,wheel,su
  function use(){
   if(!aboard()||state.work)return 'busy';
   const c=target();if(!c)return inBridge()?wheel('seat',0):'deckAim';
-  if(c.op==='helm')return wheel('seat',0);
+  if(c.op==='helm')return service?service(c):wheel('seat',0);
   const key=resolve(c),why=allowed(c,key);if(why)return why;
   if(vertical.includes(c.op)&&p.crouch)return 'deckStand';
   if(c.op==='diagnose'&&state.confirm>0&&state.confirm<=timeFor(c))state.confirm=0;

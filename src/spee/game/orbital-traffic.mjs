@@ -6,6 +6,7 @@ import {tickEquipment,strikeCraft} from './patrol-motion.mjs';
 import {makeOrbitalSites,localOrbitPose,localReadout,facilityShells,samplePoint} from './orbital-sites.mjs';
 import {rendezvous,axialMove,courseTiming} from './orbital-rendezvous.mjs';
 import {orbitalRegister} from './orbital-ledger.mjs';
+import {createFleetCalls} from './fleet-calls.mjs';
 import {orbitalServices,taskDuration} from './orbital-services.mjs';
 import {serviceLane,convoyAt,portSupply,rescueAt,trafficShips} from './orbital-convoys.mjs';
 import {verifyVisitor,walkVisitor,corridorEye,openHatch} from './orbital-walk.mjs';
@@ -21,15 +22,18 @@ const manual=k=>k==='manual'||k==='assist';
 const alignAngle=(f,a)=>attitude(localDirection(f.axes,a));
 const snap=(s,p)=>{s.r=p.r;s.v=p.v;};
 
-export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem,getBody,carrierDock}){
+export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem,getBody,carrierDock,watch=null}){
  const g=s.traffic??=fresh(),book=orbitalRegister(log.book);
+ const service=watch&&s.localOnly?createFleetCalls(watch,{s,g,signal}):null;
+ if(!service)check(g.credited===undefined);
  let cache=null,route=null;
  function zone(){
-  if(cache?.area.systemId===s.systemId&&cache.area.bodyId===s.bodyId)return cache;
+  if(cache?.area.systemId===s.systemId&&cache.area.bodyId===s.bodyId&&(!cache.units||cache.rev===service.rev))return cache;
   const system=getSystem(),area=makeOrbitalSites(system,getBody());
   const lane=serviceLane(atlas,system),home=system.home.id;
   const supply=area.bodyId===home?()=>portSupply(lane,system.id,s.stamp):()=>null;
   cache={area,records:book.open(area,supply),lane,home,supply};
+  if(service)cache=service.projected(cache);
   return cache;
  }
  const active=()=>zone().area.get(g.id);
@@ -54,14 +58,15 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
  }
  function recover(){
   if(g.phase==='idle')return;
-  deliver(false);end('distress');
+  service?.cancel();deliver(false);end('distress');
  }
  function wait(kind){
   finish(kind);g.start=s.stamp;
   if(kind==='attach')s.main.gearDown=false;
   return null;
  }
- const jobs=orbitalServices({s,spec,g,zone,active,notify,wait,finish});
+ const civil=orbitalServices({s,spec,g,zone,active,notify,wait,finish});
+ const jobs=service?service.services(civil,active,finish):civil;
  function quote(id){
   const {area,records}=zone();
   const from=g.id??'home';
@@ -97,7 +102,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
  function back(){
   if(g.phase==='idle')return 'busy';
   if(!canFly(s.main)){distress('crash');recover();return null;}
-  if(g.phase==='walk')jobs.leave();
+  if(g.phase==='walk'){const why=jobs.leave();if(why||g.walk)return why;}
   if(g.phase==='docked'){g.back=true;return wait('release');}
   if(busy(g.phase)){
    g.back=g.to!=='home';
@@ -167,11 +172,13 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
     g.channel=(g.channel+id+8)%8;return null;
    case 'release':return g.phase==='docked'?wait('release'):'dockFirst';
    case 'enter':return jobs.board();
+   case 'course':return service?jobs.course(id):'unknown';
    case 'guide':return jobs.guide(id);
    case 'use':return jobs.use();
-   case 'leave':return jobs.guide('exit');
+   case 'leave':return service?jobs.exit():jobs.guide('exit');
    case 'manual':case 'assist':
     if(g.phase!=='hold'||g.tow!==null)return 'busy';
+    if(service?.signed(q.unitId))return 'signed';
     end(action);return null;
    case 'primary':
     if(g.phase==='walk')return jobs.use();
@@ -199,6 +206,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
 
  function completed(k){
   if(k==='course'){
+   service?.dispatch(g.from);
    if(g.to==='home'){
     deliver();end('station');signal('traffic',{action:'home'});carrierDock(false);
     return;
@@ -232,8 +240,12 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
    adv=s.rate*dt;s.stamp+=adv;
   }
   if(g.walk){
-   walkVisitor(q,zone().records,g.walk,dt,i);
-   if(g.walk.air<=0){jobs.leave();notify('air');}
+   if(q.unitId){
+    if(jobs.step(dt,i)==='home')back();
+   }else{
+    walkVisitor(q,zone().records,g.walk,dt,i);
+    if(g.walk.air<=0){jobs.leave();notify('air');}
+   }
   }
   const last=s.r;
   snap(s,desired());heading(dt);
@@ -252,7 +264,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
  function contactRows(){
   const {area,records}=zone();
   const call=rescueAt(area,s.stamp);
-  return [...area.items.filter(q=>q.id!=='rescue'||g.tow===null&&call.active&&call.serial!==records.lastRescue),...ships()];
+  return [...area.items.filter(q=>q.id!=='rescue'||g.tow===null&&call.active&&call.serial!==records.lastRescue),...ships(),...(area.units??[])];
  }
  function collide(prev){
   const area=zone().area;
@@ -265,7 +277,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
    const p=sub(a.pos,q.pos),velocity=q.velocity??V(),prior=add(sub(was.pos,q.pos),velocity,dt);
    const step=sub(p,prior),l2=dot(step,step);
    if(norm(p)>210+Math.sqrt(l2))continue;
-   for(const [x,y,z,r] of facilityShells(q)){
+   for(const [x,y,z,r] of q.shells??facilityShells(q)){
     const c=V(x,y,z),toward=sub(c,prior);
     const t=l2?bound(dot(toward,step)/l2,0,1):1;
     const d=sub(add(prior,step,t),c),radius=r+6.6;
@@ -295,21 +307,23 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
   return {id:q.id,phase:g.phase,code:q.code,fr:q.fr,en:q.en,primary,why,
    from:g.from,to:g.to,elapsed:g.elapsed,durationS,tow:g.tow,back:g.back,
    samples:m.samples,known:m.known(g.id),visitor,call,channel:g.channel,desiredChannel:area.seed%8,
-   meters:localReadout(q,frame(),atHold(q)),done:m.done(g.id)};
+   ...(q.unitId?{unitId:q.unitId}:{}),meters:localReadout(q,frame(),atHold(q)),done:m.done(g.id)};
  }
  function read(){
   const {area,lane,home,records:m}=zone(),a=frame();
   const call=rescueAt(area,s.stamp),convoy=convoyAt(lane,s.stamp);
-  const items=area.items.map(q=>{
+  const contact=q=>{
    const due=q.id==='rescue',done=due?call.serial===m.lastRescue:m.done(q.id);
    const state=due&&(done||g.tow!==null||!call.active)?'away':null;
    const p=quote(q.id);
    return {...q,known:m.known(q.id),done,state,why:state??p.reason,
     cost:p.fuel,durationS:p.plan?.durationS,...localReadout(q,a,atHold(q))};
-  });
+  };
+  const items=area.items.map(contact);
+  const watch=area.units?{...service.report(area),units:area.units.map(contact)}:null;
   const units=trafficShips(area,s.stamp,convoy,home).map(q=>({...q,...localReadout(q,a)}));
   const root=quote('home');
-  return {key:area.key,seed:area.seed,orbit:area.orbit,periodS:area.periodS,frame:a,items,units,call,
+  return {key:area.key,seed:area.seed,...(watch?{watch}:{}),orbit:area.orbit,periodS:area.periodS,frame:a,items,units,call,
    found:m.discoveries,recovered:m.rescued,full:m.full,flag:m.known,convoy,stock:jobs.convoy(),
    supply:zone().supply(),status:status(),home:{why:root.reason,cost:root.fuel,durationS:root.plan?.durationS}};
  }
@@ -318,18 +332,21 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
   if(norm(a.pos)>TRAFFIC_RADIUS+18000&&!activeNow)return;
   const axis=d=>localDirection(f.axes,d),map=p=>localDirection(f.axes,sub(formation(area.orbit,s.stamp,p).r,s.r));
   const axes={x:axis(a.axes.x),y:axis(a.axes.y),z:axis(a.axes.z)};
-  const contacts=[];
+  const contacts=[],fleet=[];
   if(norm(a.pos)<=TRAFFIC_RADIUS+18000){
    for(const q of contactRows()){
     const rel=sub(q.pos,a.pos),d=norm(rel);
     if(d>TRAFFIC_RADIUS)continue;
     const record={...q,distanceM:d,vector:map(q.pos),known:!!q.velocity||m.known(q.id),done:m.done(q.id)};
-    contacts.push(record);
+    if(q.unitId)fleet.push({...record,unit:service.describe(q.unitId)});
+    else contacts.push(record);
    }
   }
-  if(!contacts.length&&!activeNow)return;
-  f.traffic={key:area.key,contacts,axes,active:g.id,status:status(),tow:g.tow,
-   walk:g.walk&&{...g.walk,eye:map(corridorEye(active(),g.walk)),open:openHatch(active(),m),
+  if(!contacts.length&&!fleet.length&&!activeNow)return;
+  const visitor=g.walk&&active()?.unitId?jobs.video():null;
+  f.traffic={key:area.key,contacts,axes,active:g.id,status:status(),tow:g.tow,...(fleet.length?{fleet}:{}),
+   walk:visitor?{military:visitor,yaw:visitor.yaw,pitch:visitor.pitch,eye:map(visitor.eye)}:
+    g.walk&&{...g.walk,eye:map(corridorEye(active(),g.walk)),open:openHatch(active(),m),
     known:terminalKeys(g.id).filter(k=>m.known(k)),fuel:s.main.fuel/spec.tank,hull:s.main.hp/spec.hull,
     call:rescueAt(area,s.stamp).active,stock:jobs.convoy()}};
  }
@@ -360,7 +377,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
   }else{
    check(g.from===null&&g.to===null&&(g.phase==='hold'||aboard(g.phase)||taskDuration(g.phase,q)>0));
    if(aboard(g.phase)||['attach','release'].includes(g.phase))check(q.berth&&m.known(g.id));
-   if(g.walk){check(!s.warp);verifyVisitor(q,m,g.walk);}
+   if(g.walk){check(!s.warp);if(q.unitId)service.visitor(q,g.walk);else verifyVisitor(q,m,g.walk);}
    if(g.phase==='scan')check(!m.known(g.id)&&!m.full);
    if(g.phase==='align')check(q.id==='relay'&&m.known(q.id)&&!m.done(q.id)&&g.channel===area.seed%8);
    if(g.phase==='observe')check(q.id==='anomaly'&&m.known(q.id)&&!m.done(q.id));
@@ -385,7 +402,7 @@ export function createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem
  }
  verify();
  const port=()=>{const {area}=zone();return {code:area.get('port').code,offset:formation(area.orbit,s.stamp,V()).r,orbit:area.orbit};};
- return {dispatch,step,observe,collide,recover,read,status,quote,port,get active(){return g.phase!=='idle';},
+ return {dispatch,step,observe,collide,recover,read,status,quote,port,...(service?{calendar:service.calendar}:{}),get active(){return g.phase!=='idle';},
   get visitor(){return g.walk;},get area(){return zone().area;},get phase(){return g.phase;}};
 }
 const terminalKeys=id=>id==='port'?['fuel','patch','registry']:['breaker','seal','recorder'];

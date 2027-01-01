@@ -1,0 +1,48 @@
+.nav-screen .nav-fleet{
+ display:grid;gap:clamp(12px,1.7vw,23px);grid-template-columns:minmax(180px,.9fr) minmax(232px,1.2fr) minmax(230px,1fr);
+}
+.nav-screen .nav-fleet.aboard{grid-template-columns:minmax(185px,.91fr) minmax(232px,1.03fr) minmax(260px,1.26fr)}
+.nav-fleet .nav-section,.fleet-crew,.fleet-orders{display:flex;flex-direction:column;gap:9px}
+.nav-fleet .fleet-orders{padding-top:.95em;border-top:1px solid var(--frame)}
+.nav-fleet .nav-row+.nav-row{margin-top:5px}
+.nav-fleet .fleet-cards,.nav-fleet .fleet-stations,.nav-fleet .fleet-courses{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.nav-fleet :is(.fleet-cards,.fleet-stations) button,.nav-fleet .fleet-members>div{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;text-align:left;align-items:baseline;
+ padding:.51em .68em;white-space:normal;overflow-wrap:anywhere;line-height:1.26
+}
+.nav-fleet .fleet-members>div{background:#0b1c22;border-left:3px solid #334a51;font-size:.95em}
+.nav-fleet .fleet-members .active{border-color:var(--bright);background:#102e2e}
+.nav-fleet .fleet-cards b,.nav-fleet .fleet-members b{color:#e4efe8}
+.nav-fleet .picked b,.nav-fleet .fleet-members .active b{color:var(--bright)}
+.nav-fleet .fleet-cards small,.nav-fleet .fleet-cards span,.nav-fleet .fleet-members small,.nav-fleet .fleet-members span{
+ font:400 .9em var(--navtype);color:#92b9bb;letter-spacing:0
+}
+.nav-fleet .fleet-cards small{text-align:right}
+.nav-fleet .fleet-members,.nav-fleet .fleet-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.nav-fleet .fleet-members small{grid-column:1/-1}
+.nav-fleet .fleet-stations button{grid-template-columns:auto minmax(0,1fr) auto}
+.nav-fleet .fleet-stations small{color:#a1bbbe;text-align:right;font-size:.9em}
+.nav-fleet .fleet-stations b{font:500 .9em var(--navtype);color:var(--navgold)}
+.nav-fleet .fleet-courses button{font-size:.87em;text-align:left;padding:.4em .45em}
+.nav-fleet progress{width:100%;height:6px;accent-color:var(--navgold)}
+.nav-fleet .fleet-posts .nav-row button{flex:1}
+@media(max-width:980px){
+ .nav-screen .nav-fleet,.nav-screen .nav-fleet.aboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-fleet .fleet-roster{grid-column:1;grid-row:1}
+ .nav-fleet .fleet-ship{grid-column:2;grid-row:1/3}
+ .nav-screen .nav-fleet .nav-section:nth-child(3){grid-column:1;padding:0;border-left:none}
+ .nav-fleet.aboard .fleet-roster{grid-row:2}
+ .nav-screen .nav-fleet.aboard .fleet-posts{grid-row:1}
+}
+@media(max-width:674px){
+ .nav-screen .nav-fleet,.nav-screen .nav-fleet.aboard{display:flex;flex-direction:column;gap:18px}
+ .nav-screen .nav-fleet .nav-section{border:none;padding:0}
+ .nav-screen .nav-fleet .fleet-ship{order:-2}
+ .nav-screen .nav-fleet .fleet-posts{order:-1}
+ .nav-fleet .fleet-members{grid-template-columns:1fr}
+ .nav-fleet.aboard .fleet-ship{display:contents}
+ .nav-fleet.aboard .fleet-ship>:not(.fleet-orders){order:-3}
+ .nav-fleet.aboard .fleet-ship .fleet-orders{order:0}
+ .nav-fleet.aboard .fleet-roster{order:1}
+}
+.nav-fleet .fleet-roster canvas{display:block;width:100%;height:auto;aspect-ratio:920/642;outline:1px solid #45656b;cursor:crosshair}

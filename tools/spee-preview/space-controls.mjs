@@ -13,7 +13,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
  }
  function handle(id){
   if(id==='panel')return menu(sim.record?'records':'flight');
-  if(id==='trafficPanel')return menu('traffic');
+  if(id==='trafficPanel')return menu('traffic',{orbital:null});
   if(id==='airlock')return send('traffic',{action:'leave'});
   if(id==='surface')return menu('surface');
   if(id==='system')return menu('system',{star:sim.s.systemId,body:sim.s.bodyId});
@@ -47,9 +47,10 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   delete i.yaw;delete i.pitch;
   if(hit('Tab')||H(8)){menu(sim.record?'records':'flight');return;}
   if(hit('F2'))toggleHud();
-  if(!site&&!s.plan&&s.mode!=='distress'&&hit('KeyU'))return menu('traffic');
+  if(!site&&!s.plan&&s.mode!=='distress'&&hit('KeyU'))return menu('traffic',{orbital:null});
   if(role==='visitor'){
    const v=sim.traffic.visitor;
+   if(v.interior&&(down('ControlLeft')||down('ControlRight')||P(1)))i.vertical=-1;
    i.visitYaw=wrap(v.yaw+dx);i.visitPitch=bound(v.pitch+dy,-1.34,1.34);
    if(i.usePressed||hit('Enter')||hit('NumpadEnter')||H(12))send('traffic');
    else if(hit('KeyX')||H(13))handle('airlock');

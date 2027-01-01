@@ -144,7 +144,7 @@ export function createSpaceFlight(options={},saved=null){
  let body=system.body(source?.state.bodyId??options.bodyId??system.home);
  const spec=MOTOR_BY_ID[source?.state.main?.id??options.id??UD4L.id];
  if(!spec||spec.shape!=='drop'||spec.avp&&!options.avp||body.kind==='star')throw Error('Invalid ascent vehicle or body');
- const s=source?.state??startState(atlas,system,body,copy({...options,atlas:undefined}),spec);
+ const s=source?.state??startState(atlas,system,body,copy({...options,atlas:undefined,watch:undefined}),spec);
  const correctAddress=(a,b)=>!record||a===record.systemId&&b===record.bodyId;
  if(record){
   s.recordId=record.id;
@@ -203,7 +203,7 @@ export function createSpaceFlight(options={},saved=null){
  }
  const flightDeck=createOrbitalConsole({s,spec,getSite:()=>site,observe:()=>observer({sky:false}),
   signal,command:takeControl,places:()=>log.history(s),from:options.cockpit});
- const traffic=createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem:()=>system,getBody:()=>body,carrierDock:dock});
+ const traffic=createOrbitalTraffic({s,spec,atlas,log,signal,distress,watch:options.watch,getSystem:()=>system,getBody:()=>body,carrierDock:dock});
  if(!source)arriving();
  else if(source.site)createSite(source.site);
  else if(s.mode==='berth'||s.mode==='dock'||s.mode==='undock'){
@@ -674,6 +674,6 @@ export function createSpaceFlight(options={},saved=null){
  }
  return {s,spec,atlas,log,record,flightDeck,traffic,get system(){return system;},get body(){return body;},get site(){return site;},
   get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
-  price,quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
+  price,quote,step:traffic.calendar?(dt,input)=>{update(dt,input);traffic.calendar();}:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};
 }

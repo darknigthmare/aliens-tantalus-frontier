@@ -4,8 +4,9 @@ export function trafficRadar(canvas,{report,selected,fr,onSelect}){
  const c=canvas.getContext('2d'),W=920,H=642;
  canvas.width=W;canvas.height=H;
  const x=W/2,y=H/2,r=H*.444;
- const scale=r/1550,mint='#9ce9d3',gold='#ffd084',dull='#78a8ac';
- const row=[...report.items,...report.units];
+ const ships=report.watch?.units??[],duty=ships.length>0;
+ const scale=r/(duty?2600:1550),mint='#9ce9d3',gold='#ffd084',dull='#78a8ac';
+ const row=[...report.items,...report.units,...ships];
  const hit=[],labels=[];
  const xy=p=>({x:x+p.z*scale,y:y-p.y*scale});
  const line=(x,y,a,b,color,w=1)=>{
@@ -19,12 +20,13 @@ export function trafficRadar(canvas,{report,selected,fr,onSelect}){
  };
  const tex=(x,y,w,h,fill)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);};
  const bg=c.createRadialGradient(x,y,0,x,y,r*1.6);bg.addColorStop(0,'#133637');bg.addColorStop(1,'#051017');tex(0,0,W,H,bg);
- for(let i=-9;i<=9;i++){
+ const grid=duty?17:9;
+ for(let i=-grid;i<=grid;i++){
   const color=i===0?'#377276':i%2?'#153237':'#1f4045';
   line(x+i*250*scale,0,x+i*250*scale,H,color);
   line(0,y+i*250*scale,W,y+i*250*scale,color);
  }
- for(let i=1;i<=3;i++)ring(x,y,i*500*scale,'#42767a',1.8);
+ for(let i=1;i<=(duty?5:3);i++)ring(x,y,i*500*scale,'#42767a',1.8);
  for(let n=0;n<120;n++){
   const a=Math.PI*n/60,mark=n%5?7:13;
   line(x+(r-mark)*Math.sin(a),y+(r-mark)*Math.cos(a),x+r*Math.sin(a),y+r*Math.cos(a),
@@ -38,7 +40,7 @@ export function trafficRadar(canvas,{report,selected,fr,onSelect}){
  c.setLineDash([9,7]);line(player.x,player.y,dst.x,dst.y,gold,2.4);c.setLineDash([]);
  for(const q of row){
   if(q.state==='away')continue;
-  const p=xy(q.pos),picked=q===selected,ink=picked?gold:q.kind==='rescue'?'#ff8b67':q.velocity?'#83afbc':mint;
+  const p=xy(q.pos),picked=q===selected,ink=picked?gold:q.unitId?'#8fcbfc':q.kind==='rescue'?'#ff8b67':q.velocity?'#83afbc':mint;
   if(q.velocity){
    const h=Math.hypot(q.velocity.y,q.velocity.z)||1;
    const {x,y}=p;
@@ -47,17 +49,43 @@ export function trafficRadar(canvas,{report,selected,fr,onSelect}){
   }else{
    const {x,y}=p;
    hit.push({id:q.id,x,y});
-   c.save();c.translate(x,y);c.rotate(q.id==='port'?0:Math.PI*.25);
-   tex(-9,-9,18,18,'#060f12');c.strokeStyle=ink;c.lineWidth=3.3;c.strokeRect(-9,-9,18,18);
-   if(q.done)tex(-4,-4,8,8,ink);c.restore();
+   c.save();c.translate(x,y);
+   if(q.unitId){
+    c.beginPath();c.moveTo(0,-14);c.lineTo(13,11);c.lineTo(0,6);c.lineTo(-13,11);c.closePath();
+    c.fillStyle=ink;c.fill();line(0,7,0,17,ink,3.8);
+   }else{
+    c.rotate(q.id==='port'?0:Math.PI*.25);
+    tex(-9,-9,18,18,'#060f12');c.strokeStyle=ink;c.lineWidth=3.3;c.strokeRect(-9,-9,18,18);
+    if(q.done)tex(-4,-4,8,8,ink);
+   }
+   c.restore();
    if(picked){ring(x,y,24,gold,2.4);line(x-35,y,x-19,y,gold,2);line(x+19,y,x+35,y,gold,2);}
    const offset=x>W*.74?-151:31;
    labels.push({x:x+offset,y:y-30,ink,q});
   }
  }
+ const placed=[],areas=[];
  for(const v of labels){
   const px=v.x+(v.x>W*.74?-10:0),py=Math.max(51,Math.min(H-51,v.y));
   const p=xy(v.q.pos);
+  if(duty){
+   const code=v.q.code,width=code.length*14+13;
+   let best,rating=Infinity;
+   for(const dy of [-29,32,1,-59,62,-89,92])for(const direction of [1,-1]){
+    const x=p.x+(direction===1?27:-width-27),y=p.y+dy;
+    if(x<8||x+width>W-7||y<55||y>H-64)continue;
+    const cost=Math.abs(dy)+(Math.abs(dy)<5?49:0)+
+     placed.filter(k=>Math.abs(k.y-y)<35&&k.x-8<x+width&&k.x+k.width+8>x).length*300+
+     [...hit,player].filter(k=>Math.abs(k.y-y)<36&&k.x>x-28&&k.x<x+width+28).length*450;
+    if(cost<rating){best={x,y,width};rating=cost;}
+   }
+   if(best){
+    const {x,y}=best;placed.push(best);
+    line(p.x,p.y,x+(x<p.x?width:0),y,v.ink,1.4);
+    tex(x,y-15,width,30,'#09171d');text(x+6,y+1,code,v.ink,23);
+    areas.push({...best,id:v.q.id});continue;
+   }
+  }
   line(p.x,p.y,v.x<p.x?px+114:px,py,v.ink,1.3);
   tex(px,py-15,124,30,'#09171d');
   text(px+6,py+1,v.q.code,v.ink,23);
@@ -76,6 +104,8 @@ export function trafficRadar(canvas,{report,selected,fr,onSelect}){
  function click(e){
   const b=canvas.getBoundingClientRect();
   const x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;
+  const tag=areas.find(a=>x>=a.x&&x<=a.x+a.width&&Math.abs(y-a.y)<=15);
+  if(tag)return onSelect(tag.id);
   let d=50,id;
   for(const p of hit){const a=Math.hypot(x-p.x,y-p.y);if(a<d){id=p.id;d=a;}}
   if(id)onSelect(id);
