@@ -172,3 +172,20 @@ export function cruiseWarp(g){
  // Arrival and departure are allowed more screen time than deep cruise.
  return g.durationS*(stellar?.09:.013+.057*smooth(bound(edge/.19,0,1)));
 }
+
+// Distances shown by the navigator are measured to the intercept. During a
+// transfer a body-fixed speed would include the planet's rotation at the
+// ship's distance, thousands of times the speed of the carrier itself.
+export function legReadings(system,body,state){
+ const {plan:g,stamp,r,v}=state;
+ const u=bound(g.elapsed/g.durationS,0,1),t=g.stamp+g.durationS;
+ if(g.type==='fold'){
+  const near=.5*(2*Math.min(u,1-u))**g.exponent;
+  return {fraction:u<.5?near:1-near,distanceM:(u<.5?1-near:near)*g.lightYears*LIGHT_YEAR,
+   speedMps:norm(v),frame:g.relay?'relay':'ftl',arrival:t};
+ }
+ const pivot=system.body(g.pivotId);
+ const at=add(r,origin(system,pivot,body,stamp)),goal=add(g.end,orbitAt(g.endOrbit,t).r);
+ const velocity=add(v,sub(system.vel(body,stamp),system.vel(pivot,stamp)));
+ return {distanceM:norm(sub(goal,at)),speedMps:norm(velocity),frame:pivot.id,arrival:t};
+}

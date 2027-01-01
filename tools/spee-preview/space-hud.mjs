@@ -1,0 +1,131 @@
+import {createFlightLadder} from './flight-ladder.mjs';
+import {siteReadout} from './planet-site-panel.mjs';
+import {asName,clockUTC,coordinate,word,why,heading,duration,speed,distance,lightYears,cruiseSpeed,defaultAction,rateLabel} from './navigation-labels.mjs';
+
+const set=(el,text)=>{if(el.textContent!==text)el.textContent=text;};
+export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevice,touchKey}){
+ const s=sim.s;
+ const div=(c,...kids)=>h('div',{cls:'space-'+c},kids);
+ const item=c=>h('span',{cls:c});
+ const glass=h('canvas',{'aria-hidden':'true'}),ladder=createFlightLadder(T,glass);
+ const name=h('strong',{}),sector=h('small',{}),layer=item('layer'),stamp=h('time',{}),factor=item('factor');
+ const context=div('heading',sector,name,layer),date=div('date',stamp,factor);
+ const target=div('cursor'),objective=div('goal'),signal=div('event');
+ signal.setAttribute('role','status');
+ const ramp=h('i',{}),bar=div('bar',ramp);
+ const matrix=div('telemetry'),readings=[],power=div('power'),gauges=[];
+ for(let i=0;i<3;i++){
+  const label=h('small',{}),v=h('b',{}),line=div('row',label,v);
+  readings.push({label,v,line});matrix.append(line);
+  const title=h('small',{}),n=h('b',{}),fill=h('i',{}),row=div('gauge',title,div('fill',fill),n);
+  gauges.push({title,n,fill,row});power.append(row);
+ }
+ const specs=div('spec'),report=div('vehicle'),input=div('actions'),hands=div('touch');
+ const root=h('aside',{id:'space-ui','aria-label':'Vesta-6'},glass,context,date,target,objective,signal,bar,matrix,power,specs,report,input,hands);
+ ui.before(root);
+ let until=0,hidden=false,oldKeys='',last=-1,consoleTime=-1;
+ const l=(a,b)=>opt.lang==='en'?b:a;
+ function notify(text,t,hot=false){
+  if(!text)return;
+  set(signal,text);signal.classList.toggle('alert',hot);until=t+(hot?4.3:2.55);signal.hidden=false;
+ }
+ function buttons(f,fr){
+  const [id,label]=defaultAction(sim,fr),role=f.role;
+  const config=[role,f.station,s.mode,sim.site?.cargo?.state.phase,id,label,opt.lang,opt.layout,s.camera].join('|');
+  if(config===oldKeys)return;
+  oldKeys=config;
+  const tap=(cmd,code,text,cls='')=>btn([code?h('kbd',{},code==='Enter'?'↵':keyName(code)):null,h('span',{},text)],()=>handle(cmd),
+   {cls,'data-helm':cmd,tabIndex:-1});
+  const go=tap('primary','Enter',label,'priority');
+  const menu=tap('panel','Tab',l('Poste','Console'));
+  const camera=tap('camera','KeyB',l('Vue','View'));
+  const bay=tap(sim.site?.cargo?.state.phase==='deployed'?'load':'deploy','KeyK',l('Soute','Bay'));
+  const surface=tap('surface','KeyM',l('Carte','Chart'));
+  input.replaceChildren(...(sim.site?
+   [role==='marine'?tap('scan','KeyM',l('Analyse','Scan')):role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
+    [camera,go,...(touchDevice||s.plan?[]:[surface]),menu]));
+  hands.replaceChildren();
+  if(!touchDevice)return;
+  const hold=(code,label)=>{
+   const b=h('button',{type:'button',tabIndex:-1,'data-hold':code},label);
+   const clear=()=>{touchKey(code,false);b.classList.remove('pressed');};
+   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touchKey(code,true);b.classList.add('pressed');});
+   b.addEventListener('pointerup',clear);b.addEventListener('pointercancel',clear);b.addEventListener('lostpointercapture',clear);
+   return b;
+  };
+  if(!sim.site){
+   if(!s.plan&&s.mode!=='berth')hands.append(hold('Space','↑'),hold('ControlLeft','↓'),hold('ShiftLeft','⇈'),hold('Mouse2',l('Frein','Brake')));
+   if(!f.traveling)hands.append(tap('targetObject',null,l('Viser','Target')));
+  }else if(role==='marine'||f.station==='turret'){
+   hands.append(hold('Mouse0',l('Tir','Fire')),hold('Mouse2',l('Viser','Aim')),tap('reload',null,'R'));
+   if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'));
+  }else if(role==='apc')hands.append(hold('Mouse2',l('Frein','Brake')));
+  else hands.append(tap('return',null,l('Retour','Return')));
+ }
+ function metric(i,name,value,warn=false){
+  const {v,line,label}=readings[i];
+  set(label,name);set(v,value);line.classList.toggle('alert',warn);
+ }
+ function gauge(i,label,q,hot=false){
+  const {title,n,fill,row}=gauges[i];
+  set(title,label);set(n,Math.round(q*100)+'%');
+  row.classList.toggle('alert',hot);fill.style.width=Math.max(0,Math.min(1,q))*100+'%';
+ }
+ function update(f,t,aimed,force=false){
+  if(hidden||!f)return;
+  if(!force&&t-last<1/45)return;last=t;
+  const fr=opt.lang!=='en',a=f.air,v=s.main,r=sim.site,g=s.plan;
+  const walking=f.role==='marine',surface=!!r;
+  ladder.update(f,s,sim,fr);
+  if(!force&&t-consoleTime<.087)return;
+  consoleTime=t;signal.hidden=t>until;
+  const caption=surface?siteReadout(r,fr):null;
+  const nameOf=x=>asName(x,fr);
+  root.dataset.role=f.role;root.dataset.mode=s.mode;root.dataset.touch=touchDevice?'1':'0';
+  const weather=a.conditions&&!['clear',undefined].includes(a.conditions.kind)?'  /  '+word(a.conditions.kind,fr):'';
+  set(name,nameOf(f.body));set(sector,(f.moored?'VESTA-6':f.role==='apc'?'M577':walking?'USCM':'UD-4L')+'  /  '+s.systemId);
+  set(layer,caption?.role??word(s.mode,fr));set(stamp,clockUTC(s.stamp));set(factor,(surface?coordinate(f,fr,3):rateLabel(s.rate,fr))+'  /  '+word(a.layer,fr)+weather);
+  const pct=v.fuel/sim.spec.tank,hull=v.hp/sim.spec.hull;
+  if(!surface){
+   if(f.leg){
+    metric(0,l('Trajet','To go'),distance(f.leg.distanceM,fr));
+    metric(1,l('Vitesse','Speed'),cruiseSpeed(f.leg.speedMps,fr));
+    metric(2,l('Restant','Remaining'),duration(g.durationS-g.elapsed,fr));
+   }else{
+   metric(0,l('Hauteur','Altitude'),distance(f.heightM,fr),f.heightM<45&&f.verticalMps< -3);
+   metric(1,l('Vitesse','Speed'),speed(f.speedMps,fr));
+   metric(2,f.moored?l('Orbite','Orbit'):l('Verticale','Vertical'),f.orbit&&f.moored?duration(f.orbit.periodS,fr):speed(f.verticalMps,fr),f.heightM<40&&f.verticalMps< -3);
+   }
+   gauge(0,l('Carb.','Fuel'),pct,pct<.25);
+   gauge(1,l('Coque','Hull'),hull,hull<.4);
+   gauge(2,l('Chaleur','Heat'),s.thermal,s.thermal>.72);
+   set(specs,f.moored?(s.hasAPC?l('M577  /  arrimé','M577  /  secured'):l('Soute vide','Empty bay')):l('Train  ','Gear  ')+Math.round(v.gear*100)+' % · '+(Math.round(v.burn*100))+' % '+l('poussée','thrust'));
+   set(report,f.traveling?'→ '+nameOf(sim.atlas.get(g.to??s.systemId).body(g.targetId)):f.target?('LZ  '+heading(f.target.bearing)+'   '+distance(f.target.distanceM,fr)):'');
+   report.classList.toggle('alert',!f.traveling&&!!f.target&&!f.target.ok);
+  }else{
+   const p=r.field.player,apc=r.state.apc;
+   metric(0,a.pressurePa>50?l('Pression','Pressure'):l('Milieu','Exterior'),a.pressurePa>50?(a.pressurePa/1000).toFixed(1)+' kPa':word('vacuum',fr));
+   metric(1,l('Vitesse','Speed'),speed(f.speedMps,fr));
+   metric(2,l('Cap','Heading'),heading(f.yaw));
+   gauge(0,l('Santé','Health'),p.health/100,p.health<35);
+   gauge(1,l('Armure','Armour'),p.armor/100,p.armor<20);
+   if(f.role==='apc')gauge(2,l('Coque','Hull'),apc.hp/300,apc.hp<80);
+   else if(r.suits)gauge(2,'O₂',p.oxygen/100,p.oxygen<20);
+   else gauge(2,l('Carb.','Fuel'),pct,pct<.25);
+   set(specs,caption.status);set(report,caption.warning||caption.lines[0]||'');report.classList.toggle('alert',!!caption.warning);
+  }
+  bar.hidden=!g;
+  if(g)ramp.style.width=(100*g.elapsed/g.durationS)+'%';
+  const cue=g?word(g.type,fr)+'  ·  '+duration(g.durationS-g.elapsed,fr):
+   s.mode==='distress'?word(s.distress,fr):f.moored?(duty&&sim.canReturn?l('N  /  Pont C','N  /  Deck C'):l('T  /  Viser un astre     C  /  Étoiles proches','T  /  Aim at a body     C  /  Nearby stars')):
+   caption?.objective??(s.mode==='station'?l('Poussée pour prendre la main','Apply thrust to take control'):l('P  /  Mode   G  /  Train   R  /  Retour','P  /  Mode   G  /  Gear   R  /  Return'));
+  set(objective,cue??'');
+  const pick=aimed?.();
+  const sight=pick?.star?nameOf(pick.star)+'  ·  '+lightYears(pick.distanceLy,fr):pick?.body&&!pick.here?nameOf(pick.body)+'  ·  '+distance(pick.distanceM,fr):null;
+  target.hidden=!sight;
+  if(sight)set(target,'T  /  '+sight);
+  buttons(f,fr);
+ }
+ signal.hidden=true;
+ return {root,update,notify,toggle(){hidden=!hidden;root.hidden=hidden;},dispose(){root.remove();}};
+}

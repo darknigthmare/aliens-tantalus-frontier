@@ -146,3 +146,32 @@ test('real scale · recovery cannot fabricate a second vehicle, a wreck needs a 
  assert.ok(c.duty.service(M577.id).ok);
  assert.equal(c.apcCargo.state.vehicle.hp,300);assert.ok(c.apcCargo.command('load').ok);
 });
+
+test('real scale · every rifle channel and both sets of lamps return to their owner',()=>{
+ let c=createCareer(),p=bridge(c);
+ assert.ok(p.s.commandPost.channels.length);
+ const clips=p.s.commandPost.channels;
+ for(let i=0;i<clips.length;i++)Object.assign(clips[i],{rounds:10+i,reserve:70+i,reloading:0});
+ p.s.main.lights=false;p.s.apc.lights=false;
+ let o=board(c);
+ assert.equal(o.s.main.lights,false);
+ for(let i=0;i<clips.length;i++){
+  const m=o.s.crew.find(m=>m.id===clips[i].id);
+  assert.deepEqual(m.rifle,{rounds:10+i,reserve:70+i,reloading:0});
+ }
+ go(o,'lights');go(o,'approach');end(o);
+ assert.equal(o.site.state.main.lights,true);assert.equal(o.site.state.apc.lights,false);
+ o.site.state.apc.lights=true;
+ for(let i=0;i<clips.length;i++){
+  const m=o.site.state.crew.find(m=>m.id===clips[i].id);assert.equal(m.rifle.rounds,10+i);
+  m.rifle.rounds-=2;
+ }
+ c=restore(c);o=c.duty.navigation.restore();
+ go(o,'return');end(o);
+ const r=c.duty.navigation.recover();assert.ok(r.ok);
+ const a=r.patrol.s;assert.equal(a.main.lights,true);assert.equal(a.apc.lights,true);
+ for(let i=0;i<clips.length;i++){
+  const t=a.commandPost.channels.find(k=>k.id===clips[i].id);
+  assert.equal(t.rounds,8+i);assert.equal(t.reserve,70+i);
+ }
+});

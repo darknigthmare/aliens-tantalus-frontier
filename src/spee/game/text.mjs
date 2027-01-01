@@ -48,6 +48,7 @@ const T={
  optAA:['Anticrénelage','Anti-aliasing'],optAAauto:['Automatique','Automatic'],optAAedge:['Lissage des contours','Edge filter'],
  optAdaptive:['Fréquence visée','Target frame rate'],optRendering:['Rendu avancé','Advanced rendering'],
  optMaterials:['Détails des matériaux','Material detail'],optContact:['Occlusion de contact','Contact occlusion'],
+ optAtmosphere:['Couches du ciel et météo planétaire','Atmosphere and planetary weather'],
  optVolumes:['Brouillard volumétrique','Volumetric fog'],optTemporal:['Stabiliser le brouillard','Stabilise fog'],
  optReflection:['Reflets au sol','Floor reflections'],optBloom:['Halo lumineux','Bloom'],
  optNoFloat:['Le navigateur ne permet pas le rendu HDR. Le jeu utilise le rendu direct.','HDR rendering is unavailable in this browser. The game uses direct rendering.'],

@@ -112,3 +112,27 @@ test('rejected module workers use the same local bake and metallic details leave
  assert.deepEqual(pack.data,bakeMicrostructure('machined',256).normal);
  assert.equal(m.metalness,.8);a.dispose(scene);
 });
+
+test('shared, off-screen and holstered materials release stale renderer programs on a tier change',async()=>{
+ const bound=new WeakMap(),manager=createMaterialLayers(T,{...graphics,properties:bound},{makeWorker:null});
+ const first=world(),front=world(),other=world(),released=[];
+ const models=[first,front].map((s,i)=>{
+  const m=new T.MeshStandardMaterial(),o=wire(s,m,'weapon');
+  const native=m.onBeforeCompile;
+  m.addEventListener('dispose',()=>{released.push(i);bound.delete(m);});
+  return {o,m,native};
+ });
+ for(const {m} of models)bound.set(m,{programs:new Map()});
+ const foreground={scene:front};
+ manager.prepare(first,{level:1,foreground});await manager.settle();
+ assert.deepEqual(released,[0,1]);released.length=0;
+ for(const {m,o} of models){assert.ok(m.userData.surfaceProfile);bound.set(m,{programs:new Map()});o.visible=false;}
+ manager.prepare(other,{level:1,force:true});assert.equal(released.length,0);
+ manager.prepare(other,{level:0});
+ assert.deepEqual(released,[0,1]);
+ for(const {m,native,o} of models){assert.equal(m.onBeforeCompile,native);assert.equal(m.userData.surfaceProfile,undefined);o.visible=true;}
+ manager.prepare(first,{level:1,foreground});await manager.settle();
+ for(const {m} of models)assert.ok(shader(m).uniforms.uSPEENormalHeightSpec.value.image.data.byteLength>4);
+ manager.dispose();
+ for(const {m,native} of models)assert.equal(m.onBeforeCompile,native);
+});

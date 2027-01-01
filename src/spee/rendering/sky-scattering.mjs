@@ -17,7 +17,8 @@ varying vec2 vScreen;
 uniform sampler3D uCells;
 uniform mat3 uView,uBody;
 uniform vec3 uRay,uSky,uCloudTint,uShift,uDrift,uPath;
-uniform vec4 uSun,uBand,uDeck,uWeather,uProfile;
+uniform vec4 uSun,uBand,uDeck,uWeather,uProfile,uLocal,uMist;
+uniform vec2 uSpin;
 uniform vec4 uCover[4];
 uniform int uCoverCount;
 uniform vec4 uShadow,uCaster;
@@ -108,10 +109,20 @@ vec3 scatter(vec2 path,out vec3 transmit){
  return light*uFlux;
 }
 
+vec3 transported(vec3 n){
+ return vec3(uSpin.y*n.x-uSpin.x*n.z,n.y,uSpin.x*n.x+uSpin.y*n.z);
+}
 float climate(vec3 n){
- float x=n.x,y=n.y,z=n.z;
- float air=.19*sin(13.*x-6.*y+8.*z+uWeather.y*4.)+.116*cos(17.*y-3.*z+uWeather.y*2.);
- return sat(uWeather.x+uWeather.w*air);
+ if(uWeather.w<.5)return uWeather.x;
+ vec3 m=transported(n);
+ float x=m.x,y=m.y,z=m.z,w=uWeather.y;
+ float curl=sin(9.*x+12.*y-5.*z+w);
+ float air=.145*sin(13.*x-6.*y+8.*z+4.*w)+.096*cos(17.*y-3.*z+2.*w)
+  +.124*sin(31.*x+47.*y-38.*z+curl*2.35+3.*w);
+ // Only the nearby column ever sees the observer's terrain correction.
+ float km=length(n-uBody[1])*uRadius;
+ float local=uLocal.z*(1.-smoothstep(8.,84.,km));
+ return mix(sat(uWeather.x+air),uLocal.x,local);
 }
 // The cloud bank, rolls and wisps use different orientations and a shared
 // distortion field. Never repeat an unwarped short-period tile across the disc.
@@ -121,7 +132,7 @@ vec3 cyclone(vec3 p){
 float formation(vec3 p,float detail,float footprint){
  vec3 n=normalize(p);
  float spread=clamp(uBand.x*.119,.18,12.);
- vec3 km=p/spread;
+ vec3 km=transported(p)/spread;
  float pixel=footprint/spread;
  vec3 q=cyclone(km);
  vec2 arc=filtered(q*.00031+uShift,pixel*.00031);
@@ -141,19 +152,24 @@ float formation(vec3 p,float detail,float footprint){
   shape+=detail*(.21*(cells.r-.52)+.19*(cells.g-.50));
   if(uTier==2&&pixel<.45)shape+=detail*.13*(filtered(km*.256+uDrift*8.+uShift,pixel*.256).g-.5);
  }
- return shape+(climate(n)-.57)*.37-.521;
+ float cover=climate(n)-.57;
+ return shape+.079*(region.x+rolls.y-1.)+cover*(cover>0.?.308:.37)-.525;
 }
 float columnCloud(float s,float detail){
  float h=(altitude(s)-uDeck.x)/(uDeck.y-uDeck.x);
  float profile=smoothstep(0.,.16,h)*(1.-smoothstep(.48,1.,h));
  float present=formation(uBody*world(s),detail,s*uPixel);
- return profile*smoothstep(-.046,.125,present-.043*h);
+ return profile*smoothstep(-.046,.176,present-.043*h);
 }
 vec4 clouds(vec2 path,out float front){
  front=1.e16;
  if(path.y<=path.x||uWeather.x<=0.)return vec4(0.);
  float size=uDeck.y-uDeck.x;
  float span=path.y-path.x;
+ // Inside the deck a ray tangent to its base can suddenly extend dozens of
+ // kilometres. Integrate the nearby bank first at every quality level.
+ float within=1.-smoothstep(.0,4.*size,uHeight-uDeck.y);
+ span=mix(span,min(span,7.8*size),within);
  float detail=1.-smoothstep(.19,1.9,path.x*uPixel*8.4/uBand.x);
  // A narrow deck viewed from orbit has no resolvable fine cells. Keep full sampling near the tangent.
  bool thinDeck=path.x*uPixel>size*1.6&&span<9.*size;
@@ -167,7 +183,7 @@ vec4 clouds(vec2 path,out float front){
   float weight=columnCloud(d,detail);
   if(weight<.003)continue;
   if(front>1.e15)front=d;
-  float hit=1.-exp(-weight*min(2.78,stepSize/size*(uTier==0?2.45:3.26)));
+  float hit=1.-exp(-weight*min(2.78,stepSize/size*(uTier==0?2.34:3.17)));
   float h=altitude(d);
   vec3 p=world(d),n=normalize(p);
   float day=daylight(n,h),elevation=dot(n,sun),face=sat(dot(ray,sun));
@@ -187,6 +203,7 @@ vec4 clouds(vec2 path,out float front){
   colour+=slice*albedo*uFlux;
   density+=slice;
  }
+ colour*=1.-uLocal.z*(.33*uLocal.y+.21*uLocal.w)*(1.-smoothstep(12.,97.,path.x));
  return vec4(colour,density)*uWeather.z;
 }
 
@@ -284,7 +301,7 @@ void main(){
  stopAt=terrain?hit.x:1.e16;
  grazing=terrain?sat((hit.y-hit.x)*.5/(uRadius+uFloor)):0.;
  // Near the ground the terrain already applies the entire surface haze term.
- if(terrain&&uHeight<min(uDeck.x,.09*uBand.x)&&grazing>.016&&uHeat<=.0001)discard;
+ if(terrain&&uHeight<min(uDeck.x,.09*uBand.x)&&grazing>.096&&uHeat<=.0001)discard;
  float bound=3.12*uBand.w;
  vec2 limit=interval(bound);
  if((limit.y<=0.||stopAt<limit.x)&&uHeat<=.0001)discard;
@@ -373,14 +390,19 @@ void main(){
  }
  vec4 heat=arc();
  if(heat.a>.001){light+=heat.rgb;alpha=max(alpha,heat.a);nearAt=min(.04,nearAt);}
- // A sub-pixel drop in the last terrain triangle must not leave a black seam.
- if(terrain&&uHeight<uBand.x&&grazing<.046&&alpha<.38){
-  float seam=(1.-smoothstep(.006,.046,grazing))*(1.-smoothstep(.11,.38,alpha));
-  vec3 rim=mix(uSky,vec3(.69,.76,.82),.46)*mix(.006,.58,smoothstep(-.13,.17,sun.y)*uExposure);
-  light+=rim*seam*(1.-alpha);
-  alpha+=seam*(1.-alpha);
+ // The final terrain samples and the first sky samples share one asymptotic
+ // colour. Composite the whole column, avoiding a second additive haze layer.
+ float veil=0.;
+ if(uHeight<1.6*uBand.x){
+  float range=terrain?grazing:max(0.,ray.y+solarLift(max(0.,uHeight-uFloor)));
+  float localAir=1.-smoothstep(.31,1.6,uHeight/uBand.x);
+  veil=1.-smoothstep(.014,terrain?.096:.168,range);
+  if(!terrain)veil=max(veil,.79*(1.-exp(-uMist.w*.67/max(.23,ray.y))));
+  veil*=localAir*smoothstep(.0001,.004,uMist.w);
+  if(terrain)veil*=smoothstep(.15,1.88,stopAt*uMist.w);
+  if(veil>.001)nearAt=min(nearAt,max(1.04,.87/max(.001,uMist.w)));
  }
- if(largest(light)<.000003&&alpha<.0004)discard;
+ if(largest(light)<.000003&&alpha<.0004&&veil<.0001)discard;
  float zView=min(uClip.y,max(uClip.x,nearAt*1000.*-look.z));
  #ifdef USE_LOGDEPTHBUF
   gl_FragDepth=log2(1.+zView)/log2(1.+uClip.y);
@@ -393,10 +415,19 @@ void main(){
  #ifdef TONE_MAPPING
   // Direct-to-canvas rendering blends in display space. Keep the low-energy
   // air integrated during the transfer function, especially over dark seas.
-  if(terrain)restore=mix(1.,restore,smoothstep(.025,.68,deck.a));
+  if(terrain)restore=mix(restore,1.,smoothstep(.45,2.,uHeight/uBand.x));
  #endif
  gl_FragColor=vec4(max(vec3(0.),light/restore),sat(alpha));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  gl_FragColor.rgb*=restore;
+ // Evaluate the terminal colour through the same transfer function as the
+ // terrain. Tone mapping a partly transparent RGB would brighten the seam.
+ if(veil>.0001){
+  vec3 horizon=uMist.rgb;
+  #ifdef TONE_MAPPING
+   horizon=toneMapping(horizon);
+  #endif
+  gl_FragColor=mix(gl_FragColor,linearToOutputTexel(vec4(horizon,1.)),veil);
+ }
 }`;

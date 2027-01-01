@@ -57,6 +57,10 @@ function texture(T,data,size,label,anisotropy){
 export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
  const max=renderer?.capabilities?.maxTextures??16;
  const aniso=Math.max(1,Math.min(4,renderer?.capabilities?.getMaxAnisotropy?.()??1));
+ // A branch change must invalidate the uniforms of a material even when
+ // it was hidden, in the holster or in a different scene at switch time.
+ // Do not keep retired figures alive merely to restore their hooks later.
+ const tracked=new Set(),weak=typeof WeakRef==='function';
  const textures=new Map(),channels={value:new T.Vector4(1,1,1,1)},relief={value:1};
  let worker=null,dead=false,running=false,offline=!makeWorker,serial=0,stamp=-1,revision=null,lastLevel=-1,initial=0;
  let readyCount=0,misses=0,compiled=0,bytes=0,workerJobs=0,mainJobs=0,summary={};
@@ -107,6 +111,11 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   queue.push({profile,size});dispatch();return slot;
  }
  function clear(){
+  for(const entry of tracked){
+   const m=weak?entry.deref():entry;
+   if(m?.[SLOT]?.manager===textures)restore(m);
+  }
+  tracked.clear();
   serial++;clearTimeout(timer);running=false;queue=[];worker?.terminate();worker=null;
   for(const s of textures.values()){
    const {n,o,live}=s.unit;
@@ -116,11 +125,19 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   }
   textures.clear();neutral?.dispose();neutral=null;readyCount=bytes=0;
  }
+ function retireProgram(m){
+  // Three r180 caches multiple program keys but a single uniform table
+  // per material. Reusing an old key after replacing onBeforeCompile
+  // would bind stale (or absent) samplers. Release the GL binding only.
+  if(renderer?.properties?.has?.(m)&&renderer.properties.get(m).programs)m.dispose();
+ }
  function restore(m){
   const before=m[SLOT];if(!before)return;
   if(m.onBeforeCompile===before.patch)m.onBeforeCompile=before.compile;
   if(m.customProgramCacheKey===before.key)m.customProgramCacheKey=before.original;
-  delete m[SLOT];delete m.userData.surfaceProfile;m.needsUpdate=true;
+  tracked.delete(before.entry);
+  delete m[SLOT];delete m.userData.surfaceProfile;
+  retireProgram(m);m.needsUpdate=true;
  }
  function decorate(m,o,level){
   const previous=m[SLOT];
@@ -146,7 +163,10 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
    else if(shader.fragmentShader.includes('uSPEENormalHeightSpec'))Object.assign(shader.uniforms,args);
    else misses++;
   }
-  m[SLOT]={manager:textures,epoch:serial,profile,patch,compile,key,original};
+  retireProgram(m);
+  const entry=weak?new WeakRef(m):m;
+  tracked.add(entry);
+  m[SLOT]={manager:textures,epoch:serial,profile,patch,compile,key,original,entry};
   m.userData.surfaceProfile=profile;m.onBeforeCompile=patch;m.customProgramCacheKey=key;m.needsUpdate=true;
   return profile;
  }
@@ -155,6 +175,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   const l=max<14?0:Math.min(2,Math.max(0,level|0)),changed=lastLevel!==l;
   if(changed){clear();lastLevel=l;}
   if(!force&&!changed&&token===revision&&time>=stamp&&time-stamp<.36)return;
+  if(token!==revision&&weak)for(const entry of tracked)if(!entry.deref())tracked.delete(entry);
   revision=token;stamp=time;
   const mats=new Set(),counts={};let meshes=0,custom=0;
   const visit=o=>{

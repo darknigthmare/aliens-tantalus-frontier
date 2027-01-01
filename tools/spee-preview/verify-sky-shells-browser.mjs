@@ -136,7 +136,7 @@ try{
    checks[key]=result;console.log(key,result.sky.layer,result.calls,result.probes[2].slice(0,3));
    assert.equal(result.sky.visible,id!=='moon'&&key!=='off');
    assert.ok(result.calls>=1);
-   if(!live)assert.equal(result.calls,result.sky.visible?2:1);
+   if(!live)assert.equal(result.calls,1+(result.sky.visible?1:0)+(result.sky.drops>0?1:0));
    if(live)assert.equal(result.tiles.failures,0);
   }
   if(checks.rim&&checks.moon)assert.notDeepEqual(checks.rim.probes,checks.moon.probes);

@@ -53,6 +53,7 @@ const declarations=`
  #endif
  uniform sampler2D planetDay,planetNight,planetLand,planetGrain;
  uniform vec3 nearOrigin,farOrigin,surfaceSun,airTint;
+ uniform vec2 deposits;
  uniform mat3 surfaceBasis;
  uniform float airDensity,surfaceTime;
  uniform bool withDay,withNight,isStar,isGas,isJupiter,isIce,hasImpact;
@@ -88,6 +89,7 @@ const surface=`
  float rangeM=length(vViewPosition);
  float water=smoothstep(.22,.77,vSurfaceChannels.x);
  float lamp=vSurfaceChannels.y;
+ float film=0.;
  float noon=dot(surfaceBasis*radial,surfaceSun);
  float footprint=length(fwidth(radial));
  if(withDay){
@@ -136,12 +138,35 @@ const surface=`
  if(!isGas&&!isStar&&rangeM<180000.){
    vec3 local=vSurfaceDelta+nearOrigin;
    vec3 phase=vec3(.29,-.064,.19)*surfaceTime*water;
-   vec4 coarse=terrainLayer((vSurfaceDelta+farOrigin)/2048.,weights);
-   vec4 medium=terrainLayer((local+phase)/64.,weights);
-   vec4 fine=surfaceQuality>0?terrainLayer((local-phase*.45)/4.,weights):medium*.43;
+   // Domain bends have periods dividing the floating-origin wraps (262144
+   // and 1024 m). They stay attached during flight, across tiles and wraps.
+   // Fade a layer before the projected grain collapses to a screen grid.
+   vec3 worldOrigin=vSurfaceDelta+farOrigin;
+   vec3 broadBand=worldOrigin*(6.28318530718/8192.);
+   vec3 curve=.093*sin(broadBand.yzx+broadBand.zxy)+.052*cos(broadBand-broadBand.yzx*2.);
+   vec3 strata=mix(weights,vec3(1./3.),.4);
+   vec4 coarse=terrainLayer(worldOrigin/2048.+curve,strata);
+   float span=length(fwidth(vSurfaceDelta));
+   float mediumWeight=1.-smoothstep(2.4,8.,span);
+   float fineWeight=1.-smoothstep(.15,.55,span);
+   vec3 grainBand=local*(6.28318530718/256.);
+   vec3 bend=.116*sin(grainBand.yzx+grainBand.zxy)+.044*cos(grainBand-grainBand.yzx*2.);
+   vec4 medium=terrainLayer((local+phase)/64.+bend,strata)*mediumWeight;
+   vec4 fine=surfaceQuality>0?terrainLayer((local-phase*.45)/4.+bend*5.,weights)*fineWeight:medium*.43;
    float detail=(coarse.w*.67+medium.w*.66+fine.w*.58)*(1.-smoothstep(60000.,180000.,rangeM));
    diffuseColor.rgb*=max(.25,1.+detail*mix(1.,.32,water));
    relief+=coarse.xyz*.08+medium.xyz*mix(.24,.51,water)+fine.xyz*mix(.48,.16,water);
+   // Surface moisture is local to the sampled weather cell. The same
+   // filtered grain keeps hollows wet longer without moving the coastline.
+   if(rangeM<12400.&&deposits.x+deposits.y>.001){
+    float retained=(1.-water)*(1.-smoothstep(1800.,12400.,rangeM))*
+     (1.-.67*smoothstep(-.24,.32,detail));
+    film=deposits.x*retained;
+    float frost=deposits.y*retained;
+    diffuseColor.rgb*=1.-.34*film;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.78,.85)*(.9+.28*detail),frost*.84);
+    relief*=1.-.32*film-.19*frost;
+   }
  }
 `;
 const lighting=`
@@ -174,7 +199,7 @@ export function createSurfaceMaterial(T,body){
  const ring=RING_PROFILES[body.id];
  if(ring)material.defines.PLANET_RINGS=1;
  const uniforms={
-  surfaceEye:{value:new T.Vector3()},inverseRadius:{value:1/body.radiusM},
+  deposits:{value:new T.Vector2()},surfaceEye:{value:new T.Vector3()},inverseRadius:{value:1/body.radiusM},
   surfaceCaster:{value:new T.Vector4()},solarOccultation:{value:new T.Vector4()},
   nearOrigin:{value:new T.Vector3()},farOrigin:{value:new T.Vector3()},surfaceBasis:{value:new T.Matrix3()},
   surfaceSun:{value:new T.Vector3()},surfaceTime:{value:0},airTint:{value:new T.Vector3()},airDensity:{value:0},
@@ -191,12 +216,15 @@ export function createSurfaceMaterial(T,body){
     vSurfaceChannels=surfaceChannels;`);
   shader.fragmentShader=varying+declarations+shader.fragmentShader
    .replace('#include <color_fragment>','#include <color_fragment>\n'+surface)
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.21,water);')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(mix(roughnessFactor,.29,film),.21,water);')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal-mat3(viewMatrix)*surfaceBasis*relief*mix(.18,1.,smoothstep(-.08,.22,noon)));')
    .replace('#include <opaque_fragment>',lighting+'\n#include <opaque_fragment>');
  };
  function update(f,eye,basis){
   const u=uniforms,air=f.terrainLighting;
+  const c=f.atmosphere===false||f.weather?.enabled===false?null:f.air?.conditions;
+  const frost=c?.frost??0;
+  u.deposits.value.set(Math.max(0,(c?.wetness??0)-frost),frost);
   u.surfaceEye.value.fromArray(eye).multiplyScalar(1/body.radiusM);
   u.surfaceBasis.value.set(...basis.west,...basis.up,...basis.north);
   u.nearOrigin.value.set(eye[0]%1024,eye[1]%1024,eye[2]%1024);

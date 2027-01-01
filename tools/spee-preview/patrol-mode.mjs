@@ -9,7 +9,7 @@ import {createCareer} from '../../src/spee/game/career.mjs';
 import {UD4L,P5000} from '../../src/spee/core/motor-pool.mjs';
 import {toC,fromC,clamp} from '../../src/spee/game/patrol-chart.mjs';
 export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,
- audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch}){
+ audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch,enterOrbit}){
  let sound=null,panel=null,state=null,mark=null,autosave=0,cameraYaw=0,cameraPitch=0,mode='';
  const l=(fr,en)=>opt.lang==='en'?en:fr;
  const flight=()=>G.patrol;
@@ -61,7 +61,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   document.body.classList.add('in-patrol');
   G.view=createPatrolView(T,scene,camera,sim,{renderer,quality:qualities[opt.quality],lang:()=>opt.lang,profile:G.career.profile,wardrobe:G.career.dress});
   audio.ambience(null);sound=createPatrolSound(audio,sim);
-  panel=patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost:(x,y)=>G.view?.pickPost?.(x,y),pickDrive:(x,y)=>G.view?.pickDrive?.(x,y),pickFlight:(x,y)=>G.view?.pickFlight?.(x,y),title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
+  panel=patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send,finish,pickPost:(x,y)=>G.view?.pickPost?.(x,y),pickDrive:(x,y)=>G.view?.pickDrive?.(x,y),pickFlight:(x,y)=>G.view?.pickFlight?.(x,y),title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
    storage:!!G.slot,touchDevice,touchKey:(code,on)=>{if(on){pressed.add(code);touch.held.add(code);}else touch.held.delete(code);}});
   hide();G.view.update(.01,viewOpts());sound.update(camera);
  }
@@ -106,6 +106,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   i.takeOver=Math.abs(i.forward)+Math.abs(i.side)+Math.abs(i.vertical)>.15;
   if(hit('Tab')||H(8)){panel.menu();return;}
   if(panel.flightInput?.(i,{hit,H})||panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
+  if(hit('KeyN')&&sim.chart.nested&&aboard&&sim.pilot()&&sim.atHome()){enterOrbit?.();return;}
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!aboard){panel.perform(panel.primary(),i);return;}
   if(hit('KeyB')||H(11)&&!i.smartgunBrace)send('camera');
   if(sim.loader&&aboard){

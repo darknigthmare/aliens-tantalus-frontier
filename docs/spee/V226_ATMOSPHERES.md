@@ -2,13 +2,13 @@
 
 ## Du vol au sol
 
-`src/spee/game/air-layers.mjs` produit le même état SI pour les instruments, le modèle de vol et les effets. `airState(frame)` lit l'altitude au-dessus du rayon nominal. La hauteur du terrain sert au masquage dans le rendu. Le calcul retourne pression en Pa, densité en kg/m³, température, vent et célérité en m/s, Mach, pression dynamique, couche, couverture, visibilité et deux facteurs bornés d'échauffement et de turbulence. Il ne pilote ni la caméra ni les commandes.
+`src/spee/game/air-layers.mjs` produit le même état SI pour les instruments, le modèle de vol et les effets. `airState(frame)` lit l'altitude au-dessus du rayon nominal. La hauteur du terrain sert au masquage dans le rendu et à la [météo planétaire](V226_METEO_PLANETAIRE.md). Le calcul retourne pression en Pa, densité en kg/m³, température, vent et célérité en m/s, Mach, pression dynamique, couche, couverture, visibilité et deux facteurs bornés d'échauffement et de turbulence. Il ne pilote ni la caméra ni les commandes.
 
 Sur Terre, la pression descend par intégration des gradients de température en altitude géopotentielle. À partir de 86 km, une table interpole le logarithme de la pression, la masse molaire et la température. Les transitions de couche de jeu sont continues en pression.
 
 | Couche | Altitudes terrestres | Lecture en vol |
 |---|---|---|
-| Troposphère | 0 à 12 km | Brume du relief, bancs traversables de 1,18 à 4,4 km, cirrus de 7,8 à 11,4 km |
+| Troposphère | 0 à 12 km | Brume du relief, bancs traversables autour du profil 1,18 à 4,4 km, cirrus de 7,8 à 11,4 km |
 | Stratosphère | 12 à 50 km | Diffusion bleue et absorption de l'ozone centrées autour de 26 km |
 | Mésosphère | 50 à 85 km | Voile glacé du crépuscule autour de 83 km |
 | Thermosphère | 85 à 600 km | Lueurs nocturnes à 96 et 250 km, rideaux auroraux de 100 à 265 km |
@@ -30,7 +30,7 @@ Le shader `sky-scattering.mjs` calcule les intersections du rayon avec les envel
 | Moyenne | 5 | 4 | 4 | Cirrus et glace haute |
 | Haute | 9 | jusqu'à 9 | 8 | Ombres internes, variations fines et filtrage des bancs en orbite |
 
-Une seule primitive plein écran et un appel de dessin en présence d'air. `sky-noise.mjs` génère localement un volume RG8 de 48³ voxels, soit 221 184 octets avant niveaux de filtrage. Ce volume partagé est alloué à la première atmosphère visible. Le seuil `atmosphere:false` coupe le dessin tout en gardant la colonne de vol. La destruction libère le tampon, les programmes et la texture.
+La colonne d'air utilise une primitive plein écran et un appel de dessin. Les précipitations locales ajoutent jusqu'à un appel. `sky-noise.mjs` génère localement un volume RG8 de 48³ voxels, soit 221 184 octets avant niveaux de filtrage. Ce volume partagé est alloué à la première atmosphère visible. Le seuil `atmosphere:false` coupe le dessin tout en gardant la colonne de vol. La destruction libère le tampon, les programmes et la texture.
 
 ## Vérification
 
@@ -38,6 +38,8 @@ Une seule primitive plein écran et un appel de dessin en présence d'air. `sky-
 - Lancer Vite dans `tools/spee-preview`, puis `BASE_URL=http://127.0.0.1:5187/ TILES=1 node tools/spee-preview/verify-sky-shells-browser.mjs /tmp/sky-flight` depuis la racine. Le navigateur et Playwright peuvent être précisés avec `CHROMIUM` et `PLAYWRIGHT_MODULE`.
 - Les 26 vues Chromium à 1 000 × 562 avec cartes et tuiles couvrent la descente, les trois qualités, la rentrée avec et sans réduction, le jour, la nuit, les aurores et six corps. Aucune erreur WebGL. Après destruction, trois compteurs sont à zéro pour les enfants de scène, les géométries et les textures.
 - Enlever `TILES=1` et exécuter `BENCH=before` puis `BENCH=after` dans deux dossiers distincts pour isoler le coût de la couche sur une sphère de contrôle. Les JSON comparent la même route à 366, 26, 6 et 1,8 km. Une répétition d'échauffement précède les trois parcours mesurés.
+
+La référence ci-dessous précède l'ajout de la [météo locale](V226_METEO_PLANETAIRE.md), qui dispose de mesures distinctes dans le parcours réel.
 
 | Scène | Médiane | p95 | p99 | Appels |
 |---|---:|---:|---:|---:|

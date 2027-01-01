@@ -32,11 +32,20 @@ function kit(p,options){
    armorLimit:actor.armor,startHealth:actor.health,sightIntegrity:a.sightIntegrity,
    ...(a.equipment?{equipment:a.equipment}:{})}};
 }
+function rifleLoad({rounds,reserve,reloading}){return {rounds,reserve,reloading};}
+function crewManifest(s){
+ return s.crew.map(m=>{
+  const c=s.commandPost?.channels?.find(ch=>ch.id===m.id);
+  return c?{...m,rifle:rifleLoad(c)}:m;
+ });
+}
 function patchCrew(state,roster,spec){
  check(state.crew.length===roster.length);
  for(const member of state.crew){
   const found=roster.find(a=>a.id===member.id);
   check(found&&found.aboard&&found.mount);
+  const c=state.commandPost?.channels?.find(ch=>ch.id===member.id);
+  if(c&&found.rifle)Object.assign(c,rifleLoad(found.rifle));
   const {hp,down,mount}=found,{x,y,z,yaw}=state[mount.unit];
   Object.assign(member,{hp,down,mount:copy(mount),aboard:true,order:'hold',dest:null,moving:0,firing:0,x,y,z,yaw});
  }
@@ -55,11 +64,11 @@ function settlement(p,flight){
   if(r.lostAPC){
    s.apc.systems.hull=0;
    Object.assign(s.apc,{lost:true,hp:0,fuel:0,rounds:0,belts:0,kits:0});
-  }else Object.assign(s.apc,r.apc);
+  }else Object.assign(s.apc,r.apc,{lights:flight.s.apc?.lights??s.apc.lights});
   Object.assign(s.apc,manifestPosition(lift.state,s.main));
   tickEquipment(s.apc,0);
  }
- Object.assign(s.main,r.main,{on:false,lost:false,gearDown:true,gear:1,doorOpen:false,door:0,burn:0});
+ Object.assign(s.main,r.main,{lights:flight.s.main.lights,on:false,lost:false,gearDown:true,gear:1,doorOpen:false,door:0,burn:0});
  tickEquipment(s.main,0);s.cargoAuto=false;
  s.main.helm='assist';s.departed=true;s.checked=false;s.rate=1;
  patchCrew(s,r.crew,p.spec);
@@ -73,6 +82,8 @@ function settlement(p,flight){
  Object.assign(s.player,{health:r.health,armor:r.armor});
  const q=s.sortie??={landings:0,rescues:0,seconds:0,shots:0,hits:0,losses:0,distance:0,returned:[]};
  for(const k of ['landings','rescues','seconds','shots','hits'])q[k]+=r[k];
+ const counts=q.operations??={success:0,failed:0,withdrawn:0};
+ for(const k of ['success','failed','withdrawn'])counts[k]+=r.operations[k];
  q.losses+=Number(r.lostAPC);q.distance+=r.odometer;
  q.returned=[...new Set([...q.returned,...r.returnedToRack])];
  return {cp,r,hasAPC};
@@ -86,7 +97,7 @@ export function createDutyNavigation(raw,ports){
  function detail(p,extra){
   const cfg=options(),s=p.s;
   return {...extra,systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
-   localOnly:!trial,seed:cfg.seed,difficulty:cfg.difficulty,crew:s.crew,
+   localOnly:!trial,seed:cfg.seed,difficulty:cfg.difficulty,crew:crewManifest(s),
    crewSeats:s.evacuees.map(m=>m.mount).filter(Boolean)};
  }
  function depart(extra={}){

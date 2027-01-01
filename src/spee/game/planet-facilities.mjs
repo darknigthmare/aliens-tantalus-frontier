@@ -65,7 +65,7 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
  function gateIssue(q,moving=false){
   if(!q.control.powered)return 'power';
   if(!q.control.opened&&!moving)return null;
-  if(s.role==='marine'&&!doorFree(p,q)||s.survey.beacons.some(b=>!doorFree(b,q))||
+  if(s.role==='marine'&&!doorFree(p,q)||s.crew.some(m=>!m.aboard&&!doorFree(m,q))||s.survey.beacons.some(b=>!doorFree(b,q))||
    field.instrumentRig.items.some(a=>!doorFree(a.point,q))||field.arsenal.dropped.some(d=>!doorFree(d,q)))return 'threshold';
   return null;
  }
@@ -164,5 +164,6 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   if(!point(q,w.part,p)||w.part!==task(q).part||w.action!==task(q).action&&
     !(w.action==='siteBack'&&task(q).action==='siteChannel'))throw Error('Invalid facility task');
  }
- return {sites,read,contact,command,step,cancel,contain,get busy(){return !!r.work;}};
+ return {sites,read,contact,command,step,cancel,contain,get busy(){return !!r.work;},
+  get sheltered(){return s.role==='marine'&&sites.some(q=>within(p,q)&&p.y<q.y+3.52);}};
 }

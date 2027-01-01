@@ -46,6 +46,13 @@ export function createPlanetSurvey({s,land,chart,field,scatter,emit,atAccess}){
    yaw:Math.atan2(a.x-p.x,a.z-p.z),x:a.x,y:a.y,z:a.z
   }));
  }
+ function scout(m,range){
+  let count=0;
+  for(const {a} of scatter.visibleDeposits(m,chart,used,range)){
+   if(reveal(a)){count++;emit({key:'survey',action:'mapped',id:a.id,marine:m.id});}
+  }
+  return count;
+ }
  function access(){
   const q=atAccess();return q&&q.kind!=='moving'?q.kind:null;
  }
@@ -126,5 +133,5 @@ export function createPlanetSurvey({s,land,chart,field,scatter,emit,atAccess}){
   for(const q of r.samples)if(q.place==='apc')q.place='ship';
  }
  function lose(place){for(const q of r.samples)if(q.place===place)q.place='lost';}
- return {step,command,pups,reports,pack,closeBeacon,used,known,stowVehicle,lose,get revision(){return revision;}};
+ return {step,command,pups,reports,scout,pack,closeBeacon,used,known,stowVehicle,lose,get revision(){return revision;}};
 }

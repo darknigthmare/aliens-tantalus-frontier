@@ -60,3 +60,11 @@ node tools/spee-preview/verify-recovery-browser.mjs
 node tools/spee-preview/verify-nearby-air-browser.mjs
 TRIALS=3 SAMPLES=10 WARMUP=3 node tools/spee-preview/verify-frame-browser.mjs
 ```
+
+### Changements de qualité en cours de jeu
+
+Le test de matériaux répète maintenant deux fois Moyen → Élevé → Bas sur les mêmes objets. À la deuxième montée en qualité, la version initiale gardait des programmes graphiques avec des textures périmées. Sur la mire, la différence avec le niveau bas tombait alors à zéro. Sur un site enneigé, le M41A et le treuil pouvaient disparaître.
+
+À chaque modification d’un matériau, le moteur rend désormais au pilote ses programmes de rendu périmés et conserve les données sources du modèle. La désactivation restaure aussi les matériaux partagés hors champ. Après correction, à chacun des deux passages, 158 630 pixels de la mire changent en moyen et 158 626 en élevé. Le retour en bas donne un écart nul. Les 54 vues du parcours météo, sept contrôles d’affichage et huit changements de niveau sur site passent dans Chromium sans erreur WebGL.
+
+En vol, les cartes restent interactives au-dessus d’une image 3D arrêtée. Un redimensionnement, une restauration du contexte ou la sortie du menu rétablit le dessin. Les filaments du relais de transit occupent un seul appel instancié, de 112 à 640 éléments selon le niveau. En mode calme, le défilement s’arrête. Ces effets sont indépendants du catalogue d’étoiles et du calcul des distances.

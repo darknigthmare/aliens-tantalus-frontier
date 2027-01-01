@@ -9,7 +9,7 @@ import {createStellarAtlas} from '../src/spee/game/stellar-atlas.mjs';
 import {solarOrbit,makeCorridor,corridorAt,defaultAim,measureSurface,moveSurface} from '../src/spee/game/flight-corridor.mjs';
 import {arrivalOrbit,planFold,foldAt,coastAt,planCoast,formation,BERTH,STATION,carrierRelative,dockingAt,BERTH_TIME} from '../src/spee/game/carrier-route.mjs';
 import {airState} from '../src/spee/game/air-layers.mjs';
-import {createSurveyLog} from '../src/spee/game/survey-log.mjs';
+import {createSurveyLog,operationTotals} from '../src/spee/game/survey-log.mjs';
 import {createSpaceFlight} from '../src/spee/game/space-flight.mjs';
 
 const atlas=createStellarAtlas(),sol=atlas.get('sol'),earth=sol.home,moon=sol.body('moon');
@@ -251,6 +251,7 @@ test('flight · storage, deployment and area journal maintain a single vehicle a
  assert.equal(c.site.cargo.state.phase,'deployed');
  assert.equal(c.command('launch').reason,'returnApc');
  command(c,'leave');assert.equal(c.site.state.role,'marine');
+ assert.equal(c.command('lights').reason,'seat');
  const gun=c.site.field.arsenal,active=gun.active;
  const rounds=gun.state.loaded[active];
  c.step(.08,{fire:true,yaw:0,pitch:.16});c.step(.05,{fire:false});
@@ -300,4 +301,37 @@ test('flight · corrupt and mismatched states fail before acquiring a new surfac
  for(let i=0;i<270;i++)journal.visit({systemId:String(i),bodyId:'p1',stamp:t0},{lat:0,lon:0});
  const copy=createSurveyLog(clone(journal.checkpoint()));
  assert.deepEqual([copy.book.recent.length,copy.book.log.length,copy.book.seen.length],[8,64,256]);
+});
+
+test('flight · shuttle lamps and local site lamps survive repeated custody changes',()=>{
+ let c=pilot('moon');
+ const initial=c.s.main.lights;
+ command(c,'lights');assert.equal(c.observer().lights,!initial);
+ command(c,'approach');run(c);assert.equal(c.site.state.main.lights,!initial);
+ const before=c.site.state.apc.lights;
+ command(c,'lights');c=reload(c);
+ assert.equal(c.site.state.main.lights,initial);
+ assert.equal(c.site.state.apc.lights,before);
+ command(c,'return');run(c);c=reload(c);
+ assert.equal(c.observer().lights,initial);
+});
+test('flight · evicting the current system cannot create a route to the current body',()=>{
+ const c=pilot('moon');
+ for(let i=0;i<20;i++)atlas.get(randomAddress('search'+i));
+ assert.equal(c.quote('sol','moon').reason,'here');
+});
+
+test('flight · a post log stores its position, serial and result separately from campaign tasks',()=>{
+ const c=pilot(),op={id:'post-1',lat:.53,lon:-1.6,serial:1,task:'recover',elapsed:0,danger:1,fr:'Entrepôt',en:'Store'};
+ const done={...op,elapsed:16,action:'success'};
+ c.log.operation(c.s,{...op,action:'started'});c.log.operation(c.s,done);
+ const counters=operationTotals(undefined,[{action:'started'},done,{action:'withdrawn'}]);
+ assert.deepEqual(counters,{success:1,failed:0,withdrawn:1});
+ assert.deepEqual(operationTotals(counters,[{action:'failed'}]),{success:1,failed:1,withdrawn:1});
+ assert.throws(()=>operationTotals({success:-1}));
+ const b=reload(c),a=b.log.book.log[0];assert.equal(a.event,'postMission');
+ assert.equal(a.post.en,'Store');assert.equal(a.post.task,'recover');assert.equal(a.post.serial,1);
+ near(a.lat,op.lat);near(a.lon,op.lon);
+ assert.throws(()=>b.log.operation(b.s,{...done,task:'other'}));
+ a.post.serial=0;assert.throws(()=>reload(b));
 });

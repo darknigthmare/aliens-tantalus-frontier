@@ -58,7 +58,7 @@ try{
   }
   const baseline=paint(),initial=r.info.memory.textures;
   const rows=[],shots={native:png(baseline)};
-  for(const level of [1,2,0]){
+  for(const level of [1,2,0,1,2,0]){
    a.prepare(sc,{level,force:true});await a.settle();
    const full=paint(),stats=a.stats(),memory={...r.info.memory};
    shots['tier-'+level]=png(full);
@@ -71,14 +71,15 @@ try{
     a.setStrength(0);toggles.disabled=compare(baseline,paint());a.setStrength(1);
    }
    const repeat=compare(full,paint());
-   rows.push({level,stats,memory,all:compare(full,baseline),repeat,toggles});
+   rows.push({level,stats,memory,error:r.getContext().getError(),all:compare(full,baseline),repeat,toggles});
   }
   target.dispose();geometry.dispose();for(const o of sc.children)o.material?.dispose();
   return {rows,initial,shots};
  });
  for(const [k,v] of Object.entries(report.shots))await writeFile(resolve(output,k+'.png'),Buffer.from(v,'base64'));
  delete report.shots;Object.assign(results,report);
- for(const {level,stats,memory,all,repeat,toggles} of report.rows){
+ for(const {level,stats,memory,error,all,repeat,toggles} of report.rows){
+  assert.equal(error,0);
   console.log(level,stats.ready,stats.gpuMipBytes,JSON.stringify({all,repeat,toggles}));
   assert.equal(repeat.count,0);
   if(level>0){

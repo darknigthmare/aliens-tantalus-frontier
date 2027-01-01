@@ -132,7 +132,8 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
  }
  const hit=(v,q,zone,n)=>{if(strikeCraft(v,q,zone,n))signal('impact',{unit:'apc',zone});};
  const ctx={hit,apc:{traction:true},obstacle:(_v,q,r)=>obstruction(shipBoxes,q,r,2.4)||land.wet(q.x,q.z)||
-  s.survey.beacons.some(b=>planar(b,q)<r+.15)};
+  s.survey.beacons.some(b=>planar(b,q)<r+.15)||
+  s.crew.some(m=>!m.aboard&&Math.abs(q.y-m.y)<2&&planar(m,q)<r+.32)};
  function step(dt,i){
   if(!cargo)return;
   const prior=cargo.state.phase;

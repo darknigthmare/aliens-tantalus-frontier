@@ -2,7 +2,7 @@
 // the clock. All public coordinates use SI units or explicit light-years.
 import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
-import {createSurveyLog} from './survey-log.mjs';
+import {createSurveyLog,operationTotals} from './survey-log.mjs';
 import {mapWater} from './planet-maps.mjs';
 import {terrainHeight,terrainProfile} from './planet-terrain.mjs';
 import {airState} from './air-layers.mjs';
@@ -12,7 +12,7 @@ import {EPOCH_2183,bound,wrap,finiteVector,V,norm,dot,sub,add,localDirection,glo
  attitude,overBody,orbitTrace,objectsAt} from './orbital-mechanics.mjs';
 import {makeCorridor,corridorAt,corridorWarp,resumeClimb,returnDuration,defaultAim,measureSurface,moveSurface} from './flight-corridor.mjs';
 import {BERTH,STATION,BERTH_TIME,localCarrier,arrivalOrbit,formation,dockingAt,carrierRelative,
- planCoast,planFold,coastAt,foldAt,cruiseWarp} from './carrier-route.mjs';
+ planCoast,planFold,coastAt,foldAt,cruiseWarp,legReadings} from './carrier-route.mjs';
 import {flyStep,flyByWire,thermalLoad,surfaceHold,touchdownRisk} from './space-helm.mjs';
 
 export const WARP_STEPS=Object.freeze([0,1,5,20,100,500,5000]);
@@ -107,7 +107,7 @@ function startState(atlas,system,body,options,spec){
  const {r,v,axes}=formation(carrier,stamp,BERTH);
  const f=overBody(body,stamp,r,v),face=bearingOf(f.axes,axes.z);
  const main=createCraft(spec,{x:0,y:0,z:0},options.main);
- Object.assign(main,{doorOpen:false,gearDown:false,gear:0,on:true,airborne:true,moored:false});
+ Object.assign(main,{lights:options.main?.lights??spec.lights,doorOpen:false,gearDown:false,gear:0,on:true,airborne:true,moored:false});
  tickEquipment(main,0);
  return {version:SPATIAL_VERSION,seed:atlas.seed,systemId:system.id,bodyId:body.id,origin:{systemId:system.id,bodyId:body.id},
   stamp,time:0,carrier,r,v,mode:'berth',plan:null,yaw:face.yaw,pitch:face.pitch,roll:0,warp:0,rate:1,camera:0,
@@ -133,6 +133,7 @@ export function createSpaceFlight(options={},saved=null){
   check(Array.isArray(s.crew)&&s.crew.length<=4&&Array.isArray(s.crewSeats)&&Array.isArray(s.rackReturns));
   check(atlas.get(s.origin.systemId).has(s.origin.bodyId));
  }
+ s.operations=operationTotals(s.operations);
  if(options.localOnly)check(s.localOnly&&s.origin.systemId===options.systemId);
  let site=null,events=[],disposed=false;
  const place=()=>overBody(body,s.stamp,s.r,s.v);
@@ -163,6 +164,8 @@ export function createSpaceFlight(options={},saved=null){
    arsenal:s.kit.arsenal,medical:s.kit.medical,perks:s.kit.perks,profile:options.profile,
    wardrobe:options.wardrobe,difficulty:options.difficulty,avp:options.avp,seed:options.seed??2179});
   site=scene;
+  site.state.main.lights=s.main.lights;
+  if(site.state.apc&&typeof s.apc?.lights==='boolean')site.state.apc.lights=s.apc.lights;
   s.kit.arsenal=s.kit.medical=null;s.apc=null;s.cargo=null;
  }
  if(!source)arriving();
@@ -199,6 +202,7 @@ export function createSpaceFlight(options={},saved=null){
  function stow(result){
   const {field,arsenal,medical,apc,cargo,lostAPC}=result;
   if(result.crew)s.crew=result.crew;
+  s.operations=operationTotals(s.operations,result.operations);
   for(const id of field.returnedToRack??[])if(!s.rackReturns.includes(id))s.rackReturns.push(id);
   if(result.journal){
    log.depart(s,result.journal);
@@ -250,7 +254,7 @@ export function createSpaceFlight(options={},saved=null){
    if(!target||target.kind==='star')return fail('noSurface');
    const jump=next.id!==system.id;
    if(s.localOnly&&jump)return fail('local');
-   if(!jump&&target===body)return fail('here');
+   if(!jump&&target.id===body.id)return fail('here');
    const g=jump?planFold(system,body,next,target,s.carrier,s.stamp):
     planCoast(system,body,target,s.carrier,s.stamp);
    return {ok:true,plan:g,target,system:next};
@@ -332,6 +336,19 @@ export function createSpaceFlight(options={},saved=null){
    if(!fieldPatch(patchable,spec))return fail('service');
    Object.assign(s.main,unitCondition(spec,patchable));tickEquipment(s.main,0);return OK;
   }
+  if(name==='lights'){
+   const role=site?.state.role;
+   if(role==='marine')return fail('seat');
+   if(role==='apc'){
+    const car=site.state.apc;
+    if(!car||car.lost)return fail('damage');
+    car.lights=!car.lights;
+   }else{
+    s.main.lights=!s.main.lights;
+    if(site)site.state.main.lights=s.main.lights;
+   }
+   return OK;
+  }
   if(site)return site.command(name);
   if(name==='camera'){
    const next=value??(s.camera+1)%3;
@@ -343,7 +360,6 @@ export function createSpaceFlight(options={},saved=null){
    if(s.main.systems.gear<7)return fail('damage');
    s.main.gearDown=!s.main.gearDown;return OK;
   }
-  if(name==='lights'){s.main.lights=!s.main.lights;return OK;}
   if(name==='manual'||name==='assist')return switchMode(name);
   if(name==='undock')return dock(true);
   if(name==='approach')return approach();
@@ -479,6 +495,7 @@ export function createSpaceFlight(options={},saved=null){
    s.stamp+=dt;s.time+=dt;
    site.step(dt,input);s.thermal*=Math.exp(-dt/52);
    for(const e of site.drain()){
+    if(e.key==='postMission')log.operation(s,e);
     if(e.key==='landmark'&&e.action==='recorded'){
      log.record(s,'landmark',e,e.id);
     }
@@ -505,10 +522,11 @@ export function createSpaceFlight(options={},saved=null){
   const skipPrimary=traveling&&p.altitudeM>47*body.radiusM;
   const skyView=sky?objectsAt(system,body,s.stamp,p):null;
   const f={...p,...skyView,body,system,skipPrimary,role:p.role,roll:p.roll??0,stamp:s.stamp,time:s.time,
-   airborne:!site,moored,traveling,mode:s.mode,stellar:s.stellar};
+   airborne:!site,lights:!!s.main.lights,moored,traveling,mode:s.mode,stellar:s.stellar};
   // Keep the approach velocity and radius available to the flight deck
   // without projecting galactic distances into graphics coordinates.
   f.air=skipPrimary?airState({body:null}):airState(f);
+  if(traveling)f.leg=legReadings(system,body,s);
   if(!site&&!traveling){
    f.orbit=orbitTrace(body,s.r,s.v);
    f.carrier=carrierRelative(s.carrier,s.stamp,s.r,s.v);
@@ -530,6 +548,7 @@ export function createSpaceFlight(options={},saved=null){
    arsenal:p?.arsenal??kit.arsenal,medical:p?.medical??kit.medical,health:p?.health??kit.perks.startHealth??100,
    sightIntegrity:p?.sightIntegrity??kit.perks.sightIntegrity??100,equipment:p?.equipment??kit.perks.equipment,
    medkits:site?.field.player.medkits??kit.perks.medkits,armor:site?.field.player.armor??kit.perks.armorLimit,
+   operations:operationTotals(s.operations,site?.state.operations),
    specimens:log.book.sites.reduce((n,q)=>n+q.data.survey.samples.filter(a=>a.place==='ship').length,0)};
  }
  return {s,spec,atlas,log,get system(){return system;},get body(){return body;},get site(){return site;},

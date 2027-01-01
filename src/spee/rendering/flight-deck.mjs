@@ -5,7 +5,8 @@ import {buildCockpit} from './approach-view.mjs';
 import {buildVesta,clear} from './orbit-view.mjs';
 import {createGasPlumes} from './orbital-plumes.mjs';
 import {dropshipCockpitFrame} from './dropship-flight-view.mjs';
-import {localDirection,unit,V,sub,add,mul,cross,bound,wrap,attitude} from '../game/orbital-mechanics.mjs';
+import {transitCradle,createTransitDrive} from './transit-drive.mjs';
+import {add,mul,bound,wrap,attitude} from '../game/orbital-mechanics.mjs';
 import {BERTH} from '../game/carrier-route.mjs';
 
 const PI=Math.PI,deg=180/PI;
@@ -85,13 +86,6 @@ function makeExhaust(K,scene,ship){
  }
  return {update,volumeLevel:gas.volumeLevel,dispose:gas.dispose};
 }
-function axesForTransfer(f,plan){
- const world=plan.type==='fold'?unit(plan.line):unit(sub(plan.end,plan.start));
- const z=localDirection(f.axes,world);
- const x=unit(cross(Math.abs(z.y)>.985?V(0,0,1):V(0,1,0),z));
- return {x,y:cross(z,x),z};
-}
-
 export function createFlightDeck(T,sim,options={}){
  const K=makeYardSet(T),scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.022,18000);
  scene.name='near-flight';scene.add(camera);
@@ -103,6 +97,8 @@ export function createFlightDeck(T,sim,options={}){
  scene.add(ship.root,carrier);
  const cab=buildCockpit(T);cab.position.set(...dropshipCockpitFrame().eye);cab.rotation.y=PI;pilot.add(cab);
  const screens=deckInstruments(K,pilot);
+ const axesForTransfer=transitCradle(T),drive=createTransitDrive(T,carrier);
+ const cameraLocal=new T.Quaternion(),orientation=new T.Quaternion(),cameraAngles=new T.Euler(0,0,0,'YXZ');
  const temp=new T.Matrix4(),v=()=>new T.Vector3(),offset=v(),anchor=v(),direction=v(),target=v(),basis=[v(),v(),v()];
  const placeAxes=(g,axes)=>{
   temp.makeBasis(basis[0].copy(axes.x),basis[1].copy(axes.y),basis[2].copy(axes.z));
@@ -118,14 +114,20 @@ export function createFlightDeck(T,sim,options={}){
   const far=travel?0:f.carrier.rangeM;
   const beside=s.camera===2,aspect=f.camera.aspect;
   const matrix=temp.makeBasis(basis[0].copy(axes.x),basis[1].copy(axes.y),basis[2].copy(axes.z));
-  anchor.copy(travel?mul(globalOffset(axes,BERTH),-1):f.carrier.vector);
+  if(travel)anchor.set(0,0,0);else anchor.copy(f.carrier.vector);
   const tilt=travel?0:s.pitch,heading=travel?Math.atan2(axes.z.x,axes.z.z):s.yaw;
   const shake=(!f.calm&&f.air.turbulence||0)*.0075;
   let yaw=heading,pitch=tilt,roll=-s.roll*.64,angle=62;
   if(display){
    // Eye, carrier and launch point share a local metre-scale frame.
    const widening=Math.max(.94,1.42/Math.max(.4,aspect));
-   offset.set(beside?-137:136,beside?118:48,beside?185:-143).multiplyScalar(widening);
+   if(travel&&s.camera===1)offset.set(1,46,-215).multiplyScalar(widening);
+   else offset.set(beside?-137:136,beside?118:48,beside?185:-143).multiplyScalar(widening);
+   if(travel){
+    const view=attitude(mul(offset,-1));
+    cameraAngles.set(view.pitch-.058,PI+view.yaw,0,'YXZ');
+    cameraLocal.setFromRotationMatrix(matrix).multiply(orientation.setFromEuler(cameraAngles));
+   }
    offset.applyMatrix4(matrix).add(anchor);
    const p=1-(s.mode==='dock'?1-s.plan.elapsed/s.plan.durationS:s.mode==='undock'?s.plan.elapsed/s.plan.durationS:0);
    if(p<1)offset.lerp(target.set(8,10,-29).applyMatrix4(matrix),1-p);
@@ -147,9 +149,17 @@ export function createFlightDeck(T,sim,options={}){
    }else pitch-=.055;
    offset.y=Math.max(2.4-f.heightM,offset.y);
   }
-  const pitchLook=bound(pitch+lookPitch+shake*Math.sin(clock*31),-1.566,1.566);
-  const yawLook=wrap(yaw+lookYaw+shake*Math.sin(clock*22));
+  let pitchLook=bound(pitch+lookPitch+shake*Math.sin(clock*31),-1.566,1.566);
+  let yawLook=wrap(yaw+lookYaw+shake*Math.sin(clock*22));
   roll+=shake*Math.cos(clock*17);
+  if(travel){
+   // During a transfer 'up' follows the hull. The tangent at the nearest
+   // body can turn by half a revolution when the reference body changes.
+   cameraAngles.set(lookPitch,lookYaw,0,'YXZ');
+   cameraLocal.multiply(orientation.setFromEuler(cameraAngles));
+   cameraAngles.setFromQuaternion(cameraLocal,'YXZ');
+   pitchLook=cameraAngles.x;yawLook=wrap(cameraAngles.y-PI);roll=cameraAngles.z;
+  }
   f.eyeOffset=offset;f.viewYaw=yawLook;f.viewPitch=pitchLook;f.viewRoll=roll;
   f.viewFov=bound(angle/Math.max(.5,zoom),12,114);
   camera.position.set(0,0,0);camera.rotation.set(pitchLook,PI+yawLook,roll,'YXZ');
@@ -159,14 +169,16 @@ export function createFlightDeck(T,sim,options={}){
   carrier.visible=far<17400;
   if(carrier.visible){
    carrier.position.copy(anchor).sub(offset);placeAxes(carrier,axes);
-   carrier.userData.drum.rotation.z=(f.time*.12)%(2*PI);
+   carrier.userData.drum.rotation.z=(clock*.12)%(2*PI);
    for(const e of carrier.userData.eng)e.material.emissiveIntensity=travel?5.5:1.55;
   }
+  drive.update(f,s.plan);
   ship.root.visible=!cockpit;pilot.visible=cockpit;
   const current=ship.root.visible?ship.root:pilot;
   if(ship.root.visible)ship.update(s.main,dt,clock,{turntable:true,wing:display?.13:1});
   if(travel)placeAxes(current,axes);else current.rotation.set(-s.pitch,s.yaw,s.roll,'YXZ');
   current.position.copy(offset).negate();
+  if(travel)current.position.add(globalOffset(axes,BERTH));
   if(pilot.visible){f.spec=sim.spec;screens(s,f,clock);}
   scene.updateMatrixWorld(true);
   exhaust.update(camera,clock,s.main.burn,f.air,carrier,travel?.88:0);
@@ -176,20 +188,21 @@ export function createFlightDeck(T,sim,options={}){
   lamp.color.copy(key.color);
   const facing=bound(f.sunVisible??((dir.y+.08)*4),0,1);
   lamp.intensity=Math.min(5.1,key.intensity*facing);
-  ambient.intensity=.18+.49*facing;
+  ambient.intensity=.18+.49*facing+(f.traveling?.31:0);
+  fill.intensity=f.mode==='fold'?2.4:f.traveling?.88:.42;
   ambient.groundColor.set(f.body.id==='earth'?0x497eac:0x897262);
   lamp.position.copy(dir).multiplyScalar(260);
   if(scene.environment!==f.environment)scene.environment=f.environment??null;
   scene.environmentIntensity=.38;
  }
  function dispose(){
-  stopped=true;exhaust.dispose();clear(carrier);K.drop();
+  stopped=true;drive.dispose();exhaust.dispose();clear(carrier);K.drop();
   const materials=new Set();
   carrier.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)materials.add(o.material);});
   for(const m of materials)m.dispose();
   for(const l of [lamp,ambient,fill])l.dispose();
   scene.clear();
  }
- return {scene,camera,prepare,light,dispose,volumeLevel:exhaust.volumeLevel,ship,carrier,pilot};
+ return {scene,camera,prepare,light,dispose,volumeLevel:exhaust.volumeLevel,ship,carrier,pilot,drive};
 }
 function globalOffset(axes,p){return add(add(mul(axes.x,p.x),axes.y,p.y),axes.z,p.z);}

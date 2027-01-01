@@ -1,6 +1,8 @@
 // Compact, unformatted text for the flight panel, voice prompts and touch controls.
 import {MINERALS,SURVEY_RULES as rules} from '../../src/spee/game/planet-survey.mjs';
+import {crewNames,crewReasons,crewButtons,crewReport} from './planet-team-panel.mjs';
 const names={
+ ...crewNames,
  siteNext:['Lieu suivant','Next site'],sitePower:['Rétablir le courant','Restore power'],siteHatch:['Ouvrir le sas','Open hatch'],
  siteShut:['Fermer le sas','Close hatch'],siteChannel:['Orienter +45°','Turn +45°'],siteBack:['Orienter −45°','Turn −45°'],
  siteLog:['Consigner','Record'],siteReview:['Relire','Review'],ship:['Pilote','Pilot'],apc:['Conduite M577','M577 driver'],marine:['À pied','On foot'],gunner:['Tireur M577','M577 gunner'],
@@ -19,6 +21,7 @@ const names={
  ...MINERALS
 };
 const messages={
+ ...crewReasons,
  threshold:['Dégagez le passage du sas','Clear the doorway'],
  facility:['Structure au sol · utilisez la zone de poser','Structure below · use landing area'],
  power:['Réenclenchez le disjoncteur','Reset the breaker'],siteRange:['Approchez du panneau','Approach the panel'],
@@ -66,10 +69,14 @@ function label(site,id,fr){
 export function siteActions(site,fr=true){
  const s=site.state,walking=s.role==='marine',seated=s.role==='apc',gun=!!site.turret?.active;
  const n=site.nearby(),cargo=site.motors.liftState,a=[];
- const add=(id,reason)=>a.push({id,label:label(site,id,fr),enabled:!reason,...(reason?{reason}:null)});
+ const add=(id,why)=>{
+  const reason=why??site.team?.locked(id);
+  a.push({id,label:label(site,id,fr),enabled:!reason,...(reason?{reason}:null)});
+ };
  if(s.rescue)return a;
  if(site.stranded()){add('rescue');return a;}
- if(s.survey.work||site.facilities.busy){add('cancel');return a;}
+ if(s.survey.work||site.facilities.busy||site.team?.busy){add('cancel');return a;}
+ if(crewButtons(site,n,fr,a))return a;
  if(walking){
   if(n.action==='pickup')add('pickup');
   const place=n.facility;
@@ -107,7 +114,8 @@ export function siteActions(site,fr=true){
 export function siteReadout(site,fr=true){
  const s=site.state,n=site.nearby(),r=s.survey,gun=!!site.turret?.active,apc=s.role==='apc',walking=s.role==='marine';
  const l=id=>text(names,id,fr),cargo=site.motors.liftState,v=s.apc,probe=site.survey.pups();
- const role=l(gun?'gunner':s.role),status=[],lines=[];
+ const role=l(gun?'gunner':s.role),status=[],lines=[],quiet=[];
+ const crewTask=crewReport(n.team,lines,fr,direction,quiet);
  const place=n.facility;
  if(place&&!gun){
   const origin=place.shore?(fr?'Liaison côtière · ':'Shore link · '):'';
@@ -143,13 +151,14 @@ export function siteReadout(site,fr=true){
   else if(apc&&!gun&&Math.abs(a.z)<35)lines.push((fr?'Rampe ':'Ramp ')+(offset>0?'+':'')+offset+' cm · '+a.z.toFixed(1)+' m · '+Math.round(a.yaw*180/Math.PI)+'°');
   else if(!gun&&!apc)lines.push('M577 · '+l(cargo.phase));
  }
+ lines.push(...quiet);
  const reason=s.confirm?s.confirm.id==='rescue'?'confirmRescue':'confirmAbandon':s.rescue?null:
   site.stranded()?'rescue':s.warning??(s.role==='ship'&&site.canDepart().reason);
- const objective=s.rescue?l('rescue')+' '+Math.ceil(s.rescue.left)+' s':r.work?l(r.work.kind)+' '+r.work.time.toFixed(1)+' s':
-  place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':
+ const objective=s.rescue?l('rescue')+' '+Math.ceil(s.rescue.left)+' s':(r.work?l(r.work.kind)+' '+r.work.time.toFixed(1)+' s':
+  place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':crewTask?crewTask:
   place?.note?(fr?place.note.fr:place.note.en):
   place&&walking&&!place.recorded&&!site.survey.pack().length?l(place.objective)+' · '+direction(place):
   walking?(site.survey.pack().length?fr?'Déposez les tubes au sas':'Stow samples at a hatch':fr?'Analysez le terrain':'Survey the ground'):
-  apc?(fr?'Retour rampe · 8,5 à 14 m':'Return to ramp · 8.5 to 14 m'):fr?'Reconnaissance de surface':'Surface survey';
+  apc?(fr?'Retour rampe · 8,5 à 14 m':'Return to ramp · 8.5 to 14 m'):fr?'Reconnaissance de surface':'Surface survey');
  return {role,action:label(site,n.action,fr),status:status.join(' · '),objective,warning:siteReason(reason,fr),lines};
 }

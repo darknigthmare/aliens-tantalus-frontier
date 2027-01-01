@@ -1,4 +1,5 @@
-// A flight column in SI units. No rendering, random stream, wall clock or terrain sampler.
+// A flight column in SI units. No rendering, random stream or wall clock.
+import {noWeather,planetaryWeather,weatherSeconds} from './planet-weather.mjs';
 const R=8.314462618,AU=149597870700;
 const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(x,hi));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -116,15 +117,10 @@ function column(p,h,id){
  return [pressure,T*ratio*expansion,p.mass];
 }
 
-const space={layer:'vacuum',layerIndex:-1,density:0,pressurePa:0,temperatureK:0,windMps:0,
+const space={conditions:noWeather,layer:'vacuum',layerIndex:-1,density:0,pressurePa:0,temperatureK:0,windMps:0,
  mach:0,soundMps:0,heating:0,turbulence:0,dynamicPressurePa:0,cloud:0,weather:0,visibilityM:Infinity};
 export function skyWeather(frame,p=atmosphereProfile(frame.body)){
- if(!p||p.trace)return 0;
- const {lat=0,lon=0,time=0}=frame;
- const c=Math.cos(lat),x=Math.sin(lon)*c,y=Math.sin(lat),z=Math.cos(lon)*c;
- const drift=p.seed+time*p.wind/p.radiusM;
- const local=.19*Math.sin(13*x-6*y+8*z+drift*4)+.116*Math.cos(17*y-3*z+drift*2);
- return clamp(finite(frame.weather?.cover,p.cloud+local)+.24*finite(frame.weather?.storm));
+ return planetaryWeather(frame,p).cover;
 }
 export function airState(frame){
  const {body}=frame,p=atmosphereProfile(body);
@@ -133,16 +129,15 @@ export function airState(frame){
  const H=p.bounds,layerIndex=p.trace?4:h<H[0]?0:h<H[1]?1:h<H[2]?2:h<H[3]?3:4;
  const [pressurePa,temperatureK,mass]=column(p,h,body.id);
  const density=pressurePa*mass/(R*temperatureK),soundMps=Math.sqrt(p.gamma*R*temperatureK/mass);
- const weather=skyWeather(frame,p),d=p.deck,width=d[1]-d[0];
- const cloud=p.opacity*weather*ease(d[0],d[0]+width*.22,h)*(1-ease(d[1]-width*.37,d[1],h));
+ const conditions=planetaryWeather(frame,p);
+ const {cover:weather,windMps,cloud}=conditions;
  const load=Math.sqrt(density/.00052)*(s/7200)**3*ease(900,2800,s);
  const heating=p.trace?0:ease(H[1]*.32,H[1]*.62,h)*(1-ease(H[2]*1.01,H[2]*(105/85),h))*(1-Math.exp(-1.17*load));
- const windMps=p.trace?0:p.wind*(.22+.78*weather)*(.52+.48*ease(0,d[0],h))*(1-ease(H[1],H[2],h));
  const pressureScale=clamp(Math.sqrt(density/.85)),moving=ease(0,85,s+windMps);
- const wave=.5+.5*Math.sin(finite(frame.time)*1.75+p.seed+h*.00098);
- const turbulence=clamp(pressureScale*(moving*(.028+weather*.086+cloud*.53)+.14*ease(50,280,Math.abs(finite(frame.verticalMps))))*(.7+.3*wave)+heating*.7);
- const fog=p.trace?0:p.fog*Math.exp(-Math.max(0,h)/(p.scaleHeightM*.7))*(.52+weather*.22+cloud*4.32*ease(.62,.95,weather));
- return {layer:AIR_LAYERS[layerIndex],layerIndex,density,temperatureK,pressurePa,soundMps,
+ const wave=.5+.5*Math.sin(weatherSeconds(frame)*1.75+p.seed+h*.00098);
+ const turbulence=clamp(pressureScale*(moving*(.028+weather*.086+cloud*.53+conditions.storm*.14)+.14*ease(50,280,Math.abs(finite(frame.verticalMps))))*(.7+.3*wave)+heating*.7);
+ const fog=p.trace?0:p.fog*Math.exp(-Math.max(0,h)/(p.scaleHeightM*.7))*(.52+weather*.22+cloud*4.32*ease(.62,.95,weather))+conditions.extinction;
+ return {conditions,layer:AIR_LAYERS[layerIndex],layerIndex,density,temperatureK,pressurePa,soundMps,
   mach:s/soundMps,dynamicPressurePa:.5*density*s*s,heating,turbulence,windMps,cloud,weather,
   visibilityM:fog>1e-10?3.912/fog:Infinity};
 }
@@ -163,13 +158,15 @@ export function surfaceExposure(frame){
  return mix(clamp(frame.sunFlux??1),1,clamp(frame.surfaceShadow?.weight??0));
 }
 export function terrainLighting(frame){
- const a=airState(frame),p=atmosphereProfile(frame.body);
+ const a=frame.air?.conditions&&!frame.weather?frame.air:airState(frame),p=atmosphereProfile(frame.body);
  if(!p||p.trace)return {sunColor:shade([...white],frame),hazeColor:[0,0,0],density:0};
  const h=Math.max(0,finite(frame.altitudeM)),cos=clamp(frame.sun?.y??.6,-1,1);
  const daylight=ease(-.15,.22,cos),air=Math.exp(-h/p.scaleHeightM);
  const warm=(1-ease(.015,.42,cos))*air,red=p.dust??0;
  const exposure=Math.sqrt(surfaceExposure(frame));
- const hazeColor=p.haze.map((v,i)=>mix(v,[1,.358,.142][i],warm*.79)*(.009+.485*daylight*exposure));
+ const c=a.conditions,dust=c.phase==='dust'?c.precipitation:0;
+ const hazeColor=p.haze.map((v,i)=>mix(mix(v,[1,.358,.142][i],warm*.79),[.82,.38,.155][i],dust*.76)*
+  (.009+.485*daylight*exposure)*(1-.29*c.storm));
  const sunColor=white.map((v,i)=>mix(v,[1,.91-red*.324,.81-red*.47][i],air*.5)*mix(1,[1,.45,.185][i],warm));
  return {sunColor:shade(sunColor,frame),hazeColor:shade(hazeColor,frame),density:3.912/a.visibilityM};
 }
@@ -178,10 +175,15 @@ export function skyLighting(frame){
  if(!p||p.trace)return {sunColor:rgb(shade(white,frame)),sunPower:3.7*flux,skyColor:0x738399,groundColor:0x524a44,ambient:.031+.044*exposure};
  const h=Math.max(0,finite(frame.altitudeM)),cos=clamp(frame.sun?.y??.6,-1,1);
  const day=ease(-.11,.16,cos),distant=ease(p.bounds[0],p.bounds[2]*2,h);
- const {sunColor}=terrainLighting(frame),weather=skyWeather(frame,p);
- const cloud=p.opacity*weather*(1-ease(p.deck[0],p.deck[1],h));
- const strength=mix(day*(1-.46*cloud),1,distant);
- const ambient=(.024+(.49*day+.24*cloud*day)*Math.sqrt(exposure))*(1-.84*distant)+.034;
+ const {sunColor}=terrainLighting(frame);
+ const c=frame.air?.conditions&&!frame.weather?frame.air.conditions:planetaryWeather(frame,p);
+ const cloud=p.opacity*c.cover*(1-ease(c.baseM,c.topM,h));
+ const direct=clamp(1-.48*cloud-.27*c.precipitation-.23*c.fog,.08,1);
+ const strength=mix(day*direct,1,distant);
+ // In overcast conditions the direct beam is weaker but the whole sky
+ // contributes a softer fill. Keep shadow detail on the craft and nearby actors.
+ const ambient=(.024+(.78+.76*cloud-.06*c.precipitation)*day*Math.sqrt(exposure))*(1-.91*distant)+.034;
+ const sky=p.sky.map((v,i)=>mix(v,p.colour[i],.53*cloud));
  return {sunColor:rgb(sunColor),sunPower:3.85*flux*strength,
-  skyColor:rgb(shade(p.sky,frame)),groundColor:rgb(shade(p.colour.map((v,i)=>v*[.48,.41,.32][i]),frame)),ambient};
+  skyColor:rgb(shade(sky,frame)),groundColor:rgb(shade(p.colour.map((v,i)=>v*[.54,.48,.41][i]),frame)),ambient};
 }

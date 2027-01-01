@@ -1,3 +1,5 @@
+import {flightPermit} from '../../src/spee/game/duty-navigation.mjs';
+import {why as flightReason} from './navigation-labels.mjs';
 import {distance,planar,wrap} from '../../src/spee/game/patrol-chart.mjs';
 import {ORDERS,occupant} from '../../src/spee/game/patrol-crew.mjs';
 import {createFreightPanel,freightNames} from './patrol-freight-panel.mjs';
@@ -37,7 +39,7 @@ import {loaderCodes} from './loader-controls.mjs';
 import {createCommandPanel} from './apc-command-panel.mjs';
 import {createDriverPanel} from './apc-driver-panel.mjs';
 import {createGunnerPanel} from './apc-gunner.mjs';
-export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost,pickDrive,pickFlight,title,options,storage,touchDevice,touchKey}){
+export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send,finish,pickPost,pickDrive,pickFlight,title,options,storage,touchDevice,touchKey}){
  const {s,cargo,chart}=sim;
  const l=(fr,en)=>opt.lang==='en'?en:fr,t=k=>names[k]?names[k][+(opt.lang==='en')]:k,pad=b=>b?.[opt.lang]??b?.fr??'—';
  const root=h('div',{id:'patrol-ui'});ui.before(root);
@@ -117,6 +119,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
    }
   }
   else if(a.action==='finish')finish(false);
+  else if(a.action==='horizon')enterOrbit?.();
   else if(a.action==='menu')menu();
   else if(a.action==='seat'&&a.arg===2&&sim.model().shape==='apc'){
    if(s.camera!=='cockpit')s.camera='cockpit';send('seat',2);
@@ -130,7 +133,11 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
   const v=sim.body(),q=sim.model(),role=sim.role(),b=sim.available,aboard=s.seat,driver=sim.pilot(),target=sim.destination();
   const group=(title,kids)=>h('section',{},h('h3',{},title),h('div',{cls:'flight-actions'},kids.filter(Boolean)));
   const head=primary(),scan=act(l('Balayage','Scan')+' · M','scan');
+  const permission=enterOrbit&&chart.nested&&sim.atHome()?flightPermit(sim):null;
   const nav=group(l('Navigation','Navigation'),[
+   permission?btn([h('b',{},keyName('KeyN')+' · '+l('Vol planétaire','Planetary flight')),
+    h('small',{},permission.ok?(permission.hasAPC?l('M577 arrimé','M577 secured'):l('Soute vide','Empty bay')):flightReason(permission.reason,opt.lang!=='en'))],
+    enterOrbit,{'data-flight-real':'',cls:'item',disabled:!permission.ok}):null,
    ...chart.pads.filter(d=>!(sim.active()==='apc'&&d.id==='home')).map(d=>act(pad(d)+' · '+Math.round(distance(v,d))+' m','destination',d.id,{cls:d===target?'sel':''})),
    aboard?act(l('Rejoindre','Fly or drive to')+' · '+pad(target),'go',undefined,{cls:'main'}):null,
    aboard&&activeMain()&&chart.air&&!v.airborne?act(l('Contrôles','Preflight'),'check'):null,
@@ -208,6 +215,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
  function renderKeys(){
   const main=primary(),table=[main,hot(t(s.camera),'camera',null,'KeyB'),hot(l('Commandes','Controls'),'menu',null,'Tab')];
   if(sim.flightDeck?.available)table.splice(2,0,hot(l('Instruments','Displays'),'flightDeck','open','KeyI'));
+  if(enterOrbit&&chart.nested&&sim.atHome()&&sim.pilot())table.push(hot(l('Vol planétaire','Planetary flight'),'horizon',null,'KeyN'));
   const sig=JSON.stringify(table);if(sig===signature)return;signature=sig;
   keys.replaceChildren(...table.map(({label,action,code,arg},i)=>btn([code?h('kbd',{},code==='Tab'?'Tab':keyName(code)):null,h('span',{},label)],()=>perform(hot(label,action,arg)),{cls:i===0?'main':'','data-patrol-action':action})));
  }

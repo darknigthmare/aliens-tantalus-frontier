@@ -5,6 +5,7 @@ import {rigApcTurrets} from './apc-turret-rig.mjs';
 import {suspension} from './apc-dashboard.mjs';
 import {createDropshipCargoView} from './dropship-cargo-view.mjs';
 import {createGameView} from './game-view.mjs';
+import {createSurfaceTeamView} from './planet-team-view.mjs';
 import {createFacilityView} from './planet-facilities-view.mjs';
 import {createPlanetScatterView} from './planet-scatter-view.mjs';
 import {createEffectBatch,SHAPE as S} from './effect-batch.mjs';
@@ -113,6 +114,7 @@ function activeView(T,scene,site,frame,options){
  const quality=frame.quality===0?.34:frame.quality===1?.64:1;
  const lang=typeof options.lang==='function'?options.lang:()=>options.lang??'fr';
  const offices=createFacilityView(K,root,site,lang);
+ const marines=createSurfaceTeamView(K,root,site,contact,eye);
  let oldTime=s.time,foot=null;
  function update(f){
   const dt=Math.max(.0001,Math.min(.1,s.time-oldTime));oldTime=s.time;root.visible=true;
@@ -143,7 +145,7 @@ function activeView(T,scene,site,frame,options){
    eye.aspect=camera.aspect;eye.near=camera.near;eye.far=camera.far;
    foot.update(dt,{aim:s.aim,fov:64,third:false,time:s.time,calmOn:!!f.calm,shakeOn:!f.calm,goreOn:options.gore!==false});
   }
-  scatter.update(s.time,eye);offices?.update();effects.update(f.calm);
+  scatter.update(s.time,eye);offices?.update();marines?.update(dt);effects.update(f.calm);
   root.matrix.set(...site.land.relative(f));
   if(walking){
    // f.camera remains owned by the flight controller, including its FOV,
@@ -156,7 +158,7 @@ function activeView(T,scene,site,frame,options){
   root.updateMatrixWorld(true);
  }
  function dispose(){
-  stores?.dispose();offices?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
+  stores?.dispose();offices?.dispose();marines?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
  }
  return {site,root,update,dispose,get foot(){return foot;},main,apc};
 }

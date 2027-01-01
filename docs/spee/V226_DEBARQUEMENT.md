@@ -1,6 +1,6 @@
 # V226 · Débarquement et reconnaissance à pied ou en M577
 
-Cette brique couvre le volet local du pack 05 V59, en particulier PLN‑03, PLN‑05, PLN‑07 et PLN‑08, avec les armes, le détecteur et la sonde PUPS du V161. Le terrain et les projections sont décrits dans [V226_TERRAIN.md](V226_TERRAIN.md). La cabine de vol, la trajectoire interplanétaire, les récompenses et les quêtes sont gérées séparément.
+Cette brique couvre le volet local du pack 05 V59, en particulier PLN‑03, PLN‑05, PLN‑07 et PLN‑08, avec les armes, le détecteur et la sonde PUPS du V161. Le terrain et les projections sont décrits dans [V226_TERRAIN.md](V226_TERRAIN.md). Les [ordres de l’escouade](V226_EQUIPE_PLANETAIRE.md) et les [sites d’intérêt](V226_SITES.md) ont leur propre guide. La cabine de vol, la trajectoire interplanétaire, les récompenses et les quêtes sont gérées séparément.
 
 ## Parcours jouable
 

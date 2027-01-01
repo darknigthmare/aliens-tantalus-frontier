@@ -227,7 +227,8 @@ test('Le terminal de Borealis respecte les distances, le disjoncteur, le sas, le
  const t=landing();
  t.command('sitePower','foot');const first=t.site.nearby().facility;
  t.command('siteNext');assert.notEqual(first.id,t.site.nearby().facility.id);
- t.enter();t.command('siteLog','siteRange');
+ assert.equal(t.site.observer().sheltered,false);
+ t.enter();t.command('siteLog','siteRange');assert.equal(t.site.observer().sheltered,false);
  t.hike(0,-5.24);t.command('use','power');
  assert.equal(siteActions(t.site).find(q=>q.id==='siteHatch').enabled,false);
  t.step(1.7,{yaw:0,forward:1,sprint:true});
@@ -241,7 +242,7 @@ test('Le terminal de Borealis respecte les distances, le disjoncteur, le sas, le
  near(q.leaves[0].max[0],q.x-q.control.gate*1.23);near(q.leaves[1].min[0],q.x+q.control.gate*1.23);
  t.step(.8);near(q.control.gate,1);
  t.hike(0,-3.78);t.command('siteHatch','threshold');
- t.hike(0,.7);t.command('siteLog','tune');
+ t.hike(0,.7);t.command('siteLog','tune');assert.ok(t.site.observer().sheltered);
  assert.ok(siteActions(t.site).some(a=>a.id==='siteBack'&&a.enabled));
  const start=q.control.channel;t.command('siteBack');t.step(.38);t.resume();t.step(.36);
  q=t.place();assert.equal(q.control.channel,(start+7)%8);
@@ -253,6 +254,8 @@ test('Le terminal de Borealis respecte les distances, le disjoncteur, le sas, le
  assert.deepEqual(events.filter(e=>e.key==='landmark').map(e=>e.action),['recorded']);
  assert.ok(t.place().control.recorded);
  assert.match(siteReadout(t.site).action,/Relire/);assert.match(siteReadout(t.site,false).action,/Review/);
+ assert.equal(t.site.facilities.sheltered,true);
+ t.hike(0,-5.27);assert.equal(t.site.observer().sheltered,false);
  t.site.dispose();
 });
 test('Un travail peut être abandonné sans inscrire une mesure en cours',()=>{

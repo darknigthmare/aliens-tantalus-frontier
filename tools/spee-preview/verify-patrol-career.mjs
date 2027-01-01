@@ -10,6 +10,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefi
 const page=await browser.newPage({viewport:{width:800,height:586}}),errors=[],results={};
 page.on('pageerror',e=>{errors.push(String(e));console.error(e);});
 page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+const software=async()=>{
+ if(!process.env.SPEE_SOFTWARE)return;
+ await page.evaluate(()=>{const q=window.__SPEE_QA;q.renderer.shadowMap.enabled=false;q.renderer.setPixelRatio(.55);});
+};
 const shot=async label=>{await page.waitForFunction(()=>parseFloat(getComputedStyle(document.getElementById('fade')).opacity)<.012);await page.screenshot({path:resolve(output,label+'.jpg'),type:'jpeg',quality:90});console.log(label);};
 page.setDefaultTimeout(150000);
 try{
@@ -17,6 +21,7 @@ try{
  await page.goto(new URL('game.html?qa&lang=en',process.env.BASE_URL??'http://127.0.0.1:5173/').href,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__SPEE_QA?.G.ready);
 
+ await software();
  const slot='uscm.spee.career.v1.3';console.log('load');
  await page.evaluate(()=>{
   const q=window.__SPEE_QA;
@@ -25,6 +30,10 @@ try{
  const press=async code=>{await page.keyboard.press(code);};
  const act=async fn=>page.waitForFunction(fn,null,{timeout:65000});
  await press('Escape');
+ await act(()=>document.querySelector('[data-aboard-pool]')&&document.querySelector('.sheet')?.getAnimations().every(a=>a.playState!=='running'));
+ await page.locator('[data-aboard-pool]').evaluate(b=>b.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ await shot('00-pont');
+ await act(()=>!document.pointerLockElement);
  await page.locator('[data-aboard-pool]').click();
  await page.locator('[data-launch-patrol]').click();
  await act(()=>window.__SPEE_QA.G.mode==='patrol'&&!window.__SPEE_QA.G.fadeBusy);
@@ -44,7 +53,7 @@ try{
  const stored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),slot);
  const pending=stored.patrolLog.patrol;console.log('storage',pending.state.time);
  assert.equal(stored.apcCargo.phase,'transit');assert.equal(pending.cargo,undefined);assert.ok(pending.state.main.airborne);
- await page.reload({waitUntil:'domcontentloaded'});await act(()=>window.__SPEE_QA?.G.ready);
+ await page.reload({waitUntil:'domcontentloaded'});await act(()=>window.__SPEE_QA?.G.ready);await software();
  await page.locator('.menu .main').click();await page.locator('.item.main').filter({hasText:'PATROL QA'}).click();
  await act(()=>window.__SPEE_QA.G.mode==='patrol'&&!window.__SPEE_QA.G.fadeBusy);
  const live=await page.evaluate(()=>{
@@ -55,16 +64,25 @@ try{
  assert.ok(live.fuel<=pending.state.main.fuel&&live.fuel>pending.state.main.fuel-1);
  results.resume=live;await shot('01-reprise');
  await forward(39);
- const guided=async (action,seconds)=>{
+ const guided=async (action,seconds,arg)=>{
   const got=await page.evaluate(()=>window.__SPEE_QA.flight.panel.primary());
   assert.equal(got.action,action,JSON.stringify(got));
+  if(arg)assert.equal(got.arg,arg,JSON.stringify(got));
   await press('Enter');
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   if(seconds)await forward(seconds);
   console.log(action);
  };
  await guided('cargo',22);await guided('leave',5);await guided('walkTo',8);
- await guided('seat',3);await guided('order',9);await guided('order',13);
+ await guided('seat',3);await guided('order',12,'sweep');
+ // In the commander's cockpit Enter repeats the selected order. Switch to
+ // the external view to resume the guided context actions for re-embarkation.
+ assert.ok(await page.evaluate(()=>window.__SPEE_QA.G.patrol.s.crew.some(m=>!m.aboard)));
+ if(await page.evaluate(()=>window.__SPEE_QA.G.patrol.s.camera==='cockpit')){
+  await press('KeyB');await act(()=>window.__SPEE_QA.G.patrol.s.camera!=='cockpit');
+ }
+ await guided('order',16,'rally');
+ assert.ok(await page.evaluate(()=>window.__SPEE_QA.G.patrol.s.crew.every(m=>m.mount?.unit==='apc')));
  await guided('leave',5);await guided('cargo',24);
  await guided('walkTo',6);await guided('return',48);
  await guided('cargo',24);await guided('leave',5);await guided('finish');
