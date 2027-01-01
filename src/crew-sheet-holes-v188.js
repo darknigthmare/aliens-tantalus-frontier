@@ -63,6 +63,16 @@ export function resolveCrewSheetV188(image) {
 /** The hub crew: every deck and annex pass goes through this step, so the corrected sheet reaches all of them. */
 export const withCrewSheetHolesV188 = Base => class CrewSheetHolesHubV188 extends Base {
   drawNpcLifeV136(ctx, image, npc, sample, geometry) {
+    const sprite = geometry?.sprite, matrix = ctx?.getTransform?.(), canvas = ctx?.canvas;
+    // Keep a full 256 px sheet cell beyond the canvas edge; inherited rigs,
+    // shadows, markings, prompts and native animation samples keep their pass.
+    if (!this.editorPlaytest && !this.currentAnnexV71?.() && sprite && canvas
+      && matrix?.a === 1 && matrix.b === 0 && matrix.c === 0 && matrix.d === 1
+      && (sprite.x + sprite.width + matrix.e < -256 || sprite.x + matrix.e > canvas.width + 256
+        || sprite.y + sprite.height + matrix.f < -256 || sprite.y + matrix.f > canvas.height + 256)) {
+      super.drawNpcLifeV136(ctx, image, npc, sample, geometry);
+      return true;
+    }
     const sheet = resolveCrewSheetV188(image); if (sheet === image || !sheet.complete) return super.drawNpcLifeV136(ctx, image, npc, sample, geometry);
     return super.drawNpcLifeV136(ctx, sheet, npc, sample, geometry) || drawHumanAtlasV133(ctx, sheet, geometry);
   }

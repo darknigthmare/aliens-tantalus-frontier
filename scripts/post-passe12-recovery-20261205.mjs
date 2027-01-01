@@ -21,6 +21,144 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/verify-crew-sheet-holes-v188.mjs": [
+    {
+      "currentSha256": "97c9f01ecfbaa4f72e842081d5728d18a0e4ace541e065e54780ace75593e0d4",
+      "previousSha256": "ef9d601787858d0b857cdac135b68ca56109d11463f41f4a1cd294eff23777ad",
+      "edits": [
+        [
+          0,
+          2196
+        ]
+      ]
+    },
+  ],
+  "src/crew-sheet-holes-v188.js": [
+    {
+      "currentSha256": "45e743fbeeb021bb7f75ec433be2c6a6ed37bd9f592b2162885d66b453e09bd6",
+      "previousSha256": "bfa92287ab1655385cf4087cc77e6001867d06081a571adf02daf8686d48e485",
+      "edits": [
+        [
+          0,
+          5295
+        ],
+        [
+          5988,
+          6260
+        ]
+      ]
+    },
+  ],
+  "scripts/qa-xeno-trials-presentations-v156.py": [
+    {
+      "currentSha256": "82a043e6b5387871999d9a86590ed6d064f3e79e356f5a938aa7d0da1963c866",
+      "previousSha256": "5ea160d11a8151e9f4b85a1cfd0ca7301c2bbf959219f90e09cdf5c7819b02d4",
+      "edits": [
+        [
+          0,
+          337
+        ],
+        "import argparse, base64, json, os\n",
+        [
+          377,
+          624
+        ],
+        [
+          730,
+          1965
+        ],
+        [
+          2063,
+          2121
+        ],
+        "    report['checks'].append({'label': label, 'evidence': evidence})\n",
+        [
+          2212,
+          9262
+        ],
+        [
+          9574,
+          9618
+        ],
+        "          const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.results=[];window.firstTerminalPhysical=null;\n",
+        [
+          9807,
+          10025
+        ],
+        "            onState:s=>{if(s.phase==='match-over'&&!firstTerminalPhysical)firstTerminalPhysical=physical(s);},onResult:x=>results.push(structuredClone(x))});\n",
+        [
+          10393,
+          12671
+        ],
+        "        page.keyboard.press('KeyP')\n        page.emulate_media(reduced_motion='reduce')\n        page.wait_for_function(\"()=>r.getState().tauntV156?.reducedMotion&&r.getState().tauntV156.phase==='complete'\", polling='raf')\n        reduced = page.evaluate('()=>frame()')\n        check('Live reduced-motion preference ends the taunt without stopping active combat', reduced['state']['phase'] == 'active' and not any(v.get('sequenceIdV156', '').endswith('::taunt') for v in reduced['state']['rigViewsV154']))\n        capture('native-taunt-reduced-v156.png', reduced, 'Native browser reduced-motion preference; no pose injection')\n        page.emulate_media(reduced_motion='no-preference')\n        check('Restoring motion does not resurrect the completed taunt', page.evaluate(\"()=>r.getState().tauntV156.phase==='complete'\"))\n        page.wait_for_function('()=>r.getState().canTauntV156', polling='raf')\n        page.locator('#taunt').click()\n        check('The explicit button invokes the same real presentation command', page.evaluate(\"()=>r.getState().tauntV156.phase==='playing'\"))\n        page.locator('#arena').focus()\n        page.keyboard.down('ArrowRight')\n        cancelled = page.wait_for_function(\"()=>r.getState().tauntV156?.phase==='cancelled'?frame():null\", polling='raf').json_value()\n        page.keyboard.up('ArrowRight')\n        check('A real movement press cancels the visual challenge', cancelled['state']['tauntV156']['phase'] == 'cancelled' and cancelled['state']['fighters'][0]['previousInput']['right'])\n        capture('native-taunt-movement-cancel-v156.png', cancelled, 'Native ArrowRight cancelsT; no actor displacement injection')\n",
+        [
+          16521,
+          20295
+        ],
+        [
+          20496,
+          20647
+        ],
+        "          window.results=[];window.nativeLandingAdmission=null;window.nativeLandingSettled=null;window.firstTerminalPhysical=null;\n",
+        [
+          20851,
+          21403
+        ],
+        [
+          22113,
+          24055
+        ],
+        "        air_exit = page.wait_for_function(\"()=>{const s=r.getState();return s.exitV157?.phase==='playing'&&s.exitV157.participants.length===2&&s.rigViewsV154.some(v=>v.side==='opponent'&&v.exitV157?.stepped)?frame():null}\", polling='raf', timeout=15000).json_value()\n        check('Both actual CPU finalists enter the V157 spatial exit after the airborne plate settles', len(air_exit['state']['exitV157']['participants']) == 2 and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))\n        capture('native-cpu-airborne-exit-both-v157.png', air_exit, 'Actual CPU winner and loser spatial exit; no fake historical participant or terminal')\n",
+        [
+          27982,
+          28532
+        ],
+        [
+          28593,
+          31380
+        ],
+        [
+          31420,
+          32206
+        ]
+      ]
+    },
+  ],
+  "scripts/qa-xeno-trials-sequences-v155.py": [
+    {
+      "currentSha256": "ed9b612f2a7ed4f6a96e2d0dc55753eaa514a0e3d0307fd131bd241c30313a62",
+      "previousSha256": "33b3eff879d5f7c95d69ce548931b1b1473a9d3569daf7910b103d2f5908ff1d",
+      "edits": [
+        [
+          0,
+          348
+        ],
+        "p=argparse.ArgumentParser();p.add_argument('--base',default=os.environ.get('ATF_BASE_URL','http://127.0.0.1:4173'));p.add_argument('--output',type=Path,required=True);a=p.parse_args()\n",
+        [
+          636,
+          1311
+        ],
+        [
+          1358,
+          1410
+        ],
+        " report['checks'].append({'label':label,'evidence':evidence})\n",
+        [
+          1493,
+          5691
+        ],
+        [
+          5921,
+          7620
+        ],
+        "  page.wait_for_function(\"()=>r.getState().outroV155.elapsedMs>=300&&r.getState().rigViewsV154.some(v=>v.sequenceIdV155?.endsWith('::outro-win'))\",polling='raf')\n  page.keyboard.press('KeyP')\n  frame=page.evaluate(\"()=>({state:r.getState(),results:structuredClone(results),png:document.querySelector('#arena').toDataURL('image/png')})\")\n  check('Both terminal reactions are drawn and physical combat remains frozen',len(frame['state']['rigViewsV154'])==2 and frame['state']['tick']==frozen['tick'] and frame['state']['fighters']==frozen['fighters'])\n  capture('native-outro-paused-v155.png',frame,'Native CPU outcome, paused by keyboard; no result/HP injection')\n  page.keyboard.press('KeyP');page.locator('#skip').click()\n  ended=page.evaluate('()=>r.getState()');check('Skip settles the terminal pose without restarting or re-paying',ended['outroV155']['phase']=='complete' and ended['outroV155']['skipped'] and page.evaluate('()=>results.length===1&&r.resume()===false'))\n  page.wait_for_timeout(250);check('No frame-rate work after final completion',page.evaluate('()=>r.getState()')==ended)\n  capture('native-outro-complete-v155.png',page.evaluate(\"()=>({state:r.getState(),png:document.querySelector('#arena').toDataURL('image/png')})\"),'Native terminal pose after explicit skip')\n  page.locator('#stop').click();check('Close clears terminal and rig receipts',page.evaluate('()=>r.getState().outroV155===null&&r.getState().rigViewsV154.length===0'))\n  check('No browser exception, failed request or HTTP error',not(report['pageErrors'] or report['requestFailures'] or report['httpErrors']))\n",
+        [
+          12235,
+          12757
+        ]
+      ]
+    },
+  ],
   "scripts/audit-xeno-production-assets-v206.mjs": [
     {
       "currentSha256": "92c821d0223f7e878d52b121de42af75d094ab171cb2e31566cba296ebac7f24",
@@ -1202,6 +1340,31 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   ".github/workflows/full-release-v143.yml": [
     {
+      "currentSha256": "33642cd285facdaec82993eb921b71e3befa29a26a17c10d405606d799eb6db9",
+      "previousSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
+      "edits": [
+        [
+          0,
+          675
+        ],
+        "        run: npm ci --ignore-scripts --no-audit --no-fund\n",
+        [
+          828,
+          1580
+        ],
+        "          python -m pip install playwright==1.57.0\n",
+        [
+          1646,
+          7978
+        ],
+        "              python scripts/qa-xeno-trials-sequences-v155.py --output \"$RUNNER_TEMP/atf-release-qa/sequences\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/sequences.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }\n              python scripts/qa-xeno-trials-presentations-v156.py --output \"$RUNNER_TEMP/atf-release-qa/presentations-v156\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/presentations-v156.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }\n",
+        [
+          8638,
+          14461
+        ]
+      ]
+    },
+    {
       currentSha256: "d662bfab2240fe94c55601a6fd0faf7fcdf6b59a45f99da9433441e8c7dbdbe1",
       previousSha256: "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
       edits: [[0, 688], "npm ci", [789, 1630], [1645, 14401]]
@@ -1745,6 +1908,48 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-xeno-trials-v145.py": [
     {
+      "currentSha256": "1ffc4e83be71b814882ce3a93353bde4d12987350f6834cdbbad831b90aace6c",
+      "previousSha256": "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c",
+      "edits": [
+        [
+          0,
+          1623
+        ],
+        [
+          1909,
+          3790
+        ],
+        "    page.wait_for_function('''() => {\n        const m = globalThis.__ATF_XENO_TRIALS_V96__?.snapshot().match;\n        return m && !m.paused && !m.presentation.blocksSimulation;\n    }''', timeout=45000)\n",
+        [
+          3813,
+          4582
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          4669,
+          6075
+        ],
+        [
+          6576,
+          6879
+        ],
+        "        guard = page.locator('[data-xeno-action=\"guard\"]')\n",
+        [
+          7263,
+          7285
+        ],
+        [
+          7426,
+          7462
+        ],
+        "        page.wait_for_function('globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0].guard')\n        check('Combat buttons remain keyboard accessible', not state(page)['match']['paused'])\n        page.keyboard.up('Space')\n",
+        [
+          7817,
+          11293
+        ]
+      ]
+    },
+    {
       currentSha256: "17211d4d31f55a180e9a9309dce028e78c05732a3ed2cba96e3f359ddc38ed20",
       previousSha256: "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c",
       edits: [[0, 4502], [4529, 10097]]
@@ -1961,6 +2166,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "fb00e118e88b3b8279fc85add36d7dca7363ec88aaaa18c7a4d666f41b92804c",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          168499,
+          187385
+        ],
+        [
+          187548,
+          191665
+        ],
+        [
+          191718,
+          196061
+        ]
+      ]
+    },
     {
       "currentSha256": "a3332122481b28b51fddcfaf059ace7b5acf31afc96c9f4c2ab3c5d3ef783a20",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

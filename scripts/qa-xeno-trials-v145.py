@@ -37,6 +37,12 @@ def screenshot(page, name):
     page.screenshot(path=str(output/name), full_page=True)
     report['captures'].append(name)
 
+def combat_ready(page):
+    # The existing launch gate also owns a later mandatory round countdown.
+    page.wait_for_function('''()=>{const m=__ATF_XENO_TRIALS_V96__.snapshot().match;
+      return m?.phase==='active'&&!m.paused&&!m.presentation.blocksSimulation;}''', timeout=45000)
+
+
 def setup_duel(page, rules, *, after_abandon=False):
     if after_abandon:
         # Abandon returns to fighter selection; its back button returns to the
@@ -65,10 +71,7 @@ def setup_duel(page, rules, *, after_abandon=False):
     page.locator('[data-xt="confirm-fighters"]').click()
     page.locator('[data-xt="form"] [name="stageId"]').select_option('containment-deck')
     page.locator('[data-xt="start"]').click()
-    page.wait_for_function('''() => {
-        const m = globalThis.__ATF_XENO_TRIALS_V96__?.snapshot().match;
-        return m && !m.paused && !m.presentation.blocksSimulation;
-    }''', timeout=45000)
+    combat_ready(page)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, **({'executable_path': os.environ['ATF_CHROMIUM_EXECUTABLE']}
@@ -105,17 +108,34 @@ with sync_playwright() as p:
         page.wait_for_timeout(250)
         check('Explicit native pause freezes combat and its clock after return focus', state(page)['match']['tick'] == frozen['tick'])
         screenshot(page, 'trials-focus-pause.png')
+        # Visible combat buttons are a native V253 access setting. The old
+        # data-xeno-action nodes now belong to the read-only keyboard legend.
+        page.locator('[data-xt="pause-commands"]').click()
+        page.locator('[data-xt="touch-layout"]').select_option('buttons')
+        check('Native paused controls enable the visible combat buttons',
+              page.locator('[data-xt="touch-layout"]').input_value() == 'buttons')
+        page.locator('[data-xt="commands-back"]').click()
         page.keyboard.down('ArrowRight')
         page.locator('[data-xt="resume-overlay"]').click()
         page.wait_for_timeout(100)
         check('Resume does not replay the held movement key', not state(page)['match']['fighters'][0]['previousInput']['right'])
         page.keyboard.up('ArrowRight')
-        guard = page.locator('[data-xeno-action="guard"]')
+        # Fresh input follows the native countdown; a gated held press is not replayed.
+        report['guardInputJourney'] = {'beforeReadiness': state(page)['match']}
+        combat_ready(page)
+        guard = page.locator('[data-xt="touch-dock"] button[data-xt-touch-action="guard"]')
+        guard.wait_for(state='visible')
+        assert guard.count() == 1 and guard.is_enabled()
         guard.focus()
+        assert guard.evaluate('e=>document.activeElement===e')
+        report['guardInputJourney']['freshPressState'] = state(page)['match']
         page.keyboard.down('Space')
-        page.wait_for_function('globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0].guard')
-        check('Combat buttons remain keyboard accessible', not state(page)['match']['paused'])
-        page.keyboard.up('Space')
+        try:
+            page.wait_for_function('globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0].guard')
+            check('Combat buttons remain keyboard accessible', not state(page)['match']['paused'])
+            report['guardInputJourney']['acceptedState'] = state(page)['match']
+        finally:
+            page.keyboard.up('Space')
         canvas.focus()
         page.keyboard.press('KeyP')
         page.locator('[data-xt="abandon-overlay"]').click()

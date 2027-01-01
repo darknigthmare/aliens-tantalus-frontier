@@ -3,13 +3,14 @@ CPU/keyboard controller duel including the V157 spatial exit, and a deterministi
 No actor, HP, result, position, timer, meter or RNG is rewritten after creation.
 No menu/unlock/save journey or canonical 1:1 animation is claimed.
 """
-import argparse, base64, json, os
+import argparse, base64, json, os, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 p = argparse.ArgumentParser()
 p.add_argument('--base', default=os.environ.get('ATF_BASE_URL', 'http://127.0.0.1:4173'))
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--native-profile', choices=['historical-v157','current-v224'], default='historical-v157')
 a = p.parse_args()
 out = a.output.resolve()
 repo = Path(__file__).resolve().parents[1]
@@ -24,9 +25,12 @@ report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], '
                          'V157 exit is a bounded native-mesh adaptation, not complete locomotion. Prowler steps only the rear supports; turning is a stationary facing cross-dissolve.']}
 
 
+report['nativeProfile'] = a.native_profile
+active_scope = 'historical-render-fixtures-v156-v157'
+
 def check(label, ok, evidence=None):
     assert ok, label
-    report['checks'].append({'label': label, 'evidence': evidence})
+    report['checks'].append({'label': label, 'evidence': evidence, 'scope': active_scope})
 
 
 def capture(name, frame, scope):
@@ -99,10 +103,13 @@ with sync_playwright() as pw:
                     check(rig_id + '/' + str(direction) + '/' + beat + ': exact native mesh draws bounded exit step', bool(stepped['receipt']) and stepped['receipt']['clip'] == 'spatial-exit-v157' and stepped['pose']['bodyDrop'] <= 1.51)
                     capture('fixture-exit-v157-' + rig_id + '-' + str(direction) + '-' + beat + '.png', stepped, 'Prepared exact-source V157 exit render fixture; not a combat outcome or full locomotion certification')
 
+        page.evaluate('value=>window.currentProfileV224=value', a.native_profile == 'current-v224')
+        report['historicalRenderFixtureChecks'] = len(report['checks'])
+        active_scope = 'native-controller-current-v156-v157' if a.native_profile == 'current-v224' else 'native-controller-historical-v157'
         ready = page.evaluate('''async()=>{
-          const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.results=[];window.firstTerminalPhysical=null;
+          const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.results=[];window.firstTerminalPhysical=null;window.nativeMovementCancellationV224=null;
           window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:'dd-darwin-era-cultist',opponentId:'prowler',seed:155,difficulty:'hard',rulesV119:{initialHp:1},roundSeconds:30},
-            onState:s=>{if(s.phase==='match-over'&&!firstTerminalPhysical)firstTerminalPhysical=physical(s);},onResult:x=>results.push(structuredClone(x))});
+            onState:s=>{if(s.phase==='match-over'&&!firstTerminalPhysical)firstTerminalPhysical=physical(s);if(window.currentProfileV224&&s.phase==='active'&&s.tauntV156?.phase==='cancelled'&&s.fighters[0].hp>0&&s.fighters[0].previousInput.right&&!nativeMovementCancellationV224)nativeMovementCancellationV224=frame();},onResult:x=>results.push(structuredClone(x))});
           for(const [id,method] of [['pause','pause'],['resume','resume'],['skip','skipSequence'],['taunt','taunt'],['stop','stop']])document.querySelector('#'+id).onclick=()=>r[method]();
           return await r.start();
         }''')
@@ -126,23 +133,44 @@ with sync_playwright() as pw:
         capture('native-taunt-paused-v156.png', paused, 'Native keyboardP duringT; one-task PNG/state receipt')
         page.wait_for_timeout(250)
         check('Pause freezes both physical combat and the independent taunt clock', page.evaluate('()=>r.getState()') == frozen)
-        page.keyboard.press('KeyP')
-        page.emulate_media(reduced_motion='reduce')
-        page.wait_for_function("()=>r.getState().tauntV156?.reducedMotion&&r.getState().tauntV156.phase==='complete'", polling='raf')
-        reduced = page.evaluate('()=>frame()')
-        check('Live reduced-motion preference ends the taunt without stopping active combat', reduced['state']['phase'] == 'active' and not any(v.get('sequenceIdV156', '').endswith('::taunt') for v in reduced['state']['rigViewsV154']))
-        capture('native-taunt-reduced-v156.png', reduced, 'Native browser reduced-motion preference; no pose injection')
-        page.emulate_media(reduced_motion='no-preference')
-        check('Restoring motion does not resurrect the completed taunt', page.evaluate("()=>r.getState().tauntV156.phase==='complete'"))
-        page.wait_for_function('()=>r.getState().canTauntV156', polling='raf')
-        page.locator('#taunt').click()
-        check('The explicit button invokes the same real presentation command', page.evaluate("()=>r.getState().tauntV156.phase==='playing'"))
-        page.locator('#arena').focus()
-        page.keyboard.down('ArrowRight')
-        cancelled = page.wait_for_function("()=>r.getState().tauntV156?.phase==='cancelled'?frame():null", polling='raf').json_value()
-        page.keyboard.up('ArrowRight')
-        check('A real movement press cancels the visual challenge', cancelled['state']['tauntV156']['phase'] == 'cancelled' and cancelled['state']['fighters'][0]['previousInput']['right'])
-        capture('native-taunt-movement-cancel-v156.png', cancelled, 'Native ArrowRight cancelsT; no actor displacement injection')
+        if a.native_profile == 'current-v224':
+            # Test the movement before the ordinary 1 HP CPU has time to end the round.
+            page.keyboard.press('KeyP')
+            page.keyboard.down('ArrowRight')
+            try:
+                cancelled = page.wait_for_function('()=>nativeMovementCancellationV224', polling='raf').json_value()
+            finally:
+                page.keyboard.up('ArrowRight')
+            check('A real movement press cancels the visual challenge', cancelled['state']['tauntV156']['phase'] == 'cancelled' and cancelled['state']['fighters'][0]['previousInput']['right'] and cancelled['state']['phase'] == 'active' and cancelled['state']['fighters'][0]['hp'] == challenged['state']['fighters'][0]['hp'])
+            capture('native-taunt-movement-cancel-v156.png', cancelled, 'Native ArrowRight cancels the real first T while the player remains alive; no actor displacement injection')
+            page.wait_for_function('()=>r.getState().canTauntV156', polling='raf')
+            page.locator('#taunt').click()
+            check('The explicit button invokes the same real presentation command', page.evaluate("()=>r.getState().tauntV156.phase==='playing'&&r.getState().phase==='active'&&r.getState().fighters[0].hp>0"))
+            page.emulate_media(reduced_motion='reduce')
+            page.wait_for_function("()=>r.getState().tauntV156?.reducedMotion&&r.getState().tauntV156.phase==='complete'", polling='raf')
+            reduced = page.evaluate('()=>frame()')
+            check('Live reduced-motion preference ends the taunt without stopping active combat', reduced['state']['phase'] == 'active' and not any(v.get('sequenceIdV156', '').endswith('::taunt') for v in reduced['state']['rigViewsV154']))
+            capture('native-taunt-reduced-v156.png', reduced, 'Native browser reduced-motion preference applied to the real button taunt; no pose injection')
+            page.emulate_media(reduced_motion='no-preference')
+            check('Restoring motion does not resurrect the completed taunt', page.evaluate("()=>r.getState().tauntV156.phase==='complete'"))
+        else:
+            page.keyboard.press('KeyP')
+            page.emulate_media(reduced_motion='reduce')
+            page.wait_for_function("()=>r.getState().tauntV156?.reducedMotion&&r.getState().tauntV156.phase==='complete'", polling='raf')
+            reduced = page.evaluate('()=>frame()')
+            check('Live reduced-motion preference ends the taunt without stopping active combat', reduced['state']['phase'] == 'active' and not any(v.get('sequenceIdV156', '').endswith('::taunt') for v in reduced['state']['rigViewsV154']))
+            capture('native-taunt-reduced-v156.png', reduced, 'Native browser reduced-motion preference; no pose injection')
+            page.emulate_media(reduced_motion='no-preference')
+            check('Restoring motion does not resurrect the completed taunt', page.evaluate("()=>r.getState().tauntV156.phase==='complete'"))
+            page.wait_for_function('()=>r.getState().canTauntV156', polling='raf')
+            page.locator('#taunt').click()
+            check('The explicit button invokes the same real presentation command', page.evaluate("()=>r.getState().tauntV156.phase==='playing'"))
+            page.locator('#arena').focus()
+            page.keyboard.down('ArrowRight')
+            cancelled = page.wait_for_function("()=>r.getState().tauntV156?.phase==='cancelled'?frame():null", polling='raf').json_value()
+            page.keyboard.up('ArrowRight')
+            check('A real movement press cancels the visual challenge', cancelled['state']['tauntV156']['phase'] == 'cancelled' and cancelled['state']['fighters'][0]['previousInput']['right'])
+            capture('native-taunt-movement-cancel-v156.png', cancelled, 'Native ArrowRight cancelsT; no actor displacement injection')
         rematch = page.wait_for_function("()=>r.getState().rigViewsV154.some(v=>v.sequenceIdV156?.endsWith('::rematch'))?frame():null", polling='raf', timeout=60000).json_value()
         check('A real completed round resets the engine then presents the next-round countdown', rematch['state']['round'] >= 2 and rematch['state']['presentation']['phase'] == 'countdown')
         capture('native-rematch-v156.png', rematch, 'Actual CPU round outcome and engine-owned next round')
@@ -174,14 +202,23 @@ with sync_playwright() as pw:
         # Separate native CPU ticket: seed20 naturally finishes with the
         # Prowler airborne on each tested frame cadence. No HP, y/vy, result,
         # participant or RNG injection is used. RAF remains the browser clock.
+        report['nativeProfile'] = a.native_profile
+        report['historicalAirExitAssertionsExecuted'] = a.native_profile == 'historical-v157'
+        active_scope = 'native-air-' + a.native_profile
         native_air_started = page.evaluate('''async()=>{
           const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');
-          window.results=[];window.nativeLandingAdmission=null;window.nativeLandingSettled=null;window.firstTerminalPhysical=null;
+          window.results=[];window.nativeLandingAdmission=null;window.nativeLandingSettled=null;window.nativeCurrentDefeatV224=null;window.nativeCurrentAirExitV224=null;window.firstTerminalPhysical=null;
           window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:'dd-darwin-era-cultist',opponentId:'prowler',seed:20,difficulty:'hard',rulesV119:{initialHp:1},roundSeconds:30},
             onState:s=>{
               if(s.phase==='match-over'&&!firstTerminalPhysical)firstTerminalPhysical=physical(s);
               if(s.landingV157?.phase==='playing'&&!nativeLandingAdmission)nativeLandingAdmission=frame();
               if(s.landingV157?.phase==='complete'&&!nativeLandingSettled)nativeLandingSettled=frame();
+              const loss=s.rigViewsV154.find(v=>v.side==='player'),win=s.rigViewsV154.find(v=>v.side==='opponent');
+              if(window.currentProfileV224&&s.outroV155?.phase==='playing'&&s.outroV155.elapsedMs>=300&&loss?.drawn
+                &&loss.sequenceIdV155==='dd-darwin-era-cultist::outro-loss'&&!nativeCurrentDefeatV224)nativeCurrentDefeatV224=frame();
+              if(window.currentProfileV224&&s.exitV157?.phase==='playing'&&s.exitV157.participants.length===1
+                &&s.exitV157.participants[0].fromLandingV224&&win?.exitV157?.stepped&&win.exitV157.distance>20
+                &&win.spriteAtlasV189?.fighterId==='prowler'&&!nativeCurrentAirExitV224)nativeCurrentAirExitV224=frame();
             },onResult:x=>results.push(structuredClone(x))});
           return await r.start();
         }''')
@@ -198,14 +235,46 @@ with sync_playwright() as pw:
         landed_air = page.wait_for_function('()=>nativeLandingSettled', polling='raf', timeout=15000).json_value()
         check('Native render landing completes within600ms at the ground while physical y/vy remain airborne', landed_air['state']['landingV157']['durationMs'] <= 600 and all(v['renderY'] == 0 and v['ground'] == 450 for v in landed_air['state']['landingViewsV157']) and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
         capture('native-cpu-airborne-landed-v157.png', landed_air, 'Actual native CPU outcome after bounded render-only landing; raw engine y/vy remain terminal values')
-        air_exit = page.wait_for_function("()=>{const s=r.getState();return s.exitV157?.phase==='playing'&&s.exitV157.participants.length===2&&s.rigViewsV154.some(v=>v.side==='opponent'&&v.exitV157?.stepped)?frame():null}", polling='raf', timeout=15000).json_value()
-        check('Both actual CPU finalists enter the V157 spatial exit after the airborne plate settles', len(air_exit['state']['exitV157']['participants']) == 2 and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
-        capture('native-cpu-airborne-exit-both-v157.png', air_exit, 'Actual CPU winner and loser spatial exit; no fake historical participant or terminal')
+        if a.native_profile == 'current-v224':
+            air_exit_deadline = time.monotonic() + 15
+            defeated = page.wait_for_function('()=>nativeCurrentDefeatV224', polling='raf', timeout=max(1, int((air_exit_deadline-time.monotonic())*1000))).json_value()
+            loss = next(v for v in defeated['state']['rigViewsV154'] if v['side'] == 'player')
+            check('Current native defeated actor retains its actual loss reaction before the winner exit',
+                  defeated['state']['fighters'][0]['hp'] == 0 and defeated['state']['result']['winner'] == 'opponent'
+                  and loss['rigId'] == 'rig-v154-dd-darwin-era-cultist' and loss['clip'] == 'outro-loss'
+                  and loss['drawn'] and page.evaluate('s=>physical(s)===firstTerminalPhysical', defeated['state']), loss)
+            capture('native-current-defeated-before-exit-v224.png', defeated, 'Actual defeated Cultist loss owner; no transfer of the historical two-finalist exit proof')
+            air_exit = page.wait_for_function('()=>nativeCurrentAirExitV224', polling='raf', timeout=max(1, int((air_exit_deadline-time.monotonic())*1000))).json_value()
+            state = air_exit['state']; participant = state['exitV157']['participants'][0]
+            drawn = next(v for v in state['rigViewsV154'] if v['side'] == 'opponent')
+            check('Current V224 exit belongs only to the actual landed live winner, with its exact motion atlas',
+                  len(state['exitV157']['participants']) == 1 and participant['side'] == state['result']['winner'] == 'opponent'
+                  and state['fighters'][1]['hp'] > 0 and state['result']['reason'] == 'ko'
+                  and participant['fighterId'] == 'prowler' and participant['kind'] == 'winner'
+                  and participant['fromLandingV224'] == {'y': air_fighters[0]['y'], 'vy': air_fighters[0]['vy']}
+                  and drawn['spriteAtlasV189']['path'] == participant['atlasPathV220']
+                  and drawn['exitV157']['stepped'] and drawn['exitV157']['distance'] > 20
+                  and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'),
+                  {'participant': participant, 'actualDraw': drawn})
+            check('The defeated owner completes its original loss and terminal clocks without becoming a walking exit participant',
+                  state['fighters'][0]['hp'] == 0 and state['outroV155']['phase'] == 'complete'
+                  and state['terminalV156']['phase'] == 'complete'
+                  and state['terminalV156']['participants'] == [{'side': 'player', 'fighterId': 'dd-darwin-era-cultist',
+                    'rigId': 'rig-v154-dd-darwin-era-cultist', 'kind': 'outro', 'sequenceId': 'dd-darwin-era-cultist::outro',
+                    'previousKind': 'outro-loss'}]
+                  and all(p['side'] != 'player' for p in state['exitV157']['participants'])
+                  and page.evaluate('s=>physical(s)===firstTerminalPhysical', state))
+            capture('native-current-airborne-winner-exit-v224.png', air_exit, 'Actual one-winner V224 spatial exit after observed defeated-owner completion; physical engine remains terminal')
+        else:
+            air_exit = page.wait_for_function("()=>{const s=r.getState();return s.exitV157?.phase==='playing'&&s.exitV157.participants.length===2&&s.rigViewsV154.some(v=>v.side==='opponent'&&v.exitV157?.stepped)?frame():null}", polling='raf', timeout=15000).json_value()
+            check('Both actual CPU finalists enter the V157 spatial exit after the airborne plate settles', len(air_exit['state']['exitV157']['participants']) == 2 and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
+            capture('native-cpu-airborne-exit-both-v157.png', air_exit, 'Actual CPU winner and loser spatial exit; no fake historical participant or terminal')
         page.wait_for_function("()=>r.getState().exitV157?.phase==='complete'", polling='raf', timeout=30000)
         check('Native airborne verdict still ends with no remaining rig and a single result', page.evaluate('()=>results.length===1&&r.getState().rigViewsV154.length===0&&physical(r.getState())===firstTerminalPhysical'))
         page.locator('#stop').click()
         check('Closing the airborne ticket also clears the separate landing owner', page.evaluate('()=>r.getState().landingV157===null&&r.getState().landingViewsV157.length===0'))
 
+        active_scope = 'historical-engine-only-draw-fixture'
         draws = page.evaluate('''async()=>{
           const E=await import('/src/xeno-trials-engine-v96.js');
           const m=E.createXenoTrialsMatchV96({playerId:'dd-darwin-era-cultist',opponentId:'prowler',introSeconds:0,roundSeconds:15,roundsToWin:1,holdRoundTransition:true,seed:156});
@@ -230,6 +299,7 @@ with sync_playwright() as pw:
         capture('fixture-engine-round-draw-v156.png', draws['roundFrame'], 'Declared deterministic engine-only fixture: neutral inputs for both sides; no CPU/menu journey')
         check('Engine-only terminal recovery preserves the true completed draw and all physical data', draws['physicalUnchanged'] and bool(draws['terminalFrame']['receipt']) and draws['terminalFrame']['engine']['result']['winner'] == 'draw')
         capture('fixture-engine-terminal-draw-v156.png', draws['terminalFrame'], 'Declared engine-only final draw; unchanged engine sampled into the presentation renderer')
+        active_scope = 'browser-errors'
         check('No browser exception, failed request or HTTP error', not (report['pageErrors'] or report['requestFailures'] or report['httpErrors']))
         report['status'] = 'passed'
     except Exception as e:
