@@ -1,3 +1,4 @@
+import {installDerelictArchSolids} from './derelict-arch-solids.mjs';
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
 import {installSentryTerminalEnvelope} from './sentry-terminal-envelope.mjs';
@@ -312,6 +313,7 @@ export function createPostSite(mission,seed=2179){
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ installDerelictArchSolids(site);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
@@ -436,15 +438,16 @@ export function createNav(site,radius=.42){
 export function clearLine(site,a,b,{y0=1.4,y1=1.4,vision=false}={}){
  const dx=b.x-a.x,dz=b.z-a.z,dy=y1-y0;
  const hit=(min,max)=>{let t0=0,t1=1;for(const [o,d,lo,hi] of [[a.x,dx,min[0],max[0]],[y0,dy,min[1],max[1]],[a.z,dz,min[2],max[2]]]){if(Math.abs(d)<1e-9){if(o<lo||o>hi)return false;}else{let p=(lo-o)/d,q=(hi-o)/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return false;}}return true;};
- for(const k of site.boxes)if(!(vision&&k.mat==='glass')&&hit(k.min,k.max))return false;
+ if(site.solidRayDistance){const length=Math.hypot(dx,dy,dz);if(length>1e-9&&site.solidRayDistance([a.x,y0,a.z],[dx/length,dy/length,dz/length],length)<length)return false;}
+ for(const k of site.boxes)if(k.queryRole!=='body'&&!(vision&&k.mat==='glass')&&hit(k.min,k.max))return false;
  for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
  return true;
 }
 // First solid along a ray, for shots and the view model.
 export function rayDistance(site,o,dir,max){
  if(site.ray)return site.ray(o,dir,max);
- let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
- for(const k of site.boxes)test(k.min,k.max);
+ let best=site.solidRayDistance?site.solidRayDistance(o,dir,max):max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
+ for(const k of site.boxes)if(k.queryRole!=='body')test(k.min,k.max);
  for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
  return best;
 }

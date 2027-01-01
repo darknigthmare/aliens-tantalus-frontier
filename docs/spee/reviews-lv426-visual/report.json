@@ -911,5 +911,181 @@
       "notCountedAsNativePass": true,
       "scope": "Declared observer deliberately ignored the first reception and retained a true timeout receipt; the fixture then missed its next receipt and failed at the original 60s limit."
     }
+  },
+  "meshCollisionAndContourContinuation": {
+    "files": [
+      {
+        "path": "src/spee/game/derelict-arch-solids.mjs",
+        "sha256": "c156c98458e8e8a599c20d1273718d3faa6851ecbefc4a9892dbefc05a2aca6f",
+        "bytes": 3772
+      },
+      {
+        "path": "src/spee/game/derelict-arch-collision-data.mjs",
+        "sha256": "afb39354647bb642f7513409f196bf9e0a498ed2049d03ab85d19dbbfd943428",
+        "bytes": 209255
+      },
+      {
+        "path": "tools/spee-assets/models/derelict_arch.glb",
+        "sha256": "f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1",
+        "bytes": 133640
+      },
+      {
+        "path": "tools/spee-assets/models/derelict_wall.glb",
+        "sha256": "e69a973844a565adfa1361d59463603f3acabc4447391596148c730520fc64c5",
+        "bytes": 1150612
+      },
+      {
+        "path": "tools/spee-assets/models/derelict_pilot.glb",
+        "sha256": "091940419a87672295d53cb1e29293d6981940f89aa95bbdab3dce47a7af3ccb",
+        "bytes": 3930872
+      },
+      {
+        "path": "src/spee/rendering/hadley-table-screen.mjs",
+        "sha256": "bc686ce4e47177d03d290a40b48f4197513945d99d730cb11f9221a8a6b5893f",
+        "bytes": 2129
+      },
+      {
+        "path": "src/spee/rendering/hadley-table-plan-data.mjs",
+        "sha256": "229bea29624df46cceb0874129d2313883c045a4985f031d9e19565676128671",
+        "bytes": 359482
+      }
+    ],
+    "allGLBBytes": 58923132,
+    "visualReviews": {
+      "wallV7": {
+        "binding": "d5c114ef3a1a810a70985c26503668545e367358db9537764077dc2f8f2952cd",
+        "scope": "Une travée visible de A : côtes courbes, plis secondaires, cœur et montants à colliers. Examiner toutes les surfaces dégagées dans les quatre vues neutres liées par render-binding-v7.json SHA256 2c0896fff867c51e5587f8d766d81188220c2b8d447129e14daf07f7334cdf0d. Caméras estimées, dimensions du jeu conservées ; métrique du décor et matières inconnues. L’extrait vient du même photogramme, pas d’une seconde vue indépendante.",
+        "artifact": "candidate-v7/renders/bay-front.png",
+        "references": [
+          "references/film-a.webp",
+          "references/film-derelict-wall-detail.png"
+        ],
+        "reviewer": "Codex — relecture visuelle indépendante des images",
+        "checks": {
+          "equipements": {
+            "status": "pass",
+            "note": "Montants cannelés à colliers, côtes longues courbes, faisceaux de plis secondaires et cœur relié sont présents. Les lignes secondaires ont gagné en densité et en variations, sans revenir aux anciennes petites grilles en V. Ce constat porte sur ces familles visibles, sans validation du plan de salle."
+          },
+          "matieres": {
+            "status": "unknown",
+            "note": "Géométrie grise sans lumière ou matériaux communs avec la photo. Couleur, rugosité, grain et réflexion ne sont pas établis. Les zones sombres ou cachées restent inconnues."
+          },
+          "orientation": {
+            "status": "unknown",
+            "note": "Montants latéraux et côtes transversales observables ; caméras estimées, sans calibration. Orientation absolue et courbure réelle de la paroi non établies."
+          },
+          "proportions": {
+            "status": "unknown",
+            "note": "Aucune métrique du décor ni caméra commune. Échelle globale, largeur de travée et espacement réel ne sont pas établis. Aucun contrôle du plan complet de la salle."
+          },
+          "silhouette": {
+            "status": "fail",
+            "note": "Les longs sillons sont désormais plus nombreux et irréguliers. Au centre, les racines gardent de grandes surfaces bombées lisses ; les plis ajoutés s’arrêtent souvent sur une épaule nette avant ce cœur. Le photogramme montre des reliefs secondaires imbriqués dans les mêmes raccords. Le détail central confirme cet écart visible plutôt qu’une simple absence de matière comparable."
+          },
+          "vues": {
+            "status": "unknown",
+            "note": "Quatre rendus du même module examinés avec le photogramme et son extrait ; les trois premières caméras conservent V6, la quatrième précise le cœur. Leurs SHA sont liés au reçu de rendu. Ces vues ne calibrent pas la caméra du film, les faces cachées ou une conformité globale 1:1."
+          }
+        }
+      },
+      "tableV6": {
+        "binding": "8d3542df76244fa0f9b152e0c051b2064435dd064faba676d33a230880d3fd7a",
+        "scope": "Graphisme de TOUTE la table dégagée dans la photographie Films, centre et bord avant compris. Toute omission visible est un écart. Seules les vraies occultations cup/main/bras ne sont pas complétées. Registration projective estimée non calibrée ; caméra, cotes, couleurs et matières restent inconnues.",
+        "artifact": "after/table-close.jpg",
+        "references": [
+          "references/reference-a.webp"
+        ],
+        "reviewer": "independent-pilot_final_geometry-table-v6",
+        "checks": {
+          "couleurs": {
+            "status": "unknown",
+            "note": "La photographie et les vues du jeu n’ont pas de calibration colorimétrique ni d’exposition commune. La dominante lumineuse est visible ; sa conformité exacte n’est pas établie."
+          },
+          "equipements": {
+            "status": "pass",
+            "note": "Le cadre lumineux, le plateau et les familles de lignes architecturales sont présents sur toute la surface produite. Les compartiments de droite, bandes centrales et détails du bord avant sont reconnaissables ; aucune absence globale du graphe n’est retenue."
+          },
+          "matieres": {
+            "status": "unknown",
+            "note": "Les matériaux et leur réponse optique ne peuvent pas être comparés sous une lumière commune. La photographie et ces poses ne déterminent ni rugosité ni réflexion fidèle."
+          },
+          "orientation": {
+            "status": "unknown",
+            "note": "Les caméras et la registration projective sont estimées. L’orientation absolue du plan et les prolongements sous les occultations ne sont pas établis."
+          },
+          "proportions": {
+            "status": "unknown",
+            "note": "Les cotes absolues et la caméra film restent inconnues. L’évaluation métrique n’est pas possible ; cela ne retire pas les écarts visibles de tracé, d’angles et de petits vides."
+          },
+          "silhouette": {
+            "status": "fail",
+            "note": "Dans le résultat V6, des jonctions du centre/droite et les retours du bord avant restent épaissis : des doubles contours se rapprochent en blocs et certains petits vides se pincent. Les grandes bandes sont identifiables, mais leurs limites et angles dégagés restent moins distincts que dans la photographie. Les plages correspondant aux bras et à la tasse ne sont pas pénalisées comme omissions."
+          },
+          "textures": {
+            "status": "fail",
+            "note": "Le canvas V6 garde des bords crénelés, des amas clairs irréguliers et des fragments mouchetés autour des lignes, notamment au centre/droite et près du bord avant. Plusieurs angles et liaisons prennent un aspect arrondi ou aggloméré au lieu de contours fins séparés. Le rendu proche conserve cet empâtement. Cet écart est observé sur V6, sans reconduire automatiquement le verdict de V5."
+          },
+          "vues": {
+            "status": "pass",
+            "note": "Le canvas complet et les deux poses après montrent tout le résultat produit. Les images avant sont les sorties V5 gelées, recopiées, pas de nouvelles captures ni une preuve indépendante. Ce dossier permet la comparaison visuelle déclarée ; il ne valide ni caméra film, ni mission, ni performance."
+          }
+        }
+      },
+      "pilotV10": {
+        "binding": "45a41571d242e958daa60769aab254e6566477e191e66996b57e40e074c201b1",
+        "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+        "artifact": "after-v10-final/film-estimated.png",
+        "references": [
+          "references/film-a.webp"
+        ],
+        "reviewer": "Codex — relecture visuelle indépendante des images",
+        "checks": {
+          "anatomie": {
+            "status": "fail",
+            "note": "Les racines thoraciques aplaties et les branches imbriquées sont conservées. Les grands vides entre les côtes et la mandibule en U restent plus simples que les contours ossifiés et fragmentés visibles dans la source, surtout au bassin et sous le crâne. La reprise du carter ne corrige pas ces différences."
+          },
+          "equipements": {
+            "status": "fail",
+            "note": "Supports courbes, lèvres inégales des gaines et canaux du socle sont présents et conservés. Le dossier à gauche du torse reste dominé par une large bordure lisse ; le petit champ de plis près de la tête ne restitue pas tout le réseau rayonnant du photogramme. Les rangées perlées et les supports de l’instrument sont présents."
+          },
+          "matieres": {
+            "status": "unknown",
+            "note": "Géométrie grise sans matériau et éclairage communs avec la photo. Couleurs, rugosité, réflexion, vieillissement et surfaces cachées restent inconnus. La noirceur d’une zone photographique ne prouve pas une perforation traversante."
+          },
+          "orientation": {
+            "status": "unknown",
+            "note": "Instrument montant à droite et pilote incliné reconnaissables. Caméras estimées, sans calibration de la photo : angles absolus, azimut et pose métrique restent inconnus."
+          },
+          "proportions": {
+            "status": "unknown",
+            "note": "Aucune cote de plateau ou focale établie. Échelle globale, profondeurs ambiguës, longueur complète du tube et rapports métriques restent inconnus. Les écarts certains de dessin sont traités séparément."
+          },
+          "silhouette": {
+            "status": "fail",
+            "note": "Les grandes perforations du carter sont remplacées par des niches et retraits intégrés, sans assimiler toute ombre à un trou. La coque garde cependant de larges surfaces lisses et un retour inférieur en saillie ; la source montre des superpositions de coques plus resserrées et des épaules épaisses autour du moyeu et à gauche. Les fragments sont reconnaissables, leur raccord volumétrique reste différent."
+          },
+          "vues": {
+            "status": "unknown",
+            "note": "Quatre rendus du même candidat confrontés au seul photogramme A, puis lecture inverse des ajouts. Caméras estimées, faces masquées non validées. La terminaison hors cadre reste une fermeture technique, sans attribution au film. Aucun verdict global 1:1."
+          }
+        }
+      }
+    },
+    "independentPhysicsReview": {
+      "actionableFindings": 0,
+      "freeReachableTargets": 44,
+      "triangleDataReproducible": true
+    },
+    "previousCompiledProof": {
+      "sourceCommit": "d7c48cce7ecda9d3c6ed78889de6f7bbe025803d",
+      "manifestSha256": "b28d55c0d083d0781e400c1105384862cf062e82381cf95d097ae434b0d4fe98",
+      "checks": {
+        "dataMenusAndCheckpoints": 63,
+        "wallAndBodyComplement": 21
+      },
+      "proofManifestSha256": "51ef60d84d470bfd039810037d935db7b78a97970625bb17f0996f38766005f0",
+      "scope": "D7 before this mesh/contour continuation; not transferred to a later build."
+    },
+    "globalOneToOneCertified": false
   }
 }

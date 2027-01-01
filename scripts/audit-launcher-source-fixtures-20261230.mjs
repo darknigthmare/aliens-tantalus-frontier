@@ -38,9 +38,105 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "src/spee/game/site.mjs": {
+    "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
+    "variants": [
+      {
+        "currentSha256": "ef9d017c8f958f3fe06d3649989e191ecf97db099de684a8b05f9bdf1cac3a7c",
+        "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            70,
+            323
+          ],
+          [
+            401,
+            988
+          ],
+          [
+            1129,
+            24671
+          ],
+          [
+            24709,
+            26158
+          ],
+          [
+            26195,
+            28995
+          ],
+          [
+            29043,
+            38386
+          ],
+          [
+            38420,
+            51503
+          ],
+          "export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){\n",
+          [
+            51572,
+            51918
+          ],
+          " for(const k of site.boxes)if(hit(k.min,k.max))return false;\n",
+          [
+            52203,
+            52522
+          ],
+          " let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};\n for(const k of site.boxes)test(k.min,k.max);\n",
+          [
+            52951,
+            53111
+          ]
+        ]
+      }
+    ]
+  },
   "tools/spee-assets/build_derelict.py": {
     "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
     "variants": [
+    {
+      "currentSha256": "b3e6d8807cfa68fc11ca84f8356126e4225a4f1a719523fcad421aa408f40586",
+      "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          5025
+        ],
+        "    parts=[]\n    for x in [-1.05,-.7,-.35,0,.35,.7,1.05]:\n        parts.append(tube('vertebral-column',[(x+.10*math.sin(y*1.4),y,.14+.08*math.sin(y*2+x)) for y in [i/12*5.3 for i in range(13)]],.085,SLOT,n=8,smooth=1))\n        for i in range(24):\n            y=.12+i*.218\n            parts.append(tube('stacked-rib',[(x-.16,y,.08),(x,y+.09,.24),(x+.16,y,.08)],.045,SLOT,n=6,smooth=0))\n",
+        [
+          22208,
+          22263
+        ],
+        "    # Giger concept reference, not a claimed film prop measurement:\n    # https://www.avpcentral.com/space-jockey-lore — large reclined chest fused to seat and rising telescope.\n",
+        [
+          22493,
+          22506
+        ],
+        "    parts.append(lathe('dais',[(0,0),(1.65,0),(1.7,.34),(1.1,.55),(.8,.9),(.7,1.15),(0,1.2)],SLOT,n=40))\n    parts.append(loft('seat-spine', [[(math.cos(a)*w,y,z+math.sin(a)*d) for a in [i/24*math.tau for i in range(24)]] for y,z,w,d in [(.7,-.4,1.1,.65),(1.4,-.65,1.15,.65),(2.5,-1,.85,.38),(3.5,-.9,.6,.32),(3.85,-.55,.28,.22)]], SLOT))\n",
+        [
+          26009,
+          26033
+        ],
+        "        parts.append(tube('seat-crown',[(side*.9,1.1,-.7),(side*.95,2,-1.05),(side*.75,3.3,-1.3),(side*.45,3.95,-.7),(side*.2,3.85,-.25)],.13,'carbon',n=10,smooth=1))\n        for i in range(3):\n            parts.append(tube('seat-conduit',[(side*(1+i*.12),.4,-.5),(side*(1+i*.12),1.0,.3),(side*.85,1.4,1),(side*.65,1.5,1.55)],.055+i*.014,'carbon',n=8,smooth=1))\n    torso=loft('fossil-torso',[[(math.cos(a)*w,y+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,y,w,h in [(-1.05,2.55,.38,.5),(-.8,2.55,.68,.62),(-.25,2.23,.82,.68),(.25,1.93,.75,.62),(.7,1.6,.46,.42)]],SLOT)\n    cut(torso,cyl('chest-breach',.22,.9,SLOT,(0,2.65,-.1),n=24));parts.append(torso)\n    parts.append(loft('fossilised-cranium',[[(math.cos(a)*w,3.15+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,w,h in [(-1.2,.24,.28),(-1.02,.4,.43),(-.6,.42,.45),(-.28,.24,.33)]],SLOT))\n    for i in range(16):\n        z=-.9+i*.1;y=2.55-(z+.8)*.65\n        bands=[[-1+j/7*.64 for j in range(8)],[.36+j/7*.64 for j in range(8)]] if -.3<z<.2 else [[-1+j/16*2 for j in range(17)]]\n        for band in bands:parts.append(tube('fossil-rib',[(q*.79,y+math.sqrt(max(0,1-(q*.95)**2))*.64,z) for q in band],.055,SLOT,n=8,smooth=0))\n    for side in [-1,1]:\n        path=[(side*.7,2.65,-.5),(side*1.02,2,.15),(side*.8,1.68,.85),(side*.45,1.82,1.5)]\n        parts.append(tube('fused-arm',path,.17,SLOT,n=12,smooth=1))\n        parts.append(tube('arm-conduit',[(x+side*.1,y+.07,z) for x,y,z in path],.06,'carbon',n=8,smooth=1))\n        for i in range(5):parts.append(tube('hand-bridge',[(side*.45+i*.035,1.83,1.5),(side*.28+i*.03,1.92,1.7),(side*.2+i*.035,1.87,1.88)],.032,SLOT,n=7,smooth=1))\n    parts.append(tube('proboscis',[(0,3.18,-.22),(0,3.05,.12),(0,2.7,.38),(0,2.28,.25),(0,2.02,.5)],.14,SLOT,n=14,smooth=1))\n",
+        [
+          28004,
+          28017
+        ],
+        "    centres=[(1.1,.8,.3),(1.6,1.15,.38),(2.25,1.7,.5),(3.1,2.3,.63),(3.9,2.9,.76),(4.5,3.35,.88)]\n    for y,z,r in centres:\n        rings.append([(math.cos(a)*r,y+math.sin(a)*r*.78,z-math.sin(a)*r*.62) for a in [i/32*math.tau for i in range(32)]])\n    parts.append(loft('rising-telescope',rings,'carbon'))\n    for i in range(19):\n        k=i/18;y=1.1+k*3.4;z=.8+k*2.55;r=.3+k*.58\n        band=[(math.cos(a)*(r+.025),y+math.sin(a)*(r+.025)*.78,z-math.sin(a)*(r+.025)*.62) for a in [j/24*math.tau for j in range(24)]]\n        parts.append(tube('telescope-collar',band+[band[0]],.045,SLOT,n=7,smooth=0))\n    for side in [-1,1]:parts.append(tube('telescope-feed',[(side*.5,.45,-.6),(side*1.1,.45,.7),(side*1.2,1.2,1.6),(side*.7,2.2,2)],.13,'carbon',n=12,smooth=1))\n    return [finish(parts,'fossilised-pilot')]\n",
+        [
+          53319,
+          53556
+        ],
+        "    reset(); objects=build();export(objects,name,export_extras=name=='derelict_hull')\n",
+        [
+          53663,
+          54273
+        ]
+      ]
+    },
       {
         "currentSha256": "5f53809fcf93536e562758e8266cea9347bbba3dfee443f1aa419d9ca4ab463f",
         "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",

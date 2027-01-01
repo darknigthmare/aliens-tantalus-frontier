@@ -6,13 +6,13 @@ export const HADLEY_TABLE_STUDY=Object.freeze({
  coverage:'ALL_VISIBLE_TABLE_LINEWORK_STUDY',registration:'SPEE_SCREEN_FIT_FRONT_EXTENT_ESTIMATED_NOT_CALIBRATED',
  hidden:'UNOBSERVED_NO_COMPLETED_PLAN',width:1024,height:586
 });
-import {HADLEY_TABLE_LINE_PATHS,HADLEY_TABLE_OCCLUSIONS} from './hadley-table-plan-data.mjs';
+import {HADLEY_TABLE_PLAN_LAYERS,HADLEY_TABLE_OCCLUSIONS} from './hadley-table-plan-data.mjs';
 export function drawHadleyTablePlan(canvas){
  const {width:w,height:h}=HADLEY_TABLE_STUDY;canvas.width=w;canvas.height=h;
- const c=canvas.getContext('2d');c.fillStyle='#153f4d';c.fillRect(0,0,w,h);c.strokeStyle='#c2d6d7';c.lineJoin='miter';c.lineCap='butt';c.save();c.beginPath();c.rect(0,0,w,h);for(const polygon of HADLEY_TABLE_OCCLUSIONS){polygon.forEach(([u,v],i)=>{i?c.lineTo(u*w,v*h):c.moveTo(u*w,v*h);});c.closePath();}c.clip('evenodd');
- // Trace all exposed source regions; true cup and arm/hand occlusions remain uncompleted.
- // The blank area is deliberately not completed from a different map or an invented room grid.
- for(const path of HADLEY_TABLE_LINE_PATHS){c.lineWidth=path.width*w/1024;c.beginPath();path.points.forEach(([u,v],i)=>{i?c.lineTo(u*w,v*h):c.moveTo(u*w,v*h);});c.stroke();}
+ const c=canvas.getContext('2d');c.fillStyle='#153f4d';c.fillRect(0,0,w,h);c.save();c.beginPath();c.rect(0,0,w,h);
+ for(const polygon of HADLEY_TABLE_OCCLUSIONS){polygon.forEach(([u,v],i)=>{i?c.lineTo(u*w,v*h):c.moveTo(u*w,v*h);});c.closePath();}c.clip('evenodd');
+ // Closed contours preserve observed junctions and inner gaps; no guessed joins cross hidden areas.
+ for(const layer of HADLEY_TABLE_PLAN_LAYERS){c.fillStyle=layer.color;c.beginPath();for(const polygon of layer.contours){polygon.forEach(([x,y],i)=>{i?c.lineTo(x,y):c.moveTo(x,y);});c.closePath();}c.fill('evenodd');}
  c.restore();return canvas;
 }
 export function createHadleyTableScreen(T,site,own){

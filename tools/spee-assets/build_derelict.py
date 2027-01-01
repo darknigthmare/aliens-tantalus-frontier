@@ -112,6 +112,19 @@ def wall():
         'F':[[(0,-.18,.75),(.25,.03,.8),(.48,.35,.8),(.70,.20,.6),(1,-.15,.3)]],
         'G':[[(0,-.62,.55),(.30,-.38,.85),(.64,.02,.65),(.90,.20,0),(1,.20,0)],[(0,.55,.4),(.28,.30,.8),(.64,.02,.65),(1,-.30,.4)],[(0,-.05,0),(.48,-.10,0),(.68,-.46,.65),(.90,-.55,.5),(1,-.52,.2)]]
     }
+    # Fine channels read in the clear left/right wall fields. Their starts,
+    # crossings and fades are hand-authored interpretations, not a measured
+    # tracing of occluded surfaces. They deform a single rib skin, not rails.
+    fine_routes={
+        'A':[[(0,-.35,.55),(.20,-.18,.85),(.53,.13,.8),(.74,.37,.45),(1,.48,0)],[(0,.76,.45),(.28,.65,.8),(.57,.48,.75),(.84,.24,.65),(1,.05,0)]],
+        'B':[[(0,-.76,.7),(.26,-.65,.85),(.52,-.35,.8),(.74,-.08,.7),(1,.20,.15)],[(0,.22,.65),(.30,.14,.8),(.55,.35,.75),(.82,.57,.45),(1,.55,0)]],
+        'C':[[(0,-.05,.7),(.22,.00,.8),(.49,.26,.85),(.72,.60,.65),(1,.68,.2)],[(0,.80,.35),(.21,.70,.7),(.48,.53,.75),(.66,.27,.25),(1,.20,0)]],
+        'D':[[(0,-.24,.6),(.27,-.11,.85),(.54,.20,.8),(.77,.42,.55),(1,.50,.1)],[(0,.76,.55),(.25,.68,.8),(.50,.50,.85),(.72,.25,.5),(1,-.05,0)]],
+        'E':[[(0,-.78,.7),(.18,-.64,.85),(.43,-.43,.8),(.67,-.23,.7),(1,-.38,0)],[(0,.16,.6),(.27,.06,.8),(.54,-.27,.85),(.76,-.56,.6),(1,-.66,.25)]],
+        'F':[[(0,-.72,.7),(.19,-.54,.8),(.46,-.20,.85),(.72,-.08,.7),(1,-.15,0)],[(0,.61,.45),(.27,.54,.75),(.49,.72,.8),(.72,.60,.65),(1,.20,.2)],[(0,.18,.55),(.20,.29,.8),(.48,.35,.8),(.66,.29,0),(1,.29,0)]],
+        'G':[[(0,-.34,.6),(.24,-.09,.85),(.47,.19,.8),(.72,.36,.65),(1,.24,0)],[(0,.83,.5),(.25,.70,.8),(.51,.42,.75),(.72,.16,.5),(1,-.30,0)]]
+    }
+    core_paths=[]
     def route_at(route,u):
         if u<=route[0][0]:return route[0][1:]
         if u>=route[-1][0]:return route[-1][1:]
@@ -136,11 +149,14 @@ def wall():
                 profile=[(u*scale,d*scale)for u,d in core_section]
             else:
                 profile=[(-.90,-.35)]
-                for across in [-1,-.82,-.60,-.40,-.25,-.05,.20,.45,.70,1]:
+                for across in [-1,-.86,-.72,-.58,-.44,-.30,-.16,-.02,.12,.26,.40,.54,.68,.84,1]:
                     for p0,p1 in zip(section[1:-1],section[2:-1]):
                         if p0[0]<=across<=p1[0]:base=p0[1]+(p1[1]-p0[1])*(across-p0[0])/(p1[0]-p0[0]);break
-                    h,active=contour_union(routes,along,across)
-                    profile.append((across,base-.28*(active-h)*(1-across*across)))
+                    # Narrow negative folds cut the broad skin. Their moving
+                    # route positions merge/fade; the same tubular rail section
+                    # is not copied along the rib or repeated on every row.
+                    hollow=max((h*math.exp(-((across-x)/.115)**2)for x,h in [route_at(route,along)for route in routes]),default=0)
+                    profile.append((across,base-(.12+.48*hollow)*(1-across*across)))
                 profile.append((.68,-.35))
             rings.append([c+n*(p[3]*u)+v*(p[4]*d)for u,d in profile])
         sides=len(rings[0]);verts=[v for ring in rings for v in ring];faces=[]
@@ -189,6 +205,7 @@ def wall():
     joints=list(zip(joint_x,joint_y,joint_z))
     axial=[(.28,0,.12,.034,.043)]+[(*p,w,.050)for p,w in zip(joints,joint_w)]+[(.35,5.3,.12,.031,.039)]
     core_parts.append(bone('continuous-irregular-core',axial,steps=2))
+    core_paths.append((axial,'G'))
     left_targets=[0,0,1,3,3,4,6,6,8,9,10,10,13,13,14,16,16,17]
     right_targets=[0,2,2,3,5,5,6,8,8,10,11,11,12,14,14,15,17,17]
     left_patterns=['A','C','F','B','E','A','D','G','C','B','F','E','G','D','B','A','E','C']
@@ -202,7 +219,7 @@ def wall():
         right=[(1.105,oy+.015,.132,.035,.041),(.94,oy+.003,.148,.055,.061),(.76,oy-.012,.166,.058,.053),(.60,ry+.025,.177,.070,.056),(c+.13,ry,.165,.081,.060),(c-.055,ry-.026,.142,.068,.051)]
         for side,nodes,pattern,target,end in [('L',left,left_patterns[i],left_targets[i],left_ends[i]),('R',right,right_patterns[i],right_targets[i],right_ends[i])]:
             nodes=[(x,y,z,w*thickness,d*thickness)for x,y,z,w,d in nodes]
-            parts.append(bone('branching-longitudinal-bay-fold',nodes,stations=14,routes=ridge_sets[pattern],end=end))
+            parts.append(bone('branching-longitudinal-bay-fold',nodes,stations=12,routes=ridge_sets[pattern]+fine_routes[pattern],end=end))
             # The central overlap samples the same spline, so the primary cut
             # sits inside a fused return rather than forming an exposed sleeve.
             core_parts.append(bone('continuous-spline-root-overlap',nodes,stations=10,start=end-.22,end=min(.96,end+.05),taper=True))
@@ -210,11 +227,13 @@ def wall():
             bend=((p1[0]+dest[0])*.5,(p1[1]+dest[1])*.5,.158)
             root=[(*p0[:3],p0[3]*1.06,p0[4]*1.06),(*p1[:3],p1[3]*1.04,p1[4]*1.04),(*bend,.046,.052),(*dest,joint_w[target],.050)]
             core_parts.append(bone('fused-irregular-rib-return',root,steps=3))
+            core_paths.append((root,pattern))
     return_edges=[(0,2,-.12),(1,3,.14),(2,5,-.13),(4,6,.11),(5,7,.16),(6,9,-.10),(8,10,-.15),(9,12,.13),(11,13,-.11),(12,15,.15),(14,16,-.13),(15,17,.10)]
     for start,end_index,reach in return_edges:
         p0=joints[start];p1=joints[end_index]
         fork=[(*p0,joint_w[start]*.9,.047),((p0[0]+p1[0])*.5+reach,(p0[1]+p1[1])*.5,.174,.039,.049),(*p1,joint_w[end_index]*.9,.047)]
         core_parts.append(bone('interlocking-central-arc',fork,steps=4))
+        core_paths.append((fork,['C','E','B','G'][start%4]))
     # The clear wall in A has a connected, shallow folded field between the
     # larger ribs. This is a sculpted front surface, not a brightness-derived
     # depth map or a texture. Flow is tied to those visible long counter-curves;
@@ -223,23 +242,31 @@ def wall():
     for oy,cy in zip(outer_y,core_y):
         c=centre(cy);bow=min(.12,max(.035,(5.22-oy)*.6))
         flow.append([(-1.105,oy),(-.65,oy+bow*.8),(-.15,cy+.08),(c,cy+.06),(.70,oy-.015),(1.105,oy+.015)])
-    columns=20;verts=[]
+    # Fewer stations along the gentle long field fund more cross-fold faces.
+    # These nine sections represent three uneven shallow folds per interval;
+    # spacing/height differ between authored groups instead of a fixed rail.
+    fold_profiles={
+        'P':[(0,.055),(.10,.126),(.22,.067),(.39,.149),(.51,.076),(.66,.139),(.79,.069),(.90,.119),(1,.055)],
+        'Q':[(0,.055),(.14,.143),(.27,.071),(.43,.128),(.57,.068),(.72,.153),(.84,.075),(.93,.111),(1,.055)],
+        'R':[(0,.055),(.08,.116),(.20,.070),(.36,.156),(.49,.081),(.64,.130),(.78,.069),(.91,.142),(1,.055)],
+        'S':[(0,.055),(.12,.136),(.25,.068),(.41,.146),(.56,.073),(.70,.123),(.83,.070),(.94,.118),(1,.055)]
+    }
+    fold_order=['P','R','Q','P','S','Q','R','S','P','Q','S','R','Q','P','R','S','P']
+    columns=8;verts=[]
     field_patterns=['D','A','G','C','F','B','E','G','B','D','F','A','E','C','G','B','D']
     for row in range(len(flow)-1):
         y=(outer_y[row]+outer_y[row+1])*.5
-        if y<1.7:folds=[(0,.055),(.15,.148),(.35,.070),(.51,.162),(.71,.078),(.88,.143),(1,.055)]
-        elif y<3.6:folds=[(0,.055),(.11,.167),(.29,.075),(.46,.149),(.69,.070),(.84,.157),(1,.055)]
-        else:folds=[(0,.055),(.18,.137),(.36,.070),(.55,.148),(.75,.075),(.90,.130),(1,.055)]
+        folds=fold_profiles[fold_order[row]]
         for k,(fraction,depth)in enumerate(folds[:-1]):
             for col in range(columns):
                 u=col/(columns-1);p=spline_point(flow[row],u);q=spline_point(flow[row+1],u)
                 x=p[0]+(q[0]-p[0])*fraction;y=p[1]+(q[1]-p[1])*fraction
                 strength=.55+.45*math.exp(-((u-.62)/.28)**2)
                 h,active=contour_union(ridge_sets[field_patterns[row]],u,fraction,width=.12,field=True)
-                verts.append((x,y,.055+.112*h*math.sin(math.pi*fraction)**2*strength))
+                verts.append((x,y,.055+(depth-.055)*strength*(.68+.32*h)))
     for col in range(columns):
         x,y=spline_point(flow[-1],col/(columns-1));verts.append((x,y,.055))
-    rows=(len(flow)-1)*6+1
+    rows=(len(flow)-1)*8+1
     faces=[(row*columns+col,row*columns+col+1,(row+1)*columns+col+1,(row+1)*columns+col)for row in range(rows-1)for col in range(columns-1)]
     parts.append(mesh('continuous-shallow-longitudinal-relief-field',verts,faces,SLOT,True))
     # Fuse only the central branching mass; the large fluted shafts and rib
@@ -247,8 +274,35 @@ def wall():
     core=join(core_parts,'fused-branched-wall-core',weighted=False)
     mod=core.modifiers.new('join-core-bones','REMESH');mod.mode='VOXEL';mod.voxel_size=.015;mod.use_smooth_shade=True;apply(core)
     mod=core.modifiers.new('settle-core-junctions','SMOOTH');mod.factor=.17;mod.iterations=2;apply(core)
-    mod=core.modifiers.new('realtime-core','DECIMATE');mod.ratio=.08;mod.use_collapse_triangulate=True;apply(core)
+    mod=core.modifiers.new('realtime-core','DECIMATE');mod.ratio=.078;mod.use_collapse_triangulate=True;apply(core)
     mod=core.modifiers.new('round-core-returns','SMOOTH');mod.factor=.22;mod.iterations=3;apply(core)
+    # Secondary channels on the existing fused front skin. Every channel
+    # follows one of the preserved return/arc paths and may divide or fade.
+    # Sculpt only front-facing vertices; no hidden back detail is inferred.
+    paths=[]
+    for nodes,pattern in core_paths:
+        q=[spline_point(nodes,k/11)for k in range(12)]
+        paths.append((q,ridge_sets[pattern]+fine_routes[pattern]))
+    core.data.update()
+    for vert in core.data.vertices:
+        if vert.normal.z<.18:continue
+        x,y,z=vert.co;best=None
+        for samples,routes in paths:
+            for k,(p,q)in enumerate(zip(samples,samples[1:])):
+                dx=q[0]-p[0];dy=q[1]-p[1];den=dx*dx+dy*dy
+                if den<1e-8:continue
+                f=max(0,min(1,((x-p[0])*dx+(y-p[1])*dy)/den))
+                px=p[0]+f*dx;py=p[1]+f*dy;pz=p[2]+f*(q[2]-p[2]);w=p[3]+f*(q[3]-p[3]);d=p[4]+f*(q[4]-p[4])
+                across=((x-px)*(-dy)+(y-py)*dx)/(math.sqrt(den)*w)
+                if abs(across)>.88 or z<pz:continue
+                fit=abs(z-(pz+d*.72))+.018*abs(across)
+                if best is None or fit<best[0]:best=(fit,across,(k+f)/11,routes,w)
+        if best:
+            fit,across,u,routes,w=best
+            groove=max((h*math.exp(-((across-r)/.19)**2)for r,h in [route_at(route,u)for route in routes]),default=0)
+            depth=.0125*groove*(1-across*across)*min(1,(vert.normal.z-.18)/.5)
+            vert.co.z=max(.070,z-depth)
+    core.data.update()
     core.data.shade_smooth()
     for edge in core.data.edges:edge.use_edge_sharp=False
     parts.append(core)
@@ -544,100 +598,93 @@ def pilot():
             parts.append(tube('organic-saddle',pts,.075,SLOT,n=12,smooth=1))
             parts.append(tube('saddle-inset',[(p[0]+side*.025,p[1],p[2]-.045)for p in pts],.025,'carbon',n=8,smooth=1))
     parts.append(body)
-    # Side-plane traces from film A (pixels, not metric orthographs). Only
-    # the visible silhouette and pockets are traced; depth is authored support.
-    film_outer=[(350,204),(379,190),(406,185),(438,189),(469,204),(477,235),(475,276),(466,320),(452,364),(425,396),(397,405),(371,396),(349,378),(340,343),(333,303),(332,268),(337,233)]
-    film_mouth=[(365,301),(380,281),(401,281),(424,292),(475,302),(490,318),(469,339),(435,339),(408,352),(383,343),(371,326)]
-    film_upper=[(350,266),(367,237),(387,224),(399,228),(399,242),(386,258),(369,276),(355,285),(348,280)]
+    # A supplies open, projected contour fragments, not two closed apertures.
+    # The hidden return and far-side copy are technical closures. Pixel-to-plane
+    # placement, convex depth and section thickness are authored, not measured.
     def film_uv(p):
         dx=p[0]-410;dy=p[1]-300
         return ((dx*.878-dy*.479)/130,(-dx*.479-dy*.878)/130)
-    def smooth_loop(points,steps=5):
+    def smooth_loop(points,steps=6):
         out=[];n=len(points)
         for i in range(n):
             a,b,c,d=[points[j%n]for j in [i-1,i,i+1,i+2]]
             for j in range(steps):
                 t=j/steps;out.append(tuple(.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t)for k in range(2)))
         return out
-    def traced_volume(name,pixels,side,layers,slot=SLOT):
-        uv=[film_uv(p)for p in pixels]
-        if len(uv)>5:uv=smooth_loop(uv)
-        c=(sum(p[0]for p in uv)/len(uv),sum(p[1]for p in uv)/len(uv));profiles=[]
-        if len(layers)>4:
-            for i in range(len(layers)-1):
-                a,b,c0,d=[layers[max(0,min(len(layers)-1,j))]for j in [i-1,i,i+1,i+2]]
-                for j in range(4):
-                    t=j/4;profiles.append(tuple(.5*(2*b[k]+(-a[k]+c0[k])*t+(2*a[k]-5*b[k]+4*c0[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c0[k]+d[k])*t*t*t)for k in range(2)))
-            profiles.append(layers[-1])
-        else:profiles=layers
-        return loft(name,[[axial(c[0]+(t-c[0])*scale,side*x,c[1]+(v-c[1])*scale)for t,v in uv]for x,scale in profiles],slot)
+    def eased(v):
+        v=max(0,min(1,v));return v*v*(3-2*v)
+    def field(trace,width,height,kind='shelf'):
+        pts=[source_curve(trace,k/((len(trace)-1)*6))for k in range((len(trace)-1)*6+1)]
+        return (pts,width,height,kind)
+    fields=[
+        # Broad nested shell steps follow the upper/left source fragments.
+        # These are flattened ledges of the same volume, never round cords.
+        field([(335,273),(342,253),(355,233),(373,217),(392,208),(408,208),(420,219),(427,238),(431,260),(432,279)],(9,7),.060),
+        field([(345,275),(355,253),(369,237),(387,226),(403,221),(414,226),(420,240),(424,259),(425,281)],(6,4),.065),
+        # The dark oblique band is a blind, narrow, varying-section niche.
+        # No closed through-hole contour or guessed lower mouth is supplied.
+        field([(350,300),(360,286),(374,273),(389,261),(399,255)],(7,3),-.245,'niche'),
+        field([(351,309),(363,296),(378,282),(392,270),(402,260)],(5,3),.062,'shelf'),
+        # Short bent mouldings at the instrument junction are independent
+        # local returns. Their ends merge into the underlying vaulted skin.
+        field([(402,245),(409,248),(414,258),(415,278),(411,297)],(4,5),-.105,'niche'),
+        field([(409,250),(416,255),(421,268),(421,285),(417,303)],(3,4),.068),
+        field([(421,260),(428,270),(430,287),(426,305)],(3,4),-.095,'niche'),
+        # The left/under-hub area remains a continuous thick shell. Multiple
+        # offset steps replace the old broad toroidal lower opening.
+        field([(335,300),(341,318),(351,338),(365,356),(382,371),(403,383)],(14,18),.175),
+        field([(346,314),(352,333),(365,350),(381,363),(401,375)],(11,15),.145),
+        field([(360,327),(366,343),(380,357),(398,369),(418,378)],(7,9),-.080,'niche'),
+        field([(381,355),(391,370),(408,384),(425,392)],(9,12),.050),
+    ]
+    def relief(pixel):
+        value=0
+        for points,width,height,kind in fields:
+            nearest=None
+            for i,(a,b)in enumerate(zip(points,points[1:])):
+                dx=b[0]-a[0];dy=b[1]-a[1];s=dx*dx+dy*dy
+                f=max(0,min(1,((pixel[0]-a[0])*dx+(pixel[1]-a[1])*dy)/max(s,.00001)))
+                q=(a[0]+f*dx,a[1]+f*dy);distance=math.hypot(pixel[0]-q[0],pixel[1]-q[1])
+                if nearest is None or distance<nearest[0]:nearest=(distance,(i+f)/(len(points)-1))
+            distance,q=nearest;w=width[0]*(1-q)+width[1]*q
+            ends=eased(q/.09)*eased((1-q)/.10)
+            # C1 bevels enclose a flattened shelf/floor; the cross section is
+            # not a circular tube. Ends taper into the same continuous skin.
+            section=1-eased((distance/w-.44)/.56)
+            value+=height*section*ends
+        return value
+    # Left/top vertices are observed fragments. The low-contrast right/bottom
+    # closure below is a retained technical volume, not a traced film contour.
+    outer=[(329,272),(336,251),(350,231),(367,213),(387,198),(409,185),(431,178),(446,179),(462,184),(475,196),(483,211),(487,226),(482,263),(474,305),(460,351),(442,384),(425,400),(406,397),(380,380),(363,358),(349,340),(339,319),(333,300)]
+    perimeter=smooth_loop(outer,8);count=len(perimeter);center=(407,290);levels=88
     for side in [-1,1]:
-        housing=traced_volume('asymmetric-vaulted-rear-cheek',film_outer,side,[(.22,.38),(.39,.76),(.61,1.00),(.78,1.035),(.94,.96),(1.05,.74),(1.11,.42),(1.125,.03)])
-        from mathutils.bvhtree import BVHTree
-        cheek_surface=BVHTree.FromPolygons([v.co.copy()for v in housing.data.vertices],[tuple(f.vertices)for f in housing.data.polygons])
-        cut(housing,traced_volume('irregular-main-cheek-recess',film_mouth,side,[(.47,.56),(.61,.67),(.77,.79),(.91,.93),(1.10,1.04),(1.40,1.04)]))
-        cut(housing,traced_volume('long-upper-cheek-cavity',film_upper,side,[(.45,.50),(.59,.62),(.76,.80),(.93,.97),(1.10,1.06),(1.40,1.06)]))
-        # A documents narrow bent channels immediately to the right of the
-        # upper opening, not another broad arch or a lower crescent. These
-        # local recesses retain the V8 main openings and outer silhouette.
-        def stepped_channel(trace,width):
-            left=[];right=[]
-            for k,p in enumerate(trace):
-                a=trace[max(0,k-1)];b=trace[min(len(trace)-1,k+1)]
-                dx=b[0]-a[0];dy=b[1]-a[1];length=max(.001,math.hypot(dx,dy))
-                left.append((p[0]-dy/length*width,p[1]+dx/length*width))
-                right.append((p[0]+dy/length*width,p[1]-dx/length*width))
-            return left+right[::-1]
-        for trace,width in [
-            ([(406,237),(414,243),(422,258),(424,277),(418,291)],2.2),
-            ([(415,245),(426,253),(432,271),(431,289)],2.0),
-            ([(400,261),(408,257),(416,265),(417,281),(409,291)],1.9)]:
-            cut(housing,traced_volume('local-stepped-cheek-channel',stepped_channel(trace,width),side,[(.73,.90),(.88,1),(1.18,1)]))
-        cheek_parts=[housing]
-        def cheek_depth(pixel):
-            # Mouldings enter the same convex envelope as the cavities. Their
-            # depth varies across the face instead of floating over a flat cap.
-            t,v=film_uv(pixel)
-            hit,normal,index,distance=cheek_surface.ray_cast(axial(t,side*2,v),Vector((-side,0,0)),3)
-            return abs(hit.x)if hit is not None else .78
-        for label,trace,width,depth in [
-            ('upper-recess-moulded-shell',film_upper,7.0,.068),
-            ('main-recess-upper-return',[(369,301),(380,283),(401,276),(429,289),(460,302)],10.0,.104),
-            ('main-recess-lower-return',[(452,334),(434,333),(410,347),(384,350),(372,329)],9.0,.090),
-            ('outer-cheek-crown',[(343,264),(350,237),(366,217),(391,207),(409,212),(421,223),(424,239),(435,246),(439,263)],6.5,.050),
-            ('lower-cheek-moulded-step',[(350,330),(360,362),(380,384),(404,391),(430,371),(442,351)],10.0,.083),
-            ('nested-main-cheek-shelf',[(383,306),(396,291),(415,299),(443,314)],5.0,.050),
-            ('stepped-upper-cheek-return',[(398,235),(407,241),(415,255),(417,273),(411,285)],3.5,.038),
-            ('nested-elbow-cheek-moulding',[(412,249),(422,256),(426,272),(423,289),(412,301)],3.0,.043),
-            ('lower-elbow-cheek-return',[(398,267),(405,263),(411,271),(410,288),(401,300)],3.2,.035)]:
-            closed=trace is film_upper
-            points=smooth_loop(trace,6) if closed else [source_curve(trace,k/((len(trace)-1)*6))for k in range((len(trace)-1)*6+1)]
-            rings=[]
-            for k,pixel in enumerate(points):
-                previous=points[(k-1)%len(points)]if closed else points[max(0,k-1)]
-                following=points[(k+1)%len(points)]if closed else points[min(len(points)-1,k+1)]
-                dx=following[0]-previous[0];dy=following[1]-previous[1];length=math.hypot(dx,dy)
-                nx,ny=-dy/max(.001,length),dx/max(.001,length)
-                q=k/max(1,len(points)-1);swell=(.58+.42*math.sin(math.pi*q))if not closed else .83+.17*math.sin(q*math.tau+.7)
-                ring=[]
-                for j in range(20):
-                    a=j/20*math.tau;offset=width*swell*math.cos(a)
-                    p=(pixel[0]+nx*offset,pixel[1]+ny*offset);t,v=film_uv(p)
-                    # The broad section is rooted inside the convex shell;
-                    # its uneven overhang makes a real shelf above the recess.
-                    x=cheek_depth(p)-.022+depth*swell*math.sin(a)
-                    ring.append(axial(t,side*x,v))
-                rings.append(ring)
-            if closed:rings.append(rings[0])
-            cheek_parts.append(loft(label,rings,SLOT))
-        # Three straight internal webs rise from the recess floor into the
-        # surrounding cheek. Their depth joins the floor; they are not rods
-        # hung in front of an opening or three dots on a flat plate.
-        for pixels in [[(404,264),(407,262),(412,268),(413,281),(409,285),(406,277)],[(417,271),(420,269),(424,277),(424,291),(420,294),(418,284)],[(430,279),(433,277),(436,285),(434,297),(431,298)]]:
-            cheek_parts.append(traced_volume('irregular-nested-cheek-web',pixels,side,[(.64,.85),(.83,1),(1.01,.90)]))
-        for trace in [[(347,275),(355,257),(371,239),(389,230)],[(376,350),(394,359),(419,349)]]:
-            cheek_parts.append(chain('broken-cheek-edge',[(*axial(*((lambda q:(q[0],side*.91,q[1]))(film_uv(p)))),.027,.03)for p in trace],n=10))
-        parts.append(blend(cheek_parts,'layered-carved-rear-cheek',.011,ratio=.265))
+        vertices=[];faces=[]
+        # A continuous sculpted front has blind floors. Its radius and depth
+        # stay inside the old upper envelope, independent of protected parts.
+        for k in range(levels+1):
+            r=.002+(1-.002)*k/levels
+            for boundary in perimeter:
+                p=(center[0]+(boundary[0]-center[0])*r,center[1]+(boundary[1]-center[1])*r)
+                t,v=film_uv(p)
+                vault=.59+.43*math.sqrt(max(0,1-r*r))
+                # Unequal low-frequency mass follows the visible left shell;
+                # it is a depth interpretation, with no added surface noise.
+                vault+=.030*math.sin((p[1]-210)/155*math.pi)*max(0,(410-p[0])/100)
+                x=vault+relief(p)*eased((1-r)/.045)
+                vertices.append(axial(t,side*x,v))
+        for k in range(levels):
+            for j in range(count):
+                a=k*count+j;b=k*count+(j+1)%count;faces.append((a,b,b+count,a+count))
+        faces.append(tuple(range(count-1,-1,-1)))
+        # Hidden inner closure is deliberately coarse and unornamented.
+        back=len(vertices)
+        for p in perimeter:
+            t,v=film_uv(p);vertices.append(axial(t,side*.26,v))
+        for j in range(count):
+            a=levels*count+j;b=levels*count+(j+1)%count
+            faces.append((a,back+j,back+(j+1)%count,b))
+        faces.append(tuple(back+j for j in range(count)))
+        parts.append(mesh('layered-carved-rear-cheek',vertices,faces,SLOT,True))
     for side in [-1,1]:
         parts.append(chain('rear-housing-fused-lower-lobe',[(side*.38,2.45,.31,.12,.16),(side*.61,2.62,.45,.13,.16),(side*.64,2.99,.70,.12,.14),(side*.60,3.27,.88,.08,.11)],n=18))
         for j in range(3):
@@ -676,7 +723,7 @@ def pilot():
             parts.append(branch)
     out=finish(parts,'fossilised-pilot')
     out['spee_pilot_profile_version']=2
-    out['spee_visual_revision']=9
+    out['spee_visual_revision']=10
     out['spee_metric_status']='EXISTING_GAME_SCALE_UNMEASURED'
     out['spee_reference_sha256']='14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b'
     out['spee_reference_scope']='VISIBLE_WHOLE_PILOT_STRUCTURE_FILM_A'
