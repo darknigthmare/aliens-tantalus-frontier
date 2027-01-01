@@ -114,9 +114,14 @@ function missionInterior(m,seed){
   if(!b||a.id==='pad'||b.id==='pad'||links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))continue;
   if(r()<.55)links.push({a:a.id,b:b.id,wide:r()<.25});}
  const outside=['colony','hive','ruin','forge'].includes(m.env);
- const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});
  const depth=roomDepths(rooms,links,'pad'),order=rooms.slice(1).sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
- site.points=m.objectives.map((o,i)=>{const rm=order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
+ const objectiveRoom=i=>order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
+ // The supplied rig stands 4.10 m tall. Raise the core alone, retaining all original weldable doorways.
+ const brood=m.id==='ch08-solstice-hive'&&m.boss==='queen'&&objectiveRoom(0);
+ if(brood)brood.tall=5.2;
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});
+ if(brood)site.broodRoom=brood.id;
+ site.points=m.objectives.map((o,i)=>{const rm=objectiveRoom(i);
   return {x:rm.x+(i%2?1.4:-1.4),z:rm.z+(i%3-1)*1.2,room:rm.id};});
  site.spots=order.slice(1).map(rm=>({x:rm.x,z:rm.z,room:rm.id,depth:depth.get(rm.id)}));
  return site;

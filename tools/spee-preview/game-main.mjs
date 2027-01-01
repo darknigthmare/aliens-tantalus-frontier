@@ -989,6 +989,10 @@ function fieldEvents(){
     if(e.radio)audio.play('intercept');else outsideSound(e.type==='ceilingRush'?'vent':e.type==='enemyCall'?'suitCall':'kit',e);
     break;
    }
+   case'casteCue':{
+    const reply=enemyCall(e,opt.lang);if(reply)say(null,reply.text,1.52);
+    outsideSound(e.machine?'kit':e.line==='crest'?'thud':'screech',e);break;
+   }
    case'hiveCry':outsideSound('screech',e);break;
    case'synthHit':outsideSound('plate',e);break;
    case'enemyCanister':outsideSound(e.kind==='flash'?'flashCharge':'smokeCharge',e);break;

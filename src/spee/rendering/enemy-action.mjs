@@ -26,10 +26,17 @@ export function attachToSurface(h,e,site){
 }
 export function xenoPose(e,speed,time){
  const waiting=e.ambush>time,leaping=e.leap&&e.leap.until>time;
+ const a=e.casteAction,prime=a?.phase==='windup'?cap(1-a.left/a.span):0;
+ // The supplied heavy biped's forearms sink into the floor at the generic
+ // four-legged gait threshold. Keep the braced bipedal cycle during its rush.
+ const charging=e.kind==='queen'&&a?.move==='charge'&&a.phase==='active';
+ const brace=charging?.55:e.anchored?.72:a?.move==='release'?(a.phase==='windup'?.72*(1-prime):0):
+  prime*(a?.move==='charge'?.67:a?.move==='leap'?.92:.31);
  const pounce=leaping?cap(1-Math.abs(e.leap.at-time)/.54):0;
- return {speed,dead:e.hp<=0,attack:Math.max(cap(e.attack/.45),.62*pounce),
+ const attack=Math.max(cap(e.attack/.45),.62*pounce,prime*.27);
+ return {speed:charging?Math.min(speed,6.9):speed,dead:e.hp<=0,attack:Math.min(attack,1-.6*(e.bow??0)),
   alert:waiting?.18:e.awake?1:0,hurt:time-(e.hurtAt??-1)<.105,
-  crouched:waiting?1:pounce*.7,surface:e.climb};
+  crouched:waiting?1:Math.max(pounce*.7,brace,.72*(e.bow??0)),surface:e.climb};
 }
 
 export function createEnemyAction(T,{op,camera,quality,actor,keep}){
@@ -101,7 +108,7 @@ export function createEnemyAction(T,{op,camera,quality,actor,keep}){
     batch.draw(SHAPE.glow,q,null,.36+1.6*t,q.kind==='flash'?0xd6e8ed:0xeea66d,gain*(calm?.16:.58));
     continue;
    }
-   const w=actors.get(q.id)?.weapon,muzzle=w?.userData.muzzle;
+   const source=actors.get(q.id),w=source?.weapon??source?.tools?.[0],muzzle=w?.userData.muzzle;
    if(muzzle&&w.visible)w.localToWorld(a.fromArray(muzzle));else a.fromArray(q.from);
    const length=b.fromArray(q.to).distanceTo(a),k=1-t/.108;
    batch.draw(SHAPE.glow,a,null,.39,0xff6531,k*(calm?.27:.62));

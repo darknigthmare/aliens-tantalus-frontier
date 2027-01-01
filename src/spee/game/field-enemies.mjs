@@ -3,7 +3,7 @@ import {stepEnemyUnit} from '../core/xeno-ai.mjs';
 import {clearLine} from './site.mjs';
 import {separation as dist} from './field-contact.mjs';
 
-const soldier=e=>e.kind==='pirate'||e.kind==='merc';
+const soldier=e=>e.kind==='pirate'||e.kind==='merc'||e.spec?.lineage==='human';
 const organism=e=>e.ai?.tier&&['drone','warrior','runner','praetorian','neomorph','bigchap'].includes(e.kind);
 const active=e=>e.hp>0&&!e.gone&&!e.hidden&&!e.surrendered&&!e.range;
 const bearing=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z);
@@ -15,7 +15,7 @@ const duck=e=>e.crouch?.34:0;
 const point=e=>({x:e.x,y:e.mid??(e.y??0)+1.16-duck(e),z:e.z});
 const eye=e=>(e.y??0)+1.46-duck(e);
 const upp=e=>e.unit==='upp';
-const commando=e=>upp(e)||e.kind==='merc';
+const commando=e=>upp(e)||e.kind==='merc'||!!e.spec?.rifle;
 const anchor=(a,b,p)=>{
  const x=b.x-a.x,z=b.z-a.z;
  return cap(((p.x-a.x)*x+(p.z-a.z)*z)/(x*x+z*z||1));
@@ -30,7 +30,7 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
  const canFight=!mission.archiveIsolated&&!mission.avp&&!mission.course&&!site.lanes;
  const obscurants=[],canisters=[];
  let radioAt=-1,maskAt=-1,throwAt=-1,serial=0,wrestle=null,action=null;
- const unit=e=>soldier(e)?mission.id.endsWith(':upp_raider')&&e.kind==='pirate'?'upp':e.kind==='merc'?'wy':'security':e.kind==='joe'?'joe':null;
+ const unit=e=>soldier(e)?mission.id.endsWith(':upp_raider')&&e.kind==='pirate'?'upp':e.kind==='merc'||e.spec?.lineage==='human'?'wy':'security':e.kind==='joe'?'joe':e.spec?.machine?'machine':null;
  // The occupied M577 is the target itself. Use the nearest exposed plate, never the driver behind its solids.
  function hull(e,t){
   if(!site.m577Cargo||t!==player||!player.vehicle)return null;
@@ -67,7 +67,7 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
  }
  // Test perception on candidates, prioritising the closest visible threat rather than an unseen bystander.
  function choose(e,targets,previous,range){
-  if(!canFight||e.range||!soldier(e)&&!organism(e)&&e.kind!=='joe')return null;
+  if(!canFight||e.range||!soldier(e)&&!organism(e)&&e.kind!=='joe'&&!e.spec?.machine)return null;
   if(e.think>0){
    if(!e.focus)return previous;
    const t=e.focus==='player'?(targets.includes(player)?player:null):targets.find(q=>q.id===e.focus)??enemies.find(q=>q.id===e.focus&&active(q));
@@ -108,6 +108,11 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
  function wound(e,amount,by,kind,height){
   const u=e.ai,joe=e.kind==='joe',head=joe&&kind==='ballistic'&&height>=e.y+1.54&&height<=e.y+1.9;
   if(joe&&kind==='fire'&&amount<12)return;
+  if(e.spec?.machine){
+   const casing=kind==='ballistic'&&!e.shed?1-u.ballisticArmor:1;
+   const impact=kind==='electric'?1.38:kind==='gas'?0:kind==='fire'?.67:casing;
+   e.hp=u.hp=Math.max(0,e.hp-amount*impact);return;
+  }
   const bullet=kind==='ballistic'&&!head;
   const profile=stepEnemyUnit({...u,hp:e.hp,maxHp:e.max},.05,{
    incomingDamage:amount*(head?1.38:1),damageKind:bullet?'ballistic':kind==='gas'?'gas':'thermal',
@@ -178,6 +183,7 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
  function think(e,t,td,heard){
   const clock=now(),seen=e.visible&&!!t,human=soldier(e);
   if(seen||heard)e.memory={x:seen?t.x:heard[0],z:seen?t.z:heard[2],until:clock+14};
+  if(e.spec?.machine){e.ai.mode=seen?'advance_relentless':'patrol';return;}
   const isolated=human&&seen&&!nearby(e,8).some(q=>sees(e,q));
   const threat=seen&&t===player&&player.aiming&&facing(player,e)>.956&&td<7.5;
   const periphery=threat&&mates.some(m=>m.hp>0&&!m.down&&!m.aboard&&!m.extracted&&dist(m,e)<9&&sees(m,e));
@@ -251,7 +257,7 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
    };
    glare=strength(player)*(gear.eyes==='goggles'?.5:1);
    player.dazzle=Math.max(player.dazzle??0,glare);
-   for(const e of enemies)if(active(e)&&e.kind!=='joe'){
+   for(const e of enemies)if(active(e)&&e.kind!=='joe'&&!e.spec?.machine){
     const n=strength(e);
     if(n>.2){e.blinded=now()+n*1.6;e.visible=false;e.cool=Math.max(e.cool,n);}
    }

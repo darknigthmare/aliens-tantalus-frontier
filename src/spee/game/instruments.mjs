@@ -129,7 +129,8 @@ export function createInstruments({mission,site,nav,player,enemies,mates,civilia
    for(const g of eggs)if(g.state!=='dead')candidate(g,g.y+.45,.5,g.bound>0?['Œuf isolé','Egg contained']:
     g.state==='opening'?['Éclosion imminente','Hatching imminent']:g.state==='closed'?['Œuf viable','Viable egg']:['Coque vide','Empty shell']);
    for(const e of enemies)if(e.hp>0&&!e.gone&&!e.hidden&&e.cloak<.6)candidate(e,e.mid,.61,
-    e.range?['Plaque inerte','Inert plate']:e.kind==='joe'?['Synthétique','Synthetic']:['Activité biologique','Biological activity']);
+    e.range?['Plaque inerte','Inert plate']:e.spec?.lineage==='automaton'?['Automate','Automaton']:
+     e.kind==='joe'||e.spec?.machine?['Synthétique','Synthetic']:['Activité biologique','Biological activity']);
   }else{
    for(const d of site.doors){
     const x=d.axis==='x',sign=Math.sign(x?player.x-d.x:player.z-d.z)||1;

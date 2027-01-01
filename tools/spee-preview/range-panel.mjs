@@ -63,6 +63,8 @@ export function rangeReport({h,btn,sheet,lang,result,entry,back}){
   [l('Temps','Time'),elapsed.toFixed(1)+' s'],
   [l('Points','Points'),points+''],
   ...(c.id!=='recovery'?[[l('Tirs au but','Hit rate'),(shots?Math.min(100,Math.round(hits/shots*100)):0)+' %']]:[]),
+  ...(c.encounter?[[l('Esquives','Dodged'),c.avoided],[l('Charges bloquées','Blocked charges'),c.stopped],
+   [l('Interruptions','Interruptions'),c.interrupted],[l('Crêtes brisées','Crests broken'),c.broken]]:[]),
   ...(c.strikes?[[l('Plein centre','Bullseyes'),c.gold+' / '+c.strikes]]:[]),
   ...(c.id==='select'?[[l('Cibles protégées touchées','Protected plates hit'),c.errors+' / 2']]:[]),
   ...(best?[[l('Meilleur score précédent','Previous best'),best.score+' · '+best.time.toFixed(1)+' s']]:[])

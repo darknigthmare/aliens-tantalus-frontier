@@ -18,3 +18,18 @@
  .range-review{display:grid;grid-template-columns:1fr}
  .range-group{max-width:38%;margin:auto}
 }
+
+.encounter-switch,.encounter-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-block:10px}
+.encounter-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+.encounter-switch button,.encounter-groups button{min-width:0;white-space:normal;line-height:1.13;overflow-wrap:anywhere;letter-spacing:.015em;min-height:38px;height:auto;padding:7px}
+.encounter-groups button{font-size:.87em;text-align:center;padding-inline:3px}
+.encounter-switch button[aria-pressed=true],.encounter-groups button[aria-pressed=true]{color:var(--amber);border-color:currentColor;background-color:#b89e4921}
+.encounter-note{font-size:.87em;line-height:1.3}
+.stores .tabs:has(+.encounter-shelf){background-color:#141c19;box-shadow:0 -16px #141c19}
+.encounter-shelf button{scroll-margin-block:50px 5px}
+.range-events.contact-cards button>div{grid-template-columns:minmax(0,1fr) max-content}
+.range-events.contact-cards small.encounter-best{color:var(--amber);font-variant-numeric:tabular-nums}
+@media (max-width:510px){
+ .encounter-groups button{font-size:.87em;min-height:40px;padding:5px 3px}
+ .encounter-switch,.encounter-groups{margin-block:6px}
+}

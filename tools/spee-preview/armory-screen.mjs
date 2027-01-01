@@ -6,6 +6,7 @@ import {storeOffer,RANKS} from '../../src/spee/game/career.mjs';
 import {FIRE} from '../../src/spee/game/field-sim.mjs';
 import {kitPerks} from '../../src/spee/game/wardrobe.mjs';
 import {coursePicker} from './range-panel.mjs';
+import {exerciseShelf} from './encounter-panel.mjs';
 import {loanGun} from '../../src/spee/game/firing-range.mjs';
 const types={Rifle:'Fusils',Shotgun:'Fusils à pompe',Pistol:'Pistolets',Revolver:'Revolvers',Sniper:'Précision',SMG:'Pistolets-mitrailleurs',Heavy:'Armes lourdes',Sentry:'Sentinelles',Flamethrower:'Incinérateurs',Melee:'Corps à corps',Launcher:'Lanceurs','Grenade launcher':'Lance-grenades',Grenade:'Grenades',Thrown:'Disques','Thrown device':'Engins',Harpoon:'Harpons',Net:'Filets',Bow:'Arcs',Tool:'Outils',Shield:'Bouclier',Energy:'Énergie',Industrial:'Industriel',Chemical:'Chimie',ballistic:'Balistique'};
 const slots={barrel:'Canon',optic:'Optique',side_rail:'Rail',underbarrel:'Support',fire_control:'Sélecteur',magwell:'Magasin',belt_harness:'Harnais',cell_port:'Alimentation',tank_mount:'Réservoir',chamber:'Barillet',stock:'Crosse',grip:'Prise',muzzle:'Bouche',projectile_head:'Pointe',shield_arm:'Poignet',cosmetic:'Plaques'};
@@ -225,7 +226,8 @@ export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,t
  function render(){
   tabs.className="tabs arm-tabs";
   tabs.replaceChildren(...[['rack',l('Armes','Weapons')],['parts',l('Accessoires','Attachments')],['finish',l('Livrées','Finishes')],['presets',l('Montages','Builds')]].map(([k,label])=>btn(label,()=>setTab(k),{cls:k===s.tab?'sel':'','data-bench-tab':k})));
-  body.replaceChildren(tabs,s.tab==='courses'?coursePicker({h,btn,lang,run:id=>trial(draft(s.id),id)}):s.tab==='rack'?rack():s.tab==='parts'?fitting():s.tab==='presets'?presets():paint());
+  const run=id=>trial(draft(s.id),id);
+  body.replaceChildren(tabs,s.tab==='courses'?exerciseShelf({h,btn,lang,run,state:s,weapon:armProfile(s.id),courses:()=>coursePicker({h,btn,lang,run})}):s.tab==='rack'?rack():s.tab==='parts'?fitting():s.tab==='presets'?presets():paint());
   footer.replaceChildren(feedback);
   if(!s.loan&&manifest)footer.append(btn(l('Ordre · Départ','Order · Departure'),manifest,{cls:'main','data-dispatch-open':''}));
   if(s.loan)footer.append(btn('C-02 · '+l('Épreuves','Exercises'),()=>setTab('courses'),{'data-bench-tab':'courses'}));

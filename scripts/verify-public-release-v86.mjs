@@ -2136,6 +2136,18 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_BESTIAIRE.md",
+  "scripts/verify-spee-bestiaire-v226.mjs",
+  "src/spee/game/encounter-drill.mjs",
+  "src/spee/game/encounter-profiles.mjs",
+  "src/spee/game/field-castes.mjs",
+  "src/spee/game/field-defence.mjs",
+  "src/spee/game/field-encounters.mjs",
+  "src/spee/rendering/caste-motion.mjs",
+  "src/spee/rendering/drill-actors.mjs",
+  "tools/spee-preview/encounter-panel.mjs",
+  "tools/spee-preview/verify-contact-models.mjs",
+  "tools/spee-preview/verify-encounter-browser.mjs",
   "docs/spee/V226_FLOTTE_SERVICE.md",
   "scripts/verify-spee-fleet-v226.mjs",
   "src/spee/game/fleet-calls.mjs",

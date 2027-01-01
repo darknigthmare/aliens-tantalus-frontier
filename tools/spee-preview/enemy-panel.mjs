@@ -21,9 +21,26 @@ const lines={
  smoke:['Fumigène !','Smoke out!'],
  flash:['Aveuglante ! Détournez les yeux.','Flash out! Look away.']
 };
+const cues={
+ charge:['Charge ! Sortez de l’axe.','Charge! Move sideways.'],
+ sweep:['Balayage ! Reculez.','Sweep! Back away.'],
+ call:['Appel de la garde.','Calling the guard.'],
+ release:['Les attaches cèdent ! Écartez-vous.','The anchors are snapping! Stand clear.'],
+ leap:['Il bondit !','Incoming leap!'],latch:['Saut vers le casque !','Incoming head strike!'],
+ crest:['Protection frontale brisée.','Frontal armour broken.'],
+ spit:['Projection ! Écartez-vous.','Incoming spray! Step aside.'],
+ bomb:['Projectile en cloche !','Incoming lob!'],mist:['Évitez la brume.','Avoid the mist.'],
+ detonate:['Rupture imminente !','Burst imminent!'],stomp:['Onde de choc !','Shock wave!'],
+ alarm:['Alerte de groupe !','Group alarm!'],shed:['Mue terminée.','Moult complete.'],
+ repair:['Liaison de réparation.','Repair link.'],control:['Bras de contention !','Restraint arms!'],
+ link:['Relais de tir actif.','Fire relay active.'],arc:['Arc électrique !','Electrical arc!'],
+ beam:['Faisceau de visée !','Targeting beam!'],torch:['Jet thermique !','Thermal jet!'],
+ rally:['La section se regroupe.','Squad rallying.'],burst:['Rafale en préparation.','Burst incoming.']
+};
 const tr=(a,lang)=>a?.[lang==='en'?1:0];
 export const contactPrompt=(kind,lang)=>tr(operations[kind],lang);
 export function enemyCall(e,lang){
+ if(e.type==='casteCue'&&Object.hasOwn(cues,e.line))return {speaker:null,text:tr(cues[e.line],lang)};
  if(e.type==='surrender')return {speaker:null,text:tr(e.reason==='truce'?
   ['Cessez-le-feu accepté.','Ceasefire accepted.']:['Arme au sol.','Weapon down.'],lang)};
  if(e.type==='breakFree')return {speaker:null,text:tr(['Prise brisée','Grip broken'],lang)};
