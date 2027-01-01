@@ -2136,6 +2136,13 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_ANTICRENELAGE.json",
+  "docs/spee/V226_ANTICRENELAGE.md",
+  "src/spee/rendering/edge-coverage.mjs",
+  "src/spee/rendering/edge-history.mjs",
+  "tools/spee-preview/verify-edge-coverage-browser.mjs",
+  "tools/spee-preview/verify-edge-coverage.mjs",
+  "tools/spee-preview/verify-edge-game-browser.mjs",
   "docs/spee/V226_ARCHIVES_PHYSIQUES.md",
   "scripts/verify-spee-recorded-sites-v226.mjs",
   "src/spee/game/pala-station.mjs",

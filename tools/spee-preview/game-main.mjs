@@ -115,18 +115,22 @@ function draw(){
  visuals.prepare(scene,{level:detail,token:G.studio??G.view,time:G.time,foreground});
  if(!canvasState||canvasState.level!==opt.quality)canvasState={...imageCapabilities(renderer,opt.quality),level:opt.quality};
  const edge=edgePolicy(canvasState,opt.antialias,profile.pressure);
- const style=[opt.quality,opt.contactAO,opt.volumes,opt.bloom,opt.temporal,edge.samples].join('/');
+ const style=[opt.quality,opt.contactAO,opt.volumes,opt.bloom,opt.temporal,edge.samples,!!edge.coverage].join('/');
  if(chainFor!==style){
   chain?.dispose();chainFor=style;
   chain=canvasState.hdr?createImageChain(T,renderer,{samples:edge.samples,steps:opt.quality>1?18:10,
-   ao:opt.contactAO,fog:opt.volumes,bloom:opt.bloom,temporal:opt.temporal}):null;
+   ao:opt.contactAO,fog:opt.volumes,bloom:opt.bloom,temporal:opt.temporal,coverage:edge.coverage}):null;
  }
  if(!G.studio)G.view?.volumeLevel?.(chain&&opt.volumes?opt.quality:0,profile.pressure,opt.calm);
  if(!chain){shared.planarOn.value=0;renderer.setRenderTarget(null);renderLayers(renderer,scene,camera,foreground);return;}
  const w=canvas.width,b=canvas.height,air=G.studio?null:G.view?.air??null;chain.setSize(w,b);
  const flash=air?.heated?.amount>0||air?.lights?.[0]?.intensity>115;
  if(!G.studio)G.view?.reflect?.(camera,{pressure:profile.pressure,time:G.time,flash,mirror:profile.mirror&&opt.reflection});
- chain.render(scene,camera,{exposure:renderer.toneMappingExposure,time:G.time,air,calm:opt.calm,
+ const actor=G.mode==='field'?G.op?.player:G.mode==='space'?G.space?.site?.field?.player:G.mode==='patrol'?G.patrol?.field?.player:null;
+ const aim=!!(actor?.aiming||actor?.tracker||G.view?.opticView?.opacity>0||G.view?.foot?.opticView?.opacity>0);
+ // Reprojection requires a fixed world frame and a single depth interval.
+ const trackEdges=edge.coverage&&!G.studio&&!G.panel&&!flash&&(G.mode==='hub'&&!G.transit||G.mode==='field'&&!actor?.vehicle&&!actor?.loader&&!actor?.firing&&!actor?.reloading);
+ chain.render(scene,camera,{aim,trackEdges,exposure:renderer.toneMappingExposure,time:G.time,air,calm:opt.calm,
   quality:profile.post,edgeAA:edge.edge,sharpness:profile.sharpness,token:G.studio??G.view,foreground,skipAO:G.mode==='space'&&!foreground&&!G.space?.site});
 }
 function newContext(){
@@ -230,7 +234,7 @@ function optionsScreen(back){
  const yes=[[true,L('on')],[false,L('off')]];
  sheet(L('options'),h('div',{cls:'cols'},h('div',{},sel('lang','optLang',[['fr','Français'],['en','English']],()=>optionsScreen(back)),sel('layout','optLayout',[['azerty','AZERTY'],['qwerty','QWERTY']],()=>optionsScreen(back)),range('sens','optSens',.3,2.5,.1),range('volume','optVolume',0,1,.05),range('voice','optVoice',0,1,.05),range('fx','optFx',0,1,.05),range('amb','optAmb',0,1,.05),range('music','optMusic',0,1,.05),sel('quality','optQuality',[[0,L('low')],[1,L('mid')],[2,L('high')]],()=>optionsScreen(back)),sel('adaptive','optAdaptive',[[0,L('off')],[30,'30 FPS'],[60,'60 FPS']]),
   sel('atmosphere','optAtmosphere',yes),
-  opt.quality?h('details',{cls:'graphic-options'},h('summary',{},L('optRendering')),sel('materials','optMaterials',yes),sel('contactAO','optContact',yes),sel('volumes','optVolumes',yes),sel('temporal','optTemporal',yes),sel('reflection','optReflection',yes),sel('bloom','optBloom',yes),sel('antialias','optAA',[['auto',L('optAAauto')],['edge',L('optAAedge')],['native','MSAA'],['off',L('off')]]),!imageCapabilities(renderer,opt.quality).hdr?h('p',{},L('optNoFloat')):null):null,range('fov','optFov',60,95,1),range('text','optText',.85,1.4,.05),sel('invert','optInvert',yes),sel('shake','optShake',yes),sel('subs','optSubs',yes),sel('screenM314','optM314',yes),sel('third','optThird',yes),sel('calm','optCalm',yes),sel('gore','optGore',yes),sel('body','sv_optBody',[[0,L('sv_full')],[1,L('sv_soft')],[2,L('off')]]),sel('aim','optAim',[[0,L('aimA')],[1,L('aimB')],[2,L('aimC')],[3,L('aimD')]]),
+  opt.quality?h('details',{cls:'graphic-options'},h('summary',{},L('optRendering')),sel('materials','optMaterials',yes),sel('contactAO','optContact',yes),sel('volumes','optVolumes',yes),sel('temporal','optTemporal',yes),sel('reflection','optReflection',yes),sel('bloom','optBloom',yes),sel('antialias','optAA',[['auto',L('optAAauto')],['edge',L('optAAedge')],['coverage',L('optAAcoverage')],['native','MSAA'],['off',L('off')]]),!imageCapabilities(renderer,opt.quality).hdr?h('p',{},L('optNoFloat')):null):null,range('fov','optFov',60,95,1),range('text','optText',.85,1.4,.05),sel('invert','optInvert',yes),sel('shake','optShake',yes),sel('subs','optSubs',yes),sel('screenM314','optM314',yes),sel('third','optThird',yes),sel('calm','optCalm',yes),sel('gore','optGore',yes),sel('body','sv_optBody',[[0,L('sv_full')],[1,L('sv_soft')],[2,L('off')]]),sel('aim','optAim',[[0,L('aimA')],[1,L('aimB')],[2,L('aimC')],[3,L('aimD')]]),
   G.career&&!G.recording?h('label',{cls:'field'},h('span',{},L('optAvp')),h('select',{on:{change:e=>{if(e.target.selectedIndex===1)G.career.avp.enableAvpOptIn({explicitConsent:true});else G.career.avp.disableAvp?.();persist();}}},[L('off'),L('on')].map((n,i)=>h('option',{selected:Boolean(G.career.avp.state.enabled)===Boolean(i)},n)))):null),
   h('div',{},h('h3',{style:'margin-top:0'},L('controls')),h('dl',{},BINDINGS.map(([k,codes])=>[h('dt',{},L(k)),h('dd',{},codes.map(c=>/^Key|^Shift|^Space/.test(c)?btn(keyName(c),()=>{G.rebind={code:c,back:()=>optionsScreen(back)};sheet(L(k),h('p',{},L('pressKey')),[],420,null);},{cls:'key'}):keyName(c)))])),h('p',{},L('rebind')),h('h3',{},'P-5000'),
     h('p',{},pair(['Clics gauche et droit pour frapper, ensemble pour un coup double.','Left and right click strike. Press both for a double strike.'])),

@@ -46,6 +46,7 @@ const T={
  newMarine:['Fiche d\'incorporation','Enlistment record'],lastName:['Nom','Last name'],callsign:['Indicatif','Callsign'],skin:['Peau','Skin'],hairTone:['Cheveux','Hair'],body:['Corps','Body'],bodyM:['Masculin','Male'],bodyF:['Féminin','Female'],difficulty:['Difficulté','Difficulty'],diff0:['Clémente','Lenient'],diff1:['Normale','Standard'],diff2:['Sévère','Severe'],enlist:['Signer','Sign'],
  pause:['Pause','Paused'],continue:['Continuer','Resume'],quitMission:['Abandonner la mission','Abandon mission'],backTitle:['Retour au titre','Back to title'],saved:['Partie enregistrée','Game saved'],controls:['Commandes','Controls'],
  optAA:['Anticrénelage','Anti-aliasing'],optAAauto:['Automatique','Automatic'],optAAedge:['Lissage des contours','Edge filter'],
+ optAAcoverage:['Contours sur deux images','Two-frame edges'],
  optAdaptive:['Fréquence visée','Target frame rate'],optRendering:['Rendu avancé','Advanced rendering'],
  optMaterials:['Détails des matériaux','Material detail'],optContact:['Occlusion de contact','Contact occlusion'],
  optAtmosphere:['Couches du ciel et météo planétaire','Atmosphere and planetary weather'],

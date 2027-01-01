@@ -1,0 +1,711 @@
+{
+ "project": "USCM SPEE V226 · Anticrénelage WebGL 2 · Three.js r180",
+ "candidates": [
+  {
+   "technology": "MSAA natif plafonné",
+   "status": "benchmarked",
+   "evidence": [
+    "edgePolicy et imageCapabilities dans frame-budget.mjs",
+    "Correspondance des formats RGBA16F et DEPTH_COMPONENT24, 4 échantillons mesurés dans Chromium."
+   ],
+   "fallback": "Filtre spatial léger du mode Automatique si le budget ou les formats empêchent les échantillons natifs.",
+   "next_action": "Comparer la consommation des tampons multisamples sur cartes et téléphones réels.",
+   "rank": [
+    5,
+    5,
+    1,
+    2
+   ],
+   "score": 8.33,
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2"
+  },
+  {
+   "technology": "Lissage des contours existant",
+   "status": "benchmarked",
+   "evidence": [
+    "Résolution en sortie de post.mjs sans tampon auxiliaire.",
+    "Comparaison sur deux mires et sur les mêmes images du jeu."
+   ],
+   "fallback": "Le coût se réduit encore en arrêtant le filtre au palier 4 du mode Automatique.",
+   "next_action": "Conserver cette solution lorsque le coût prime sur les détails obliques.",
+   "rank": [
+    3,
+    5,
+    1,
+    1
+   ],
+   "score": 7.5,
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2"
+  },
+  {
+   "technology": "Estimation spatiale de la couverture locale",
+   "status": "benchmarked",
+   "evidence": [
+    "edge-coverage.mjs",
+    "Mires géométriques traversées par douze orientations, référence analytique du carré pixel.",
+    "Cas du M42A avec AFE Sargodha et traits synthétiques de largeur un pixel."
+   ],
+   "fallback": "Lissage des contours existant au deuxième palier de charge puis sortie simple au quatrième.",
+   "next_action": "Étendre les essais aux diagonales fines avec transparence et aux écrans mobiles.",
+   "rank": [
+    4,
+    4,
+    3,
+    2
+   ],
+   "score": 3.2,
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2"
+  },
+  {
+   "technology": "Guide de contour sur deux images",
+   "status": "benchmarked",
+   "evidence": [
+    "edge-history.mjs, edge-coverage.mjs et game-main.mjs",
+    "Tampon RGBA8 à profondeur logarithmique, contrôle de quatre échantillons et test d’une occultation.",
+    "Le cas limite du déplacement sous-pixel à profondeur égale est mesuré sans mélange des anciennes couleurs."
+   ],
+   "fallback": "Contour spatial si une condition de réutilisation manque, si le mode calme est actif ou dès le premier palier de charge.",
+   "next_action": "Mesurer les mouvements lents et les coûts sur un GPU physique avant toute décision d’activation automatique.",
+   "rank": [
+    3,
+    4,
+    3,
+    3
+   ],
+   "score": 2,
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2"
+  },
+  {
+   "technology": "TAA global et reconstruction temporelle de résolution supérieure",
+   "status": "deferred",
+   "evidence": [
+    "Les mains, les étuis, le verre et les particules ne fournissent pas de vecteurs de déplacement indépendants.",
+    "Une translation de 0,22 pixel à profondeur et contraste constants reste ambiguë."
+   ],
+   "fallback": "Le mode Automatique conserve sa sélection de MSAA ou du lissage spatial.",
+   "next_action": "Mesurer les vecteurs par objet et les masques de transparence avant toute accumulation de plusieurs images.",
+   "rank": [
+    3,
+    2,
+    5,
+    5
+   ],
+   "score": 0.6,
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2"
+  }
+ ],
+ "rank": [
+  "benefit",
+  "confidence",
+  "effort",
+  "risk"
+ ],
+ "benchmark": {
+  "description": "Chromium 154 sous ANGLE SwiftShader. Temps GL logiciels avec attente par lecture d’un pixel. Chaque variante dispose des mêmes poses, graine et projections. Les deux chaînes restent en mémoire simultanément pour éviter de chronométrer une recompilation à chaque image. GPU physique et VRAM inconnus.",
+  "columns": [
+   "samples",
+   "median_ms",
+   "p95_ms",
+   "p99_ms",
+   "submit_median_ms",
+   "gl_median_ms",
+   "gl_samples",
+   "mean_draw_calls",
+   "mean_triangles",
+   "peak_textures_shared",
+   "peak_geometries_shared",
+   "peak_JS_heap_shared_MiB",
+   "peak_guide_bytes"
+  ],
+  "runs": [
+   {
+    "config": {
+     "scene": "bars-in-front-23deg",
+     "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "resolution": [
+      256,
+      144
+     ],
+     "settings": {
+      "calm": false,
+      "guide": "optional",
+      "samples": 4,
+      "warmup": 3,
+      "steps": 10,
+      "trials": 3
+     },
+     "build_mode": "Three r180 / WebGL2 module",
+     "camera_path": "pan-x37-y27-v1",
+     "seed": 2183
+    },
+    "metrics": {
+     "legacy": [
+      30,
+      33.45,
+      68,
+      103.8,
+      0.1,
+      24.89,
+      30,
+      3,
+      62,
+      19,
+      9,
+      9.53,
+      0
+     ],
+     "spatial": [
+      30,
+      44.95,
+      88.5,
+      125.5,
+      0.1,
+      40.21,
+      30,
+      3,
+      62,
+      19,
+      9,
+      9.53,
+      0
+     ],
+     "guide": [
+      30,
+      57.35,
+      83.2,
+      84,
+      0.2,
+      52.33,
+      30,
+      4,
+      64,
+      19,
+      9,
+      9.53,
+      147456
+     ],
+     "native": [
+      30,
+      27.75,
+      74.7,
+      81.9,
+      0.1,
+      21.0,
+      30,
+      3,
+      62,
+      19,
+      9,
+      9.53,
+      0
+     ]
+    }
+   },
+   {
+    "config": {
+     "scene": "stripe-geometry-23deg",
+     "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "resolution": [
+      512,
+      288
+     ],
+     "settings": {
+      "calm": false,
+      "guide": "optional",
+      "samples": 4,
+      "warmup": 3,
+      "steps": 10,
+      "trials": 3
+     },
+     "build_mode": "Three r180 / WebGL2 module",
+     "camera_path": "pan-x37-y27-v1",
+     "seed": 2183
+    },
+    "metrics": {
+     "legacy": [
+      30,
+      362.6,
+      718.6,
+      795,
+      0.2,
+      294.14,
+      30,
+      2,
+      208,
+      19,
+      8,
+      15.88,
+      0
+     ],
+     "spatial": [
+      30,
+      607.25,
+      1232.9,
+      1276.1,
+      0.1,
+      580.78,
+      30,
+      2,
+      208,
+      19,
+      8,
+      15.88,
+      0
+     ],
+     "guide": [
+      30,
+      726.05,
+      1150.6,
+      1333.5,
+      0.3,
+      686.52,
+      30,
+      3,
+      210,
+      19,
+      8,
+      15.88,
+      589824
+     ],
+     "native": [
+      30,
+      521.85,
+      1160.9,
+      1776,
+      0.2,
+      503.76,
+      30,
+      2,
+      208,
+      19,
+      8,
+      15.89,
+      0
+     ]
+    }
+   },
+   {
+    "config": {
+     "scene": "C",
+     "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "resolution": [
+      384,
+      216
+     ],
+     "settings": {
+      "quality": 1,
+      "warmup": 3,
+      "steps": 5,
+      "trials": 3,
+      "calm": false,
+      "temporal": false,
+      "reflection": false
+     },
+     "build_mode": "production",
+     "camera_path": "open-door-pan-v1",
+     "seed": 2183
+    },
+    "metrics": {
+     "legacy": [
+      15,
+      3203.4,
+      5194.8,
+      5194.8,
+      41.7,
+      3095.49,
+      15,
+      891.4,
+      598051.6,
+      115,
+      432,
+      191.69,
+      0
+     ],
+     "guide": [
+      15,
+      2812.5,
+      4926.2,
+      4926.2,
+      36.2,
+      2764.51,
+      15,
+      892.4,
+      598053.6,
+      115,
+      432,
+      187.62,
+      331776
+     ]
+    },
+    "update_median_ms": 9.7
+   },
+   {
+    "config": {
+     "scene": "colony",
+     "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "resolution": [
+      384,
+      216
+     ],
+     "settings": {
+      "quality": 1,
+      "warmup": 3,
+      "steps": 5,
+      "trials": 3,
+      "calm": false,
+      "temporal": false,
+      "reflection": false
+     },
+     "build_mode": "production",
+     "camera_path": "open-door-pan-v1",
+     "seed": 2183
+    },
+    "metrics": {
+     "legacy": [
+      15,
+      3305.2,
+      4238.1,
+      4238.1,
+      39.6,
+      3246.76,
+      15,
+      654,
+      1011894,
+      136,
+      533,
+      191.9,
+      0
+     ],
+     "guide": [
+      15,
+      3311.5,
+      4411.3,
+      4411.3,
+      39.2,
+      3258.66,
+      15,
+      655,
+      1011896,
+      136,
+      533,
+      192.07,
+      331776
+     ]
+    },
+    "update_median_ms": 2
+   }
+  ]
+ },
+ "charts": {
+  "columns": [
+   "mse_rgb",
+   "mae_rgb",
+   "peak_channel",
+   "delta_mse_rgb",
+   "delta_mae_rgb",
+   "delta_peak_channel"
+  ],
+  "runs": [
+   {
+    "scene": "bars-in-front-23deg",
+    "resolution": [
+     256,
+     144
+    ],
+    "angles": [
+     5,
+     12,
+     23,
+     31,
+     37,
+     45,
+     57,
+     74,
+     89,
+     113,
+     135,
+     157
+    ],
+    "frames": 48,
+    "samples": 4,
+    "values": {
+     "off": [
+      356.72,
+      5.486,
+      138,
+      532.737,
+      6.98,
+      173
+     ],
+     "legacy": [
+      117.497,
+      3.06,
+      132,
+      215.92,
+      4.456,
+      148
+     ],
+     "spatial": [
+      83.44,
+      2.56,
+      136,
+      147.056,
+      3.556,
+      172
+     ],
+     "guide": [
+      77.472,
+      2.444,
+      136,
+      130.667,
+      3.32,
+      172
+     ],
+     "native": [
+      44.27,
+      1.971,
+      81,
+      92.056,
+      3.03,
+      105
+     ]
+    },
+    "cases": {
+     "arm": 0,
+     "aim": 0,
+     "calm": 0,
+     "exposed": 0,
+     "hidden": 0,
+     "move": 0,
+     "similar": 0,
+     "letters": 0,
+     "fixed": 0,
+     "warp": 0,
+     "token": 0,
+     "pressure": 0,
+     "moving-edge": 0,
+     "replaced": 0
+    },
+    "tinted_delta": {
+     "pixels": 36864,
+     "changed": 0,
+     "mae": 0,
+     "mse": 0,
+     "peak": 0
+    },
+    "sliding_delta": {
+     "pixels": 36864,
+     "changed": 1962,
+     "mae": 0.604,
+     "mse": 9.488,
+     "peak": 26
+    }
+   },
+   {
+    "scene": "stripe-geometry-23deg",
+    "resolution": [
+     512,
+     288
+    ],
+    "angles": [
+     5,
+     12,
+     23,
+     31,
+     37,
+     45,
+     57,
+     74,
+     89,
+     113,
+     135,
+     157
+    ],
+    "frames": 48,
+    "samples": 4,
+    "values": {
+     "off": [
+      327.715,
+      5.357,
+      138,
+      492.33,
+      6.825,
+      173
+     ],
+     "legacy": [
+      119.699,
+      3.257,
+      136,
+      214.165,
+      4.598,
+      149
+     ],
+     "spatial": [
+      89.384,
+      2.837,
+      138,
+      156.558,
+      3.845,
+      176
+     ],
+     "guide": [
+      84.241,
+      2.737,
+      138,
+      142.216,
+      3.639,
+      173
+     ],
+     "native": [
+      41.15,
+      1.941,
+      81,
+      85.166,
+      2.959,
+      105
+     ]
+    },
+    "cases": {
+     "arm": 0,
+     "aim": 0,
+     "calm": 0,
+     "exposed": 0,
+     "hidden": 0,
+     "move": 0,
+     "similar": 0,
+     "letters": 0,
+     "fixed": 0,
+     "warp": 0,
+     "token": 0,
+     "pressure": 0,
+     "moving-edge": 0,
+     "replaced": 0
+    },
+    "tinted_delta": {
+     "pixels": 147456,
+     "changed": 0,
+     "mae": 0,
+     "mse": 0,
+     "peak": 0
+    },
+    "sliding_delta": {
+     "pixels": 147456,
+     "changed": 7956,
+     "mae": 0.608,
+     "mse": 9.506,
+     "peak": 63
+    }
+   }
+  ]
+ },
+ "game": {
+  "columns": [
+   "scene",
+   "quality",
+   "frames",
+   "hdr_coverage_frames",
+   "near_samples",
+   "spatial_and_guided_changes",
+   "guide_only_changes",
+   "peak_guide_change"
+  ],
+  "summary": [
+   [
+    "C",
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "colony",
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "scope",
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "C",
+    1,
+    9,
+    8,
+    3,
+    7395,
+    54,
+    12
+   ],
+   [
+    "colony",
+    1,
+    10,
+    9,
+    86207,
+    6874,
+    4,
+    9
+   ],
+   [
+    "scope",
+    1,
+    5,
+    5,
+    34678,
+    2026,
+    2,
+    1
+   ],
+   [
+    "C",
+    2,
+    9,
+    8,
+    3,
+    7697,
+    52,
+    12
+   ],
+   [
+    "colony",
+    2,
+    10,
+    9,
+    86207,
+    6879,
+    5,
+    9
+   ],
+   [
+    "scope",
+    2,
+    5,
+    5,
+    34678,
+    2063,
+    2,
+    1
+   ]
+  ],
+  "equal": [
+   "centre < 5 % de la hauteur et 46,9 % en visée",
+   "profondeur < 1,63 m",
+   "guide sous 34 % de la hauteur ou à moins de 2,59 m",
+   "projection de la caméra avant et après le dessin"
+  ]
+ }
+}

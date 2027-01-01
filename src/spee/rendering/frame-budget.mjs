@@ -96,6 +96,9 @@ export function createGpuClock(renderer){
 // fallback uses a single colour pass and has no history or motion vectors.
 export function edgePolicy(capabilities,mode='auto',pressure=0){
  if(!capabilities.hdr)return {samples:0,edge:false};
+ // The optional two-frame edge estimate yields its guide first, then its
+ // extra neighbourhood taps. Native MSAA and Automatic remain unchanged.
+ if(mode==='coverage')return pressure<2?{samples:0,edge:true,coverage:true}:{samples:0,edge:pressure<4};
  const allowed=mode!=='off'&&mode!=='edge'&&(mode==='native'||pressure<2);
  const samples=allowed?capabilities.samples:0;
  return {samples,edge:!samples&&mode!=='off'&&(mode!=='auto'||pressure<4)};
