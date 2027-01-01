@@ -38,6 +38,27 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "scripts/verify-reload-ci-parallel-pass5.mjs": {
+    "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+    "variants": [
+      {
+        "currentSha256": "39582258002abfb276ff80a4a2a09b278a83be184e04450b2f1cee73ffbb45e4",
+        "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            16111
+          ],
+          "  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');\n",
+          [
+            16232,
+            16812
+          ]
+        ]
+      }
+    ]
+  },
   "scripts/verify-crew-sheet-holes-v188.mjs": {
     "fixtureSha256": "ef9d601787858d0b857cdac135b68ca56109d11463f41f4a1cd294eff23777ad",
     "variants": [
@@ -951,6 +972,23 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/verify-xeno-franchise-stages-audit-v192.mjs": {
     "fixtureSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
     "variants": [
+    {
+      "currentSha256": "71cb36b4f64e5f6fc2c00758d7a5f1b2a151aac1bd8b2513b3f5fbdafd32dd82",
+      "fixtureSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          2548
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2666,
+          15463
+        ]
+      ]
+    },
       {
         "currentSha256": "0e0b457119fc04bfc65012962b346596f309ea35145da2ac6263e21d50a060ef",
         "fixtureSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
@@ -972,6 +1010,23 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": {
     "fixtureSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
     "variants": [
+    {
+      "currentSha256": "5840f843eca9964d7ba0e4065d16e9527a89d6148204f15d15d8d8fdf00bbc4f",
+      "fixtureSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          2144
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2262,
+          10641
+        ]
+      ]
+    },
       {
         "currentSha256": "e26902965e4766bb1272edcba2ddf79f51fc21611f778ab8d2f2f94d00f4e80f",
         "fixtureSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
@@ -993,6 +1048,23 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": {
     "fixtureSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
     "variants": [
+    {
+      "currentSha256": "edc94d8ad2db47b885f5c0080e9a6ae10c36599efd0d5ff4704e4e7689c0d453",
+      "fixtureSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          1894
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2012,
+          10274
+        ]
+      ]
+    },
       {
         "currentSha256": "b6db3702e89933646785b2bb9ac943411c8177c3837a817997cbd03f12638a96",
         "fixtureSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",

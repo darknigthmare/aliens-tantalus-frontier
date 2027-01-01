@@ -1,5 +1,5 @@
 import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
-import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';
+import {publishedCiWorkflowPass5} from './ci-workflow-current-inputs-20270102.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -200,7 +200,7 @@ test('release parallel cancellation stops both groups and their real server chil
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
 test('CI fixture adapter recovers both exact published workflows and rejects old or corrupted current bytes',async()=>{
-  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');
+  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-current-inputs-20270102.mjs');
   for(const path of Object.keys(CI_WORKFLOW_FIXTURES_PASS5)){
     const bytes=readFileSync(join(root,path)),old=publishedCiWorkflowPass5(path,bytes);
     const git=execFileSync('git',['show','ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6:'+path],{cwd:root});

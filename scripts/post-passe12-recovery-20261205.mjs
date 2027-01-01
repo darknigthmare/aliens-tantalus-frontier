@@ -21,6 +21,23 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/verify-reload-ci-parallel-pass5.mjs": [
+    {
+      "currentSha256": "39582258002abfb276ff80a4a2a09b278a83be184e04450b2f1cee73ffbb45e4",
+      "previousSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+      "edits": [
+        [
+          0,
+          16111
+        ],
+        "  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');\n",
+        [
+          16232,
+          16812
+        ]
+      ]
+    },
+  ],
   "scripts/verify-crew-sheet-holes-v188.mjs": [
     {
       "currentSha256": "97c9f01ecfbaa4f72e842081d5728d18a0e4ace541e065e54780ace75593e0d4",
@@ -773,6 +790,22 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/verify-xeno-franchise-stages-audit-v192.mjs": [
     {
+      "currentSha256": "71cb36b4f64e5f6fc2c00758d7a5f1b2a151aac1bd8b2513b3f5fbdafd32dd82",
+      "previousSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
+      "edits": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          2548
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2666,
+          15463
+        ]
+      ]
+    },
+    {
       "currentSha256": "0e0b457119fc04bfc65012962b346596f309ea35145da2ac6263e21d50a060ef",
       "previousSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
       "edits": [
@@ -790,6 +823,22 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": [
     {
+      "currentSha256": "5840f843eca9964d7ba0e4065d16e9527a89d6148204f15d15d8d8fdf00bbc4f",
+      "previousSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
+      "edits": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          2144
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2262,
+          10641
+        ]
+      ]
+    },
+    {
       "currentSha256": "e26902965e4766bb1272edcba2ddf79f51fc21611f778ab8d2f2f94d00f4e80f",
       "previousSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
       "edits": [
@@ -806,6 +855,22 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": [
+    {
+      "currentSha256": "edc94d8ad2db47b885f5c0080e9a6ae10c36599efd0d5ff4704e4e7689c0d453",
+      "previousSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
+      "edits": [
+        "import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';\n",
+        [
+          185,
+          1894
+        ],
+        "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+        [
+          2012,
+          10274
+        ]
+      ]
+    },
     {
       "currentSha256": "b6db3702e89933646785b2bb9ac943411c8177c3837a817997cbd03f12638a96",
       "previousSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
@@ -2243,6 +2308,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "016d01bd67bd2e263a88bc60a88ee7008751f95cfec289182ff030d93871e126",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          169004,
+          187890
+        ],
+        [
+          188053,
+          192170
+        ],
+        [
+          192223,
+          196566
+        ]
+      ]
+    },
     {
       "currentSha256": "9483a8f0a35c457f033bea061d3c9a27ef8759f35c5581d8920f3fde35017c6d",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
