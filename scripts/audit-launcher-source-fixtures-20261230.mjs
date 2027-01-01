@@ -38,6 +38,36 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "scripts/qa-xeno-trials-capture-reception-v158.py": {
+    "fixtureSha256": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+    "variants": [
+      {
+        "currentSha256": "6332d23fc899829d0f5a5b83c1d170a08cbd0185068316aa892b99341bff5ca1",
+        "fixtureSha256": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            9690
+          ],
+          "                if(v?.clip==='release'&&!receipts.release)receipts.release=frame();\n",
+          [
+            10216,
+            13601
+          ],
+          [
+            13706,
+            13980
+          ],
+          "            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153'))\n",
+          [
+            14550,
+            15825
+          ]
+        ]
+      }
+    ]
+  },
   "scripts/verify-reload-ci-parallel-pass5.mjs": {
     "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
     "variants": [

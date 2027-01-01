@@ -21,6 +21,32 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/qa-xeno-trials-capture-reception-v158.py": [
+    {
+      "currentSha256": "6332d23fc899829d0f5a5b83c1d170a08cbd0185068316aa892b99341bff5ca1",
+      "previousSha256": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+      "edits": [
+        [
+          0,
+          9690
+        ],
+        "                if(v?.clip==='release'&&!receipts.release)receipts.release=frame();\n",
+        [
+          10216,
+          13601
+        ],
+        [
+          13706,
+          13980
+        ],
+        "            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153'))\n",
+        [
+          14550,
+          15825
+        ]
+      ]
+    },
+  ],
   "scripts/verify-reload-ci-parallel-pass5.mjs": [
     {
       "currentSha256": "39582258002abfb276ff80a4a2a09b278a83be184e04450b2f1cee73ffbb45e4",

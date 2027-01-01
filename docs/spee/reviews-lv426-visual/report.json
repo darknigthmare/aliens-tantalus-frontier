@@ -1,0 +1,915 @@
+{
+  "schema": 1,
+  "scope": "LV-426 visible local revisions and actual compiled runtime verification; no complete 1:1 certification.",
+  "build": {
+    "sourceCommit": "1e6e426f5842d448f4f3849c26a7e5f93d735272",
+    "buildId": "143.0.0+1e6e426f5842",
+    "manifestSha256": "2d572b13c12fb89e787a75e116d451ce056ce83b2e6723534e352f33add64533",
+    "saveSchema": 52
+  },
+  "compiledAssetsByteExact": [
+    {
+      "sourcePath": "tools/spee-assets/models/derelict_pilot.glb",
+      "compiledPath": "uscm/assets/derelict_pilot-7ZDHyHwB.glb",
+      "sha256": "d5aa09ebe91190d037229eaec09d98dbc9317bfd5bb04c2bf7b9aba68b70fc19",
+      "bytes": 4286372
+    },
+    {
+      "sourcePath": "tools/spee-assets/models/hh_sentry_terminal.glb",
+      "compiledPath": "uscm/assets/hh_sentry_terminal-CwRlfmI6.glb",
+      "sha256": "d462a98456029e11c9a9f8317e676ee0f8f0d93044701187f9056fe3e1026650",
+      "bytes": 97724
+    }
+  ],
+  "independentVisibleReviews": [
+    {
+      "subject": "hadley-film-operations",
+      "binding": "2ac6ed6be70da2a01b97351d5d131bc66f390798c5cb26e61a8110fc386b97db",
+      "scope": "Hadley Ops FILMS : baies, trame du plafond, panneaux et paire de caches ronds. Captures de la variante SPEE sur son volume existant, pas de certification du plateau complet. Plan métrique, orientation absolue, projection et matières du film non calibrés.",
+      "artifact": "after-v5/ops-wall.jpg",
+      "checks": {
+        "anatomie": {
+          "status": "unknown",
+          "note": "Hors périmètre : aucun élément anatomique ne valide l'architecture Ops."
+        },
+        "couleurs": {
+          "status": "unknown",
+          "note": "Les éclairages du film et du rendu sont différents. Teintes propres des panneaux, caches et baies non isolables de la lumière et de l'étalonnage ; les zones brillantes des caches ne prouvent pas un relief supplémentaire."
+        },
+        "equipements": {
+          "status": "pass",
+          "note": "Dans le module comparable : deux caches, une traverse cylindrique, une grille basse à lèvre, des panneaux encadrés et leurs couronnements sont visibles. Aucun troisième cache ni grille parasite n'y apparaît. Pas d'omission certaine supplémentaire dans ces portions. Baies et nombre total de travées hors cadrage source restent non vérifiés."
+        },
+        "matieres": {
+          "status": "unknown",
+          "note": "Métal, peinture, rugosité, reflets des caches et nature des baies restent inconnus faute de conditions lumineuses comparables."
+        },
+        "orientation": {
+          "status": "unknown",
+          "note": "La paire et la grille sont verticales, la traverse horizontale. Les axes absolus des murs, baies et plafond ainsi que l'orientation du plateau restent inconnus sans caméra ou plan calibrés."
+        },
+        "proportions": {
+          "status": "unknown",
+          "note": "La succession des parties est lisible, mais aucune cote ni projection commune n'est établie. Distances du plateau, dimensions des baies, maille du plafond et rapports métriques des cadres/caches restent inconnus. Aucun pixel-match validé."
+        },
+        "silhouette": {
+          "status": "pass",
+          "note": "La succession traverse ronde, couronnement à épaules obliques avec trait horizontal, cadre biseauté et champ rentrant se retrouve dans le détail. Paire de caches ronds et grille verticale à lèvre également présentes. Aucun contour ajouté ou omis certain dans ces portions comparables. Ce pass porte sur les traits lisibles, sans certifier le profil métrique ni les parties cachées."
+        },
+        "textures": {
+          "status": "unknown",
+          "note": "Les détails fins d'usure, grain et densité de texture ne sont pas assez lisibles dans les références. Aucun motif de surface n'est certifié."
+        },
+        "vues": {
+          "status": "unknown",
+          "note": "Avis sur after-v5/ops-wall.jpg, SHA-256 22cae4c01f525c937c2876ea33b53204e7004eee3e31991aea3ec51b3b07f940. ops-panel-module.jpg confirme les reliefs construits ; les trois extraits sont des portions du même photogramme source. Pas de nouvelle face film ni de caméra calibrée. Baies, plafond métrique et plateau entier non validés. Aucun verdict global 1:1."
+        }
+      },
+      "promotesReference": false
+    },
+    {
+      "subject": "hadley-sentry-terminal",
+      "binding": "5af7134d168b9d0edc63d2e6b8decf155ef3a8f3421160928d6cb52618816323",
+      "scope": "Terminal UA 571-C : couvercle, encadrement inférieur, liaison transversale, clavier et raster. Référence oblique pour le boîtier, référence frontale pour les grilles et libellés. Rendu principal et vues de consultation de la même version.",
+      "artifact": "after-v3-terminal/after-reference-wide.jpg",
+      "checks": {
+        "anatomie": {
+          "status": "unknown",
+          "note": "Hors périmètre : aucun élément anatomique du terminal à comparer."
+        },
+        "couleurs": {
+          "status": "unknown",
+          "note": "Le raster est jaune-vert sur fond sombre dans les deux ensembles. La teinte exacte de l'écran et celle du boîtier ne sont pas validables sans éclairage, exposition et étalonnage communs."
+        },
+        "equipements": {
+          "status": "pass",
+          "note": "Un écran unique, un clavier, un carter de liaison transversal et des joues latérales sont visibles comme dans la source oblique. Aucun second écran ni équipement supplémentaire n'apparaît dans cette zone. Pas d'omission certaine d'un composant majeur visible ; faces cachées et petits détails de bord non résolus ne sont pas validés."
+        },
+        "fiche": {
+          "status": "pass",
+          "note": "Les quatre colonnes hautes, trois basses, libellés et options lisibles de la source frontale se retrouvent, sans rubrique ajoutée. SEARCH et TEST ROUTINE sont inversés. Le principal montre ARMED ; le complément standby montre SAFE comme la source frontale. Les sources portent B puis A, le rendu A : badges et sélection ne constituent pas un état unique commun aux trois images."
+        },
+        "matieres": {
+          "status": "unknown",
+          "note": "Métal, peinture, rugosité, traitement de la vitre et parties non visibles ne peuvent pas être isolés des éclairages différents. Aucune matière n'est certifiée."
+        },
+        "orientation": {
+          "status": "unknown",
+          "note": "Le portable est ouvert, écran au-dessus du clavier, dans les deux ensembles. La caméra film n'est pas calibrée : angle d'ouverture, axes réels et projection restent inconnus. Les obliques ne sont pas des cadrages film équivalents."
+        },
+        "proportions": {
+          "status": "unknown",
+          "note": "Aucune cote ni focale commune n'est connue. Largeur, profondeur, inclinaison, dimensions hors cadre et rapport métrique écran/boîtier ne sont pas validés. Les correspondances de silhouette ne constituent pas une mesure ni une superposition calibrée."
+        },
+        "silhouette": {
+          "status": "pass",
+          "note": "La source montre un encadrement rentrant, une large bande sous l'image puis une face pleine inclinée avant le carter transversal. Ces niveaux sont visibles dans les rendus, avec un couvercle épais et des joues latérales. Aucun ajout ou retrait certain de grand contour dans les portions comparables. Ce pass se limite à ces traits lisibles ; petits décrochements de bord et profil exact restent non validés."
+        },
+        "textures": {
+          "status": "unknown",
+          "note": "Le rendu de grille et les libellés sont lisibles. Police exacte, dessin pixel des glyphes, grain, usure et marquages des touches ne sont pas validés : aucune échelle de raster ni condition de capture commune n'est établie."
+        },
+        "vues": {
+          "status": "unknown",
+          "note": "Avis sur after-v3-terminal/after-reference-wide.jpg, SHA-256 265f606886459c3e58b66ccb90787a6ee3f4f5478dff2cd3594e749540d8b20d. Les obliques confirment les faces construites ; les deux vues screen servent à lire le raster. Elles n'ajoutent pas de référence film ni de calibration. Dos, dessous et métrologie restent inconnus. Aucun verdict global 1:1."
+        }
+      },
+      "promotesReference": false
+    },
+    {
+      "subject": "derelict-pilot",
+      "binding": "a2b2363f780ac5bbced31db72e9ff1f805a9dbaf79bccfab291e6cbbfc7cc7b9",
+      "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+      "artifact": "after-v7-final/film-estimated.png",
+      "checks": {
+        "anatomie": {
+          "status": "fail",
+          "note": "La cage est bombée et le crâne perforé. Les côtes restent de grands arceaux lisses séparés, sans les petites branches, ponts et masses ossifiées imbriquées au sternum/bassin visibles dans la source. La mandibule forme un U simple à section presque constante, contre les contours fragmentés de l'os source. Le volume est présent, son articulation anatomique reste différente."
+        },
+        "equipements": {
+          "status": "fail",
+          "note": "Les 3 raccords portent plusieurs lèvres, mais en rondelles parallèles régulières ; la source montre des collerettes inégales fondues aux gaines. En bas, les palettes fendues à bords droits remplacent les retours courbes tubulaires. Le dossier porte de longs plis ondulants plutôt que les nervures rayonnant transversalement à gauche du torse source. Rangées perlées et supports sont présents."
+        },
+        "matieres": {
+          "status": "unknown",
+          "note": "Rendus gris de géométrie sans matière du film comparable. Couleur, rugosité, reflets, vieillissement et matières des zones sombres ou cachées restent inconnus."
+        },
+        "orientation": {
+          "status": "unknown",
+          "note": "L'instrument monte vers la droite et le pilote est incliné dans les deux ensembles. Les caméras sont estimées, non calibrées : inclinaison réelle, azimut et pose exacte des pièces restent inconnus. Aucun angle ni pixel-match validé."
+        },
+        "proportions": {
+          "status": "unknown",
+          "note": "Aucune cote absolue, focale ni transformation caméra n'est connue. Longueurs du tube, dimensions du siège, rapports métriques du corps et espacement réel des supports ne sont pas validés. Les écarts certains de formes sont décrits séparément en anatomie, équipements et silhouette."
+        },
+        "silhouette": {
+          "status": "fail",
+          "note": "L'enveloppe bombée est présente, mais ses deux vides réguliers et minces cordons de contour ne reproduisent pas les épaisseurs, retraits étroits et coques emboîtées de la source. Sur la base, de grands contreforts presque rectilignes remplacent les doubles lèvres courbes qui se replient et délimitent des canaux dans la jupe source visible. Ces différences de profil restent lisibles sans métrologie."
+        },
+        "vues": {
+          "status": "unknown",
+          "note": "Avis sur after-v7-final/film-estimated.png, SHA-256 0a56b0d3ad2c6c1faacc5f20c9550f28d13e608b01879cad946fcdc0fb78e204. film-angle.png, side.png et film-whole.png confirment les constructions, sans nouvelle référence film. Une source, aucune caméra calibrée : faces cachées et métrologie inconnues. Fermeture hors champ déclarée technique, sans attribution au film. Aucun verdict global 1:1."
+        }
+      },
+      "promotesReference": false
+    }
+  ],
+  "nativeCompiledLv426": {
+    "records": [
+      {
+        "draws": 1,
+        "triangles": 89292,
+        "materials": [
+          {
+            "color": "48463f",
+            "map": true,
+            "roughness": 1,
+            "metalness": 0
+          }
+        ],
+        "expected": "derelict_hull",
+        "turrets": 0,
+        "fixture": {
+          "name": "derelict-exterior",
+          "mission": "homage-derelict",
+          "x": -30,
+          "z": -32,
+          "yaw": 0.53,
+          "pitch": 0.14,
+          "fov": 100,
+          "expect": "derelict_hull",
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      },
+      {
+        "draws": 2,
+        "triangles": 592817,
+        "materials": [
+          {
+            "color": "242622",
+            "map": true,
+            "roughness": 1,
+            "metalness": 0
+          },
+          {
+            "color": "48463f",
+            "map": true,
+            "roughness": 1,
+            "metalness": 0
+          }
+        ],
+        "expected": "derelict_pilot",
+        "turrets": 0,
+        "fixture": {
+          "name": "derelict-pilot",
+          "mission": "homage-derelict",
+          "x": -26.4,
+          "z": 13.5,
+          "yaw": -2.342,
+          "pitch": 0.24,
+          "expect": "derelict_pilot",
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "fov": 68,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      },
+      {
+        "draws": 1,
+        "triangles": 1421672,
+        "materials": [
+          {
+            "color": "48463f",
+            "map": true,
+            "roughness": 1,
+            "metalness": 0
+          }
+        ],
+        "expected": "derelict_wall",
+        "turrets": 0,
+        "fixture": {
+          "name": "derelict-egg-hold",
+          "mission": "homage-derelict",
+          "x": -30,
+          "z": 26,
+          "yaw": 0,
+          "pitch": -0.12,
+          "expect": "derelict_wall",
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "fov": 68,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      },
+      {
+        "draws": 12,
+        "triangles": 5564,
+        "materials": [
+          {
+            "color": "5f6463",
+            "map": false,
+            "roughness": 0.6,
+            "metalness": 0.32
+          },
+          {
+            "color": "1f2221",
+            "map": false,
+            "roughness": 0.72,
+            "metalness": 0.3
+          },
+          {
+            "color": "b9bab2",
+            "map": false,
+            "roughness": 0.66,
+            "metalness": 0
+          },
+          {
+            "color": "85898a",
+            "map": false,
+            "roughness": 0.38,
+            "metalness": 0.82
+          },
+          {
+            "color": "85898a",
+            "map": false,
+            "roughness": 0.38,
+            "metalness": 0.82
+          },
+          {
+            "color": "1f2221",
+            "map": false,
+            "roughness": 0.72,
+            "metalness": 0.3
+          },
+          {
+            "color": "85898a",
+            "map": false,
+            "roughness": 0.38,
+            "metalness": 0.82
+          },
+          {
+            "color": "1f2221",
+            "map": false,
+            "roughness": 0.72,
+            "metalness": 0.3
+          },
+          {
+            "color": "474d4d",
+            "map": false,
+            "roughness": 0.64,
+            "metalness": 0.32
+          },
+          {
+            "color": "85898a",
+            "map": false,
+            "roughness": 0.38,
+            "metalness": 0.82
+          },
+          {
+            "color": "92b9c9",
+            "map": false,
+            "roughness": 0.3,
+            "metalness": 0
+          },
+          {
+            "color": "c5d5d4",
+            "map": false,
+            "roughness": 0.22,
+            "metalness": 0.05
+          }
+        ],
+        "expected": "hh_medlab_tank_01",
+        "turrets": 0,
+        "fixture": {
+          "name": "hadley-medlab",
+          "mission": "homage-hadley",
+          "x": 20,
+          "z": 56,
+          "yaw": -0.3,
+          "pitch": -0.08,
+          "expect": "hh_medlab_tank_01",
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "fov": 68,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      },
+      {
+        "draws": 9,
+        "triangles": 16982,
+        "materials": [
+          {
+            "color": "4b5151",
+            "map": false,
+            "roughness": 0.66,
+            "metalness": 0.32
+          },
+          {
+            "color": "5c6868",
+            "map": false,
+            "roughness": 0.55,
+            "metalness": 0.35
+          },
+          {
+            "color": "646967",
+            "map": false,
+            "roughness": 0.62,
+            "metalness": 0.32
+          },
+          {
+            "color": "1f221e",
+            "map": false,
+            "roughness": 0.72,
+            "metalness": 0.3
+          },
+          {
+            "color": "ffdca0",
+            "map": false,
+            "roughness": 0.5,
+            "metalness": 0
+          },
+          {
+            "color": "6f6e64",
+            "map": false,
+            "roughness": 0.9,
+            "metalness": 0
+          },
+          {
+            "color": "85898a",
+            "map": false,
+            "roughness": 0.38,
+            "metalness": 0.82
+          },
+          {
+            "color": "c08a1c",
+            "map": false,
+            "roughness": 0.6,
+            "metalness": 0.1
+          },
+          {
+            "color": "ffffff",
+            "map": false,
+            "roughness": 0.4,
+            "metalness": 0
+          }
+        ],
+        "expected": "hh_operations",
+        "turrets": 0,
+        "fixture": {
+          "name": "hadley-street",
+          "mission": "homage-hadley",
+          "x": 0,
+          "z": -1,
+          "yaw": 0,
+          "pitch": 0.07,
+          "expect": "hh_operations",
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "fov": 68,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      },
+      {
+        "draws": 0,
+        "triangles": 0,
+        "materials": [],
+        "expected": null,
+        "turrets": 1,
+        "fixture": {
+          "name": "hadley-sentry-defence",
+          "mission": "homage-hadley-sentries",
+          "x": -30,
+          "z": 39,
+          "yaw": 0,
+          "pitch": -0.05,
+          "deploy": true,
+          "seed": 2179,
+          "squad": [],
+          "enemiesNeutralised": true,
+          "cameraInjected": true,
+          "quality": 0,
+          "pixelRatio": 0.65,
+          "fov": 68,
+          "shadows": false,
+          "deferredLoop": true
+        }
+      }
+    ],
+    "native": {
+      "fixture": {
+        "seed": 2179,
+        "mission": "homage-hadley-sentries",
+        "injectedCamera": [
+          -30,
+          0,
+          39
+        ],
+        "enemiesNeutralised": true,
+        "squad": [],
+        "kit": {
+          "version": 1,
+          "activeWeapon": "m56_smartgun",
+          "carriedWeapons": [
+            "m41a_pulse_rifle",
+            "m56_smartgun"
+          ],
+          "loaded": {
+            "m41a_pulse_rifle": 95,
+            "m56_smartgun": 500,
+            "m37a2_shotgun": 0,
+            "m240_incinerator": 100,
+            "m4a3_service_pistol": 12
+          },
+          "reserve": {
+            "m41a_pulse_rifle": 285,
+            "m56_smartgun": 1000,
+            "m37a2_shotgun": 16,
+            "m240_incinerator": 100,
+            "m4a3_service_pistol": 24
+          },
+          "grenades30mm": 4,
+          "flares": 4,
+          "torchBatteryPct": 100,
+          "m314BatteryPct": 100,
+          "welderCartridges": 2,
+          "welderFuelPct": 100,
+          "armoryResupplyCount": 0
+        },
+        "assignedSentries": 2,
+        "serviceTiming": "native RAF at real elapsed time, WebGL submissions paused during controls"
+      },
+      "manual": {
+        "mode": "manual",
+        "hud": "M56 · MANUEL\nMANUEL\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [],
+        "inventory": [
+          500,
+          500
+        ],
+        "reserve": 1000,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "automatic": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [],
+        "inventory": [
+          500,
+          500
+        ],
+        "reserve": 1000,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "reloaded": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": false,
+          "state": "hold",
+          "yaw": 0,
+          "reserve": 541,
+          "task": null
+        },
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": false,
+            "yaw": 0
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 541,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "recovered": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": null,
+        "work": null,
+        "turrets": [],
+        "inventory": [
+          500,
+          500
+        ],
+        "reserve": 541,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "redeployed": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": true,
+          "state": "searching",
+          "yaw": 0,
+          "reserve": 541,
+          "task": null
+        },
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 541,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "oriented": {
+        "mode": "auto",
+        "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+        "near": {
+          "id": "sentry-1",
+          "rounds": 500,
+          "enabled": true,
+          "state": "searching",
+          "yaw": 0.4,
+          "reserve": 541,
+          "task": null
+        },
+        "work": null,
+        "turrets": [
+          {
+            "id": "sentry-1",
+            "rounds": 500,
+            "enabled": true,
+            "yaw": 0.4
+          }
+        ],
+        "inventory": [
+          500
+        ],
+        "reserve": 541,
+        "loaded": 500,
+        "reloading": 0
+      },
+      "pad": {
+        "fixture": "software standard gamepad via getGamepads, L3+Y on press only",
+        "manual": {
+          "mode": "manual",
+          "hud": "M56 · MANUEL\nMANUEL\nJ / L3 + Y (△) · Changer de mode",
+          "near": null,
+          "work": null,
+          "turrets": [
+            {
+              "id": "sentry-1",
+              "rounds": 500,
+              "enabled": true,
+              "yaw": 0.4
+            }
+          ],
+          "inventory": [
+            500
+          ],
+          "reserve": 540,
+          "loaded": 500,
+          "reloading": -0.016499999999980263
+        },
+        "auto": {
+          "mode": "auto",
+          "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+          "near": null,
+          "work": null,
+          "turrets": [
+            {
+              "id": "sentry-1",
+              "rounds": 500,
+              "enabled": true,
+              "yaw": 0.4
+            }
+          ],
+          "inventory": [
+            500
+          ],
+          "reserve": 540,
+          "loaded": 500,
+          "reloading": -0.016499999999980263
+        }
+      },
+      "gunReload": {
+        "fired": {
+          "mode": "auto",
+          "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+          "near": null,
+          "work": null,
+          "turrets": [
+            {
+              "id": "sentry-1",
+              "rounds": 500,
+              "enabled": true,
+              "yaw": 0.4
+            }
+          ],
+          "inventory": [
+            500
+          ],
+          "reserve": 541,
+          "loaded": 499,
+          "reloading": 0
+        },
+        "changing": {
+          "mode": "auto",
+          "hud": "M56 · AUTO\nChangement de bande\nJ / L3 + Y (△) · Changer de mode",
+          "near": null,
+          "work": null,
+          "turrets": [
+            {
+              "id": "sentry-1",
+              "rounds": 500,
+              "enabled": true,
+              "yaw": 0.4
+            }
+          ],
+          "inventory": [
+            500
+          ],
+          "reserve": 541,
+          "loaded": 499,
+          "reloading": 2.483400000000011
+        },
+        "reloaded": {
+          "mode": "auto",
+          "hud": "M56 · AUTO\nRecherche de mouvement\nJ / L3 + Y (△) · Changer de mode",
+          "near": null,
+          "work": null,
+          "turrets": [
+            {
+              "id": "sentry-1",
+              "rounds": 500,
+              "enabled": true,
+              "yaw": 0.4
+            }
+          ],
+          "inventory": [
+            500
+          ],
+          "reserve": 540,
+          "loaded": 500,
+          "reloading": -0.016499999999980263
+        },
+        "captures": [
+          {
+            "name": "m56-belt-change-fps.jpg",
+            "third": false,
+            "hms": {
+              "present": false,
+              "draws": 0,
+              "cable": false
+            },
+            "remaining": 2.483400000000011
+          },
+          {
+            "name": "m56-belt-change-tps.jpg",
+            "third": true,
+            "hms": {
+              "present": true,
+              "draws": 3,
+              "cable": true
+            },
+            "remaining": 2.483400000000011,
+            "inspectionCamera": "front-left view of the real TPS rig, same held reload progress"
+          }
+        ]
+      },
+      "pausedDraws": 712
+    },
+    "errors": []
+  },
+  "images": [
+    {
+      "file": "operations-detail.jpg",
+      "sha256": "82b102caac81658267c0b673dcbfaa0fdfe24b0046c63643977fdf5e05fbf2f1",
+      "bytes": 54252
+    },
+    {
+      "file": "operations.jpg",
+      "sha256": "22cae4c01f525c937c2876ea33b53204e7004eee3e31991aea3ec51b3b07f940",
+      "bytes": 105592
+    },
+    {
+      "file": "pilot-game.jpg",
+      "sha256": "523105a8608cae4d0c1a1e385d16a793d42cabffb483accc4b7db95e2c374443",
+      "bytes": 26624
+    },
+    {
+      "file": "pilot.png",
+      "sha256": "0a56b0d3ad2c6c1faacc5f20c9550f28d13e608b01879cad946fcdc0fb78e204",
+      "bytes": 755554
+    },
+    {
+      "file": "terminal.jpg",
+      "sha256": "265f606886459c3e58b66ccb90787a6ee3f4f5478dff2cd3594e749540d8b20d",
+      "bytes": 70770
+    }
+  ],
+  "limits": [
+    "Film camera, absolute dimensions and calibrated material response are unknown.",
+    "Pilot v7 retains visible construction failures from its independent review.",
+    "Camera poses, initial equipment, neutralised hostiles and simulation scheduling are declared in the browser fixture; this is not a completed campaign or a hardware performance measurement.",
+    "Previous numbered evidence remains unchanged."
+  ],
+  "nativeCompiledPortal": {
+    "status": "passed",
+    "checks": 49,
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "sourceCommit": "1e6e426f5842d448f4f3849c26a7e5f93d735272",
+    "reportSha256": "db4b2d4c8ef0f036fae91ded49335a85e772493935910425c7af09eb229c5887",
+    "scope": [
+      "No engine loaded before native game choice",
+      "Exact authored USCM title",
+      "Six native title actions and keyboard wrap",
+      "Native 2D→choice→USCM→choice→2D navigation",
+      "Exact stored 2D profile bytes and selected identity preserved",
+      "No runtime, HTTP or unexplained network errors"
+    ],
+    "limitations": [
+      "Fresh browser contexts and a declared storage sentinel",
+      "Optional screenshot stability failure in attempt01 retained separately; qualified attempt02 changes no functional assertion or runtime."
+    ]
+  },
+  "nativeCompiledVariants": {
+    "ok": true,
+    "menuTransitions": 18,
+    "gpuCaptures": 7,
+    "physicalShafts": 26,
+    "build": {
+      "html": {
+        "url": "http://127.0.0.1:3003/uscm/game.html?qa",
+        "sha256": "62db529de2b20bb9748b0db10b08f08eeb15d925706488a70b7802015e7d9a26"
+      },
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3003/uscm/assets/game-Rnz_olhm.js",
+          "sha256": "632b6ac4925bcb5e7a9d19e1eb5c2ab5bcebe54d8b2841f52ce7c058bdfb6be9"
+        }
+      ]
+    },
+    "fixtures": {
+      "simulationFrozen": true,
+      "quality": 0,
+      "pixelRatio": 0.75,
+      "shadows": false,
+      "chapterOne": "completed through the real campaign stage API before menu checks",
+      "field": "actual startField({mission,seed:2179,squad:[]}); declared camera poses and enemy hp=0; no native traversal claimed"
+    },
+    "reportSha256": "9602248f3aec7a73b8a435cc0511635fc20d906b946ed325af519495867ad53a",
+    "errors": [],
+    "failures": []
+  },
+  "qualifiedCurrentCaptureQA": {
+    "sourcePath": "scripts/qa-xeno-trials-capture-reception-v158.py",
+    "sourceSha256": "6332d23fc899829d0f5a5b83c1d170a08cbd0185068316aa892b99341bff5ca1",
+    "compiledSourceCommit": "1e6e426f5842d448f4f3849c26a7e5f93d735272",
+    "checks": 33,
+    "captures": 16,
+    "nativeReportSha256": "5812e5d76f6e139b9bb76f03e96e749259a9357e1677929383234b93af1cc88f",
+    "nativeGuardEscapes": [
+      {
+        "fighterId": "dd-darwin-era-cultist",
+        "grappleId": 11,
+        "beforeGuardEscapes": 0,
+        "afterGuardEscapes": 1,
+        "releaseEvent": {
+          "id": 16,
+          "tick": 570,
+          "type": "grapple-end-v153",
+          "side": "player",
+          "attacker": "opponent",
+          "grappleId": 11,
+          "reason": "escaped"
+        },
+        "releaseTick": 572
+      },
+      {
+        "fighterId": "import-game-dd-wy-commando",
+        "grappleId": 27,
+        "beforeGuardEscapes": 0,
+        "afterGuardEscapes": 1,
+        "releaseEvent": {
+          "id": 32,
+          "tick": 1208,
+          "type": "grapple-end-v153",
+          "side": "player",
+          "attacker": "opponent",
+          "grappleId": 27,
+          "reason": "escaped"
+        },
+        "releaseTick": 1210
+      },
+      {
+        "fighterId": "import-game-dd-guardian",
+        "grappleId": 6,
+        "beforeGuardEscapes": 0,
+        "afterGuardEscapes": 1,
+        "releaseEvent": {
+          "id": 12,
+          "tick": 448,
+          "type": "grapple-end-v153",
+          "side": "player",
+          "attacker": "opponent",
+          "grappleId": 6,
+          "reason": "escaped"
+        },
+        "releaseTick": 462
+      }
+    ],
+    "scope": "Current QA reads the guard escape of the same observed native hold, with exact end-event ID/reason and an independently checked counter increment. Runtime, profiles and deadlines unchanged.",
+    "separateFailedObserverFixture": {
+      "retained": true,
+      "status": "failed",
+      "notCountedAsNativePass": true,
+      "scope": "Declared observer deliberately ignored the first reception and retained a true timeout receipt; the fixture then missed its next receipt and failed at the original 60s limit."
+    }
+  }
+}

@@ -62,4 +62,20 @@ La contre-revue du candidat pilote v7 reconnaît les volumes nouveaux, mais reje
 
 Le terminal conserve son modèle relu. Son couvercle dépassait toutefois la boîte CRT de 1,5 m : seize bandes physiques d’un centimètre suivent désormais sa partie haute jusqu’à 1,657 m. Le tir debout s’arrête au couvercle dans les quatre missions Hadley, les commandes ignorent seulement les colliders propres du poste et un vitrage externe les refuse. La boîte basse conserve son rôle d’approximation. Le canon du M577 cargo ignore également ses seuls solides propres ; trois directions de tir et les obstacles mur/vitrage sont vérifiés par le pas natif.
 
-Sur ce gel, `npm run test:spee` passe **717/717** et `npm --prefix tools/spee-preview run test:film-pose` passe **87/87**. Ces suites se recouvrent et leurs nombres ne sont pas additionnés. Le contrôle source antérieur à la correction physique admettait 15 151 fichiers et ne détectait aucun document privé ; le contrôle final et le build restent à effectuer.
+Sur ce gel, `npm run test:spee` passe **717/717** et `npm --prefix tools/spee-preview run test:film-pose` passe **87/87**. Ces suites se recouvrent et leurs nombres ne sont pas additionnés. Le contrôle source et le build du même gel sont détaillés ci-dessous.
+
+## Build compilé contrôlé
+
+Le commit `1e6e426f5842d448f4f3849c26a7e5f93d735272` a produit le build `143.0.0+1e6e426f5842`. `check:built` vérifie 4 430 fichiers, 1 448 entrées shell et le schéma 52. Le pilote et le terminal compilés sont byte-exact identiques aux GLB contrôlés. Le contrôle source final admet 15 155 fichiers et aucun document privé.
+
+La QA LV-426 sur ce build rend six lieux et passe les commandes natives J/T/veille/R/K/T/O, le changement de mode sur manette logicielle et la recharge M56 en FPS/TPS, sans erreur JavaScript ou console. Positions initiales, équipement et acteurs neutralisés sont des fixtures déclarées ; la recette ne termine pas une campagne et ne mesure pas les FPS. Le [rapport de revue](reviews-lv426-visual/report.json) conserve les observations et les échecs visuels encore ouverts.
+
+[Operations](reviews-lv426-visual/operations.jpg) · [Détail du parement](reviews-lv426-visual/operations-detail.jpg) · [Terminal](reviews-lv426-visual/terminal.jpg) · [Pilote, géométrie candidate](reviews-lv426-visual/pilot.png) · [Pilote dans le jeu compilé](reviews-lv426-visual/pilot-game.jpg).
+
+Le portail compilé passe **49 assertions en FR et EN** : aucun moteur avant le choix natif, titre USCM exact, six actions clavier, vrais retours entre les deux jeux, sauvegardes 2D conservées byte-exact et même identité rechargée. Le premier essai a échoué sur la seule stabilité d’une capture optionnelle ; cet essai est conservé séparément, et le deuxième ne change aucune assertion fonctionnelle, temporisation ou qualité. Aucune erreur navigateur, HTTP ou requête inattendue.
+
+Les variantes compilées passent aussi **18 transitions de menu FR/EN**, **7 captures GPU** et **26 puits** : centres ouverts, quatre bords solides et dalles opposées conservées. Les carrières et le stockage ne sont pas modifiés par le choix Films/RPG. Le rapport déclare les caméras, le chapitre préparé et les acteurs neutralisés ; ces observations ne deviennent pas un parcours complet de campagne.
+
+La QA de réception V158 passe **33 contrôles et 16 captures** sur le runtime compilé. Elle conservait auparavant la première sortie, y compris celle d’une ancienne prise expirée. Le collecteur retient maintenant l’événement `escaped` de la prise dont il a réellement observé la réception ; l’assertion contrôle le même identifiant et l’incrément natif du compteur après la garde. Aucun profil, délai, réglage ou compteur du jeu n’est modifié. La fixture d’observation distincte qui échoue à 60 secondes reste conservée et exclue du PASS.
+
+Les quatre contrôles Node de workflows historiques passent via une entrée courante fermée : les deux flags explicites des présentations courantes reconstituent exactement l’entrée originale du constructeur Pass5. Le constructeur, son tableau et ses attentes publiées restent byte-exact. Les lecteurs actuels sont raccordés à cette entrée ; les mutations et fichiers inconnus gardent leur rejet.
