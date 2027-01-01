@@ -1,0 +1,607 @@
+{
+ "project": "USCM SPEE V226 · WebGL 2 · Three.js r180",
+ "candidates": [
+  {
+   "technology": "Couches PBR métriques",
+   "status": "benchmarked",
+   "evidence": [
+    "microstructure.mjs, micro-worker.mjs, micro-shader.mjs et material-layers.mjs",
+    "verify-material-layers.mjs et verify-material-browser.mjs",
+    "8 matériaux sans UV, 13 familles dans la bibliothèque. Haut, 130 286 pixels touchés par les normales, 68 799 par F0 et 19 396 par la hauteur. Retour au bas, zéro pixel modifié."
+   ],
+   "fallback": "Matériaux d’origine, cuisson locale si Worker indisponible.",
+   "next_action": "Profiler les gros plans sur un mobile et un GPU dédié.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    5,
+    5,
+    3,
+    2
+   ],
+   "score": 5
+  },
+  {
+   "technology": "Occlusion de contact et éclairage volumétrique",
+   "status": "benchmarked",
+   "evidence": [
+    "atmospheric-light.mjs, post.mjs, nearby-air.mjs, patrol-air.mjs et orbital-plumes.mjs",
+    "verify-lighting-browser.mjs et verify-nearby-air-browser.mjs",
+    "8 856 pixels modifiés par le faisceau et aucun devant le cache opaque au seuil testé. Filtre bilatéral guidé par profondeur. Réinitialisation de la reprojection après coupure."
+   ],
+   "fallback": "Brume analytique et lumière des matériaux en bas.",
+   "next_action": "Contrôler la traînée des faisceaux au gyroscope sur appareil.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    5,
+    5,
+    3,
+    3
+   ],
+   "score": 4.17
+  },
+  {
+   "technology": "Résolution adaptative et reflets du sol",
+   "status": "benchmarked",
+   "evidence": [
+    "frame-budget.mjs, game-main.mjs, game-view.mjs et site-view.mjs",
+    "verify-frame-browser.mjs et verify-frame-pacing.mjs",
+    "Médianes des appels du pont C en haut, 1 757 avant et 1 354 après. Temporisation et dimensionnement des reflets vérifiés avec résolution verrouillée. Réaction au budget testée séparément."
+   ],
+   "fallback": "Objectif désactivable, reflet désactivable, résolution native plafonnée.",
+   "next_action": "Refaire les essais avec un GPU physique et les requêtes de temps indépendantes.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    5,
+    4,
+    2,
+    2
+   ],
+   "score": 5
+  },
+  {
+   "technology": "Lissage des diagonales et restauration WebGL",
+   "status": "runtime_verified",
+   "evidence": [
+    "frame-budget.mjs, post.mjs, game-main.mjs et verify-recovery-browser.mjs",
+    "Sur mire, 582 pixels affectés dont 8 dans les bandes droites. Perte et restauration WebGL2 forcées, codes GL 0 avant et après."
+   ],
+   "fallback": "Rendu direct ou MSAA selon prise en charge commune de la couleur et de la profondeur.",
+   "next_action": "Couvrir les autres pilotes et une perte pendant le rendu de reflet.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    4,
+    5,
+    2,
+    2
+   ],
+   "score": 5
+  },
+  {
+   "technology": "Ciel, relief et géodésie",
+   "status": "runtime_verified",
+   "evidence": [
+    "solar-maps.mjs, planet-maps.mjs, solar-geodesy.mjs, solar-system.mjs",
+    "V226_SOL_ET_CARTOGRAPHIE.md et V226_VOISINAGE_SOLAIRE.md",
+    "Atlas en trois tailles et relevés astrométriques contrôlés face aux données JPL."
+   ],
+   "fallback": "Atterrissage sur le relief procédural lorsque la carte est absente.",
+   "next_action": "Étendre la mesure en vol continu aux scènes de départ et de retour.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    5,
+    4,
+    4,
+    3
+   ],
+   "score": 2.86
+  },
+  {
+   "technology": "Visibilité des grands ensembles",
+   "status": "implemented",
+   "evidence": [
+    "primitive-batch.mjs, culling Three et paysage de patrouille existants.",
+    "Mesures de scène dans verify-frame-browser.mjs."
+   ],
+   "fallback": "Retenir une pièce visible en cas de doute.",
+   "next_action": "Vérifier plus de lignes de vue avant des occultations supplémentaires.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    4,
+    3,
+    3,
+    4
+   ],
+   "score": 1.71
+  },
+  {
+   "technology": "Anticrénelage temporel global et reconstruction temporelle",
+   "status": "deferred",
+   "evidence": [
+    "Absence de vecteurs de mouvement complets pour les mains, le verre et les particules."
+   ],
+   "fallback": "MSAA et filtre spatial. Seul le brouillard dispose d’historique.",
+   "next_action": "Mesurer séparément occultations et désocclusions.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    3,
+    2,
+    5,
+    5
+   ],
+   "score": 0.6
+  },
+  {
+   "technology": "WebGPU, ray tracing matériel et upscalers propriétaires",
+   "status": "incompatible",
+   "evidence": [
+    "Le rendu de production repose sur THREE.WebGLRenderer r180 et ses ShaderChunk GLSL. Aucun SDK ou accès matériel de ce type requis dans le projet."
+   ],
+   "fallback": "Rester sur WebGL2 et les sondes d’environnement du projet.",
+   "next_action": "Réévaluer sur une branche moteur séparée et avec des cibles matérielles explicites.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    2,
+    2,
+    5,
+    5
+   ],
+   "score": 0.4
+  },
+  {
+   "technology": "Compression KTX2 de la bibliothèque existante",
+   "status": "deferred",
+   "evidence": [
+    "Test des tableaux GPU RGBA8 sur Three r180. Les modèles et leur intégrité sont maintenus. Aucun transcodeur ajouté."
+   ],
+   "fallback": "Mips et chargement borné des cartes de détail.",
+   "next_action": "Comparer les formats supportés et les artefacts sur le texte et les emblèmes.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    3,
+    3,
+    4,
+    3
+   ],
+   "score": 1.29
+  },
+  {
+   "technology": "Routage et simulation à plusieurs échelles",
+   "status": "implemented",
+   "evidence": [
+    "Patrouilles, rendez-vous, secours, décisions terrain et interactions d’escouade. V226_IA_TERRAIN.md et V226_ORDRES_MISSION.md."
+   ],
+   "fallback": "Simulations locales déterministes, reprise de sauvegarde versionnée.",
+   "next_action": "Rejouer les tests des scénarios en cas de modification des cadences.",
+   "source": "USCM SPEE / Three.js r180 (MIT), WebGL 2.0",
+   "rank": [
+    5,
+    4,
+    4,
+    3
+   ],
+   "score": 2.86
+  }
+ ],
+ "rank": [
+  "benefit",
+  "confidence",
+  "effort",
+  "risk"
+ ],
+ "benchmark": {
+  "description": "SwiftShader, WebGL2, 672 × 384 CSS, fixed DPR per tier, 3 × 10, warmup 3, seed 2183. Includes synchronous pixel read. Shared CPU. Before, after (prior to optional AA resolve).",
+  "columns": [
+   "median_ms",
+   "p95_ms",
+   "p99_ms",
+   "update_median_ms",
+   "submit_median_ms",
+   "gl_timer_median_ms",
+   "draw_calls",
+   "triangles",
+   "texture_count",
+   "peak_JS_heap_MiB",
+   "renderer_programs",
+   "ready_ms_since_navigation",
+   "construct_ms"
+  ],
+  "metrics": [
+   [
+    "range-0",
+    [
+     995,
+     1521,
+     2352,
+     1.3,
+     11.2,
+     964,
+     210,
+     85180,
+     17,
+     180,
+     18,
+     10327,
+     4813
+    ],
+    [
+     1810,
+     2704,
+     2891,
+     3.6,
+     17.9,
+     1778,
+     210,
+     85180,
+     17,
+     227,
+     18,
+     16782,
+     10226
+    ]
+   ],
+   [
+    "C-0",
+    [
+     3070,
+     5491,
+     5776,
+     8.7,
+     21.1,
+     3017,
+     671,
+     550135,
+     76,
+     201,
+     39,
+     10327,
+     4722
+    ],
+    [
+     2512,
+     3474,
+     3480,
+     9.1,
+     16.7,
+     2470,
+     671,
+     550135,
+     76,
+     184,
+     39,
+     16782,
+     8545
+    ]
+   ],
+   [
+    "colony-0",
+    [
+     2001,
+     3562,
+     3637,
+     3.3,
+     15.9,
+     1970,
+     755,
+     736025,
+     90,
+     183,
+     68,
+     10327,
+     1966
+    ],
+    [
+     3000,
+     9961,
+     16641,
+     5.4,
+     26.5,
+     2960,
+     755,
+     736025,
+     90,
+     189,
+     68,
+     16782,
+     2767
+    ]
+   ],
+   [
+    "surface-0",
+    [
+     897,
+     1387,
+     1619,
+     1.5,
+     7.7,
+     881,
+     330,
+     352422,
+     58,
+     225,
+     78,
+     10327,
+     854
+    ],
+    [
+     1583,
+     2044,
+     2514,
+     1.3,
+     8.8,
+     1572,
+     330,
+     352422,
+     58,
+     180,
+     78,
+     16782,
+     1591
+    ]
+   ],
+   [
+    "range-1",
+    [
+     1119,
+     1659,
+     1862,
+     1,
+     7.7,
+     1104,
+     414,
+     123235,
+     34,
+     232,
+     38,
+     7754,
+     2473
+    ],
+    [
+     1420,
+     1952,
+     2039,
+     3.2,
+     11.6,
+     1396,
+     303,
+     110809,
+     53,
+     207,
+     40,
+     12123,
+     2448
+    ]
+   ],
+   [
+    "C-1",
+    [
+     2690,
+     7527,
+     7578,
+     7.5,
+     24.6,
+     2634,
+     1757,
+     1433786,
+     93,
+     190,
+     92,
+     7754,
+     2116
+    ],
+    [
+     1625,
+     2478,
+     2906,
+     6.7,
+     27.4,
+     1571,
+     1354,
+     1093824,
+     116,
+     189,
+     107,
+     12123,
+     5480
+    ]
+   ],
+   [
+    "colony-1",
+    [
+     6953,
+     19181,
+     19393,
+     4.1,
+     52.6,
+     6879,
+     1850,
+     2034150,
+     108,
+     254,
+     145,
+     7754,
+     2975
+    ],
+    [
+     2369,
+     6230,
+     6976,
+     3.5,
+     31.3,
+     2315,
+     1343,
+     1631062,
+     135,
+     237,
+     170,
+     12123,
+     2193
+    ]
+   ],
+   [
+    "surface-1",
+    [
+     3135,
+     4755,
+     8951,
+     1.3,
+     12,
+     3118,
+     577,
+     733708,
+     75,
+     225,
+     149,
+     7754,
+     1169
+    ],
+    [
+     1974,
+     3501,
+     4060,
+     1.3,
+     13.1,
+     1955,
+     577,
+     733708,
+     102,
+     231,
+     169,
+     12123,
+     3269
+    ]
+   ],
+   [
+    "range-2",
+    [
+     2561,
+     4502,
+     4518,
+     2,
+     19,
+     2515,
+     414,
+     123235,
+     34,
+     164,
+     38,
+     20822,
+     8406
+    ],
+    [
+     1487,
+     1933,
+     1951,
+     1.9,
+     7.7,
+     1471,
+     303,
+     110809,
+     53,
+     210,
+     40,
+     13141,
+     4250
+    ]
+   ],
+   [
+    "C-2",
+    [
+     9682,
+     22776,
+     27213,
+     19.5,
+     67.9,
+     9607,
+     1757,
+     1433786,
+     93,
+     186,
+     92,
+     20822,
+     2994
+    ],
+    [
+     4583,
+     6623,
+     7775,
+     7.9,
+     28.2,
+     4528,
+     1354,
+     1093824,
+     116,
+     240,
+     107,
+     13141,
+     4295
+    ]
+   ],
+   [
+    "colony-2",
+    [
+     6207,
+     25876,
+     27972,
+     3.2,
+     44.1,
+     6141,
+     1850,
+     2035230,
+     108,
+     186,
+     145,
+     20822,
+     3389
+    ],
+    [
+     5471,
+     11511,
+     13825,
+     4.4,
+     36.1,
+     5367,
+     1343,
+     1631818,
+     135,
+     200,
+     170,
+     13141,
+     2378
+    ]
+   ],
+   [
+    "surface-2",
+    [
+     3585,
+     4927,
+     5085,
+     1.2,
+     15.5,
+     3569,
+     577,
+     760630,
+     75,
+     183,
+     149,
+     20822,
+     2114
+    ],
+    [
+     6075,
+     8672,
+     8790,
+     2.4,
+     22,
+     5969,
+     577,
+     760630,
+     102,
+     237,
+     169,
+     13141,
+     1233
+    ]
+   ]
+  ]
+ }
+}

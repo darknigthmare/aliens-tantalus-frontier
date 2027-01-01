@@ -82,3 +82,21 @@ test('Minified optional member and regex are code; Windows machine paths remain 
  assert.equal(isPublicDistributionTextV86(JSON.stringify(path)),false);
  assert.equal(isPublicDistributionTextV86(JSON.stringify(path.replaceAll(String.fromCharCode(47),String.fromCharCode(92)))),false);
 });
+
+test('The preview and common entry share the same bilingual, engine-free scene and physical destinations',async()=>{
+ const file=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+ const [main,preview,loader,css]=await Promise.all(['index.html','tools/spee-preview/launcher.html','tools/spee-preview/launcher-main.mjs','game-launcher.css'].map(file));
+ const selector=h=>h.match(/<main id="game-launcher"[\s\S]*?<\/main>/)?.[0];
+ const menu=selector(main);
+ assert.ok(menu);assert.equal(selector(preview),menu);
+ assert.ok(!/<img|<video|autoplay/.test(menu),'no speculative fetch from the shared historical entry');
+ assert.ok(menu.includes('id="launcher-audio"')&&menu.includes('aria-pressed="false"'));
+ assert.ok(css.includes('prefers-reduced-motion')&&css.includes('forced-colors'));
+ const sources=Array.from(menu.matchAll(/data-scene="(.*?)"/g),m=>m[1]);assert.equal(sources.length,2);
+ for(const path of sources){
+  assert.ok(path.startsWith('/assets/openai/')&&loader.includes(path));
+  const image=await readFile(new URL('..'+path,import.meta.url));
+  assert.equal(image.readUInt32BE(),0x89504e47);
+  assert.ok(image.readUInt32BE(16)>=1280);
+ }
+});

@@ -1,6 +1,6 @@
 // Real-Time 3D USCM Fireteam Cooperation Runtime (4 Marines + ALDEN-3 Synthetic) (V176/V190).
 // Bridges squad.mjs tactical orders, individual stress/panic, Lindholm leadership stabilization, ALDEN-3 immunity, and 3D formation positions.
-import {createSquad,recruit,setFormation,formationSlots,TACTICAL_ORDERS,issueTacticalOrder,stepSquadStress,triggerSquadCallout,stressCategory} from './squad.mjs';
+import {createSquad,recruit,setFormation,formationSlots,TACTICAL_ORDERS,issueTacticalOrder,stepSquadStress,triggerSquadCallout,stressCategory,RALLY,activeLeader,nearMember} from './squad.mjs';
 
 export const USCM_FIRETEAM_ROSTER_V190=Object.freeze([
  {id:'lindholm',name:'Sgt. A. Lindholm',kit:'gunner',rank:'sergeant',role:'leader',synthetic:false,colorHex:0x3f7a56},
@@ -31,7 +31,7 @@ export function createSquad3dRuntime(checkpoint=null){
   })
  };
  squad=setFormation(squad,'wedge');
- let activeOrder='hold_lz';
+ let activeOrder='hold_lz',rallyLeft=0;
  let lastCallout=null;
  let suppressionActive=false;
  let anchor=[...ORDER_ANCHORS.hold_lz];
@@ -55,6 +55,10 @@ export function createSquad3dRuntime(checkpoint=null){
 
  if(checkpoint!==null){
   if(checkpoint?.version!==1||!checkpoint.squad||!Array.isArray(checkpoint.squad.members))throw Error('Invalid squad-3d checkpoint');
+  if(checkpoint.rallyLeft!==undefined){
+   if(!Number.isFinite(checkpoint.rallyLeft)||checkpoint.rallyLeft<0||checkpoint.rallyLeft>RALLY.seconds)throw Error('Invalid squad rally');
+   rallyLeft=checkpoint.rallyLeft;
+  }
   squad=structuredClone(checkpoint.squad);
   activeOrder=TACTICAL_ORDERS.includes(checkpoint.activeOrder)?checkpoint.activeOrder:'hold_lz';
   lastCallout=checkpoint.lastCallout?structuredClone(checkpoint.lastCallout):null;
@@ -66,7 +70,7 @@ export function createSquad3dRuntime(checkpoint=null){
   orders:TACTICAL_ORDERS,
   get state(){
    return {
-    activeOrder,
+    activeOrder,rallyLeft,
     formation:squad.formation,
     suppressionActive,
     anchor:[...anchor],
@@ -96,26 +100,34 @@ export function createSquad3dRuntime(checkpoint=null){
    return {ok:true,activeOrder,formation:squad.formation,suppressionActive,callout:lastCallout};
   },
   stepPressure(dt=1,{threatLevel=0.75,darkness=false,empJammed=false,safeZone=false}={}){
-   squad=stepSquadStress(squad,dt,{threatLevel,darkness,empJammed,safeZone,leaderPresent:true});
+   squad=stepSquadStress(squad,dt,{threatLevel,darkness,empJammed,safeZone});
+   rallyLeft=rallyLeft<=dt+1e-7?0:rallyLeft-dt;
    if(empJammed)lastCallout=triggerSquadCallout(squad,'emp_jam');
    else if(threatLevel>=0.7)lastCallout=triggerSquadCallout(squad,'stalker_vent');
    return this.state;
   },
   stabilizeSquadByLeader(){
-   // Sgt. Lindholm rally stabilizes shaken/panicked marines; ALDEN-3 stays at 0 stress
+   // A distressed leader can still call the unit back, but gives no passive bonus.
+   const leader=squad.members.find(activeLeader);
+   if(!leader)return {ok:false,reason:'leader'};
+   if(rallyLeft>0)return {ok:false,reason:'cooldown',remaining:rallyLeft};
+   const reachable=m=>m.status==='active'&&m.vitals.health>0&&!m.synthetic&&nearMember(leader,m,RALLY.range);
+   if(!squad.members.some(m=>reachable(m)&&m.vitals.stress>0))return {ok:false,reason:'steady'};
+   rallyLeft=RALLY.seconds;
    squad={
     ...squad,
     members:squad.members.map(m=>{
      if(m.synthetic)return {...m,vitals:{...m.vitals,stress:0},stressState:'steady'};
-     const nextStress=Math.max(0,Math.round((m.vitals.stress-35)*100)/100);
+     if(!reachable(m))return m;
+     const nextStress=Math.max(0,Math.round((m.vitals.stress-RALLY.recovery)*100)/100);
      return {...m,vitals:{...m.vitals,stress:nextStress},stressState:stressCategory(nextStress)};
     })
    };
-   lastCallout={memberId:'lindholm',memberName:'Sgt. A. Lindholm',trigger:'leader_rally',text:'Du calme les gars ! Vérifiez vos secteurs, on tient la ligne !'};
+   lastCallout={memberId:leader.id,memberName:leader.name,trigger:'leader_rally',text:'Du calme les gars ! Vérifiez vos secteurs, on tient la ligne !'};
    return {ok:true,callout:lastCallout,panickedCount:this.state.panickedCount};
   },
   checkpoint(){
-   return {version:1,squad:structuredClone(squad),activeOrder,lastCallout:lastCallout?structuredClone(lastCallout):null,suppressionActive,anchor:[...anchor]};
+   return {version:1,...(rallyLeft?{rallyLeft}:{}),squad:structuredClone(squad),activeOrder,lastCallout:lastCallout?structuredClone(lastCallout):null,suppressionActive,anchor:[...anchor]};
   }
  };
 }

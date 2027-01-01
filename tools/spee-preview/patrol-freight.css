@@ -1,0 +1,20 @@
+.haul-status{position:absolute;display:flex;align-items:center;gap:14px;left:50%;top:92px;transform:translateX(-50%);width:min(380px,77vw);padding:10px 12px;border-left:3px solid var(--head);background:linear-gradient(112deg,#121c19fa,#0a1512dc);box-shadow:0 6px 21px #0005;font-size:1.04em}
+.haul-status[hidden],.haul-status.holding .haul-track,.haul-status button[hidden],#patrol-ui.on-haul>.flight-radio,#patrol-ui.on-haul>.flight-alert,#patrol-ui.on-haul>.flight-hint{display:none}
+.haul-status>div{flex:1;min-width:0}
+.haul-status b,.haul-status span,.haul-bill b,.haul-bill span{display:block;overflow-wrap:anywhere}
+.haul-status span,.haul-bill span{font-size:.92em;color:#bed3c8;margin-top:3px}
+.haul-status button{pointer-events:auto;font:inherit;min-height:43px;background:#31443a;color:#ecf4e3;border-color:#96b09c77}
+.haul-track{background:#60807070;height:4px;overflow:hidden;margin-top:7px}
+.haul-track i{display:block;background:var(--head);height:100%}
+.haul-bill{border-left:2px solid #9db8a2;background:#090f0d8c;padding:9px 10px 4px;margin:6px 0}
+.haul-bill.loose{border-color:#f58d5c}
+.haul-bill.loose span{color:#ffb991}
+.haul-board p{font-size:.89em;color:var(--dim);line-height:1.44}
+@media(max-width:620px){
+ .haul-status{top:105px;width:89vw;font-size:.95em;gap:8px}
+ .haul-status button{padding:7px}
+}
+@media(max-height:500px){
+ .haul-status{top:63px;font-size:.92em;width:min(44vw,343px);padding:6px 8px}
+ .haul-status button{padding:5px}
+}

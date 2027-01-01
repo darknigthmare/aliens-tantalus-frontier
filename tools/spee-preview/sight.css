@@ -1,0 +1,30 @@
+#hud #hms-optics {inset:0;width:100%;height:100%;pointer-events:none}
+#hud #hms-optics[hidden]{display:none}
+#hud[data-hms] #smartgun,#hud[data-hms] #gun,#hud[data-hms] #smartgun-lock{
+ inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+#hud[data-hms="first"] #aim{visibility:hidden}
+#hud[data-hms="first"] #obj{top:max(36px,env(safe-area-inset-top));left:max(5.5vw,36px,env(safe-area-inset-left));width:min(31vw,440px);font-size:.87em}
+#hud[data-hms="first"] #sqd{top:max(36px,env(safe-area-inset-top));right:max(5.5vw,36px,env(safe-area-inset-right));width:min(24vw,144px);font-size:.79em}
+#hud[data-hms] #say{bottom:max(116px,21%);font-size:.94em}
+#hud[data-hms] #sentry{bottom:max(152px,29%);max-width:42vw}
+@media (max-width:860px) and (pointer:fine) and (min-aspect-ratio:1/1){
+ #hud[data-hms] #vit{left:142px;right:auto;bottom:15px;width:129px;font-size:.73em}
+ #hud[data-hms] #trk{left:19px;top:auto;bottom:11px;width:110px;height:82px}
+}
+@media (pointer:coarse){
+ #hud[data-hms] #trk{top:105px;left:32px}
+ #hud[data-hms] #vit{top:105px;left:151px}
+}
+@media (max-aspect-ratio:10/11) {
+ #hud[data-hms="first"] #obj{top:56px;width:48vw;font-size:.77em}
+ #hud[data-hms="first"] #sqd{top:56px;font-size:.66em}
+ #hud[data-hms] #vit{width:128px;top:149px;bottom:auto;left:auto;right:36px;font-size:.73em}
+ #hud[data-hms] #trk{width:107px;height:80px;top:149px;bottom:auto;left:28px}
+ #hud[data-hms] #say{bottom:32%;max-width:82vw}
+}
+@media (max-height:530px) and (pointer:coarse) {
+ #hud[data-hms] #vit{font-size:.64em;max-width:107px;top:95px;left:120px}
+ #hud[data-hms] #trk{top:94px;width:80px;height:60px}
+ #hud[data-hms] #say{bottom:30%;font-size:.8em;width:60%}
+}

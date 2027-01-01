@@ -1,4 +1,6 @@
 // V199 — Paint and cloth badges of the marines, drawn once per sign: hand lettering on armour, chevrons, flag, unit badge, printed bandana.
+import {stampById} from '../game/armory-paint.mjs';
+import {inkMaterial} from './arm-stencil.mjs';
 import {rng} from '../game/site.mjs';
 const PEN='#0d0e0c',W=256,H=192;
 const hand=(x,t,cx,cy,size,color,tilt=0,font='"Comic Sans MS","Segoe Print",cursive')=>{x.save();x.translate(cx,cy);x.rotate(tilt);x.font=`bold ${size}px ${font}`;while(x.measureText(t).width>W*.94&&size>14){size-=2;x.font=`bold ${size}px ${font}`;}x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,0);x.restore();};
@@ -28,8 +30,11 @@ const SIGNS={
  bandana:x=>{x.fillStyle='#8f1c2c';x.fillRect(0,0,W,H);const r=rng('bandana');x.strokeStyle='#e2d6cf';x.fillStyle='#e2d6cf';for(let i=0;i<9;i++){const X=20+(i%5)*54+(i>4?26:0),Y=i>4?140:52,a=r()*6;x.lineWidth=5;if(i%2){x.beginPath();x.arc(X,Y,11,0,7);x.stroke();}else for(let p=0;p<4;p++){x.beginPath();x.ellipse(X+Math.cos(a+p*1.57)*13,Y+Math.sin(a+p*1.57)*13,10,5,a+p*1.57,0,7);x.lineWidth=3.5;x.stroke();}}x.fillRect(0,8,W,4);x.fillRect(0,180,W,4);}
 };
 const cache=new Map();
-export const hasSign=n=>Boolean(SIGNS[n]);
-export function signMaterial(T,sign,o={}){const key=[sign,['name','tape'].includes(sign)?o.name:'',sign==='rank'?o.rank:''].join('|');let m=cache.get(key);if(m)return m;
+const personal=name=>name?.startsWith('stamp-')?stampById(name.slice(6)):null;
+export const hasSign=n=>Boolean(SIGNS[n]||personal(n));
+export function signMaterial(T,sign,o={}){
+ const stamp=personal(sign);if(stamp)return inkMaterial(T,stamp,true);
+ const key=[sign,['name','tape'].includes(sign)?o.name:'',sign==='rank'?o.rank:''].join('|');let m=cache.get(key);if(m)return m;
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');SIGNS[sign](x,o);const solid=sign==='bandana';
  // Paint wears off: small chips, never on cloth.
  if(!solid&&!['cross','flag','wing','rank','tape','flares'].includes(sign)){const r=rng('worn'+sign);x.globalCompositeOperation='destination-out';for(let i=0;i<150;i++){x.globalAlpha=.5+r()*.5;x.beginPath();x.ellipse(r()*W,r()*H,.6+r()*2.6,.5+r()*1.4,r()*3,0,7);x.fill();}}

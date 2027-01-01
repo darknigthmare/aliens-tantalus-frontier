@@ -6,6 +6,7 @@ export const SPRAYS=Object.freeze({
  weldspark:{n:4,v:1.6,cone:.7,up:.2,life:.16,size:.0015,drag:3.2,g:9.8,len:.003,c:0xffc678,glow:2.4},
  spark:{n:18,v:6.5,cone:.75,up:1.2,life:.42,size:.012,drag:2.2,g:9.8,len:.05,c:0xffc678,glow:5},
  grit:{n:10,v:2.6,cone:.9,up:1,life:.7,size:.016,drag:1.4,g:9.8,len:.006,c:0x6b655b,glow:0},
+ soot:{n:4,v:.45,cone:.49,up:.39,life:.84,size:.13,drag:1.75,g:-.48,len:0,c:0x36261d,glow:0,a:.38,grow:2.1},
  dust:{n:7,v:.9,cone:1,up:.5,life:1.1,size:.13,drag:2.4,g:-.12,len:0,c:0x8a8172,glow:0,a:.2,grow:2.4},
  blood:{n:22,v:3.4,cone:.8,up:1.4,life:.75,size:.022,drag:1.1,g:9.8,len:.03,c:0x9aa52e,glow:0},
  red:{n:22,v:3,cone:.8,up:1.3,life:.75,size:.02,drag:1.1,g:9.8,len:.03,c:0x5a0f0b,glow:0},
@@ -25,7 +26,7 @@ export function createSpray(T,{capacity=900,scale=1,random=Math.random}={}){
   vertexShader:`attribute vec4 aP,aV,aK,aC;attribute vec2 aF;uniform float now;varying vec2 u;varying vec4 c;varying float glow;
 void main(){float t=now-aP.w,life=aV.w;u=position.xy;c=aC;glow=aF.x;if(t<0.||t>=life){gl_Position=vec4(2.,2.,2.,1.);return;}
  float k=aK.y,g=aK.z,e=(1.-exp(-k*t))/k,q=t/life;vec3 w=aP.xyz+aV.xyz*e-vec3(0.,g*(t-e)/k,0.),v=aV.xyz*exp(-k*t)-vec3(0.,g*e,0.);
- vec4 m=viewMatrix*vec4(w,1.);vec3 d=(viewMatrix*vec4(v,0.)).xyz;float s=aK.x*(1.+aF.y*q),L=length(d.xy);vec2 ax=L>.001?d.xy/L:vec2(0.,1.);
+ vec4 m=modelViewMatrix*vec4(w,1.);vec3 d=(modelViewMatrix*vec4(v,0.)).xyz;float s=aK.x*(1.+aF.y*q),L=length(d.xy);vec2 ax=L>.001?d.xy/L:vec2(0.,1.);
  m.xy+=ax*position.y*(s+L*aK.w)+vec2(ax.y,-ax.x)*position.x*s;c.a*=1.-q*q;gl_Position=projectionMatrix*m;}`,
   fragmentShader:`uniform vec3 light;varying vec2 u;varying vec4 c;varying float glow;void main(){float a=c.a*(1.-smoothstep(.35,1.,length(u)));if(a<.01)discard;vec3 k=glow>0.?c.rgb*glow:c.rgb*light;gl_FragColor=vec4(k*a,glow>0.?a*.25:a);
 #include <tonemapping_fragment>

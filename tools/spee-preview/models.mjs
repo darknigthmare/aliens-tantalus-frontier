@@ -1,3 +1,6 @@
+import {createModelStream} from './streamed-models.mjs';
+import {machineReady} from '../../src/spee/rendering/machine-models.mjs';
+import {xenoReady} from '../../src/spee/rendering/xeno-models.mjs';
 // Fetches the sculpted figures, vehicles and weapons. The game stays playable with its built-in shapes if a file cannot be read.
 const files=import.meta.glob('../spee-assets/models/*.{glb,webp}',{query:'?url',import:'default',eager:true}),url=n=>files['../spee-assets/models/'+n];
 const face=s=>Object.fromEntries(['a','b','n'].map(k=>[s+k.toUpperCase(),url(`face-${s}-${k}.webp`)]));
@@ -6,7 +9,55 @@ const later=/\/(admin_desk|bar_counter|bar_stool|barricade|bastion_tank|beacon_l
 // The globe: only fetched on the way to Earth.
 const earth=import.meta.glob('../spee-assets/earth/*.{webp,png}',{query:'?url',import:'default',eager:true});
 export const EARTH=Object.fromEntries(['day.webp','night.webp','data.png'].map(k=>[k.split('.')[0],earth['../spee-assets/earth/earth-'+k]]));
-let more=null;
-export const extras=(T,GLTFLoader,MeshoptDecoder,FIG)=>more??=(()=>{const g=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);return FIG.loadMachines(T,{parse:u=>g.loadAsync(u),urls:Object.fromEntries(Object.entries(files).filter(([k])=>later.test(k)).map(([k,u])=>[k.split('/').pop().slice(0,-4),u]))}).catch(()=>null);})();
-export async function loadModels(T,GLTFLoader,MeshoptDecoder,FIG){const g=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),t=new T.TextureLoader(),parse=u=>g.loadAsync(u);const machines=Object.fromEntries(Object.entries(files).filter(([k])=>k.endsWith('.glb')&&!/human-|xeno-/.test(k)&&!later.test(k)).map(([k,u])=>[k.split('/').pop().slice(0,-4),u]));
- await Promise.all([FIG.loadHumans(T,{parse,image:u=>t.loadAsync(u),urls:{male:url('human-male.glb'),female:url('human-female.glb'),...face('male'),...face('female')}}),FIG.loadMachines(T,{parse,urls:machines}),FIG.loadXenos(T,{parse,urls:Object.fromEntries(['drone','warrior','runner','praetorian','queen','bigchap','neomorph','crusher','predalien','facehugger','chestburster','ovomorph'].map(k=>[k,url(`xeno-${k}.glb`)]).filter(q=>q[1]))})]);}
+export const extras=(stream,scene='all',progress)=>stream.request(scene,progress);
+
+export function loadModels(T,GLTFLoader,MeshoptDecoder,FIG){
+ FIG.initFigures(T);
+ const g=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),t=new T.TextureLoader();
+ const machines=Object.fromEntries(Object.entries(files)
+  .filter(([k])=>k.endsWith('.glb')&&!k.includes('human-'))
+  .sort(([a],[b])=>+later.test(a)-+later.test(b))
+  .map(([k,u])=>[k.split('/').pop().slice(0,-4),u]));
+ const connection=navigator.connection,small=connection?.saveData||/2g/.test(connection?.effectiveType)||navigator.deviceMemory<=2;
+ return createModelStream(['crew',...Object.keys(machines)],async(id,read)=>{
+  const parse=u=>read(()=>g.loadAsync(u)),image=u=>read(()=>t.loadAsync(u));
+  if(id==='crew'){
+   const urls={male:url('human-male.glb'),female:url('human-female.glb'),...face('male'),...face('female')};
+   await FIG.loadHumans(T,{parse,image,urls});
+   return FIG.figuresReady();
+  }
+  if(id.startsWith('xeno-')){
+   const kind=id.slice(5);
+   await FIG.loadXenos(T,{parse,urls:{[kind]:machines[id]}});
+   return xenoReady(kind);
+  }
+  await FIG.loadMachines(T,{parse,urls:{[id]:machines[id]}});
+  return machineReady(id);
+ },{limit:small?3:6});
+}
+
+// Only sustained menu intent is useful. A wheel gesture across a page,
+// focus automatically placed on the first button and touch scrolling are
+// not requests to download a ship.
+export function prefetchMenu(root,stream,busy){
+ let delay,button;
+ function cancel(){clearTimeout(delay);button=null;}
+ function consider(e){
+  const c=navigator.connection;
+  if(c?.saveData||/2g/.test(c?.effectiveType)||navigator.deviceMemory<=2)return;
+  if(e.pointerType&&e.pointerType!=='mouse'||e.type==='focusin'&&(!e.relatedTarget||!root.contains(e.relatedTarget)||!e.target.matches(':focus-visible')))return;
+  const target=e.target.closest('button');
+  if(busy()||!target||button===target)return;
+  cancel();
+  const d=target.dataset;
+  const scene='openExercise' in d?'locker':'openPool' in d?'patrol':'openHorizon' in d?'flight':d.preload;
+  if(!scene)return;
+  button=target;
+  delay=setTimeout(()=>{if(!busy()&&target.isConnected)stream.predict(scene);},200);
+ }
+ root.addEventListener('pointerover',consider);
+ root.addEventListener('focusin',consider);
+ root.addEventListener('pointerout',e=>{if(!button?.contains(e.relatedTarget))cancel();});
+ root.addEventListener('focusout',cancel);
+ return cancel;
+}

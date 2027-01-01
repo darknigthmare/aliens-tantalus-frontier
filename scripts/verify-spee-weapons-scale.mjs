@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {checkMuzzle,posedGun} from './spee-muzzle-assertions-v226.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -84,9 +85,9 @@ test('native walking cannot enter the actual sentry battery that lay outside the
 });
 
 for(const id of ['m41a_pulse_rifle','m56_smartgun','m37a2_shotgun','m4a3_service_pistol','vp70_pistol','m41ae2_heavy_rifle','m4ra_battle_rifle','m42a_scope_rifle','m39_submachine_gun','nsg23_assault_rifle','dv303_bolt_gun','m83_sadar'])test(id+': accepted native shot spends one round and emits its view effect from the real FPS/TPS model muzzle',()=>{
- for(const third of [false,true]){const op=range(id),{scene,camera,v}=view(op);for(let n=0;n<20;n++)v.update(.05,{time:op.time,third,aim:true});scene.updateMatrixWorld(true);
-  const source=third?scene.getObjectByName('player-body').getObjectByName(id):camera.getObjectByName('player-held').getObjectByName(id),expected=new T.Vector3(...source.userData.muzzle).applyMatrix4(source.matrixWorld),before=op.arsenal.state.loaded[id];
-  op.step(.01,{fire:true});const events=op.drain(),packet=events.find(e=>e.type==='shot'||e.type==='rocket');assert.ok(packet,id+' real accepted packet');assert.equal(op.arsenal.state.loaded[id],before-1);
-  const beforeNodes=new Set(v.root.children);v.event(packet);const flash=v.root.children.find(o=>o.isPointLight&&o.color.getHex()===(packet.type==='rocket'?0xffb070:0xffc98a)&&o.intensity>0);assert.ok(flash);near(flash.position,expected,2e-5);if(packet.type==='shot'){const tracers=v.root.children.filter(o=>!beforeNodes.has(o)&&o.isMesh&&o.scale.x===.014&&o.scale.y===.014);assert.equal(tracers.length,packet.pellets?.length??1);for(const line of tracers){line.updateMatrixWorld(true);near(new T.Vector3(0,0,-.5).applyMatrix4(line.matrixWorld),expected,2e-5);}}v.dispose();
+ for(const [third,aim] of [[false,true],[true,false],[true,true]]){const op=range(id),{scene,camera,v}=view(op);for(let n=0;n<20;n++)v.update(.05,{time:op.time,third,aim});scene.updateMatrixWorld(true);
+  const source=posedGun(scene,camera,v,op,id,third,aim),expected=new T.Vector3(...source.userData.muzzle).applyMatrix4(source.matrixWorld),before=op.arsenal.state.loaded[id];
+  op.step(.01,{fire:true});const events=op.drain(),packet=events.find(e=>e.type==='shot');if(id==='m83_sadar')assert.deepEqual(events.find(e=>e.type==='rocket').end,packet.end);assert.ok(packet,id+' real accepted packet');assert.equal(op.arsenal.state.loaded[id],before-1);
+  checkMuzzle(v,packet,expected);v.dispose();
  }
 });

@@ -55,12 +55,41 @@ export function createDropshipCargo(checkpoint=null){
    if(!finite(v.hp)||v.hp<0||v.hp>300||!finite(v.speed??0))return refusal('vehicle');s.deployedPose=p;s.vehicle={hp:v.hp,speed:v.speed??0};return{ok:true,phase:s.phase};
   },
   fieldVehicle(){const q=view();return{...q.world,hp:s.vehicle.hp,transportLocked:s.phase!=='deployed',cargoSecured:s.locked,phase:s.phase,siteId:s.siteId};},
+  // A sealed sortie owns the trolley until it is back at C. The receipt
+  // is consumed once. Surface poses must never be copied into hangar space.
+  takeBack(receipt){
+   if(s.phase!=='transit'||s.location!=='hangar'||!s.locked)return refusal('not_transit');
+   if(receipt?.lostAPC===true){
+    // A tug recovers an empty chassis. It cannot be driven before refit.
+    const empty=createDropshipCargo().checkpoint();
+    empty.vehicle.hp=0;s=empty;blocked=null;
+    return {ok:true,phase:s.phase};
+   }
+   if(!receipt?.cargo||!receipt?.apc)return refusal('vehicle');
+   const q=validate(copy(receipt.cargo));
+   if(q.phase!=='transit'||!q.locked||q.vehicle.hp!==receipt.apc?.hp||q.vehicle.hp<=0)return refusal('vehicle');
+   s.vehicle={hp:q.vehicle.hp,speed:0};
+   return api.command('land',{anchor:s.anchor,siteId:s.siteId,location:'hangar',stageZ:s.stageZ});
+  },
   command(action,options={}){
    if(action==='pause'){if(!active(s))return refusal('idle');s.paused=true;return{ok:true,phase:s.phase};}
    if(action==='resume'){s.paused=false;return{ok:true,phase:s.phase};}
    if(action==='abandon'){if(s.phase!=='deployed'||s.vehicle.hp>0)return refusal('not_lost');return{ok:true,phase:s.phase};}
+   if(action==='workshop'){
+    if(s.location!=='hangar'||!['parked','secured'].includes(s.phase))return refusal('busy');
+    s.vehicle.hp=300;s.vehicle.speed=0;return {ok:true,phase:s.phase};
+   }
+   if(action==='tender'){
+    // Explicit recovery after a failed patrol. The career charges the tow and advances its clock.
+    const recovery=options.evacuated===true&&(active(s)||s.phase==='secured');
+    if(s.location!=='surface'||s.phase!=='deployed'&&!recovery||!s.siteId.startsWith('patrol-')||options.receipt!==s.siteId)return refusal('destination');
+    const fresh=createDropshipCargo().checkpoint();fresh.vehicle.hp=s.vehicle.hp;s=fresh;blocked=null;
+    return {ok:true,phase:s.phase};
+   }
    if(action==='load'||action==='recover'){
-    if(!['parked','deployed'].includes(s.phase))return refusal('busy');let start=s.stageZ,startPose=null;
+    if(!['parked','deployed'].includes(s.phase))return refusal('busy');
+    if(s.phase==='parked'&&s.vehicle.hp<=0)return refusal('vehicle');
+    let start=s.stageZ,startPose=null;
     if(s.phase==='deployed'){
      const v=options.vehicle??{...view().world,...s.vehicle},p=cargoLocalPose(readPose(v),s.anchor);
      if(!finite(v.hp)||v.hp<=0||v.hp>300)return refusal('vehicle');
@@ -80,6 +109,14 @@ export function createDropshipCargo(checkpoint=null){
     const anchor=readPose({yaw:0,...options.anchor}),siteId=options.siteId,location=options.location??(siteId==='vesta6-C'?'hangar':'surface'),stageZ=options.stageZ??(location==='hangar'?CARGO_RULES.hangarStageZ:CARGO_RULES.surfaceStageZ);
     if(!['hangar','surface'].includes(location)||!finite(stageZ)||stageZ<8.5||stageZ>24||typeof siteId!=='string'||!siteId||siteId.length>80)return refusal('destination');
     s={...s,phase:'secured',anchor,location,stageZ,startZ:stageZ,siteId};return{ok:true,phase:s.phase};
+   }
+   // A Cheyenne returning empty to the same operating area may offer its lift
+   // at a different pad. Only the empty bay moves. The APC stays in world space.
+   if(action==='rendezvous'){
+    if(s.phase!=='deployed'||s.location!=='surface'||s.siteId!==options.siteId||!options.anchor)return refusal('destination');
+    const anchor=readPose(options.anchor);
+    if(Math.hypot(anchor.x-s.deployedPose.x,anchor.z-s.deployedPose.z)<8.4)return refusal('obstacle');
+    s.anchor=anchor;blocked=null;return{ok:true,phase:s.phase};
    }
    if(action==='unload'){
     if(s.phase!=='secured'||!s.locked)return refusal('not_secured');

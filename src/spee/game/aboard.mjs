@@ -8,6 +8,7 @@ import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
+import {boardFacts} from './board-ports.mjs';
 import {warFixtures,warFacts,workWar} from './war-table.mjs';
 import {RIDE_IDS} from './vehicles.mjs';
 import {CARE_FIXTURES,careFacts,careWork,bedsOf} from './infirmary.mjs';
@@ -18,7 +19,7 @@ export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol'
 export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar','rts-console']);
 export const starAt=id=>{if(id===SOL){const t=FITTED.A[0];return {x:t.x-.74,y:1.52,z:t.z-.36};}const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
 // V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
-export const ORDER_KINDS=f(['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
+export const ORDER_KINDS=f(['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp','dispatch']),FOLDERS=6;
 // V209 — The operations wall: five handles for the colony on the screen, three for an incident, one for an outpost. The hold: a bin per good.
 export const COLONY_ORDERS=f(['industry','terraform','convoy','freight','fleet']),INCIDENT_ANSWERS=f(['intervene','report','bypass']),PALLET=5;
 // V213 — The town of Solstice on its table: one cell of the model is five metres of ground.
@@ -56,11 +57,16 @@ export function fixtures(deck,career,desk=null,craft=null){
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('stall','P',i>>1),(i%2-.5)*1.12+s*.23,.8,.45),.12,.45,[way,k],{quay:true});});
   for(let i=0;i<FOLDERS;i++)put('order:'+i,'folder',front(on('orders','P'),(i%2-.5)*.94,1.66-Math.floor(i/2)*.3,.2),.2,.6,['order',i],{desk});put('desk:page','button',front(on('orders','P'),.47,.74,.2),.14,0,['desk','page'],{desk});
  }
- if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
+ if(deck==='B'){for(const q of FITTED.B.filter(q=>['pod','podLuxe'].includes(q.kind)))put(q.kind,'pod',{x:q.x,y:.8,z:q.z,yaw:q.yaw},.55,1.05,['lie',q.kind]);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n-3.5)*.45,1.1,.64),.19,.35,['gun',g]);});
+  put('flightDeck','keypad',front(on('ridepost','C'),0,.79,.14),.21,0,['flightDeck']);
+  put('ud4l-hatch','breaker',{x:4.54,y:1.36,z:30.46,yaw:0},.26,0,['flightDeck','threshold']);
+  put('stores','keypad',front(on('gunrack','C',1),.98,1.08,.64),.3,0,['stores']);
   put('ammo','ammo',{x:-7.7,y:.75,z:-2.6,yaw:0},.36,1,['ammo']);put('turret','kitcase',{x:-7.7,y:.7,z:2.6,yaw:Math.PI},.34,.7,['turret']);
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('hold','C'),(i%3-1)*.78+s*.2,i<3?1.27:.52,.22),.12,.45,[way,k]);});
+  // The illuminated heading above the names is the squad's duty terminal.
+  put('squad-program','heading',front(on('board','C'),0,2.05,.065),.24,0,['program','kits']);
   career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
   put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
   put('sortie','lever',front(on('console','C',2),0,1.38,0),.3,1.2,['sortie']);
@@ -70,12 +76,18 @@ export function fixtures(deck,career,desk=null,craft=null){
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['wash']);}
  for(const [id,kind,n,dx,y,out,r,hold,act] of CARE_FIXTURES[deck]??[])put(id,kind==='carecart'?'drawer':kind,front(on(kind,deck,n),dx,y,out),r,hold,act);
+ if(deck==='B')put('squad-recovery','keypad',front(on('scanner','B'),-.49,1.05,.14),.2,0,['program','care']);
  if(deck==='B')for(const b of bedsOf(career))put('tend:'+b.id,'drip',{x:b.drip[0],y:1.35,z:b.drip[1],yaw:b.z>0?Math.PI:0},.3,1.6,['tend',b.id]);
  if(deck==='A'&&!career.sol&&!career.nextTask())put('star:'+SOL,'star',{...starAt(SOL),yaw:0},.08,1.4,['course',SOL],{reach:3.4});
+ const n='ABCD'.indexOf(deck);
+ // V223 reserves the bridge controls for the globe and return lever in Sol.
+ if(n>=0&&!(deck==='A'&&career.sol))for(const panel of FITTED[deck].filter(p=>p.kind==='switchboard')){
+  put('circuit:'+deck+(panel.port+1),'switchboard',front(panel,0,1.42,.16),.5,.25,['circuit',n,panel.port]);
+ }
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
+const KEPT=new Set(['circuit','flightDeck','stores','program','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -84,10 +96,12 @@ function solFixtures(deck,list,put){
 export function factsOf(career,fx){
  const s=career.state,[what,id]=fx.act,a=career.arsenal.state;{const q=careFacts(career,fx);if(q)return q;}
  switch(what){
+  case'circuit':return boardFacts(career.duty,id,fx.act[2]);
+  case'flightDeck':case'stores':case'program':return {state:'counter',can:true};
   case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
   case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
   case'turret':return {state:s.turretKit?'owned':'offer',cost:TURRET_COST,can:!s.turretKit&&s.wallet.req>=TURRET_COST,why:s.turretKit?null:s.wallet.req<TURRET_COST?'funds':null};
-  case'crew':{const hurt=s.injured[id];return {state:hurt?'hurt':s.squad.includes(id)?'on':'off',can:!hurt,days:hurt?Math.ceil(hurt-s.day):0};}
+  case'crew':{const hurt=Math.max(s.injured[id]??0,career.program.careUntil(id));return {state:hurt?'hurt':s.squad.includes(id)?'on':'off',can:!hurt,days:hurt?Math.ceil(hurt-s.day):0};}
   case'repair':{const v=s.ship[id],cost=repairCost(v),parts=s.cargo.parts>=2;return {state:v>=100?'sound':'worn',value:Math.round(v),cost,can:v<100&&(parts||s.wallet.req>=cost),why:v<100&&!parts&&s.wallet.req<cost?'funds':null};}
   case'fuel':return {state:s.fuel>=100?'full':'open',value:Math.floor(s.fuel),can:s.fuel<100&&s.wallet.req>=FUEL_COST,why:s.fuel<100&&s.wallet.req<FUEL_COST?'funds':null};
   case'sleep':return {state:career.nextTask()==='ftl_hypersleep_jump'?'first':'sleep',days:id,can:!career.nextTask()||career.nextTask()==='ftl_hypersleep_jump'};
@@ -95,7 +109,12 @@ export function factsOf(career,fx){
   case'landing':{const p=fx.at?placeAt(fx.at.lat,fx.at.lon,{snap:fx.snap??90}):null,was=career.sol?.site;return {state:p?.land?'land':'sea',was,place:p,here:Boolean(p&&was&&Math.abs(was.lat-p.lat)+Math.abs(was.lon-p.lon)<.01),can:Boolean(p?.land)};}
   case'leave':return {state:'ready',can:true};
   case'course':{if(id===SOL){const why=career.solWhy();return {state:'route',days:SOL_DAYS,fuel:0,light:null,can:!why,why:null};}const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
-  case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
+  case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);
+   if(there&&m.dispatch&&s.op?.missionId!==m.id){
+    const q=career.dispatch.review();
+    if(!q?.prepared||!q.can)return {state:'manifest',mission:m,can:false,why:'manifest'};
+   }
+   return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
   case'ship':{const v=career.fleet(),q=v.ships.find(k=>k.id===id);if(q)return {state:q.status,ship:q,can:q.status==='idle'};const [credits,req]=FLEET[id].yard;if(v.yard)return {state:v.yard.id===id?'building':'planned',days:v.yard.left,credits,req,can:false};const ok=s.wallet.credits>=credits&&s.wallet.req>=req;return {state:'planned',credits,req,can:ok,why:ok?null:'funds'};}
   case'order':{const e=fx.desk.view(career).folders[id];return !e?{state:'empty',can:false}:s.active===e.mission.id?{state:'active',mission:e.mission,can:false}:{state:e.done?'done':'ready',mission:e.mission,can:true};}
   case'desk':{const v=fx.desk.view(career),n=id==='kind'?v.kinds:v.pages;return {state:'turn',...v,can:n>1};}
@@ -126,6 +145,10 @@ export function factsOf(career,fx){
 export function workFixture(career,fx){
  const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};{const w=careWork(career,fx);if(w)return w;}
  switch(what){
+  case'circuit':return {ok:true,journey:'circuit',deck:id,port:fx.act[2]};
+  case'flightDeck':return {ok:true,journey:'flightDeck'};
+  case'stores':return {ok:true,journey:'stores'};
+  case'program':return {ok:true,journey:'program',page:id};
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
   case'ride':return {...career.pickRide(id),did:'taken',ride:id};case'ridefuel':return {...career.serviceRide('fuel'),did:'fuelled'};case'ridefix':return {...career.serviceRide('fix'),did:'repaired'};
   case'ammo':return {...career.resupply(),did:'supplied'};
@@ -163,7 +186,7 @@ export function aimedFixture(list,p,eye=1.66){
   if(q.kind==='plot'){if(d[1]>=-.05)continue;const t=(PLOT.y-y0)/d[1],x=p.x+d[0]*t-q.ox,z=p.z+d[2]*t-q.oz,cx=Math.floor(x/PLOT.cell),cz=Math.floor(z/PLOT.cell);if(t>q.reach||cx<-PLOT.x||cx>=PLOT.x||cz<-PLOT.z||cz>=PLOT.z)continue;q.at={x:cx,z:cz};q.x=q.ox+(cx+.5)*PLOT.cell;q.z=q.oz+(cz+.5)*PLOT.cell;q.id=`plot:${cx}:${cz}`;if(.9<bs){bs=.9;best=q;}continue;}
   const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
   if(q.yaw!==undefined&&!['star','pod','ammo','kitcase'].includes(q.kind)&&Math.abs(wrap(Math.atan2(-v[0],-v[2])-q.yaw))>1.45)continue;
-  const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs){bs=s;best=q;}}return best;
+  const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs&&(!q.visibleFrom||q.visibleFrom(p,y0))){bs=s;best=q;}}return best;
 }
 // A hand kept on one object until it gives; it must let go before it works again.
 export function createHold(){let on=null,key=null,time=0,spent=false;return {get use(){return on?.hold?Math.min(1,time/on.hold):0;},

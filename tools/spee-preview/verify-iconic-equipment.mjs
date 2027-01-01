@@ -31,7 +31,8 @@ test('M314 uses the shipped compressed casing, monitor, glass and trigger at the
  assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'));assert.ok(vertices(g)>8000,'actual detailed GLB, not fallback');
  assert.equal(g.userData.tracker,true);for(const n of ['body','monitor','screen','trigger'])assert.ok(g.getObjectByName(n),n);
  near(g.getObjectByName('monitor').position,new T.Vector3(-.0535,-.08528,.1326));near(g.getObjectByName('trigger').position,new T.Vector3(0,.00312,.0234));
- near(new T.Vector3(...g.userData.grip),new T.Vector3(0,-.0416,-.0052));
+ near(new T.Vector3(...g.userData.handle),new T.Vector3(0,-.0416,-.0052));
+ near(new T.Vector3(...g.userData.grip),new T.Vector3(-.02461,-.07497,.02391));
  near(new T.Vector3(...g.userData.fore),new T.Vector3(0,-.20436,.10816));
 });
 test('M314 display contract fits the real glass and faces its rearward viewing side',()=>{

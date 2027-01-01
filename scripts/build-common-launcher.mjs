@@ -44,7 +44,7 @@ export async function verifyCommonLauncherBundle(root) {
   if(manifest.version!==1 || manifest.entry!=='game.html' || !Array.isArray(manifest.files)) throw Error('Invalid USCM bundle manifest');
   const expected = new Map();
   for(const file of manifest.files) {
-    if(!/^(?:game\.html|index\.html|assets\/[a-zA-Z0-9_-]+\.(?:js|css|glb|png|jpg|webp|bin))$/.test(file.path) || expected.has(file.path)) throw Error('Unapproved USCM manifest path');
+    if(!/^(?:game\.html|index\.html|assets\/[a-zA-Z0-9_-]+\.(?:js|css|glb|png|jpg|webp|bin)|assets\/watch-(?:alden3|koury|deshmukh)-[a-zA-Z0-9_-]{8}\.mp3)$/.test(file.path) || expected.has(file.path)) throw Error('Unapproved USCM manifest path');
     expected.set(file.path,file);
   }
   if(!expected.has('game.html') || !expected.has('index.html')) throw Error('Missing USCM game entry');

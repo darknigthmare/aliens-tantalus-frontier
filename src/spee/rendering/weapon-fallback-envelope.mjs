@@ -24,3 +24,28 @@ export function fitWeaponFallback(T,g,id){
  g.updateMatrixWorld(true);u.top=new T.Box3().setFromObject(g).max.y;if(id==='m37a2_shotgun')u.stockless=true;u.shapeStatus='APPROXIMATE_FALLBACK';u.envelopeSourceSha256=target.sourceSha256;
  let disposed=false;u.dispose=()=>{if(disposed)return;disposed=true;for(const geo of owned)geo.dispose();};return g;
 }
+
+// The base was baked into private buffers above. Fitted readouts, dummy
+// cartridges and the smartgun linkage come from a shared primitive library.
+// Give the fallback instance its own copies as well, even when the main GLB
+// arrives and replaces it during the same sortie.
+export function ownFallbackParts(T,g){
+ if(g.userData.shapeStatus!=='APPROXIMATE_FALLBACK')return null;
+ const original=new WeakSet();
+ g.traverse(n=>{if(n.isMesh)original.add(n);});
+ return ()=>{
+  const added=new Map(),release=g.userData.dispose;
+  g.traverse(n=>{
+   if(!n.isMesh||original.has(n))return;
+   const source=n.geometry;
+   if(!added.has(source))added.set(source,new T.BufferGeometry().copy(source));
+   n.geometry=added.get(source);
+  });
+  let released=false;
+  g.userData.dispose=()=>{
+   if(released)return;
+   released=true;release?.();
+   for(const geometry of added.values())geometry.dispose();
+  };
+ };
+}

@@ -1,0 +1,69 @@
+/* VESTA distribution cabinet, read from either a deck socket or the pool. */
+#ui .board-console{--w:960px;min-width:0}
+.board-console .body{scrollbar-color:#586453 var(--glass)}
+.board-console .system-grid,.board-console .bus-layout{display:grid;gap:14px}
+.board-console .system-grid{grid-template-columns:1.75fr 1fr 1fr 1fr;padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.board-console .system-grid small,.board-console .system-grid strong,.bus-port small,.bus-cards span small{display:block}
+.board-console .system-grid small{font-size:.84em;color:var(--dim)}
+.board-console .system-grid strong{font:650 1.28em var(--disp);margin-top:4px}
+.bus-gauge{height:5px;margin-top:8px;background:#33433e;overflow:hidden}
+.bus-gauge i{display:block;height:100%;background:#a3d8b7}
+.board-console .bus-layout{grid-template-columns:minmax(208px,1fr) minmax(0,2.4fr)}
+.bus-ports,.bus-main,.bus-detail{display:flex;flex-direction:column;min-width:0}
+.bus-ports{gap:4px}
+.bus-ports .bus-port{display:flex;align-items:center;gap:12px;padding:8px 11px;min-height:44px;font-size:.9em;background:#1a231f;box-shadow:none;border:1px solid #29342f}
+.bus-ports .bus-port.sel{border-color:var(--tone);background:#27352e}
+.bus-ports .bus-port:focus-visible,.bus-ports .bus-port:hover,.bus-cards button:focus-visible,.bus-cards button:hover{outline:1px solid var(--ok);outline-offset:-1px}
+.bus-ports .bus-port:nth-child(odd):not(:first-child){margin-top:6px}
+.bus-port b,.bus-signal{color:var(--tone)}
+.bus-port b{font:650 1.16em var(--disp)}
+.bus-port small{margin-top:3px;color:var(--tone);font-size:.91em}
+.board-console .on{--tone:#b4edaf}
+.board-console .linked{--tone:#7fddf4}
+.board-console .trip{--tone:#f68a71}
+.board-console .isolated{--tone:#d8b486}
+.board-console .dim{--tone:#b3beb6}
+.bus-title,.bus-switches,.bus-filter,.bus-choice{display:flex;gap:9px;justify-content:space-between;align-items:center}
+.bus-title{margin:0 0 7px}
+.bus-title h3{margin:0;font:650 1.17em var(--disp)}
+.bus-detail{color:#d5e0d4;padding:9px 13px;border-left:3px solid #769283;background:#22342b88;gap:4px;font-size:.91em}
+.bus-detail strong{font-size:1.07em}
+.bus-detail p,.board-console .bus-choice p{margin:1px 0 5px}
+.bus-detail b{color:#a7dfca}
+.bus-empty,.bus-detail small,.bus-filter b,.bus-filter small,.bus-choice small{color:#bac9bd}
+.bus-switches{flex-wrap:wrap;margin-top:9px;gap:5px}
+.bus-switches button{flex:auto;font-size:.86em;text-align:center;min-height:37px;padding:8px 9px}
+.bus-status{color:#e6c188;padding:9px 0;font-size:.85em;border-bottom:1px solid var(--line)}
+.bus-filter{margin:9px 0}
+.bus-filter input{flex:1;min-width:0;width:100%;background:#131e18;border:1px solid var(--line);border-radius:1px;padding:8px;color:var(--ink);font:inherit;font-size:.9em}
+.board-console .bus-cards{overflow:auto;max-height:clamp(116px,17vh,220px);display:flex;flex-direction:column;gap:2px;scrollbar-color:#586453 var(--glass)}
+.bus-cards button{display:grid;min-height:46px;grid-template-columns:1fr 5em 5em;gap:6px;align-items:center;font-size:.9em;padding:6px 10px;box-shadow:none;border-left:3px solid transparent;background:#27352c66}
+.bus-cards small{color:#b4c5b7}
+.bus-cards button[aria-pressed=true]{background:#5f4b29aa;border-left-color:#e4b561;color:#f6dfa1}
+.bus-cards button[aria-pressed=true] small{color:#eddeb6}
+.bus-cards button>small,.bus-cards button>b{text-align:right}
+.bus-choice{padding-top:10px;font-size:.92em;min-height:65px}
+.bus-choice button{flex:none}
+@media(max-width:730px){
+ #ui .board-console>.body{padding:10px;font-size:.9em}
+ .board-console header small,.board-console header i{display:none}
+ .board-console .bus-layout{grid-template-columns:minmax(0,1fr)}
+ .board-console .system-grid{grid-template-columns:1.15fr 1fr;gap:8px;padding-bottom:10px;margin-bottom:10px}
+ .board-console .system-grid strong{font-size:1.08em}
+ .board-console .bus-ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .board-console .bus-ports .bus-port{margin:0;gap:3px;flex-direction:column;padding:4px 2px}
+ .board-console .bus-port span{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.88em}
+ .board-console .bus-port small{display:none}
+ .bus-cards button{grid-template-columns:1fr 3.6em 4em;min-height:52px;padding:5px}
+ .bus-cards button span{overflow-wrap:anywhere}
+ .bus-choice{flex-direction:column;align-items:stretch}
+ .bus-choice button{text-align:center}
+}
+.board-console button.linked-cut{color:#b4f1fc;border-color:#6298a4;background:#203438}
+.board-console button.linked-cut:focus-visible,.board-console button.linked-cut:hover:not(:disabled){background:#355f66;color:white;outline:1px solid #7fddf4}
+.board-console button.main:focus-visible,.board-console button.main:hover:not(:disabled){background:#ffd47d;color:#181105}
+@media(min-width:731px) and (max-height:760px){
+ #ui .board-console>.body{font-size:.92em;padding:12px}
+ .board-console .system-grid{margin-bottom:10px;padding-bottom:10px}
+ .bus-ports .bus-port{padding:7px}
+}

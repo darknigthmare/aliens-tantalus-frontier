@@ -25,7 +25,8 @@ export function monitorFocus(site,p,at){
 // Transmission tuning is a game adaptation; a weak image still comes from the actual helmet camera.
 export function helmetLink(op,index,receiver){
  const q=helmetFeed(op,index);if(!q||!receiver||![receiver.x,receiver.y,receiver.z].every(Number.isFinite))return {strength:0,degraded:false,distance:0};
- const m=op.mates[index],site=op.site??{boxes:[],doors:[]},a=physicalPoint(site,{x:q.position[0],y:q.position[1],z:q.position[2]}),b=physicalPoint(site,receiver),distance=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z),blocked=!clearLine(site,{x:q.position[0],z:q.position[2]},receiver,{y0:q.position[1],y1:receiver.y}),emp=/emp/.test(op.mission?.hazard??'')?.5:0;
+ const m=op.mates[index],site=op.site??{boxes:[],doors:[]},a=physicalPoint(site,{x:q.position[0],y:q.position[1],z:q.position[2]}),b=physicalPoint(site,receiver),distance=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z),blocked=!clearLine(site,{x:q.position[0],z:q.position[2]},receiver,{y0:q.position[1],y1:receiver.y}),emp=op.environment?.static?1:
+   /emp/.test(op.mission?.hazard??'')?(op.environment?.kind==='emp_storm'?.55*op.environment.intensity:.5):0;
  const strength=Math.max(0,Math.min(1,1-Math.max(0,distance-35)/220-(blocked?.22:0)-emp));return {strength,degraded:strength<.65,distance};
 }
 export const HELMET_VIDEO_FRAGMENT=`
@@ -43,7 +44,7 @@ export function captureHelmetFeed(T,renderer,scene,camera,target,hide=[],show=[]
   // setRenderTarget selects the target's pixel viewport/scissor. setViewport would apply the canvas pixel ratio again.
   // Keep the renderer's logical canvas viewport/scissor untouched, including when restoring another target.
   const draw=()=>{renderer.setRenderTarget(target);renderer.clear();return renderer.render(scene,camera);};
-  return withCameraLighting?withCameraLighting(camera.position,draw):draw();
+  return withCameraLighting?withCameraLighting(camera.position,draw,camera):draw();
  }finally{
   renderer.setRenderTarget(rt,face,mip);renderer.toneMapping=tone;renderer.shadowMap.autoUpdate=shadow;if(renderer.xr)renderer.xr.enabled=xr;shared.planarOn.value=planar;
   for(const [o,visible] of previous)o.visible=visible;

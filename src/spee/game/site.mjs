@@ -3,6 +3,9 @@ import {installHiveArchSolids} from './hive-arch-solids.mjs';
 import {installDerelictArchSolids} from './derelict-arch-solids.mjs';
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
+import {distanceField} from './distance-field.mjs';
+import {doorSolids} from './bulkheads.mjs';
+import {dispatchComplex} from './dispatch-complex.mjs';
 import {installSentryTerminalEnvelope} from './sentry-terminal-envelope.mjs';
 import {setDoorModes} from './devices.mjs';
 import {landmarkOf,landmarkSpot} from './landmarks.mjs';
@@ -11,6 +14,7 @@ import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 import {deckedShip} from './wells.mjs';
 import {DERELICT_HULL_ENVELOPE,derelictHullBoxes} from './derelict-hull-envelope.mjs';
+import {createPalaSite} from './pala-station.mjs';
 import {createHadleyRpgSite} from './hadley-rpg-site.mjs';
 import {createDerelictRpgSite} from './derelict-rpg-site.mjs';
 import {installHadleyOpsArchitecture} from './hadley-ops-architecture.mjs';
@@ -52,6 +56,7 @@ const FEATURES={admin:['admindesk','serverrack','terminal','shelf'],habitat:['ba
 const HANGING={medcab:1.15,drawings:1.05,terminal:.75};
 export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
 
+import {prepareLane} from './range-course.mjs';
 export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],seed='site'}){
  const r=rng(seed),byCell=new Map(rooms.map(m=>[m.gx+','+m.gz,m]));
  const boxes=[],doors=[],props=[],lamps=[],vents=[],half=CELL/2,T=.2;
@@ -75,7 +80,7 @@ export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],see
    }
   }
   // A tall room rises above the common ceiling: four more walls, from one height to the other.
-  if(m.tall)for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=m.x+dx*half,z=m.z+dz*half,a=dx?T:half+T,b=dx?half+T:T;wall(x-a,z-b,x+a,z+b,height,m.tall);}
+  if(m.tall>height)for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=m.x+dx*half,z=m.z+dz*half,a=dx?T:half+T,b=dx?half+T:T;wall(x-a,z-b,x+a,z+b,height,m.tall);}
   const kit=m.props??ROOM_PROPS[m.kind]??['crate'];
   [[-1,-1],[1,1],[1,-1],[-1,1]].forEach(([sx,sz],i)=>{const k=kit[i];if(!k)return;const [w,h,d]=propSize(k);
    const px=m.x+sx*(half-T-w/2-.25),pz=m.z+sz*(half-T-d/2-.25);
@@ -116,9 +121,15 @@ function missionInterior(m,seed){
   if(!b||a.id==='pad'||b.id==='pad'||links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))continue;
   if(r()<.55)links.push({a:a.id,b:b.id,wide:r()<.25});}
  const outside=['colony','hive','ruin','forge'].includes(m.env);
- const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:hiveRoomHeight(m,m.big?5.2:3.4),seed:m.id+seed});
  const depth=roomDepths(rooms,links,'pad'),order=rooms.slice(1).sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
- site.points=m.objectives.map((o,i)=>{const rm=order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
+ const objectiveRoom=i=>order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
+ // Keep the 4.10 m guard under the common hive clearance and preserve the original weldable doorways.
+ const brood=m.id==='ch08-solstice-hive'&&m.boss==='queen'&&objectiveRoom(0);
+ const height=hiveRoomHeight(m,m.big?5.2:3.4);
+ if(brood)brood.tall=height;
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height,seed:m.id+seed});
+ if(brood)site.broodRoom=brood.id;
+ site.points=m.objectives.map((o,i)=>{const rm=objectiveRoom(i);
   return {x:rm.x+(i%2?1.4:-1.4),z:rm.z+(i%3-1)*1.2,room:rm.id};});
  site.spots=order.slice(1).map(rm=>({x:rm.x,z:rm.z,room:rm.id,depth:depth.get(rm.id)}));
  return site;
@@ -312,12 +323,24 @@ const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true
 export function createPostSite(mission,seed=2179){
  const site=createMissionSite(mission,seed);site.id=mission.base+':visit';site.stations=[{id:'leave-post',x:site.spawn.x,z:site.spawn.z-2.5},{id:'post-desk',x:0,z:30}];return site;
 }
+function firingLane(m,seed){
+ const rooms=Array.from({length:5},(_,i)=>({id:'lane'+i,kind:i?'corridor':'workshop',gx:0,gz:i,props:i?[]:['locker',null,'crate'],bare:true,vent:false}));
+ const links=rooms.slice(1).map((q,i)=>({a:rooms[i].id,b:q.id,...(m.course==='recovery'&&i<3?{}:{wide:true,gap:9})}));
+ const site=indoorSite({id:m.id,env:'station',rooms,links,start:'lane0',height:4.5,seed});
+ site.exit={x:2.9,z:-2.7};site.points=[{x:0,z:13,room:'lane1'}];
+ site.spots=rooms.slice(1).map(({x,z,id},depth)=>({x,z,room:id,depth:depth+1}));
+ site.lanes=m.course==='blackout'||m.course==='recovery'?null:[[-2,3,0],[0,6,0],[2.5,10,.65],[-2,16,.85],[.7,27,1.8],[-1.2,38,2.1]];
+ return site;
+}
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='record-katanga'?createPalaSite(mission,seed,indoorSite,roomDepths):
+  mission.dispatch?dispatchComplex(mission,seed,indoorSite,rng):mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  installDerelictArchSolids(site);
  installHiveArchSolids(site);
- setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
+ setDoorModes(site,mission);
+ if(mission.id==='training-arsenal'&&mission.course)prepareLane(site,mission.course);
+ site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
 
@@ -403,47 +426,93 @@ export function createNav(site,radius=.42){
   for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const cx=minX+(i+.5)*step,cz=minZ+(j+.5)*step;if(cx>b.min[0]-radius&&cx<b.max[0]+radius&&cz>b.min[2]-radius&&cz<b.max[2]+radius)open[j*w+i]=v;}};
  for(const b of site.boxes)if(b.min[1]<1.6&&b.mat!=='lintel')mark(b,0);
  const cell=(x,z)=>{const i=Math.floor((x-minX)/step),j=Math.floor((z-minZ)/step);return i<0||j<0||i>=w||j>=h?-1:j*w+i;};
- const blocked=new Set();
- const free=c=>c>=0&&open[c]===1&&!blocked.has(c);
+ const blocked=new Uint8Array(w*h);
+ const free=c=>c>=0&&open[c]===1&&!blocked[c];
  // Nearest open cell to a point, so actors pressed against a wall still get a route.
  const snap=(x,z)=>{const c=cell(x,z);if(free(c))return c;let best=-1,bd=1e9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const k=cell(x+i*step,z+j*step);if(free(k)){const d=i*i+j*j;if(d<bd){bd=d;best=k;}}}return best;};
  // A well is one step long, however far apart its two feet are drawn.
  const gate=new Map();for(const a of site.wells??[]){const b=site.wells.find(q=>q.id===a.twin);gate.set(snap(a.foot.x,a.foot.z),{to:snap(b.foot.x,b.foot.z),well:a});}
- const nav={w,h,step,minX,minZ,open,cell,free,snap,
+ const links=new Array(h),grid={w,h,open,blocked,links};
+ for(const [a,{to}] of gate)if(a>=0&&to>=0){const j=Math.floor(a/w);(links[j]??=new Int32Array(w))[a-j*w]=to+1;}
+ // A squad may ask for alternating goals under the same tactical order.
+ // Share up to four exact goal cells without conflating the order's own timers.
+ const recent=new Map();
+ let revision=0,requests=0,hits=0;
+ function invalidate(){revision++;recent.clear();}
+ function pathsTo(goal){
+  requests++;
+  let f=recent.get(goal);
+  if(f){hits++;recent.delete(goal);}
+  else f=distanceField(grid,goal);
+  recent.set(goal,f);
+  if(recent.size>4)recent.delete(recent.keys().next().value);
+  return f;
+ }
+ const nav={w,h,step,minX,minZ,open,cell,free,snap,invalidate,
+  pathStats:()=>({revision,requests,hits,retained:recent.size}),
   center:c=>({x:minX+(c%w+.5)*step,z:minZ+(Math.floor(c/w)+.5)*step}),
-  setDoor(d,shut){const [ax,az]=d.axis==='x'?[.35,d.width/2]:[d.width/2,.35];for(let z=d.z-az;z<=d.z+az+.01;z+=step/2)for(let x=d.x-ax;x<=d.x+ax+.01;x+=step/2){const c=cell(x,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}
+  setDoor(d,shut){invalidate();const [ax,az]=d.axis==='x'?[.35,d.width/2]:[d.width/2,.35];for(let z=d.z-az;z<=d.z+az+.01;z+=step/2)for(let x=d.x-ax;x<=d.x+ax+.01;x+=step/2){const c=cell(x,z);if(c>=0)blocked[c]=shut?1:0;}
    // The threshold line itself must close, whichever side of the raster the wall falls on.
-   for(const s of [-.5,.5]){const x=d.axis==='x'?d.x+s:d.x,z=d.axis==='x'?d.z:d.z+s;for(let t=-d.width/2;t<=d.width/2;t+=step/2){const c=d.axis==='x'?cell(x,z+t):cell(x+t,z);if(c>=0){if(shut)blocked.add(c);else blocked.delete(c);}}}},
-  // Distance field from a goal: every actor chasing the same goal shares it.
-  field(x,z){const dist=new Int32Array(w*h).fill(-1),g=snap(x,z);if(g<0)return dist;const q=new Int32Array(w*h);let a=0,b=0;q[b++]=g;dist[g]=0;
-   while(a<b){const c=q[a++],i=c%w,j=(c-i)/w,d=dist[c]+1,g2=gate.get(c)?.to;if(g2!==undefined&&dist[g2]<0&&free(g2)){dist[g2]=d;q[b++]=g2;}if(i>0&&dist[c-1]<0&&free(c-1)){dist[c-1]=d;q[b++]=c-1;}if(i<w-1&&dist[c+1]<0&&free(c+1)){dist[c+1]=d;q[b++]=c+1;}if(j>0&&dist[c-w]<0&&free(c-w)){dist[c-w]=d;q[b++]=c-w;}if(j<h-1&&dist[c+w]<0&&free(c+w)){dist[c+w]=d;q[b++]=c+w;}}
-   return dist;},
+   for(const s of [-.5,.5]){const x=d.axis==='x'?d.x+s:d.x,z=d.axis==='x'?d.z:d.z+s;for(let t=-d.width/2;t<=d.width/2;t+=step/2){const c=d.axis==='x'?cell(x,z+t):cell(x+t,z);if(c>=0)blocked[c]=shut?1:0;}}},
+  // All consumers enter here so diagnostic counters see each route request.
+  // Editors retain independent arrays. Movers can defer cells until queried.
+  paths(x,z){return nav.field(x,z,{lazy:true});},
+  field(x,z,{lazy=false}={}){
+   if(!lazy)return distanceField(grid,snap(x,z)).all();
+   let version=revision,search=pathsTo(snap(x,z));
+   function current(){
+    if(version!==revision){search=pathsTo(snap(x,z));version=revision;}
+    return search;
+   }
+   return {get goal(){return current().goal;},known:c=>current().known(c),
+    distance:(c,limit)=>current().distance(c,limit),stats:()=>current().stats()};
+  },
+  distance:(field,c,limit)=>field.distance?field.distance(c,limit):field[c],
   // Follow an already computed spatial distance field to its first usable shaft.
   // A deck name alone cannot distinguish detached components on the same plan.
   firstWell(field,x,z){
-   let c=snap(x,z);if(c<0||field[c]<0)return null;
-   for(let left=field[c]+1;field[c]>0&&left-->0;){
-    const g=gate.get(c);if(g&&free(g.to)&&field[g.to]>=0&&field[g.to]<field[c])return g.well;
+   let c=snap(x,z);if(c<0||nav.distance(field,c)<0)return null;const at=field.known??(i=>field[i]);
+   for(let left=at(c)+1;at(c)>0&&left-->0;){
+    const g=gate.get(c);if(g&&free(g.to)&&at(g.to)>=0&&at(g.to)<at(c))return g.well;
     const i=c%w,j=(c-i)/w;let next=c;
-    for(const k of [i>0?c-1:-1,i<w-1?c+1:-1,j>0?c-w:-1,j<h-1?c+w:-1])if(free(k)&&field[k]>=0&&field[k]<field[next])next=k;
+    for(const k of [i>0?c-1:-1,i<w-1?c+1:-1,j>0?c-w:-1,j<h-1?c+w:-1])if(free(k)&&at(k)>=0&&at(k)<at(next))next=k;
     if(next===c)return null;c=next;
    }
    return null;
   },
   // Direction to walk from (x,z) down a field; null when there is no route.
-  toward(field,x,z){const c=snap(x,z);if(c<0||field[c]<0)return null;if(field[c]===0)return {x:0,z:0,left:0};{const g=gate.get(c);if(g&&field[g.to]>=0&&field[g.to]<field[c])return {x:0,z:0,left:field[c]*step,well:g.well};}let best=c;const i=c%w,j=(c-i)/w;
-   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=w||nj>=h)continue;const k=nj*w+ni;if(field[k]<0||!free(k))continue;if(di&&dj&&(!free(c+di)||!free(c+dj*w)))continue;if(field[k]<field[best])best=k;}
-   const t=nav.center(best),dx=t.x-x,dz=t.z-z,L=Math.hypot(dx,dz)||1;return {x:dx/L,z:dz/L,left:field[c]*step};}
+  toward(field,x,z){const c=snap(x,z);if(c<0||nav.distance(field,c)<0)return null;const at=field.known??(i=>field[i]);if(at(c)===0)return {x:0,z:0,left:0};{const g=gate.get(c);if(g&&at(g.to)>=0&&at(g.to)<at(c))return {x:0,z:0,left:at(c)*step,well:g.well};}let best=c;const i=c%w,j=(c-i)/w;
+   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=w||nj>=h)continue;const k=nj*w+ni;if(at(k)<0||!free(k))continue;if(di&&dj&&(!free(c+di)||!free(c+dj*w)))continue;if(at(k)<at(best))best=k;}
+   const t=nav.center(best),dx=t.x-x,dz=t.z-z,L=Math.hypot(dx,dz)||1;return {x:dx/L,z:dz/L,left:at(c)*step};}
  };
  return nav;
 }
 // Straight segment against solid boxes and shut doors.
 export function clearLine(site,a,b,{y0=1.4,y1=1.4,vision=false}={}){
  const dx=b.x-a.x,dz=b.z-a.z,dy=y1-y0;
- const hit=(min,max)=>{let t0=0,t1=1;for(const [o,d,lo,hi] of [[a.x,dx,min[0],max[0]],[y0,dy,min[1],max[1]],[a.z,dz,min[2],max[2]]]){if(Math.abs(d)<1e-9){if(o<lo||o>hi)return false;}else{let p=(lo-o)/d,q=(hi-o)/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return false;}}return true;};
+ // Check the three slabs with no temporary arrays in the obstacle loop.
+ // Direction components almost parallel to the slab use the original origin.
+ const loX=Math.min(a.x,b.x)-1e-8,hiX=Math.max(a.x,b.x)+1e-8;
+ const loZ=Math.min(a.z,b.z)-1e-8,hiZ=Math.max(a.z,b.z)+1e-8;
+ const origin=[a.x,y0,a.z],delta=[dx,dy,dz];
+ function hit(min,max){
+  if(min[0]>hiX||max[0]<loX||min[2]>hiZ||max[2]<loZ)return false;
+  let t0=0,t1=1;
+  for(let i=0;i<3;i++){
+   const o=origin[i],d=delta[i];
+   if(Math.abs(d)<1e-9){
+    if(o<min[i]||o>max[i])return false;
+   }else{
+    const p=(min[i]-o)/d,q=(max[i]-o)/d;
+    t0=Math.max(t0,Math.min(p,q));t1=Math.min(t1,Math.max(p,q));
+    if(t0>t1)return false;
+   }
+  }
+  return true;
+ }
  if(site.solidRayDistance){const length=Math.hypot(dx,dy,dz);if(length>1e-9&&site.solidRayDistance([a.x,y0,a.z],[dx/length,dy/length,dz/length],length)<length)return false;}
  for(const k of site.boxes)if(k.queryRole!=='body'&&!(vision&&k.mat==='glass')&&hit(k.min,k.max))return false;
- for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
+ for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))if(hit(b.min,b.max))return false;}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
  return true;
 }
 // First solid along a ray, for shots and the view model.
@@ -451,6 +520,6 @@ export function rayDistance(site,o,dir,max){
  if(site.ray)return site.ray(o,dir,max);
  let best=site.solidRayDistance?site.solidRayDistance(o,dir,max):max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
  for(const k of site.boxes)if(k.queryRole!=='body')test(k.min,k.max);
- for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
+ for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))test(b.min,b.max);}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
  return best;
 }

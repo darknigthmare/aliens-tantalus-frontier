@@ -1,0 +1,114 @@
+/* A portable counter terminal to the left of the three-dimensional work surface. */
+#ui.dock:has(.stores){display:grid;grid-template-columns:clamp(355px,35vw,510px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(12px,2.4vw,48px);overflow:hidden}
+#ui.dock:has(.stores) .sheet.stores{width:100%;max-width:100%;min-width:0;height:100%;max-height:100%;justify-self:stretch}
+.stores .body{flex:1;padding:0 12px 12px;scrollbar-color:#586453 var(--glass)}
+.stores .tabs{position:sticky;top:0;z-index:1;background:var(--glass);flex-wrap:nowrap;justify-content:space-between;margin-bottom:12px}
+.stores .tabs button,.stores footer button{font-size:.87em;padding:8px;min-height:36px}
+.stores .item{display:flex;align-items:center;text-align:left;gap:8px;min-height:43px;padding:.56em .7em;font-size:.9em}
+.stores .item>small{font-size:.84em;min-width:2em}
+.stores .item>span{flex:1}
+.stores .item>small:last-child{text-align:right}
+.stores .item>span small{display:block;color:var(--dim);text-align:left}
+.stores .item.sel small{color:var(--ok)}
+.stores .list{gap:1px}
+.stores footer{padding:10px 14px;justify-content:space-between;border-top:1px solid var(--line);font-size:.9em}
+.bench-note{flex:1;color:#c0cfbe;line-height:1.32}
+.bench-pages,.bench-rule,.bench-keys,.bench-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bench-pages{margin:8px 0;color:var(--dim);font-size:.88em}
+.bench-pages button,.bench-tools button{min-height:32px;padding:2px 14px}
+.bench-find{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px}
+.bench-find input,.bench-find select,.issue-cut{width:100%;min-width:0;background:#131e18;border:1px solid var(--line);border-radius:1px;padding:9px;color:var(--ink);font:inherit;font-size:.9em}
+.bench-side{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;width:100%;min-height:0;min-width:0;padding:clamp(10px,2.5vw,36px);text-shadow:0 1px 5px #000b}
+.bench-id{border-top:1px solid #e7e5cd77;padding-top:12px}
+.bench-id>small{display:block;color:#f5c46e;font-weight:600;letter-spacing:.14em}
+.bench-id h2{margin-top:.25em;font:650 clamp(20px,2.2vw,40px)/1.07 var(--disp);max-width:28em}
+.bench-view{flex:1;min-height:0;position:relative;cursor:grab;touch-action:none}
+.bench-view:active{cursor:grabbing}
+.bench-tools{position:absolute;bottom:10px;right:0;font:1.2em var(--disp)}
+.bench-rule{border-block:1px solid #eee8cf44;padding:8px 0;flex-wrap:wrap;font-size:.91em}
+.bench-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
+.bench-specs b,.bench-specs small{display:block}
+.bench-specs b{font:650 clamp(17px,1.8vw,32px) var(--disp)}
+.bench-data small{color:#c3cabe;font-size:.85em}
+.bench-set{color:#a6e2b4;line-height:1.25}
+.bench-hint{margin-top:5px;color:#edc379;font-size:.86em;max-width:60ch}
+.bench-keys{margin-top:18px;justify-content:flex-start;flex-wrap:wrap}
+.bench-keys button{font-size:.95em}
+.stores [data-avp]{margin-top:12px;width:100%;font-size:.84em}
+.issue-cut{margin:0 0 12px}
+@media(min-width:761px) and (max-height:630px),(min-aspect-ratio:3/2) and (max-width:760px){
+ .bench-side{padding:5px}.bench-specs{margin:4px 0}.bench-specs b{font-size:1.15em}
+ .bench-id{padding:4px 0}.bench-id h2{font-size:1.3em}.bench-rule{padding:3px 0}
+ .bench-data>small,.bench-hint,.bench-set,.bench-tools{display:none}.bench-keys{margin-top:7px}.bench-keys button{min-height:32px;padding:6px 10px}
+ #ui.dock:has(.stores){grid-template-columns:clamp(266px,40vw,440px) minmax(0,1fr);font-size:.87em;align-items:stretch}
+ .stores header i{display:none}.stores .tabs button{padding:4px}.stores footer{padding:4px 10px}
+}
+@media(max-width:760px) and (max-aspect-ratio:3/2){
+ #ui.dock:has(.stores){grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);gap:6px;padding:10px;font-size:.87em}
+ .bench-side{grid-row:1;padding:0 5px}.bench-keys{margin:6px 0 0;gap:4px}.bench-keys button{padding:5px 12px;min-height:35px}
+ .bench-view{min-height:52px}.bench-tools{gap:3px;bottom:4px}.bench-tools button{padding:2px 10px}
+ .bench-id{padding-top:4px}.bench-id h2{font-size:1.35em}.bench-rule,.bench-data>small,.bench-set{display:none}
+ .bench-specs{margin:0}.bench-specs small,.bench-specs b{display:inline;font-size:.9em;margin-right:4px}.bench-hint{font-size:.78em}
+ .stores header{padding:2px 10px}.stores .tabs,.bench-pages{margin:3px 0}.stores footer{padding:4px 12px}.stores .tabs button{min-height:32px;padding:5px 9px}
+}
+@media(max-height:500px) and (max-width:440px){.bench-data{display:none}}
+
+/* Preview and installation are distinct on mouse, keyboard and touch. */
+.stores .body{scroll-padding-top:62px}
+.stores .bench-entry{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px;align-items:stretch}
+.stores .bench-entry>.item{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.stores .bench-entry>.try{font-size:.77em;padding:4px 8px;min-width:48px;letter-spacing:0;text-transform:none;color:#b9c9b9}
+.stores .bench-entry>.try[aria-pressed=true]{background:#263c2d;color:#dcf4ac;border-color:var(--ok)}
+.stores .item>span .part-delta{font-size:.87em;color:#d9c99c}
+.stores .bench-caption{font:.87em var(--disp);margin:7px 0;color:var(--dim);text-align:right}
+.stores .bench-finishes{display:grid;gap:9px;min-width:0}
+.stores .bench-switches{display:flex;flex-wrap:wrap;gap:4px}
+.stores .bench-switches>button{flex:auto;font-size:.81em;padding:5px;min-height:36px}
+.stores .paint-note{color:var(--dim);font-size:.8em}
+.stores .paint-chip{display:grid;place-items:center;min-height:27px;width:35px;font:700 11px/1 var(--disp);font-style:normal;border:1px solid #eaeedf4a;box-shadow:0 0 0 1px #111;overflow:hidden}
+.stores .sample-list{min-width:0}
+.stores .sample-list button:disabled{opacity:.76}
+@media(max-width:980px){
+ .stores .bench-entry>.try{min-width:41px;padding:3px}
+ .stores .bench-entry>.item{padding:7px 5px;gap:5px}
+ .stores .bench-entry>.item>small{font-size:.77em;max-width:6em}
+ .stores .bench-entry>.item>span small{font-size:.84em}
+ .stores .paint-chip{width:28px}
+}
+
+.locker .tabs{gap:2px}
+.stores.locker .tabs button{padding-inline:6px;min-width:0;white-space:normal;line-height:1.1}
+.locker .uniform-swatches{display:flex;align-items:stretch;width:25px;height:26px;flex-shrink:0;border:1px solid #eaeedf4a}
+.locker .uniform-swatches>i{flex:auto}
+.locker .bench-caption{display:flex;align-items:center;justify-content:space-between}
+.locker .bench-caption button{min-height:32px;padding:2px 17px;font-size:1.35em}
+.locker+.bench-side .bench-rule{justify-content:flex-start}
+.locker+.bench-side .bench-rule>small{margin-left:auto}
+.locker+.bench-side .bench-keys button{min-width:0;padding:7px 10px}
+@media(max-width:1020px){
+ .stores.locker .tabs button{font-size:.77em;padding-inline:4px}
+ .locker+.bench-side .bench-keys{gap:4px}
+ .locker+.bench-side .bench-keys button{padding:5px 7px;font-size:.86em}
+}
+@media(max-width:760px) and (max-aspect-ratio:3/2){
+ .locker+.bench-side .bench-rule{display:none}
+ .locker+.bench-side .bench-id h2{font-size:1.22em}
+}
+
+/* Numbered weapon builds. Selected and occupied are separate states. */
+.stores .arm-tabs{gap:1px}
+.stores .arm-tabs button{font-size:.82em;min-width:0;padding-inline:4px}
+.stores .preset-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0}
+.stores .preset-slots button{padding:7px;min-height:36px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.stores .preset-slots .filled{box-shadow:inset 0 -3px 0 var(--ok);color:var(--ok)}
+.stores .preset-slots .sel{background:#4b3b20;color:#ffcc72;outline:1px solid currentColor}
+.stores .stored-kits p{margin:10px 0}
+.stores .stored-kits h3{margin:16px 0 6px}
+.stored-kits .bench-rule b{min-width:0;overflow-wrap:anywhere;flex:1}
+.stored-kits .preset-help{color:var(--dim);font-size:.85em}
+.stored-kits .preset-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stored-kits .preset-actions b{flex-basis:100%}
+.stored-kits .preset-actions button,.stored-kits [data-load-config]{flex:1;width:100%}
+@media(max-width:350px),(max-width:780px) and (max-height:430px){
+ .stores .arm-tabs button{font-size:.74em;padding-inline:2px;white-space:normal;overflow-wrap:anywhere}
+}

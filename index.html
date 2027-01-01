@@ -48,27 +48,72 @@
 </head>
 <body>
   <main id="game-launcher" class="game-launcher" aria-labelledby="game-launcher-heading">
-    <header class="launcher-header"><p class="launcher-kicker" data-launch-text="imprint">DARKNIGTHMARE · FRONTIÈRE COLONIALE</p><label class="launcher-language"><span data-launch-text="language">LANGUE</span><select id="launcher-language" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select></label></header>
-    <p class="launcher-eyebrow" data-launch-text="eyebrow">DEUX JEUX · DEUX DESTINÉES</p>
-    <h1 id="game-launcher-heading" data-launch-text="heading">Choisissez votre affectation.</h1>
-    <p class="launcher-intro" data-launch-text="intro">La frontière attend. À vous de choisir comment la traverser.</p>
+    <header class="launcher-header">
+      <div class="launcher-mark">
+        <svg aria-hidden="true" viewBox="0 0 42 32" width="42" height="32" fill="none" stroke="currentColor">
+          <circle cx="21" cy="16" r="13" stroke-width="1.6"/>
+          <path d="M8.8 20 1 24.7 16 21 41 7 26 11 8.8 20Z" fill="currentColor"/>
+          <path d="M10 15 21 2 32 15 21 9Z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>DARKNIGTHMARE</span>
+      </div>
+      <h1 id="game-launcher-heading" data-launch-text="heading">Choix du jeu</h1>
+      <div class="launcher-settings">
+        <button id="launcher-audio" type="button" aria-pressed="false" aria-label="Ambiance sonore" data-launch-aria="sound">
+          <svg width="21" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+            <path d="M3 7H7L12 3V17L7 13H3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path class="launcher-muted" d="M16 7.5L21 12.5 M16 12.5L21 7.5"/>
+              <path class="launcher-loud" d="M16 6Q20 10 16 14 M19 3Q25 10 19 17"/>
+            </g>
+          </svg>
+          <span data-launch-text="sound">Ambiance sonore</span>
+        </button>
+        <label class="launcher-language"><span class="launcher-sr" data-launch-text="language">Langue</span>
+          <select id="launcher-language"><option value="fr" lang="fr">FR</option><option value="en" lang="en">EN</option></select>
+          <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </label>
+      </div>
+    </header>
     <nav class="launcher-games" aria-label="Choix du jeu" data-launch-aria="games">
-      <a class="launcher-game launcher-tantalus" id="launch-tantalus" href="/tantalus/">
-        <span class="launcher-number">01 / <span data-launch-text="twoD">AVENTURE 2D</span></span>
-        <span class="launcher-art launcher-art-tantalus" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2>ALIENS: TANTALUS FRONTIER</h2>
-        <p data-launch-text="tantalus">Explorez le Tantalus, préparez Echo-9 et menez vos opérations sur la Frontière.</p>
-        <span class="launcher-action" data-launch-text="enterTantalus">REJOINDRE LE TANTALUS</span>
+      <a class="launcher-game launcher-tantalus" id="launch-tantalus" href="/tantalus/" aria-labelledby="launcher-t-title launcher-t-mode" aria-describedby="launcher-t-detail">
+        <span class="launcher-art" aria-hidden="true" data-scene="/assets/openai/ui/title/tantalus-frontier-title-background-v61.png"></span>
+        <div class="launcher-copy">
+          <span class="launcher-kind" id="launcher-t-mode" data-launch-text="twoD">Campagne 2D</span>
+          <h2 id="launcher-t-title">
+            <span class="launcher-sr">ALIENS: TANTALUS FRONTIER</span>
+            <svg class="launcher-logo" viewBox="0 0 376 58" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M3 55 25 4H28L50 55 M14 35H39 M84 2V53H118 M157 2V56 M231 5H196V53H231 M197 28H224 M267 56V5H269L304 53H306V2 M372 5H346Q338 5 338 13V20Q338 28 346 28H363Q372 28 372 36V45Q372 53 364 53H337"/>
+            </svg>
+            <span class="launcher-subtitle" aria-hidden="true">Tantalus Frontier</span>
+          </h2>
+          <p id="launcher-t-detail" data-launch-text="tantalus">À bord du Tantalus, prenez le commandement d’Echo-9 et préparez chaque mission.</p>
+          <span class="launcher-action"><span data-launch-text="enterTantalus">Embarquer</span><i aria-hidden="true"></i></span>
+        </div>
       </a>
-      <a class="launcher-game launcher-uscm" id="launch-uscm" href="/uscm/game.html">
-        <span class="launcher-number">02 / <span data-launch-text="threeD">CARRIÈRE USCM · 3D</span></span>
-        <span class="launcher-art launcher-art-uscm" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2>USCM : THE PERPETUAL CONQUEST</h2>
-        <p data-launch-text="uscm">Incarnez votre Marine. Vie à bord, voyages, descentes et combats avec votre escouade.</p>
-        <span class="launcher-action" data-launch-text="enterUscm">PRENDRE DU SERVICE</span>
+      <a class="launcher-game launcher-uscm" id="launch-uscm" href="/uscm/game.html" aria-labelledby="launcher-u-title launcher-u-mode" aria-describedby="launcher-u-detail">
+        <span class="launcher-art" aria-hidden="true" data-scene="/assets/openai/mission/insertion/tantalus-dropship-approach-v62.png"></span>
+        <div class="launcher-copy">
+          <span class="launcher-kind" id="launcher-u-mode" data-launch-text="threeD">Carrière 3D</span>
+          <h2 id="launcher-u-title">
+            <span class="launcher-sr">USCM : THE PERPETUAL CONQUEST</span>
+            <svg class="launcher-logo" viewBox="0 0 302 64" fill="currentColor" aria-hidden="true">
+              <path d="M0 1H18V47H44V1H62V52L51 63H11L0 52Z M85 1H136V16H92V25H125L136 36V52L125 63H74V48H118V39H85L74 28V12Z M159 1H211V18H166V46H211V63H159L148 52V12Z M223 63V1H244L262 31L280 1H301V63H283V29L266 56H258L241 29V63Z"/>
+            </svg>
+            <span class="launcher-subtitle" aria-hidden="true">The Perpetual Conquest</span>
+          </h2>
+          <p id="launcher-u-detail" data-launch-text="uscm">Rejoignez le VESTA-6. Pilotez la navette et combattez au sol avec votre escouade.</p>
+          <span class="launcher-action"><span data-launch-text="enterUscm">Prendre du service</span><i aria-hidden="true"></i></span>
+        </div>
       </a>
     </nav>
-    <footer class="launcher-footer"><span data-launch-text="saves">Chaque jeu conserve sa propre progression.</span><span data-launch-text="controls">FLÈCHES / CROIX · ENTRÉE / A POUR CHOISIR</span></footer>
+    <footer class="launcher-footer">
+      <span class="launcher-saves">
+        <svg width="16" height="16" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 2H12L15 5V15H2Z M5 2V7H11V2 M5 15V10H12V15"/></svg>
+        <span data-launch-text="saves">Sauvegardes séparées</span>
+      </span>
+      <span data-launch-text="controls" class="launcher-help">Flèches ou croix pour choisir · Entrée ou A pour lancer</span>
+    </footer>
   </main>
   <noscript>Activez JavaScript pour lancer le jeu. / Enable JavaScript to launch a game.</noscript>
   <template id="tantalus-shell">

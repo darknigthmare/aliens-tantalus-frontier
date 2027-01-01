@@ -1,0 +1,77 @@
+/* Lettering remains live text at every stage, including the radio subtitles. */
+#ui.watch{display:block;padding:0}
+.radio-frame{
+ --outer:clamp(18px,4vw,82px);position:absolute;inset:0;
+ background:linear-gradient(to bottom,#01050a70,transparent 23% 60%,#030607d0);
+ color:#fff9ed;
+}
+.radio-frame [hidden]{display:none!important}
+.radio-eyes,.radio-eyes::before,.radio-eyes::after{position:absolute;inset:0;pointer-events:none}
+.radio-eyes{overflow:hidden}
+.radio-eyes::before,.radio-eyes::after{content:"";background:#020405;box-shadow:0 0 16px 13px #020405;height:58%;border-radius:0 0 44% 44%;transform:translateY(calc(-114% + var(--close)*114%))}
+.radio-eyes::after{top:auto;border-radius:44% 44% 0 0;transform:translateY(calc(114% - var(--close)*114%))}
+.radio-stamp,.radio-controls{position:absolute;top:max(var(--outer),env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+.radio-stamp{left:max(var(--outer),env(safe-area-inset-left));flex-wrap:wrap;max-width:56vw}
+.radio-call{display:grid;gap:6px;max-width:100%;text-shadow:0 1px 5px #000,0 0 19px #000}
+.radio-call b{font:650 clamp(15px,1.3em,27px)/1.15 var(--disp);text-transform:uppercase;letter-spacing:.18em}
+.radio-call span{font:500 clamp(12px,.94em,20px)/1.25 monospace;color:#d4e5e9}
+.radio-signal{display:flex;align-items:center;gap:3px;height:2.4em;background:#070e16b3;padding:0 12px}
+.radio-signal i{width:3px;height:28%;background:#a5dcf4;transform:scaleY(.5)}
+.radio-signal i:nth-child(odd){height:48%}
+.radio-speaking .radio-signal i{animation:radioLine .39s ease-in-out infinite alternate}
+.radio-speaking .radio-signal i:nth-child(3n){animation-delay:-.22s}
+.radio-speaking .radio-signal i:nth-child(even){animation-duration:.16s}
+@keyframes radioLine{to{transform:scaleY(1.7)}}
+.radio-controls{right:max(var(--outer),env(safe-area-inset-right))}
+.radio-frame button{border:1px solid #d6e0e57e;background:#080e13cf;min-height:44px;color:#eaf1f3;padding:.45em 1em;text-align:center}
+.radio-frame button:is(:hover,:focus-visible){color:#fff;border-color:#ffc47c;outline:1px solid #ffc47c;outline-offset:3px}
+.radio-frame button:is([data-radio-start],[data-radio-blink]){color:#140f08;border-color:#f8bf79;background:#f8bf79;font-weight:650}
+.radio-wait .radio-stamp{display:grid;justify-items:start;gap:25px;top:auto;bottom:max(12vh,env(safe-area-inset-bottom));max-width:88vw}
+.radio-wait .radio-signal{display:none}
+.radio-wait .radio-call b{font:700 clamp(19px,3vw,56px)/1.2 var(--disp);letter-spacing:.08em}
+.radio-wait .radio-call span{font-size:clamp(14px,1.4vw,24px)}
+.radio-wait [data-radio-start]{font-size:1.12em;padding:.6em 1.3em}
+.radio-speech{
+ position:absolute;bottom:max(7vh,env(safe-area-inset-bottom));width:max-content;max-width:min(91vw,44em);left:50%;transform:translateX(-50%);
+ text-align:center;line-height:1.37;text-wrap:balance;font-size:clamp(16px,1.29em,30px);
+ background:#030609d9;padding:11px 22px 14px;
+}
+.radio-speech b{display:block;font:700 .75em/1.35 var(--disp);color:#ffc57c;margin-bottom:.3em;letter-spacing:.13em;text-transform:uppercase}
+.radio-speech[data-side=alden3] b{color:#b4ebc1}
+.radio-speech[data-side=deshmukh] b{color:#ade4ff}
+.radio-progress{position:absolute;inset:auto 0 0;background:#6c7d8333;height:3px}
+.radio-progress i{display:block;background:#f5c27e;height:100%}
+.radio-held .radio-signal i{animation-play-state:paused}
+#ui.title:has(>.title-cast){align-content:center;justify-items:start;padding-left:max(5.5vw,env(safe-area-inset-left));background:linear-gradient(90deg,#03070bcf 0,#03070b5e 42%,transparent 66%)}
+.title-cast{position:relative;max-height:calc(100dvh - 40px);width:min(430px,93vw);overflow:auto;padding:6px}
+.title-cast h1.logo{color:#fff7e8;letter-spacing:.085em;font:900 clamp(60px,min(7.7vw,10vh),132px)/.95 var(--disp);text-shadow:0 2px 6px #0009}
+.title-cast .logo small{font:700 clamp(12px,1.02rem,22px)/1.3 var(--disp);text-transform:uppercase;letter-spacing:.17em;margin-top:12px;white-space:normal}
+.title-cast .menu{width:100%;margin-top:clamp(20px,5vh,66px);gap:4px;padding-block:4px}
+#ui.title .title-cast .menu button{font:560 1.03em/1.32 var(--disp);min-height:44px;text-align:left;background:#08121b9e;color:#e4eaed;border:0;border-left:2px solid #75889a9e;letter-spacing:.016em;padding:.69em 1.1em}
+#ui.title .title-cast .menu button:is(:focus-visible,:hover:not(:disabled),.main){background:#ffc47d;color:#181304;border-color:#ffc47d;box-shadow:none}
+#ui.title .title-cast .menu:has(button:focus-visible,button:hover) button.main:not(:hover,:focus-visible){color:#ffd39e;background:#1b1916e6}
+#ui.title .title-cast .menu button:focus-visible{outline:2px solid #fcfbf6;outline-offset:2px}
+@media(orientation:portrait){
+ #ui.title:has(>.title-cast){align-content:end;justify-items:center;padding:12px;background:linear-gradient(0deg,#03070bf5,#03070b70 50%,transparent 78%)}
+ .title-cast h1.logo{text-align:center;font-size:min(14vw,8vh)}
+ .title-cast .logo small{font-size:.92em;font-size:clamp(11px,3vw,16px)}
+ .title-cast .menu{margin-top:2.5vh}
+ .title-cast .menu button{font-size:.96em!important;padding:.59em .98em!important}
+ .radio-stamp{top:calc(max(18px,env(safe-area-inset-top)) + 74px);max-width:91vw}
+ .radio-stamp .radio-signal{display:none}
+ .radio-controls{gap:7px;top:max(15px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));justify-content:flex-end}
+ .radio-frame .radio-controls button{font-size:clamp(13px,3.8vw,16px);padding:.5em .65em;flex-shrink:0}
+ .radio-frame .radio-controls [data-radio-blink]{margin-right:auto;flex-shrink:1}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #ui.title:has(>.title-cast){padding:6px max(2vw,env(safe-area-inset-left));background:linear-gradient(0deg,#03070bd9,#03070b20)}
+ .title-cast{width:min(730px,95vw);max-height:calc(100dvh - 14px)}
+ .title-cast h1.logo{font-size:clamp(35px,10vh,66px)}
+ .title-cast .logo small{margin-top:4px;font-size:12px}
+ .title-cast .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin-top:2.7vh}
+ #ui.title .title-cast .menu button{font-size:.93em;padding:.4em .8em;min-height:39px}
+ .radio-frame{--outer:15px}
+ .radio-speech{font-size:clamp(15px,1.03em,23px);bottom:max(5vh,env(safe-area-inset-bottom))}
+ .radio-stamp .radio-signal{display:none}
+}
+@media(prefers-reduced-motion:reduce){.radio-frame .radio-signal i{animation:none}}

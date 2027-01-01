@@ -48,8 +48,8 @@ export const drivePower=v=>v.lost||v.fuel<=0||v.engine<=8?0:(.35+.65*v.engine/10
 const flat=v=>{const n=v.wheels.length;let left=0,right=0;v.wheels.forEach((w,i)=>{const k=1-w/100;if(i%2)right+=k;else left+=k;});return {pull:(left-right)/n*2,drag:(left+right)/n};};
 
 // One step on the ground. `block(dx,dz)` moves the body among solid things and returns what it really did.
-export function stepRide(v,{forward=0,side=0,brake=false,wet=false}={},dt,ground,block){
- const R=RIDES[v.id],F=flat(v),p=drivePower(v),s=Math.sin(v.yaw),c=Math.cos(v.yaw),[w,l]=R.size,at=(x,z)=>ground(...Object.values(spotOf(v,[x,z])));
+export function stepRide(v,{forward=0,side=0,brake=false,wet=false}={},dt,ground,block,R=RIDES[v.id]){
+ const F=flat(v),p=drivePower(v),s=Math.sin(v.yaw),c=Math.cos(v.yaw),[w,l]=R.size,at=(x,z)=>ground(...Object.values(spotOf(v,[x,z])));
  const hf=at(0,l*.36),hb=at(0,-l*.36),hl=at(w*.42,0),hr=at(-w*.42,0),slope=Math.atan2(hf-hb,l*.72),lean=Math.atan2(hl-hr,w*.84);
  const u=v.speed,top=R.top*(1-.45*F.drag)*(1-.09*v.load);let a=0;
  if(brake)a=-Math.sign(u)*R.brake;else if(forward>0)a=u<-.4?R.brake:R.pull*p*forward*Math.max(0,1-(u/top)**2);else if(forward<0)a=u>.4?-R.brake*-forward:R.pull*.7*p*forward*Math.max(0,1-(u/R.back)**2);

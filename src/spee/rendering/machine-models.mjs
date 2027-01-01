@@ -31,7 +31,7 @@ for(const k of ['hangar_wall','hangar_floor','dropship_crane'])LOOK['sulaco_'+k]
 LOOK.hydroponic_bay={...PALE,...CLEAR,hull2:[0x3f6a34,.8,0,null]};
 for(const k of ['tern_rover','burro_hauler','dray_forklift','mole_drill','heron_excavator','skerry_rover','cairn_carrier','anvil_howitzer','squall_launcher','petrel_gunship','stork_lifter','shrike_interceptor'])LOOK[k]=CLEAR;
 function material(id,slot,over){const s=over?.[slot]??LOOK[id]?.[slot]??BASE[slot]??BASE.dark,k=s.join();let m=mats.get(k);if(!m){m=new T.MeshStandardMaterial({color:s[0],roughness:s[1],metalness:s[2],vertexColors:true,emissive:s[4]??0,emissiveIntensity:s[5]??0,transparent:s[6]!==undefined,opacity:s[6]??1,depthWrite:s[6]===undefined});if(s[3])enhance(m,s[3]);mats.set(k,m);}return m;}
-export function buildMachine(id,over=null,shadow=true){const root=new T.Group();root.name=id;for(const p of lib[id].parts){const g=new T.Group();g.name=p.name;g.position.copy(p.pos);g.userData=structuredClone(p.meta??{});for(const q of p.meshes){const m=new T.Mesh(q.geo,material(id,q.slot,over));m.castShadow=shadow;m.receiveShadow=true;g.add(m);}root.add(g);}return root;}
+export function buildMachine(id,over=null,shadow=true){const root=new T.Group();root.name=id;for(const p of lib[id].parts){const g=new T.Group();g.name=p.name;g.position.copy(p.pos);g.userData=structuredClone(p.meta??{});for(const q of p.meshes){const m=new T.Mesh(q.geo,material(id,q.slot,over));m.userData.surface=q.slot;m.castShadow=shadow;m.receiveShadow=true;g.add(m);}root.add(g);}return root;}
 
 // Many copies of one object: one draw per surface instead of one per copy. `skip` leaves out named parts.
 // `only`/`skip` choose named parts; `cut` removes the triangles inside a box, so a painted door becomes a way in.

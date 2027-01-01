@@ -22,6 +22,7 @@ export function readHiveLife(saved,site,fixedEggs){
  if(eggs.some(q=>!q.loose&&!fixedEggs.some(p=>p.id===q.id)))fail();
  if(cocoons.some(q=>!entity(q,COCOON,site)||!/^k[0-2]$/.test(q.id)||!['held','free','dead'].includes(q.state)||typeof q.infected!=='boolean'||!finite(q,['yaw','left','look'])||q.left< -1||q.left>10000||!Number.isSafeInteger(q.look)||q.near!==undefined&&typeof q.near!=='boolean'))fail();
  if(rescued.some(q=>!entity(q,RESCUED,site)||!/^rk[0-2]$/.test(q.id)||q.rescued!==true||!cocoons.some(c=>c.id===q.id.slice(1)&&c.state==='free')||!finite(q,['yaw','hp','left','look','moving'])||q.hp<0||q.hp>1000||q.left< -1||q.left>10000||!['follow','safe','infected'].every(k=>typeof q[k]==='boolean')))fail();
+ if(cocoons.some(c=>c.state==='free'&&!rescued.some(q=>q.id==='r'+c.id)))fail();
  const origins=new Set();
  for(const q of brood){if(!entity(q,BROOD,site)||!/^e[1-9]\d{0,6}$/.test(q.id)||!['facehugger','chestburster','drone'].includes(q.kind)||!finite(q,['yaw','hp','max','cool','think','moving','attack','vent','cloak','fled','climb','mid'])||q.hp<=0||q.hp>q.max||q.max>100000||!['awake','hidden','stalker','visible'].every(k=>typeof q[k]==='boolean')||!plain(q.ai)||!plain(q.hiveOrigin))fail();
   const {source,id}=q.hiveOrigin,key=source+':'+id;
