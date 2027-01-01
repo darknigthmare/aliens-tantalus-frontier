@@ -155,7 +155,7 @@ const run=async mobile=>{
    await shot(mobile?'10-touch-review':'06-bilan');
   }
   const panel=await page.locator('[data-review]').innerText();
-  assert.match(panel,mobile?/Dodged/i:/Esquives/);
+  assert.match(panel,mobile?/Dodged/i : /Esquives/);
   assert.equal(b.status,'complete');assert.equal(b.done,b.goal);
   await tap('[data-range-back]');await ready();await page.waitForSelector('[data-contact="'+id+'"]');
   assert.equal(await page.locator('[data-contact="'+id+'"] .encounter-best').count(),1);
