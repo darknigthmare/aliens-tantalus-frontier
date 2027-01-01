@@ -2,7 +2,9 @@
 // Depth precision for these metres is independent of the range to a moon.
 import {makeYardSet,buildMotor} from './motor-forms.mjs';
 import {buildCockpit} from './approach-view.mjs';
+import {createCarrierBay} from './carrier-bay-view.mjs';
 import {buildVesta,clear} from './orbit-view.mjs';
+import {createTrafficView} from './traffic-view.mjs';
 import {createGasPlumes} from './orbital-plumes.mjs';
 import {flightLens} from './dropship-dash.mjs';
 import {createOrbitalTubes} from './orbital-tubes.mjs';
@@ -44,8 +46,10 @@ export function createFlightDeck(T,sim,options={}){
  const fill=new T.DirectionalLight(0x6399c1,.42);fill.position.set(-7,-3,-9);
  scene.add(ambient,lamp,lamp.target,fill);
  const s=sim.s,ship=buildMotor(K,sim.spec,null,options.paint),pilot=K.node(scene,'ud4l-flight-deck');
- const carrier=buildVesta(T),exhaust=makeExhaust(K,scene,ship.root);
+ const carrier=buildVesta(T,{operationalBay:true}),exhaust=makeExhaust(K,scene,ship.root);
+ const bay=createCarrierBay(T,carrier,options);
  scene.add(ship.root,carrier);
+ const traffic=createTrafficView(T,scene,options);
  const eye=dropshipCockpitFrame().eye,cab=buildCockpit(T);cab.position.set(...eye);cab.rotation.y=PI;pilot.add(cab);
  const screens=createOrbitalTubes(K,sim,pilot,eye,options);
  const outside=new T.Color(0x6399c1),dusk=new T.Color(0xaddcff),under=new T.Color(0x739ab0);
@@ -59,35 +63,50 @@ export function createFlightDeck(T,sim,options={}){
  let stopped=false;
  function prepare(f,{lookYaw=0,lookPitch=0,zoom=1,fov=74,clock=0,dt=.016}={}){
   if(stopped)return;
-  const cockpit=s.camera===1&&!f.traveling,ground=!f.airborne;
+  const visitor=f.traffic?.walk,cockpit=s.camera===1&&!f.traveling&&!visitor,ground=!f.airborne;
   const stowed=f.moored||s.mode==='undock'||s.mode==='dock';
   const display=stowed&&!cockpit,travel=f.traveling;
+  const attached=stowed&&!f.hangar?.rollIn;
   const axes=travel?axesForTransfer(f,s.plan):f.carrier?.axes;
   const far=travel?0:f.carrier?.rangeM??Infinity;
   const beside=s.camera===2,aspect=f.camera.aspect;
   const matrix=axes?temp.makeBasis(basis[0].copy(axes.x),basis[1].copy(axes.y),basis[2].copy(axes.z)):null;
   if(travel||ground)anchor.set(0,0,0);else anchor.copy(f.carrier.vector);
   const tilt=travel?0:f.pitch,heading=travel?Math.atan2(axes.z.x,axes.z.z):f.yaw;
-  const shake=(!f.calm&&f.air.turbulence||0)*.0075;
+  const sway=f.hangar?.moving&&cockpit?4*f.hangar.lift*(1-f.hangar.lift):0;
+  const shake=f.calm?0:(f.air.turbulence||0)*.0075+sway*.0024;
   let yaw=heading,pitch=tilt,roll=-s.roll*.64,angle=62;
   if(display){
    // Eye, carrier and launch point share a local metre-scale frame.
    const widening=Math.max(.94,1.42/Math.max(.4,aspect));
-   if(travel&&s.camera===1)offset.set(1,46,-215).multiplyScalar(widening);
-   else offset.set(beside?-137:136,beside?118:48,beside?185:-143).multiplyScalar(widening);
-   if(travel){
-    const view=attitude(mul(offset,-1));
-    cameraAngles.set(view.pitch-.058,PI+view.yaw,0,'YXZ');
-    cameraLocal.setFromRotationMatrix(matrix).multiply(orientation.setFromEuler(cameraAngles));
+   if(!travel&&(f.hangar?.moving||beside)){
+    // A cut to the underside leaves the door opening in view. Follow the
+    // vehicle out only after the tail clears the lip of the bay.
+    const u=f.hangar.out?s.plan.elapsed:s.mode==='dock'?s.plan.durationS-s.plan.elapsed:0;
+    const t=bound((u-10)/14,0,1),k=t*t*(3-2*t);
+    offset.set(beside?-8.8:9.2,-26,beside?22:-23).multiplyScalar(widening);
+    offset.lerp(target.set(beside?-33:8,beside?18:10,-(beside?22:29)).multiplyScalar(widening),k);
+    const sidePass=Math.sin(PI*bound((u-8.5)/12,0,1));
+    offset.x+=(beside?-17:14)*sidePass*widening;
+    offset.y+=15*sidePass;
+    offset.applyMatrix4(matrix);
+    direction.set(0,3,-1.7).applyMatrix4(matrix).sub(offset);
+   }else{
+    if(travel&&s.camera===1)offset.set(1,46,-215).multiplyScalar(widening);
+    else offset.set(beside?-137:136,beside?118:48,beside?185:-143).multiplyScalar(widening);
+    if(travel){
+     const view=attitude(mul(offset,-1));
+     cameraAngles.set(view.pitch-.058,PI+view.yaw,0,'YXZ');
+     cameraLocal.setFromRotationMatrix(matrix).multiply(orientation.setFromEuler(cameraAngles));
+    }
+    offset.applyMatrix4(matrix).add(anchor);
+    direction.copy(anchor).sub(offset);
    }
-   offset.applyMatrix4(matrix).add(anchor);
-   const p=1-(s.mode==='dock'?1-s.plan.elapsed/s.plan.durationS:s.mode==='undock'?s.plan.elapsed/s.plan.durationS:0);
-   if(p<1)offset.lerp(target.set(8,10,-29).applyMatrix4(matrix),1-p);
-   direction.copy(anchor).multiplyScalar(p).sub(offset);
    const face=attitude(direction);
    yaw=face.yaw;pitch=face.pitch-.058;roll=0;angle=55;
   }else if(cockpit){
-   offset.set(...eye).applyEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
+   if(attached)offset.set(...eye).applyMatrix4(matrix);
+   else offset.set(...eye).applyEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
    angle=bound(fov+13,77,102);pitch-=.155;roll=-s.roll;
   }else{
    const range=beside?39:28;
@@ -110,7 +129,8 @@ export function createFlightDeck(T,sim,options={}){
    const lens=sim.flightDeck.active?flightLens(sim.flightDeck,aspect):null;
    const localPitch=lens?.pitch??(lookPitch-.155+shake*Math.sin(clock*31));
    const localYaw=lens?.yaw??(lookYaw+shake*Math.sin(clock*22));
-   cameraLocal.setFromEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
+   if(attached)cameraLocal.setFromRotationMatrix(matrix);
+   else cameraLocal.setFromEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
    cameraLocal.multiply(orientation.setFromEuler(cameraAngles.set(localPitch,PI+localYaw,lens?0:shake*Math.cos(clock*17),'YXZ')));
    cameraAngles.setFromQuaternion(cameraLocal,'YXZ');
    pitchLook=cameraAngles.x;yawLook=wrap(cameraAngles.y-PI);roll=cameraAngles.z;
@@ -123,15 +143,20 @@ export function createFlightDeck(T,sim,options={}){
    cameraAngles.setFromQuaternion(cameraLocal,'YXZ');
    pitchLook=cameraAngles.x;yawLook=wrap(cameraAngles.y-PI);roll=cameraAngles.z;
   }
+  if(visitor){
+   offset.copy(visitor.eye);traffic.eye(f,cameraLocal,cameraAngles);
+   pitchLook=cameraAngles.x;yawLook=wrap(cameraAngles.y-PI);roll=cameraAngles.z;angle=77;zoom=1;
+  }
   f.eyeOffset=ground?anchor:offset;f.viewYaw=yawLook;f.viewPitch=pitchLook;f.viewRoll=roll;
   f.viewFov=bound(angle/Math.max(.5,zoom),12,126);
   camera.position.set(0,0,0);camera.rotation.set(pitchLook,PI+yawLook,roll,'YXZ');
   camera.fov=f.viewFov;camera.aspect=aspect;
-  camera.near=cockpit?.019:.35;camera.far=18000;
+  camera.near=cockpit||visitor?.019:.35;camera.far=18000;
   camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   carrier.visible=far<17400;
   if(carrier.visible){
    carrier.position.copy(anchor).sub(offset);placeAxes(carrier,axes);
+   bay.update(f,s);
    carrier.userData.drum.rotation.z=(clock*.12)%(2*PI);
    for(const e of carrier.userData.eng)e.material.emissiveIntensity=travel?5.5:1.55;
   }
@@ -139,10 +164,11 @@ export function createFlightDeck(T,sim,options={}){
   ship.root.visible=!cockpit;pilot.visible=cockpit;
   const current=ship.root.visible?ship.root:pilot;
   if(ship.root.visible)ship.update(s.main,dt,clock,{turntable:true,wing:display?.13:1});
-  if(travel)placeAxes(current,axes);else current.rotation.set(-tilt,heading,s.roll,'YXZ');
+  if(attached)placeAxes(current,axes);else current.rotation.set(-tilt,heading,s.roll,'YXZ');
   current.position.copy(offset).negate();
   if(travel)current.position.add(globalOffset(axes,BERTH));
   if(pilot.visible){f.spec=sim.spec;screens?.update(f,clock);}
+  traffic.update(f,offset,current);
   scene.updateMatrixWorld(true);
   exhaust.update(camera,clock,s.main.burn,f.air,carrier,travel?.88:0);
  }
@@ -162,18 +188,36 @@ export function createFlightDeck(T,sim,options={}){
   if(night)fill.position.lerp(direction.set(-4,5,1.3).applyQuaternion(ship.root.quaternion).normalize().multiplyScalar(12),night);
   ambient.groundColor.set(f.body.id==='earth'?0x497eac:0x897262).lerp(under,bounce);
   lamp.position.copy(dir).multiplyScalar(260);
+  // Phase and angular size determine how much of the daylight the
+  // planet can return to the underside. No fixed night-side blue key.
+  if(!f.traveling&&f.heightM>1200){
+   const alpha=Math.acos(bound(dir.y));
+   const phase=(Math.sin(alpha)+(PI-alpha)*Math.cos(alpha))/PI;
+   const disk=1/(1+f.heightM/f.body.radiusM)**2;
+   const intensity=phase*disk*bound((f.heightM-1200)/12000,0,1)*bound(key.intensity/3,0,1);
+   const earth=f.body.id==='earth';
+   fill.position.set(-2.2,-11,-1.1);fill.color.set(earth?0xb7d8ff:0xe9d2bd);
+   fill.intensity+=intensity*(earth?2.45:1.75);
+   ambient.intensity+=.48*intensity;
+   if(s.camera===1&&f.hangar&&(f.moored||f.hangar.moving)){
+    const roof=f.hangar.lift;
+    lamp.intensity*=.13+roof*.87;
+    fill.intensity*=.26+roof*.74;
+   }
+  }
   if(scene.environment!==f.environment)scene.environment=f.environment??null;
   scene.environmentIntensity=.38;
+  if(f.traffic?.walk){lamp.intensity=.45;ambient.intensity=1.55;fill.intensity=.8;}
  }
  function dispose(){
-  stopped=true;drive.dispose();exhaust.dispose();clear(carrier);K.drop();
+  stopped=true;traffic.dispose();drive.dispose();bay.dispose();exhaust.dispose();clear(carrier);K.drop();
   const materials=new Set();
   carrier.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)materials.add(o.material);});
   for(const m of materials)m.dispose();
   for(const l of [lamp,ambient,fill])l.dispose();
   scene.clear();
  }
- return {scene,camera,prepare,light,dispose,volumeLevel:exhaust.volumeLevel,ship,carrier,pilot,drive,screens,eye,
+ return {scene,camera,prepare,light,dispose,volumeLevel:exhaust.volumeLevel,ship,carrier,pilot,drive,bay,screens,eye,traffic,
   pick:(x,y)=>screens?.dash.pick(camera,x,y)??null};
 }
 function globalOffset(axes,p){return add(add(mul(axes.x,p.x),axes.y,p.y),axes.z,p.z);}

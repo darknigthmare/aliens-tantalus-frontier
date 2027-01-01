@@ -93,9 +93,11 @@ export function systemPanel(model){
  const {atlas,s}=sim,sys=atlas.get(state.star??s.systemId),here=sys.id===s.systemId;
  const name=q=>asName(q,fr),graphic=h('canvas',{'data-orbit-chart':''});
  const details=h('aside',{cls:'nav-detail'}),title=asName(sys.point,fr).split(',')[0];
- const chart=createOrbitChart(graphic,{fr,onSelect:id=>select(id,false)});
+ const port=here&&!s.plan&&!sim.site&&s.mode!=='distress'?sim.traffic?.port():null;
+ const openPort=()=>open('traffic',{orbital:null});
+ const chart=createOrbitChart(graphic,{fr,onSelect:id=>select(id,false),onPort:openPort});
  let picked=state.body&&sys.has(state.body)?sys.body(state.body):here?sim.body:sys.home;
- const update=()=>chart.update({system:sys,stamp:s.stamp,bodyId:here?s.bodyId:null,targetId:picked.id,quality:opt.quality});
+ const update=()=>chart.update({system:sys,stamp:s.stamp,port,bodyId:here?s.bodyId:null,targetId:picked.id,quality:opt.quality});
  const records=sys.bodies.map(b=>{
   const parent=b.parentId&&b.parentId!==sys.star.id?name(sys.body(b.parentId)):null;
   return {id:b.id,name:name(b),search:b.name+' '+b.fr+' '+b.en+' '+(parent??''),detail:parent??distance(b.orbitM,fr)};
@@ -128,6 +130,7 @@ export function systemPanel(model){
     [l('Période orbitale','Orbit period'),duration(b.periodS,fr)]),
    ink(source),q.route?driveReadout(model,{quote:q.route,to:sys.id,refresh:paint}):plan?pairs([l('Parcours','Journey'),plan.type==='fold'?lightYears(plan.lightYears,fr):distance(plan.distanceM,fr)],
     [plan.relay?l('Relais','Relay'):l('Transit','Transit'),duration(plan.durationS,fr),'hot']):null,
+   current&&port?key(port.code+' · '+l('Trafic orbital','Orbital traffic'),openPort,'traffic',{cls:'nav-fill'}):null,
    current&&!sim.s.plan&&b.landable?key(l('Carte de surface','Surface chart'),()=>open('surface'),'surface',{cls:'main nav-fill'}):
     current?ink(l('Astre actuel','Current body')):h('div',{},
      reason&&!q.route?ink(why(reason,fr),'warning'):null,

@@ -13,6 +13,8 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
  }
  function handle(id){
   if(id==='panel')return menu('flight');
+  if(id==='trafficPanel')return menu('traffic');
+  if(id==='airlock')return send('traffic',{action:'leave'});
   if(id==='surface')return menu('surface');
   if(id==='system')return menu('system',{star:sim.s.systemId,body:sim.s.bodyId});
   if(id==='nearest')return menu('stars',{star:sim.s.systemId,starGroup:'near'});
@@ -34,7 +36,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
  }
  const siteRole=()=>sim.site?.cabin?.station??(sim.site?.turret?.active?'turret':sim.site?.state.role);
  function sync(){
-  const role=siteRole()??(sim.s.mode==='manual'||sim.s.mode==='assist'?'pilot':'passenger');
+  const role=sim.traffic?.visitor?'visitor':siteRole()??(sim.s.mode==='manual'||sim.s.mode==='assist'?'pilot':'passenger');
   if(role!==mode){reset();mode=role;}
   return role;
  }
@@ -45,6 +47,16 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   delete i.yaw;delete i.pitch;
   if(hit('Tab')||H(8)){menu('flight');return;}
   if(hit('F2'))toggleHud();
+  if(!site&&!s.plan&&s.mode!=='distress'&&hit('KeyU'))return menu('traffic');
+  if(role==='visitor'){
+   const v=sim.traffic.visitor;
+   i.visitYaw=wrap(v.yaw+dx);i.visitPitch=bound(v.pitch+dy,-1.34,1.34);
+   if(i.usePressed||hit('Enter')||hit('NumpadEnter')||H(12))send('traffic');
+   else if(hit('KeyX')||H(13))handle('airlock');
+   else if(i.reload)send('return');
+   i.use=i.usePressed=i.fire=i.reload=false;
+   return;
+  }
   if(site&&cabinInput(site,i,{hit,down,H,P},send,dx,dy))return;
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!foot){
    handle('primary');i.use=i.usePressed=false;return;

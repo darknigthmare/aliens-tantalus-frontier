@@ -1,7 +1,7 @@
 // Only small references are kept for most encounters. The rich system LRU
 // and terrain caches live outside the save and are rebuilt lazily on demand.
 import {measureSurface} from './flight-corridor.mjs';
-
+import {checkOrbitalRecords} from './orbital-ledger.mjs';
 export const SURVEY_LIMITS=Object.freeze({recent:8,log:64,seen:256,sites:32,posts:4096});
 const findings=new Set(['survey','extract','build','restore']);
 const tally=()=>({surveys:0,extractions:0,structures:0});
@@ -47,6 +47,7 @@ const valid=p=>Number.isFinite(p?.lat)&&Math.abs(p.lat)<=Math.PI*.5&&Number.isFi
 export function createSurveyLog(saved=null){
  if(saved)check(saved.version===1);
  const book=saved?copy(saved):{version:1,recent:[],log:[],seen:[],sites:[]};
+ if(book.orbital!==undefined)checkOrbitalRecords(book.orbital);
  const migrate=book.posts===undefined;
  book.posts??=[];
  for(const [k,n] of Object.entries(SURVEY_LIMITS))check(Array.isArray(book[k])&&book[k].length<=n);
@@ -54,6 +55,7 @@ export function createSurveyLog(saved=null){
  check(book.log.every(q=>location(q)&&Number.isFinite(q.stamp)&&valid(q)&&id(q.event)&&typeof q.note==='string'&&q.note.length<=96&&(q.event!=='postMission'||postResult(q.post))));
  check(book.sites.every(q=>location(q)&&q.data?.journal&&valid(q.data.origin)&&q.data.bodyId===q.bodyId&&Number.isFinite(q.stamp)));
  for(const q of book.log){
+  if(q.contact!==undefined)check(q.event==='orbital'&&id(q.contact?.id)&&id(q.contact.code)&&id(q.contact.action));
   if(q.landing!==undefined)check(valid(q.landing)&&Number.isFinite(q.landing.yaw));
   if(q.geology!==undefined){
    const a=q.geology;

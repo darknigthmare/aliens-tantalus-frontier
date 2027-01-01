@@ -2,6 +2,7 @@
 // in the local tangent frame. The crew of a moving carrier reports velocity
 // relative to the port, not relative to the rotating surface below.
 import {V,add,mul,bound,norm,wrap,globalDirection,attitude} from './orbital-mechanics.mjs';
+import {carrierAligned,readyToLatch} from './carrier-bay.mjs';
 import {RADAR_SCALES} from './dropship-console.mjs';
 
 export const ORBITAL_PAGES=Object.freeze({
@@ -45,9 +46,9 @@ export function solution(f,s,d){
    closing=(v.x*point.x+v.y*point.y+v.z*point.z)/distance;
   }
  }
- const aligned=carrier&&Math.abs(wrap(yaw(p.axes.z)-s.yaw))<.16&&Math.abs(s.pitch)<.14;
+ const aligned=carrier&&carrierAligned(s,yaw(p.axes.z),attitude(p.axes.z).pitch);
  const known=carrier||!!target;
- const dock=aligned&&distance<=4&&p.speedMps<=1.3;
+ const dock=aligned&&readyToLatch(p);
  return {carrier,point,known,aligned,dock,distance,angle,inclination,closing,
   dx:wrap(angle-s.yaw),dy:inclination-s.pitch,goal:carrier?'VESTA':target?'LZ':'—'};
 }

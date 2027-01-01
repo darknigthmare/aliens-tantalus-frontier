@@ -7,13 +7,19 @@ export function flightSoundProfile(frame,sim){
  const d=sim.site?.nearby?.().vehicle?.distance??10000;
  const heard=role==='apc'?1:role==='marine'?1/(1+d*.24):.12;
  const axle=apc?.on&&sim.site?.cargo?.state.phase==='deployed'?heard*sat(.28+Math.abs(apc.speed)/15):0;
- const edges=sim.site?.cargo?.state.controlled||v.gear>.002&&v.gear<.998;
+ const bay=f.hangar;
+ // The cabin hears the mechanisms through a locked cradle or a coupling.
+ // No hydraulic noise follows a released shuttle into the vacuum.
+ const link=bay?.moving&&bay.lift<1;
+ const slide=x=>4*x*(1-x);
+ const winch=link?Math.max(slide(bay.lift),slide(bay.open)*.68,slide(bay.support)*.92):0;
+ const edges=!!sim.site?.cargo?.state.controlled||v.gear>.002&&v.gear<.998;
  const push=f.moored?(f.traveling?.95:.085):f.airborne?.19+.81*sat(v.burn):0;
  const atmosphere=sat(a.density*1.17);
  const structural=sat(Math.sqrt((a.dynamicPressurePa??0)/35000)*.62+(a.turbulence??0)*.43);
  const wind=(cabin?.29:1)*atmosphere*sat(a.windMps/14);
  const rain=sat(a.conditions?.precipitation??0)*atmosphere*(cabin?.34:1);
- return {axle,push,wind,rain,edges,structural,pressure:atmosphere,heat:sat(sim.s.thermal),
+ return {axle,push,wind,rain,edges,winch,structural,pressure:atmosphere,heat:sat(sim.s.thermal),
   pulse:f.traveling?.5+.5*Math.sin(Math.PI*sim.s.plan.elapsed/sim.s.plan.durationS):0,cabin};
 }
 function mixer({c,fx,amb,noise}){
@@ -31,14 +37,14 @@ function mixer({c,fx,amb,noise}){
  const rumble=channel('lowpass',98,2.4,fx),turbine=channel('bandpass',188,6,fx),motor=channel('bandpass',83,3,fx);
  const hot=channel('bandpass',610,.83,fx),flow=channel('lowpass',440,.6,amb);
  const spray=channel('highpass',6300,.86,amb),hydraulic=channel('bandpass',1300,2.1,fx);
- function apply({axle,push,wind,rain,edges,structural,heat,pulse,cabin}){
+ function apply({axle,push,wind,rain,edges,winch,structural,heat,pulse,cabin}){
   rumble(90+97*push,.47*push+.22*axle+.73*structural+(cabin?.094:0));
   turbine(140+445*push+55*pulse,.077*push+.063*pulse,.25);
-  motor(90+190*axle,.21*axle,.095);
+  motor(90+190*axle+100*winch,.21*axle+.28*winch,.095);
   hot(330+2100*heat,.115*heat+.17*structural);
   flow(220+640*wind+510*structural,.32*wind+.093*structural);
   spray(5100-2360*rain,.036*rain);
-  hydraulic(1180,edges?.096:0,.07);
+  hydraulic(1180-480*winch,(edges?.096:0)+.123*winch,.07);
  }
  function dispose(){for(const {src,l,g} of nodes){src.stop();src.disconnect();l.disconnect();g.disconnect();}nodes.length=0;}
  return {apply,dispose};

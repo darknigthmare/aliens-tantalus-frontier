@@ -4,6 +4,7 @@ import {at} from './patrol-chart.mjs';
 import {plotCourse,departDrive,advanceDrive,restoreDrive,maintainDrive} from './stellar-drive.mjs';
 import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
+import {createOrbitalTraffic} from './orbital-traffic.mjs';
 import {createOrbitalConsole} from './orbital-console.mjs';
 import {createSurveyLog,operationTotals,geologyTotals} from './survey-log.mjs';
 import {mapWater} from './planet-maps.mjs';
@@ -17,10 +18,11 @@ import {EPOCH_2183,bound,wrap,finiteVector,V,norm,dot,sub,add,localDirection,glo
 import {makeCorridor,corridorAt,corridorWarp,resumeClimb,returnDuration,defaultAim,measureSurface,moveSurface} from './flight-corridor.mjs';
 import {BERTH,STATION,BERTH_TIME,localCarrier,arrivalOrbit,formation,dockingAt,carrierRelative,
  planCoast,planFold,coastAt,foldAt,cruiseWarp,legReadings} from './carrier-route.mjs';
+import {CAPTURE,RECOVERY_TIME,carrierAligned,readyToLatch,validCatch,carrierImpact,carrierExtents,hangarState} from './carrier-bay.mjs';
 import {flyStep,flyByWire,thermalLoad,surfaceHold,touchdownRisk} from './space-helm.mjs';
 
 export const WARP_STEPS=Object.freeze([0,1,5,20,100,500,5000]);
-const modes=new Set(['berth','undock','dock','station','approach','ascent','manual','assist','transfer','fold','landed','distress']);
+const modes=new Set(['berth','undock','dock','station','approach','ascent','manual','assist','transfer','fold','landed','distress','traffic']);
 const piloting=new Set(['manual','assist']);
 const routes=new Set(['undock','dock','approach','ascent','transfer','fold']);
 const voyage=mode=>mode==='fold'||mode==='transfer';
@@ -57,6 +59,9 @@ function validate(s,source,sys,body,spec,atlas){
    check([g.start,g.ahead,g.side].every(finiteVector)&&[g.bank,g.drift,g.radial,g.across,g.ground].every(finite));
    for(const a of [g.t,g.heights,g.ha,g.arc,g.ra])check(Array.isArray(a)&&a.length===9&&a.every(finite));
    check(g.t[0]===0&&g.t.at(-1)===g.durationS&&g.t.every((v,i)=>!i||v>g.t[i-1]));
+  }else if(g.type==='dock'||g.type==='undock'){
+   check(g.capture?g.type==='dock'&&validCatch(g.capture)&&g.durationS===RECOVERY_TIME:g.durationS===BERTH_TIME);
+   check(g.next==null||g.type==='undock'&&(g.next==='approach'||typeof g.next?.contact==='string'&&g.next.contact));
   }else if(voyage(g.type)){
    const jump=g.type==='fold',a=jump?atlas.get(g.from):sys,b=jump?atlas.get(g.to):sys;
    check(a.has(g.sourceId)&&b.has(g.targetId)&&(!jump||!s.localOnly));
@@ -181,8 +186,14 @@ export function createSpaceFlight(options={},saved=null){
  }
  const flightDeck=createOrbitalConsole({s,spec,getSite:()=>site,observe:()=>observer({sky:false}),
   signal,command:takeControl,places:()=>log.history(s),from:options.cockpit});
+ const traffic=createOrbitalTraffic({s,spec,atlas,log,signal,distress,getSystem:()=>system,getBody:()=>body,carrierDock:dock});
  if(!source)arriving();
  else if(source.site)createSite(source.site);
+ else if(s.mode==='berth'||s.mode==='dock'||s.mode==='undock'){
+  // Upgrade old static berths and retain the saved phase of an active lift.
+  const pose=s.plan?dockingAt(s.carrier,s.stamp,s.plan.elapsed,s.mode==='undock',s.plan.capture):formation(s.carrier,s.stamp,BERTH);
+  s.r=pose.r;s.v=pose.v;
+ }
  flightDeck.mode();
  function checkpoint(){
   return {version:1,state:copy(s),journal:log.checkpoint(),site:site?.checkpoint()??null};
@@ -305,6 +316,7 @@ export function createSpaceFlight(options={},saved=null){
  function recall(){
   if(site||voyage(s.mode)||s.mode==='berth')return fail('busy');
   if(s.mode!=='distress'&&s.main.fuel>spec.tank*.15&&s.main.hp>0&&s.main.engine>14)return fail('serviceable');
+  traffic.recover();
   s.rescues++;s.distress=null;
   // A tender retrieves the shuttle, but does not restore lost equipment.
   s.main.lost=false;s.main.on=true;
@@ -321,6 +333,7 @@ export function createSpaceFlight(options={},saved=null){
  }
  function takeControl(name,value){
   if(disposed)return fail('inactive');
+  const contact=traffic.dispatch(name,value);if(contact)return contact;
   if(name==='flightDeck')return flightDeck.dispatch(value);
   if(name==='note'){
    const f=site?site.observer():place();
@@ -416,13 +429,12 @@ export function createSpaceFlight(options={},saved=null){
   if(name==='dock'){
    if(s.mode==='station')return dock(false);
    if(!piloting.has(s.mode))return fail('align');
-   const q=carrierRelative(s.carrier,s.stamp,s.r,s.v);
-   if(q.rangeM>4||q.speedMps>1.3)return fail('align');
+   const q=carrierRelative(s.carrier,s.stamp,s.r,s.v,CAPTURE);
    const facing=bearingOf(place().axes,localCarrier(s.carrier,s.stamp).axes.z);
-   if(Math.abs(wrap(facing.yaw-s.yaw))>.16||Math.abs(s.pitch)>.14)return fail('align');
-   s.mode='berth';s.warp=0;
-   const {r,v}=formation(s.carrier,s.stamp,BERTH);s.r=r;s.v=v;
-   signal('attached');return OK;
+   if(!readyToLatch(q)||!carrierAligned(s,facing.yaw,facing.pitch))return fail('align');
+   const capture={pos:q.pos,relative:q.relative,yaw:wrap(s.yaw-facing.yaw),pitch:s.pitch-facing.pitch,roll:s.roll};
+   s.main.gearDown=false;
+   return startLeg({type:'dock',durationS:RECOVERY_TIME,elapsed:0,capture});
   }
   return fail('unknown');
  }
@@ -497,12 +509,18 @@ export function createSpaceFlight(options={},saved=null){
  function berthCycle(g,t,dt){
   s.stamp+=dt;
   const out=g.type==='undock';
-  const q=dockingAt(s.carrier,s.stamp,t,out);
+  const q=dockingAt(s.carrier,s.stamp,t,out,g.capture),bay=hangarState(g.type,g);
   s.r=q.r;s.v=q.v;pilotHeading(place(),1);
-  s.main.burn=.18;tickEquipment(s.main,dt);
+  if(bay.rollIn){
+   s.yaw=wrap(s.yaw+g.capture.yaw*bay.rollIn);s.pitch+=g.capture.pitch*bay.rollIn;s.roll=g.capture.roll*bay.rollIn;
+  }
+  s.main.burn=.18*bay.lift;tickEquipment(s.main,dt);
   if(t>=g.durationS){
    s.mode=out?'station':'berth';s.plan=null;s.warp=0;s.rate=1;s.main.burn=0;
    signal(out?'cleared':'attached');
+   if(out&&g.next?.contact){
+    const r=traffic.dispatch('traffic',{action:'go',id:g.next.contact});if(!r.ok)signal(r.reason);
+   }
    if(out&&g.next==='approach'){const result=approach();if(!result.ok)signal(result.reason);}
   }
  }
@@ -526,18 +544,23 @@ export function createSpaceFlight(options={},saved=null){
   const tick=above?.5:rate>=5?.085:.032;
   const n=Math.ceil(dt*rate/tick),seconds=dt*rate/n;
   for(let i=0;i<n;++i){
+   const previous={r:s.r,v:s.v,stamp:s.stamp};
    const q=flyStep(s,body,spec,seconds,input);
    s.odometer+=q.f.speedMps*seconds;s.time+=seconds;
    if(s.main.lost){distress('crash');return;}
    const f=overBody(body,s.stamp,s.r,s.v,false);
    if(f.heightM<=.025){contact(false);return;}
-   if(q.near){
-    const c=carrierRelative(s.carrier,s.stamp,s.r,s.v),p=c.pos;
-    const inside=Math.abs(p.x)<22&&p.z>=-105&&p.z<=110&&p.y>-10.5&&p.y<20;
-    if(inside){
+   if(traffic.collide(previous))return;
+   if(q.near||norm(sub(previous.r,s.r))>2900){
+    const c=carrierRelative(s.carrier,s.stamp,s.r,s.v);
+    const prior=carrierRelative(s.carrier,previous.stamp,previous.r,previous.v);
+    const station=localCarrier(s.carrier,s.stamp);
+    const impact=carrierImpact(prior.pos,c.pos,carrierExtents(f,s,station.axes));
+    if(impact){
      strikeCraft(s.main,spec,'hull',Math.min(190,3+c.speedMps*3));
      if(s.main.lost||c.speedMps>15){distress('collision');return;}
-     const q=formation(s.carrier,s.stamp,{...p,y:-11.5},V(0,-1.7,0));
+     const rebound=add(c.relative,impact.normal,1.7-dot(c.relative,impact.normal));
+     const q=formation(s.carrier,s.stamp,impact.pos,rebound);
      s.r=q.r;s.v=q.v;signal('collision');s.mode='assist';s.warp=0;return;
     }
    }
@@ -559,6 +582,7 @@ export function createSpaceFlight(options={},saved=null){
   if(!dt)return;
   dt=Math.min(.1,dt);
   input=flightDeck.update(dt,input);
+  if(traffic.step(dt,input))return;
   if(site){
    s.stamp+=dt;s.time+=dt;
    const toCockpit=site.state.transfer?.to;
@@ -603,13 +627,16 @@ export function createSpaceFlight(options={},saved=null){
   f.air=skipPrimary?airState({body:null}):airState(f);
   if(traveling)f.leg=legReadings(system,body,s);
   if(!site&&!traveling){
+   traffic.observe(f);
    f.orbit=orbitTrace(body,s.r,s.v);
-   f.carrier=carrierRelative(s.carrier,s.stamp,s.r,s.v);
+   f.hangar=hangarState(s.mode,s.plan);
+   const aim=piloting.has(s.mode)||s.mode==='station'?CAPTURE:BERTH;
+   f.carrier=carrierRelative(s.carrier,s.stamp,s.r,s.v,aim);
    const c=localCarrier(s.carrier,s.stamp);
    const axis=k=>localDirection(f.axes,c.axes[k]);
    f.carrier.axes={x:axis('x'),y:axis('y'),z:axis('z')};
    f.carrier.vector=localDirection(f.axes,sub(c.r,s.r));
-   f.carrier.port=add(f.carrier.vector,globalDirection(f.carrier.axes,BERTH));
+   f.carrier.port=add(f.carrier.vector,globalDirection(f.carrier.axes,aim));
   }
   if(s.target)f.target={...s.target,...measureSurface(body,f,s.target)};
   return f;
@@ -627,7 +654,7 @@ export function createSpaceFlight(options={},saved=null){
    operations:operationTotals(s.operations,site?.state.operations),geology:geologyTotals(s.geology,site?.geology?.result()),
    specimens:log.book.sites.reduce((n,q)=>n+q.data.survey.samples.filter(a=>a.place==='ship').length,0)};
  }
- return {s,spec,atlas,log,flightDeck,get system(){return system;},get body(){return body;},get site(){return site;},
+ return {s,spec,atlas,log,flightDeck,traffic,get system(){return system;},get body(){return body;},get site(){return site;},
   get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
   price,quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};

@@ -1,3 +1,5 @@
+import {trafficWord,trafficCue} from '../../src/spee/game/orbital-labels.mjs';
+import {hangarLegend} from '../../src/spee/game/carrier-bay.mjs';
 import {groundCue} from './ground-bearing.mjs';
 import {createFlightLadder} from './flight-ladder.mjs';
 import {siteReadout} from './planet-site-panel.mjs';
@@ -32,8 +34,9 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
  }
  function buttons(f,fr,caption){
   const [id,label]=defaultAction(sim,fr),role=f.role,cabin=sim.site?.cabin,inside=cabin?.active&&!sim.site.stranded();
+  const orbital=f.traffic?.status;
   const scanning=role==='marine'&&id==='use'&&caption?.actionKey==='scan';
-  const config=[role,f.station,s.mode,sim.site?.cargo?.state.phase,id,label,scanning,opt.lang,opt.layout,s.camera].join('|');
+  const config=[role,f.station,s.mode,orbital?.phase,sim.site?.cargo?.state.phase,id,label,scanning,opt.lang,opt.layout,s.camera].join('|');
   if(config===oldKeys)return;
   oldKeys=config;
   const tap=(cmd,code,text,cls='')=>btn([code?h('kbd',{},code==='Enter'?'↵':keyName(code)):null,h('span',{},text)],()=>handle(cmd),
@@ -45,7 +48,10 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const surface=tap('surface','KeyM',l('Carte','Chart'));
   const walk=f.station==='cabin'?tap('cabLeave','KeyX',l('Sortir','Exit')):tap('cabWalk','KeyX',l('Cabine','Cabin'));
   const utility=scanning?tap('surface',null,l('Carte','Chart')):tap('scan','KeyO',l('Analyse','Scan'));
-  input.replaceChildren(...(inside?f.station==='transfer'?[menu]:[walk,go,menu]:sim.site?
+  const traffic=tap('trafficPanel','KeyU',l('Trafic','Traffic'));
+  if(orbital)input.replaceChildren(orbital.visitor?tap('airlock','KeyX',l('Sas','Airlock')):camera,go,
+   orbital.durationS?tap('return','KeyR',l('Retour','Return')):traffic);
+  else input.replaceChildren(...(inside?f.station==='transfer'?[menu]:[walk,go,menu]:sim.site?
    [role==='marine'?utility:role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
     [camera,go,...(touchDevice||s.plan?[]:[surface]),menu]));
   hands.replaceChildren();
@@ -57,7 +63,12 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    b.addEventListener('pointerup',clear);b.addEventListener('pointercancel',clear);b.addEventListener('lostpointercapture',clear);
    return b;
   };
-  if(!sim.site){
+  if(orbital){
+   if(!orbital.visitor){
+    if(!orbital.durationS&&orbital.primary!=='return')hands.append(tap('return',null,l('Retour','Return')));
+    hands.append(tap('warp',null,l('Temps','Time')));
+   }
+  }else if(!sim.site){
    if(!s.plan&&s.mode!=='berth')hands.append(hold('Space','↑'),hold('ControlLeft','↓'),hold('ShiftLeft','⇈'),hold('Mouse2',l('Frein','Brake')));
    if(!f.traveling)hands.append(tap('targetObject',null,l('Viser','Target')));
    if(sim.flightDeck?.available)hands.append(tap('flightDeck',null,'CRT'));
@@ -86,20 +97,38 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   if(!force&&t-last<1/45)return;last=t;
   const fr=opt.lang!=='en',a=f.air,v=s.main,r=sim.site,g=s.plan;
   const walking=f.role==='marine',surface=!!r;
-  ladder.update(f,s,sim,fr);
+  const orbital=f.traffic?.status;
+  glass.hidden=!!orbital?.visitor;
+  if(!glass.hidden)ladder.update(f,s,sim,fr);
   if(!force&&t-consoleTime<.087)return;
   consoleTime=t;signal.hidden=t>until;
   const caption=surface?siteReadout(r,fr):null;
   // Leave the physical gauges, wheel readouts and helmet screens unobstructed.
   const station=r?.cabin?.station;
-  matrix.hidden=power.hidden=station==='driver'||station==='command';
+  matrix.hidden=power.hidden=!!orbital?.visitor||station==='driver'||station==='command';
   const nameOf=x=>asName(x,fr);
   root.dataset.role=f.role;root.dataset.mode=s.mode;root.dataset.touch=touchDevice?'1':'0';
   const weather=a.conditions&&!['clear',undefined].includes(a.conditions.kind)?'  /  '+word(a.conditions.kind,fr):'';
   set(name,nameOf(f.body));set(sector,(f.moored?'VESTA-6':f.role==='apc'?'M577':walking?'USCM':'UD-4L')+'  /  '+s.systemId);
   set(layer,caption?.role??word(s.mode,fr));set(stamp,clockUTC(s.stamp));set(factor,(surface?coordinate(f,fr,3):rateLabel(s.rate,fr))+'  /  '+word(a.layer,fr)+weather);
   const pct=v.fuel/sim.spec.tank,hull=v.hp/sim.spec.hull;
-  if(!surface){
+  if(orbital){
+   set(sector,orbital.code+'  /  '+s.systemId);
+   set(name,orbital.known||orbital.id==='port'?nameOf(orbital):trafficWord('unknownContact',fr));
+   set(layer,trafficWord(orbital.phase,fr));
+   metric(0,l('Distance','Distance'),distance(orbital.meters.rangeM,fr));
+   metric(1,l('Écart','Relative'),speed(orbital.meters.speedMps,fr));
+   const bay=orbital.meters.collarM;
+   metric(2,orbital.id==='port'||orbital.id==='wreck'?l('Sas','Airlock'):l('Veille','Hold'),
+    distance(orbital.id==='port'||orbital.id==='wreck'?bay:orbital.meters.holdM,fr));
+   gauge(0,l('Carb.','Fuel'),pct,pct<.25);
+   gauge(1,l('Coque','Hull'),hull,hull<.4);
+   gauge(2,l('Chaleur','Heat'),s.thermal,s.thermal>.72);
+   set(specs,orbital.visitor?'':(orbital.known||orbital.id==='port'?trafficWord(orbital.id,fr):'')+'  ·  '+(orbital.to==='home'?'VESTA':orbital.code));
+   set(report,orbital.visitor?l('X  /  Rejoindre le sas','X  /  Go to airlock'):
+    orbital.tow!==null?l('Secours · remorque','Rescue · towing'):l('R  /  Retour au Vesta','R  /  Return to Vesta'));
+   report.classList.toggle('alert',!!orbital.visitor&&orbital.visitor.air<30);
+  }else if(!surface){
    if(f.leg){
     metric(0,l('Trajet','To go'),distance(f.leg.distanceM,fr));
     metric(1,l('Vitesse','Speed'),cruiseSpeed(f.leg.speedMps,fr));
@@ -127,17 +156,17 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    else gauge(2,l('Carb.','Fuel'),pct,pct<.25);
    set(specs,caption.status);set(report,caption.warning||caption.lines[0]||'');report.classList.toggle('alert',!!caption.warning);
   }
-  const crossing=r?.cabin?.progress;
+  const crossing=orbital?.durationS?orbital.elapsed/orbital.durationS:r?.cabin?.progress;
   bar.hidden=!g&&!crossing;
   if(g||crossing)ramp.style.width=(100*(g?g.elapsed/g.durationS:crossing))+'%';
   const jump=s.drive?.passage;
-  const cue=jump?l('Étape ','Leg ')+(jump.index+1)+'/'+(jump.systems.length-1)+'  ·  '+
+  const cue=orbital?trafficCue(orbital,fr):jump?l('Étape ','Leg ')+(jump.index+1)+'/'+(jump.systems.length-1)+'  ·  '+
     (jump.transit.hypersleep?l('Stase','Stasis'):l('Quart','Watch'))+'  ·  '+duration(jump.transit.remainingDays*86400,fr):
-   g?word(g.type,fr)+'  ·  '+duration(g.durationS-g.elapsed,fr):
+   g?(f.hangar?.moving?hangarLegend(f.hangar.phase,fr):word(g.type,fr))+'  ·  '+duration(g.durationS-g.elapsed,fr):
    s.mode==='distress'?word(s.distress,fr):f.moored?(duty&&sim.canReturn?l('N  /  Pont C','N  /  Deck C'):l('T  /  Viser un astre     C  /  Étoiles proches','T  /  Aim at a body     C  /  Nearby stars')):
    caption?.objective??(s.mode==='station'?l('Poussée pour prendre la main','Apply thrust to take control'):l('P  /  Mode   G  /  Train   R  /  Retour','P  /  Mode   G  /  Gear   R  /  Return'));
   set(objective,cue??'');
-  const pick=aimed?.();
+  const pick=orbital?null:aimed?.();
   const sight=pick?.star?nameOf(pick.star)+'  ·  '+lightYears(pick.distanceLy,fr):pick?.body&&!pick.here?nameOf(pick.body)+'  ·  '+distance(pick.distanceM,fr):null;
   const bearing=surface&&!r.cabin?.active?groundCue(r.destination,f.viewYaw??f.yaw,fr):'';
   target.classList.toggle('bearing',!!bearing);

@@ -1,8 +1,10 @@
+import {trafficWord,trafficAction,TRAFFIC_FAILURES} from '../../src/spee/game/orbital-labels.mjs';
 import {siteReason,siteReadout} from './planet-site-panel.mjs';
 import {LIGHT_YEAR} from '../../src/spee/core/spatial.mjs';
 import {AU_M} from '../../src/spee/game/solar-system.mjs';
 
 const words={
+ traffic:['Trafic orbital','Orbital traffic'],orbital:['Escale','Port call'],
  driveFull:['Réserve FTL reconstituée','FTL tanks replenished'],
  geology:['Géologie','Geology'],survey:['Relevé','Survey'],extract:['Extraction','Extraction'],
  build:['Construction','Construction'],restore:['Remise en état','Restoration'],
@@ -66,7 +68,7 @@ export const asName=(q,fr)=>q?.[fr?'fr':'en']??q?.name??q?.id??'—';
 export const word=(key,fr)=>words[key]?.[fr?0:1]??key;
 export const geoTitle=(q,fr)=>word(q.action,fr)+' · '+asName(q,fr);
 export const postTitle=(q,fr)=>word(q.task,fr)+' · '+word(q.action,fr)+' · '+asName(q,fr);
-export const why=(code,fr)=>code?errors[code]?.[fr?0:1]??siteReason(code,fr):'';
+export const why=(code,fr)=>code?errors[code]?.[fr?0:1]??TRAFFIC_FAILURES[code]?.[fr?0:1]??siteReason(code,fr):'';
 export const DEG=180/Math.PI;
 export const heading=angle=>String((Math.round(-DEG*angle)%360+360)%360).padStart(3,'0')+'°';
 export function clockUTC(stamp,short=false){
@@ -124,6 +126,10 @@ export function defaultAction(sim,fr=true){
   return ['use',siteReadout(site,fr).action||l('Interagir','Interact')];
  }
  if(s.mode==='distress'||!s.plan&&s.mode!=='berth'&&(s.main.fuel<sim.spec.tank*.12||s.main.engine<12))return ['rescue',l('Secours','Rescue')];
+ if(s.mode==='traffic'){
+  const t=sim.traffic.status();
+  return t.durationS?['trafficPanel',trafficWord('traffic',fr)]:['traffic',trafficAction(t,fr)];
+ }
  if(s.plan)return ['panel',l('Tableau de vol','Flight panel')];
  if(s.mode==='berth'&&!s.localOnly&&s.main.fuel<sim.spec.tank*.243)return ['service',l('Ravitaillement','Resupply')];
  if(s.mode==='manual'||s.mode==='assist')return ['return',l('Rejoindre le Vesta','Return to Vesta')];

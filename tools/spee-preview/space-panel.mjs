@@ -1,3 +1,5 @@
+import {trafficPanel} from './traffic-panel.mjs';
+import {trafficWord,trafficAction} from '../../src/spee/game/orbital-labels.mjs';
 import {chartControls} from './chart-controls.mjs';
 import {driveReadout} from './drive-panel.mjs';
 import {surfacePanel} from './surface-panel.mjs';
@@ -20,6 +22,10 @@ function flightPanel(m){
  const transitTitle=f.traveling?sim.atlas.get(s.plan.to??s.systemId).body(s.plan.targetId):null;
  const controls=section(a?a.role:l('Manœuvres','Manoeuvres'),h('h3',{},a?a.objective:word(s.mode,fr)),
   sim.flightDeck?.available?row(action('flightDeck',l('I · Instruments du pilote','I · Pilot instruments'),'open')):null,
+  !site&&!s.plan&&s.mode!=='distress'?row(
+   key(l('U · Trafic orbital','U · Orbital traffic'),()=>open('traffic',{orbital:null}),'traffic',{cls:s.mode==='traffic'?'main':''}),
+   s.mode==='traffic'?action('return',l('Retour au Vesta','Return to Vesta')):null):null,
+  s.mode==='traffic'&&!f.traffic.status.durationS?row(action('traffic',trafficAction(f.traffic.status,fr))):null,
   a?.warning?ink(a.warning,'warning'):null,a?ink(a.status):null,
   a&&row(...siteActions(site,fr).map(q=>action(q.id,q.label,undefined,{disabled:!q.enabled,title:why(q.reason,fr)}))),
   a?.lines?.length?h('div',{cls:'nav-cues'},a.lines.map(t=>ink(t))):null,
@@ -32,7 +38,7 @@ function flightPanel(m){
    action('launch',l('Décollage manuel','Manual launch'),'manual'),
    action('return',l('Remonter au Vesta','Ascend to Vesta'),undefined,{cls:'main'})
   ):null,
-  !site&&!voyage&&s.mode!=='distress'?row(
+  !site&&!voyage&&s.mode!=='distress'&&s.mode!=='traffic'?row(
    moored?action('undock',l('Libérer la navette','Release shuttle')):null,
    formation||s.mode==='assist'||s.mode==='manual'?action('dock',l('S’amarrer','Dock')):null,
    !s.plan&&sim.body.landable?action('approach',l('Descente guidée','Guided descent'),undefined,
@@ -98,6 +104,9 @@ function logPanel(m){
  const commit=()=>{if(!entry.value.trim())return;send('note',entry.value.trim());save();open('log');};
  entry.addEventListener('keydown',e=>{if(e.key==='Enter'){commit();e.preventDefault();}});
  const locate=q=>{
+  if(q.contact&&q.bodyId===s.bodyId&&q.systemId===s.systemId&&!s.plan&&!sim.site){
+   open('traffic',{orbital:{key:sim.traffic.area.key,id:q.contact.id}});return;
+  }
   if(q.bodyId===s.bodyId&&q.systemId===s.systemId&&sim.site&&!q.contact){
    const name=fr=>q.post?postTitle(q.post,fr):q.geology?geoTitle(q.geology,fr):q.note||word(q.event,fr);
    open('surface',{surfacePin:{lat:q.lat,lon:q.lon,id:'journal-'+q.stamp,fr:name(true),en:name(false)}});return;
@@ -111,7 +120,7 @@ function logPanel(m){
   let title=q.bodyId;
   if(q.systemId===s.systemId&&sim.system.has(q.bodyId))title=asName(sim.system.body(q.bodyId),fr);
   return key([h('b',{},word(q.event,fr)+' · '+title),h('small',{},clockUTC(q.stamp)),
-    h('span',{},coordinate(q,fr)+' / '+address.id),q.post?h('em',{},postTitle(q.post,fr)+' · '+duration(q.post.elapsed,fr)):q.geology?h('em',{},geoTitle(q.geology,fr)):q.note&&h('em',{},q.note)],()=>locate(q),'logEntry',{cls:'nav-note'});
+    h('span',{},coordinate(q,fr)+' / '+address.id),q.post?h('em',{},postTitle(q.post,fr)+' · '+duration(q.post.elapsed,fr)):q.geology?h('em',{},geoTitle(q.geology,fr)):q.contact?h('em',{},q.contact.code+' · '+trafficWord(q.contact.action,fr)):q.note&&h('em',{},q.note)],()=>locate(q),'logEntry',{cls:'nav-note'});
  });
  const r=sim.summary();
  return {root:h('div',{cls:'nav-register'},h('section',{cls:'nav-section'},badge(l('Journal de bord','Ship’s log')),
@@ -136,8 +145,8 @@ function helpPanel(m){
  const {l,h,keyName:b,badge,ink,pairs}=m;
  const section=(t,body,...rows)=>h('section',{cls:'nav-section'},badge(t),ink(body),pairs(...rows));
  return {root:h('div',{cls:'nav-flight'},
-  section(l('Pilote','Pilot'),l('Quittez le berceau pour vous placer en formation. La première poussée engage l’assistance. À proximité du sas, le frein annule la vitesse relative.',
-    'Leave the cradle to enter formation. Thrust engages assist. Close to the hangar, braking damps your relative speed.'),
+  section(l('Pilote','Pilot'),l('Quittez le berceau pour vous placer en formation. La première poussée engage l’assistance. B change de caméra. Pour un amarrage manuel, suivez le repère V6 sous le sas. Freinez, alignez la navette à plat et demandez la capture avec J à moins de 4 m et de 1,3 m/s.',
+    'Leave the cradle to enter formation. Thrust engages assist. Switch views with B. To dock manually, follow the V6 marker under the bay. Brake, align with wings level and press J within 4 m at less than 1.3 m/s.'),
    [l('Poussée et dérive','Thrust and strafe'),[...'WASD'].map(k=>b('Key'+k)).join(' ')],
    [l('Monter / descendre','Up / down'),b('Space')+' / '+b('ControlLeft')],
    [l('Roulis','Roll'),b('KeyQ')+' / '+b('KeyZ')],[l('Surpoussée','Boost'),b('ShiftLeft')],
@@ -160,7 +169,7 @@ function helpPanel(m){
    [l('Manette · panneau','Gamepad · menu'),'Select'],[l('Monter / descendre','Up / down'),'A / B'],
    [l('Action','Use'),'X'],[l('Appareil photo','Camera'),'R3'],[l('Poussée','Boost'),'L3']))};
 }
-const pages={flight:flightPanel,system:systemPanel,stars:stellarPanel,surface:surfacePanel,log:logPanel,help:helpPanel};
+const pages={flight:flightPanel,traffic:trafficPanel,system:systemPanel,stars:stellarPanel,surface:surfacePanel,log:logPanel,help:helpPanel};
 export function createSpacePanel(deps){
  const {sim,opt,h,btn,show,hide,save,send,leave,options}=deps;
  const state={star:null,body:null,marker:null,starGroup:null};

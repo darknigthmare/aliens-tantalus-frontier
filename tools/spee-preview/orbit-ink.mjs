@@ -241,6 +241,42 @@ function bearings(g,view,state,scene,obstacles){
   obstacles.push({x:x-9,y:y-9,w:18,h:18});
  }
 }
+// The planet-centred offset stays in metres until projection. At system
+// scale the service orbit is deliberately unresolved, never moved off-body.
+function serviceMark(g,view,state,scene,obstacles,marks){
+ const q=state.port,row=state.model.byId.get(state.bodyId);
+ if(!q||!row?.pos||q.orbit.radiusM/view.scale<26)return null;
+ const o=project(view,row),at=p=>({x:o.x+p.z/view.scale,y:o.y-p.x/view.scale});
+ const p=at(q.offset),color='#ffcf91';
+ const u=q.orbit.up,v=q.orbit.tangent,r=q.orbit.radiusM;
+ g.save();g.strokeStyle='#dda969a6';g.lineWidth=.85;g.setLineDash([4,3]);g.beginPath();
+ for(let j=0;j<=96;j++){
+  const a=TAU*j/96,c=r*Math.cos(a),s=r*Math.sin(a);
+  const x=at({x:u.x*c+v.x*s,z:u.z*c+v.z*s});if(j)g.lineTo(x.x,x.y);else g.moveTo(x.x,x.y);
+ }
+ g.stroke();g.restore();
+ if(!inBox(view,p.x,p.y,12)||obstacles.some(k=>inBox(k,p.x,p.y,-10))||
+    marks.some(k=>k.id!==state.bodyId&&Math.hypot(k.x-p.x,k.y-p.y)<k.r+5))return null;
+ const box={x:p.x-12,y:p.y-12,w:24,h:24,action:'port'};
+ const offsets=[16,-72];
+ let label=null;
+ for(const d of offsets){
+  const k={x:p.x+d,y:p.y-9,w:56,h:18,action:'port'};
+  if(!inBox(view,k.x,k.y,4)||!inBox(view,k.x+k.w,k.y+k.h,4)||obstacles.some(a=>overlaps(k,a)))continue;
+  if(marks.some(m=>Math.hypot(m.x-k.x-28,m.y-p.y)<m.r+20))continue;
+  label=k;scene.controls.push(k);obstacles.push(k);break;
+ }
+ scene.controls.push(box);obstacles.push(box);
+ return ()=>{
+  g.fillStyle='#061820';g.fillRect(p.x-5,p.y-5,10,10);
+  brackets(g,p.x,p.y,5.3,color,1.3);
+  g.fillStyle=color;g.fillRect(p.x-1.6,p.y-1.6,3.2,3.2);
+  if(label){
+   g.fillStyle='#04121be8';g.fillRect(label.x,label.y,label.w,label.h);
+   text(g,q.code,label.x+28,p.y,color,10,'center',51);
+  }
+ };
+}
 function plot(g,view,state,scene,side){
  const {model,panels,fr}=state,{phone,tiny}=panels;
  const small=tiny||side&&view.w<185;
@@ -270,10 +306,12 @@ function plot(g,view,state,scene,side){
   obstacles.push({x:x+5,y:y+2,w:55,h:39});
  }
  if(!side)bearings(g,view,state,scene,obstacles);
+ const service=serviceMark(g,view,state,scene,obstacles,marks);
  const list=labelBoxes(g,view,marks,obstacles,fr,small,side,model);
  labels(g,list);
  const sun=project(view,model.star);
  for(let i=marks.length-1;i>=0;i--)symbol(g,marks[i],sun);
+ service?.();
  scene.marks.push(...marks.map(m=>({panel:side?'inset':'main',id:m.id,x:m.x,y:m.y,r:m.r})));
  scene.labels.push(...list.map(({mark,box,name})=>({panel:side?'inset':'main',id:mark.id,name,...box})));
  g.restore();

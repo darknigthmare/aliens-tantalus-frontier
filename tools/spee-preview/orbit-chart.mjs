@@ -3,7 +3,7 @@ import {orbitModel,updateOrbits,chartPanels,fitSystem,fitBody,detailCamera,
 import {drawOrbitChart,hitChart} from './orbit-ink.mjs';
 
 const isBody=(model,id)=>!!id&&model?.byId.has(id)&&id!==model.star.id;
-export function createOrbitChart(canvas,{onSelect=()=>{},fr=true}={}){
+export function createOrbitChart(canvas,{onSelect=()=>{},onPort=()=>{},fr=true}={}){
  const window=canvas.ownerDocument.defaultView,g=canvas.getContext('2d',{alpha:false});
  if(!g)throw Error('Missing orbit chart context');
  const base=fr?'Carte orbitale. Flèches ou crochets pour viser, Entrée pour choisir, F pour centrer, D pour le détail, plus et moins pour le zoom, Origine pour le système.':
@@ -81,6 +81,7 @@ export function createOrbitChart(canvas,{onSelect=()=>{},fr=true}={}){
     state[k]=value;dirty=true;
    }
   }
+  if(state.port!==data.port){state.port=data.port;dirty=true;}
   state.quality=quality;
   if(!state.panels||!observer||ratio!==Math.max(1,Math.min(window.devicePixelRatio||1,[1,1.5,2][quality],2048/width)))resize();
   if(changed)setup();
@@ -191,6 +192,7 @@ export function createOrbitChart(canvas,{onSelect=()=>{},fr=true}={}){
   gesture=null;canvas.style.cursor='grab';
   if(cancel||!a||a.moved||Math.hypot(a.x-p.x,a.y-p.y)>=(a.touch?8:4))return;
   const hit=a.hit;
+  if(hit?.action==='port'){onPort();return;}
   if(hit?.action==='home'){center(null);return;}
   if(hit?.action==='detail'){expand();return;}
   const now=performance.now();

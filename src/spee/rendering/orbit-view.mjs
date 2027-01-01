@@ -20,7 +20,7 @@ export const kit=T=>{
  const ball=(r,n=20)=>new T.SphereGeometry(r,n,Math.round(n*.7));return {T,M,add,slab,cyl,many,ball};
 };
 // VESTA-6: two long keels held apart by frames, the living drum between them, tanks astern, the hangar open under the bow.
-export function buildVesta(T){
+export function buildVesta(T,{operationalBay=false}={}){
  const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('vesta-hull'),eng=[];
  for(const s of [-1,1]){add(g,slab(7,10,150),M.hull,s*13,2,4);add(g,slab(3,3,164),M.deep,s*17.6,2,2);add(g,slab(5,4,46),M.olive,s*13,9,38);add(g,slab(9,7,22),M.pale,s*13,2,84);add(g,slab(6,5,10),M.deep,s*13,1.5,98);}
  for(let i=0;i<9;i++){const z=-62+i*17;add(g,slab(20,2.2,3),M.deep,0,6.4,z);add(g,slab(20,2.2,3),M.deep,0,-2.6,z);for(const s of [-1,1])add(g,slab(1.4,12,2),M.hull,s*8.4,2,z);}
@@ -30,7 +30,9 @@ export function buildVesta(T){
  // Radiators, bridge, masts, and the open bay with its lights.
  for(const s of [-1,1])for(let i=0;i<3;i++){add(g,slab(24,.7,13),M.black,s*33,7,-58+i*16,0,0,s*.22);many(g,new T.BoxGeometry(23,.2,.3),M.deep,Array.from({length:6},(_,k)=>[s*33,7.5,-63+i*16+k*2,1,1,1,0,0,s*.22]));}
  add(g,slab(18,6,16),M.hull,0,12,52);add(g,slab(12,4,9),M.pale,0,16.6,55);many(g,new T.BoxGeometry(1.1,.8,.2),M.lit,Array.from({length:8},(_,i)=>[-4.6+i*1.3,16.9,59.7]));add(g,cyl(.25,.5,22,12),M.deep,4,27,48);add(g,cyl(.2,.4,15,12),M.deep,-5,24,46);add(g,new T.SphereGeometry(3.6,28,12,0,6.283,0,1.1),M.pale,-5,31,46,-1.2);add(g,ball(.4,10),M.red,4,38.4,48);
- add(g,slab(20,9,34),M.deep,0,-9,48);add(g,slab(15,6.4,1),M.black,0,-9.3,65.4);for(const s of [-1,1]){add(g,slab(.5,6.4,.5),M.amber,s*7.9,-9.3,65.8);add(g,slab(1.6,.6,30),M.orange,s*8.6,-13.9,48);}add(g,slab(15,.5,.5),M.amber,0,-5.9,65.8);const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(0,-10,70);g.add(bay);
+ if(!operationalBay){
+  add(g,slab(20,9,34),M.deep,0,-9,48);add(g,slab(15,6.4,1),M.black,0,-9.3,65.4);for(const s of [-1,1]){add(g,slab(.5,6.4,.5),M.amber,s*7.9,-9.3,65.8);add(g,slab(1.6,.6,30),M.orange,s*8.6,-13.9,48);}add(g,slab(15,.5,.5),M.amber,0,-5.9,65.8);const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(0,-10,70);g.add(bay);
+ }
  many(g,slab(1,1,1,.1),M.deep,Array.from({length:120},()=>{const s=r()<.5?-1:1;return [s*(13+(r()-.5)*5),7+r()*.8,-60+r()*140,1+r()*3,.8+r()*1.6,1+r()*5];}));many(g,slab(1,1,1,.1),M.hull,Array.from({length:90},()=>{const s=r()<.5?-1:1;return [s*(16.7+r()*.8),(r()-.3)*9,-62+r()*142,.7+r(),1+r()*3,2+r()*6];}));many(g,new T.BoxGeometry(.25,.5,1),M.lit,Array.from({length:80},()=>{const s=r()<.5?-1:1;return [s*16.6,Math.floor(r()*4)*2-1,-30+Math.floor(r()*50)*2.2];}));
  add(g,ball(.5,10),M.red,-17.6,4.5,84);add(g,ball(.5,10),M.green,17.6,4.5,84);g.userData={eng,drum};return g;
 }
@@ -95,6 +97,14 @@ function buildHaven(T){
  for(const a of [-A-.1,A+.1]){const [,y,z]=p(a);add(g,ball(1.2,14),M.red,0,y,z);}g.userData={blink:add(g,ball(1,12),M.amber.clone(),0,-134,0)};return g;
 }
 const MAKE={haven:buildHaven,yard:buildYard,corridor:buildGate,barge:(T,c)=>buildBarge(T,c.lane),home:buildVesta,port:buildPort,wreck:T=>buildWreck(T),derelict:T=>buildWreck(T,2),relay:buildRelay,pod:buildPod,distress:buildBoat,raider:buildRaider};
+// The survey flight owns these instances and releases them when their
+// local orbital frame is unloaded. The V211 scene keeps its own vessels.
+export function buildOrbitalContact(T,contact){
+ if(contact.kind==='fleet')return buildEscort(T,contact.lane);
+ if(contact.kind==='escort')return buildRaider(T);
+ const make=MAKE[contact.skin??contact.kind];
+ return make(T,contact);
+}
 const sunDir=[-.5,.35,-.79];
 export function sky(T,scene,color,seed,{planet:at=[-2300,-1500,2500],radius=1500,gas=false,earth=null}={}){
  const g=new T.Group(),real=earth&&earthReady();g.add(buildStars(T,2600,5200));const p=real?buildEarth(T,{radius,sun:sunDir,site:earth.site??undefined,face:earth.face??at.map(v=>-v)}):buildPlanet(T,{color,seed,radius,sun:sunDir,air:gas?1.2:.9});p.position.set(...at);g.add(p);

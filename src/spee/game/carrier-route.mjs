@@ -6,9 +6,8 @@ import {vectorLy,distanceLy} from '../core/cosmic-grid.mjs';
 import {V,add,mul,sub,unit,norm,cross,dot,bound,makeOrbit,orbitAt,globalDirection,localDirection,xyz} from './orbital-mechanics.mjs';
 import {solarOrbit} from './flight-corridor.mjs';
 
-export const BERTH=Object.freeze(V(0,-12.1,49));
-export const STATION=Object.freeze(V(-127,-68,-208));
-export const BERTH_TIME=47;
+import {BERTH,liftPose,STATION} from './carrier-bay.mjs';
+export {BERTH,STATION,BERTH_TIME} from './carrier-bay.mjs';
 export const FTL_LY_PER_DAY=.7;
 const smooth=k=>k*k*(3-2*k);
 const blend=(a,b,k)=>add(a,sub(b,a),k);
@@ -25,21 +24,17 @@ export function formation(orbit,t,offset=STATION,relative=V()){
  const w=V(relative.x,relative.y-orbit.rate*offset.z,relative.z+orbit.rate*offset.y);
  return {r:add(r,globalDirection(axes,offset)),v:add(v,globalDirection(axes,w)),axes};
 }
-export function carrierRelative(orbit,t,r,v){
+export function carrierRelative(orbit,t,r,v,aim=BERTH){
  const c=localCarrier(orbit,t);
  const pos=localDirection(c.axes,sub(r,c.r)),s=localDirection(c.axes,sub(v,c.v));
  const relative=V(s.x,s.y+orbit.rate*pos.z,s.z-orbit.rate*pos.y);
- return {pos,relative,rangeM:norm(sub(pos,BERTH)),speedMps:norm(relative)};
+ return {pos,relative,rangeM:norm(sub(pos,aim)),speedMps:norm(relative)};
 }
 // Clear the lower hangar before translating fore or aft. Offset and relative
 // velocity are in the rotating carrier frame, including at the latch.
-export function dockingAt(orbit,t,elapsed,outbound){
- const a=bound(outbound?elapsed:BERTH_TIME-elapsed,0,BERTH_TIME);
- const h=bound(a/12,0,1),k=bound((a-10)/(BERTH_TIME-10),0,1);
- const delta=V(STATION.x,0,STATION.z-BERTH.z);
- const offset=add(V(0,BERTH.y+(STATION.y-BERTH.y)*smooth(h),BERTH.z),delta,smooth(k));
- const dv=add(V(0,(STATION.y-BERTH.y)*6*h*(1-h)/12),delta,6*k*(1-k)/(BERTH_TIME-10));
- return formation(orbit,t,offset,mul(dv,outbound?1:-1));
+export function dockingAt(orbit,t,elapsed,outbound,capture){
+ const {pos,relative}=liftPose(elapsed,outbound,capture);
+ return formation(orbit,t,pos,relative);
 }
 
 const peak=(a,b)=>Math.max(a.radiusM,b.radiusM);

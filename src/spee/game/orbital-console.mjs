@@ -41,7 +41,7 @@ function verify(d){
 export function createOrbitalConsole({s,spec,getSite,observe,signal,command,places,from}){
  const d=s.cockpit??=fresh(from);
  verify(d);
- const available=()=>!getSite()?.cabin?.active&&!['transfer','fold','distress'].includes(s.mode)&&(s.mode!=='landed'||getSite()?.state.role==='ship');
+ const available=()=>!s.traffic?.walk&&!getSite()?.cabin?.active&&!['transfer','fold','distress'].includes(s.mode)&&(s.mode!=='landed'||getSite()?.state.role==='ship');
  const visible=()=>d.active&&s.camera===1&&available();
  const manual=()=>handle.includes(s.mode);
  const close=()=>{d.active=false;d.face='front';};

@@ -64,9 +64,9 @@ try{
   document.body.style.cssText='margin:0;display:grid;place-items:center;min-height:100vh;background:#02130e';
   canvas.style.cssText='width:650px;aspect-ratio:2/1;outline:none';
   document.body.replaceChildren(canvas);
-  window.selections=[];
+  window.selections=[];window.portCalls=0;
   window.makeChart=fr=>{
-   window.chart=createOrbitChart(canvas,{fr,onSelect:id=>{
+   window.chart=createOrbitChart(canvas,{fr,onPort:()=>portCalls++,onSelect:id=>{
     if(current.system.body(id).kind==='star')throw Error('Star is not a destination');
     selections.push(id);current.targetId=id;chart.update(current);
    }});
@@ -140,6 +140,24 @@ try{
  await page.keyboard.press('Minus');near((await status()).zoom,drag.zoom);
  await page.keyboard.press('Shift+ArrowLeft');assert.ok((await status()).main.u<drag.main.u);
  await page.mouse.move(2,2);
+ await page.evaluate(async({base,t})=>{
+  const {makeOrbitalSites}=await import('/@fs/'+base+'game/orbital-sites.mjs');
+  const {formation}=await import('/@fs/'+base+'game/carrier-route.mjs');
+  system('sol','earth','earth');
+  const area=makeOrbitalSites(current.system,current.system.home);
+  const orbit=area.orbit,offset=formation(orbit,t,{x:0,y:0,z:0}).r;
+  current.port={orbit,offset,code:area.get('port').code};
+  chart.update(current);chart.center('earth');
+ },{base,t});
+ const viewPort=await status();assert.ok(!viewPort.controls.some(q=>q.action==='port'));
+ await page.evaluate(scale=>chart.zoom(scale/92000),viewPort.scaleMpx);
+ const service=await capture('02b-port');
+ const pickPort=service.controls.find(q=>q.action==='port'&&q.w===24);
+ assert.ok(pickPort,'Missing port marker on the Earth approach');
+ const delta=await page.evaluate(()=>current.port.offset),v=service.main;
+ near(pickPort.x+12,v.x+v.w/2+delta.z/v.scale,1e-4);near(pickPort.y+12,v.y+v.h/2-delta.x/v.scale,1e-4);
+ await page.mouse.click(...p(pickPort.x+12,pickPort.y+12));
+ assert.equal(await page.evaluate(()=>portCalls),1);assert.equal((await calls()).length,1);
  await page.evaluate(()=>{system('sol','earth','europa');chart.center('jupiter');});
  const j=await capture('03-jupiter');assert.equal(j.main.anchor,'jupiter');assert.equal(j.main.mode,'moons');
  await page.mouse.dblclick(...await pick('europa','main',false));
