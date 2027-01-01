@@ -16,19 +16,20 @@ export function createSpaceView(T,scene,camera,sim,options={}){
   fov:camera.fov,near:camera.near,far:camera.far,exposure:options.renderer?.toneMappingExposure};
  scene.fog=null;scene.background=new T.Color(0x020508);scene.environmentIntensity=.38;
  shared.planarMatrix.value??=new T.Matrix4();shared.planarOn.value=shared.wet.value=shared.caustic.value=0;
- const stage=createPlanetStage(T,scene,{createPlanetTiles,createSkyShells,skyLighting,terrainLighting,worker:options.worker??true});
+ const stage=createPlanetStage(T,scene,{createPlanetTiles,createSkyShells,skyLighting,terrainLighting,getSite:()=>sim.site,worker:options.worker??true});
  const solar=createSolarSky(T,scene),stars=createStellarVault(T,scene,sim.atlas),deck=createFlightDeck(T,sim,options);
  const surface=createPlanetSiteView(T,scene,options);
  let last=null,closed=false,fg=null,clock=0,pressure=0,volume=true;
  function update(dt=0,{quality=1,calm=false,lookYaw=0,lookPitch=0,zoom=1,fov=74,time,atmosphere=true}={}){
   if(closed)return;
   clock=time??clock+dt;
-  const f=sim.observer();
+  const f=sim.observer({pilotEye:deck.eye});
   f.camera=camera;f.quality=Math.max(0,quality-(pressure>=3?1:0));f.calm=calm;f.atmosphere=atmosphere;
   f.viewportHeight=options.renderer?.domElement?.height;
   f.environment=scene.environment;
   shared.time.value=clock;
-  if(f.airborne){
+  const parked=f.role==='ship'&&!f.airborne&&sim.s.camera===1&&!sim.site?.cabin?.active;
+  if(f.airborne||parked){
    deck.prepare(f,{clock,dt,lookYaw,lookPitch,zoom,fov});
    fg=deck;
    camera.fov=f.viewFov;
@@ -37,7 +38,7 @@ export function createSpaceView(T,scene,camera,sim,options={}){
    else camera.position.set(f.eyeOffset.x,f.altitudeM+f.eyeOffset.y,f.eyeOffset.z);
   }else{
    fg=null;
-   const look=f.role==='ship'||f.role==='apc'&&!f.station;
+   const look=!f.station&&(f.role==='ship'||f.role==='apc');
    f.viewYaw=wrap(f.yaw+(look?lookYaw:0));
    f.viewPitch=bound(f.pitch+(look?lookPitch:0),-1.55,1.55);
    camera.position.set(0,f.altitudeM,0);
@@ -47,6 +48,7 @@ export function createSpaceView(T,scene,camera,sim,options={}){
   camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   solar.update(f);stage.update(f);stars.update(f);
   surface.update(f,sim.site);
+  if(surface.main)surface.main.root.visible=!parked;
   if(fg)deck.light(f,stage.lamp);
   if(options.renderer)options.renderer.toneMappingExposure=options.exposure??1.19;
   last=f;return last;

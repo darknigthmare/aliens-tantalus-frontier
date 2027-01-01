@@ -105,3 +105,7 @@ body:has(#ui.on) #space-ui,#space-ui [hidden],#space-ui[hidden]{display:none!imp
  .title-cast .menu{gap:5px!important}
  .title-cast .menu button{min-height:37px!important}
 }
+
+#orbital-pilot{position:fixed;inset:0;pointer-events:none}
+#orbital-pilot .fc-alert{color:#ff9978}
+body.using-orbital-pilot #space-ui,body.using-orbital-pilot #touch,body:has(#ui.on) #orbital-pilot{display:none!important}

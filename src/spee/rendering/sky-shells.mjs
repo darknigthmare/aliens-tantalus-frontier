@@ -2,6 +2,7 @@ import {airState,atmosphereProfile,orbitLight,surfaceExposure,terrainLighting} f
 import {weatherPhase,weatherSeconds} from '../game/planet-weather.mjs';
 import {createPlanetPrecipitation} from './planet-precipitation.mjs';
 import {makeSkyNoise} from './sky-noise.mjs';
+import {shareCloudField} from './cloud-domain.mjs';
 import {RING_PROFILES} from '../game/planet-rings.mjs';
 import {skyVertex,skyFragment} from './sky-scattering.mjs';
 
@@ -27,6 +28,7 @@ export function createSkyShells(T,scene,options={}){
   uExposure:slot(1),uDiscFlux:slot(1),uCover:slot(Array.from({length:4},()=>new T.Vector4())),uCoverCount:slot(0),
   uHeat:slot(0),uTier:slot(0),uClock:slot(0),uCalm:slot(0),uPixel:slot(.002)
  };
+ const cloudDomain=shareCloudField(u);
  const geometry=new T.BufferGeometry();
  geometry.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
  const materials=[];
@@ -49,6 +51,7 @@ export function createSkyShells(T,scene,options={}){
   const p=atmosphereProfile(body);
   state=f.air?.conditions&&!f.weather?f.air:airState(f);
   shell.visible=!!(p&&!p.trace&&!f.skipPrimary&&f.atmosphere!==false&&options.atmosphere!==false&&camera&&f.altitudeM<body.radiusM*600);
+  cloudDomain.cloudEnabled.value=shell.visible&&f.weather?.enabled!==false;
   if(!shell.visible){precipitation.hide();return state;}
   if(!u.uCells.value)u.uCells.value=makeSkyNoise(T,48);
   const a=f.altitudeM*.001,b=p.bounds,flight=f.verticalMps??0;
@@ -108,9 +111,10 @@ export function createSkyShells(T,scene,options={}){
  function dispose(){
   if(disposed)return;
   disposed=true;precipitation.dispose();shell.visible=false;shell.removeFromParent();
+  cloudDomain.cloudEnabled.value=false;
   u.uCells.value?.dispose();u.uCells.value=null;
   for(const m of materials)m?.dispose();
   geometry.dispose();
  }
- return {root:shell,update,stats,dispose};
+ return {root:shell,cloudDomain,update,stats,dispose};
 }

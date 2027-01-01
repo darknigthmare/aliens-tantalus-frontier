@@ -2,6 +2,7 @@
 // the landing tangent frame. Only changed deposit IDs are saved.
 import {rng,clearLine} from './site.mjs';
 import {planar,at} from './patrol-chart.mjs';
+import {localBiome,mineralAt} from './planet-biomes.mjs';
 import {SURFACE_VERSION} from './planet-terrain.mjs';
 
 export const SCATTER_CELL=24;
@@ -28,7 +29,7 @@ export function lineOfSight(chart,p,q,eye=1.46){
  }
  return true;
 }
-export function createPlanetScatter(land,siteId){
+export function createPlanetScatter(land,siteId,geology=null){
  const {profile,body,deck}=land,ice=profile.ice,dry=profile.dry,earth=body.id==='earth';
  const source=SURFACE_VERSION+'|'+body.seed+'|'+siteId;
  const palette=ice?['frost','silicate','basalt']:body.id==='mars'?['oxide','basalt','silicate']:
@@ -36,15 +37,23 @@ export function createPlanetScatter(land,siteId){
  const cells=new Map(),resources=new Map(),queue=[];
  let objects=[],boxes=[],centre='',revision=0,loads=0,retired=0;
  const start=at(deck,-6.35,0,8.9);
- function cell(i,j){
+ function cell(i,j,publish=true){
   const key=i+','+j,r=rng(source+'|'+key),items=[];
+  const eco=geology?.live?rng(source+'|ecology|'+key):null;
+  const region=eco?land.sample((i+.5)*SCATTER_CELL,(j+.5)*SCATTER_CELL):null;
+  const biota=region?localBiome(body,region.lat,region.lon):null;
   function append(x,z,index,lode=false){
    const radius=lode?.47:.06+Math.pow(r(),3.4)*1.12;
    const height=radius*(.54+r()*.97),orientation=r()*Math.PI*2;
-   const mineral=palette[lode?0:Math.floor(r()*palette.length)];
-   const vegetation=!dry&&!ice&&(earth||body.breathable)&&!lode&&r()<.32;
+   let mineral=palette[lode?0:Math.floor(r()*palette.length)];
+   let vegetation=!dry&&!ice&&(earth||body.breathable)&&!lode&&r()<.32;
    const variant=Math.floor(r()*3);
-   const ore=lode||(!vegetation&&radius>.38&&r()>.34);
+   let ore=lode||(!vegetation&&radius>.38&&r()>.34);
+   if(biota){
+    mineral=lode?biota.dominant:mineralAt(biota.proportions,eco());
+    vegetation=!lode&&eco()<biota.growth*.64;
+    ore=ore&&!vegetation;
+   }
    const at=land.sample(x,z);
    if(at.sea)return;
    if(!lode){
@@ -56,11 +65,24 @@ export function createPlanetScatter(land,siteId){
    const q={id:key+'/'+index,x,y:at.y,z,radius,orientation,variant,
     height:vegetation?height*2.7:height,kind:vegetation?'shrub':'rock',mineral,ore};
    items.push(q);
-   if(ore)resources.set(q.id,q);
+   if(ore&&publish)resources.set(q.id,q);
   }
   if(Math.floor(start.x/SCATTER_CELL)===i&&Math.floor(start.z/SCATTER_CELL)===j)append(start.x,start.z,'s',true);
   for(let k=0;k<15;k++)append((i+r())*SCATTER_CELL,(j+r())*SCATTER_CELL,k);
-  cells.set(key,{i,j,items});loads++;revision++;
+  if(publish){cells.set(key,{i,j,items});loads++;revision++;}
+  return items;
+ }
+ function resolve(id){
+  const q=resources.get(id);if(q)return q;
+  const key=/^(-?\d{1,4}),(-?\d{1,4})\/(?:s|\d{1,2})$/.exec(id);
+  if(!key)return null;
+  return cell(Number(key[1]),Number(key[2]),false).find(a=>a.ore&&a.id===id)??null;
+ }
+ function rebuild(i,j){
+  if(i===undefined)[i,j]=centre.split(',').map(Number);
+  boxes=Array.from(cells.values()).filter(c=>Math.max(Math.abs(c.i-i),Math.abs(c.j-j))<=ACTIVE)
+   .flatMap(c=>c.items.filter(a=>a.radius>.30&&a.kind==='rock'&&!geology?.removed(a.id)).map(obstacleBox));
+  revision++;
  }
  function update(p){
   const i=Math.floor(p.x/SCATTER_CELL),j=Math.floor(p.z/SCATTER_CELL),key=i+','+j;
@@ -76,9 +98,7 @@ export function createPlanetScatter(land,siteId){
     if(ring<=ACTIVE)cell(x,z);else queue.push({x,z,ring});
    }
    queue.sort((a,b)=>a.ring-b.ring||a.z-b.z||a.x-b.x);
-   boxes=Array.from(cells.values()).filter(c=>Math.max(Math.abs(c.i-i),Math.abs(c.j-j))<=ACTIVE)
-    .flatMap(c=>c.items.filter(a=>a.radius>.30&&a.kind==='rock').map(obstacleBox));
-   revision++;
+   rebuild(i,j);
   }else if(!queue.length)return;
   for(let k=0;k<2&&queue.length;k++){const a=queue.shift();cell(a.x,a.z);}
   objects=Array.from(cells.values()).flatMap(c=>c.items);
@@ -94,5 +114,5 @@ export function createPlanetScatter(land,siteId){
  }
  const stats=()=>({cells:cells.size,loads,retired,pending:queue.length,revision,objects:objects.length});
  function dispose(){cells.clear();resources.clear();objects=[];boxes=[];queue.length=0;}
- return {update,visibleDeposits,resources,stats,dispose,get objects(){return objects;},get boxes(){return boxes;},get revision(){return revision;}};
+ return {update,visibleDeposits,resources,stats,dispose,resolve,rebuild,get objects(){return objects;},get boxes(){return boxes;},get revision(){return revision;}};
 }

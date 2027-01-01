@@ -30,7 +30,7 @@ const role=m=>m.synthetic?'synthetic':m.medic?'medic':
 export function allocateSeats(s,spec,u,people,occupied=new Set()){
  const selected=new Set(people),used=new Set(occupied),indices=new Map();
  function reserve(a){if(a?.unit===u)used.add(a.index);}
- reserve(s.seat);reserve(s.team?.work?.seat);
+ reserve(s.seat);reserve(s.transfer?.to);reserve(s.team?.work?.seat);
  for(const a of s.team?.reserved??[])reserve(a);
  for(const a of guestPlaces(s))reserve(a);
  for(const a of s.crew){

@@ -1,6 +1,7 @@
 // Procedural optical depth in a local tangent frame. The camera, clip planes and simulation use metres.
 // Intersections and gradients use kilometres internally. All atmosphere and noise terms are generated here.
 import {moonGLSL,ringGLSL} from './celestial-shadows.mjs';
+import {cloudFieldGLSL} from './cloud-domain.mjs';
 export const skyVertex=`
 varying vec3 vLook;
 varying vec2 vScreen;
@@ -37,9 +38,6 @@ float peak(float v){return exp(-v*v);}
 float largest(vec3 v){return max(v.x,max(v.y,v.z));}
 float smallest(vec3 v){return min(v.x,min(v.y,v.z));}
 vec2 noise3d(vec3 p){return textureLod(uCells,p,0.).rg;}
-vec2 filtered(vec3 p,float footprint){
- return textureLod(uCells,p,max(0.,log2(max(.001,footprint)*48.))).rg;
-}
 
 vec3 ray,sun;
 float origin,b,stopAt,grazing;
@@ -109,52 +107,7 @@ vec3 scatter(vec2 path,out vec3 transmit){
  return light*uFlux;
 }
 
-vec3 transported(vec3 n){
- return vec3(uSpin.y*n.x-uSpin.x*n.z,n.y,uSpin.x*n.x+uSpin.y*n.z);
-}
-float climate(vec3 n){
- if(uWeather.w<.5)return uWeather.x;
- vec3 m=transported(n);
- float x=m.x,y=m.y,z=m.z,w=uWeather.y;
- float curl=sin(9.*x+12.*y-5.*z+w);
- float air=.145*sin(13.*x-6.*y+8.*z+4.*w)+.096*cos(17.*y-3.*z+2.*w)
-  +.124*sin(31.*x+47.*y-38.*z+curl*2.35+3.*w);
- // Only the nearby column ever sees the observer's terrain correction.
- float km=length(n-uBody[1])*uRadius;
- float local=uLocal.z*(1.-smoothstep(8.,84.,km));
- return mix(sat(uWeather.x+air),uLocal.x,local);
-}
-// The cloud bank, rolls and wisps use different orientations and a shared
-// distortion field. Never repeat an unwarped short-period tile across the disc.
-vec3 cyclone(vec3 p){
- return mat3(.36,.48,-.8,-.8,.60,0.,.48,.64,.60)*p;
-}
-float formation(vec3 p,float detail,float footprint){
- vec3 n=normalize(p);
- float spread=clamp(uBand.x*.119,.18,12.);
- vec3 km=transported(p)/spread;
- float pixel=footprint/spread;
- vec3 q=cyclone(km);
- vec2 arc=filtered(q*.00031+uShift,pixel*.00031);
- vec3 drift=vec3(arc.x-.5,arc.y-.5,.49-arc.x);
- vec2 front=filtered(km*.00079+drift*.48+uShift,pixel*.00115);
- vec3 flow=drift*.97+vec3(front.y-.5,.5-front.x,front.x-.5)*.51;
- vec2 rolls=filtered(cyclone(q)*.00329+flow+uShift,pixel*.0042);
- vec3 comb=flow*1.63+vec3(.48-rolls.x,.50-rolls.y,rolls.y-.5)*.26;
- vec2 region=filtered(q*.0117+comb+uDrift,pixel*.014);
- float shape=.15*arc.r+.275*front.x+.07*front.y+.236*rolls.x+.094*rolls.y+.137*region.x+.038*region.y;
- if(uProfile.z>.5){
-  float jet=n.y*82.+(front.x-.5)*3.1+(rolls.x-.5)*.8;
-  shape+=.14*sin(jet)+.062*cos(jet*2.7+.5);
- }
- if(uTier>0&&detail>.012){
-  vec2 cells=filtered(km*.039+comb*2.+uDrift,pixel*.043);
-  shape+=detail*(.21*(cells.r-.52)+.19*(cells.g-.50));
-  if(uTier==2&&pixel<.45)shape+=detail*.13*(filtered(km*.256+uDrift*8.+uShift,pixel*.256).g-.5);
- }
- float cover=climate(n)-.57;
- return shape+.079*(region.x+rolls.y-1.)+cover*(cover>0.?.308:.37)-.525;
-}
+${cloudFieldGLSL}
 float columnCloud(float s,float detail){
  float h=(altitude(s)-uDeck.x)/(uDeck.y-uDeck.x);
  float profile=smoothstep(0.,.16,h)*(1.-smoothstep(.48,1.,h));
@@ -399,7 +352,13 @@ void main(){
   veil=1.-smoothstep(.014,terrain?.096:.168,range);
   if(!terrain)veil=max(veil,.79*(1.-exp(-uMist.w*.67/max(.23,ray.y))));
   veil*=localAir*smoothstep(.0001,.004,uMist.w);
-  if(terrain)veil*=smoothstep(.15,1.88,stopAt*uMist.w);
+  if(terrain){
+   // A polygon chord can end just short of the nominal tangent. Its final
+   // subpixel still sees the horizon, not the unlit stellar background.
+   float edge=abs(ray.y+solarLift(max(0.,uHeight-uFloor)));
+   float lastPixel=1.-smoothstep(.32,1.1,edge/max(.00001,uPixel));
+   veil*=max(lastPixel,smoothstep(.15,1.88,stopAt*uMist.w));
+  }
   if(veil>.001)nearAt=min(nearAt,max(1.04,.87/max(.001,uMist.w)));
  }
  if(largest(light)<.000003&&alpha<.0004&&veil<.0001)discard;

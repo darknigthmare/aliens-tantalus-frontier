@@ -28,7 +28,24 @@ function fieldMeshes(K,root,site){
  }
  const rock=metal(0xffffff,site.land.profile.ice?.4:.9,.07);
  const rockGroups=[0,1,2].map(j=>batch(stone(j),rock,'stone-'+j));
- const shrubs=batch(new T.ConeGeometry(1,1,6),metal(0xffffff,.94,.02),'shrubs',3*POOL);
+ // A single instanced rosette gives foreground pasture a bent silhouette
+ // without adding a scene node or alpha texture for each blade.
+ function fronds(){
+  const q=new T.BufferGeometry(),p=[],index=[],color=[];
+  for(let i=0;i<9;i++){
+   const k=i*4,a=i*2.39,c=Math.cos(a),s=Math.sin(a),w=.117+i%3*.076,r=.42+.45*Math.sin(i*.68)**2;
+   const h=i%3===0?.73:.45+.24*Math.cos(i*.91);
+   p.push(0,-.48,0,r*.31*c-w*s,-.073,r*.31*s+w*c,r*.32*c+w*s,-.065,r*.32*s-w*c,r*c,h,r*s);
+   color.push(.15,.16,.12,.8,.89,.73,.6,.77,.53,1,1,.84);
+   index.push(k,k+1,k+2,k+1,k+3,k+2);
+  }
+  q.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  q.setAttribute('color',new T.Float32BufferAttribute(color,3));q.setIndex(index);q.computeVertexNormals();
+  return q;
+ }
+ const living=site.geology?.plan.live;
+ const shoots=living?keep(new T.MeshStandardMaterial({roughness:.89,metalness:.01,vertexColors:true,side:T.DoubleSide})):metal(0xffffff,.94,.02);
+ const shrubs=batch(living?fronds():new T.ConeGeometry(1,1,6),shoots,'shrubs',3*POOL);
  const veins=batch(stone(2),metal(0xffffff,.36,.25),'ore');
  const shade=keep(new T.MeshBasicMaterial({color:0x100e0b,transparent:true,opacity:.64,vertexColors:true,
   depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
@@ -44,12 +61,15 @@ function fieldMeshes(K,root,site){
   revision=scatter.revision;surveyStamp=survey.revision;
   for(const g of all)g.count=0;
   for(const a of scatter.objects){
+   if(site.geology?.removed(a.id))continue;
    const {x,y,z,orientation:r,radius:w,variant:j,height:h}=a;
    if(w>.18)fill(contact,x,y+.019,z,w*1.52,1,w*1.43,r,0xffffff);
    if(a.kind==='shrub'){
     for(let i=0;i<3;i++){
      const rad=r+i*2.15,k=i===0?h:h*.75;
-     fill(shrubs,x+.3*w*Math.sin(rad),y+k*.35,z+.3*w*Math.cos(rad),w*.66,k*1.3,w*.66,rad,[0x485034,0x353c24,0x768044][i]);
+     const scale=living?1.32:.66;
+     const palette=living?[0x879a4b,0x586637,0xb6ac63]:[0x485034,0x353c24,0x768044];
+     fill(shrubs,x+.3*w*Math.sin(rad),y+k*.35,z+.3*w*Math.cos(rad),w*scale,k*(living?.86:1.3),w*scale,rad,palette[i]);
     }
    }else{
     const c=rockColors[a.mineral],used=survey.used.has(a.id);

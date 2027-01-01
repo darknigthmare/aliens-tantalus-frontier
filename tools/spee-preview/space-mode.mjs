@@ -8,8 +8,9 @@ import {prepareEarthMaps} from '../../src/spee/rendering/solar-maps.mjs';
 import {shotAudio} from './field-readings.mjs';
 import {createSpaceHUD} from './space-hud.mjs';
 import {createSpacePanel} from './space-panel.mjs';
+import {createOrbitalPanel} from './orbital-console.mjs';
 import {createSpaceControls} from './space-controls.mjs';
-import {asName,clockUTC,why,word,postTitle} from './navigation-labels.mjs';
+import {asName,clockUTC,why,word,postTitle,geoTitle} from './navigation-labels.mjs';
 import './space.css';
 import './navigation.css';
 
@@ -18,7 +19,7 @@ export function createSpaceMode(deps){
  const {T,scene,camera,renderer,opt,G,h,btn,ui,sheet,hide,title,cut,clearView,earthMaps,flight,store,show,
   optionsScreen,keyName,touchDevice,look,audio,persist,pressed,touch,clearKeys}=deps;
  const canvas=renderer.domElement,dir=new T.Vector3(),l=(a,b)=>opt.lang==='en'?b:a;
- let sim=null,hud=null,panel=null,view=null,controls=null,relief=null,sound=null,duty=null;
+ let sim=null,hud=null,panel=null,cockpit=null,view=null,controls=null,relief=null,sound=null,duty=null;
  let autosave=0,saved=true,pending=false,guard=false;
  const fr=()=>opt.lang!=='en';
  const alert=(text,bad=true)=>hud?.notify(text,G.time,bad);
@@ -49,7 +50,8 @@ export function createSpaceMode(deps){
   if(!r.ok){
    if(!quiet){audio.play('refuse');alert(why(r.reason,fr()));}
   }else if(!quiet){
-   if(['service','gear','lights','warp','camera','note','supply'].includes(id))audio.play('panel');
+   if(['service','gear','lights','warp','camera','note','supply','flightDeck'].includes(id))audio.play('panel');
+   if(id==='flightDeck'&&typeof arg==='string'&&['open','close','toggle'].includes(arg))reset();
    if(id==='service')alert(l('Intervention terminée','Service complete'),false);
   }
   if(id==='target'||r.ok){
@@ -60,7 +62,7 @@ export function createSpaceMode(deps){
  }
  function menu(id='flight',focus){
   if(!panel||G.fadeBusy)return;
-  clearKeys();sound?.dispose();audio.weapons.reset();
+  sim.flightDeck.close();clearKeys();sound?.dispose();audio.weapons.reset();
   panel.open(id,focus);
  }
  const reset=()=>controls?.reset();
@@ -70,7 +72,7 @@ export function createSpaceMode(deps){
   controls.sync();
   const f=view.update(dt,{...controls.camera(),quality:opt.quality,calm:opt.calm||!opt.shake,atmosphere:opt.atmosphere!==false,
    fov:opt.fov,time:G.time});
-  hud.update(f,G.time,aimed,force);
+  if(!cockpit.update(f))hud.update(f,G.time,aimed,force);
   if(!G.panel)sound.update(f,sim);
  }
  function resume(){reset();display(.001,true);}
@@ -89,7 +91,7 @@ export function createSpaceMode(deps){
   const result=duty.recover();
   if(!result.ok){alert(why(result.reason,fr()));menu();return;}
   guard=true;persist();
-  cut(()=>flight.enter(result.patrol));
+  cut(()=>flight.enter(result.patrol),undefined,'patrol');
  }
  function step(dt,i){
   if(!sim||G.panel||guard||G.fadeBusy)return;
@@ -104,7 +106,9 @@ export function createSpaceMode(deps){
    if(e.key==='orbit')panel.reset();
    if(['collision','hardLanding','crash','retrieved','supplied'].includes(e.key))alert(word(e.key,fr()),!['retrieved','supplied'].includes(e.key));
    if(e.key==='landmark'&&e.action==='recorded')alert(asName(e,fr())+'  ✓',false);
+   if(e.key==='testPass'||e.key==='testFail')alert(word(e.key,fr()),e.key==='testFail');
    if(e.key==='terrainLimit')alert(why('perimeter',fr()));
+   if(e.key==='geology'){alert(geoTitle(e,fr()),false);autosave=5;}
    if(e.key==='postMission'){
     alert(postTitle(e,fr()),e.action==='failed'||e.action==='withdrawn');
     autosave=5;
@@ -120,7 +124,7 @@ export function createSpaceMode(deps){
   autosave+=dt;if(autosave>=4||prior!==sim.s.mode||pending){pending=false;save();}
  }
  function dispose(){
-  panel?.dispose();panel=null;
+  panel?.dispose();panel=null;cockpit?.dispose();cockpit=null;
   if(controls)canvas.removeEventListener('wheel',controls.wheel);
   if(sim){audio.weapons.reset();audio.ambience(null);}
   sound?.dispose();sound=null;hud?.dispose();hud=null;
@@ -148,6 +152,7 @@ export function createSpaceMode(deps){
   document.body.classList.add('in-space');
   controls=createSpaceControls({G,sim,look,opt,menu,send:submit,recenter:reset,changeCamera:switchView,aimed,toggleHud:()=>hud.toggle()});
   canvas.addEventListener('wheel',controls.wheel,{passive:false});
+  cockpit=createOrbitalPanel({view,sim,h,btn,ui,opt,send:submit,keyName,touchDevice});
   hud=createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle:controls.handle,touchDevice,touchKey:held});
   panel=createSpacePanel({h,btn,sim,ui,opt,keyName,view,duty,storage:!duty||!!G.slot,show,hide,save,relief,
    send:submit,leave:quit,recover,options:optionsScreen,recenter:reset,resume,refresh:()=>display(.001,true)});
@@ -176,7 +181,7 @@ export function createSpaceMode(deps){
       'This flight configuration cannot be resumed. The previous save was preserved.')),
      [btn(l('Menu principal','Main menu'),leave,{cls:'main'})],500,leave);
    }
-  });
+  },undefined,'flight');
  }
  function begin(){
   if(G.fadeBusy||!G.patrol)return;
@@ -200,9 +205,13 @@ export function createSpaceMode(deps){
     btn(l('Nouveau vol','New flight'),fresh,{'data-fresh-flight':''})].filter(Boolean),550,title);
  }
  function mapInput(i,c){
+  if((c.hit('Tab')||c.H(8))&&sim?.flightDeck.active){menu();return;}
+  if(cockpit?.input(i,c)){
+   delete i.yaw;delete i.pitch;look.yaw=look.pitch=0;return;
+  }
   if(c.hit('KeyN')&&duty&&sim?.canReturn){recover();return;}
   controls?.mapInput(i,c);
  }
  return {practice,start,begin,restore:()=>start(G.career.duty.navigation,null,true),save,menu,mapInput,submit,step,display,
-  dispose,aimed,get panel(){return panel;},get relief(){return relief;},get hud(){return hud;},get controls(){return controls;}};
+  dispose,aimed,get panel(){return panel;},get relief(){return relief;},get hud(){return hud;},get cockpit(){return cockpit;},get controls(){return controls;}};
 }

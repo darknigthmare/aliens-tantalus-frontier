@@ -5,10 +5,10 @@ import {clamp} from '../game/patrol-chart.mjs';
 const DEG=180/Math.PI;
 const short={
  flight:'NAV',helm:'MODE',height:'ALT',gear:'GEAR',lights:'LTS',destination:'DEST',go:'AUTO',home:'HOME',scan:'SCAN',
- check:'BITE',launch:'LIFT',power:'PWR',more:'AUX',manualStart:'MAN',bus:'BUS',port:'PORT',starboard:'STBD',
+ check:'BIT',launch:'LIFT',power:'PWR',more:'AUX',manualStart:'MAN',bus:'BUS',port:'PORT',starboard:'STBD',
  instruments:'INST',radio:'COMM',both:'SYNC',test:'TEST',rally:'RTB',hatch:'DOOR',cargo:'BAY',secure:'LOCK',wing:'FOIL',
  suspension:'BRK',weather:'WIND',handling:'PROF',watch:'NITE',relief:'XFER',range:'RNG',display:'DISP',night:'NITE',
- targets:'DRIL',reload:'LOAD',evac:'EVAC',cover:'COV',hold:'HOLD',service:'SVC',observer:'OBS'
+ dock:'DOCK',align:'ALGN',safe:'SAFE',warp:'TIME',portCue:'VSTA',padCue:'LZ',targets:'DRIL',reload:'LOAD',evac:'EVAC',cover:'COV',hold:'HOLD',service:'SVC',observer:'OBS'
 };
 function status(key,d,v,s){
  switch(key){
@@ -36,17 +36,31 @@ export function flightLens(deck,aspect){
  return {zoom:true,yaw:Math.atan2(x,z),pitch:Math.atan2(y,Math.hypot(x,z)),
   fov:Math.min(126,Math.max(v,2*DEG*Math.atan(width/(2*depth*Math.max(.27,aspect)))))};
 }
-export function createDropshipDash(K,sim,root,panels,controls,appearance){
+export function createDropshipDash(K,sim,root,panels,controls,appearance,seats=sim.deck.cabs.main.seats){
  const {T,mesh,node,keep,metal:M,box:B}=K,{flightDeck:deck,s}=sim,{state:d}=deck;
- const cab=sim.deck.cabs.main,ray=new T.Raycaster(),switches=[],board=[],targets=[],pilots=cab.seats.slice(0,2);
+ const ray=new T.Raycaster(),switches=[],board=[],targets=[],pilots=seats.slice(0,2);
  const housing=M(0x252928,.58,.6),rim=M(0x11151a,.48,.41),spindle=M(0x6a705f,.36,.78);
  const tube=kind=>panels.find(x=>x.kind===kind);
  const station=node(root,'control-bank');
+ // Close the forward footwell just below the sculpted sill. The scene
+ // behind the cockpit may be the sky or the void between two planets.
+ const base=pilots[0],shield=node(station,'front-fascia',base.x,base.y-.805,base.z+.837);
+ B(shield,rim,.937,.655,.035,0,0,0);
+ B(shield,rim,.939,.049,.815,0,-.339,-.397);
+ for(const side of [-1,1]){
+  B(shield,housing,.032,.716,.815,side*.457,.01,-.397);
+  B(shield,rim,.026,.041,.818,side*.433,.108,-.394);
+  B(shield,housing,.285,.44,.017,side*.26,-.04,-.024);
+  for(let i=0;i<5;i++)B(shield,spindle,.164,.009,.012,side*.26,.086-i*.035,-.037);
+ }
  const backlight=keep(new T.PointLight(0xffcc98,.43,1.52,1.45));station.add(backlight);
- const belt=node(station,'rear-bank',0,pilots[1].y-.54,pilots[1].z+.21);
- belt.rotation.set(-.83,Math.PI,0,'YXZ');
- B(belt,housing,.403,.148,.024,0,0,-.013);
- for(const side of [-1,1])B(belt,spindle,.009,.138,.016,side*.195,0,0);
+ let belt;
+ if(pilots[1]){
+  belt=node(station,'rear-bank',0,pilots[1].y-.54,pilots[1].z+.21);
+  belt.rotation.set(-.83,Math.PI,0,'YXZ');
+  B(belt,housing,.403,.148,.024,0,0,-.013);
+  for(const side of [-1,1])B(belt,spindle,.009,.138,.016,side*.195,0,0);
+ }
  const pad=(frame,i,w,x,y,seat)=>{
   const k=node(frame,'switch-'+seat+'-'+i,x,y,.011);
   B(k,rim,w+.0035,.032,.011,0,0,-.008);
@@ -69,7 +83,7 @@ export function createDropshipDash(K,sim,root,panels,controls,appearance){
   }
   for(let n=0;n<4;n++){
    pad(g,j*4+n,w/4-.005,(n-1.5)*w/4,-h*.5-.02,0);
-   pad(belt,j*4+n,.084,(n-1.5)*.094,(1-j)*.041,1);
+   if(belt)pad(belt,j*4+n,.084,(n-1.5)*.094,(1-j)*.041,1);
   }
   board.push(plane);
  }
@@ -82,12 +96,24 @@ export function createDropshipDash(K,sim,root,panels,controls,appearance){
  for(const face of board){
   face.userData.flight={seat:+['tube-link','tube-scope'].includes(face.name),face:face.name.slice(5)};targets.push(face);
  }
+ const inv=new T.Matrix4(),localRay=new T.Ray(),hitPoint=new T.Vector3(),plane=new T.Plane(new T.Vector3(0,0,1),0);
  function pick(camera,x,y){
   if(!deck.active)return null;
   ray.setFromCamera({x:x*2-1,y:1-y*2},camera);
-  const hit=ray.intersectObjects(targets,false).find(q=>q.object.userData.flight.seat===+deck.atRear);
+  // Physical switch caps are planes. Test their continuous rectangle:
+  // a ray down the diagonal can miss both triangles after a large bank.
+  let nearest=Infinity,hit=null;
+  for(const o of targets){
+   const q=o.userData.flight;if(q.seat!==+deck.atRear)continue;
+   localRay.copy(ray.ray).applyMatrix4(inv.copy(o.matrixWorld).invert());
+   if(localRay.direction.z>=0||!localRay.intersectPlane(plane,hitPoint))continue;
+   const {width,height}=o.geometry.parameters;
+   if(Math.abs(hitPoint.x)>width*.5||Math.abs(hitPoint.y)>height*.5)continue;
+   const r=hitPoint.applyMatrix4(o.matrixWorld).distanceToSquared(ray.ray.origin);
+   if(r<nearest){nearest=r;hit=q;}
+  }
   if(!hit)return null;
-  const {face,key}=hit.object.userData.flight;
+  const {face,key}=hit;
   return face?{face}:{key};
  }
  let arms=null;
@@ -117,13 +143,13 @@ export function createDropshipDash(K,sim,root,panels,controls,appearance){
  }
  function update(data){
   const v=s.main,{observer:rear,modes}=data;
-  const live=deck.available&&s.camera==='cockpit';
+  const live=deck.available&&(s.camera==='cockpit'||s.camera===1);
   backlight.position.copy(pilots[+rear]);backlight.position.y-=.03;backlight.position.z+=.24;
   backlight.color.set(d.night?0xe96035:0xffe0bb);backlight.intensity=(d.night?.065:.33)*d.light;
   for(const sw of switches){
    const {i,k,seat,ctx:c,map}=sw,key=modes[i];
    k.visible=seat===+rear;if(!k.visible)continue;
-   const lit=status(key,d,v,s),marked=i===d.cursor&&deck.active,held=deck.active&&i===(d.tapped??d.cursor)&&d.arm>.12;
+   const lit=data.indicators?.[key]??status(key,d,v,s),marked=i===d.cursor&&deck.active,held=deck.active&&i===(d.tapped??d.cursor)&&d.arm>.12;
    k.position.z=.011-(held?.005:0);
    const hash=key+lit+marked+d.night+d.light+(d.powerTest>0);
    if(hash===sw.last)continue;sw.last=hash;
@@ -135,7 +161,7 @@ export function createDropshipDash(K,sim,root,panels,controls,appearance){
   for(const o of panels){
    const display=o.plane.material.color;
    display.setHex(d.night?0xffb68d:0xffffff).multiplyScalar((d.instruments?1:.007)*d.light);
-   if(o.kind==='combiner')o.plane.visible=d.instruments&&v.systems.sensors>0;
+   if(o.kind==='combiner')o.plane.visible=d.instruments&&v.systems.sensors>0&&(!data.indicators||!deck.active);
   }
   const {stick,lever,rear:turret}=controls;
   if(stick)stick.rotation.set(.24*d.stick,0,-.26*d.turn);

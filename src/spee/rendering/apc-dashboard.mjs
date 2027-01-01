@@ -6,7 +6,7 @@ import {captureHelmetFeed,HELMET_VIDEO_FRAGMENT} from './camera-view.mjs';
 import {projectMap} from './apc-command-display.mjs';
 const ink='#deecda',gold='#ffd07e',green='#88f0b4',muted='#87b1a7',red='#ff825f',dark='#04110f';
 const names={
- ignition:['Contact','Power'],park:['Frein','Park'],low:['Courte','Low'],traction:['Grip','Grip'],lights:['Phares','Lights'],
+ cabWalk:['Cabine','Cabin'],cabCommand:['Ordres','Orders'],ignition:['Contact','Power'],park:['Frein','Park'],low:['Courte','Low'],traction:['Grip','Grip'],lights:['Phares','Lights'],
  wash:['Laver','Wash'],rear:['Recul','Rear'],hatch:['Porte','Door'],display:['État','Status'],relief:['Relève','Relief'],nav:['Cap','Nav'],go:['Auto','Auto'],
  engine:['Moteur','Engine'],tyres:['Pneus','Tyres'],radio:['Systèmes','Systems'],hull:['Coque','Hull'],fuel:['Carb.','Fuel'],
  sensors:['Capteurs','Sensors'],glass:['Vitre','Glass'],kits:['Pièces','Spares'],wet:['Humide','Wet'],dry:['Sec','Dry'],mud:['Boue','Mud'],water:['Eau','Water'],
@@ -209,14 +209,16 @@ export function createApcDashboard(T,kit){
   if(!r){map.screen.material=mapMaterial;live=false;return;}
   lastReading=r;glass(r);diagnostic(tyres,r,op.lang);speedometer(gauge,r,op.lang);
   for(const k of switches){
-   const active=switchOn(k.id,r),chosen=k.id===r.selected;
+   const id=r.siteDeck&&k.id==='go'?'cabCommand':r.siteDeck&&k.id==='relief'?'cabWalk':k.id;
+   k.panel.screen.userData.control=id;
+   const active=switchOn(id,r),chosen=id===r.selected;
    const sig=[op.lang,chosen,active].join('/');
    if(k.key===sig)continue;
    k.key=sig;
    const q=start(k.panel,180,83);
    fill(q,0,0,180,83,chosen?'#f0c77e':active?'#214437':'#15211e');
    fill(q,10,8,160,8,active?green:chosen?'#735532':'#405650');
-   marker(q,90,64,driverWord(k.id,op.lang).toUpperCase(),chosen?'#141c16':active?green:ink,42,158,'center');end(k.panel);
+   marker(q,90,64,driverWord(id,op.lang).toUpperCase(),chosen?'#141c16':active?green:ink,42,158,'center');end(k.panel);
   }
   if(!r.rear||!useDriver){
    map.screen.material=mapMaterial;live=false;course(map,r,op);return;

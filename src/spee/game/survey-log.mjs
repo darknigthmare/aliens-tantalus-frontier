@@ -3,6 +3,16 @@
 import {measureSurface} from './flight-corridor.mjs';
 
 export const SURVEY_LIMITS=Object.freeze({recent:8,log:64,seen:256,sites:32,posts:4096});
+const findings=new Set(['survey','extract','build','restore']);
+const tally=()=>({surveys:0,extractions:0,structures:0});
+export function geologyTotals(ledger=tally(),visit=tally()){
+ const result=tally();
+ for(const k of Object.keys(result)){
+  for(const row of [ledger,visit])check(Number.isSafeInteger(row?.[k])&&row[k]>=0);
+  result[k]=ledger[k]+visit[k];check(Number.isSafeInteger(result[k]));
+ }
+ return result;
+}
 const TASKS=new Set(['recover','seal','evacuate','defend']);
 const PHASES=new Set(['started','success','failed','withdrawn']);
 const copy=structuredClone;
@@ -43,6 +53,13 @@ export function createSurveyLog(saved=null){
  check(book.seen.every(id)&&book.recent.every(location));
  check(book.log.every(q=>location(q)&&Number.isFinite(q.stamp)&&valid(q)&&id(q.event)&&typeof q.note==='string'&&q.note.length<=96&&(q.event!=='postMission'||postResult(q.post))));
  check(book.sites.every(q=>location(q)&&q.data?.journal&&valid(q.data.origin)&&q.data.bodyId===q.bodyId&&Number.isFinite(q.stamp)));
+ for(const q of book.log){
+  if(q.landing!==undefined)check(valid(q.landing)&&Number.isFinite(q.landing.yaw));
+  if(q.geology!==undefined){
+   const a=q.geology;
+   check(q.event==='geology'&&findings.has(a?.action)&&id(a.id)&&[a.fr,a.en].every(t=>!t||id(t)));
+  }
+ }
  const archived=new Set();
  for(const a of book.posts){
   check(Array.isArray(a)&&a.length===5&&a.slice(0,3).every(id)&&TASKS.has(a[3])&&a[4]!=='started'&&PHASES.has(a[4]));
@@ -76,19 +93,31 @@ export function createSurveyLog(saved=null){
   a.unshift(x);
   if(a.length>SURVEY_LIMITS[key])a.pop();
  }
- function operation(p,e){
+ function geology(p,e,landing){
+  const {action,id:key}=e;
+  check(findings.has(action)&&id(key));
+  const q=record(p,'geology',e,'',landing);
+  q.geology={action,id:key};
+  for(const lang of ['fr','en'])if(e[lang])q.geology[lang]=String(e[lang]).slice(0,120);
+  return q;
+ }
+ function operation(p,e,landing){
   const {id,task,action,danger,serial,elapsed=0}=e;
   const post={id,task,action,danger,serial,elapsed};
   for(const key of ['fr','en','reason'])if(e[key])post[key]=String(e[key]).slice(0,96);
   check(postResult(post));
-  const entry=record(p,'postMission',e);
+  const entry=record(p,'postMission',e,'',landing);
   entry.post=post;
   return entry;
  }
- function record(p,event,point,note=''){
+ function record(p,event,point,note='',landing=null){
   const {systemId,bodyId,stamp}=p,{lat,lon}=point;
   const entry={systemId,bodyId,stamp,event,lat,lon,note:String(note).replace(/[\x00-\x1f]/g,' ').slice(0,96).trim()};
   check(location(entry)&&valid(entry)&&id(entry.event)&&Number.isFinite(stamp));
+  if(landing){
+   check(valid(landing)&&Number.isFinite(landing.yaw));
+   entry.landing={lat:landing.lat,lon:landing.lon,yaw:landing.yaw};
+  }
   push('log',entry);
   return entry;
  }
@@ -111,5 +140,5 @@ export function createSurveyLog(saved=null){
   return book.sites.filter(q=>here(q,p)).map(({data,stamp})=>({...data.origin,stamp,id:data.siteId,
     specimens:data.survey.samples.filter(q=>q.place==='ship').length,beacons:data.survey.beacons.length}));
  }
- return {book,visit,sight,record,operation,depart,find,history,postHistory,checkpoint:()=>copy(book)};
+ return {book,visit,sight,record,operation,geology,depart,find,history,postHistory,checkpoint:()=>copy(book)};
 }

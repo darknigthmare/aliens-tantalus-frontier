@@ -30,7 +30,8 @@ Les noms de touches ci-dessous suivent les positions physiques du clavier QWERTY
 | Alt droit / X / molette | Regard libre en pilotage, recentrage et focale |
 | B / Y / F2 | Caméra, accélération temporelle et masquage de l’affichage |
 | T / C / M en vol | Fiche de l’objet du réticule, étoiles proches et surface |
-| Tab / I en vol | Commandes, paramètres de navigation, cartes, journal et aide |
+| Tab en vol | Commandes, paramètres de navigation, cartes, journal et aide |
+| I au poste pilote | Regarder ou quitter le [tableau de bord orbital](V226_POSTE_ORBITAL.md) |
 
 Sur la carte d’un système, **F** centre la sélection, **D** ouvre le détail et **Origine** reprend l’ensemble. La carte des étoiles se tourne par glissement. La molette ou le pincement change d’échelle. Une recherche accepte un nom, une adresse sur 48 bits telle que `C0DE-2A7B-104F`, ou un préfixe de galaxie tel que `M31/8000-8000-8000`. La fiche permet de visiter le système avant de fixer une destination. La visée 3D rejette les objets occultés par un disque plus proche.
 
@@ -51,7 +52,7 @@ Le journal conserve les huit dernières escales, 64 événements, 256 identifian
 |---|---|
 | Catalogues et positions | [Sol](V226_SOL_ET_CARTOGRAPHIE.md) · [Étoiles proches](V226_VOISINAGE_SOLAIRE.md) |
 | Vol | [Postes et commandes](V226_PILOTAGE.md) · [Ciel](V226_CIEL_SYSTEME.md) · [Atmosphères](V226_ATMOSPHERES.md) · [Météo](V226_METEO_PLANETAIRE.md) |
-| Cartographie | [Orbites](V226_CARTE_ORBITALE.md) · [Surface](V226_CARTE_PLANETAIRE.md) · [Tuiles](V226_TERRAIN.md) |
+| Cartographie | [Orbites](V226_CARTE_ORBITALE.md) · [Surface](V226_CARTE_PLANETAIRE.md) · [Tuiles](V226_TERRAIN.md) · [Lumière au sol](V226_SURFACE_PLANETAIRE.md) |
 | Terrain | [Débarquement](V226_DEBARQUEMENT.md) · [Équipe](V226_EQUIPE_PLANETAIRE.md) · [Sites](V226_SITES.md) |
 
 ## Reproduire les essais

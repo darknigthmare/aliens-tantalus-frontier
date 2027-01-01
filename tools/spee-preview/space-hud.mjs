@@ -30,7 +30,7 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   set(signal,text);signal.classList.toggle('alert',hot);until=t+(hot?4.3:2.55);signal.hidden=false;
  }
  function buttons(f,fr){
-  const [id,label]=defaultAction(sim,fr),role=f.role;
+  const [id,label]=defaultAction(sim,fr),role=f.role,cabin=sim.site?.cabin,inside=cabin?.active&&!sim.site.stranded();
   const config=[role,f.station,s.mode,sim.site?.cargo?.state.phase,id,label,opt.lang,opt.layout,s.camera].join('|');
   if(config===oldKeys)return;
   oldKeys=config;
@@ -41,7 +41,8 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const camera=tap('camera','KeyB',l('Vue','View'));
   const bay=tap(sim.site?.cargo?.state.phase==='deployed'?'load':'deploy','KeyK',l('Soute','Bay'));
   const surface=tap('surface','KeyM',l('Carte','Chart'));
-  input.replaceChildren(...(sim.site?
+  const walk=f.station==='cabin'?tap('cabLeave','KeyX',l('Sortir','Exit')):tap('cabWalk','KeyX',l('Cabine','Cabin'));
+  input.replaceChildren(...(inside?f.station==='transfer'?[menu]:[walk,go,menu]:sim.site?
    [role==='marine'?tap('scan','KeyM',l('Analyse','Scan')):role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
     [camera,go,...(touchDevice||s.plan?[]:[surface]),menu]));
   hands.replaceChildren();
@@ -56,11 +57,16 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   if(!sim.site){
    if(!s.plan&&s.mode!=='berth')hands.append(hold('Space','↑'),hold('ControlLeft','↓'),hold('ShiftLeft','⇈'),hold('Mouse2',l('Frein','Brake')));
    if(!f.traveling)hands.append(tap('targetObject',null,l('Viser','Target')));
+   if(sim.flightDeck?.available)hands.append(tap('flightDeck',null,'CRT'));
+  }else if(inside){
+   if(f.station==='driver')hands.append(hold('Mouse2',l('Frein','Brake')),tap('cabPrevious',null,'←'),tap('cabNext',null,'→'));
+   else if(f.station==='command')hands.append(tap('cabMember',null,l('Canal','Link')),tap('cabView',null,l('Casque','Helmet')),tap('cabPage',null,l('Écran','Page')),tap('cabOrder',null,l('Ordre','Order')));
+   else if(f.station!=='transfer')hands.append(tap(cabin.unit()==='apc'?'cabDriver':'cabPilot',null,l('Piloter','Pilot')));
   }else if(role==='marine'||f.station==='turret'){
    hands.append(hold('Mouse0',l('Tir','Fire')),hold('Mouse2',l('Viser','Aim')),tap('reload',null,'R'));
    if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'));
-  }else if(role==='apc')hands.append(hold('Mouse2',l('Frein','Brake')));
-  else hands.append(tap('return',null,l('Retour','Return')));
+  }else if(role==='apc')hands.append(hold('Mouse2',l('Frein','Brake')),...(cabin?[tap('cabCamera',null,l('Intérieur','Cab'))]:[]));
+  else hands.append(tap('return',null,l('Retour','Return')),tap('flightDeck',null,'CRT'));
  }
  function metric(i,name,value,warn=false){
   const {v,line,label}=readings[i];
@@ -80,6 +86,9 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   if(!force&&t-consoleTime<.087)return;
   consoleTime=t;signal.hidden=t>until;
   const caption=surface?siteReadout(r,fr):null;
+  // Leave the physical gauges, wheel readouts and helmet screens unobstructed.
+  const station=r?.cabin?.station;
+  matrix.hidden=power.hidden=station==='driver'||station==='command';
   const nameOf=x=>asName(x,fr);
   root.dataset.role=f.role;root.dataset.mode=s.mode;root.dataset.touch=touchDevice?'1':'0';
   const weather=a.conditions&&!['clear',undefined].includes(a.conditions.kind)?'  /  '+word(a.conditions.kind,fr):'';
@@ -114,8 +123,9 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    else gauge(2,l('Carb.','Fuel'),pct,pct<.25);
    set(specs,caption.status);set(report,caption.warning||caption.lines[0]||'');report.classList.toggle('alert',!!caption.warning);
   }
-  bar.hidden=!g;
-  if(g)ramp.style.width=(100*g.elapsed/g.durationS)+'%';
+  const crossing=r?.cabin?.progress;
+  bar.hidden=!g&&!crossing;
+  if(g||crossing)ramp.style.width=(100*(g?g.elapsed/g.durationS:crossing))+'%';
   const cue=g?word(g.type,fr)+'  ·  '+duration(g.durationS-g.elapsed,fr):
    s.mode==='distress'?word(s.distress,fr):f.moored?(duty&&sim.canReturn?l('N  /  Pont C','N  /  Deck C'):l('T  /  Viser un astre     C  /  Étoiles proches','T  /  Aim at a body     C  /  Nearby stars')):
    caption?.objective??(s.mode==='station'?l('Poussée pour prendre la main','Apply thrust to take control'):l('P  /  Mode   G  /  Train   R  /  Retour','P  /  Mode   G  /  Gear   R  /  Return'));

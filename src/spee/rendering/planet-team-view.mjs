@@ -54,7 +54,7 @@ function ladder(K,root,site){
   return a;
  });
  return ()=>{
-  g.visible=q.door>.01;
+  g.visible=q.door>.01&&site.state.transfer?.unit!=='main';
   for(let i=0;i<rows.length;i++)rows[i].visible=i<Math.ceil(q.door*rows.length);
  };
 }
@@ -108,23 +108,35 @@ export function createSurfaceTeamView(K,root,site,contact,eye){
    seed:data.seed??i,weapon:'m41a_pulse_rifle'};
   return {m,options,actor:null,label:insignia(K,group,m),shadow:contact(K,group,site,.96,1.1)};
  });
- function update(dt){
+ function update(dt,cabin=null){
   bridge();harness.update(dt);
   const observer=s.role==='ship'?at(s.main,0,4.52,10.7):s.role==='apc'?at(s.apc,0,4,-7):site.field.player;
   for(const row of rows){
    const {m,label,shadow}=row;
    const d=planar(m,observer),selected=s.team.selected===m.id;
+   const seat=cabin&&m.mount?.unit===site.cabin?.unit()&&!m.crossing?site.cabin.deck.cabs[m.mount.unit].seats[m.mount.index]:null;
+   const aboard=seat&&Math.hypot(s.player.local.x-seat.x,s.player.local.z-seat.z)>.53;
    const show=(!m.aboard||m.crossing)&&d<137&&s.team.carry!==m.id;
    label(show&&!m.crossing&&d<39&&(s.team.open||m.down||selected),observer,selected);
    shadow(m,!!show&&d<38&&!m.crossing);
-   if(!show){if(row.actor)row.actor.root.visible=false;continue;}
+   if(!show&&!aboard){if(row.actor)row.actor.root.visible=false;continue;}
    if(!row.actor){
     row.actor=buildHuman(row.options);group.add(row.actor.root);
     // A resumed casualty has already fallen before the first visible frame.
     if(m.down)row.actor.fall=1;
     row.actor.root.name='team-member-'+m.id;
    }
-   const h=row.actor;h.root.visible=true;h.root.position.set(m.x,m.y,m.z);
+   const h=row.actor;h.root.visible=true;
+   const mount=aboard?cabin:group;
+   if(h.root.parent!==mount)mount.add(h.root);
+   if(aboard){
+    h.root.position.set(seat.x,site.cabin.deck.cabs[m.mount.unit].deck,seat.z);h.root.rotation.y=seat.yaw;
+    const rifle=h.weapon;
+    if(rifle){rifle.visible=false;h.weapon=null;}
+    animateHuman(h,dt,{sit:true,speed:0,hurt:m.down});h.weapon=rifle;
+    continue;
+   }
+   h.root.position.set(m.x,m.y,m.z);
    h.root.rotation.y=m.yaw;
    if(h.weapon)h.weapon.visible=!m.down&&!m.crossing&&!m.aid;
    animateHuman(h,dt,{speed:m.moving,aim:m.firing>0?1:m.order==='cover'?.83:m.order==='sweep'?.46:.16,

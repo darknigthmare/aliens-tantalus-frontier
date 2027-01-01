@@ -15,11 +15,11 @@ const band=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 const point=p=>p&&['x','y','z'].every(k=>band(p[k],-1e5,1e5));
 const xyz=p=>({x:p.x,y:p.y,z:p.z});
 const magazine=()=>({rounds:capacity,reserve:2*capacity,reloading:0});
-const channel=m=>({id:m.id,...magazine(),exertion:0,last:null,online:null,pending:null});
-const newPost=s=>({version:1,selected:null,focus:false,mark:null,page:'bio',order:'sweep',history:[],sample:-1,
- channels:s.crew.map(channel)});
+const channel=(m,surface)=>({id:m.id,...(surface?{}:magazine()),exertion:0,last:null,online:null,pending:null});
+const newPost=(s,surface)=>({version:1,selected:null,focus:false,mark:null,page:'bio',order:'sweep',history:[],sample:-1,
+ channels:s.crew.map(m=>channel(m,surface))});
 const notes=['ack','nack','arrived','lost','restored','contact','reload','empty','serviced','cancelled'];
-function validate(s,p){
+function validate(s,p,surface){
  const bad=()=>{throw Error('Invalid APC command station');};
  const who=id=>id===null||s.crew.some(m=>m.id===id);
  if(p?.version!==1||!who(p.selected)||typeof p.focus!=='boolean'||p.focus&&p.selected===null||
@@ -27,21 +27,23 @@ function validate(s,p){
    !Array.isArray(p.channels)||p.channels.length!==s.crew.length||!Array.isArray(p.history)||p.history.length>24)bad();
  for(const h of p.history)if(!who(h?.id)||!notes.includes(h?.kind)||!band(h.t,0,s.time)||h.order!==null&&!ORDERS.includes(h.order))bad();
  for(const [i,m] of s.crew.entries()){
-  const c=p.channels[i],d=m.dest;
-  if(c?.id!==m.id||!Number.isInteger(c.rounds)||!band(c.rounds,0,capacity)||!Number.isInteger(c.reserve)||!band(c.reserve,0,capacity*2)||
-    !band(c.reloading,0,3)||!band(c.exertion,0,1)||![null,true,false].includes(c.online)||c.pending!==null&&!ORDERS.includes(c.pending)||
+  const c=p.channels[i],d=m.dest,feed=surface?m.rifle:c;
+  if(surface&&('rounds' in (c??{})||'reserve' in (c??{})||'reloading' in (c??{})))bad();
+  if(c?.id!==m.id||!Number.isInteger(feed.rounds)||!band(feed.rounds,0,capacity)||!Number.isInteger(feed.reserve)||!band(feed.reserve,0,capacity*2)||
+    !band(feed.reloading,0,3)||!band(c.exertion,0,1)||![null,true,false].includes(c.online)||c.pending!==null&&!ORDERS.includes(c.pending)||
     c.last!==null&&(!point(c.last)||!band(c.last.t,0,s.time)))bad();
-  if(d&&(!point(d)||!['main','apc'].includes(d.unit)||!s[d.unit]||d.deploy!==undefined&&d.deploy!==m.mount?.unit||
+  // Surface paths and gear have already been checked by planet-team-state.
+  if(!surface&&d&&(!point(d)||!['main','apc'].includes(d.unit)||!s[d.unit]||d.deploy!==undefined&&d.deploy!==m.mount?.unit||
     d.turns!==undefined&&(!Array.isArray(d.turns)||d.turns.length>48||!d.turns.every(point))||d.watch&&!point(d.watch)||
     d.slot&&(!band(d.slot.x,-12,12)||!band(d.slot.z,-12,12))))bad();
  }
 }
 
-export function createCommandPost({s,chart,field,deck,spec,role,emit}){
+export function createCommandPost({s,chart,field,deck,spec,role,emit,surface=false}){
  const unit=s.apc?'apc':'main',v=s[unit],q=spec(unit);
  if(q.shape!=='apc'||!q.seats.some(o=>o.role==='commander'))return null;
- const p=s.commandPost??=newPost(s);
- validate(s,p);
+ const p=s.commandPost??=newPost(s,surface);
+ validate(s,p,surface);
  const active=()=>seated(s.seat,unit)&&!s.transfer&&role()==='commander';
  const bodies=[[v,q],...(s.apc?[[s.main,spec('main')]]:[])];
  const ground=patrolGround(chart,bodies);
@@ -76,19 +78,24 @@ export function createCommandPost({s,chart,field,deck,spec,role,emit}){
   const base={i,id:m.id,name:m.name,radio,selected:p.selected===m.id};
   if(!radio.online)return {...base,last:c.last&&{...c.last}};
   const src=m.aboard?s[m.mount.unit]:m,synthetic=m.id==='alden3';
+  const feed=surface?m.rifle:c;
   const effort=c.exertion,trauma=1-m.hp/m.max;
   return {...base,...xyz(src),yaw:m.yaw,range:distance(src,v),aboard:m.mount?.unit??null,hp:m.hp,order:m.order,
    moving:m.moving,firing:m.firing>0,synthetic,
    pulse:synthetic?null:Math.round(68+3*i+effort*75+trauma*32),
    breathing:synthetic?null:Math.round(13+effort*23+trauma*9),
    dest:m.dest?xyz(m.dest):null,watch:m.dest?.watch?xyz(m.dest.watch):null,
-   weapon:rifle.id,rounds:c.rounds,reserve:c.reserve,reloading:c.reloading};
+   weapon:rifle.id,rounds:feed.rounds,reserve:feed.reserve,reloading:feed.reloading};
  }
  // Terrain and vehicles occlude sight lines. The APC receiver itself is not
  // an obstacle when one of its own sensors is the source.
  function sight(a,b,height,eye){
   if(!clearLine(chart.site,a,b,{y0:a.y+eye,y1:b.y+height}))return false;
   const n=Math.max(1,Math.ceil(planar(a,b)));
+  if(surface)for(let j=1;j<n;j++){
+   const t=j/n;
+   if(chart.ground(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t)>a.y+eye+(b.y+height-a.y-eye)*t)return false;
+  }
   for(const [body,shape] of bodies)if(a!==body&&planar(a,body)<n+shape.size[2]){
    for(let j=1;j<n;j++){
     const t=j/n,loc={x:a.x+(b.x-a.x)*t,y:a.y+eye+(b.y+height-a.y-eye)*t,z:a.z+(b.z-a.z)*t};
@@ -110,7 +117,10 @@ export function createCommandPost({s,chart,field,deck,spec,role,emit}){
    }
    if(by)out.push({id:o.id,...xyz(o),kind,by,range:distance(v,o)});
   }
-  for(const e of field?.enemies??[])if(e.range)detect(e,'plate',1.1);
+  for(const e of field?.enemies??[]){
+   if(e.range)detect(e,'plate',1.1);
+   else if(surface&&!e.gone&&!e.surrendered&&!e.hidden)detect(e,'contact',e.crouch?.65:1.1);
+  }
   if(s.drill)for(const d of s.drones)detect(d,'drone',0);
   return out.sort((a,b)=>a.range-b.range);
  }
@@ -201,7 +211,7 @@ export function createCommandPost({s,chart,field,deck,spec,role,emit}){
    const c=p.channels[i];
    const level=clamp(m.moving/5.6+(m.firing>0?.36:0)+(m.aboard?v.stress*.32:0),0,1);
    c.exertion+=(level-c.exertion)*Math.min(1,dt*(level>c.exertion?1.32:.29));
-   if(c.reloading>0&&m.hp>0&&!m.down){
+   if(!surface&&c.reloading>0&&m.hp>0&&!m.down){
     c.reloading=Math.max(0,c.reloading-dt);
     if(!c.reloading){const count=Math.min(capacity-c.rounds,c.reserve);c.rounds+=count;c.reserve-=count;}
    }

@@ -28,9 +28,9 @@ const labels={
  drift:['Réduire la dérive','Stop drift'],green:['Poser','Clear to land'],fuel:['Carburant bas','Low fuel'],gearAlert:['Sortir le train','Gear down']
 };
 const put=(o,text)=>{if(o.textContent!==text)o.textContent=text;};
-export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,t,touchDevice}){
+export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,t,touchDevice,orbital=null}){
  const {s,flightDeck:deck}=sim,d=deck.state,lang=(fr,en)=>opt.lang==='en'?en:fr;
- const label=id=>labels[id]?.[+(opt.lang==='en')]??t(id);
+ const label=id=>orbital?.label(id)??labels[id]?.[+(opt.lang==='en')]??t(id);
  const div=(cls,...kids)=>h('div',{cls},...kids),view=document.getElementById('view');
  const tab=h('b',{}),cue=h('span',{}),detail=h('small',{}),reading=h('output',{'aria-live':'polite'}),help=h('small',{});
  const bank=div('fc-bank'),top=div('fc-info',tab,cue,detail),glass=div('fc-glass'),switches=div('fc-group');
@@ -55,6 +55,7 @@ export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,
   switches.replaceChildren(less,more,...(rear?[]:[trimDn,trim,trimUp]),range,display,mirror);
  }
  function status(key,r){
+  const line=orbital?.status(key,r);if(line!=null)return line;
   const v=s.main,yn=x=>x?lang('Actif','On'):lang('Coupé','Off');
   if(['radio','instruments','bus','manualStart','night'].includes(key))return yn(d[key]);
   switch(key){
@@ -75,7 +76,7 @@ export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,
    default:return '';
   }
  }
- function update(){
+ function update(f){
   if(open!==deck.active){
    open=deck.active;panel.hidden=!open;root.classList.toggle('using-flight',open);
    if(open){
@@ -85,19 +86,20 @@ export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,
   }
   if(!open)return false;
   put(esc,lang('Sortir','Exit')+' · '+keyName('KeyI'));put(mirror,lang('Touches','Keys'));
-  const r=deck.read(),a=r.cue,modes=r.modes,v=s.main;
-  const tag=[d.page,r.observer,opt.lang].join('-');
+  const r=deck.read(f),a=r.cue,modes=r.modes,v=s.main;
+  const tag=[d.page,r.observer,opt.lang,modes[4]].join('-');
   if(tag!==current){
    setup(r.observer);current=tag;
    keys.forEach((b,i)=>{put(b,label(modes[i]));b.dataset.flightAction=modes[i];});
   }
-  const last=s.radio.at(-1),fresh=last&&s.time-last.t<3.2&&(!flightNames[last.key]||last.t>=d.since||last.key.startsWith('relay'));
+  const last=s.radio?.at(-1),fresh=last&&s.time-last.t<3.2&&(!flightNames[last.key]||last.t>=d.since||last.key.startsWith('relay'));
   const which=modes[d.cursor],statusLine=status(which,r);
   put(tab,(r.observer?'02':'01')+' / '+label(d.page));
-  put(cue,fresh&&flightNames[last.key]?t(last.key):label(a.state==='gear'?'gearAlert':a.state));
-  put(detail,Math.round(v.altitude)+' m   '+v.vy.toFixed(1)+' m/s   '+Math.round(v.fuel)+' L');
+  put(cue,orbital?orbital.cue(r):fresh&&flightNames[last.key]?t(last.key):label(a.state==='gear'?'gearAlert':a.state));
+  cue.classList.toggle('fc-alert',!!r.alert);
+  put(detail,orbital?orbital.detail(f):Math.round(v.altitude)+' m   '+v.vy.toFixed(1)+' m/s   '+Math.round(v.fuel)+' L');
   put(reading,String(d.cursor+1).padStart(2,'0')+'   '+label(which)+(statusLine?'  ·  '+statusLine:''));
-  put(help,fresh?t(last.key):touchDevice?lang('Touchez un tube ou une commande','Tap a tube or a control'):lang('Flèches · Entrée   /   V · touches','Arrows · Enter   /   V · keys'));
+  put(help,orbital?.help()|| (fresh?t(last.key):touchDevice?lang('Touchez un tube ou une commande','Tap a tube or a control'):lang('Flèches · Entrée   /   V · touches','Arrows · Enter   /   V · keys')));
   put(trim,'TRIM '+(d.trim>0?'+':'')+d.trim);
   put(display,label(d.display));put(range,'×'+r.frequency);
   mirror.setAttribute('aria-expanded',String(!bank.hidden));
@@ -112,9 +114,9 @@ export function createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,
   e.preventDefault();e.stopImmediatePropagation();if(at)send('flightDeck',at);
  }
  view?.addEventListener('pointerdown',click,true);
- function input(i,{hit,H}){
+ function input(i,{hit,H,P}){
   if(!deck.available)return false;
-  const toggle=hit('KeyI')||!deck.active&&H(12);
+  const toggle=hit('KeyI')||!deck.active&&H(12)&&(!orbital||P?.(6));
   if(!deck.active&&!toggle)return false;
   Object.assign(i,{forward:0,side:0,vertical:0,lateral:0,lookX:0,lookY:0,takeOver:false,fire:false,usePressed:false,use:false,brake:false,jump:false,aim:false});
   let arg=null;

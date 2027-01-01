@@ -44,7 +44,7 @@ export function captureHelmetFeed(T,renderer,scene,camera,target,hide=[],show=[]
   // setRenderTarget selects the target's pixel viewport/scissor. setViewport would apply the canvas pixel ratio again.
   // Keep the renderer's logical canvas viewport/scissor untouched, including when restoring another target.
   const draw=()=>{renderer.setRenderTarget(target);renderer.clear();return renderer.render(scene,camera);};
-  return withCameraLighting?withCameraLighting(camera.position,draw):draw();
+  return withCameraLighting?withCameraLighting(camera.position,draw,camera):draw();
  }finally{
   renderer.setRenderTarget(rt,face,mip);renderer.toneMapping=tone;renderer.shadowMap.autoUpdate=shadow;if(renderer.xr)renderer.xr.enabled=xr;shared.planarOn.value=planar;
   for(const [o,visible] of previous)o.visible=visible;

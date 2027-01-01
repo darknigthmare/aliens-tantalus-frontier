@@ -52,7 +52,9 @@ export function flyStep(s,body,spec,dt,input){
  const x=add(mul(forward,axis(input.forward)),side,axis(input.side));
  const control=demand(add(x,V(0,axis(input.lift),0)),1);
  const localPush=globalDirection(f.axes,control);
- const rate=(input.boost?65:24)*health;
+ const d=s.cockpit;
+ const profile=d?.profile;
+ const rate=(input.boost?65:profile==='school'?17:24)*health;
  const constraints=(!orbital||assist&&near)?(input.boost?105:45):85;
  let thrust=mul(localPush,rate);
  if(assist||s.brake){
@@ -67,9 +69,17 @@ export function flyStep(s,body,spec,dt,input){
    const v=f.velocity;
    const lift=Math.max(0,body.mu/norm(s.r)**2-f.groundSpeedMps**2/norm(s.r));
    const resistance=V(v.x,v.y,v.z);
-   const damp=s.brake?1.48:.47*(1-height)+.016;
+   const response=profile==='school'?1.42:profile==='rough'?.65:1;
+   const damp=s.brake?1.48:response*(.47*(1-height)+.016);
    const windage=mul(wind,-drag);
-   const request=add(add(mul(resistance,-damp),windage),V(0,lift-v.y*(1-height)*.46,0));
+   // In radar-altitude hold the trim wheel adjusts the selected clearance.
+   // Velocity damping, thrust limits, damage and fuel still apply.
+   const trimY=(d?.trim??0)*.24;
+   const clearance=d?.height;
+   const hold=assist&&clearance!=null;
+   const bias=hold?bound((Math.max(1,clearance+trimY*8)-f.heightM)*.66,-13,13):assist?trimY:0;
+   const pitchDamper=hold?Math.max(.5,1.52-damp):(1-height)*.46;
+   const request=add(add(mul(resistance,-damp),windage),V(0,lift+bias-v.y*pitchDamper,0));
    trim=globalDirection(f.axes,request);
   }else if(s.brake)trim=mul(sub(s.v,f.drift),-.12);
   thrust=add(thrust,demand(trim,constraints*health));

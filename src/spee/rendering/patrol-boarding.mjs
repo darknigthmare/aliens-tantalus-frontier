@@ -120,6 +120,9 @@ export function createBoardingView(K,parent,{cab,cockpit,language=()=> 'fr',rest
   return o;
  });
  const gates=[],lockLamps=[];
+ // A recessed pocket masks the seam between the sliding leaves and the
+ // stairwell. Keep the 0.88 m opening clear for the boarding eye.
+ B(m.dark,1.36,.119,.048,0,5.044,6.696);
  for(const a of [-1,1]){
   const panelX=a*1.423;
   B(m.steel,1.694,1.8,.081,panelX,d+.892,5.121);
@@ -136,7 +139,8 @@ export function createBoardingView(K,parent,{cab,cockpit,language=()=> 'fr',rest
   C(m.yellow,.033,1.64,a*.434,4.195,5.817,1.327);
   C(m.dark,.026,1.36,a*.467,4.95,5.783,HALF);
   B(m.edge,.064,1.437,.15,a*.478,4.37,6.485);
-  B(m.steel,.962,.103,.188,0,5.039,6.458);
+  B(m.dark,.469,1.425,.036,a*.677,4.37,6.69);
+  if(a<0)B(m.steel,.962,.103,.188,0,5.039,6.458);
   const gate=node(root,'cockpit-leaf-'+a,a*.23,4.34,6.649);
   box(gate,m.steel,.461,1.31,.042,0,0,0);
   box(gate,m.edge,.392,.498,.037,0,.285,-.029);

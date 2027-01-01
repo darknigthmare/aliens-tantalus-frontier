@@ -1,8 +1,9 @@
 // A patrol pauses in the carrier bay while the large-scale flight owns
 // the pilot, kit and craft. It resumes only after a return to the same bay.
+import {copyStation} from './orbital-console.mjs';
 import {createSpaceFlight} from './space-flight.mjs';
 import {EPOCH_2183} from './orbital-mechanics.mjs';
-import {createSurveyLog} from './survey-log.mjs';
+import {createSurveyLog,geologyTotals} from './survey-log.mjs';
 import {createDropshipCargo} from './dropship-cargo.mjs';
 import {manifestPosition} from './patrol-cargo.mjs';
 import {tickEquipment} from './patrol-motion.mjs';
@@ -16,12 +17,15 @@ export function flightPermit(p){
  if(s.surveying||s.launch||s.checks||s.transfer||s.walkTo||s.path||s.apcPath||p.freight.busy||p.flightDeck?.busy)return deny('busy');
  if(!p.atHome()||s.main.airborne)return deny('home');
  if(s.seat?.unit!=='main'||!p.pilot())return deny('pilot');
+ if(s.main.doorOpen||s.main.door>.04)return deny('door');
  if(s.main.lost||s.main.engine<12||s.main.systems.gear<7)return deny('damage');
  if(s.main.fuel<p.spec('main').tank*.08)return deny('fuel');
  if(s.crew.some(m=>!m.aboard)||s.evacuees.some(r=>r.mount?.unit==='apc'))return deny('crew');
  if(cargo.state.controlled||!s.detached&&(!cargo.state.canDepart||!cargo.present))return deny('secureFirst');
  if(s.detached&&(s.crew.some(m=>m.mount?.unit==='apc')||cargo.state.locked))return deny('crew');
  if(p.field.handling||p.field.player.reloading)return deny('busy');
+ const interlock=p.flightDeck?.ready(true);
+ if(interlock)return deny(interlock);
  // A handover is never allowed to clone an object left in the practice area.
  if(p.field.arsenal.dropCount||p.field.arsenal.feeds.ground.length)return deny('pickup');
  return {ok:true,hasAPC:!s.detached};
@@ -70,6 +74,7 @@ function settlement(p,flight){
  }
  Object.assign(s.main,r.main,{lights:flight.s.main.lights,on:false,lost:false,gearDown:true,gear:1,doorOpen:false,door:0,burn:0});
  tickEquipment(s.main,0);s.cargoAuto=false;
+ if(s.cockpit)Object.assign(s.cockpit,copyStation(flight.s.cockpit),{active:false,height:null});
  s.main.helm='assist';s.departed=true;s.checked=false;s.rate=1;
  patchCrew(s,r.crew,p.spec);
  delete s.surveying;
@@ -82,6 +87,7 @@ function settlement(p,flight){
  Object.assign(s.player,{health:r.health,armor:r.armor});
  const q=s.sortie??={landings:0,rescues:0,seconds:0,shots:0,hits:0,losses:0,distance:0,returned:[]};
  for(const k of ['landings','rescues','seconds','shots','hits'])q[k]+=r[k];
+ q.geology=geologyTotals(q.geology,r.geology);
  const counts=q.operations??={success:0,failed:0,withdrawn:0};
  for(const k of ['success','failed','withdrawn'])counts[k]+=r.operations[k];
  q.losses+=Number(r.lostAPC);q.distance+=r.odometer;
@@ -96,7 +102,7 @@ export function createDutyNavigation(raw,ports){
  const active=()=>!!(pending||live);
  function detail(p,extra){
   const cfg=options(),s=p.s;
-  return {...extra,systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
+  return {...extra,cockpit:copyStation(s.cockpit),systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
    localOnly:!trial,seed:cfg.seed,difficulty:cfg.difficulty,crew:crewManifest(s),
    crewSeats:s.evacuees.map(m=>m.mount).filter(Boolean)};
  }

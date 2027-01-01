@@ -9,7 +9,7 @@ import {createStellarAtlas} from '../src/spee/game/stellar-atlas.mjs';
 import {solarOrbit,makeCorridor,corridorAt,defaultAim,measureSurface,moveSurface} from '../src/spee/game/flight-corridor.mjs';
 import {arrivalOrbit,planFold,foldAt,coastAt,planCoast,formation,BERTH,STATION,carrierRelative,dockingAt,BERTH_TIME} from '../src/spee/game/carrier-route.mjs';
 import {airState} from '../src/spee/game/air-layers.mjs';
-import {createSurveyLog,operationTotals} from '../src/spee/game/survey-log.mjs';
+import {createSurveyLog,operationTotals,geologyTotals} from '../src/spee/game/survey-log.mjs';
 import {createSpaceFlight} from '../src/spee/game/space-flight.mjs';
 
 const atlas=createStellarAtlas(),sol=atlas.get('sol'),earth=sol.home,moon=sol.body('moon');
@@ -352,4 +352,23 @@ test('flight · a post cannot issue the same recovery at another landing or afte
  assert.equal(next.postHistory({...p,systemId:'sol'}).length,0);
  const cp=next.checkpoint();cp.posts[0][3]='invented';
  assert.throws(()=>createSurveyLog(cp));
+});
+
+test('flight · a journal marker retains both the actual discovery and the clearance to revisit that camp',()=>{
+ const j=createSurveyLog();
+ const p={systemId:'OR-17',bodyId:'OR-17',stamp:t0},landing={lat:.1,lon:.6,yaw:.7};
+ const q={lat:.10002,lon:.6005,id:'ridge',fr:'Affleurement',en:'Outcrop'};
+ for(const action of ['survey','extract','build','restore']){
+  j.geology(p,{...q,action},landing);
+ }
+ const tally={surveys:1,extractions:2,structures:1};
+ assert.deepEqual(geologyTotals(tally,{surveys:2,extractions:3,structures:0}),{surveys:3,extractions:5,structures:1});
+ assert.throws(()=>geologyTotals({...tally,structures:-1}));
+ assert.throws(()=>geologyTotals(tally,{...tally,extractions:1.75}));
+ assert.throws(()=>j.geology(p,{...q,action:'other'},landing));
+ const cp=clone(j.checkpoint());
+ const rows=createSurveyLog(cp).book.log;
+ assert.equal(rows.length,4);assert.deepEqual(rows[1].landing,landing);
+ assert.equal(rows[1].lat,q.lat);assert.equal(rows[1].geology.action,'build');
+ cp.log[0].landing.lat=15;assert.throws(()=>createSurveyLog(cp));
 });

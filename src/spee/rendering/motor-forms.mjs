@@ -290,6 +290,27 @@ function edition(K,q,g,M,parts){
   if(q.fit==='Rescue')for(const [x,z] of [[.11,.02],[.025,.074]])B(g,0xad2d18,w*x,.038,l*z,a*w*.23,h*.999,-l*.29);
  }
 }
+// The supplied aircraft packs both forward headlights and the rear marker
+// into the same shared emissive primitive. Split its tiny index list on this
+// instance only, so F never turns off the cabin or a second aircraft.
+function steerableLamps(K,root,parts){
+ const lamps=root.getObjectByName('hull')?.children.find(m=>m.isMesh&&m.userData.surface==='lamp');
+ if(!lamps)return;
+ const source=lamps.geometry,idx=source.index,pos=source.attributes.position;
+ const front=[],rear=[];
+ for(let i=0;i<(idx?.count??pos.count);i+=3){
+  const k=idx?idx.getX(i):i;
+  (pos.getZ(k)>0?front:rear).push(k,idx?idx.getX(i+1):i+1,idx?idx.getX(i+2):i+2);
+ }
+ if(!front.length||!rear.length)return;
+ const half=ids=>{
+  const g=K.keep(source.clone());g.setIndex(ids);return g;
+ };
+ lamps.geometry=half(rear);
+ const light=lamps.clone();
+ light.name='nose-lamps';light.geometry=half(front);light.material=K.keep(lamps.material.clone());
+ lamps.parent.add(light);parts.headlight=light;
+}
 export function buildMotor(K,q,arms=null,finish=null){
  const {T,node,box:B}=K;initFigures(T);
  const M=baseColors(K,q),[w,h,l]=q.size,parts={wheels:[],wings:[],lights:[],gear:[],jets:[],rings:[]};
@@ -308,8 +329,12 @@ export function buildMotor(K,q,arms=null,finish=null){
  }else if(q.shape==='drop'){
   for(const a of [-1,1]){
    const wing=g.getObjectByName(a>0?'wing_l':'wing_r');if(wing)parts.wings.push({o:wing,a});
-   const beacon=B(g,a===1?M.red:M.teal,.125,.095,.15,a*5.09,3.54,4.81);
-   parts.lights.push(beacon);
+   if(wing){
+    // Local contact on the outboard skin, measured in the two models.
+    const real=Math.abs(wing.position.x)>4;
+    const beacon=B(wing,a===1?M.red:M.teal,.095,.116,.242,a*(real?1.392:.937),real?-.48:-.54,real?.545:.364);
+    beacon.name=a>0?'port-light':'starboard-light';parts.lights.push(beacon);
+   }
   }
  }else if(q.shape==='apc'){
   parts.turret=g.userData.turret;
@@ -330,6 +355,7 @@ export function buildMotor(K,q,arms=null,finish=null){
   }
  }
  paintHull(T,g,q,finish,{K,M,loader:arms?.fit?.paint});
+ if(q.shape==='drop')steerableLamps(K,g,parts);
  const update=(v,dt,time=0,{cargo=false,turntable=false,wing=v.flaps}={})=>{
   if(!turntable){
    g.position.set(v.x,v.y,v.z);g.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');
@@ -347,7 +373,9 @@ export function buildMotor(K,q,arms=null,finish=null){
   for(const {o,ax,front} of parts.wheels){o.rotation.x=v.rotor;ax.rotation.y=front?v.steer:0;}
   for(const {o,a} of parts.wings)o.rotation.z=a*(wing*.3-.04);
   for(const {o,a} of parts.gear)o.rotation.z=a*(1-v.gear)*1.32;
-  for(const lamp of parts.lights)lamp.visible=v.lights&&!v.lost;
+  const light=v.lights&&!v.lost;
+  for(const lamp of parts.lights)lamp.visible=light;
+  if(parts.headlight)parts.headlight.material.emissiveIntensity=light?3.2:0;
   for(const jet of parts.jets){jet.visible=v.on;jet.scale.y=.12+v.burn*1.1;}
   for(const o of parts.rings)o.rotation[q.shape==='station'?'y':'z']=time*.11;
   if(parts.door)parts.door.position.z=l*(.071-v.door*.221);

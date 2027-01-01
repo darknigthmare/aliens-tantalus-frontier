@@ -3,7 +3,7 @@ import {surfacePanel} from './surface-panel.mjs';
 import {stellarPanel,systemPanel} from './stellar-panel.mjs';
 import {siteReadout,siteActions} from './planet-site-panel.mjs';
 import {WARP_STEPS} from '../../src/spee/game/space-flight.mjs';
-import {asName,clockUTC,duration,decimal,distance,coordinate,lightYears,word,why,postTitle,speed,cruiseSpeed,rateLabel,heading} from './navigation-labels.mjs';
+import {asName,clockUTC,duration,decimal,distance,coordinate,lightYears,word,why,postTitle,geoTitle,speed,cruiseSpeed,rateLabel,heading} from './navigation-labels.mjs';
 
 function flightPanel(m){
  const {h,fr,l,go,sim,open,key,pairs,ink,badge,row,state,duty,view}=m;
@@ -18,6 +18,7 @@ function flightPanel(m){
  const noReserve=v.fuel<spec.tank*.243;
  const transitTitle=f.traveling?sim.atlas.get(s.plan.to??s.systemId).body(s.plan.targetId):null;
  const controls=section(a?a.role:l('Manœuvres','Manoeuvres'),h('h3',{},a?a.objective:word(s.mode,fr)),
+  sim.flightDeck?.available?row(action('flightDeck',l('I · Instruments du pilote','I · Pilot instruments'),'open')):null,
   a?.warning?ink(a.warning,'warning'):null,a?ink(a.status):null,
   a&&row(...siteActions(site,fr).map(q=>action(q.id,q.label,undefined,{disabled:!q.enabled,title:why(q.reason,fr)}))),
   a?.lines?.length?h('div',{cls:'nav-cues'},a.lines.map(t=>ink(t))):null,
@@ -25,7 +26,7 @@ function flightPanel(m){
   s.plan?pairs([l('Durée restante','Time remaining'),duration(s.plan.durationS-s.plan.elapsed,fr)],
    [l('Avancement','Progress'),Math.floor(s.plan.elapsed/s.plan.durationS*100)+' %']):null,
   site&&site.state.role!=='marine'?switchLights():null,
-  site&&site.state.role==='ship'?row(
+  site&&site.state.role==='ship'&&!site.cabin?.active?row(
    v.fuel<spec.tank*.14?action('supply',l('Ravitailleur · 30 min','Fuel tender · 30 min')):null,
    action('launch',l('Décollage manuel','Manual launch'),'manual'),
    action('return',l('Remonter au Vesta','Ascend to Vesta'),undefined,{cls:'main'})
@@ -43,7 +44,7 @@ function flightPanel(m){
   !site&&!voyage&&noReserve?ink(why('fuel',fr),'warning'):null,
   !site&&!voyage&&!moored&&!s.plan&&(v.fuel<spec.tank*.15||s.mode==='distress'||v.engine<=14)?
    action('rescue',l('Demander une récupération','Request recovery'),undefined,{cls:'bad'}):null,
-  moored||site?.state.role==='ship'?action('service',s.localOnly||site?l('Réparer · ','Patch · ')+v.kits:l('Réparer et ravitailler','Repair and refuel')):null,
+  moored||site?.state.role==='ship'&&!site.cabin?.active?action('service',s.localOnly||site?l('Réparer · ','Patch · ')+v.kits:l('Réparer et ravitailler','Repair and refuel')):null,
   moored&&!sim.canReturn?action('returnHome',l('Revenir à l’orbite de départ','Return to home orbit')):null,
   sim.canReturn&&duty?key(l('Réintégrer le pont C','Return to deck C'),m.recover,'returnDeck',{cls:'main nav-fill'}):null);
  const nav=section(l('Navigation','Navigation'),h('h3',{},asName(body,fr)),
@@ -96,7 +97,7 @@ function logPanel(m){
  entry.addEventListener('keydown',e=>{if(e.key==='Enter'){commit();e.preventDefault();}});
  const locate=q=>{
   if(q.bodyId===s.bodyId&&q.systemId===s.systemId&&sim.body.landable&&!s.plan&&!sim.site){
-   state.marker=null;send('target',q,{quiet:true});open('surface');
+   state.marker=null;send('target',q.landing??q,{quiet:true});open('surface');
   }else{state.star=q.systemId;state.body=q.bodyId;open('system');}
  };
  const present=log.book.log.map(q=>{
@@ -104,13 +105,15 @@ function logPanel(m){
   let title=q.bodyId;
   if(q.systemId===s.systemId&&sim.system.has(q.bodyId))title=asName(sim.system.body(q.bodyId),fr);
   return key([h('b',{},word(q.event,fr)+' · '+title),h('small',{},clockUTC(q.stamp)),
-    h('span',{},coordinate(q,fr)+' / '+address.id),q.post?h('em',{},postTitle(q.post,fr)+' · '+duration(q.post.elapsed,fr)):q.note&&h('em',{},q.note)],()=>locate(q),'logEntry',{cls:'nav-note'});
+    h('span',{},coordinate(q,fr)+' / '+address.id),q.post?h('em',{},postTitle(q.post,fr)+' · '+duration(q.post.elapsed,fr)):q.geology?h('em',{},geoTitle(q.geology,fr)):q.note&&h('em',{},q.note)],()=>locate(q),'logEntry',{cls:'nav-note'});
  });
  const r=sim.summary();
  return {root:h('div',{cls:'nav-register'},h('section',{cls:'nav-section'},badge(l('Journal de bord','Ship’s log')),
   h('h3',{},clockUTC(s.stamp)),pairs([l('Posers','Landings'),s.landings],[l('Sauts','Jumps'),s.jumps],
    [l('Parcours local','Local travel'),distance(s.odometer,fr)],[l('Interstellaire','Interstellar'),lightYears(s.distanceLy,fr)],
    [l('Échantillons archivés','Filed samples'),r.specimens],[l('Secours','Rescues'),r.rescues],
+   [l('Relevés / extractions','Surveys / extractions'),r.geology.surveys+' / '+r.geology.extractions],
+   [l('Constructions','Structures built'),r.geology.structures],
    [l('Interventions réussies','Completed operations'),r.operations.success],
    [l('Échecs / abandons','Failures / withdrawals'),r.operations.failed+' / '+r.operations.withdrawn]),
   ink(l('Retrouvez un lieu en sélectionnant son entrée. Les 64 derniers événements sont conservés.',
@@ -135,7 +138,10 @@ function helpPanel(m){
     'At berth, aim at a sky object and open its file. Departures require a docked shuttle. Auto time is best for long manoeuvres.'),
    [l('Cartes','Charts'),b('Tab')],[l('Astre visé','Target file'),b('KeyT')],[l('Étoiles proches','Nearby stars'),b('KeyC')],
    [l('Caméra','Camera'),b('KeyB')],[l('Recentrer','Recentre'),b('KeyX')],[l('Temps','Time'),b('KeyY')],
-   [l('Instrument du pilote','Pilot display'),b('KeyI')],[l('Masquer l’interface','Hide UI'),'F2'],
+   [l('Cockpit · flèches et Entrée','Cockpit · arrows and Enter'),b('KeyI')],
+   [l('Changer de tube / zoom','Switch display / zoom'),b('KeyC')+' / '+b('KeyF')],
+   [l('Clavier des instruments','Switch bank'),b('KeyV')],
+   [l('Manette · cockpit','Gamepad · cockpit'),'LT + ↑'],[l('Masquer l’interface','Hide UI'),'F2'],
    [l('Carte locale','Local chart'),b('KeyM')]),
   section(l('Au sol','Surface'),l('Au sol, déposez les tubes au sas puis rappelez la sonde, les Marines et le blindé avant de décoller. En manuel, tenez le palier, train sorti, sous 3 m/s de chute et 4 m/s de dérive.',
    'Stow samples at a hatch. Recall the probe, squad and APC before launch. Land level, gear down, below 3 m/s vertical and 4 m/s horizontal.'),
@@ -157,7 +163,7 @@ export function createSpacePanel(deps){
  function go(k,arg){
   if(k==='recenter'){deps.recenter();close();return;}
   const r=send(k,arg);
-  if(r.ok&&['crewMenu','crewNext','postDefend','postRecover','postSeal','postEvacuate','postAbort','postBack'].includes(k)){open('flight');return;}
+  if(r.ok&&['cabNext','cabPrevious','cabOrder','cabMember','cabPage','geologyMenu','geologyNext','geologyBack','crewMenu','crewNext','postDefend','postRecover','postSeal','postEvacuate','postAbort','postBack'].includes(k)){open('flight');return;}
   if(r.ok){close();return;}
   if(deps.ui.querySelector('[data-nav-status]'))deps.ui.querySelector('[data-nav-status]').textContent=why(r.reason,opt.lang!=='en');
  }

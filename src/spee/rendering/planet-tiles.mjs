@@ -4,9 +4,9 @@ import {createPlanetStream} from './planet-stream.mjs';
 import {joinPlanetTiles} from './planet-join.mjs';
 import {createSurfaceMaterial} from './planet-material.mjs';
 
-function surfaceBatch(T,scene,body,limits){
+function surfaceBatch(T,scene,body,limits,options){
  const {leaves,n}=limits,count=(n+1)**2,max=leaves*count;
- const skin=createSurfaceMaterial(T,body),geometry=new T.BufferGeometry();
+ const skin=createSurfaceMaterial(T,body,options.cloudDomain,options.projection),geometry=new T.BufferGeometry();
  function attribute(array,width,normalized=false){
   return new T.BufferAttribute(array,width,normalized).setUsage(T.DynamicDrawUsage);
  }
@@ -72,7 +72,7 @@ export function createPlanetTiles(T,scene,options={}){
   const limits=surfaceLimits(f.quality??1),key=terrainKey(f.body)+'/'+limits.n;
   if(key!==session?.key){
    clear();restarts++;
-   session={key,stream:createPlanetStream(f.body,limits,options),batch:surfaceBatch(T,scene,f.body,limits)};
+   session={key,stream:createPlanetStream(f.body,limits,options),batch:surfaceBatch(T,scene,f.body,limits,options)};
   }
   const plan=planner.plan(f,limits),packets=session.stream.select(plan);
   session.batch.update(f,plan,packets);

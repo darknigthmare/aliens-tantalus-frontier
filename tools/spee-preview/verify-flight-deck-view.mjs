@@ -89,3 +89,105 @@ test('stick, throttle, reduced lighting, marker and independent sensor failures'
  const wing=model.root.getObjectByName('wing_l');assert.ok(wing);assert.ok(wing.rotation.z>.25);
  model.update(v,.02,0,{wing:0});assert.ok(wing.rotation.z<0);
 });
+
+import {createFlightDeck} from '../../src/spee/rendering/flight-deck.mjs';
+import {createSpaceFlight} from '../../src/spee/game/space-flight.mjs';
+import {ORBITAL_CRT} from '../../src/spee/game/orbital-readings.mjs';
+import {rasterOrbit} from '../../src/spee/rendering/orbital-tubes.mjs';
+
+test('UD-4L • lights turn with their wings and only the aircraft on its own circuit responds',()=>{
+ const make=()=>buildMotor(K,Q);
+ const a=make(),b=make();
+ const marker=g=>g.root.getObjectByName('hull').children.find(m=>m.isMesh&&m.userData.surface==='lamp'&&m.name!=='nose-lamps');
+ const tail=marker(a),brilliance=tail.material.emissiveIntensity;
+ assert.ok(brilliance>0);
+ const set=(wing,lights)=>{
+  a.update({...rig.s.main,lights},.02,0,{wing,turntable:true});
+  b.update({...rig.s.main,lights:true},.02,0,{wing:0,turntable:true});
+  a.root.updateMatrixWorld(true);
+  return a.parts.lights.map(lamp=>{
+   const side=Math.sign(lamp.position.x);
+   const p=lamp.getWorldPosition(V()),q=lamp.parent;
+   assert.equal(q.name,side===1?'wing_l':'wing_r');assert.equal(lamp.visible,lights);
+   const dir=V(-side,0,0).transformDirection(q.matrixWorld);
+   const ray=new T.Raycaster(p.clone().addScaledVector(dir,-.21),dir);
+   const hit=ray.intersectObject(q).find(x=>x.object!==lamp);
+   assert.ok(hit&&hit.point.distanceTo(p)<lamp.scale.x/2,'lamp touches the painted airframe');return p;
+  });
+ };
+ const before=set(0,false);
+ assert.equal(a.parts.headlight.material.emissiveIntensity,0);
+ assert.ok(b.parts.headlight.material.emissiveIntensity>0);
+ assert.equal(tail.material.emissiveIntensity,brilliance);
+ const after=set(1,true);
+ assert.ok(a.parts.headlight.material.emissiveIntensity>0);
+ for(let i=0;i<2;i++)assert.ok(before[i].distanceTo(after[i])>.25);
+});
+
+test('UD-4L • 180 forward keys stay in view when the ship rolls, climbs and banks in orbit',()=>{
+ const sim=createSpaceFlight(),deck=createFlightDeck(T,sim),q=deck.screens.dash;
+ assert.ok(sim.command('flightDeck','open').ok);
+ const {s}=sim,camera=new T.PerspectiveCamera(),centre=V();
+ let n=0;
+ for(const aspect of [.4,.59,1,1.623,2.4]){
+  camera.aspect=aspect;
+  for(const [pitch,yaw,roll] of [[0,0,0],[-1.42,.9,-.6],[1.04,-2.61,.91]]){
+   Object.assign(s,{pitch,yaw,roll});
+   const f={...sim.observer(),camera,calm:false};
+   deck.prepare(f,{clock:n/10,lookYaw:-.719,lookPitch:.45,zoom:4});
+   for(const k of q.switches){
+    const p=k.face.getWorldPosition(centre).project(deck.camera);
+    assert.ok(Math.max(Math.abs(p.x),Math.abs(p.y))<1,JSON.stringify(p));
+    assert.deepEqual(deck.pick((1+p.x)/2,(1-p.y)/2),{key:k.i});
+    n++;
+   }
+  }
+ }
+ assert.equal(n,180);
+ // The sill below the instrument pods must be closed at orbital altitude.
+ for(const x of [-.352,-.297,-.244,.244,.297,.352]){
+  for(let i=0;i<6;i++){
+   const ray=new T.Raycaster();
+   ray.setFromCamera({x:x*2/1.58,y:-.39-i*.066},deck.camera);
+   assert.ok(ray.intersectObject(deck.pilot,true).length,'exposed footwell');
+  }
+ }
+ // These rays go through the seam between the sculpted footrest and
+ // side covers. The bottom pan must engage both, even at full bank.
+ camera.aspect=1032/654;
+ deck.prepare({...sim.observer(),camera,calm:false},{clock:1,lookYaw:0,lookPitch:0,zoom:1});
+ const cover=deck.pilot.getObjectByName('front-fascia');
+ for(const [x,y] of [[191,568],[193,568],[202,523],[211,495],[186,590],[175,631]]){
+  for(const sign of [-1,1]){
+   const ray=new T.Raycaster();
+   ray.setFromCamera({x:sign*(x/516-1),y:1-y/327},deck.camera);
+   assert.ok(ray.intersectObject(cover,true).length,'gap to the planet at '+[x,y,sign]);
+  }
+ }
+ assert.ok(sim.command('flightDeck','close').ok);
+ assert.equal(deck.pick(.5,.5),null);deck.dispose();sim.dispose();
+});
+
+test('UD-4L • orbital tube labels stay finite through vacuum, entry, landing and departure',()=>{
+ const p=createSpaceFlight(),view=p.flightDeck;
+ const strings=[];
+ const pen=new Proxy({fillText:t=>strings.push(String(t))},{get:(o,k)=>o[k]??(()=>{})});
+ function write(t){
+  const f=p.observer({sky:false});
+  for(const page of ORBITAL_CRT){
+   view.state.display=page;
+   const data=view.read(f);
+   for(const k of ['nav','radar','machinery','combiner'])rasterOrbit(pen,k,data,p.s,f,t);
+  }
+ }
+ write(0);
+ for(const cmd of ['approach','return']){
+  assert.ok(p.command(cmd).ok);
+  for(let i=1;i<1100&&p.s.plan;i++){
+   p.step(.1);if(i%50===0||!p.s.plan)write(i*.1);
+  }
+ }
+ assert.equal(p.s.mode,'berth');
+ assert.ok(strings.length>600);
+ assert.deepEqual(strings.filter(n=>/NaN|undefined|Infinity|null/i.test(n)).slice(0,8),[]);
+});

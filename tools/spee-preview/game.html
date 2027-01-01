@@ -64,7 +64,8 @@ svg text{font-family:var(--body)}svg .w{cursor:pointer}
 #aim{left:50%;top:50%;width:22px;height:22px;margin:-11px}#aim:before,#aim:after{content:"";position:absolute;background:var(--aim,var(--ink));opacity:.8}#aim:before{left:10px;top:0;width:2px;height:22px;clip-path:polygon(0 0,100% 0,100% 32%,0 32%,0 68%,100% 68%,100% 100%,0 100%)}#aim:after{top:10px;left:0;height:2px;width:22px;clip-path:polygon(0 0,32% 0,32% 100%,0 100%,0 0,68% 0,100% 0,100% 100%,68% 100%,68% 0)}#aim.hit:before,#aim.hit:after{background:var(--red);opacity:1}
 #mk{transform:translate(-50%,-100%);text-align:center;font-size:.82em;color:var(--amber)}#mk:after{content:"";display:block;width:9px;height:9px;margin:2px auto 0;transform:rotate(45deg);border:2px solid var(--amber)}
 #hit{inset:0;background:radial-gradient(ellipse at center,transparent 52%,#7d1408cc);opacity:0}
-#fade{position:fixed;inset:0;background:#000;pointer-events:none;opacity:0;transition:opacity .35s}#fade.on{opacity:1}
+#fade{position:fixed;inset:0;background:#000;pointer-events:none;opacity:0;transition:opacity .35s}#fade.on{opacity:1;pointer-events:auto}
+#stage-load{position:absolute;left:7%;bottom:9%;font:600 clamp(13px,1.3vw,19px) var(--disp);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#c4dfd4;text-shadow:0 1px 5px #000}
 #card{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:8vw;background:#040605;font-size:1.25em}#card.on{display:grid}#card p{margin:auto;max-width:34ch;line-height:1.45}#card button{position:absolute;right:22px;bottom:22px;font-size:.8em}
 #touch{position:fixed;inset:0;display:none;pointer-events:none}#touch.on{display:block}#touch button{position:absolute;pointer-events:auto;min-width:52px;min-height:52px;padding:0 8px;text-align:center;background:#0e1311a8;touch-action:none;font-size:.82em}
 #stick{position:absolute;width:116px;height:116px;border:2px solid #e4e1d355;border-radius:50%;display:none}#stick i{position:absolute;width:46px;height:46px;left:33px;top:33px;border-radius:50%;background:#e4e1d355}
@@ -97,6 +98,6 @@ button.main{background:linear-gradient(#f0b651,#d1922c);box-shadow:inset 0 1px 0
 <canvas id="view" tabindex="0"></canvas>
 <div id="hud"><div id="hit"></div><div id="obj"></div><div id="sqd"></div><canvas id="trk" width="300" height="224"></canvas><div id="vit"></div><div id="gun"></div><div id="smartgun" hidden></div><div id="smartgun-lock" hidden></div><div id="sentry" hidden></div><div id="aim"></div><div id="dot"></div><div id="mk"></div><div id="rep"></div><div id="pr"></div><div id="say" aria-live="polite"></div></div>
 <div id="touch"><div id="stick"><i></i></div></div>
-<div id="ui"></div><div id="card"></div><div id="fade"></div>
+<div id="ui"></div><div id="card"></div><div id="fade"><output id="stage-load" aria-live="polite" hidden></output></div>
 <script type="module" src="./game-main.mjs"></script>
 </html>

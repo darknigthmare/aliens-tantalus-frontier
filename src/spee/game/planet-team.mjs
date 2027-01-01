@@ -224,7 +224,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   Object.assign(m,pose(s[seat.unit]));stop(m);
  }
  function crossing(m,u,out){
-  if(crew.some(q=>q.crossing?.unit===u)||!present(u)||t.work?.seat?.unit===u||s.post?.active?.work?.unit===u||u==='apc'&&t.work?.action==='crewExtract')return;
+  if(s.transfer?.unit===u&&s.transfer.kind!=='seat'||crew.some(q=>q.crossing?.unit===u)||!present(u)||t.work?.seat?.unit===u||s.post?.active?.work?.unit===u||u==='apc'&&t.work?.action==='crewExtract')return;
   const carrier=s[u],specimen=spec(u);
   if(!nearStop(carrier)||carrier.door<.87)return;
   const door=aperture(specimen),inside=at(carrier,door.x*.36,compartments(specimen).deck,door.z,Math.PI*.5);
@@ -261,7 +261,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   for(const u of ['main','apc']){
    if(!present(u))continue;
    const v=s[u];
-   v.doorOpen=crew.some(m=>wantsDoor(m,u))||t.work?.seat?.unit===u||s.post?.active?.work?.unit===u||u==='apc'&&t.work?.action==='crewExtract';
+   v.doorOpen=s.transfer?.unit===u&&s.transfer.kind!=='seat'||u==='apc'&&s.cabin?.hatch||crew.some(m=>wantsDoor(m,u))||t.work?.seat?.unit===u||s.post?.active?.work?.unit===u||u==='apc'&&t.work?.action==='crewExtract';
    if(u==='main')v.door=Math.min(1,Math.max(0,v.door+(v.doorOpen?1:-1)*1.35*dt));
   }
  }

@@ -92,7 +92,7 @@ export function terrainSample(body,p,x,y,z,out=null){
   const height=mapHeight(body,lat,lon);
   if(height!==null){
    if(out){
-    out.water=mapWater(body,lat,lon)?1:0;out.color=mapColor(body,lat,lon,height)??0x777777;
+    out.water=mapWater(body,lat,lon)?1:0;out.waterDepthM=null;out.moisture=null;out.impactM=null;out.color=mapColor(body,lat,lon,height)??0x777777;
     out.light=mapLights(body,lat,lon)??0;
    }
    return height;
@@ -105,7 +105,7 @@ export function terrainSample(body,p,x,y,z,out=null){
    const blue=p.id==='neptune'||p.id==='uranus',gold=p.id==='saturn';
    out.color=star?tint(0xff9a38,0xffefb5,.6+.36*v):
     tint(blue?0x1e4699:gold?0x947349:0x884a33,blue?0x82e0eb:0xffe6c6,.20+.34*band+.27*storm+.13*v);
-   out.light=star?1:0;out.water=0;
+   out.light=star?1:0;out.water=0;out.waterDepthM=0;out.moisture=null;out.impactM=null;
   }
   return 0;
  }
@@ -122,17 +122,23 @@ export function terrainSample(body,p,x,y,z,out=null){
  const raw=Math.max(-p.maxM,Math.min(p.maxM,scale*relief+(scale<.05?scale*20:1)*rough*local));
  const h=water?Math.max(0,raw):raw;
  if(out){
-  const moisture=noise(s+68,x,y,z,19)*.36+.5-.21*continent,temperature=1-Math.abs(y)-Math.max(0,raw)/(15500*scale);
+  // Ophir has authored hydrology (Solstice pastures and the rain basin at
+  // Silent Colony). The same bias is read by the near-field biome sampler.
+  const bias=p.id==='OR-41'?.33:p.id==='OR-12'?.14:0;
+  const moisture=noise(s+68,x,y,z,19)*.36+.5-.21*continent+bias,temperature=1-Math.abs(y)-Math.max(0,raw)/(15500*scale);
+  out.moisture=moisture;out.impactM=cr*scale;
   let color=tint(...p.palette,clamp(.48+.19*basin+.34*continent+.11*spine+.14*ridge));
   if(!p.dry&&!p.ice){
    color=tint(0xd0aa6f,color,ramp(.25,.58,moisture));
    color=tint(color,0x746e64,ramp(850,2950,raw/scale)*.87);
   }
+  if(p.id==='OR-17')color=tint(0x483434,0xad7753,clamp(.48+.23*spine+.29*basin));
+  if(p.id==='OR-36')color=tint(0x8a7869,0xcac1b2,clamp(.56+.36*continent+.18*basin));
   const sea=water&&raw<=0;
   if(sea)color=tint(0x102c4a,0x27758a,ramp(-2500,0,raw/scale));
   else if(water)color=tint(0xb6a37a,color,ramp(0,140,raw/scale));
   if(p.ice||water||(!p.dry&&p.air))color=tint(color,0xe5edec,ramp(.18,.014,temperature));
-  out.color=color;out.water=sea&&temperature>.09?1:0;out.light=0;
+  out.color=color;out.water=sea&&temperature>.09?1:0;out.waterDepthM=out.water?Math.max(0,-raw):0;out.light=0;
  }
  return h;
 }

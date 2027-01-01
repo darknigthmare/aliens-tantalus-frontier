@@ -3,6 +3,9 @@ import {LIGHT_YEAR} from '../../src/spee/core/spatial.mjs';
 import {AU_M} from '../../src/spee/game/solar-system.mjs';
 
 const words={
+ geology:['Géologie','Geology'],survey:['Relevé','Survey'],extract:['Extraction','Extraction'],
+ build:['Construction','Construction'],restore:['Remise en état','Restoration'],
+ testPass:['Contrôle de bord réussi','Check complete'],testFail:['Avarie ou verrou de sécurité · voir le diagnostic','Fault or interlock · check diagnostics'],
  relay:['Relais longue portée','Long-range relay'],ftl:['Moteur FTL','FTL drive'],
  postMission:['Intervention','Operation'],recover:['Récupération','Recovery'],evacuate:['Évacuation','Evacuation'],
  seal:['Étanchéité','Sealing'],defend:['Défense','Defence'],started:['Engagée','Started'],
@@ -26,6 +29,12 @@ const words={
  asteroid:['Astéroïde','Asteroid'],minor:['Petit corps','Minor body'],planet:['Planète','Planet'],
 };
 const errors={
+ door:['Refermez l’écoutille et attendez son verrouillage.','Close the hatch and wait for its lock.'],
+ startPower:['Alimentez le bus et activez les deux turbines.','Power the bus and both turbines.'],
+ engineFault:['Turbine hors service','Turbine offline'],spooling:['Attendez la montée en régime.','Allow the engines to spool up.'],
+ uplink:['Vérifiez les écrans, la radio et les capteurs.','Check displays, radio and sensors.'],
+ assistOnly:['Passez au pilotage assisté.','Select assisted flight.'],
+ holdLimit:['Stabilisez entre 1 et 5 000 m, sous 16 m/s de vitesse verticale et 120 m/s de dérive.','Stabilise between 1 and 5,000 m, below 16 m/s vertical and 120 m/s horizontal.'],
  address:['Adresse stellaire inconnue','Unknown star address'],here:['Déjà en orbite','Already in orbit'],
  local:['En carrière, les sauts se préparent à la passerelle du Vesta.','Plan career jumps at the Vesta bridge.'],
  berth:['Rejoignez le Vesta et amarrez-vous avant le transit.','Return to the Vesta and dock before transit.'],
@@ -50,6 +59,7 @@ const errors={
 };
 export const asName=(q,fr)=>q?.[fr?'fr':'en']??q?.name??q?.id??'—';
 export const word=(key,fr)=>words[key]?.[fr?0:1]??key;
+export const geoTitle=(q,fr)=>word(q.action,fr)+' · '+asName(q,fr);
 export const postTitle=(q,fr)=>word(q.task,fr)+' · '+word(q.action,fr)+' · '+asName(q,fr);
 export const why=(code,fr)=>code?errors[code]?.[fr?0:1]??siteReason(code,fr):'';
 export const DEG=180/Math.PI;
@@ -100,6 +110,7 @@ export function defaultAction(sim,fr=true){
  const {s,site}=sim,l=(a,b)=>fr?a:b;
  if(site){
   if(site.stranded())return ['rescue',l('Secours','Rescue')];
+  if(site.cabin?.active)return ['use',site.cabin.label(fr)];
   if(site.state.role==='ship'&&s.main.fuel<sim.spec.tank*.14)return ['supply',l('Appeler le ravitailleur','Call fuel tender')];
   if(site.state.role==='ship'&&!site.canDepart().ok&&site.cargo?.state.phase==='deployed'){
    if(site.lostVehicle())return ['abandon',l('Signaler la perte','Report loss')];

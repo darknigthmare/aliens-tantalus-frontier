@@ -54,7 +54,7 @@ import {createSurvivalMode} from './survival-mode.mjs';
 import {sealed,bedsOf} from '../../src/spee/game/infirmary.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {loadModels,extras,EARTH} from './models.mjs';
+import {loadModels,extras,EARTH,prefetchMenu} from './models.mjs';
 import {createWarMode} from './war-mode.mjs';
 import {createGameAudio} from '../../src/spee/rendering/game-audio.mjs';
 import {createSightOverlay} from './sight-overlay.mjs';
@@ -146,9 +146,11 @@ function resize(){pausedSpaceView=null;const w=innerWidth,b=innerHeight;ratio=bu
 addEventListener('resize',resize);
 function applyOptions(){document.documentElement.lang=opt.lang;document.documentElement.style.setProperty('--sc',opt.text);audio.setVolume(opt.volume);audio.setMix({fx:opt.fx,amb:opt.amb,music:opt.music});document.documentElement.style.setProperty('--aim',['#f2f4ea','#7dff9a','#ffe35a','#ff6af0'][opt.aim]??'#f2f4ea');renderer.shadowMap.enabled=opt.quality>0;shared.detail=opt.quality;resize();store.setItem(OPT_KEY,JSON.stringify(opt));}
 
-// Sculpted figures and machines arrive after the menu; every change of place waits for them.
-const models=loadModels(T,GLTFLoader,MeshoptDecoder,FIG).catch(()=>null).then(()=>{G.ready=true;}),furniture=models.then(()=>extras(T,GLTFLoader,MeshoptDecoder,FIG));
-const G={mode:'title',career:null,slot:null,view:null,walker:null,op:null,approach:null,panel:null,deck:'B',time:0,say:null,talk:null,mark:null,hitAt:-9,stepAt:0,auto:null,fadeBusy:false};
+// The menu and the radio use procedural shapes. Decode only the groups of
+// the requested scene, and keep the result for all subsequent passages.
+const modelStream=loadModels(T,GLTFLoader,MeshoptDecoder,FIG);
+const G={mode:'title',career:null,slot:null,view:null,walker:null,op:null,approach:null,panel:null,deck:'B',time:0,ready:true,say:null,talk:null,mark:null,hitAt:-9,stepAt:0,auto:null,fadeBusy:false};
+const cancelHint=prefetchMenu(ui,modelStream,()=>G.fadeBusy);
 const S=()=>G.career.state;
 const known=new Map(),facts=fx=>{if(fx.act?.[0]==='apcCargo')return cargo.facts();if(!known.has(fx.id))known.set(fx.id,factsOf(G.career,fx));return known.get(fx.id);};
 const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{return false;}return true;};
@@ -158,7 +160,29 @@ const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas
 function clearView(){audio.weather.reset();audio.weapons.reset();queuedInstrument=null;updateInstruments(hud,null,opt.lang);watchMode.clear();medic.close();tactile.close();G.walker?.systems?.leave();horizon.dispose();flight.dispose();cargo.clear();endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
-async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
+async function cut(fn,veil='#000',scope=fn===title?'title':'decks'){
+ if(G.fadeBusy)return;
+ G.fadeBusy=true;cancelHint();
+ const shade=$('fade'),meter=$('stage-load');
+ shade.style.background=veil;shade.classList.add('on');
+ let painted=false;
+ const progress=({done,total})=>{
+  if(painted&&total&&done<total){
+   meter.hidden=false;
+   meter.textContent=(opt.lang==='en'?'Preparing scene':'Préparation de la scène')+'   '+done+' / '+total;
+  }
+ };
+ try{
+  let latest;
+  const furniture=extras(modelStream,scope,data=>{latest=data;progress(data);});
+  await wait(380);painted=true;
+  if(latest)progress(latest);
+  await furniture;await fn();
+ }finally{
+  painted=false;meter.hidden=true;
+  await wait(60);shade.classList.remove('on');G.fadeBusy=false;
+ }
+}
 
 // --- Panels -----------------------------------------------------------------------------------------------------------
 function show(kind,...kids){if(kind!=='dock')closeStudio();ui.replaceChildren(...kids);ui.className='on '+kind;hud.classList.toggle('on',false);$('touch').classList.remove('on');G.panel=kind;release();queueMicrotask(()=>ui.querySelector('button.main:not(:disabled),button:not(:disabled)')?.focus());}
@@ -171,7 +195,7 @@ function title(){G.transit=null;G.exercise=null;G.slot=null;
  backdrop();
  const slots=listCareers(store),used=slots.filter(s=>!s.empty);
  show('title',h('div',{cls:'title-cast'},h('h1',{cls:'logo'},'USCM',h('small',{},'The Perpetual Conquest')),h('nav',{cls:'menu'},
-  used.length?btn(L('resume'),slotScreen,{cls:'main'}):null,btn(L('start'),used.length?slotScreen:()=>createScreen('1'),{cls:used.length?'':'main'}),btn(L('storesTitle'),practiceBench,{'data-open-exercise':''}),btn(opt.lang==='en'?'Free patrol · vehicles and ships':'Patrouille libre · véhicules et vaisseaux',flight.practice,{'data-open-pool':''}),btn(opt.lang==='en'?'Free flight · planets and stars':'Vol libre · planètes et étoiles',horizon.practice,{'data-open-horizon':''}),btn(opt.lang==='en'?'Replay transmission':'Revoir la transmission',()=>transmission(false),{'data-hail':''}),btn(L('options'),()=>optionsScreen(title)),btn(L('credits'),creditsScreen),btn(L('launcherReturn'),returnToLauncher,{'data-game-launcher-return':''}))));
+  used.length?btn(L('resume'),slotScreen,{cls:'main'}):null,btn(L('start'),used.length?slotScreen:()=>createScreen('1'),{'data-preload':'decks',cls:used.length?'':'main'}),btn(L('storesTitle'),practiceBench,{'data-open-exercise':''}),btn(opt.lang==='en'?'Free patrol · vehicles and ships':'Patrouille libre · véhicules et vaisseaux',flight.practice,{'data-open-pool':''}),btn(opt.lang==='en'?'Free flight · planets and stars':'Vol libre · planètes et étoiles',horizon.practice,{'data-open-horizon':''}),btn(opt.lang==='en'?'Replay transmission':'Revoir la transmission',()=>transmission(false),{'data-hail':''}),btn(L('options'),()=>optionsScreen(title)),btn(L('credits'),creditsScreen),btn(L('launcherReturn'),returnToLauncher,{'data-game-launcher-return':''}))));
 }
 function returnToLauncher(){if(G.mode==='field'&&G.op?.status==='active')G.career.recordCheckpoint(G.op.checkpoint());persist();location.assign('/?lang='+opt.lang);}
 function backdrop(){G.view=createPostingSpace(T,scene,camera,QUALITY[opt.quality]);}
@@ -266,7 +290,7 @@ document.addEventListener('pointerlockchange',()=>{
 const sticky={crouch:false,sprint:false,aim:false};let padPrev=[];
 const medic=createMedPodMode({G,canvas,hud,look,opt,release,clearKeys,audio,persist,hide,say,L});
 const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say});
-const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch,enterOrbit:()=>horizon.begin()});
+const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut:(fn,veil)=>cut(fn,veil,fn===title?'title':G.slot?'decks':'patrol'),title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch,enterOrbit:()=>horizon.begin()});
 const horizon=createSpaceMode({T,G,scene,camera,renderer,opt,h,btn,show,sheet,ui,hide,cut,title,audio,store,flight,earthMaps:()=>earthMaps(),persist,clearView,keyName,touchDevice,look,pressed,touch,clearKeys,optionsScreen});
 const watchMode=createFirstWatchMode({opt,h,audio,ui,hud,touch:$('touch'),release,clearKeys,persist,finish(phase){
  const pad=navigator.getGamepads?.().find?.(g=>g?.connected&&g.mapping==='standard');
@@ -504,8 +528,8 @@ function handOn(fx){
  if(what==='sleep'){audio.play('pod',fx);p.still=1.6;const first=facts(fx).state==='first';G.after=()=>{if(first)hubTask('ftl_hypersleep_jump');else G.career.rest(id);persist();cut(()=>wakeInPod(first?opt.lang==='en'?'VESTA-6 holds its guard orbit.':'Le VESTA-6 tient son orbite de garde.':''));};return;}
  if(what==='leave'){audio.play('done_lever',fx);leaveEarth();return;}
  if(what==='course'){audio.play('done_lever',fx);travelTo(id);return;}
- if(what==='launch'){const s=S(),m=G.career.mission(s.active),resume=s.op?.missionId===m.id;if(!resume&&!cargoFlightReady())return;audio.play('done_lever',fx);cut(()=>resume||m.archiveIsolated?startField():startApproach());return;}
- if(what==='town'){audio.play('done_lever',fx);cut(enterColony);return;}
+ if(what==='launch'){const s=S(),m=G.career.mission(s.active),resume=s.op?.missionId===m.id;if(!resume&&!cargoFlightReady())return;audio.play('done_lever',fx);cut(()=>resume||m.archiveIsolated?startField():startApproach(),undefined,m.homageSite||m.archiveIsolated?'archive':'field');return;}
+ if(what==='town'){audio.play('done_lever',fx);cut(enterColony,undefined,'earth');return;}
  if(what==='undock'){audio.play('done_lever',fx);const o=G.docked;cut(()=>mountOrbit(o));return;}
  if(what==='eva'){if(G.career.decks.airlock.plan()){audio.play('done_lever',fx);persist();say(null,L('lock_route'),5);}return;}
  if(what==='sortie'){audio.play('done_lever',fx);cut(startOrbit);return;}
@@ -539,7 +563,7 @@ function talkTo(npc){
 const STATIONS={'bridge-map':()=>{if(G.career.nextTask()==='briefing_koury')hubTask('briefing_koury');mapScreen('main');},'briefing-room':()=>mapScreen('training'),'archive-terminal':()=>mapScreen('archive'),'ops-board':opsScreen,'vesta6-core':recordScreen,'quarters-locker':()=>wardrobeScreen(),'mensah-workshop':()=>openBench(),'mess-hall':()=>{G.career.rest(.25);persist();say(null,opt.lang==='en'?'Hot food, bad coffee, familiar faces.':'Repas chaud, mauvais café, visages connus.',4);},
  'power-loader-bay':()=>flight.workshop(),'eva-airlock':()=>startTraining('training-eva'),'leave-colony':()=>G.epi?leaveEpilogue():cut(()=>enterHub('A')),'leave-post':()=>cut(()=>enterHub('C')),'post-desk':()=>{const p=G.career.outposts().find(q=>q.id===G.post);if(p)say(tr(p),`${L('garrison')} ${p.garrison} / ${GARRISON_MAX}. ${opt.lang==='en'?p.bEn:p.bFr}`,6);},
  lift:()=>say(null,L('lift'),2)};
-function startTraining(id){const r=G.career.accept(id);if(!r.ok){audio.play('refuse');say(null,L('s_locked'),2.1);return;}cut(()=>startField());}
+function startTraining(id){const r=G.career.accept(id);if(!r.ok){audio.play('refuse');say(null,L('s_locked'),2.1);return;}cut(()=>startField(),undefined,'field');}
 
 const threatText=m=>Object.entries(m.threat).filter(([,n])=>n).map(([k,n])=>`${n>1?n+' ':''}${pair(ENEMY_NAMES[k]??[k,k])}`).join(', ')||'—';
 const rewardText=m=>m.reward?`${m.reward} ${L(m.currency==='uscm_req'?'req':'credits_')}`:'—';
@@ -636,7 +660,7 @@ function stepOrbit(raw,i){
 }
 function endOrbit(o){
  const r=o.result(),how=r.how,s=r.worldId===SOL?G.career.settleSolSortie(r):G.career.settleSortie(r);persist();audio.play(how==='lost'?'blast':'thud');
- if(s.mission){cut(()=>startField());return;}
+ if(s.mission){cut(()=>startField(),undefined,'field');return;}
  if(how==='descend'){startEntry();return;}
  const got=[s.req?[L('reward'),`${s.req} ${L('req')}`]:null,s.credits?[L('reward'),`${s.credits} ${L('credits_')}`]:null,...Object.entries(s.goods??{}).map(([k,n])=>[pair(GOODS[k]),`+${n}`]),s.xp?['XP',`+${s.xp}`]:null,[L('hullT'),`${r.hull} %`]].filter(Boolean),notes=[...r.built.map(()=>L('e_welded')),...r.repaired.map(()=>L('e_mended')),...r.surveyed.map(()=>L('e_surveyed')),s.ended==='raiders'?L('e_clear'):null,s.ended==='distress'?L('e_rescued'):null].filter(Boolean);
  cut(()=>{enterHub(how==='lost'?'B':'C');G.say=null;G.report={ok:how==='home',title:L('r_sortie'),why:how==='lost'?L('r_lost'):how==='pod'?L('r_pod'):how==='towed'?L('r_towed'):null,rows:got,notes:notes.length||s.xp?notes:[L('r_nothing')],until:G.time+12};});
@@ -647,7 +671,7 @@ function drawRadar(){
  for(const q of o.contacts){if(q.stowed||q.done&&q.kind!=='home')continue;const d=q.pos.map((v,n)=>v-p.pos[n]),L2=Math.hypot(d[0],d[2]),a=Math.atan2(d[0],d[2])-p.yaw,k=Math.min(1,Math.sqrt(L2/R)),px=cx-Math.sin(a)*k*rx,py=cy-Math.cos(a)*k*ry,h=Math.max(-46,Math.min(46,-d[1]*.09)),col=q.kind==='raider'?'#ff6a4a':q.id===p.target?.id?'#ffb84a':q.known?'#c8ffd8':'#7f978a';x.strokeStyle=x.fillStyle=col;x.beginPath();x.moveTo(px,py);x.lineTo(px,py+h);x.stroke();x.beginPath();if(q.kind==='home')x.rect(px-6,py+h-6,12,12);else x.arc(px,py+h,q.id===p.target?.id?7:5,0,7);x.fill();}
 }
 // A call in flight is answered on the bridge, by pulling one of two levers under the screen that shows it.
-function answerCall(k){const e=S().encounter,r=G.career.answerEncounter(k);if(!r.ok){audio.play('refuse');return;}persist();if(r.mission){cut(()=>k==='repel'?startField():startApproach());return;}G.reply={fr:r.fr,en:r.en,title:tr(e)};say(null,tr(r),6);}
+function answerCall(k){const e=S().encounter,r=G.career.answerEncounter(k);if(!r.ok){audio.play('refuse');return;}persist();if(r.mission){cut(()=>k==='repel'?startField():startApproach(),undefined,'field');return;}G.reply={fr:r.fr,en:r.en,title:tr(e)};say(null,tr(r),6);}
 // The March seen from the bridge: colonies, convoys, the wing, the market of the port and who still speaks to you.
 
 const standingView=()=>h('div',{cls:'list'},Object.entries(S().standing).map(([k,v])=>h('div',{},h('div',{cls:'row sp'},h('b',{},pair(FACTIONS[k])),h('span',{},`${pair(standingLabel(v))} (${Math.round(v)})`)),bar(v+100,200),h('small',{},Object.entries(WORLD_OWNER).filter(([,o])=>o===k).map(([w])=>tr(WORLDS[w]).split(',')[0]).join(', ')))));
@@ -672,7 +696,7 @@ function squadPicker(){const box=h('div',{cls:'list'}),draw=()=>{const s=S();box
 // Locker room: the figure turns beside the list, dressed as the choice under the pointer.
 function practiceBench(){
  G.career=createCareer({name:'C-02'},null,{exercise:true});G.slot=null;
- cut(()=>openBench(storesState(G.career.arsenal.active,true)));
+ cut(()=>openBench(storesState(G.career.arsenal.active,true)),undefined,'locker');
 }
 function openBench(state=storesState(G.career.arsenal.active)){
  const c=G.career;
@@ -687,7 +711,7 @@ function openBench(state=storesState(G.career.arsenal.active)){
     const fresh=createCareer({...c.profile,permadeath:false}).save();
     fresh.wardrobe=c.wardrobe;fresh.arsenal=options.arsenal;
     G.exercise=exercise;G.career=createCareer({},fresh);G.slot=null;startField(options);
-   });
+   },undefined,'range');
    exercise.replay();
   }});
 }
@@ -702,7 +726,7 @@ function leaveRange(){
    if(entry.from){Object.assign(G.walker.player,entry.from);look.yaw=entry.from.yaw;look.pitch=entry.from.pitch;}
   }
   openBench(entry.state);
- });
+ },undefined,entry.state.practice?'locker':'decks');
 }
 let queuedInstrument=null;
 function hasInstruments(){
@@ -814,7 +838,7 @@ function prepareEarth({lat,lon,name='',bloc=null,date=new Date(),weather=null}){
  const q=G.survey={key,hurry:false,dead:false,made:null,share:0,drop(){q.dead=true;q.made?.stage.dispose();q.made=null;if(G.survey===q)G.survey=null;}},slice=()=>q.hurry?40:5;
  const run=async g=>{for(let t=performance.now();;){const r=g.next();if(r.done||q.dead)return r.value;if(performance.now()-t>slice()){await wait(q.hurry?0:8);t=performance.now();}}};
  q.done=(async()=>{const [{loadEarth},{zoneSteps,BLOCS},{createEarthWalk},{sunAt,weatherAt},{createEarthView,earthModelSteps},{createEarthStream},{prepareSurfaces}]=await earthParts(),level=opt.quality,drawn=prepareSurfaces(T,QUALITY[level]),raw=await loadEarth({lat,lon},{radius:1200,onStep:k=>{q.share=k;q.step?.(k);}});
-  const zone=await run(zoneSteps(raw));if(q.dead||!zone.ok)return zone;zone.name=name;zone.hold(bloc);await furniture;await run(earthModelSteps(T));await drawn;if(q.dead)return zone;
+  const zone=await run(zoneSteps(raw));if(q.dead||!zone.ok)return zone;zone.name=name;zone.hold(bloc);await extras(modelStream,'earth');await run(earthModelSteps(T));await drawn;if(q.dead)return zone;
   const sun=sunAt(lat,lon,date),sky=weather??weatherAt(lat,lon,date),w=createEarthWalk(zone,{people:[8,13,18][level],label:()=>L('eg_lever'),dark:sun.elevation<11,jobs:zone.jobs,life:{traffic:[14,26,38][level],people:[26,46,70][level],fleet:{boats:[3,5,6][level],moored:[6,10,14][level],craft:[3,4,5][level]},hour:sun.hour,elevation:sun.elevation,weather:sky},ride:(q=>q.units[q.pick].fit?{id:q.pick,...q.units[q.pick]}:null)(G.career.motorPool())});await wait(0);if(q.dead)return zone;await run(w.life.prepare(w.player));if(q.dead)return zone;zone.stream=createEarthStream(zone);
   const stage=createEarthView(T,scene,camera,zone,{quality:QUALITY[level],renderer,sun,weather:sky,craftYaw:w.yaw,houses:w.houses,life:w.life,machine:w.machine?.rig.spec??null});q.made={w,stage,sun,sky,level,bloc:BLOCS[zone.bloc??'none']};await stage.ready(w.player,slice);if(q.dead)return zone;await stage.compile();return zone;})();
  q.done.catch(()=>{if(G.survey===q)q.drop();});return q;}
@@ -975,7 +999,7 @@ function debrief(r){
  }
  const cp=S().op,m=G.op.mission;
  if(G.career.mortal(r)){G.career.finish(r);G.career.end(r);persist();endedScreen();return;}
- if(!r.ok&&cp){show('panel',h('section',{cls:'sheet',style:'--w:480px'},h('header',{},h('h2',{},L('failure'))),h('div',{cls:'body'},h('p',{},L(r.reason==='ds_missed'?'ds_missed':r.reason==='latched'?'latched':'killed'))),h('footer',{},btn(L('retry'),()=>{hide();cut(()=>startField());},{cls:'main'}),btn(L('backShip'),()=>closeOp(r)))));return;}closeOp(r);
+ if(!r.ok&&cp){show('panel',h('section',{cls:'sheet',style:'--w:480px'},h('header',{},h('h2',{},L('failure'))),h('div',{cls:'body'},h('p',{},L(r.reason==='ds_missed'?'ds_missed':r.reason==='latched'?'latched':'killed'))),h('footer',{},btn(L('retry'),()=>{hide();cut(()=>startField(),undefined,'field');},{cls:'main'}),btn(L('backShip'),()=>closeOp(r)))));return;}closeOp(r);
 }
 function closeOp(r){
  cargo.finish(G.op);const out=G.career.finish(r);persist();if(out.promoted)audio.play('ok');
@@ -1180,5 +1204,5 @@ applyOptions();G.relabelTouch();title();
 // career bypasses the opening without touching a save owned by the other game.
 if((!query.has('qa')||query.has('opening'))&&!opt.hailSeen&&listCareers(store).every(q=>q.empty))transmission(true);
 requestAnimationFrame(frame);
-if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={renderer,visuals,imageStats,budget,get chain(){return chain;},watchMode,earthMaps,opsScreen,createScreen,hudNow:updateHud,fieldEvents,G,cargo,flight,horizon,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,stepApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,openBench,practiceBench,leaveRange,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa')&&!query.has('streaming'))await extras(modelStream);
+if(query.has('qa'))window.__SPEE_QA={modelStream,renderer,visuals,imageStats,budget,get chain(){return chain;},watchMode,earthMaps,opsScreen,createScreen,hudNow:updateHud,fieldEvents,G,cargo,flight,horizon,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,stepApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,openBench,practiceBench,leaveRange,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

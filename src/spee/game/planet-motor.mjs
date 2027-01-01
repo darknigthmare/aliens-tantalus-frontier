@@ -26,8 +26,8 @@ function stowedCargo(anchor,id,options,resume){
  if(!result.ok)throw Error('Landing requires cargo in transit');
  return k;
 }
-function hullSection(kind,v,z,r,h){
- const p=at(v,0,0,z);return {id:kind+':'+z,owner:kind,mat:'alloy',min:[p.x-r,p.y-.25,p.z-r],max:[p.x+r,p.y+h,p.z+r]};
+function hullSection(kind,v,z,r,h,x=0){
+ const p=at(v,x,0,z);return {id:kind+':'+z+(x?':'+x:''),owner:kind,mat:'alloy',min:[p.x-r,p.y-.25,p.z-r],max:[p.x+r,p.y+h,p.z+r]};
 }
 export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,emit,selectRole}){
  const p=field.player,main=s.main,deck=land.deck;
@@ -43,7 +43,7 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
  const cargo=kernel?freightControl(s,chart,kernel,{signal}):null;
  cargo?.sync();
  const v=s.apc;
- const drive=v?{unit:'apc',get aboard(){return s.role==='apc';},get busy(){return !!cargo.state.controlled;}}:null;
+ const drive=v?{unit:'apc',get aboard(){return s.role==='apc';},get busy(){return !!s.transfer||!!cargo.state.controlled;}}:null;
  const sightChart={...chart,site:{...chart.site,boxes:[]}};
  const turret=createApcTurret({s,chart:sightChart,field,drive,emit});
  const present=()=>cargo?.state.phase==='deployed';
@@ -57,7 +57,11 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
   chart.site.boxes.length=0;chart.site.boxes.push(...chart.boxes,...shipBoxes);
   for(const a of s.survey.beacons)chart.site.boxes.push({id:'beacon:'+a.id,mat:'alloy',min:[a.x-.14,a.y,a.z-.14],max:[a.x+.14,a.y+1.4,a.z+.14]});
   sightChart.site.boxes=chart.site.boxes.slice();
-  if(v&&!cargo.state.locked)for(const z of [-2.4,0,2.4])chart.site.boxes.push(hullSection('apc',v,z,1.51,2.22));
+  // A single 3.02 m square cuts across the hatch at diagonal headings.
+  // Two overlapping rows stay within 1.83 m of the side at any yaw and
+  // leave the dismount centre (2.34 m) clear for a .38 m capsule.
+  if(v&&!cargo.state.locked)for(let i=-3;i<=3;i++)for(const x of [-.744,.744])
+   chart.site.boxes.push(hullSection('apc',v,i*1.04,.766,2.22,x));
  }
  function access(){
   const choices=[{kind:'ship',...height(door('ship'))}];
@@ -83,7 +87,7 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
   if(s.role!=='marine'||!p.grounded||p.down||s.survey.work)return deny('busy');
   const target=access();
   if(!target)return deny('hatch');
-  if(target.kind==='apc'){v.on=v.fuel>0;v.moored=false;v.doorOpen=false;}
+  if(target.kind==='apc'){v.on=v.fuel>0&&v.engine>8&&!s.apcDrive?.isolated;v.moored=false;v.doorOpen=false;}
   p.vx=p.vy=p.vz=0;p.torch=false;
   selectRole(target.kind);return ok;
  }
@@ -105,8 +109,10 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
   }
   if(id==='engine'){
    if(s.role!=='apc'||!nearStop(v))return deny('halt');
+   if(s.seat.index!==0)return deny('driverOnly');
    if(v.fuel<=0||v.lost)return deny('lost');
-   v.on=!v.on;return ok;
+   if(v.engine<=8)return deny('power');
+   v.on=!v.on;if(s.apcDrive)s.apcDrive.isolated=!v.on;return ok;
   }
   if(!['deploy','load','pause'].includes(id))return deny('unknown');
   if(!deck.ready)return deny('terrain');
@@ -143,7 +149,9 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
    if(drive.aboard&&!v.lost){
     const gun=turret.active;
     if(gun&&i.reload&&!v.reload&&v.belts&&v.rounds<apc.charge)v.reload=2.3;
-    stepMotion(v,apc,chart,gun?{brake:true}:i,dt,null,ctx);
+    const driving=s.seat.index===0&&!s.transfer&&!s.cabin?.park&&!s.apcDrive?.isolated&&!v.doorOpen;
+    if(s.apcDrive)ctx.apc=s.apcDrive;
+    stepMotion(v,apc,chart,driving?i:{brake:true},dt,null,ctx);
     if(gun){
      const change=Number.isFinite(i.yaw)?wrap(i.yaw-v.yaw-v.gun):0;
      const elevation=Number.isFinite(i.pitch)?i.pitch-v.aim:0;
@@ -171,6 +179,6 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
   return {...eye,yaw:Math.atan2(focus.x-eye.x,focus.z-eye.z),pitch:Math.atan2(focus.y-eye.y,planar(eye,focus))};
  }
  refresh();
- return {cargo,turret,access,command,step,present,moving,observe,alignment,door,refresh,
+ return {cargo,turret,access,command,step,present,moving,observe,alignment,door,refresh,obstacle:ctx.obstacle,get sightBoxes(){return sightChart.site.boxes;},
   get canDepart(){return !cargo||cargo.state.canDepart||s.abandoned;},get liftState(){return kernel?.state??null;}};
 }

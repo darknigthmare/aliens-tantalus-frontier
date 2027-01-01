@@ -29,7 +29,7 @@ export function createLandingGround(body,{lat,lon,yaw,hasAPC}){
  const floorM=terrainHeight(body,lat,lon),origin=terrainPoint(body,lat,lon,floorM),radius=body.radiusM+floorM;
  const deck={x:0,y:0,z:0,yaw,halfWidth:2.46,start:4.65,end:STAGE+3.1,fade:3.5,active:false};
  const cache=new Map();
- let pads=null;
+ let pads=null,works=null;
  function sample(x,z){
   const key=x+':'+z,hit=cache.get(key);
   if(hit)return hit;
@@ -72,14 +72,18 @@ export function createLandingGround(body,{lat,lon,yaw,hasAPC}){
  function ground(x,z){
   const p=sample(x,z);
   const y=deck.active&&x*x+z*z<500?deckHeight(x,z,p.y):p.y;
-  return pads?pads.floor(x,z,y):y;
+  const level=pads?pads.floor(x,z,y):y;
+  return works?works.floor(x,z,level):level;
  }
  function point(x,y,z){return xyz(basis,x,y+radius,z);}
  function observe(p){
   const c=terrainCoordinates(body,point(p.x,p.y,p.z));
   const frame=terrainFrame(c.lat,c.lon),cos=Math.cos(p.pitch);
   const aim=xyz(basis,Math.sin(p.yaw)*cos,Math.sin(p.pitch),Math.cos(p.yaw)*cos);
-  return {...c,heightM:c.altitudeM-terrainHeight(body,c.lat,c.lon),
+  // Preserve the radial altitude while reporting clearance to the real
+  // floor in a gallery or excavation, not the untouched planet above it.
+  const floor=works?.floor(p.x,p.z,null);
+  return {...c,heightM:floor==null?c.altitudeM-terrainHeight(body,c.lat,c.lon):p.y-floor,
    yaw:Math.atan2(dot(aim,frame.west),dot(aim,frame.north)),pitch:Math.asin(clamp(dot(aim,frame.up),-1,1))};
  }
  function relative(f){
@@ -89,6 +93,7 @@ export function createLandingGround(body,{lat,lon,yaw,hasAPC}){
  }
  return {body,profile,basis,floorM,origin,deck,sample,ground,approach:(x,z)=>deckHeight(x,z,sample(x,z).y),local,observe,relative,point,
   wet:(x,z)=>sample(x,z).sea&&!pads?.dry(x,z),
-  setFoundations(plan){pads=plan;},reserved:(x,z,r)=>!!pads?.reserved(x,z,r),
-  dispose(){pads=null;cache.clear();}};
+  setFoundations(plan){pads=plan;},setGeology(plan){works=plan;},
+  reserved:(x,z,r)=>!!pads?.reserved(x,z,r)||!!works?.reserved(x,z,r),
+  dispose(){pads=works=null;cache.clear();}};
 }

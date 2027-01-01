@@ -1,7 +1,11 @@
 import {mapTexture,mapTextureNight,mapTextureLand} from '../game/planet-maps.mjs';
 import {terrainProfile} from '../game/planet-terrain.mjs';
+import {cutoutGLSL,cutoutTest,cutoutUniforms,uploadCuts} from './planet-cutouts.mjs';
 import {RING_PROFILES} from '../game/planet-rings.mjs';
 import {ringGLSL,moonGLSL} from './celestial-shadows.mjs';
+import {vehicleProjection,vehicleLightPass} from './planet-illumination.mjs';
+import {groundCloudGLSL,groundCloudPass} from './cloud-domain.mjs';
+import {createSea,seaFunctions,shoreline,swellNormal,seaRoughness,seaReflection} from './planet-water.mjs';
 
 function raster(T,source,format,space){
  if(!source)return null;
@@ -44,8 +48,15 @@ const varying=`
  varying vec3 vSurfaceRadial;
  varying vec3 vSurfaceDelta;
  varying vec2 vSurfaceChannels;
+ #ifdef PLANET_CLOUDS
+  varying float vBeam;
+ #endif
 `;
 const declarations=`
+ ${cutoutGLSL}
+ #ifdef PLANET_MOTORS
+  ${vehicleProjection}
+ #endif
  uniform vec4 surfaceCaster,solarOccultation;
  ${moonGLSL}
  #ifdef PLANET_RINGS
@@ -55,10 +66,13 @@ const declarations=`
  uniform vec3 nearOrigin,farOrigin,surfaceSun,airTint;
  uniform vec2 deposits;
  uniform mat3 surfaceBasis;
- uniform float airDensity,surfaceTime;
+ uniform float airDensity;
  uniform bool withDay,withNight,isStar,isGas,isJupiter,isIce,hasImpact;
  uniform int planetSeed,surfaceQuality;
  uniform float inverseRadius;
+ #ifdef PLANET_SEAS
+  ${seaFunctions}
+ #endif
  // RGB slopes in the same Earth-fixed frame as the mesh. Triplanar
  // coordinates preserve a continuous pattern on every face and at the poles.
  vec4 terrainLayer(vec3 q,vec3 w){
@@ -87,7 +101,10 @@ const surface=`
  vec3 radial=normalize(vSurfaceRadial);
  vec3 weights=radial*radial;weights*=weights;weights/=dot(weights,vec3(1.));
  float rangeM=length(vViewPosition);
- float water=smoothstep(.22,.77,vSurfaceChannels.x);
+ float water=0.;
+ #ifdef PLANET_SEAS
+  float coastAtlas=vSurfaceChannels.x-.5;
+ #endif
  float lamp=vSurfaceChannels.y;
  float film=0.;
  float noon=dot(surfaceBasis*radial,surfaceSun);
@@ -97,9 +114,14 @@ const surface=`
    vec2 gx=dFdx(geo),gy=dFdy(geo);
    gx.x-=floor(gx.x+.5);gy.x-=floor(gy.x+.5);
    diffuseColor.rgb=textureGrad(planetDay,geo,gx,gy).rgb;
-   water=1.-smoothstep(.42,.58,textureGrad(planetLand,geo,gx,gy).r);
+   #ifdef PLANET_SEAS
+    coastAtlas=128./255.-textureGrad(planetLand,geo,gx,gy).r;
+   #endif
    if(withNight)lamp=textureGrad(planetNight,geo,gx,gy).r;
  }
+ #ifdef PLANET_SEAS
+  ${shoreline}
+ #endif
  vec3 relief=vec3(0.);
  if(!withDay){
   // Break up the sparse vertex tints between distant LOD rings with
@@ -137,7 +159,10 @@ const surface=`
  }
  if(!isGas&&!isStar&&rangeM<180000.){
    vec3 local=vSurfaceDelta+nearOrigin;
-   vec3 phase=vec3(.29,-.064,.19)*surfaceTime*water;
+   vec3 phase=vec3(0.);
+   #ifdef PLANET_SEAS
+    phase=vec3(.34,-.16,.22)*sin(seaPhase.xyz)*water;
+   #endif
    // Domain bends have periods dividing the floating-origin wraps (262144
    // and 1024 m). They stay attached during flight, across tiles and wraps.
    // Fade a layer before the projected grain collapses to a screen grid.
@@ -168,15 +193,29 @@ const surface=`
     relief*=1.-.32*film-.19*frost;
    }
  }
+ #ifdef PLANET_SEAS
+  ${swellNormal}
+ #endif
 `;
 const lighting=`
+ ${cutoutTest}
  if(isStar)outgoingLight=diffuseColor.rgb*2.7;
  else{
   // Water reflects a grazing layer of the local atmosphere. Urban light
   // uses the night raster and the actual solar terminator for this pixel.
-  float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
-  outgoingLight=mix(outgoingLight,airTint,water*fresnel*.64*smoothstep(-.12,.1,noon)*clamp(airDensity*32000.,0.,1.));
-  outgoingLight*=mix(.27,1.,smoothstep(-.17,.09,noon));
+  #ifdef PLANET_SEAS
+   ${seaReflection}
+  #endif
+  // The terminator darkens the sky contribution. Local lamps and the torch
+  // must retain their measured falloff after sunset.
+  float ambientScale=mix(.27,1.,smoothstep(-.17,.09,noon));
+  outgoingLight*=ambientScale;
+  #ifdef PLANET_MOTORS
+   if(noon<.09&&rangeM<390.)outgoingLight+=(1.-ambientScale)*(reflectedLight.directDiffuse+reflectedLight.directSpecular);
+  #endif
+  #ifdef PLANET_CLOUDS
+   outgoingLight*=vBeam;
+  #endif
   if(solarOccultation.x>0.){
    vec3 localNormal=surfaceBasis*radial;
    float transmission=moonShade(localNormal,surfaceSun,surfaceCaster,solarOccultation.y);
@@ -185,12 +224,15 @@ const lighting=`
    #endif
    outgoingLight*=mix(1.,.026+.974*transmission,solarOccultation.x);
   }
+  #ifdef PLANET_MOTORS
+   ${vehicleLightPass}
+  #endif
   outgoingLight+=vec3(1.,.55,.18)*lamp*lamp*1.18*(1.-smoothstep(-.18,.09,noon));
   outgoingLight=mix(outgoingLight,airTint,1.-exp(-rangeM*airDensity));
  }
 `;
 
-export function createSurfaceMaterial(T,body){
+export function createSurfaceMaterial(T,body,cloudDomain,motors){
  const profile=terrainProfile(body),grain=surfaceNoise(T);
  const day=raster(T,mapTexture(body),T.RGBAFormat,T.SRGBColorSpace),night=raster(T,mapTextureNight(body),T.RedFormat);
  const land=raster(T,mapTextureLand(body),T.RedFormat);
@@ -198,30 +240,41 @@ export function createSurfaceMaterial(T,body){
  material.name='SPEE · relief';
  const ring=RING_PROFILES[body.id];
  if(ring)material.defines.PLANET_RINGS=1;
+ const sea=profile.water&&!profile.gas&&!profile.star?createSea(T,body):null;
+ if(sea)material.defines.PLANET_SEAS=1;
+ const clouds=cloudDomain&&profile.air&&!profile.gas&&!profile.star?cloudDomain:null;
+ if(clouds)material.defines.PLANET_CLOUDS=1;
+ const local=motors&&!profile.gas&&!profile.star?motors:null;
+ if(local)material.defines.PLANET_MOTORS=1;
  const uniforms={
+  ...cutoutUniforms(T),
+  ...local,...clouds,...sea?.uniforms,
   deposits:{value:new T.Vector2()},surfaceEye:{value:new T.Vector3()},inverseRadius:{value:1/body.radiusM},
   surfaceCaster:{value:new T.Vector4()},solarOccultation:{value:new T.Vector4()},
   nearOrigin:{value:new T.Vector3()},farOrigin:{value:new T.Vector3()},surfaceBasis:{value:new T.Matrix3()},
-  surfaceSun:{value:new T.Vector3()},surfaceTime:{value:0},airTint:{value:new T.Vector3()},airDensity:{value:0},
+  surfaceSun:{value:new T.Vector3()},airTint:{value:new T.Vector3()},airDensity:{value:0},
   planetDay:{value:day},planetNight:{value:night},planetLand:{value:land},planetGrain:{value:grain},
   surfaceQuality:{value:1},planetSeed:{value:profile.hash},hasImpact:{value:profile.impact},isIce:{value:profile.ice},isJupiter:{value:body.id==='jupiter'},
   withDay:{value:!!day},withNight:{value:!!night},isGas:{value:profile.gas},isStar:{value:profile.star}
  };
  material.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,uniforms);
-  shader.vertexShader=varying+'uniform vec3 surfaceEye; uniform float inverseRadius; attribute vec2 surfaceChannels;\n'+shader.vertexShader
+  shader.vertexShader=varying+groundCloudGLSL+'uniform vec3 surfaceEye; uniform float inverseRadius; attribute vec2 surfaceChannels;\n'+shader.vertexShader
    .replace('#include <begin_vertex>',`#include <begin_vertex>
     vSurfaceDelta=position;
     vSurfaceRadial=surfaceEye+position*inverseRadius;
-    vSurfaceChannels=surfaceChannels;`);
+    vSurfaceChannels=surfaceChannels;
+    ${groundCloudPass}`);
   shader.fragmentShader=varying+declarations+shader.fragmentShader
    .replace('#include <color_fragment>','#include <color_fragment>\n'+surface)
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(mix(roughnessFactor,.29,film),.21,water);')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(mix(roughnessFactor,.29,film),.21,water);\n#ifdef PLANET_SEAS\n'+seaRoughness+'\n#endif')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal-mat3(viewMatrix)*surfaceBasis*relief*mix(.18,1.,smoothstep(-.08,.22,noon)));')
    .replace('#include <opaque_fragment>',lighting+'\n#include <opaque_fragment>');
  };
  function update(f,eye,basis){
+  uploadCuts(uniforms,f);
   const u=uniforms,air=f.terrainLighting;
+  sea?.update(f);
   const c=f.atmosphere===false||f.weather?.enabled===false?null:f.air?.conditions;
   const frost=c?.frost??0;
   u.deposits.value.set(Math.max(0,(c?.wetness??0)-frost),frost);
@@ -234,7 +287,7 @@ export function createSurfaceMaterial(T,body){
   if(caster)u.surfaceCaster.value.set(caster.x,caster.y,caster.z,caster.w);
   else u.surfaceCaster.value.set(0,0,0,0);
   u.surfaceSun.value.copy(shadow?.light??f.sun??{x:0,y:1,z:0}).normalize();
-  u.surfaceTime.value=f.calm?0:f.time||0;u.surfaceQuality.value=f.quality??1;
+  u.surfaceQuality.value=f.quality??1;
   u.airDensity.value=air?.density||0;u.airTint.value.fromArray(air?.hazeColor??[.13,.21,.33]);
  }
  function dispose(){material.dispose();grain.dispose();day?.dispose();night?.dispose();land?.dispose();}

@@ -1,3 +1,4 @@
+import {cabinInput} from './planet-cabin-controls.mjs';
 import {defaultAction} from './navigation-labels.mjs';
 import {bound,wrap} from '../../src/spee/game/orbital-mechanics.mjs';
 
@@ -6,7 +7,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
  const reset=()=>{yaw=pitch=look.yaw=look.pitch=0;zoom=1;};
  const camera=()=>({lookYaw:yaw,lookPitch:pitch,zoom});
  function wheel(event){
-  if(G.panel||G.fadeBusy||sim.site)return;
+  if(G.panel||G.fadeBusy||sim.site||sim.flightDeck?.active)return;
   event.preventDefault();
   zoom=bound(zoom*Math.exp(-event.deltaY*.001),.82,4.4);
  }
@@ -26,11 +27,12 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
    return menu('system',{star:sim.s.systemId,body:sim.s.bodyId});
   }
   if(id==='camera')return changeCamera();
+  if(id==='flightDeck')return send(id,'toggle');
   if(id==='recenter')return recenter();
   if(id==='primary')return handle(defaultAction(sim,opt.lang!=='en')[0]);
   send(id);
  }
- const siteRole=()=>sim.site?.turret?.active?'turret':sim.site?.state.role;
+ const siteRole=()=>sim.site?.cabin?.station??(sim.site?.turret?.active?'turret':sim.site?.state.role);
  function sync(){
   const role=siteRole()??(sim.s.mode==='manual'||sim.s.mode==='assist'?'pilot':'passenger');
   if(role!==mode){reset();mode=role;}
@@ -43,6 +45,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   delete i.yaw;delete i.pitch;
   if(hit('Tab')||H(8)){menu('flight');return;}
   if(hit('F2'))toggleHud();
+  if(site&&cabinInput(site,i,{hit,down,H,P},send,dx,dy))return;
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!foot){
    handle('primary');i.use=i.usePressed=false;return;
   }
@@ -86,7 +89,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
     if(hit('KeyR')||H(3))send('return');
     if(hit('KeyJ'))send('launch','manual');
     if(hit('KeyH'))send('service');
-    if(hit('KeyB')||H(11))reset();
+    if(hit('KeyB')||H(11))handle('camera');
    }
    return;
   }
@@ -99,7 +102,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   if(hit('KeyT')||H(14))return handle('targetObject');
   if(hit('KeyC'))return handle('nearest');
   if(hit('KeyM'))return menu('surface');
-  if(hit('KeyI'))return menu('flight');
+  if(hit('KeyI'))return handle('flightDeck');
   if(hit('KeyB')||H(11))handle('camera');
   if(hit('KeyX'))reset();
   if(hit('KeyY')||H(5))send('warp');

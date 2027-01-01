@@ -2,8 +2,11 @@
 import {MINERALS,SURVEY_RULES as rules} from '../../src/spee/game/planet-survey.mjs';
 import {crewNames,crewReasons,crewButtons,crewReport} from './planet-team-panel.mjs';
 import {postNames,postReasons,postButtons,postReport} from './planet-operation-panel.mjs';
+import {geologyNames,geologyReasons,geologyButtons,geologyReport} from './planet-geology-panel.mjs';
+import {CABIN_TEXT} from '../../src/spee/game/planet-cabin-labels.mjs';
+import {cabinButtons,cabinReadout} from './planet-cabin-panel.mjs';
 const names={
- ...crewNames,...postNames,
+ ...crewNames,...postNames,...geologyNames,
  siteNext:['Lieu suivant','Next site'],sitePower:['Rétablir le courant','Restore power'],siteHatch:['Ouvrir le sas','Open hatch'],
  siteShut:['Fermer le sas','Close hatch'],siteChannel:['Orienter +45°','Turn +45°'],siteBack:['Orienter −45°','Turn −45°'],
  siteLog:['Consigner','Record'],siteReview:['Relire','Review'],ship:['Pilote','Pilot'],apc:['Conduite M577','M577 driver'],marine:['À pied','On foot'],gunner:['Tireur M577','M577 gunner'],
@@ -22,7 +25,8 @@ const names={
  ...MINERALS
 };
 const messages={
- ...crewReasons,...postReasons,
+ ...CABIN_TEXT,
+ ...crewReasons,...postReasons,...geologyReasons,
  threshold:['Dégagez le passage du sas','Clear the doorway'],
  facility:['Structure au sol · utilisez la zone de poser','Structure below · use landing area'],
  power:['Réenclenchez le disjoncteur','Reset the breaker'],siteRange:['Approchez du panneau','Approach the panel'],
@@ -76,9 +80,12 @@ export function siteActions(site,fr=true){
  };
  if(s.rescue)return a;
  if(site.stranded()){add('rescue');return a;}
- if(s.survey.work||site.facilities.busy||site.team?.busy||site.operations?.busy){add('cancel');return a;}
+ if(s.survey.work||site.facilities.busy||site.team?.busy||site.operations?.busy||site.geology?.busy){add('cancel');return a;}
+ if(!n.team?.open&&!n.team?.carry&&!n.post?.preview&&!n.post?.abort&&geologyButtons(n.geology,add))return a;
  if(postButtons(n.post,add))return a;
  if(crewButtons(site,n,fr,a))return a;
+ if(cabinButtons(site,fr,a))return a;
+ if(!gun&&n.geology)add('geologyMenu');
  if(walking){
   if(n.action==='pickup')add('pickup');
   const place=n.facility;
@@ -114,9 +121,11 @@ export function siteActions(site,fr=true){
  return a;
 }
 export function siteReadout(site,fr=true){
+ if(site.cabin?.active&&!site.stranded()&&!site.state.rescue&&!site.state.team?.open)return cabinReadout(site,fr,siteReason);
  const s=site.state,n=site.nearby(),r=s.survey,gun=!!site.turret?.active,apc=s.role==='apc',walking=s.role==='marine';
  const l=id=>text(names,id,fr),cargo=site.motors.liftState,v=s.apc,probe=site.survey.pups();
  const role=l(gun?'gunner':s.role),status=[],lines=[],quiet=[];
+ const geoTask=geologyReport(n.geology,lines,fr,direction,siteReason);
  const postTask=postReport(n.post,lines,fr,direction);
  const crewTask=crewReport(n.team,lines,fr,direction,quiet);
  const place=n.facility;
@@ -140,7 +149,7 @@ export function siteReadout(site,fr=true){
   lines.push(g.safety?l('safe'):Math.round(g.range)+' m');
  }else if(walking){
   const d=n.deposits[0],am=site.field.ammoReading;
-  if(d)lines.push((d.mineral?l(d.mineral):fr?'Gisement':'Deposit')+' · '+direction(d));
+  if(d&&!(n.geology?.target==='drill'&&n.geology.active))lines.push((d.mineral?l(d.mineral):fr?'Gisement':'Deposit')+' · '+direction(d));
   if(!s.player.unarmed&&am)status.push((fr?'Tir ':'Ammo ')+(am.exact?am.count+'/'+am.capacity:Math.round(am.fraction*100)+' %'));
   lines.push('PUPS '+(probe.offline?siteReason('link',fr):Math.ceil(probe.charge)+' %')+' · '+(fr?'Balises ':'Beacons ')+r.stock.length+'/'+rules.beacons);
   if(n.probeContact)lines.push('PUPS · '+direction(n.probeContact));
@@ -158,7 +167,8 @@ export function siteReadout(site,fr=true){
  const reason=s.confirm?s.confirm.id==='rescue'?'confirmRescue':'confirmAbandon':s.rescue?null:
   site.stranded()?'rescue':s.warning??(s.role==='ship'&&site.canDepart().reason);
  const objective=s.rescue?l('rescue')+' '+Math.ceil(s.rescue.left)+' s':(r.work?l(r.work.kind)+' '+r.work.time.toFixed(1)+' s':
-  place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':n.team?.work||n.team?.carry?crewTask:postTask?postTask:crewTask?crewTask:
+  place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':n.team?.work||n.team?.carry?crewTask:
+  n.geology?.open&&!n.team?.open&&!n.post?.preview&&!n.post?.abort?geoTask:postTask?postTask:crewTask?crewTask:geoTask?geoTask:
   place?.note?(fr?place.note.fr:place.note.en):
   place&&walking&&!place.recorded&&!site.survey.pack().length?l(place.objective)+' · '+direction(place):
   walking?(site.survey.pack().length?fr?'Déposez les tubes au sas':'Stow samples at a hatch':fr?'Analysez le terrain':'Survey the ground'):

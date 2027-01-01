@@ -1,8 +1,10 @@
 // Continuous survey flight. Simulation is independent of Three, the DOM and
 // the clock. All public coordinates use SI units or explicit light-years.
+import {at} from './patrol-chart.mjs';
 import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
-import {createSurveyLog,operationTotals} from './survey-log.mjs';
+import {createOrbitalConsole} from './orbital-console.mjs';
+import {createSurveyLog,operationTotals,geologyTotals} from './survey-log.mjs';
 import {mapWater} from './planet-maps.mjs';
 import {terrainHeight,terrainProfile} from './planet-terrain.mjs';
 import {airState} from './air-layers.mjs';
@@ -134,11 +136,13 @@ export function createSpaceFlight(options={},saved=null){
   check(atlas.get(s.origin.systemId).has(s.origin.bodyId));
  }
  s.operations=operationTotals(s.operations);
+ s.geology=geologyTotals(s.geology);
  if(options.localOnly)check(s.localOnly&&s.origin.systemId===options.systemId);
  let site=null,events=[],disposed=false;
  const place=()=>overBody(body,s.stamp,s.r,s.v);
  const signal=(key,extra={})=>{
   if(events.length===96)events.shift();
+  flightDeck.receive(key);
   events.push({key,t:s.time,...extra});
  };
  function pilotHeading(f,k){
@@ -169,8 +173,11 @@ export function createSpaceFlight(options={},saved=null){
   if(site.state.apc&&typeof s.apc?.lights==='boolean')site.state.apc.lights=s.apc.lights;
   s.kit.arsenal=s.kit.medical=null;s.apc=null;s.cargo=null;
  }
+ const flightDeck=createOrbitalConsole({s,spec,getSite:()=>site,observe:()=>observer({sky:false}),
+  signal,command:takeControl,places:()=>log.history(s),from:options.cockpit});
  if(!source)arriving();
  else if(source.site)createSite(source.site);
+ flightDeck.mode();
  function checkpoint(){
   return {version:1,state:copy(s),journal:log.checkpoint(),site:site?.checkpoint()??null};
  }
@@ -204,6 +211,7 @@ export function createSpaceFlight(options={},saved=null){
   const {field,arsenal,medical,apc,cargo,lostAPC}=result;
   if(result.crew)s.crew=result.crew;
   s.operations=operationTotals(s.operations,result.operations);
+  s.geology=geologyTotals(s.geology,result.geology);
   for(const id of field.returnedToRack??[])if(!s.rackReturns.includes(id))s.rackReturns.push(id);
   if(result.journal){
    log.depart(s,result.journal);
@@ -291,10 +299,11 @@ export function createSpaceFlight(options={},saved=null){
  }
  function takeControl(name,value){
   if(disposed)return fail('inactive');
+  if(name==='flightDeck')return flightDeck.dispatch(value);
   if(name==='note'){
    const f=site?site.observer():place();
    if(!String(value??'').trim())return fail('empty');
-   log.record(s,'note',f,value);signal('recorded');
+   log.record(s,'note',f,value,site?.origin);signal('recorded');
    return OK;
   }
   if(name==='warp'){
@@ -324,6 +333,7 @@ export function createSpaceFlight(options={},saved=null){
   if(name==='launch')return site?leaveSite(value==='manual'):dock(true);
   if(name==='return')return returnToCarrier();
   if(name==='rescue'&&!site)return recall();
+  if(site?.cabin?.active&&['service','supply'].includes(name))return fail('pilot');
   if(name==='supply'){
    if(site?.state.role!=='ship'||s.main.fuel>=spec.tank*.14)return fail('serviceable');
    // The tanker brings only the reserve needed for the climb back to port.
@@ -350,12 +360,13 @@ export function createSpaceFlight(options={},saved=null){
    }
    return OK;
   }
-  if(site)return site.command(name);
   if(name==='camera'){
+   if(site?.cabin?.active||site&&site.state.role!=='ship')return fail('seat');
    const next=value??(s.camera+1)%3;
    if(![0,1,2].includes(next))return fail('camera');
    s.camera=next;return OK;
   }
+  if(site)return site.command(name);
   if(name==='gear'){
    if(!piloting.has(s.mode))return fail('manualOnly');
    if(s.main.systems.gear<7)return fail('damage');
@@ -487,18 +498,31 @@ export function createSpaceFlight(options={},saved=null){
    if(s.main.fuel<=0&&s.mode!=='manual'){s.mode='manual';signal('empty');}
   }
  }
+ function command(id,arg){
+  const r=takeControl(id,arg);
+  flightDeck.mode();
+  return r;
+ }
  function update(dt,input={}){
+  advance(dt,input);
+  flightDeck.mode();
+ }
+ function advance(dt,input){
   if(disposed||s.mode==='distress')return;
   if(!finite(dt)||dt<0||dt>.100001)throw Error('Invalid helm time step');
   if(!dt)return;
   dt=Math.min(.1,dt);
+  input=flightDeck.update(dt,input);
   if(site){
    s.stamp+=dt;s.time+=dt;
+   const toCockpit=site.state.transfer?.to;
    site.step(dt,input);s.thermal*=Math.exp(-dt/52);
+   if(toCockpit?.unit==='main'&&toCockpit.index===0&&site.state.seat===toCockpit)s.camera=1;
    for(const e of site.drain()){
-    if(e.key==='postMission')log.operation(s,e);
+    if(e.key==='postMission')log.operation(s,e,site.origin);
+    if(e.key==='geology')log.geology(s,e,site.origin);
     if(e.key==='landmark'&&e.action==='recorded'){
-     log.record(s,'landmark',e,e.id);
+     log.record(s,'landmark',e,e.id,site.origin);
     }
     if(events.length>=96)events.shift();
     events.push(e);
@@ -517,9 +541,13 @@ export function createSpaceFlight(options={},saved=null){
   tickEquipment(s.main,adv);
   s.thermal*=Math.exp(-adv/80);
  }
- function observer({sky=true}={}){
+ function observer({sky=true,pilotEye=null}={}){
   const traveling=voyage(s.mode),moored=s.mode==='berth'||traveling;
   const p=site?site.observer():{...place(),yaw:s.yaw,pitch:s.pitch,roll:s.roll,role:moored?'carrier':'ship'};
+  if(pilotEye&&site?.state.role==='ship'&&s.camera===1&&!site.cabin?.active){
+   const q=at(site.state.main,...pilotEye);
+   Object.assign(p,site.land.observe({...q,pitch:0}));
+  }
   const skipPrimary=traveling&&p.altitudeM>47*body.radiusM;
   const skyView=sky?objectsAt(system,body,s.stamp,p):null;
   const f={...p,...skyView,body,system,skipPrimary,role:p.role,roll:p.roll??0,stamp:s.stamp,time:s.time,
@@ -549,11 +577,11 @@ export function createSpaceFlight(options={},saved=null){
    arsenal:p?.arsenal??kit.arsenal,medical:p?.medical??kit.medical,health:p?.health??kit.perks.startHealth??100,
    sightIntegrity:p?.sightIntegrity??kit.perks.sightIntegrity??100,equipment:p?.equipment??kit.perks.equipment,
    medkits:site?.field.player.medkits??kit.perks.medkits,armor:site?.field.player.armor??kit.perks.armorLimit,
-   operations:operationTotals(s.operations,site?.state.operations),
+   operations:operationTotals(s.operations,site?.state.operations),geology:geologyTotals(s.geology,site?.geology?.result()),
    specimens:log.book.sites.reduce((n,q)=>n+q.data.survey.samples.filter(a=>a.place==='ship').length,0)};
  }
- return {s,spec,atlas,log,get system(){return system;},get body(){return body;},get site(){return site;},
+ return {s,spec,atlas,log,flightDeck,get system(){return system;},get body(){return body;},get site(){return site;},
   get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
-  quote,step:update,command:takeControl,observer,checkpoint,summary,history:()=>log.history(s),
+  quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};
 }
