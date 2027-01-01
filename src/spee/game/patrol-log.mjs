@@ -80,7 +80,14 @@ export function createDutyBook(raw,ports){
     const systems=yard.load.effects;
     const surveyed=fresh('relay',report.surveyed),parcels=fresh('goods',report.delivered),people=fresh('people',report.rescued),visited=fresh('call',report.visited.slice(1));
     outcome={req:parcels*32+people*25+surveyed*9,xp:Math.round((surveyed*10+parcels*12+people*18+visited*6)*(1+.035*systems.research)),surveyed,parcels,people,visited};
-   }else if(kernel.state.phase==='transit')kernel.command('land',{anchor:{...HANGAR_C.ship,y:0},siteId:'vesta6-C',location:'hangar'});
+   }else if(live.cargo){
+    const c=kernel.state;
+    // The tug brings the locked or half-loaded ramp back with its own craft.
+    // A deployed APC stays at its last pose until a second flight or explicit tow.
+    if(c.phase==='transit')kernel.command('land',{anchor:{...HANGAR_C.ship,y:0},siteId:'vesta6-C',location:'hangar'});
+    else if(c.location==='surface'&&c.phase!=='deployed')kernel.command('tender',{receipt:c.siteId,evacuated:true});
+    else if(c.controlled)kernel.command('pause');
+   }
    units.set(report.id,report.condition);
    if(report.apcCondition)units.set(M577.id,report.apcCondition);
    settle(report,outcome);

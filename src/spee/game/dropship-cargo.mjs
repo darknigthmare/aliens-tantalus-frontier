@@ -65,7 +65,8 @@ export function createDropshipCargo(checkpoint=null){
    }
    if(action==='tender'){
     // Explicit recovery after a failed patrol. The career charges the tow and advances its clock.
-    if(s.location!=='surface'||s.phase!=='deployed'||!s.siteId.startsWith('patrol-')||options.receipt!==s.siteId)return refusal('destination');
+    const recovery=options.evacuated===true&&(active(s)||s.phase==='secured');
+    if(s.location!=='surface'||s.phase!=='deployed'&&!recovery||!s.siteId.startsWith('patrol-')||options.receipt!==s.siteId)return refusal('destination');
     const fresh=createDropshipCargo().checkpoint();fresh.vehicle.hp=s.vehicle.hp;s=fresh;blocked=null;
     return {ok:true,phase:s.phase};
    }

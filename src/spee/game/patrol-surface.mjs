@@ -32,7 +32,7 @@ export function stowSurface(op){
 export function aperture(q){
  const [w,,l]=q.size;
  if(q.shape==='apc')return {x:-2.34,y:0,z:.22};
- if(q.shape==='drop')return {x:-3.24,y:0,z:5.28};
+ if(q.shape==='drop')return {x:-3.51,y:0,z:4.7};
  return {x:-w*.5-.85,y:0,z:l*.12};
 }
 export function inHull(p,v,q,r=.33){
@@ -46,11 +46,19 @@ export function compartments(q){
  const [w,h,l]=q.size,drop=q.shape==='drop',apc=q.shape==='apc',ship=q.family==='ship',slim=['bike','loader','remote','probe'].includes(q.shape);
  const deck=apc?.56:drop?2.16:ship?Math.min(h*.45,6):h*.31;
  const x=apc?.64:drop?.76:slim?.14:Math.min(w*.33,3);
- const a=apc?-2.86:drop?.18:Math.max(-l*.29,-6),b=apc?1.77:drop?5.84:Math.min(l*.34,9);
+ const a=apc?-2.86:drop?-2.91:Math.max(-l*.29,-6),b=apc?1.77:drop?5.12:Math.min(l*.34,9);
  const door=aperture(q),entry={x:-x*.58,y:deck,z:clamp(door.z,a,b),yaw:Math.PI*.5};
  const seats=q.seats.map((s,i)=>{
   if(apc&&i<3)return [{x:.3,y:1.72,z:1.72,yaw:0},{x:0,y:3.06,z:-.68,yaw:0},{x:.02,y:1.5,z:-.55,yaw:-Math.PI/2}][i];
-  if(drop&&i<2)return {x:i?.77:0,y:3.16,z:i?4.08:5.3,yaw:0};
+  if(apc){
+   const [x,z]=[[.87,.34],[.87,-.6],[.87,-1.62],[.87,-2.61],[-.83,-2.6]][i-3];
+   return {x,y:1.72,z,yaw:-Math.sign(x)*Math.PI/2};
+  }
+  if(drop&&i<2)return {x:0,y:i?4.93:4.66,z:i?7.11:7.85,yaw:0};
+  if(drop){
+   const side=i%2?-1:1;
+   return {x:side*.97,y:deck+1.16,z:a+.48+Math.floor((i-2)/2)*1.61,yaw:-side*Math.PI/2};
+  }
   const row=Math.floor(i/2),n=Math.ceil(q.seats.length/2);
   return {x:slim?0:(i%2?-1:1)*x*.64,y:deck+(slim?.92:1.07),z:b-.15-(n===1?0:row*(b-a-.34)/(n-1)),yaw:s.role==='commander'?-1.57:0};
  });

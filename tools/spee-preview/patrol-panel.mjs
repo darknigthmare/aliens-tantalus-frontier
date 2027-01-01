@@ -1,0 +1,190 @@
+import {distance,planar,wrap} from '../../src/spee/game/patrol-chart.mjs';
+import {ORDERS,occupant} from '../../src/spee/game/patrol-crew.mjs';
+const names={
+ hangar:['Pont C','Deck C'],ground:['Au sol','Landed'],bay:['Sortie du porteur','Clearing carrier'],orbit:['Orbite','Orbit'],entry:['Haute atmosphère','Upper atmosphere'],clouds:['Couche nuageuse','Cloud layer'],approach:['Approche','Approach'],hover:['Vol stationnaire','Hover'],
+ land:['Surface','Surface'],track:['Voie ferrée','Rail'],shaft:['Puits','Shaft'],ocean:['Eaux côtières','Coastal waters'],mooring:['Amarrage','Docking'],
+ driver:['Pilote','Pilot'],gunner:['Tireur','Gunner'],commander:['Commandement','Command'],passenger:['Passager','Passenger'],remote:['Télécommande','Remote'],marine:['À pied','On foot'],cabin:['Cabine','Cabin'],
+ chase:['Extérieur','Chase'],cockpit:['À bord','First person'],overhead:['Plongée','Overhead'],manual:['Manuel','Manual'],assist:['Assisté','Assisted'],auto:['Auto','Auto'],
+ parked:['Au parc','Parked'],loading:['Chargement du M577','Loading M577'],lifting:['Levage','Lifting'],secured:['M577 arrimé','M577 secured'],transit:['En soute','In hold'],
+ lowering:['Ouverture de la soute','Lowering bay'],unloading:['Débarquement','Unloading'],deployed:['M577 au sol','M577 deployed'],
+ follow:['Suivre','Follow'],hold:['Tenir','Hold'],sweep:['Reconnaître','Sweep'],cover:['Couvrir','Cover'],rally:['Embarquer','Rally'],evac:['Évacuer','Evacuate'],
+ checks:['Contrôle des systèmes','System check'],checked:['Contrôles terminés','Checks complete'],ignition:['Mise en poussée','Ignition'],flight:['Train rentré à 32 m','Gear up at 32 m'],
+ aboard:['Poste occupé','Aboard'],outside:['Pied au sol','Outside'],seatChanged:['Changement de poste','Changed seats'],contact:['Contact','Contact'],
+ computer:['Trajectoire engagée','Flight plan engaged'],arrived:['À destination','Arrived'],returned:['De retour à la base','Home again'],found:['Relais repéré','Relay found'],
+ clear:['Rien de nouveau','Nothing new'],passengerAboard:['Passager à bord','Passenger aboard'],freight:['Fret chargé','Cargo loaded'],rescued:['Passager en sécurité','Passenger safe'],delivered:['Fret livré','Cargo delivered'],
+ serviced:['Ravitaillement terminé','Resupplied'],mustered:['Escouade à bord','Squad aboard'],order:['Ordre reçu','Copy'],detached:['Départ sans le blindé','Leaving the APC'],targets:['Exercice en cours','Drill live'],
+ standDown:['Exercice terminé','Drill ended'],ping:['Touché pendant l’exercice','Training impact'],mountShot:['Tir','Shot'],impact:['Avarie','Damage'],
+ access:['Accès indisponible','Access unavailable'],away:['Hors de portée de la soute','Out of bay range'],busy:['Manœuvre en cours','Busy'],taken:['Siège déjà occupé','Seat occupied'],
+ stop:['Immobiliser le véhicule','Stop the vehicle'],here:['Déjà sur place','Already here'],dock:['Rejoindre une aire à faible vitesse','Stop at a marked berth'],wheel_support:['Appui de roue manquant','Wheel unsupported'],
+ actor:['Dégager la rampe','Clear the ramp'],obstacle:['Obstacle sur la rampe','Ramp obstructed'],blocked:['Trajet bloqué','Route obstructed'],align:['Réaligner le blindé','Align APC'],lost:['Véhicule hors service','Machine disabled'],
+ clearBay:['Libérer le blindé, fermer sa porte','Clear the APC and close its door'],secureFirst:['Arrimer le M577 ou autoriser le départ à vide','Secure the APC or authorise an empty flight'],
+ hatch:['Approcher de l’écoutille','Move to the hatch'],crew:['Rappeler l’escouade','Recall squad'],capacity:['Capacité atteinte','Full'],seat:['Prendre place','Take a seat'],ammo:['Bande indisponible','No belt available'],
+ gear:['Vérifier le train','Check gear'],sensors:['Capteurs indisponibles','Sensors offline'],power:['Vérifier moteur et carburant','Check engine and fuel'],
+ repair:['Immobilisation ou pièces nécessaires','Stop first or check spares'],door:['Fermer la porte','Close the door'],stock:['Réserve locale épuisée','Local supply exhausted'],noFreight:['Aucun transfert ici','No transfer here'],
+ flat:['Aire plane requise','Flat pad required'],sink:['Réduire la descente','Reduce sink rate'],perimeter:['Limite du secteur','Edge of sector'],
+ home:['Rejoindre la base','Return to base'],disembark:['Sortir du véhicule','Leave the vehicle'],unknown:['Indisponible','Unavailable']
+};
+export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,title,options,storage,touchDevice,touchKey}){
+ const {s,cargo,chart}=sim;
+ const l=(fr,en)=>opt.lang==='en'?en:fr,t=k=>names[k]?names[k][+(opt.lang==='en')]:k,pad=b=>b?.[opt.lang]??b?.fr??'—';
+ const root=h('div',{id:'patrol-ui'});ui.before(root);
+ const div=cls=>h('div',{cls}),id=div('flight-id'),detail=div('flight-detail'),radio=div('flight-radio'),marker=div('flight-marker');
+ const head=div('flight-heading'),meters=div('flight-meters'),hint=div('flight-hint'),keys=div('flight-keys'),alert=div('flight-alert');
+ const status=div('flight-band'),aim=div('flight-sight');
+ status.append(id,detail);aim.textContent='＋';root.append(status,radio,marker,head,meters,hint,keys,alert,aim);
+ let signature='',last=-1;
+ const hot=(label,action,arg=null,code=null)=>({label,action,arg,code});
+ function primary(){
+  const v=sim.body(),c=cargo?.state,stop=sim.zone(),role=sim.role();
+  if(s.transfer||s.walkTo||s.checks||s.launch||c?.controlled&&!c.paused||s.path||s.apcPath||s.order==='rally')return hot('×'+s.rate,'speed',null,'KeyY');
+  if(c?.controlled)return hot(l('Reprendre','Continue'),'cargo',null,'KeyK');
+  if(!s.seat){
+   if(sim.atHome()&&s.departed&&!sim.available.end)return hot(l('Clore la patrouille','End patrol'),'finish');
+   if(cargo?.present&&c.phase==='parked'&&!s.detached)return hot(l('Charger le M577','Load M577'),'cargo',null,'KeyK');
+   if(cargo?.ready&&cargo.present&&c.vehicle.hp>0){
+    const returnTrip=s.crew.some(m=>m.mount?.unit==='apc')||s.apcMoved;
+    if(returnTrip&&planar(s.apc,cargo.line)<.34)return hot(l('Récupérer le M577','Recover M577'),'cargo',null,'KeyK');
+    if(!returnTrip&&distance(s.player,s.apc)<35)return hot(l('Rejoindre le M577','Board M577'),'walkTo','apc');
+   }
+   const b=sim.deck.nearest();
+   if(distance(s.player,b.at)<3.05)return hot(l('Monter','Board')+' · '+sim.spec(b.unit).serialLabel,'board',b.unit,'KeyE');
+   if(distance(s.player,b.at)<42)return hot(l('Rejoindre','Walk to')+' '+sim.spec(b.unit).serialLabel,'walkTo',b.unit);
+   return hot(l('Scanner','Scan'),'scan');
+  }
+  if(role==='cabin')return hot(l('Siège pilote','Pilot seat'),'seat',0,'KeyE');
+  if(sim.active()==='apc'){
+   if(s.crew.some(m=>!m.aboard))return hot(l('Rappeler l’escouade','Recall squad'),'order','rally');
+   if(planar(v,cargo.line)>.35||Math.abs(wrap(v.yaw-s.main.yaw))>.06)return hot(l('Réaligner','Realign'),'align',null,'KeyR');
+   if(s.crew.some(m=>m.mount?.unit==='apc')||s.apcMoved)return hot(l('Descendre','Disembark'),'leave',null,'KeyE');
+   if(role!=='commander')return hot(l('Poste de commandement','Command seat'),'seat',2);
+   return hot(l('Déployer l’escouade','Deploy squad'),'order','sweep');
+  }
+  if(v.doorOpen)return hot(l('Fermer la porte','Close door'),'door');
+  if(chart.air&&v.airborne)return hot(l('Autopilote','Autopilot'),'go',null,'KeyO');
+  if(cargo?.present&&!s.detached){
+   if(c.phase==='parked'&&!(s.departed&&sim.atHome()))return hot(l('Charger le M577','Load M577'),'cargo',null,'KeyK');
+   if(c.phase==='secured'&&!sim.atHome()&&!s.returning)return hot(l('Déployer le M577','Deploy M577'),'cargo',null,'KeyK');
+   if(c.phase==='deployed')return hot(l('Descendre','Disembark'),'leave',null,'KeyE');
+  }
+  if(s.crew.some(m=>!m.aboard))return hot(l('Rappeler l’escouade','Recall squad'),'order','rally');
+  if(sim.atHome()&&s.departed){
+   if(c?.location==='hangar'&&c.locked)return hot(l('Décharger le M577','Unload M577'),'cargo',null,'KeyK');
+   return sim.model().remote?hot(l('Clore','End patrol'),'finish'):hot(l('Descendre','Disembark'),'leave',null,'KeyE');
+  }
+  if(stop&&stop.id!==chart.pads[0].id)return hot(l('Rentrer','Return'),'return',null,'KeyR');
+  return hot((chart.air?l('Vol vers ','Fly to '):l('Vers ','Go to '))+pad(sim.destination()),'go',null,'KeyO');
+ }
+ function perform(a){
+  if(!a)return;
+  if(a.action==='finish')finish(false);
+  else if(a.action==='menu')menu();
+  else if(a.action==='seat'&&a.arg===2&&cargo?.ready){
+   if(s.camera!=='cockpit')s.camera='cockpit';send('seat',2);
+  }else if(a.action==='seat'&&a.arg===0){send('seat',0);}
+  else send(a.action,a.arg??undefined);
+ }
+ function act(label,action,arg,props={}){
+  return btn(label,()=>{hide();perform(hot(label,action,arg));},{'data-action':action,...props});
+ }
+ function menu(){
+  const v=sim.body(),q=sim.model(),role=sim.role(),b=sim.available,aboard=s.seat,driver=sim.pilot(),target=sim.destination();
+  const group=(title,kids)=>h('section',{},h('h3',{},title),h('div',{cls:'flight-actions'},kids.filter(Boolean)));
+  const head=primary(),scan=act(l('Balayage','Scan')+' · M','scan');
+  const nav=group(l('Navigation','Navigation'),[
+   ...chart.pads.filter(d=>!(sim.active()==='apc'&&d.id==='home')).map(d=>act(pad(d)+' · '+Math.round(distance(v,d))+' m','destination',d.id,{cls:d===target?'sel':''})),
+   aboard?act(l('Rejoindre','Fly or drive to')+' · '+pad(target),'go',undefined,{cls:'main'}):null,
+   aboard&&activeMain()&&chart.air&&!v.airborne?act(l('Contrôles','Preflight'),'check'):null,
+   driver&&activeMain()&&chart.air&&!v.airborne?act(l('Décoller à la main','Launch manually'),'launch'):null,
+   driver&&v.airborne?act(v.gearDown?l('Rentrer le train','Gear up'):l('Sortir le train','Gear down'),'gear'):null,
+   aboard?act(l('Rentrer','Return'),'return'):null,aboard?act(l('Arrêt','Stop'),'brake'):null,scan,
+   ...(!aboard?[]:['manual','assist','auto'].map(k=>act(t(k),'helm',k,{cls:v.helm===k?'sel':''})))
+  ]);
+  const stations=group(l('Postes et accès','Seats and access'),[
+   ...(!aboard?['main',...(cargo?.ready?['apc']:[])].map(u=>act(l('Rejoindre ','Walk to ')+sim.spec(u).name,'walkTo',u)):[]),
+   ...(aboard?q.seats.map((seat,i)=>{
+    const who=occupant(s,sim.active(),i);
+    return act((i+1)+' · '+(who?.name??(who?l('Civil','Civilian'):t(seat.role))),'seat',i,{cls:s.seat.index===i?'sel':'',disabled:!!who||s.seat.index===i});
+   }):[]),
+   aboard&&!q.remote&&!sim.deck.cabs[sim.active()].slim?act(l('Circuler à bord','Walk cabin'),'cabin'):null,
+   aboard&&!q.remote?act(l('Porte','Door')+' · '+Math.round(v.door*100)+' %','door'):null,
+   aboard&&!q.remote?act(l('Descendre','Disembark'),'leave'):null,
+   act(l('Vue','View')+' · '+t(s.camera),'camera'),aboard?act(l('Phares','Lights'),'lights'):null
+  ]);
+
+  const bay=cargo?group('M577 · '+t(cargo.state.phase),[
+   act(l('Manœuvre complète','Full cycle'),'cargo'),act(l('Étape suivante','Next step'),'cargoStep'),cargo.state.controlled?act(l('Suspendre','Suspend'),'cargo','halt'):null,
+   cargo.ready?act(l('Rejoindre la ligne','Return to ramp'),'align'):null,
+   !cargo.state.locked&&!cargo.state.controlled?act(l('Autoriser le départ à vide','Authorise empty flight'),'detach',undefined,{cls:'bad'}):null
+  ]):null;
+  const squad=s.crew.length&&sim.field?group(l('Escouade','Squad')+' · '+s.crew.filter(m=>m.aboard).length+'/'+s.crew.length,[
+   ...ORDERS.map(k=>act(t(k),'order',k,{cls:s.order===k?'sel':''})),cargo?.ready?act(l('Rappel dans le Cheyenne','Rally in Cheyenne'),'order',{unit:'main',order:'rally'}):null,
+   cargo?.ready?act(l('Rappel dans le M577','Rally in APC'),'order',{unit:'apc',order:'rally'}):null]):null;
+  const utility=group(l('Services locaux','Local services'),[
+   act(l('Fret','Freight')+' · '+s.shipments.filter(o=>o.location===sim.active()).length+'/'+q.cargo,'freight'),
+   act(l('Secourir / déposer','Rescue or drop off'),'passenger'),
+   act(l('Réparer','Patch')+' · '+v.kits,'patch'),act(l('Ravitailler','Resupply'),'service'),act(l('Exercice','Drill')+(s.drill?' ✓':''),'exercise'),
+   b.fire?act(l('Recharger','Reload')+' · '+v.belts,'reload'):null
+  ]);
+  const targets=[...s.shipments,...s.evacuees].filter(o=>o.location!=='done'&&(o.location===sim.active()||o.from===sim.zone()?.id));
+  const jobs=h('div',{cls:'flight-jobs'},targets.map(p=>h('p',{},(p.units?l('Caisse','Crate'):l('Civil','Civilian'))+' · '+pad(chart.byId(p.from))+' → '+pad(chart.byId(p.to)))));
+  const hints=h('div',{cls:'flight-guide'},h('b',{},l('Commandes','Controls')),
+   h('p',{},[...'WASD'].map(k=>keyName('Key'+k)).join(' ')+' · '+l('mouvement','move')+'   /   '+l('Espace et Ctrl · montée et descente','Space and Ctrl · climb and descend')),
+   h('p',{},'E · '+l('accès','access')+'   /   T · '+l('poste','seat')+'   /   B · '+l('vue','camera')+'   /   K · '+l('soute','bay')+'   /   Y · '+l('vitesse du temps','time rate')),
+   h('p',{},'V · '+l('destination','destination')+'   /   O · '+l('autopilote','autopilot')+'   /   R · '+l('retour','return')+'   /   '+keyName('ShiftLeft')+' · '+l('poussée','boost')),
+   h('p',{},l('Passer au poste de commandement du M577 puis ordonner une reconnaissance pour voir les casques.','Take the APC command seat and order a sweep to see helmet feeds.')));
+  sheet(l('Poste de bord','Operations panel')+' · '+q.serialLabel,h('div',{cls:'flight-board'},[
+   h('div',{},nav,bay,utility,jobs),h('div',{},stations,squad,hints)
+  ]),[btn(head.label,()=>{hide();perform(head);},{cls:'main','data-guided':''}),btn(l('Options','Options'),options),
+    !b.end?btn(l('Clore la patrouille','End patrol'),()=>finish(false),{'data-end':''}):btn(storage?l('Appeler les secours','Request rescue'):l('Arrêter l’exercice','End drill'),confirmAbort,{cls:'bad','data-abort':''}),
+    storage?btn(l('Sauver et quitter','Save and quit'),title,{'data-save-patrol':''}):btn(l('Menu principal','Main menu'),title)],960);
+ }
+ function confirmAbort(){
+  if(!storage){finish(true);return;}
+  sheet(l('Dépannage','Rescue'),h('p',{},l('L’équipe revient au porteur. Deux jours passent et le matériel utilisé reste décompté. Un M577 laissé au sol pourra être rapatrié depuis le parc.','The team returns to the carrier. Two days pass, used supplies stay spent. Recover a stranded APC from the flight deck.')),
+   [btn(l('Appeler les secours','Call rescue'),()=>finish(true),{cls:'bad','data-rescue':''}),btn(l('Annuler','Cancel'),menu)],510,menu);
+ }
+ const activeMain=()=>sim.active()==='main';
+ function renderKeys(){
+  const main=primary(),table=[main,hot(t(s.camera),'camera',null,'KeyB'),hot(l('Commandes','Controls'),'menu',null,'Tab')];
+  const sig=JSON.stringify(table);if(sig===signature)return;signature=sig;
+  keys.replaceChildren(...table.map(({label,action,code,arg},i)=>btn([code?h('kbd',{},code==='Tab'?'Tab':keyName(code)):null,h('span',{},label)],()=>perform(hot(label,action,arg)),{cls:i===0?'main':'','data-patrol-action':action})));
+ }
+ function setText(el,t){if(el.textContent!==t)el.textContent=t;}
+ function update(force=false){
+  if(!force&&s.time-last<.084)return;last=s.time;
+  const q=sim.model(),v=sim.body(),c=cargo?.state,zone=sim.zone(),foot=sim.deck.exposed(),role=sim.role(),b=sim.destination(),anchor=s.seat?v:s.player;
+  const ground=chart.depth?-v.altitude:sim.active()==='main'&&chart.air?v.altitude:v.y;
+  const health=q===sim.spec('apc')?v.hp/3:v.systems.hull;
+  const step=c?.controlled?' · '+Math.round((c.securing?c.lockProgress:c.phase==='lifting'?c.lift:c.progress)*100)+' %':'';
+  setText(id,q.serialLabel+'  /  '+t(role)+'  ·  '+t(sim.activity));
+  setText(detail,(c?t(c.phase)+step+'   /   ':'')+(s.seat?t(v.helm)+' · ':'')+'×'+s.rate);
+  const recent=s.radio.at(-1),line=recent&&s.time-recent.t<4&&recent.key!=='mountShot'?t(recent.key)+(recent.order?' · '+t(recent.order):''):'';
+  setText(radio,line);radio.hidden=!line;
+  setText(head,zone&&!s.seat?pad(zone):pad(b)+'   '+Math.round(distance(anchor,b))+' m');
+  const angle=wrap(Math.atan2(b.x-anchor.x,b.z-anchor.z)-anchor.yaw);
+  marker.style.setProperty('--bearing',(-angle)+'rad');marker.hidden=!s.seat;
+  const firearm=sim.field?.arsenal;
+  const readings=foot?[['HP',Math.round(s.player.health)],['M3',Math.round(s.player.armor)],[l('MUN','RDS'),firearm.state.loaded[firearm.active]??'—'],[l('RÉS','RES'),firearm.state.reserve[firearm.active]??'—']]:
+   [[l('Coque','Hull'),Math.round(health)+'%'],[l('Carb.','Fuel'),Math.round(v.fuel)+'L'],['km/h',Math.round(v.speed*3.6)],[(role==='gunner'?l('MUN','RDS'):chart.depth?'DEP':'ALT'),role==='gunner'?v.rounds:Math.round(ground)+'m']];
+  readings.forEach(([label,n],i)=>{
+   if(!meters.children[i])meters.append(h('div',{},h('small',{}),h('b',{})));
+   setText(meters.children[i].firstChild,label);setText(meters.children[i].lastChild,n);
+  });
+  const a=v.lost?t('lost'):v.hit>0?t('impact')+' / '+String(v.damaged??''):v.fuel<q.tank*.1?l('Réserve basse','Low fuel'):v.doorOpen?t('door'):'';
+  setText(alert,a);alert.hidden=!a;aim.hidden=role!=='gunner'&&!(foot&&s.camera==='cockpit');
+  const log=s.shipments.concat(s.evacuees).find(p=>p.location===sim.active());
+  const guide=touchDevice?l('Glisser pour diriger','Drag to steer'):l('Entrée · action   E · accès   T · siège   Tab · pupitre','Enter · action   E · hatch   T · seat   Tab · controls');
+  setText(hint,log?(log.units?l('Fret','Cargo'):l('Secours','Rescue'))+' → '+pad(chart.byId(log.to)):guide);
+  renderKeys();
+ }
+ if(touchDevice){
+  const area=div('flight-thumb');
+  for(const [label,code] of [['↑','Space'],['↓','ControlLeft'],['◎','Mouse0'],['E','KeyE']]){
+   const release=()=>touchKey(code,false);
+   area.append(h('button',{type:'button',on:{pointerdown:e=>{e.currentTarget.setPointerCapture(e.pointerId);touchKey(code,true);},pointerup:release,pointercancel:release}},label));
+  }
+  root.append(area);
+ }
+ update(true);
+ return {menu,primary,perform,update,dispose(){root.remove();}};
+}

@@ -8,7 +8,17 @@ const copyPose=p=>({x:p.x,y:p.y,z:p.z,yaw:p.yaw??0});
 const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t,yaw:wrap(a.yaw+wrap(b.yaw-a.yaw)*t)});
 const foot=(q,v)=>({...hatchOf(q,v),yaw:v.yaw+Math.PI/2,pitch:0,moving:0,crouch:false,torch:false,grounded:true,health:100,armor:100,local:null});
 export const seated=(who,unit)=>!!who&&who.unit===unit;
-const seatsTaken=(s,unit,except)=>new Set([s.seat,s.transfer?.to,...s.crew.filter(c=>c!==except).map(c=>c.mount)].filter(o=>seated(o,unit)).map(o=>o.index));
+const riders=s=>[...s.crew,...s.evacuees];
+const seatsTaken=(s,unit,except)=>new Set([s.seat,s.transfer?.to,...riders(s).filter(c=>c!==except).map(c=>c.mount)].filter(o=>seated(o,unit)).map(o=>o.index));
+export function occupant(s,unit,index){
+ return riders(s).find(c=>seated(c.mount,unit)&&c.mount.index===index)??null;
+}
+export function admitRider(s,q,u,rider){
+ if(s.transfer||s.order==='rally'&&s.crewHost===u||rider.mount)return false;
+ const index=seatAt(q,s,u);
+ if(index<1)return false;
+ rider.mount={unit:u,index};rider.location=u;return true;
+}
 const seatAt=(q,s,unit,except)=>{
  const used=seatsTaken(s,unit,except);
  for(let i=q.seats.length-1;i>0;i--)if(!used.has(i))return i;
@@ -35,14 +45,18 @@ export function checkRoster(s,spec){
   if(typeof m?.id!=='string'||ids.has(m.id)||m.aboard!==!!m.mount||!Number.isFinite(m.hp)||m.hp<0||m.hp>100||!ORDERS.includes(m.order))throw Error('Invalid patrol crew');
   ids.add(m.id);
  }
- for(const seat of [s.seat,...s.crew.map(m=>m.mount)].filter(Boolean)){
+ for(const rider of s.evacuees){
+  const inside=['apc','main'].includes(rider.location);
+  if(inside!==!!rider.mount||inside&&(!seated(rider.mount,rider.location)||rider.mount.index<1))throw Error('Invalid passenger seat');
+ }
+ for(const seat of [s.seat,s.transfer?.to,...riders(s).map(m=>m.mount)].filter(Boolean)){
   const q=spec(seat.unit),name=seat.unit+'-'+seat.index;
   if(!s[seat.unit]||!q||!Number.isInteger(seat.index)||seat.index< -1||seat.index>=q.seats.length||places.has(name))throw Error('Invalid or occupied patrol seat');
   places.add(name);
  }
  if(s.transfer){
   const u=s.transfer;
-  if(!spec(u.unit)||!['board','leave','seat'].includes(u.kind)||!Array.isArray(u.path)||u.path.length<2||u.path.length>8||!Number.isFinite(u.elapsed)||u.elapsed<0||u.elapsed>u.duration||!(u.duration>0&&u.duration<20))throw Error('Invalid seat transfer');
+  if(!spec(u.unit)||u.kind!=='leave'&&u.to?.unit!==u.unit||u.kind==='leave'&&u.to||!['board','leave','seat'].includes(u.kind)||!Array.isArray(u.path)||u.path.length<2||u.path.length>8||!Number.isFinite(u.elapsed)||u.elapsed<0||u.elapsed>u.duration||!(u.duration>0&&u.duration<20))throw Error('Invalid seat transfer');
  }
  const points=[...s.crew,s.player,...(s.transfer?.path??[]),s.player?.local].filter(Boolean);
  if(!s.player||points.some(p=>!['x','y','z','yaw'].every(k=>Number.isFinite(p[k])&&Math.abs(p[k])<1e5)))throw Error('Invalid patrol position');
@@ -73,7 +87,8 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady}){
   if(kind!=='seat'){const why=checkHatch(unit);if(why)return why;}
   if(kind==='leave'&&obstructed(hatchOf(q,v),unit))return 'blocked';
   if(kind==='seat'&&s.seat.index===index)return 'seat';
-  if(kind!=='leave'&&s.crew.some(c=>seated(c.mount,unit)&&c.mount.index===index))return 'taken';
+  if(kind!=='leave'&&occupant(s,unit,index))return 'taken';
+  if(index>0&&s.order==='rally'&&s.crewHost===unit&&s.crew.length+s.evacuees.filter(r=>seated(r.mount,unit)).length>=q.seats.length-1)return 'capacity';
   if(kind==='seat'&&!nearStop(v)&&v.helm!=='auto')return 'stop';
   if(kind!=='seat')v.doorOpen=true;
   const door=aperture(q),entry={...cab.entry,y:cab.deck+1.12,yaw:0};
@@ -141,7 +156,11 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady}){
   if(!ORDERS.includes(kind)||!s.crew.length||!valid(unit))return 'crew';
   const v=s[unit],q=spec(unit),door=hatchOf(q,v),embark=kind==='rally';
   if(v.airborne||!nearStop(v)||!field||chart.isHome(v))return 'stop';
-  if(embark&&q.seats.length<s.crew.length+1)return 'capacity';
+  if(embark){
+   const people=s.crew.length+s.evacuees.filter(r=>seated(r.mount,unit)).length;
+   const player=seated(s.seat,unit)&&s.seat.index>0?1:0;
+   if(people+player>=q.seats.length)return 'capacity';
+  }
   if(s.crew.some(m=>m.aboard&&!valid(m.mount.unit)))return 'access';
   for(let n=0;n<s.crew.length;n++){
    const m=s.crew[n];

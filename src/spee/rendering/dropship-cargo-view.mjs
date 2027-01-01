@@ -8,9 +8,9 @@ export function createDropshipCargoView(T,{dropship,apc}){
  const parent=apc.parent,root=new T.Group(),geometries=[],materials=[],clamps=[],wheels=apc.userData.wheels??[],angles=wheels.map(w=>w.rotation.x),originalScale=apc.scale.clone(),position=new T.Vector3(),rotation=new T.Quaternion(),parentRotation=new T.Quaternion(),euler=new T.Euler(0,0,0,'YXZ');
  const ramp=dropship.userData.ramp,frame=dropship.userData.frame,slope=Math.atan2(frame.openRear-frame.openFront,frame.length),closed=new T.Matrix4().compose(new T.Vector3(0,frame.closedDeck,frame.centerZ),new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-slope),new T.Vector3(1,1,1)),inverse=closed.invert(),[tx,,tz]=HANGAR_CARGO_APC_POSE.translation,pitch=HANGAR_CARGO_APC_POSE.pitch;
  // This off-scene copy probes a proposed move without touching the displayed lift.
- const supportFrame=new T.Group(),supportRamp=ramp.clone(true),ray=new T.Raycaster(),supportMaterials=new Map();supportRamp.visible=false;supportFrame.add(supportRamp);
- // Match the physical audit's two-sided surface probes without mutating shared render materials.
- supportRamp.traverse(o=>{if(!o.isMesh)return;const copy=m=>{if(!supportMaterials.has(m)){const clone=m.clone();clone.side=T.DoubleSide;supportMaterials.set(m,clone);materials.push(clone);}return supportMaterials.get(m);};o.material=Array.isArray(o.material)?o.material.map(copy):copy(o.material);});
+ const supportFrame=new T.Group(),supportRamp=ramp.clone(true);
+ supportFrame.add(supportRamp);
+ const surface=deckSurface(T,supportRamp);
  const mat=(color,extra={})=>{const m=new T.MeshStandardMaterial({color,roughness:.56,metalness:.65,...extra});materials.push(m);return m;},steel=mat(0x353c3b),yellow=mat(0xb48b2d),led=mat(0x244530,{emissive:0x40de83,emissiveIntensity:.8});
  const box=(into,name,size,material,at)=>{const g=new T.BoxGeometry(...size);geometries.push(g);const m=new T.Mesh(g,material);m.name=name;m.position.set(...at);into.add(m);return m;};
  root.name='ud4l-cargo-restraints';root.userData.gameplayFitting=true;ramp.add(root);
@@ -32,13 +32,18 @@ export function createDropshipCargoView(T,{dropship,apc}){
   supportCheck(payload,ground){
    const wheelData=payload?.wheels,anchor=payload?.anchor;
    if(disposed||wheelData?.length!==4||!anchor||!['x','z'].every(k=>Number.isFinite(anchor[k]))||!['y','yaw','pitch','roll'].every(k=>anchor[k]===undefined||Number.isFinite(anchor[k]))||!Number.isFinite(payload.lift))return [false,false,false,false];
-   const lift=Math.max(0,Math.min(1,payload.lift));supportFrame.position.set(anchor.x,anchor.y??0,anchor.z);supportFrame.rotation.set(anchor.pitch??0,anchor.yaw??0,anchor.roll??0,'YXZ');supportRamp.position.set(0,(frame.openRear+frame.openFront)/2*(1-lift)+frame.closedDeck*lift,frame.centerZ);supportRamp.rotation.set(-slope*lift,0,0);supportFrame.updateMatrixWorld(true);
+   const lift=Math.max(0,Math.min(1,payload.lift));supportFrame.position.set(anchor.x,anchor.y??0,anchor.z);supportFrame.rotation.set(anchor.pitch??0,anchor.yaw??0,anchor.roll??0,'YXZ');supportRamp.position.set(0,(frame.openRear+frame.openFront)/2*(1-lift)+frame.closedDeck*lift,frame.centerZ);supportRamp.rotation.set(-slope*lift,0,0);supportFrame.updateMatrixWorld(true);surface.pose();
    return wheelData.map(w=>{
     if(!['x','y','z','radius'].every(k=>Number.isFinite(w[k]))||w.radius<=0)return false;
     // The authored deck has separate raised tread ribs. Probe a 5 cm tyre contact
     // patch rather than accepting a cached hit on a neighbouring rib from the audit.
-    const surfaces=[0,-.025,.025].map(offset=>{const x=w.x+Math.sin(anchor.yaw??0)*offset,z=w.z+Math.cos(anchor.yaw??0)*offset;ray.set(new T.Vector3(x,Math.max(w.y,(anchor.y??0)+frame.closedDeck)+10,z),new T.Vector3(0,-1,0));return ray.intersectObject(supportRamp,true)[0]?.point.y??ground?.(x,z);}).filter(Number.isFinite),tolerance=Number.isFinite(w.tolerance)?Math.max(0,w.tolerance):.015;
-    return surfaces.some(floor=>Math.abs(w.y-w.radius-floor)<=tolerance);
+    const tolerance=Number.isFinite(w.tolerance)?Math.max(0,w.tolerance):.015;
+    return [0,-.025,.025].some(offset=>{
+     const x=w.x+Math.sin(anchor.yaw??0)*offset,z=w.z+Math.cos(anchor.yaw??0)*offset;
+     const y=Math.max(w.y,(anchor.y??0)+frame.closedDeck)+10;
+     const floor=surface.cast(x,y,z)??ground?.(x,z);
+     return Number.isFinite(floor)&&Math.abs(w.y-w.radius-floor)<=tolerance;
+    });
    });
   },
   update(state){
@@ -63,6 +68,52 @@ export function createDropshipCargoView(T,{dropship,apc}){
    // Preserve the carried model's world pose when relinquishing the attachment.
    if(apc.parent===dropship){apc.updateWorldMatrix(true,false);if(parent)parent.attach(apc);else{apc.matrixWorld.decompose(position,rotation,apc.scale);apc.removeFromParent();apc.position.copy(position);apc.quaternion.copy(rotation);}}
    root.removeFromParent();supportFrame.clear();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();
+  }
+ };
+}
+
+// The deck is rigid. Index its actual triangles in ramp space once, and transform each
+// vertical probe into that frame. Both faces participate even on the thin tread ribs.
+export function deckSurface(T,root){
+ const ray=new T.Ray(),hit=new T.Vector3(),inverse=new T.Matrix4(),faces=[];
+ root.updateWorldMatrix(true,true);
+ inverse.copy(root.matrixWorld).invert();
+ root.traverse(o=>{
+  if(!o.isMesh)return;
+  const {attributes:{position:p},index,drawRange}=o.geometry;
+  const local=new T.Matrix4().multiplyMatrices(inverse,o.matrixWorld);
+  const pts=Array.from({length:p.count},(_,i)=>new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(local));
+  const point=i=>pts[index?index.getX(i):i],end=Math.min(index?.count??p.count,drawRange.start+drawRange.count);
+  for(let i=drawRange.start;i+2<end;i+=3){
+   const a=point(i),b=point(i+1),c=point(i+2);
+   faces.push({a,b,c,mid:new T.Vector3().copy(a).add(b).add(c).multiplyScalar(1/3)});
+  }
+ });
+ function partition(xs){
+  const box=new T.Box3(),centres=new T.Box3();
+  for(const f of xs){box.expandByPoint(f.a).expandByPoint(f.b).expandByPoint(f.c);centres.expandByPoint(f.mid);}
+  box.expandByScalar(1e-8);
+  if(xs.length<=12)return {box,faces:xs};
+  const {x,y,z}=centres.getSize(new T.Vector3()),axis=x>z&&x>y?'x':y>z?'y':'z';
+  xs.sort((a,b)=>a.mid[axis]-b.mid[axis]);
+  const n=xs.length>>1;
+  return {box,left:partition(xs.slice(0,n)),right:partition(xs.slice(n))};
+ }
+ const tree=partition(faces);
+ let yMax;
+ function probe(node){
+  if(!ray.intersectBox(node.box,hit))return;
+  if(node.faces){
+   for(const f of node.faces)if(ray.intersectTriangle(f.a,f.b,f.c,false,hit)){
+    hit.applyMatrix4(root.matrixWorld);if(hit.y>yMax)yMax=hit.y;
+   }
+  }else{probe(node.left);probe(node.right);}
+ }
+ return {
+  pose(){inverse.copy(root.matrixWorld).invert();},
+  cast(x,y,z){
+   ray.origin.set(x,y,z).applyMatrix4(inverse);ray.direction.set(0,-1,0).transformDirection(inverse);
+   yMax=-Infinity;probe(tree);return Number.isFinite(yMax)?yMax:undefined;
   }
  };
 }

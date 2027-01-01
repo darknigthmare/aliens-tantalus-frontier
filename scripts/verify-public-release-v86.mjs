@@ -2136,6 +2136,17 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "src/spee/rendering/motor-forms.mjs",
+  "src/spee/rendering/patrol-instruments.mjs",
+  "src/spee/rendering/patrol-landscape.mjs",
+  "src/spee/rendering/patrol-view.mjs",
+  "tools/spee-preview/motor-screen.mjs",
+  "tools/spee-preview/patrol-mode.mjs",
+  "tools/spee-preview/patrol-panel.mjs",
+  "tools/spee-preview/patrol.css",
+  "tools/spee-preview/verify-patrol-browser.mjs",
+  "tools/spee-preview/verify-patrol-career.mjs",
+  "tools/spee-preview/verify-patrol-view.mjs",
   "scripts/verify-spee-patrol-v226.mjs",
   "src/spee/core/motor-pool.mjs",
   "src/spee/game/patrol-cargo.mjs",

@@ -181,6 +181,13 @@ test('manual stop, freight, passenger rescue, scan, exercise and ammo records re
  cmd('go');run(32);
  assert.equal(p.zone()?.id,'quarry');cmd('freight');assert.equal(p.s.delivered.length,1);assert.equal(p.s.main.load,0);
  cmd('passenger');assert.equal(p.s.evacuees[0].location,'main');
+ const rider=p.s.evacuees[0],seat=rider.mount.index;
+ assert.equal(rider.mount.unit,'main');assert.equal(p.command('seat',seat).reason,'taken');
+ const cp=clone(p.checkpoint());
+ const restored=createPatrol({id:M577.id},cp);
+ assert.deepEqual(restored.s.evacuees[0],rider);
+ cp.state.evacuees[0].mount.index=cp.state.crew[0].mount.index;
+ assert.throws(()=>createPatrol({id:M577.id},cp));
  cmd('return');run(34);cmd('passenger');assert.equal(p.s.rescued.length,1);assert.equal(p.s.evacuees[0].location,'done');
  cmd('leave');run(4);assert.ok(p.report().ok);
 });
@@ -215,4 +222,37 @@ test('career resumes at the same second in mid-air with one authoritative cargo 
  const wallet=r.state.wallet.req;assert.ok(!r.duty.finish().ok);assert.equal(r.state.wallet.req,wallet);
  const old=clone(c.save());delete old.patrolLog;delete old.apcCargo;
  assert.ok(!createCareer({},old).duty.active);
+});
+
+test('a guest in the last jump seat blocks recall until a place is available',()=>{
+ const q=MOTORS.find(q=>q.seats.length===5&&q.family==='ground');
+ const {p,cmd,run}=control({id:q.id});
+ cmd('board');run(5);cmd('go');run(62);
+ assert.equal(p.zone()?.id,'quarry');assert.equal(p.command('passenger').reason,'capacity');
+ cmd('order','cover');run(3);
+ cmd('passenger');assert.equal(p.command('order','rally').reason,'capacity');
+ assert.equal(p.s.crew.filter(m=>m.aboard).length,0);
+ cmd('door');run(1);cmd('return');run(70);cmd('passenger');
+ cmd('order','rally');run(70);
+ assert.ok(p.s.crew.every(m=>m.aboard));
+ assert.equal(new Set(p.s.crew.map(m=>m.mount.index)).size,4);
+});
+
+test('rescue at each point of the surface cycle never strands a locked APC in the next hangar',()=>{
+ for(const seconds of [0,2,10,20]){
+  const c=createCareer(),p=c.duty.launch(UD4L.id).patrol;
+  const run=t=>{for(let i=0;i<t*10;i++)p.step(.1);};
+  p.command('cargo');p.command('board');run(26);p.command('go');run(46);
+  if(seconds){p.command('cargo');run(seconds);}
+  assert.equal(p.cargo.state.location,'surface');
+  const hp=p.s.apc.hp,loose=p.cargo.ready;
+  assert.ok(c.duty.finish(true).ok);
+  const fresh=createCareer({},clone(c.save()));
+  assert.equal(fresh.apcCargo.state.vehicle.hp,hp);
+  assert.equal(fresh.apcCargo.state.location,loose?'surface':'hangar');
+  if(loose)assert.ok(fresh.duty.tow().ok);
+  const next=fresh.duty.launch(UD4L.id).patrol;
+  assert.equal(next.cargo.state.phase,'parked');
+  assert.equal(next.command('cargo').ok,true);
+ }
 });

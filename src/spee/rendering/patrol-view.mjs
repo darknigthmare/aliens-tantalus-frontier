@@ -1,0 +1,267 @@
+import {makeYardSet,buildMotor} from './motor-forms.mjs';
+import {patrolLandscape} from './patrol-landscape.mjs';
+import {createBridge} from './patrol-instruments.mjs';
+import {buildInterior} from './vehicle-interior.mjs';
+import {createDropshipCargoView} from './dropship-cargo-view.mjs';
+import {buildHuman,animateHuman} from './figures.mjs';
+import {createGameView} from './game-view.mjs';
+import {createSpray} from './spray.mjs';
+import {CREW} from '../game/crew.mjs';
+import {composeLook} from '../game/marine-kit.mjs';
+import {readWardrobe,outfitById} from '../game/wardrobe.mjs';
+import {at,planar,clamp,wrap,CARRIER} from '../game/patrol-chart.mjs';
+import {hatchOf} from '../game/patrol-surface.mjs';
+
+export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()=>'fr',profile={},wardrobe=null}={}){
+ const K=makeYardSet(T),{keep,node,box:B,metal:M}=K,{chart,s,cargo,field}=sim;
+ const root=node(scene,'patrol'),initial={far:camera.far,near:camera.near,fov:camera.fov};
+ camera.near=.04;camera.far=4600;camera.updateProjectionMatrix();
+ const stage=patrolLandscape(K,scene,root,sim,quality,renderer),main=buildMotor(K,sim.spec('main')),apc=cargo?buildMotor(K,sim.spec('apc')):null;
+ root.add(main.root);if(apc)root.add(apc.root);
+ const stores=cargo?createDropshipCargoView(T,{dropship:main.root,apc:apc.root}):null;
+ if(stores)sim.attachSupports((data,ground)=>stores.supportCheck(data,ground));
+ const moving=new Map([['main',main]]);if(apc)moving.set('apc',apc);
+ for(const f of moving.values())f.root.userData.outside=true;
+ // Reuse the mission renderer for the player's body, tracker, recoil, lights, casings,
+ // loose magazines and targets. Only the terrain provider changes.
+ const isolated={ambient:stage.ambient,sun:stage.sun,air:{lights:[]},update(){},reflect(){},dispose(){}};
+ const prior=new Set(camera.children);
+ const foot=field?createGameView(T,scene,camera,field.site,{stage:isolated,quality,profile,wardrobe,op:field,renderer,lang}):null;
+ const hands=camera.children.filter(c=>!prior.has(c));
+ const dress=readWardrobe(wardrobe),look=composeLook(outfitById(dress.outfit).look,dress.parts,{name:wardrobe?.name,rank:wardrobe?.rank});
+ const human=buildHuman({outfit:'marine',look,skin:profile.tone??1,hair:profile.hair??1,sex:profile.body==='f'?'female':'male'});
+ root.add(human.root);
+ const mates=new Map(s.crew.map((m,i)=>{
+  const data=CREW[m.id]??{},h=buildHuman({outfit:'marine',seed:data.seed??i,skin:data.skin??i,hair:data.hair??0,sex:data.sex??'male',weapon:'m41a_pulse_rifle'});
+  h.root.name='crew-'+m.id;root.add(h.root);return [m.id,h];
+ }));
+ const bridges=new Map();
+ for(const [unit] of moving){
+  const q=sim.spec(unit);
+  if(q.shape==='apc'){
+   const v=buildInterior(T,{renderer,scene,quality,transmitter:id=>mates.get(id)?.root});
+   for(const seat of sim.deck.cabs[unit].seats.slice(3)){
+    const pad=M(0x232521);
+    B(v.group,pad,.46,.12,.58,seat.x,.94,seat.z);
+    B(v.group,pad,.105,.69,.57,seat.x+Math.sign(seat.x)*.225,1.31,seat.z);
+    B(v.group,stage.colors.steel,.24,.31,.16,seat.x,.72,seat.z);
+   }
+   root.add(v.group);bridges.set(unit,{...v,root:v.group,apc:true});
+  }else if(!q.remote){
+   const v=createBridge(K,sim,unit);root.add(v.root);bridges.set(unit,v);
+  }
+ }
+ const lamps=[0,1].map(k=>{
+  const light=keep(new T.SpotLight(0xffeed9,0,66,.42,.6,1.52));root.add(light,light.target);return light;
+ });
+ const spray=createSpray(T,{capacity:quality>.6?520:224,scale:quality>.63?1:.53});root.add(spray.mesh);
+ const crates=s.shipments.map(p=>{
+  const g=node(root,p.id);B(g,stage.colors.ochre,1.41,.84,.88,0,.42,0);
+  for(const a of [-1,1])B(g,stage.colors.dark,.12,.87,.92,a*.45,.42,0);
+  B(g,stage.colors.white,.38,.32,.053,0,.44,.44);return g;
+ });
+ const passengers=s.evacuees.map((p,i)=>{
+  const h=buildHuman({outfit:'tech',seed:22+i,skin:2+i,sex:i%2?'male':'female',helmet:false});
+  root.add(h.root);return h;
+ });
+ const plates=field?.site.lanes.map((lane,i)=>{
+  const g=node(root,'mobile-target-'+i,lane[0],0,lane[1]);
+  B(g,stage.colors.dark,.13,1.16,.11,0,.55,0);
+  B(g,stage.colors.white,.54,.91,.085,0,1.18,0);B(g,stage.colors.dark,.47,.77,.1,0,1.18,0);
+  K.cyl(g,stage.colors.ochre,.184,.16,0,1.285,0,Math.PI*.5);return g;
+ })??[];
+ const drones=s.drones.map(d=>{
+  const g=node(root,d.id);K.ball(g,stage.colors.dark,.71,.43,.45,0,0,0);
+  B(g,stage.colors.red,1.26,.11,.73,0,.08,0);B(g,stage.colors.steel,2,.09,.27,0,0,0);return g;
+ });
+ const muzzle=keep(new T.PointLight(0xffbf4f,0,12,1.6));root.add(muzzle);
+ const streak=B(root,M(0xffd18a,.2,.1,0xff9832,3),.02,.02,1,0,0,0);streak.visible=false;
+ const q0=new T.Quaternion(),e=new T.Euler(),eye=new T.Vector3(),to=new T.Vector3(),prevEye=new T.Vector3();
+ let dust=0,shot=0,previousMode='',fromEye=null,transition=1;
+ function rider(h,m,dt){
+  const u=m.mount?.unit,bridge=bridges.get(u),cab=sim.deck.cabs[u],seat=cab?.seats[m.mount?.index];
+  if(!seat){
+   if(h.root.parent!==root)root.add(h.root);
+   if(h.weapon)h.weapon.visible=true;
+   return false;
+  }
+  // An occupied seat is in its parent's moving frame, outside the capture of helmet cameras.
+  h.root.visible=!!(bridge?.root.visible&&!cab.slim&&['apc','drop'].includes(sim.spec(u).shape)&&
+   s.player.local&&Math.hypot(s.player.local.x-seat.x,s.player.local.z-seat.z)>.53);
+  if(!h.root.visible)return true;
+  if(h.root.parent!==bridge.root)bridge.root.add(h.root);
+  h.root.position.set(seat.x,cab.deck,seat.z);h.root.rotation.y=seat.yaw;
+  const weapon=h.weapon;
+  if(weapon){weapon.visible=false;h.weapon=null;}
+  animateHuman(h,dt,{sit:true,talk:m.order==='rally'});h.weapon=weapon;
+  return true;
+ }
+ function occupants(dt){
+  for(const m of s.crew){
+   const h=mates.get(m.id);if(rider(h,m,dt))continue;h.root.visible=!m.aboard;
+   if(!m.aboard){h.root.position.set(m.x,m.y,m.z);h.root.rotation.y=m.yaw;animateHuman(h,dt,{speed:m.moving,aim:m.firing>0?1:.25,dead:m.down,shotAge:.86-m.firing});}
+  }
+  for(const [i,p] of s.evacuees.entries()){
+   const h=passengers[i],b=chart.byId(p.location);if(rider(h,p,dt))continue;h.root.visible=!!b;
+   if(b){h.root.position.set(b.x-(chart.space?sim.spec('main').size[0]*.5+4:chart.rail||chart.ocean?6:11),b.y+(chart.ocean?.32:0),b.z+5);
+    h.root.rotation.y=Math.PI*.64;animateHuman(h,dt,{talk:true});}
+  }
+  for(const [i,p] of s.shipments.entries()){
+   const c=crates[i],b=chart.byId(p.location);c.visible=!!b;
+   if(b)c.position.set(b.x-(chart.space?sim.spec('main').size[0]*.64+4:chart.ocean||chart.rail?5:12),b.y+(chart.ocean?.34:0),b.z-7);
+  }
+  for(const [i,d] of s.drones.entries()){
+   const g=drones[i];g.visible=s.drill&&d.hp>0;g.position.set(d.x,d.y+Math.cos(s.time*3)*.075,d.z);g.rotation.y=s.time*1.6;
+  }
+ }
+ function updateModels(dt){
+  main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked)});
+  if(apc){
+   const c=cargo.state,loose=c.phase==='deployed';
+   if(cargo.present||c.locked){
+    stores.update({...c,world:s.apc});
+   }else if(c.phase==='parked'){
+    apc.root.position.set(s.apc.x,s.apc.y,s.apc.z);apc.root.rotation.y=s.apc.yaw;
+   }
+   if(loose)apc.update(s.apc,dt,s.time);
+   if(!c.locked&&!loose)apc.root.position.set(s.apc.x,s.apc.y,s.apc.z);
+   apc.root.visible=cargo.visible;
+   main.root.userData.ramp.visible=true;
+  }
+  for(const [i,p] of plates.entries()){
+   const plate=field.enemies.find(q=>q.range?.index===i);
+   p.visible=!sim.deck.exposed()&&!!plate?.hp;
+   if(p.visible)p.position.set(plate.x,plate.y,plate.z);
+  }
+ }
+
+ function chooseCamera(dt,{third=false,aim=false,viewYaw=0,viewPitch=0,shakeOn=true,calmOn=false,fov=74,goreOn=true}){
+  const u=s.transfer?.unit??s.seat?.unit,p=s.player,q=sim.spec(u),v=s[u],a=s.transfer,position=s.camera;
+  const exposed=sim.deck.exposed(),interior=!!u&&position==='cockpit'&&!q.remote;
+  const role=sim.role(),turret=!a&&role==='gunner'&&q?.shape==='apc';
+  const cockpit=interior&&!turret;
+  for(const [name,bridge] of bridges)bridge.root.visible=name===u&&cockpit;
+  main.root.visible=!(interior&&u==='main');
+  if(apc&&interior&&u==='apc')apc.root.visible=false;
+  if(foot){
+   foot.root.visible=exposed;
+   if(!exposed)hands.forEach(o=>o.visible=false);
+  }
+  human.root.visible=!exposed&&!!(!u?position!=='cockpit':a&&!interior);
+  if(human.root.visible){
+   human.root.position.set(p.x,p.y,p.z);human.root.rotation.y=p.yaw;
+   animateHuman(human,dt,{speed:a?2:p.moving,aim:0});
+  }
+  const mode=exposed?'foot':(u??'deck')+position+(a?'transfer':role);
+  if(mode!==previousMode){
+   fromEye=previousMode&&a?prevEye.clone():null;transition=fromEye?0:1;previousMode=mode;
+   camera.fov=fov;camera.updateProjectionMatrix();camera.up.set(0,1,0);
+  }
+  if(exposed){
+   foot.update(dt,{aim,third:position!=='cockpit',shakeOn,calmOn,goreOn,fov,time:s.time});
+   prevEye.copy(camera.position);return;
+  }
+  if(!u){
+   eye.set(p.x,p.y+1.62,p.z);
+   if(position==='overhead')eye.add(new T.Vector3(0,chart.isHome(p)?8:17,-.55));
+   else if(position!=='cockpit')eye.add(new T.Vector3(-Math.sin(p.yaw)*3.56,1.19,-Math.cos(p.yaw)*3.56));
+   if(chart.isHome(p)){eye.x=clamp(eye.x,-13,13);eye.z=clamp(eye.z,CARRIER.z-13,CARRIER.z+27);}
+   camera.position.copy(eye);
+   if(position==='overhead')camera.lookAt(p.x,p.y,p.z);
+   else camera.rotation.set(p.pitch-(position==='cockpit'?0:.18),Math.PI+p.yaw,0,'YXZ');
+  }else if(interior){
+   q0.setFromEuler(e.set(v.pitch,v.yaw,v.roll,'YXZ'));
+   const local=p.local??a?.path[0]??sim.deck.cabs[u].seats[0],x=local.x,y=local.y,z=local.z;
+   eye.set(x,y,z).applyQuaternion(q0);eye.x+=v.x;eye.y+=v.y;eye.z+=v.z;
+   const offset=role==='cabin'||a?0:clamp(viewYaw,-1.25,1.25);
+   const roll=shakeOn&&!calmOn?v.hit*.018+Math.sin(s.time*47)*v.stress*.009:0;
+   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.292:role==='driver'?.092:0);
+   camera.position.copy(eye);
+   camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(pitch,Math.PI+(role==='gunner'?v.gun:local.yaw+offset),roll,'YXZ')));
+  }else{
+   const [w,h,l]=q.size,back=Math.max(4.4,Math.max(w,l)*1.23,h*1.6);
+   const home=chart.isHome(v),moving=s.main.airborne&&home,apcWork=cargo?.state.controlled||cargo?.state.phase==='parked'&&home&&!s.launch;
+   const yaw=v.yaw+(role==='gunner'?v.gun:0)+viewYaw;
+   const lift=clamp(viewPitch,-.8,1);
+   const around=at({...v,yaw},0,h*(q.family==='ship'?1.31:.99)+back*(.17+.55*lift),-back*Math.cos(lift*.7));
+   eye.set(around.x,Math.max(chart.ground(around.x,around.z)+.68,around.y),around.z);
+   to.set(v.x,v.y+h*.45,v.z);
+   if(home&&!moving&&position!=='overhead'){
+    eye.set(-12.7,CARRIER.y+(apcWork?7.53:6.16),CARRIER.z+(apcWork?18.92:12.42));
+    to.set(v.x,v.y+2.23,v.z+(apcWork?5.9:.54));
+   }else if(moving){
+    eye.set(-10,CARRIER.y+8.88,CARRIER.z-12);to.set(v.x,v.y+1.94,v.z);
+   }else if(position==='chase'&&chart.nested&&u==='main'&&!v.airborne&&cargo.present&&Math.abs(viewYaw)<.01){
+    const showRamp=cargo.state.controlled||cargo.ready,from=at(v,-16.3,showRamp?6.7:5.7,showRamp?16.25:11.2),center=at(v,0,2.1,showRamp?5.3:0);
+    eye.set(from.x,from.y,from.z);to.set(center.x,center.y,center.z);
+   }else if(position==='overhead'){
+    eye.set(v.x,v.y+(home?11.8:Math.max(14.5,back*1.51)),v.z-.38);
+   }else if(q.shape==='lift'){
+    eye.set(v.x-6,v.y+8,v.z-7.9);
+   }
+   if(!chart.space&&!chart.nested&&!chart.rail&&v.y<20&&v.y>=0&&q.family!=='submersible')eye.y=Math.max(eye.y,.5);
+   if(chart.rail&&!chart.shaft)eye.x=clamp(eye.x,-5.7,5.7);
+   camera.position.copy(eye);camera.lookAt(to);
+  }
+  if(transition<1){
+   transition=Math.min(1,transition+dt*2.35);camera.position.lerpVectors(fromEye,camera.position,transition*transition*(3-2*transition));
+  }
+  prevEye.copy(camera.position);
+ }
+ function instruments(dt){
+  for(const [unit,b] of bridges){
+   if(!b.root.visible)continue;
+   if(!b.apc){b.update(s[unit],s.time);continue;}
+   const feeds={vehicle:s[unit],site:chart.site,mates:s.crew,target:sim.destination(),contacts:sim.contacts,time:s.time,
+    mission:{hazard:s[unit].systems.sensors<34?'emp':''}};
+   b.update(dt,feeds,sim.role()==='commander'?'command':'drive',[camera,moving.get(unit).root]);
+  }
+ }
+ function visuals(dt){
+  const v=sim.body(),q=sim.model(),speed=Math.abs(v.speed),power=v.lights&&!v.lost,wet=v.wet;
+  const service=!s.seat||sim.role()==='cabin'||sim.role()==='commander';
+  for(let i=0;i<lamps.length;i++){
+   const L=lamps[i],k=(i-.5)*Math.min(q.size[0]*.63,3.8),z=q.size[2]*.49,h=Math.min(2.3,q.size[1]*.51);
+   const t=at(v,k,h,z),b=at(v,k,h-.93,z+25);
+   L.position.set(t.x,t.y,t.z);L.target.position.set(b.x,b.y,b.z);
+   L.intensity=service||!power?0:210;
+  }
+  if(!v.lost&&(speed>2||v.airborne&&v.altitude<8)&&!chart.space&&!chart.isHome(v)&&!chart.rail){
+   dust+=dt*Math.min(46,speed*3+(v.airborne?5:0));
+   while(dust>1){
+    const p=at(v,(Math.random()-.5)*q.size[0],.14,-q.size[2]*.31);
+    if(v.airborne&&v.altitude>10){
+     if(sim.activity==='entry'||sim.activity==='clouds')spray.emit('soot',[p.x,p.y+1,p.z],[-v.vx*.12,1,-v.vz*.12],1);
+    }else spray.emit(wet?'splash':'dust',[p.x,chart.ocean?.23:chart.ground(p.x,p.z)+.26,p.z],[-Math.sin(v.yaw),.4,-Math.cos(v.yaw)],wet?2:.73);
+    dust--;
+   }
+  }
+  if(v.hit>.86||v.lost)spray.emit(v.lost?'soot':'spark',[v.x,v.y+q.size[1]*.68,v.z],[0,1,0],.5);
+  spray.update(dt,stage.ambient.color);
+  shot=Math.max(0,shot-dt);streak.visible=shot>0;muzzle.intensity=shot*1280;
+ }
+ return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,
+  event(event){
+   if(event.type){foot?.event(event);return;}
+   if(event.key!=='mountShot')return;
+   const v=s[event.unit],m=sim.spec(event.unit),o=at({...v,yaw:v.yaw+v.gun},0,m.size[1]*.92,m.size[2]*.42);
+   const end=event.end??at({...v,yaw:v.yaw+v.gun},0,m.size[1]+v.aim*110,110);
+   eye.set(o.x,o.y,o.z);to.set(end.x,end.y,end.z);
+   muzzle.position.copy(eye);streak.position.copy(eye).lerp(to,.5);streak.scale.z=eye.distanceTo(to);streak.lookAt(to);shot=.09;
+   if(event.hit)spray.emit('spark',[end.x,end.y,end.z]);
+  },
+  update(dt,options={}){
+   const focus=s.seat?sim.body():s.player;
+   stage.update(dt,focus);updateModels(dt);visuals(dt);chooseCamera(dt,options);occupants(dt);instruments(dt);
+  },
+  dispose(){
+   sim.attachSupports(null);stores?.dispose();foot?.dispose();stage.dispose();spray.dispose();
+   for(const bridge of bridges.values())bridge.dispose?.();
+   for(const h of [human,...mates.values(),...passengers]){
+    h.hms?.dispose();h.weapon?.userData.dispose?.();h.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();});
+   }
+   camera.near=initial.near;camera.far=initial.far;camera.fov=initial.fov;camera.updateProjectionMatrix();
+   root.removeFromParent();K.drop();
+  }
+ };
+}

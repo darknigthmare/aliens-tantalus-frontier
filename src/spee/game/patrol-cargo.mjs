@@ -65,7 +65,9 @@ export function freightControl(s,chart,kernel,ports){
    signal(c.phase);
    if(!c.controlled){
     s.cargoAuto=false;
+    if(c.phase==='secured')s.returning=c.location==='surface';
     if(c.phase==='deployed'){
+     s.apcMoved=false;s.returning=false;
      Object.assign(s.apc,c.world,{on:false,moored:true});s.apc.hp=c.vehicle.hp;stopCraft(s.apc);
     }
    }
@@ -81,6 +83,7 @@ export function freightControl(s,chart,kernel,ports){
   sync();return null;
  }
  function land(){
+  s.returning=false;s.apcMoved=false;
   const home=chart.isHome(s.main);
   if(c.phase==='transit'){
    const r=kernel.command('land',{anchor:home?{...HANGAR_C.ship,y:0}:s.main,siteId:home?HOME_SITE:chart.site.id,location:home?'hangar':'surface',stageZ:home?20:STAGE});
