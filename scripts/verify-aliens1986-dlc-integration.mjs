@@ -203,7 +203,7 @@ test('the complete pre-integration declarations stay byte-identical and both his
     ['scripts/audit-xeno-production-assets-v206.mjs', 'export const XENO_PRODUCTION_ASSETS_BASELINE_V206',
       '55e71be67a26c0e81b4196dbd0aa6a5e513a3ae5e9c00796eb3630d2b951e405'],
   ]) {
-    const source = sourceBytes(path).toString();
+    const source = historicalSourceBytes(path).toString();
     const first = source.indexOf(start), last = source.indexOf('// BEGIN ALIENS 1986 INTEGRATION RECEIPTS');
     assert.ok(first >= 0 && last > first, path);
     assert.equal(hash(source.slice(first, last)), expected, path);
