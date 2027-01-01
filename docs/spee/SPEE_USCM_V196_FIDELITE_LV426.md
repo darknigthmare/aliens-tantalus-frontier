@@ -100,3 +100,9 @@ Les tirs et lignes de vision des deux Derelict rencontrent désormais les 3 148 
 Les contours visibles de la table sont maintenant continus ; leur finesse, certains petits vides et jonctions restent imparfaits. Les plis secondaires du mur et les niches du carter du pilote ont aussi été repris. Les nouvelles contre-revues conservent leurs écarts visibles, sans certification globale 1:1. [Table](reviews-lv426-visual/table-v6.jpg), [paroi](reviews-lv426-visual/wall-v7.png), [pilote](reviews-lv426-visual/pilot-v10.png).
 
 Le pilote v10 contient 554 946 triangles et 3 930 872 octets ; la travée v7 contient 29 850 triangles et 1 150 612 octets. L’ensemble des GLB atteint 58 923 132 octets, sous 64 Mo. Les 21 familles du pilote hors carter restent géométriquement identiques après décodage. La correspondance avec les modèles SPEE ne transforme pas les cotes de plateau ou matières inconnues en données vérifiées.
+
+## Échelles et gameplay des éléments existants
+
+La [suite ruche, armement, vaisseaux et stations](SPEE_USCM_ECHELLES_ET_PHYSIQUE.md) détaille les dimensions de jeu, contacts et reprises, ainsi que les limites de fidélité encore ouvertes.
+
+Le parement suivant reprend les branches et les courbures ; ses écarts de rythme et de cœur restent ouverts. [Paroi en jeu](reviews-lv426-visual/wall-v9.jpg).

@@ -1,3 +1,4 @@
+import {buildHiveArches} from './hive-arches-view.mjs';
 import {approachLandingPoint} from '../game/approach.mjs';
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
 import {buildLandmark} from './landmarks-view.mjs';
@@ -136,7 +137,8 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
   for(const id of ['hive_roof','hive_floor']){if(!machineReady(id))continue;if(!by.has(id))by.set(id,[]);for(const x of [-2.5,2.5])for(const z of [-2.5,2.5])by.get(id).push({x:m.x+x,y:id==='hive_roof'?m.tall??site.height:.005,z:m.z+z,yaw:0,s:1});}
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const yaw=dx?-dx*Math.PI/2:dz>0?Math.PI:0,way=site.links.some(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));
    const put=(id,o,sz=1)=>{if(!by.has(id))by.set(id,[]);by.get(id).push({x:m.x+dx*4.78+(dz?o:0),y:0,z:m.z+dz*4.78+(dx?o:0),yaw,s:H,sx:1,sz});};
-   if(way){put('hive_arch',0);put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+   if(way){put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+ out.add(buildHiveArches(T,site,ctx.own));
  // Rooms lined with the panels of their own ship.
  for(const m of site.rooms)if(m.lining&&machineReady(m.lining)){const five=m.lining==='sulaco_hangar_wall',at=five?[-2.5,2.5]:[-3.75,-1.25,1.25,3.75];
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const l=site.links.find(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));if(l&&(l.wide||five))continue;

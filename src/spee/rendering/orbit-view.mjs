@@ -4,6 +4,7 @@ import {buildEarth,earthReady} from './globe-view.mjs';
 import {SOL,worldOf} from '../game/sol.mjs';
 import {facing} from '../game/orbit.mjs';
 import {RING_PORT} from '../game/orbital-port-geometry.mjs';
+import {VESTA_BAY,VESTA_BAY_PARTS} from '../game/vesta-bay-geometry.mjs';
 import {enhance} from './surface-maps.mjs';
 import {initFigures,mat} from './figures.mjs';
 import {buildPlanet,buildStars,buildCockpit} from './approach-view.mjs';
@@ -30,7 +31,7 @@ export function buildVesta(T){
  // Radiators, bridge, masts, and the open bay with its lights.
  for(const s of [-1,1])for(let i=0;i<3;i++){add(g,slab(24,.7,13),M.black,s*33,7,-58+i*16,0,0,s*.22);many(g,new T.BoxGeometry(23,.2,.3),M.deep,Array.from({length:6},(_,k)=>[s*33,7.5,-63+i*16+k*2,1,1,1,0,0,s*.22]));}
  add(g,slab(18,6,16),M.hull,0,12,52);add(g,slab(12,4,9),M.pale,0,16.6,55);many(g,new T.BoxGeometry(1.1,.8,.2),M.lit,Array.from({length:8},(_,i)=>[-4.6+i*1.3,16.9,59.7]));add(g,cyl(.25,.5,22,12),M.deep,4,27,48);add(g,cyl(.2,.4,15,12),M.deep,-5,24,46);add(g,new T.SphereGeometry(3.6,28,12,0,6.283,0,1.1),M.pale,-5,31,46,-1.2);add(g,ball(.4,10),M.red,4,38.4,48);
- add(g,slab(20,9,34),M.deep,0,-9,48);add(g,slab(15,6.4,1),M.black,0,-9.3,65.4);for(const s of [-1,1]){add(g,slab(.5,6.4,.5),M.amber,s*7.9,-9.3,65.8);add(g,slab(1.6,.6,30),M.orange,s*8.6,-13.9,48);}add(g,slab(15,.5,.5),M.amber,0,-5.9,65.8);const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(0,-10,70);g.add(bay);
+ for(const p of VESTA_BAY_PARTS){const o=add(g,new T.BoxGeometry(...p.size),M[p.material],...p.at);o.name='vesta-bay:'+p.id;}const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(VESTA_BAY.berth[0],VESTA_BAY.berth[1],VESTA_BAY.berth[2]-3);g.add(bay);
  many(g,slab(1,1,1,.1),M.deep,Array.from({length:120},()=>{const s=r()<.5?-1:1;return [s*(13+(r()-.5)*5),7+r()*.8,-60+r()*140,1+r()*3,.8+r()*1.6,1+r()*5];}));many(g,slab(1,1,1,.1),M.hull,Array.from({length:90},()=>{const s=r()<.5?-1:1;return [s*(16.7+r()*.8),(r()-.3)*9,-62+r()*142,.7+r(),1+r()*3,2+r()*6];}));many(g,new T.BoxGeometry(.25,.5,1),M.lit,Array.from({length:80},()=>{const s=r()<.5?-1:1;return [s*16.6,Math.floor(r()*4)*2-1,-30+Math.floor(r()*50)*2.2];}));
  add(g,ball(.5,10),M.red,-17.6,4.5,84);add(g,ball(.5,10),M.green,17.6,4.5,84);g.userData={eng,drum};return g;
 }

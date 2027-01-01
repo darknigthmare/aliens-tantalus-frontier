@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "subject": "uscm-weapons",
+  "revision": 1,
+  "status": "FUNCTIONAL_NATIVE_SCALE_WITH_APPROXIMATE_FALLBACK_SHAPES",
+  "files": [
+    {
+      "path": "src/spee/rendering/figures.mjs",
+      "sha256": "8513f22099130501433ae510833f0cb49ab6f3911579fb8a737e767143c44296",
+      "bytes": 107853
+    },
+    {
+      "path": "src/spee/rendering/weapon-fallback-envelope.mjs",
+      "sha256": "689e25083d307e6a3edc2aded4ca00ce09aa08d449f1456d8b759114f8a67684",
+      "bytes": 4050
+    },
+    {
+      "path": "src/spee/core/arsenal-1to1.mjs",
+      "sha256": "6836abb2d1167ff470eac456a236a1a0a8f722d49305cc3565dfb16a68e8f24d",
+      "bytes": 11464
+    },
+    {
+      "path": "scripts/verify-spee-weapons-scale.mjs",
+      "sha256": "a0f32ab8ddabefdcc17c673172e2d6beabed704a4e2574b9a695bec985b90329",
+      "bytes": 11914
+    },
+    {
+      "path": "scripts/verify-spee-weapon-fallback-envelopes.mjs",
+      "sha256": "17718ba112f4dbfbc22f5688442f51b29df26852408d349baf1d2a9af308dc35",
+      "bytes": 11639
+    },
+    {
+      "path": "scripts/verify-spee-procedural-weapon-poses.mjs",
+      "sha256": "2cdcb40517c75446706b6c579da1697e3d934ccd553a4cefe0b77f7d4f7ca4a7",
+      "bytes": 11139
+    },
+    {
+      "path": "scripts/verify-spee-armory-supply-chain.mjs",
+      "sha256": "273242a4237c4a8dec5faff0e3f762f2a0e4e5ef5feae378e3d2aea896672c4f",
+      "bytes": 11630
+    }
+  ],
+  "changes": [
+    "Thirteen native-scale vertical rack slots and accessible Marine passage.",
+    "Accepted FPS/TPS fire emits at the visible muzzle.",
+    "Seven GLB fallback envelopes and sockets are baked into owned geometry without root scaling.",
+    "Four alternate rifles meet hands and shoulder by rigid placement without stretching limbs.",
+    "Accepted field crates replenish all carried alternate arms and M37; higher reserves are retained.",
+    "UA-571-C body envelopes include the oriented head and battery."
+  ],
+  "validation": {
+    "rootArmoryCasesPassed": 40,
+    "rootPoseCasesPassed": 16,
+    "rootFallbackScaleAndPortCasesPassed": 45,
+    "comparativeNativeGeometryPosesReviewed": 4,
+    "staticPoseFixturesAreNotMissionFpsProof": true
+  },
+  "limits": [
+    "GLB envelopes establish game metres, not independently measured film dimensions.",
+    "Fallback shapes remain approximate.",
+    "Some procedural reloads do not animate every magazine handling detail.",
+    "Field crate availability retains the existing health-or-M41-reserve trigger.",
+    "UA body contacts use conservative boxes, not every rendered triangle."
+  ]
+}

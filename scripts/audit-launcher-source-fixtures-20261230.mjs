@@ -38,6 +38,47 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "src/spee/game/autopilot.mjs": {
+    "fixtureSha256": "394a4a283affae2f230e0976732380211850abdedc3a7323271be643fa4e8a32",
+    "variants": [
+      {
+        "currentSha256": "b90c7051aa7d41dc040487e893aa2bbad5c48f73f14d6adbb560d20febc49de0",
+        "fixtureSha256": "394a4a283affae2f230e0976732380211850abdedc3a7323271be643fa4e8a32",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            2386
+          ],
+          "  if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((foe.climb>.05?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}\n",
+          [
+            2610,
+            3651
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/core/arsenal-1to1.mjs": {
+    "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
+    "variants": [
+      {
+        "currentSha256": "6836abb2d1167ff470eac456a236a1a0a8f722d49305cc3565dfb16a68e8f24d",
+        "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            10460
+          ],
+          [
+            10790,
+            11464
+          ]
+        ]
+      }
+    ]
+  },
   "tools/spee-preview/verify-xeno-film-pose.mjs": {
     "fixtureSha256": "9104df1f0aeaf70b93e61bc70e837b739c068c566220797c8f1a112e1946c148",
     "variants": [
@@ -67,6 +108,71 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/rendering/figures.mjs": {
     "fixtureSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
     "variants": [
+    {
+      "currentSha256": "8513f22099130501433ae510833f0cb49ab6f3911579fb8a737e767143c44296",
+      "fixtureSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          66,
+          17215
+        ],
+        " m41ae2_heavy_rifle(g){const k=steel(),d=dark();if(machineReady('m41a_pulse_rifle')){const m=sculptedWeapon('m41a_pulse_rifle','issue');g.add(m);for(const c of m.children)if(c.name==='magazine')c.visible=false;tube(g,k,.017,.49,.86,.042);ringsOn(g,d,.021,.52,.82,9,.042,.012);tube(g,k,.024,.85,.91,.042);add(g,cylG(.058,.058,.066,26),k,0,-.13,.13,0,0,Math.PI/2);add(g,cylG(.047,.047,.07,26),d,0,-.13,.13,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.22,10),k,s*.045,-.07,.62,.35,0,s*.4);g.userData={...m.userData,muzzle:[0,.042,.92]};return;}\n  WEAPONS.m41a_pulse_rifle(g);tube(g,k,.02,.6,1.0,.066);ringsOn(g,d,.024,.64,.96,9,.066,.012);tube(g,k,.027,.99,1.05,.066);add(g,cylG(.062,.062,.07,26),k,0,-.075,.18,0,0,Math.PI/2);add(g,cylG(.05,.05,.074,26),d,0,-.075,.18,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.24,10),k,s*.045,-.05,.72,.35,0,s*.4);g.userData={...g.userData,muzzle:[0,.066,1.06]};},\n",
+        [
+          18293,
+          23149
+        ],
+        " nsg23_assault_rifle(g){const b=body(),k=steel(),d=dark();add(g,slab('nsr',[[-.24,-.03],[-.25,.1],[-.1,.12],[.3,.122],[.42,.1],[.44,.05],[.4,.02],[.1,.008],[-.05,.0]],.05),b);tube(g,k,.012,.42,.7,.07);tube(g,k,.019,.64,.72,.07);tube(g,d,.0075,.718,.724,.07);tube(g,k,.0155,.4,.56,.038);gripOn(g,.02);add(g,slab('nsm',[[.14,-.17],[.2,-.15],[.2,.01],[.13,.01]],.032),d);scopeOn(g,.02,.158,.16,.015);railOn(g,-.06,.28,.124);vents(g,.026,.25,7,.06,.02);screws(g,.0255,[[-.2,.02],[-.2,.08],[.1,.04]]);add(g,boxG(.004,.05,.16),k,.026,.075,-.12);g.userData={fore:[0,-.0,.34],muzzle:[0,.07,.73],butt:[0,.03,-.24]};},\n m4ra_battle_rifle(g){const b=body(),k=steel(),d=dark();add(g,slab('mrr',[[-.27,-.05],[-.28,.09],[-.2,.11],[.36,.112],[.42,.094],[.42,.03],[.32,.01],[.08,.0],[-.03,-.004],[-.2,-.06]],.05),b);tube(g,k,.015,.41,.78,.066);ringsOn(g,d,.021,.46,.6,5,.066,.01);tube(g,k,.021,.74,.82,.066);for(let i=0;i<3;i++)add(g,boxG(.044,.008,.008),d,0,.066,.755+i*.02);gripOn(g,.02);add(g,slab('mrm',[[-.16,-.15],[-.1,-.156],[-.085,-.01],[-.15,-.03]],.034),k);railOn(g,-.1,.34,.116);scopeOn(g,.0,.152,.18,.017);add(g,slab('mrc',[[-.24,.1],[-.23,.13],[-.1,.13],[-.09,.1]],.034,.006),d);vents(g,.026,.2,7,.07);screws(g,.0255,[[-.24,.04],[.06,.04],[.38,.05]]);g.userData={fore:[0,-.0,.32],muzzle:[0,.066,.83],butt:[0,.02,-.26]};},\n",
+        [
+          24477,
+          24971
+        ],
+        "  add(g,slab('m42s',[[-.36,-.06],[-.365,.09],[-.3,.1],[-.1,.075],[-.1,.035],[-.24,.02],[-.3,-.06]],.034,.008),b);add(g,slab('m42c',[[-.29,.1],[-.28,.125],[-.14,.12],[-.13,.09]],.026,.008),d);for(const s of [-1,1])add(g,cylG(.005,.006,.24,10),k,s*.03,-.05,.5,.5,0,s*.35);screws(g,.0235,[[-.07,.05],[.25,.05],[.46,.055]]);g.userData={fore:[0,-.0,.38],muzzle:[0,.064,1.17],butt:[0,.03,-.34]};},\n",
+        [
+          25369,
+          29179
+        ],
+        " }const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}\n",
+        [
+          29609,
+          57271
+        ],
+        "  const W=h.weapon,u=W.userData,carbine=W.name==='m41a_pulse_rifle'||W.name==='m240_incinerator',pump=animateWeapon(W,shotAge,grenadeAge,{remaining:weaponReload,duration:4.2}),a=h.aim,hy=h.head.position.y+(h.model?-.017*F.k:0),ix=h.model?.032*a:0,low=1-a,sway=sn*.012*m;let wx,wy,wz;\n",
+        [
+          57592,
+          58714
+        ],
+        [
+          59049,
+          59658
+        ],
+        "   // Keep the rigid carbine inside both wrists' reach; keep both arm segments and the weapon at their shipped scale.\n   if(carbine)for(let pass=0;pass<4;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}\n",
+        [
+          60398,
+          62935
+        ],
+        "let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;\n",
+        [
+          63105,
+          63705
+        ],
+        " const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);\n",
+        [
+          64188,
+          66753
+        ],
+        "  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);h.pose({grip:1,trigger:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};o.userData.smartgunService=target=>{at[1]=target??u.fore;pose(lastShift);};}o.add(h.root);}\n",
+        [
+          67255,
+          98715
+        ],
+        " const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);\n const barrelPivot=group(h,0,.02,.15),muzzle=group(h,0,.02,.695),sensor=group(h,0,.07,.22);g.userData={head:h,barrelPivot,muzzle,sensor};return g;\n",
+        [
+          100345,
+          107853
+        ]
+      ]
+    },
       {
         "currentSha256": "4d93847d961db8d91b14805bb67a920b466217e1828c5892b9bf327103d87bf9",
         "fixtureSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
@@ -113,6 +219,41 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/rendering/orbit-view.mjs": {
     "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
     "variants": [
+    {
+      "currentSha256": "dceaf487d1e5184962fc3a6c148fb6e334e870dea540826585ab186fac27054d",
+      "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          416
+        ],
+        [
+          551,
+          4787
+        ],
+        " add(g,slab(20,9,34),M.deep,0,-9,48);add(g,slab(15,6.4,1),M.black,0,-9.3,65.4);for(const s of [-1,1]){add(g,slab(.5,6.4,.5),M.amber,s*7.9,-9.3,65.8);add(g,slab(1.6,.6,30),M.orange,s*8.6,-13.9,48);}add(g,slab(15,.5,.5),M.amber,0,-5.9,65.8);const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(0,-10,70);g.add(bay);\n",
+        [
+          5049,
+          5653
+        ],
+        " const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('ring-port'),wheel=new T.Group();g.add(wheel);add(g,cyl(9,9,74,48),M.hull,0,0,0,0,0,Math.PI/2);add(g,cyl(11.5,11.5,16,48),M.pale,0,0,0,0,0,Math.PI/2);\n add(wheel,new T.TorusGeometry(46,4.4,20,120),M.pale,0,0,0,0,Math.PI/2);add(wheel,new T.TorusGeometry(46,4.8,8,120,Math.PI*.55),M.olive,0,0,0,0,Math.PI/2);for(let i=0;i<6;i++){const a=i*Math.PI/3;add(wheel,cyl(1.7,1.7,36,20),M.deep,0,Math.cos(a)*27,Math.sin(a)*27,a);}\n",
+        [
+          6347,
+          6537
+        ],
+        " for(const s of [-1,1]){add(g,cyl(5,8,10,40),M.deep,s*42,0,0,0,0,-s*Math.PI/2);add(g,new T.TorusGeometry(4.6,.5,12,56),M.foil,s*47,0,0,0,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(g,ball(.45,10),M.green,s*47.4,Math.cos(a)*4.6,Math.sin(a)*4.6);}for(const q of [-1,1]){add(g,slab(12,.6,46),M.solar,s*26,0,q*36);many(g,new T.BoxGeometry(12.2,.8,.4),M.deep,Array.from({length:8},(_,i)=>[s*26,0,q*(16+i*5.8)]));}}\n",
+        [
+          7068,
+          26390
+        ],
+        "   for(const c of orbit.contacts){const g=models.get(c.id);g.visible=!c.stowed&&!(c.kind==='raider'&&c.done);g.position.set(...c.pos);g.rotation.set(-(c.pitch??0),c.yaw,-(c.bank??0)*.9,'YXZ');if(c.kind==='pod')g.rotation.z=c.id===p.tow?0:time*.3;const b=g.userData.blink;if(b){b.visible=!c.done&&(time*1.1+c.yaw)%1<.22;}if(g.userData.wheel)g.userData.wheel.rotation.x=time*.05;if(c.kind==='relay'&&g.userData.panel){const k=c.done?0:.5;g.rotation.z=c.done?0:.35;g.userData.panel.rotation.y+=(k-g.userData.panel.rotation.y)*Math.min(1,dt);}if(g.userData.arm){const z=c.done?30:Math.sin(time*.11)*18;g.userData.arm.position.z=z;g.userData.spark.forEach((s,i)=>{const on=Math.sin(time*(1.3+i*.4)+i*2)>.1;s.material.emissiveIntensity=on?2+7*Math.abs(Math.sin(time*(37+i*9))):.05;});}if(g.userData.drum)g.userData.drum.rotation.z=time*.12;if(g.userData.eng)for(const e of g.userData.eng)e.material.emissiveIntensity=.5;}\n",
+        [
+          27328,
+          31448
+        ]
+      ]
+    },
       {
         "currentSha256": "685272725b0b40c36dbff4226df49c373af1ec34d815190288cc06af02a93be3",
         "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
@@ -250,6 +391,70 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/game/orbit.mjs": {
     "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
     "variants": [
+    {
+      "currentSha256": "fd418a9340e6416b72ade00b4505a5432c674c915f4d11162ac90bb70486a9f2",
+      "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          310
+        ],
+        [
+          575,
+          861
+        ],
+        "export const RANGE=1700,SCAN_RANGE=650,CRUISE=70,BOOST=150,HOME_BAY=f([0,-8,0]);\n",
+        [
+          945,
+          1628
+        ],
+        "export const SHELLS=f({home:line(7,26,15),port:f([...line(5,20,17,1),...line(5,18,10,0)]),barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});\n",
+        [
+          2048,
+          6652
+        ],
+        " const p={pos:[0,-46,60],vel:[0,0,14],yaw:0,pitch:0,roll:0,fuel:100,hull:100,heat:0,hot:false,assist:true,tow:null,use:0,useNeed:0,target:null,cool:0,shake:0,lamp:true};\n",
+        [
+          6836,
+          8346
+        ],
+        " const gap=c=>{let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};\n",
+        [
+          8574,
+          8859
+        ],
+        " const collar=c=>[-1,1].map(s=>place(c,[s*COLLAR,0,0])).sort((a,b)=>len(sub(a,p.pos))-len(sub(b,p.pos)))[0],aimAt=c=>c.kind==='port'?collar(c):c.pos;\n function check(c){const a=actionOf(c);if(!a)return null;const n=need(c),moor=a==='dock'?sub(collar(c),p.pos):null,d=moor?Math.max(0,len(moor)-3):gap(c),v=len(sub(p.vel,c.vel)),skew=moor&&dot(facing(p.yaw,p.pitch),sub(c.pos,p.pos))/(len(sub(c.pos,p.pos))||1)<.9;return {act:a,range:d,speed:v,why:a==='descend'&&!ground?'noground':(a==='board'||a==='descend')&&hostile().length?'hostile':d>n.near?'far':v>n.slow?'fast':skew?'align':null,need:n};}\n",
+        [
+          9544,
+          13548
+        ],
+        "   for(let n=0;n<3;n++)p.pos[n]+=p.vel[n]*dt;\n",
+        [
+          13622,
+          14300
+        ],
+        [
+          14940,
+          15306
+        ],
+        "   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);\n",
+        [
+          15861,
+          18031
+        ],
+        " return dt=>{n++;const p=o.player,c=o.contacts.find(q=>q.id===goal);if(!c)return;const foe=c.kind==='raider',lead=foe?len(sub(c.pos,p.pos))/760:0,at=o.aimAt(c),out=c.kind==='port'?sub(at,c.pos).map(v=>v/COLLAR):null,wide=out&&len(sub(at,p.pos))>9&&dot(sub(p.pos,at),out)<len(sub(p.pos,at))*.93,to=[0,1,2].map(n=>at[n]+(out?out[n]*(wide?70:7):0)+(foe?(c.vel[n]-p.vel[n])*lead:0)-p.pos[n]);\n",
+        [
+          18472,
+          18520
+        ],
+        "  let block=null,D=len(to)||1;const u=to.map(v=>v/D);for(const k of [...o.contacts.filter(k=>k!==c&&!k.stowed&&k.id!==p.tow&&k.kind!=='raider').flatMap(k=>shellsOf(k).map(s=>({pos:o.place(k,s),r:s[3]}))),...o.rocks]){const v=sub(k.pos,p.pos),t=dot(v,u);if(t<0||t>Math.min(D-20,260))continue;const w=[0,1,2].map(n=>u[n]*t-v[n]),m=len(w);if(m<k.r+14&&(!block||t<block.t))block={t,k,w,m};}\n",
+        [
+          18932,
+          20440
+        ]
+      ]
+    },
       {
         "currentSha256": "35dd737beaacc357b6d6c055ebcd812b4e9bb03c6dd2402210f0a9b7c4c64181",
         "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
@@ -285,6 +490,108 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/game/field-sim.mjs": {
     "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
     "variants": [
+    {
+      "currentSha256": "0218b17c1ca770fcdc49d83ac16ba653635ec9009b3c6f4b0873c8aad32c616d",
+      "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          66,
+          5484
+        ],
+        [
+          6362,
+          21408
+        ],
+        " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+        [
+          21465,
+          22059
+        ],
+        " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+        [
+          22379,
+          23684
+        ],
+        " if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}\n",
+        [
+          24209,
+          25281
+        ],
+        [
+          25653,
+          27419
+        ],
+        [
+          27719,
+          42592
+        ],
+        "   if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<.5)crackEgg(g,shot.damage);}\n",
+        [
+          42703,
+          48542
+        ],
+        "  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);\n",
+        [
+          48664,
+          50425
+        ],
+        "    if(e.grown){e.hp=0;e.gone=true;if(c){const n=spawnEnemy('drone',c.x,c.z);n.awake=true;emit('vent',{x:n.x,z:n.z});}return;}\n",
+        [
+          50599,
+          53554
+        ],
+        "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+        [
+          53727,
+          55619
+        ],
+        " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+        [
+          55828,
+          58362
+        ],
+        "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+        [
+          58553,
+          71073
+        ],
+        "   else if(g.state==='opening'){g.left-=dt;if(g.left<=0){g.state='open';const e=spawnEnemy('facehugger',g.x,g.z);e.awake=true;e.cool=.5;}}}\n",
+        [
+          71249,
+          71560
+        ],
+        " function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}\n",
+        [
+          71890,
+          87540
+        ],
+        "  const k=cocoons.find(q=>q.state==='held'&&dist(q,player)<1.9);if(k&&!player.vehicle){player.prompt='cocoon';player.useNeed=2.4;if(want){player.use+=dt*work;if(player.use>=2.4){player.use=0;k.state='free';const c=nav.center(nav.snap(k.x+Math.sin(k.yaw),k.z+Math.cos(k.yaw)));civilians.push({id:'r'+k.id,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:k.yaw,hp:55,follow:true,moving:0,look:k.look,safe:false,rescued:true,infected:k.infected,left:k.left+75});emit('freedHost',{infected:k.infected&&Boolean(perks.medkits)});}}else player.use=0;return;}\n",
+        [
+          88135,
+          94826
+        ],
+        [
+          95113,
+          102040
+        ],
+        "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+        [
+          102415,
+          102470
+        ],
+        "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+        [
+          103165,
+          108438
+        ],
+        "  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,\n",
+        [
+          109752,
+          110154
+        ]
+      ]
+    },
       {
         "currentSha256": "131a93dc9ef694b639cf6e7239e8b2236ea17e44b35e9aeea9b1e1cf1f98c736",
         "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
@@ -468,6 +775,61 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/game/site.mjs": {
     "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
     "variants": [
+    {
+      "currentSha256": "c8c8c4f67cd827b2133ad9bc2848f1f14a75d1acea4b4838786f38dafdfb5737",
+      "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          182,
+          435
+        ],
+        [
+          513,
+          1100
+        ],
+        [
+          1241,
+          10966
+        ],
+        " const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});\n",
+        [
+          11118,
+          24801
+        ],
+        [
+          24839,
+          26288
+        ],
+        [
+          26325,
+          29125
+        ],
+        [
+          29173,
+          38516
+        ],
+        [
+          38580,
+          51663
+        ],
+        "export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){\n",
+        [
+          51732,
+          52078
+        ],
+        " for(const k of site.boxes)if(hit(k.min,k.max))return false;\n",
+        [
+          52363,
+          52682
+        ],
+        " let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};\n for(const k of site.boxes)test(k.min,k.max);\n",
+        [
+          53111,
+          53271
+        ]
+      ]
+    },
       {
         "currentSha256": "ef9d017c8f958f3fe06d3649989e191ecf97db099de684a8b05f9bdf1cac3a7c",
         "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
@@ -523,6 +885,47 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "tools/spee-assets/build_derelict.py": {
     "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
     "variants": [
+    {
+      "currentSha256": "4dda0576f3ac45ba84028064df755628ffce6b41c81f325b4ce7a6533d514c8e",
+      "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          5025
+        ],
+        "    parts=[]\n    for x in [-1.05,-.7,-.35,0,.35,.7,1.05]:\n        parts.append(tube('vertebral-column',[(x+.10*math.sin(y*1.4),y,.14+.08*math.sin(y*2+x)) for y in [i/12*5.3 for i in range(13)]],.085,SLOT,n=8,smooth=1))\n        for i in range(24):\n            y=.12+i*.218\n            parts.append(tube('stacked-rib',[(x-.16,y,.08),(x,y+.09,.24),(x+.16,y,.08)],.045,SLOT,n=6,smooth=0))\n    return [finish(parts,'ribbed-wall')]\n",
+        [
+          23595,
+          23609
+        ],
+        "    # Giger concept reference, not a claimed film prop measurement:\n    # https://www.avpcentral.com/space-jockey-lore — large reclined chest fused to seat and rising telescope.\n",
+        [
+          23839,
+          23852
+        ],
+        "    parts.append(lathe('dais',[(0,0),(1.65,0),(1.7,.34),(1.1,.55),(.8,.9),(.7,1.15),(0,1.2)],SLOT,n=40))\n    parts.append(loft('seat-spine', [[(math.cos(a)*w,y,z+math.sin(a)*d) for a in [i/24*math.tau for i in range(24)]] for y,z,w,d in [(.7,-.4,1.1,.65),(1.4,-.65,1.15,.65),(2.5,-1,.85,.38),(3.5,-.9,.6,.32),(3.85,-.55,.28,.22)]], SLOT))\n",
+        [
+          27355,
+          27379
+        ],
+        "        parts.append(tube('seat-crown',[(side*.9,1.1,-.7),(side*.95,2,-1.05),(side*.75,3.3,-1.3),(side*.45,3.95,-.7),(side*.2,3.85,-.25)],.13,'carbon',n=10,smooth=1))\n        for i in range(3):\n            parts.append(tube('seat-conduit',[(side*(1+i*.12),.4,-.5),(side*(1+i*.12),1.0,.3),(side*.85,1.4,1),(side*.65,1.5,1.55)],.055+i*.014,'carbon',n=8,smooth=1))\n    torso=loft('fossil-torso',[[(math.cos(a)*w,y+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,y,w,h in [(-1.05,2.55,.38,.5),(-.8,2.55,.68,.62),(-.25,2.23,.82,.68),(.25,1.93,.75,.62),(.7,1.6,.46,.42)]],SLOT)\n    cut(torso,cyl('chest-breach',.22,.9,SLOT,(0,2.65,-.1),n=24));parts.append(torso)\n    parts.append(loft('fossilised-cranium',[[(math.cos(a)*w,3.15+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,w,h in [(-1.2,.24,.28),(-1.02,.4,.43),(-.6,.42,.45),(-.28,.24,.33)]],SLOT))\n    for i in range(16):\n        z=-.9+i*.1;y=2.55-(z+.8)*.65\n        bands=[[-1+j/7*.64 for j in range(8)],[.36+j/7*.64 for j in range(8)]] if -.3<z<.2 else [[-1+j/16*2 for j in range(17)]]\n        for band in bands:parts.append(tube('fossil-rib',[(q*.79,y+math.sqrt(max(0,1-(q*.95)**2))*.64,z) for q in band],.055,SLOT,n=8,smooth=0))\n    for side in [-1,1]:\n        path=[(side*.7,2.65,-.5),(side*1.02,2,.15),(side*.8,1.68,.85),(side*.45,1.82,1.5)]\n        parts.append(tube('fused-arm',path,.17,SLOT,n=12,smooth=1))\n        parts.append(tube('arm-conduit',[(x+side*.1,y+.07,z) for x,y,z in path],.06,'carbon',n=8,smooth=1))\n        for i in range(5):parts.append(tube('hand-bridge',[(side*.45+i*.035,1.83,1.5),(side*.28+i*.03,1.92,1.7),(side*.2+i*.035,1.87,1.88)],.032,SLOT,n=7,smooth=1))\n    parts.append(tube('proboscis',[(0,3.18,-.22),(0,3.05,.12),(0,2.7,.38),(0,2.28,.25),(0,2.02,.5)],.14,SLOT,n=14,smooth=1))\n",
+        [
+          29350,
+          29363
+        ],
+        "    centres=[(1.1,.8,.3),(1.6,1.15,.38),(2.25,1.7,.5),(3.1,2.3,.63),(3.9,2.9,.76),(4.5,3.35,.88)]\n    for y,z,r in centres:\n        rings.append([(math.cos(a)*r,y+math.sin(a)*r*.78,z-math.sin(a)*r*.62) for a in [i/32*math.tau for i in range(32)]])\n    parts.append(loft('rising-telescope',rings,'carbon'))\n    for i in range(19):\n        k=i/18;y=1.1+k*3.4;z=.8+k*2.55;r=.3+k*.58\n        band=[(math.cos(a)*(r+.025),y+math.sin(a)*(r+.025)*.78,z-math.sin(a)*(r+.025)*.62) for a in [j/24*math.tau for j in range(24)]]\n        parts.append(tube('telescope-collar',band+[band[0]],.045,SLOT,n=7,smooth=0))\n    for side in [-1,1]:parts.append(tube('telescope-feed',[(side*.5,.45,-.6),(side*1.1,.45,.7),(side*1.2,1.2,1.6),(side*.7,2.2,2)],.13,'carbon',n=12,smooth=1))\n    return [finish(parts,'fossilised-pilot')]\n",
+        [
+          54665,
+          54902
+        ],
+        "    reset(); objects=build();export(objects,name,export_extras=name=='derelict_hull')\n",
+        [
+          55009,
+          55619
+        ]
+      ]
+    },
     {
       "currentSha256": "b3e6d8807cfa68fc11ca84f8356126e4225a4f1a719523fcad421aa408f40586",
       "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
@@ -659,6 +1062,64 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/rendering/site-view.mjs": {
     "fixtureSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
     "variants": [
+    {
+      "currentSha256": "036b18a0ecdd7a2d7ec4693c71679003a200252427e0cc3c1cc626bc3456634a",
+      "fixtureSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          56,
+          1007
+        ],
+        [
+          1133,
+          25202
+        ],
+        "   if(way){put('hive_arch',0);put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}\n",
+        [
+          25436,
+          26945
+        ],
+        " for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}\n",
+        [
+          27247,
+          28259
+        ],
+        " for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}\n",
+        [
+          28624,
+          51520
+        ],
+        [
+          51758,
+          52984
+        ],
+        "  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));\n",
+        [
+          53220,
+          54275
+        ],
+        "  for(const r of site.rooms){if(site.authored||site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}\n",
+        [
+          54751,
+          58261
+        ],
+        [
+          58349,
+          58970
+        ],
+        " if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}\n",
+        [
+          59316,
+          59336
+        ],
+        "  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};\n",
+        [
+          59396,
+          74889
+        ]
+      ]
+    },
     {
       "currentSha256": "010791f9eabd8efa199428ad958bdb8ac96654e72ea9e08e0f8f3855e239f7f9",
       "fixtureSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",

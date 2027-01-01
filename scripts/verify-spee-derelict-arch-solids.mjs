@@ -35,7 +35,7 @@ test('arch data derives from the unchanged decoded GLB and contains only bounded
  assert.ok(Object.isFrozen(data)&&Object.isFrozen(data.proxies)&&Object.isFrozen(data.proxies[0].min));
  assert.equal(data.rayPolicy,'DECODED_TRIANGLES_DOUBLE_SIDED_BVH');assert.equal(data.bodyPolicy,'CONSERVATIVE_Y_BAND_AABBS_TECHNICAL_ADAPTATION');
  assert.ok(data.proxies.length<50);for(const b of data.proxies)assert.ok(b.min.every((v,k)=>Number.isFinite(v)&&v<b.max[k]));
- for(const id of ['homage-hadley','homage-hadley-rpg','archive-nostromo']){const s=createMissionSite(missionById(id));assert.equal(s.derelictArchSolids,undefined);assert.equal(s.solidRayDistance,undefined);assert.ok(s.boxes.every(b=>!b.id?.startsWith('derelict-arch:')));}
+ for(const id of ['homage-hadley','homage-hadley-rpg','archive-nostromo']){const s=createMissionSite(missionById(id));assert.equal(s.derelictArchSolids,undefined);const hive=id==='homage-hadley';assert.equal(Boolean(s.hiveArchSolids?.instances.length),hive);assert.equal(typeof s.solidRayDistance,hive?'function':'undefined');assert.ok(s.boxes.every(b=>b.owner!=='derelict-arch'&&!b.id?.startsWith('derelict-arch:')));}
 });
 test('conservative body bands cover decoded surfaces and stop a standing body within six centimetres of mesh contact',()=>{
  const triangles=[];let samples=0;source.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,index=o.geometry.index;

@@ -1,3 +1,5 @@
+import {hiveRoomHeight} from './hive-layout.mjs';
+import {installHiveArchSolids} from './hive-arch-solids.mjs';
 import {installDerelictArchSolids} from './derelict-arch-solids.mjs';
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
@@ -114,7 +116,7 @@ function missionInterior(m,seed){
   if(!b||a.id==='pad'||b.id==='pad'||links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))continue;
   if(r()<.55)links.push({a:a.id,b:b.id,wide:r()<.25});}
  const outside=['colony','hive','ruin','forge'].includes(m.env);
- const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:hiveRoomHeight(m,m.big?5.2:3.4),seed:m.id+seed});
  const depth=roomDepths(rooms,links,'pad'),order=rooms.slice(1).sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
  site.points=m.objectives.map((o,i)=>{const rm=order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
   return {x:rm.x+(i%2?1.4:-1.4),z:rm.z+(i%3-1)*1.2,room:rm.id};});
@@ -314,6 +316,7 @@ export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  installDerelictArchSolids(site);
+ installHiveArchSolids(site);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }

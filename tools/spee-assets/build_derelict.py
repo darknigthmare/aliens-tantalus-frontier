@@ -76,8 +76,8 @@ def arch():
     return [finish(parts,'ribbed-portal')]
 
 def wall():
-    # Visible wall fields in film A: fluted shafts, a few broad collars,
-    # unequal osseous ribs and a dense branched core. Depths remain authored.
+    # A guides only the visible counter-curves, forks and lobed joins.
+    # Keep the existing game tile/shafts; uncalibrated depth/backing are authored.
     from mathutils import Vector
     from lib import apply
     import bpy
@@ -138,7 +138,7 @@ def wall():
             x,h=route_at(route,u);x=(x+1)*.5 if field else x
             remaining*=1-h*math.exp(-((n-x)/width)**2);active*=1-h
         return 1-remaining,1-active
-    core_section=[(-.70,-.58),(-1,0),(-.72,.68),(0,.88),(.72,.68),(1,0),(.62,-.62),(0,-.82)]
+    core_section=[(-.72,-.58),(-1,-.05),(-.88,.45),(-.50,.80),(-.12,.60),(.22,.96),(.52,.61),(.87,.75),(1,.05),(.69,-.55),(.24,-.71),(-.21,-.80)]
     def bone(name,nodes,steps=3,stations=None,routes=None,start=0,end=1,taper=False):
         count=max(12,(len(nodes)-1)*steps+7)if stations is None else stations
         samples=[spline_point(nodes,start+(end-start)*k/(count-1))for k in range(count)];rings=[]
@@ -149,7 +149,7 @@ def wall():
                 profile=[(u*scale,d*scale)for u,d in core_section]
             else:
                 profile=[(-.90,-.35)]
-                for across in [-1,-.86,-.72,-.58,-.44,-.30,-.16,-.02,.12,.26,.40,.54,.68,.84,1]:
+                for across in [-1,-.80,-.60,-.40,-.20,0,.20,.40,.60,.80,1]:
                     for p0,p1 in zip(section[1:-1],section[2:-1]):
                         if p0[0]<=across<=p1[0]:base=p0[1]+(p1[1]-p0[1])*(across-p0[0])/(p1[0]-p0[0]);break
                     # Narrow negative folds cut the broad skin. Their moving
@@ -199,11 +199,13 @@ def wall():
     # Only topology/visible overlap is guided by A: all metric positions and
     # occluded continuations below remain SPEE-authored, not traced 3D facts.
     joint_y=[.18,.48,.76,1.02,1.36,1.67,1.94,2.18,2.47,2.72,3.01,3.34,3.60,3.86,4.12,4.43,4.72,5.08]
-    joint_x=[.28,.23,.36,.19,.33,.41,.25,.38,.21,.34,.44,.28,.37,.22,.40,.31,.20,.35]
-    joint_z=[.124,.143,.131,.156,.129,.160,.137,.151,.126,.159,.143,.128,.154,.134,.161,.140,.127,.148]
-    joint_w=[.041,.033,.052,.038,.045,.032,.050,.037,.046,.034,.049,.036,.042,.032,.048,.035,.045,.037]
+    joint_x=[.26,.15,.37,.09,.31,.48,.20,.39,.12,.32,.49,.23,.41,.13,.43,.28,.10,.34]
+    joint_z=[.139,.173,.147,.194,.151,.201,.160,.187,.145,.198,.171,.143,.191,.157,.203,.162,.148,.181]
+    joint_w=[.040,.027,.049,.030,.044,.026,.048,.031,.044,.027,.048,.030,.041,.026,.046,.029,.043,.031]
     joints=list(zip(joint_x,joint_y,joint_z))
-    axial=[(.28,0,.12,.034,.043)]+[(*p,w,.050)for p,w in zip(joints,joint_w)]+[(.35,5.3,.12,.031,.039)]
+    # Narrow winding continuity is buried among lobed returns, not a broad
+    # exposed smooth strip. Its alternate shoulders stay visibly off-axis.
+    axial=[(.28,0,.12,.022,.031)]+[(*p,w*1.35,.052)for p,w in zip(joints,joint_w)]+[(.35,5.3,.12,.021,.029)]
     core_parts.append(bone('continuous-irregular-core',axial,steps=2))
     core_paths.append((axial,'G'))
     left_targets=[0,0,1,3,3,4,6,6,8,9,10,10,13,13,14,16,16,17]
@@ -212,69 +214,79 @@ def wall():
     right_patterns=['F','D','A','G','C','E','B','C','D','A','E','G','F','B','C','D','G','A']
     left_ends=[.85,.88,.82,.86,.84,.89,.83,.87,.82,.85,.89,.84,.88,.83,.86,.82,.88,.85]
     right_ends=[.82,.86,.84,.88,.81,.85,.87,.83,.89,.84,.82,.86,.83,.88,.84,.87,.81,.85]
+    primary_paths=[]
+    bows=[.34,.27,.39,.32,.30,.42,.35,.29,.40,.33,.43,.31,.38,.30,.41,.34,.29,.25]
     for i,(oy,cy)in enumerate(zip(outer_y,core_y)):
-        c=centre(cy);thickness=[.95,1.06,.92,1.03,1.0][i%5];bow=min(.12,max(.035,(5.22-oy)*.6))
-        left=[(-1.105,oy,.132,.034,.039),(-.92,oy+.04,.145,.052,.059),(-.62,oy+bow,.164,.060,.053),(-.21,cy+.075,.175,.074,.060),(c-.14,cy+.026,.173,.084,.060),(c+.055,cy-.005,.145,.071,.052)]
-        ry=cy+.108 if i%3 else cy+.135
-        right=[(1.105,oy+.015,.132,.035,.041),(.94,oy+.003,.148,.055,.061),(.76,oy-.012,.166,.058,.053),(.60,ry+.025,.177,.070,.056),(c+.13,ry,.165,.081,.060),(c-.055,ry-.026,.142,.068,.051)]
+        c=centre(cy);thickness=[.95,1.06,.92,1.03,1.0][i%5]
+        # Broad direction changes are real centreline geometry. The field
+        # rises from a shaft, turns, then descends into a different inner root.
+        # The upper termination is clamped inside the original tile planes.
+        bow=min(bows[i],max(.035,(5.22-oy)*.66))
+        left=[(-1.105,oy,.132,.025,.039),(-.98,oy+.038,.148,.029,.049),(-.76,oy+bow*.80,.174,.032,.052),(-.43,cy+bow,.185,.035,.055),(-.02,cy+bow*.48,.187,.038,.058),(c-.05,cy+.025,.177,.040,.054),(c+.055,cy-.005,.154,.027,.041)]
+        rb=min(bow*.83,max(.025,(5.24-oy)*.58));ry=cy+.108 if i%3 else cy+.135
+        right=[(1.105,oy+.015,.132,.025,.041),(1.00,oy+.028,.150,.028,.049),(.87,oy+rb*.78,.177,.031,.054),(.69,ry+rb,.188,.034,.056),(c+.18,ry+rb*.48,.188,.038,.058),(c+.06,ry,.176,.039,.053),(c-.055,ry-.026,.151,.026,.040)]
         for side,nodes,pattern,target,end in [('L',left,left_patterns[i],left_targets[i],left_ends[i]),('R',right,right_patterns[i],right_targets[i],right_ends[i])]:
-            nodes=[(x,y,z,w*thickness,d*thickness)for x,y,z,w,d in nodes]
-            parts.append(bone('branching-longitudinal-bay-fold',nodes,stations=12,routes=ridge_sets[pattern]+fine_routes[pattern],end=end))
-            # The central overlap samples the same spline, so the primary cut
-            # sits inside a fused return rather than forming an exposed sleeve.
-            core_parts.append(bone('continuous-spline-root-overlap',nodes,stations=10,start=end-.22,end=min(.96,end+.05),taper=True))
-            p0=spline_point(nodes,end);p1=spline_point(nodes,min(.98,end+.08));dest=joints[target]
-            bend=((p1[0]+dest[0])*.5,(p1[1]+dest[1])*.5,.158)
-            root=[(*p0[:3],p0[3]*1.06,p0[4]*1.06),(*p1[:3],p1[3]*1.04,p1[4]*1.04),(*bend,.046,.052),(*dest,joint_w[target],.050)]
-            core_parts.append(bone('fused-irregular-rib-return',root,steps=3))
+            nodes=[(x,min(5.24,y),z,w*thickness,d*thickness)for x,y,z,w,d in nodes]
+            # Roots converge at staggered real lobes. Extending the same
+            # spline avoids the cut-off plateau of the former broad blade.
+            dest=joints[target];nodes[-1]=(*dest,.024*thickness,.041)
+            primary_paths.append((side,nodes,pattern))
+            end=min(.975,end+.08)
+            parts.append(bone('curved-dividing-costal-fold',nodes,stations=14,routes=ridge_sets[pattern]+fine_routes[pattern],end=end))
+            core_parts.append(bone('continuous-spline-root-overlap',nodes,stations=10,start=end-.22,end=min(1,end+.04),taper=True))
+            p0=spline_point(nodes,end);p1=spline_point(nodes,min(1,end+.07))
+            bend=((p1[0]+dest[0])*.5,(p1[1]+dest[1])*.5,.191)
+            root=[(*p0[:3],p0[3],p0[4]),(*p1[:3],p1[3],p1[4]),(*bend,.028,.043),(*dest,joint_w[target]*.82,.043)]
+            core_parts.append(bone('fused-lobed-costal-return',root,steps=3))
             core_paths.append((root,pattern))
+            # Selected observed divisions use a tapered real branch from the
+            # long fold, continuing into a neighbouring lobe. Counts are an
+            # interpretation of the visible fragment, never hidden anatomy.
+            if i in ([2,5,8,11,14] if side=='L' else [1,4,7,10,13,16]):
+                k=max(0,min(17,target+(-1 if i%2 else 1)));a=spline_point(nodes,.67);b=spline_point(nodes,.81);j=joints[k]
+                fork=[(*a[:3],.019,.030),(*b[:3],.023,.035),((b[0]+j[0])*.5,(b[1]+j[1])*.5,.199,.027,.039),(*j,joint_w[k]*.78,.039)]
+                core_parts.append(bone('costal-division-into-lobed-core',fork,steps=3));core_paths.append((fork,pattern))
     return_edges=[(0,2,-.12),(1,3,.14),(2,5,-.13),(4,6,.11),(5,7,.16),(6,9,-.10),(8,10,-.15),(9,12,.13),(11,13,-.11),(12,15,.15),(14,16,-.13),(15,17,.10)]
     for start,end_index,reach in return_edges:
         p0=joints[start];p1=joints[end_index]
-        fork=[(*p0,joint_w[start]*.9,.047),((p0[0]+p1[0])*.5+reach,(p0[1]+p1[1])*.5,.174,.039,.049),(*p1,joint_w[end_index]*.9,.047)]
+        fork=[(*p0,joint_w[start]*.86,.043),((p0[0]+p1[0])*.5+reach*1.35,(p0[1]+p1[1])*.5,.205,.031,.046),(*p1,joint_w[end_index]*.86,.043)]
         core_parts.append(bone('interlocking-central-arc',fork,steps=4))
         core_paths.append((fork,['C','E','B','G'][start%4]))
-    # The clear wall in A has a connected, shallow folded field between the
-    # larger ribs. This is a sculpted front surface, not a brightness-derived
-    # depth map or a texture. Flow is tied to those visible long counter-curves;
-    # millimetres of relief and all unseen backing remain project adaptations.
-    flow=[]
-    for oy,cy in zip(outer_y,core_y):
-        c=centre(cy);bow=min(.12,max(.035,(5.22-oy)*.6))
-        flow.append([(-1.105,oy),(-.65,oy+bow*.8),(-.15,cy+.08),(c,cy+.06),(.70,oy-.015),(1.105,oy+.015)])
-    # Fewer stations along the gentle long field fund more cross-fold faces.
-    # These nine sections represent three uneven shallow folds per interval;
-    # spacing/height differ between authored groups instead of a fixed rail.
-    fold_profiles={
-        'P':[(0,.055),(.10,.126),(.22,.067),(.39,.149),(.51,.076),(.66,.139),(.79,.069),(.90,.119),(1,.055)],
-        'Q':[(0,.055),(.14,.143),(.27,.071),(.43,.128),(.57,.068),(.72,.153),(.84,.075),(.93,.111),(1,.055)],
-        'R':[(0,.055),(.08,.116),(.20,.070),(.36,.156),(.49,.081),(.64,.130),(.78,.069),(.91,.142),(1,.055)],
-        'S':[(0,.055),(.12,.136),(.25,.068),(.41,.146),(.56,.073),(.70,.123),(.83,.070),(.94,.118),(1,.055)]
-    }
-    fold_order=['P','R','Q','P','S','Q','R','S','P','Q','S','R','Q','P','R','S','P']
-    columns=8;verts=[]
-    field_patterns=['D','A','G','C','F','B','E','G','B','D','F','A','E','C','G','B','D']
-    for row in range(len(flow)-1):
-        y=(outer_y[row]+outer_y[row+1])*.5
-        folds=fold_profiles[fold_order[row]]
-        for k,(fraction,depth)in enumerate(folds[:-1]):
+    # A shallow connected backing follows the primary counter-curves. Narrow
+    # rounded secondary folds replace broad stepped plates. They taper toward
+    # different real roots; no new texture or random relief conceals topology.
+    lefts=[nodes for side,nodes,pattern in primary_paths if side=='L']
+    rights=[list(reversed(nodes)) for side,nodes,pattern in primary_paths if side=='R']
+    columns=12
+    fold_profiles=[[(0,.055),(.12,.058),(.22,.100),(.29,.060),(.43,.108),(.50,.060),(.66,.062),(.76,.104),(.85,.059),(1,.055)],[(0,.055),(.08,.059),(.18,.106),(.27,.060),(.41,.060),(.53,.099),(.62,.060),(.80,.110),(.89,.059),(1,.055)],[(0,.055),(.10,.059),(.25,.111),(.34,.060),(.46,.101),(.55,.059),(.70,.060),(.82,.105),(.91,.059),(1,.055)]]
+    for side,curves in [('left',lefts),('right',rights)]:
+        verts=[];sections=[]
+        for row in range(len(curves)-1):
+            for k,(fraction,depth) in enumerate(fold_profiles[row%3][:-1]):
+                sections.append((row,fraction,depth))
+        sections.append((len(curves)-2,1,.055))
+        for row,fraction,depth in sections:
             for col in range(columns):
-                u=col/(columns-1);p=spline_point(flow[row],u);q=spline_point(flow[row+1],u)
+                u=col/(columns-1);p=spline_point(curves[row],u);q=spline_point(curves[row+1],u)
                 x=p[0]+(q[0]-p[0])*fraction;y=p[1]+(q[1]-p[1])*fraction
-                strength=.55+.45*math.exp(-((u-.62)/.28)**2)
-                h,active=contour_union(ridge_sets[field_patterns[row]],u,fraction,width=.12,field=True)
-                verts.append((x,y,.055+(depth-.055)*strength*(.68+.32*h)))
-    for col in range(columns):
-        x,y=spline_point(flow[-1],col/(columns-1));verts.append((x,y,.055))
-    rows=(len(flow)-1)*8+1
-    faces=[(row*columns+col,row*columns+col+1,(row+1)*columns+col+1,(row+1)*columns+col)for row in range(rows-1)for col in range(columns-1)]
-    parts.append(mesh('continuous-shallow-longitudinal-relief-field',verts,faces,SLOT,True))
+                # The central continuation is hidden beneath the fused roots,
+                # but the observable field remains a curved three-fold skin.
+                fade=.45+.55*math.sin(math.pi*u)**2
+                verts.append((x,y,.055+(depth-.055)*fade))
+        rows=len(sections);faces=[(r*columns+c,r*columns+c+1,(r+1)*columns+c+1,(r+1)*columns+c)for r in range(rows-1)for c in range(columns-1)]
+        parts.append(mesh('curved-secondary-costal-skin-'+side,verts,faces,SLOT,True))
     # Fuse only the central branching mass; the large fluted shafts and rib
     # sections keep their authored outlines and their realtime tessellation.
     core=join(core_parts,'fused-branched-wall-core',weighted=False)
     mod=core.modifiers.new('join-core-bones','REMESH');mod.mode='VOXEL';mod.voxel_size=.015;mod.use_smooth_shade=True;apply(core)
     mod=core.modifiers.new('settle-core-junctions','SMOOTH');mod.factor=.17;mod.iterations=2;apply(core)
-    mod=core.modifiers.new('realtime-core','DECIMATE');mod.ratio=.078;mod.use_collapse_triangulate=True;apply(core)
+    # Spend the unchanged native30k triangle allowance on the visible lobes;
+    # only this fused core is decimated. Shafts/long folds are not simplified.
+    other_tri=sum(len(p.vertices)-2 for o in parts for p in o.data.polygons)
+    core_tri=sum(len(p.vertices)-2 for p in core.data.polygons)
+    core_budget=max(1000,29900-other_tri)
+    print('WALL_CORE_BUDGET',other_tri,core_tri,core_budget)
+    mod=core.modifiers.new('realtime-core','DECIMATE');mod.ratio=min(.085,core_budget/core_tri*.992);mod.use_collapse_triangulate=True;apply(core)
     mod=core.modifiers.new('round-core-returns','SMOOTH');mod.factor=.22;mod.iterations=3;apply(core)
     # Secondary channels on the existing fused front skin. Every channel
     # follows one of the preserved return/arc paths and may divide or fade.
@@ -306,7 +318,9 @@ def wall():
     core.data.shade_smooth()
     for edge in core.data.edges:edge.use_edge_sharp=False
     parts.append(core)
-    return [finish(parts,'ribbed-wall')]
+    out=finish(parts,'ribbed-wall')
+    occlusion(out,dist=.32,rays=24,floor=None,strength=1.0)
+    return [out]
 
 def pilot():
     # Film A is the visible construction reference. The unseen continuation,

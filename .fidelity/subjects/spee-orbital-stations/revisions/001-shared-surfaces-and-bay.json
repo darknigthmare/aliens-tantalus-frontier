@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "subject": "spee-orbital-stations",
+  "revision": 1,
+  "status": "ORIGINAL_GAME_GEOMETRY_WITH_CONSERVATIVE_FLIGHT_BODY",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "fd418a9340e6416b72ade00b4505a5432c674c915f4d11162ac90bb70486a9f2",
+      "bytes": 20440
+    },
+    {
+      "path": "src/spee/rendering/orbit-view.mjs",
+      "sha256": "dceaf487d1e5184962fc3a6c148fb6e334e870dea540826585ab186fac27054d",
+      "bytes": 31448
+    },
+    {
+      "path": "src/spee/game/orbital-port-geometry.mjs",
+      "sha256": "8b887442ddfef41ad26eb4d25cd3ca9c6a9ed20b2e3e2122caf57b33f07bcc11",
+      "bytes": 5093
+    },
+    {
+      "path": "src/spee/game/vesta-bay-geometry.mjs",
+      "sha256": "ca6494b6f85617cf6cae8fd58da81529de668a1dd34adc587b24c5aaba7d3424",
+      "bytes": 5268
+    },
+    {
+      "path": "src/spee/game/orbital-surface-sweep.mjs",
+      "sha256": "d26451c6aec5c8671c4b2aca8609011b5efaa6a855637335d41a5111b47ed982",
+      "bytes": 3505
+    },
+    {
+      "path": "scripts/verify-spee-orbital-port-geometry.mjs",
+      "sha256": "827ef10db528be7f4ea28ddb1dd5a811b9919ff99047baa8520187bf2144e7b0",
+      "bytes": 6333
+    },
+    {
+      "path": "scripts/verify-spee-vesta-bay-scale.mjs",
+      "sha256": "b90521621396ce637e76aa8b93702083149976b2fa5a196d5b659e0c3afd666d",
+      "bytes": 10162
+    }
+  ],
+  "design": "Original SPEE VESTA-6 and ring port; no film station replication claim.",
+  "bayMetres": {
+    "width": 40,
+    "depth": 40,
+    "height": 10,
+    "interiorToOrbitOffset": [
+      -5,
+      -16.8,
+      23
+    ],
+    "parkedDropshipScale": 1,
+    "parkedM577Scale": 1
+  },
+  "contacts": {
+    "ringRadiusMetres": 46,
+    "flightBodySphereRadiusMetres": 3.2,
+    "sweepIterations": 64,
+    "maximumContacts": 4,
+    "epsilonMetres": 1e-06,
+    "preservesTimeFuelAndImpactRule": true
+  },
+  "validation": {
+    "targetedNativeCasesPassed": 12,
+    "existingCasesPassed": 32,
+    "compiledChecks": 4,
+    "capturesReviewed": 4,
+    "sampledSignedDistanceComparisonsPerStation": 12000,
+    "compiledBase": "f4f3cbc17f277bee4e2ba74905a09ce8cc768030",
+    "finalIntegratedBuildQualified": false
+  },
+  "review": {
+    "binding": "c4d0a5565be024483ed127cfe9e546fd0fbf2fcac53af74e726fccb4c2f9fbcb",
+    "scope": "VESTA-6 originale SPEE : raccord de la baie extérieure au gabarit réel du pont C existant (40×40×10m avec cargo), ouverture, corps de coque, placement du bundle UD4 à échelle native et deux vues comparables avant/après. Référence de conception du jeu, sans certification de cote de film. Les autres parties du vaisseau ne sont pas redessinées.",
+    "artifact": "browser-attempt-01/after-opening.png",
+    "references": [
+      "browser-attempt-01/before-opening.png",
+      "browser-attempt-01/before-overview.png",
+      "hangar-runtime-design-measurement.json"
+    ],
+    "reviewer": "root-independent-vesta-functional",
+    "checks": {
+      "continuite": {
+        "status": "pass",
+        "note": "Le trajet natif aligné entre puis ressort en marche arrière,188pas par sens, sans impact. Les vrais quatre GLB sont contrôlés le long de ce trajet. Le balayage corrige panneaux et plancher aux vitesses testées. La collision orbitale reste une sphère3,2m, pas le contour orienté complet du vaisseau."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Les vues montrent le bundle UD4 dans une baie ouverte avec sol, plafond, jambages, parois et attaches. L’avant initial était fermé visuellement ; l’après expose bien le volume utile. Le cockpit, la soute et le M577 restent liés aux mêmes fichiers et à échelle1 dans les preuves."
+      },
+      "orientation": {
+        "status": "pass",
+        "note": "L’ouverture est orientée selon l’axe d’entrée natif, et le décalage du pontC[-5,−16,8,+23] relie sa pose garée au volume extérieur. Les deux paires ont des caméras déclarées communes ; aucune orientation de station de film n’est inférée."
+      },
+      "proportions": {
+        "status": "pass",
+        "note": "Le gabarit40×40×10m suit le vrai pontC chargé avec16cellules et sa voie cargo. La mesure rectifie l’ancienne description30m. Les sommets du bundle garé tiennent avec la marge gauche0,574m et le haut2,36m ; seules ces poses et le trajet testé sont qualifiés."
+      },
+      "silhouette": {
+        "status": "pass",
+        "note": "La baie est volontairement agrandie et descendue pour correspondre au pontC. La coque originale au-dessus et les autres éléments extérieurs restent reconnaissables. La nouvelle face ajourée et ses attaches sont visibles dans les deux prises après ; ce vaisseau original n’est pas une réplique de film."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Les quatre PNG, le plan de conception chargé et les preuves de trajet ont été examinés. Les caméras de revue restent à distance de la coque et le staging est déclaré. Le dossier permet cette comparaison ; il ne valide ni campagne complète, ni caméra film, ni FPS."
+      }
+    }
+  },
+  "quality": {
+    "status": "unknown",
+    "binding": "c4d0a5565be024483ed127cfe9e546fd0fbf2fcac53af74e726fccb4c2f9fbcb"
+  },
+  "limits": [
+    "Orbital contacts retain the native spherical flight body.",
+    "Whole-airframe clearance is established only for the declared entry, exit and berth poses.",
+    "A visible fitting may be nonblocking; structural surfaces carry contacts.",
+    "No universal oriented triangle contact or hardware FPS claim."
+  ]
+}

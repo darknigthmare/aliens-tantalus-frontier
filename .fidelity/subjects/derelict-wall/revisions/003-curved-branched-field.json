@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "subject": "derelict-wall",
+  "revision": 3,
+  "previousRevision": "002-secondary-folds.json",
+  "previousRevisionSha256": "3361c2b3e6efa43a75556f8ec45664f2dc10b96b0c364282ce618b4e82fab980",
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "4dda0576f3ac45ba84028064df755628ffce6b41c81f325b4ce7a6533d514c8e",
+      "bytes": 55619
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_wall.glb",
+      "sha256": "25fd03fc060172ef9dd00844e7270c8e4a43c3529ec8a65ce2a8bdc6cbffa4bb",
+      "bytes": 238464
+    }
+  ],
+  "triangles": 29872,
+  "triangleLimit": 30000,
+  "modelBytesBefore": 1150612,
+  "modelBytesAfter": 238464,
+  "preserved": [
+    "all six decoded native extrema",
+    "all other generator functions",
+    "hull, pilot and arch models",
+    "runtime IDs, placements and collisions"
+  ],
+  "changes": [
+    "Curved branches replace near-horizontal repeated ribs.",
+    "Wall-local vertex occlusion uses the existing bake recipe.",
+    "Only the wall GLB is packed; decoded positions retain their native extrema."
+  ],
+  "review": {
+    "binding": "e5429620f5acc81955c5c7b5656e2b92751921ec14f30f3bdc628a53db1c93d2",
+    "scope": "Travée visible de A : quatre poses FIELD comparables ; huit images et exports liés par render-binding-v9.json SHA256 b13670920fde78b102fe74922800e3939940bbe97de8a0a0760a83038a8906fc. Deux réponses GLB locales substituées au build f4 : expérience déclarée, pas recette de release. Examiner les surfaces dégagées contre A et son détail puis avant/après, sans transfert d’avis. Cotes, profondeur cachée, caméra et matières non calibrées inconnues.",
+    "artifact": "native-attempt-02/candidate-front.jpg",
+    "references": [
+      "references/film-a.webp",
+      "references/film-derelict-wall-detail.png"
+    ],
+    "reviewer": "root-independent-20270101",
+    "checks": {
+      "couleurs": {
+        "status": "unknown",
+        "note": "Exposition et éclairage différents ; absence de référence colorimétrique calibrée."
+      },
+      "equipements": {
+        "status": "fail",
+        "note": "Montants cannelés et colliers présents. Le coeur central reste une tige lisse ajourée à branches étroites ; A montre des masses lobées épaisses, des arcs courts imbriqués et des jonctions plus denses. Pas une équivalence 1:1."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Torche frontale et rendu jeu non calibrés sur le plateau ; rugosité, métal et teinte PBR ne sont pas mesurables ici."
+      },
+      "orientation": {
+        "status": "pass",
+        "note": "Nervures latérales vers un axe vertical, cadre cannelé et colliers sont dans le même sens général que la travée visible de A. Ce constat ne calibre pas la caméra."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote ni focale calibrée ; profondeur cachée et échelle absolue ne sont pas déterminables dans ces vues."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Les côtes courbent et se ramifient mieux que V8, mais restent des rubans presque parallèles, de largeur et cadence trop uniformes face aux champs comprimés, imbriqués et très variables de A. Écart visible de face, en haut et en bas."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Les minces stries régulières des rubans ne restituent pas les replis épais, pores et raccords organiques variés visibles dans A et le détail. Amélioration du relief général, détail encore simplifié."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Deux références, quatre candidates puis quatre baselines ouvertes. Face, haut et bas dégagés au centre ; oblique partiellement masquée par une arche réelle. Le dos et les surfaces hors lumière restent inconnus."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "e5429620f5acc81955c5c7b5656e2b92751921ec14f30f3bdc628a53db1c93d2"
+  },
+  "qualification": {
+    "nativeExistingCasesPassed": 9,
+    "comparativeFieldCaptures": 8,
+    "actualReceivedModelsAndDecodedBuffersMatched": true,
+    "compiledBase": "f4f3cbc17f277bee4e2ba74905a09ce8cc768030",
+    "localAssetResponseSubstitution": true,
+    "finalIntegratedBuildQualified": false
+  },
+  "unknown": [
+    "absolute film dimensions",
+    "hidden surfaces",
+    "calibrated film camera and material"
+  ]
+}
