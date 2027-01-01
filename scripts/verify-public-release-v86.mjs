@@ -2136,6 +2136,15 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_EMBARQUEMENT.md",
+  "scripts/verify-spee-boarding-v226.mjs",
+  "src/spee/game/patrol-boarding.mjs",
+  "src/spee/game/patrol-cabins.mjs",
+  "src/spee/rendering/patrol-boarding.mjs",
+  "src/spee/rendering/pilot-tubes.mjs",
+  "tools/spee-preview/patrol-boarding-panel.mjs",
+  "tools/spee-preview/verify-boarding-browser.mjs",
+  "tools/spee-preview/verify-boarding-view.mjs",
   "src/spee/rendering/planet-shadows.mjs",
   "docs/spee/V226_OPERATIONS_PLANETAIRES.md",
   "scripts/verify-spee-planet-operations-v226.mjs",

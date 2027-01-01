@@ -34,7 +34,8 @@ export function localPlace(q,cab,lot,index=lot.slot??lot.mount?.index){
  }
  const side=index%2?1:-1,row=Math.floor(index/2),y=cab.deck+.023;
  if(q.shape==='apc')return {x:side*.815,y,z:-3.24+row*.48,yaw:0};
- if(q.shape==='drop')return {x:side*.936,y,z:cab.a+1.285+row*1.61,yaw:-side*Math.PI*.5};
+ // The centreline is reserved for the nested APC and its moving cradle.
+ if(q.shape==='drop')return {x:side*2.57,y:y+Math.floor(row/5)*.49,z:2.6-row%5*.57,yaw:0};
  if(cab.slim||q.remote)return {x:0,y:q.size[1]*.52+.42*index,z:-q.size[2]*.39,yaw:Math.PI};
  return {x:side*cab.x*.84,y:y+Math.floor(row/5)*.44,z:cab.a+.23+(row%5)*.56,yaw:0};
 }

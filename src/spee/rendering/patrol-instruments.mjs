@@ -1,9 +1,11 @@
 // Measured cockpit opening and front tube offsets from tools/spee-assets/build_ud4l_interior.py.
 // Green phosphor is reserved for navigation. Amber is routed to machinery and radio.
+import {createBoardingView} from './patrol-boarding.mjs';
 import {createPatrolInteriorView} from './patrol-interior.mjs';
 import {deckToHull} from '../game/patrol-plans.mjs';
 import {buildCockpit} from './approach-view.mjs';
 import {dropshipCockpitFrame} from './dropship-flight-view.mjs';
+import {pilotTubes,tubeFactory} from './pilot-tubes.mjs';
 import {createDropshipDash} from './dropship-dash.mjs';
 import {distance,clamp,wrap} from '../game/patrol-chart.mjs';
 const PI=Math.PI,cyan='#97ffbf',gold='#ffd073',warn='#ff663b',dim='#376d53';
@@ -127,29 +129,16 @@ export function createBridge(K,sim,unit='main',appearance={}){
  const {T,keep,mesh,node,box:B,metal:M}=K,q=sim.spec(unit),cab=sim.deck.cabs[unit],root=node(null,'command-deck');
  const dark=M(0x161d1d,.52,.45),steel=M(0x414f51),guard=M(0xd0a455),grey=M(0x767d73);
  const panels=[];
- function face(kind,w,h,x,y,z,rx=0,ry=PI){
-  const c=document.createElement('canvas');c.width=384;c.height=288;
-  const map=keep(new T.CanvasTexture(c));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-  const m=keep(new T.MeshBasicMaterial({map,toneMapped:false,transparent:kind==='combiner',fog:false,depthWrite:kind!=='combiner'}));
-  const plane=mesh(root,keep(new T.PlaneGeometry(w,h)),m,x,y,z);plane.rotation.set(rx,ry,0,'YXZ');
-  plane.name='tube-'+kind;plane.castShadow=false;plane.receiveShadow=false;
-  panels.push({kind,c,ctx:c.getContext('2d'),plane,map});
- }
+ const face=tubeFactory(K,root,panels);
  const drop=q.shape==='drop',seat=cab.seats[0]??{x:0,y:q.size[1],z:0};
+ let gallery=null;
  if(drop){
   const g=buildCockpit(T),frame=dropshipCockpitFrame();
   g.position.set(...frame.eye);g.rotation.y=PI;root.add(g);
-  // Match the glass under the hood. A flat face at the old ray origin passed
-  // through the shroud and covered the bottom line of each instrument.
-  for(const [kind,d] of [['nav',1],['machinery',-1]]){
-   face(kind,.191,.131,seat.x+d*.221,seat.y-.51,seat.z+.512,-.68,PI+d*.158);
-  }
-  face('radar',.157,.111,seat.x,seat.y-.533,seat.z+.494,-.68);
-  face('combiner',.18,.135,seat.x,seat.y-.1,seat.z+.551,Math.atan2(.103,.14));
+  pilotTubes(face,seat);
   const aft=cab.seats[1];
   if(aft)for(const d of [-1,1])face(d<0?'link':'scope',.185,.14,aft.x+d*.104,aft.y-.375,aft.z+.31,-.67,PI+d*.08);
-  // An original passage between the measured front module and the stowed troop seats.
-  for(let i=0;i<5;i++)B(root,steel,1.08,.12,.43,0,cab.deck+.13+i*.224,5.04+.36*i);
+  gallery=createBoardingView(K,root,{cab,cockpit:g,language:appearance.lang,restraints:!!sim.cargo});
  }
  const interior=sim.ship&&unit==='main'?createPatrolInteriorView(K,sim,root,appearance.lang):null;
  if(interior){
@@ -158,8 +147,8 @@ export function createBridge(K,sim,unit='main',appearance={}){
    const pos=deckToHull(p,{x:f.x+(1-j)*step,y:f.y-.282,z:f.z+.538});
    face(key,step*.94,step*.66,pos.x,pos.y,pos.z,-.21,PI+pos.yaw);
   }
- }else if(!cab.slim&&!q.remote){
-  const x=cab.x+.51,z0=cab.a-.33,z1=drop?5.3:cab.b+1.33,l=z1-z0,mid=(z0+z1)/2,y=cab.deck;
+ }else if(!drop&&!cab.slim&&!q.remote){
+  const x=cab.x+.51,z0=cab.a-.33,z1=cab.b+1.33,l=z1-z0,mid=(z0+z1)/2,y=cab.deck;
   B(root,dark,x*2,.09,l,0,y-.05,mid);B(root,steel,x*2,.075,l*.76,0,y+1.93,mid-l*.12);
   for(const a of [-1,1]){
    B(root,steel,.086,.74,l,a*x,y+.36,mid);B(root,grey,.086,.61,l,a*x,y+1.658,mid);
@@ -170,10 +159,10 @@ export function createBridge(K,sim,unit='main',appearance={}){
    }
    B(root,guard,.05,.058,l*.93,a*(x-.04),y+.79,mid);
    B(root,grey,.039,.024,l*.82,a*(x-.31),y+.014,mid);
-   for(let j=0;j<(drop?Math.floor((q.seats.length-2)/2):4);j++){
-    const z=drop?cab.seats[2+j*2].z:z0+.48+j*l/5;
+   for(let j=0;j<4;j++){
+    const z=z0+.48+j*l/5;
     B(root,dark,.38,.26,.7,a*(x-.28),y+.42,z);
-    B(root,steel,.18,.51,.7,a*(x-.43+(drop?.36:0)),y+.75,z);
+    B(root,steel,.18,.51,.7,a*(x-.43),y+.75,z);
    }
   }
   B(root,steel,x*2,2,.14,0,y+1,z0);
@@ -194,10 +183,11 @@ export function createBridge(K,sim,unit='main',appearance={}){
  const deck=unit==='main'?sim.flightDeck:null;
  const dash=deck?createDropshipDash(K,sim,root,panels,{stick,rear,lever},appearance):null;
  let last=-1,lastAction='',reading;
- return {root,panels,dash,interior,get reading(){return reading;},
+ return {root,panels,dash,interior,gallery,get reading(){return reading;},
   update(v,t){
    root.position.set(v.x,v.y,v.z);root.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');
    if(!root.visible)return;
+   if(gallery)gallery.update({vehicle:v,local:sim.s.player.local,cargo:sim.cargo?.state,boarding:sim.boarding?.state,transfer:sim.s.transfer,time:t});
    if(interior){
     interior.update();
     for(const p of panels)p.plane.visible=!sim.ship.state.deck&&!interior.car.visible;

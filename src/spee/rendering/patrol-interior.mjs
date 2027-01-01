@@ -19,7 +19,7 @@ function palette(K,p,index){
   stripe:m([0x4ba997,0x578ba8,0xc79942,0xc36937][index]),
  };
 }
-function batch(K,root,M){
+export function batch(K,root,M){
  const {T,unit,tube,keep}=K,items=new Map(),tmp=new T.Object3D();
  function add(g){
   return (m,w,h,d,x,y,z,rx=0,ry=0,rz=0)=>{

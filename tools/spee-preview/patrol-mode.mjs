@@ -3,6 +3,7 @@ import {createPatrolSound} from '../../src/spee/rendering/patrol-sound.mjs';
 import {createPatrolView} from '../../src/spee/rendering/patrol-view.mjs';
 import {motorScreen,motorScreenState} from './motor-screen.mjs';
 import {boardScreen} from './board-screen.mjs';
+import {boardingInput} from './patrol-boarding-panel.mjs';
 import {loaderInput} from './loader-controls.mjs';
 import {patrolPanel} from './patrol-panel.mjs';
 import {createCareer} from '../../src/spee/game/career.mjs';
@@ -51,7 +52,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   const r=flight().command(action,arg);
   if(r.ok&&(action==='seat'||action==='use')&&flight().post&&flight().s.transfer?.to?.unit===flight().post.unit&&[1,2].includes(flight().s.transfer.to.index))flight().s.camera='cockpit';
   if(!r.ok)audio.play('refuse');
-  else if(['flightDeck','cargo','cargoStep','order','post','drive','turret','use','cabin','cancel','seat','board','leave','launch','gear','helm','go','freight','passenger','handling','detach','service'].includes(action))persist();
+  else if(['flightDeck','cargo','cargoStep','order','post','drive','turret','use','cabin','cancel','seat','board','walkIn','leave','launch','gear','helm','go','freight','passenger','handling','detach','service'].includes(action))persist();
   if(r.ok&&action==='flightDeck'&&arg?.cursor==null)audio.play('panel');
   panel?.update(true);return r;
  }
@@ -105,6 +106,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   i.boost=i.sprint;i.brake=i.aim&&role!=='gunner';
   i.takeOver=Math.abs(i.forward)+Math.abs(i.side)+Math.abs(i.vertical)>.15;
   if(hit('Tab')||H(8)){panel.menu();return;}
+  if(boardingInput(sim,i,{hit,H,P},send))return;
   if(panel.flightInput?.(i,{hit,H})||panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
   if(hit('KeyN')&&sim.chart.nested&&aboard&&sim.pilot()&&sim.atHome()){enterOrbit?.();return;}
   if(sim.ship&&aboard&&!s.transfer&&(hit('KeyI')||H(12))){
@@ -184,9 +186,11 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
      else audio.play('ride_gun');
      break;
     case 'crewShot':events.push({...event,type:'allyShot'});break;
+    case 'rampFoot':case 'galleryFoot':
     case 'deckMoving':case 'deckArrive':audio.play('ride_door',v);autosave=4;break;
     case 'deckFault':case 'deckBackup':audio.play('refuse');autosave=4;break;
     case 'deckTrim':case 'deckGuard':case 'deckWatch':case 'deckOn':case 'deckOff':
+    case 'jawReady':case 'jawsReady':
     case 'deckFixed':case 'deckCare':case 'deckReload':case 'deckCool':audio.play('ok');autosave=4;break;
     case 'aboard':case 'outside':case 'lowering':case 'lifting':audio.play('ride_door',v);break;
     case 'secured':case 'checked':case 'found':case 'returned':audio.play('ok');break;

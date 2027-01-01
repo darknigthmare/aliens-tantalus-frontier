@@ -5,6 +5,7 @@ import {freightModels} from './patrol-freight-view.mjs';
 import {patrolLandscape} from './patrol-landscape.mjs';
 import {flightLens} from './dropship-dash.mjs';
 import {createBridge} from './patrol-instruments.mjs';
+import {attachBoardingSkin,testRestraint} from './patrol-boarding.mjs';
 import {buildInterior} from './vehicle-interior.mjs';
 import {postLens} from './apc-command-display.mjs';
 import {suspension,driverLens} from './apc-dashboard.mjs';
@@ -32,6 +33,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const initialHead=camera.layers.mask&4;
  const stores=cargo?createDropshipCargoView(T,{dropship:main.root,apc:apc.root}):null;
  if(stores)sim.attachSupports((data,ground)=>stores.supportCheck(data,ground));
+ const skin=sim.spec('main').shape==='drop'?attachBoardingSkin(K,main.root):null;
  const moving=new Map([['main',main]]);if(apc)moving.set('apc',apc);
  const turretRig=sim.turret?rigApcTurrets(K,moving.get(sim.turret.unit).root,sim.turret):null;
  for(const f of moving.values())f.root.userData.outside=true;
@@ -125,6 +127,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   }
  }
  function updateModels(dt){
+  skin?.restore();
   main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked),wing:sim.flightDeck?.state.wingPosition});
   if(sim.drive?.unit==='main')suspension(main.root,s.main,chart);
   if(work){
@@ -135,6 +138,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    const c=cargo.state,loose=c.phase==='deployed';
    if(cargo.present||c.locked){
     stores.update({...c,world:s.apc});
+    testRestraint(stores,sim.boarding);
    }else if(c.phase==='parked'){
     apc.root.position.set(s.apc.x,s.apc.y,s.apc.z);apc.root.rotation.y=s.apc.yaw;
    }
@@ -160,7 +164,9 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   for(const [name,bridge] of bridges)bridge.root.visible=name===u&&cockpit;
   const inLoader=work&&s.seat&&!a;
   if(work)camera.layers.mask=(camera.layers.mask&~4)|(inLoader&&interior?0:4);
-  main.root.visible=!!work||!(interior&&u==='main');
+  const insideDrop=!!skin&&interior&&u==='main';
+  main.root.visible=!!work||insideDrop||!(interior&&u==='main');
+  skin?.update(insideDrop,apc?.root,u==='main'?p.local:null,a?.unit==='main'&&a.kind!=='seat',s.main.door);
   if(apc&&interior&&u==='apc')apc.root.visible=false;
   if(foot){
    foot.root.visible=exposed;
@@ -173,11 +179,13 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    main.root.userData.operatorEye=animateLoaderPilot(human,main.root,dt,{pitch:clamp(viewPitch,-.6,.6)});
   }else if(human.root.visible){
    human.root.position.set(p.x,p.y,p.z);human.root.rotation.y=p.yaw;
-   animateHuman(human,dt,{speed:a?2:p.moving,aim:0});
+   const stoop=a&&q.shape==='apc'&&p.local?.y<1.6;
+   if(stoop)human.root.position.y=Math.max(v.y,p.y+.29);
+   animateHuman(human,dt,{speed:a?2:p.moving,aim:0,crouch:stoop});
   }
   const mode=exposed?'foot':(u??'deck')+position+(a?'transfer':role)+(sim.flightDeck?.active?'console':'');
   if(mode!==previousMode){
-   fromEye=previousMode&&a?prevEye.clone():null;transition=fromEye?0:1;previousMode=mode;
+   fromEye=previousMode&&a&&!sim.boarding?.supports(u)?prevEye.clone():null;transition=fromEye?0:1;previousMode=mode;
    camera.fov=fov;camera.updateProjectionMatrix();camera.up.set(0,1,0);
   }
   if(exposed){
@@ -216,9 +224,9 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    if(lens&&lens.fov!==camera.fov){camera.fov=lens.fov;camera.updateProjectionMatrix();}
    const offset=role==='cabin'||a||lens?.zoom?0:clamp(viewYaw,-1.25,1.25);
    const roll=shakeOn&&!calmOn?v.hit*.018+Math.sin(s.time*47)*v.stress*.009:0;
-   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.37:role==='driver'&&!lens?.wheel ? .092:0);
+   const pitch=a&&sim.boarding?.supports(u)?0:role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.37:role==='driver'&&!lens?.wheel ? .092:0);
    camera.position.copy(eye);
-   const yaw=lens?.zoom?lens.yaw:role==='gunner'?v.gun+(sim.ship?.plan.arc?Math.PI*.5:0):(lens?.yaw??local.yaw)+offset;
+   const yaw=a&&sim.boarding?.supports(u)?local.yaw:lens?.zoom?lens.yaw:role==='gunner'?v.gun+(sim.ship?.plan.arc?Math.PI*.5:0):(lens?.yaw??local.yaw)+offset;
    camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(lens?lens.pitch+(lens.zoom?0:pitch):pitch,Math.PI+yaw,roll,'YXZ')));
   }else{
    const [w,h,l]=q.size,back=Math.max(4.4,Math.max(w,l)*1.23,h*1.6);

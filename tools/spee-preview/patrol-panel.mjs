@@ -4,9 +4,11 @@ import {flightPermit} from '../../src/spee/game/duty-navigation.mjs';
 import {why as flightReason} from './navigation-labels.mjs';
 import {createFreightPanel,freightNames} from './patrol-freight-panel.mjs';
 import {createFlightConsole,flightNames} from './flight-console.mjs';
+import {boardingDisplay,boardingNames,nearbyCabin} from './patrol-boarding-panel.mjs';
 import {createDeckPanel,deckNames} from './patrol-deck-panel.mjs';
 const names={
  ...deckNames,
+ ...boardingNames,
  ...flightNames,
  ...freightNames,
  hangar:['Pont C','Deck C'],ground:['Au sol','Landed'],bay:['Sortie du porteur','Clearing carrier'],orbit:['Orbite','Orbit'],entry:['Haute atmosphère','Upper atmosphere'],clouds:['Couche nuageuse','Cloud layer'],approach:['Approche','Approach'],hover:['Vol stationnaire','Hover'],
@@ -17,7 +19,7 @@ const names={
  lowering:['Ouverture de la soute','Lowering bay'],unloading:['Débarquement','Unloading'],deployed:['M577 au sol','M577 deployed'],
  follow:['Suivre','Follow'],hold:['Tenir','Hold'],sweep:['Reconnaître','Sweep'],cover:['Couvrir','Cover'],rally:['Embarquer','Rally'],evac:['Évacuer','Evacuate'],
  checks:['Contrôle des systèmes','System check'],checked:['Contrôles terminés','Checks complete'],ignition:['Mise en poussée','Ignition'],flight:['Train rentré à 32 m','Gear up at 32 m'],
- aboard:['Poste occupé','Aboard'],outside:['Pied au sol','Outside'],seatChanged:['Changement de poste','Changed seats'],contact:['Contact','Contact'],
+ aboard:['À bord','Aboard'],outside:['Pied au sol','Outside'],seatChanged:['Changement de poste','Changed seats'],contact:['Contact','Contact'],
  computer:['Trajectoire engagée','Flight plan engaged'],arrived:['À destination','Arrived'],returned:['De retour à la base','Home again'],found:['Relais repéré','Relay found'],
  clear:['Rien de nouveau','Nothing new'],passengerAboard:['Passager à bord','Passenger aboard'],freight:['Fret chargé','Cargo loaded'],rescued:['Passager en sécurité','Passenger safe'],delivered:['Fret livré','Cargo delivered'],
  serviced:['Ravitaillement terminé','Resupplied'],mustered:['Escouade à bord','Squad aboard'],order:['Ordre reçu','Copy'],detached:['Départ sans le blindé','Leaving the APC'],targets:['Exercice en cours','Drill live'],
@@ -60,6 +62,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
  const hot=(label,action,arg=null,code=null)=>({label,action,arg,code});
  function primary(){
   const duty=deckPanel?.primary();if(duty)return duty;
+  const bay=boardingDisplay(sim,l,t);if(bay)return hot(bay.label,'use',null,bay.busy?null:'KeyE');
   const direct=manifest.quick();if(direct)return direct;
   const v=sim.body(),c=cargo?.state,stop=sim.zone(),role=sim.role();
   if(s.transfer||s.walkTo||s.checks||s.launch||c?.controlled&&!c.paused||s.path||s.apcPath||s.order==='rally')return hot('×'+s.rate,'speed',null,'KeyY');
@@ -152,6 +155,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
    ...(!aboard?[]:['manual','assist','auto'].map(k=>act(t(k),'helm',k,{cls:v.helm===k?'sel':''})))
   ]);
   const stations=group(l('Postes et accès','Seats and access'),[
+   nearbyCabin(sim)?act(l('Entrer à pied','Enter on foot')+' · '+keyName('KeyI'),'walkIn',nearbyCabin(sim)):null,
    deckPanel&&aboard?act(l('Plan des ponts','Deck plans'),'deckPlan'):null,
    sim.flightDeck?.available?act(keyName('KeyI')+' · '+l('Tableau de bord','Instrument panel'),'flightDeck','toggle'):null,
    ...(!aboard?['main',...(cargo?.ready?['apc']:[])].map(u=>act(l('Rejoindre ','Walk to ')+sim.spec(u).name,'walkTo',u)):[]),
@@ -159,7 +163,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
     const who=occupant(s,sim.active(),i);
     return act((i+1)+' · '+(who?.name??(who?l('Civil','Civilian'):t(seat.role))),'seat',i,{cls:s.seat.index===i?'sel':'',disabled:!!who&&who!==sim.drive?.pilot||s.seat.index===i||sim.ship?.aboard()&&!sim.ship.inBridge()});
    }):[]),
-   aboard&&!q.remote&&!sim.deck.cabs[sim.active()].slim&&!sim.ship?.aboard()?act(l('Circuler à bord','Walk cabin'),'cabin'):null,
+   aboard&&role!=='cabin'&&!q.remote&&!sim.deck.cabs[sim.active()].slim&&!sim.ship?.aboard()?act(l('Circuler à bord','Walk cabin'),'cabin'):null,
    aboard&&!q.remote?act(l('Porte','Door')+' · '+Math.round(v.door*100)+' %','door'):null,
    aboard&&!q.remote?act(l('Descendre','Disembark'),'leave'):null,
    act(l('Vue','View')+' · '+t(s.camera),'camera'),aboard?act(l('Phares','Lights'),'lights'):null
@@ -201,6 +205,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
   const hints=h('div',{cls:'flight-guide'} ,h('b',{},l('Commandes','Controls')),
    sim.ship?h('p',{},l('I pour quitter le siège ou lire les plans. E face à un pupitre. T permet de reprendre la barre depuis l’allée de la passerelle. À la manette, utilisez la croix haut et X.','I to leave your seat or view plans. E to use a console. T to retake the helm from the bridge aisle. Use D-pad up and X on a controller.')):null,
    sim.turret?.active?h('p',{},l('Tourelles · G change de poste, I ou clic droit règle le zoom, N active l’aide, J verrouille le tir et R recharge. À la manette, utilisez la croix, LT et RT.','Turrets · G switches mount, I or right click adjusts zoom, N toggles assist, J locks fire and R reloads. On gamepad use D-pad, LT and RT.')):null,
+   sim.boarding?h('p',{},l('I ou croix haut à la trappe pour entrer à pied. X ou LT + croix haut depuis un siège. E pour agir. Le palier dessert le cockpit par cinq marches et la soute par une échelle. Attendez l’arrêt de la rampe et le dégagement du M577.','I or D-pad up at the hatch to board on foot. X or LT + D-pad up to leave your seat. Use E to interact. Climb five steps to the cockpit or face aft for the ladder. Wait for the ramp to stop and for the M577 to clear the bay.')):null,
    sim.flightDeck?.available?h('p',{},l('I · Instruments. Choisissez avec les flèches et Entrée ou la croix et A. V montre les touches, F agrandit les écrans. En vol automatique, la commande Relève permet de rejoindre le poste arrière.','I · Instruments. Use arrows and Enter or the D-pad and A. V shows the keys, F enlarges each screen. In automatic flight, Handover lets you move to the rear station.')):null,
    sim.drive?.aboard?h('p',{},l('Conduite M577 · I ouvre le pupitre. Cliquez sur les sélecteurs ou utilisez la croix puis A. À l’arrêt, Relève confie le volant à un Marine embarqué. En cabine, E devant la porte, le casier, les écrans ou la tourelle permet d’interagir.','M577 driver · I opens the panel. Tap a switch or use the D-pad and A. When stopped, Relief assigns a Marine on board. In the cabin, press E at the side door, locker, monitors or turret.')):null,
    h('p',{},[...'WASD'].map(k=>keyName('Key'+k)).join(' ')+' · '+l('mouvement','move')+'   /   '+l('Espace et Ctrl · montée et descente','Space and Ctrl · climb and descend')),
@@ -226,6 +231,9 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
     if(main.action!=='deckPlan')table[1]=hot(l('Plan','Plans'),'deckPlan',null,'KeyI');
    }else table.splice(1,0,hot(l('Circuler','Walk decks'),'cabin',null,'KeyI'));
   }
+  const entry=nearbyCabin(sim);
+  if(entry)table.splice(1,0,hot(l('À pied','On foot'),'walkIn',entry,'KeyI'));
+  else if(sim.boarding&&s.seat?.index>=0&&!s.transfer)table.splice(1,0,hot(l('Circuler','Walk cabin'),'cabin',null,'KeyX'));
   if(enterOrbit&&chart.nested&&sim.atHome()&&sim.pilot())table.push(hot(l('Vol planétaire','Planetary flight'),'horizon',null,'KeyN'));
   if(sim.flightDeck?.available)table.splice(2,0,hot(l('Instruments','Displays'),'flightDeck','open','KeyI'));
   const sig=JSON.stringify(table);if(sig===signature)return;signature=sig;
@@ -268,6 +276,11 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
    setText(detail,active.length?active.join('   /   '):q.name+'  ·  '+t(v.helm));
    man=l('I · plan   E · action   Ctrl · ramper   T · barre depuis A','I · plans   E · use   Ctrl · crawl   T · helm from A');
   }
+  const bay=boardingDisplay(sim,l,t);
+  if(bay){
+   setText(detail,bay.detail);man=bay.hint;marker.hidden=true;
+   setText(head,sim.s.player.local.y.toFixed(2)+' m   /   '+l('cabine','cabin'));
+  }
   const readings=foot?[['HP',Math.round(s.player.health)],['M3',Math.round(s.player.armor)],[l('MUN','RDS'),live?firearm.state.loaded[firearm.active]??'—':'—'],[l('RÉS','RES'),live?firearm.state.reserve[firearm.active]??'—':'—']]:
    [[l('Coque','Hull'),Math.round(health)+'%'],[l('Carb.','Fuel'),Math.round(v.fuel)+'L'],['km/h',Math.round(v.speed*3.6)],[(role==='gunner'?l('MUN','RDS'):chart.depth?'DEP':'ALT'),role==='gunner'?v.rounds:Math.round(ground)+'m']];
   readings.forEach(([label,n],i)=>{
@@ -275,7 +288,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
    setText(meters.children[i].firstChild,label);setText(meters.children[i].lastChild,n);
   });
   const a=v.lost?t('lost'):v.hit>0?t('impact')+' / '+String(v.damaged??''):v.fuel<q.tank*.1?l('Réserve basse','Low fuel'):v.doorOpen?t('door'):'';
-  setText(alert,a);alert.hidden=!a;aim.hidden=!sim.ship?.aboard()&&role!=='gunner'&&!(live&&s.camera==='cockpit'&&!(op.player.aiming&&op.optic));
+  setText(alert,a);alert.hidden=!a;aim.hidden=!bay&&!sim.ship?.aboard()&&role!=='gunner'&&!(live&&s.camera==='cockpit'&&!(op.player.aiming&&op.optic));
   const log=s.shipments.concat(s.evacuees).find(p=>p.location===sim.active());
   const guide=touchDevice?l('Glisser pour diriger','Drag to steer'):l('Entrée · action   E · accès   T · siège   Tab · pupitre','Enter · action   E · hatch   T · seat   Tab · controls');
   setText(hint,man?man:sim.loader&&seated?keyName('KeyF')+' · '+l('Feux','Lights')+'   /   '+keyName('KeyH')+' · '+l('Réparer','Repair'):log?(log.units?l('Fret','Cargo'):l('Secours','Rescue'))+' → '+pad(chart.byId(log.to)):guide);

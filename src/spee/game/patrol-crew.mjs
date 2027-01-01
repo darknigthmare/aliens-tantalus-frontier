@@ -60,7 +60,7 @@ export function checkRoster(s,spec){
  const points=[...s.crew,s.player,...(s.transfer?.path??[]),s.player?.local].filter(Boolean);
  if(!s.player||points.some(p=>!['x','y','z','yaw'].every(k=>Number.isFinite(p[k])&&Math.abs(p[k])<1e5)))throw Error('Invalid patrol position');
 }
-export function crewDeck(s,chart,spec,field,{signal,apcReady,ship}){
+export function crewDeck(s,chart,spec,field,{signal,apcReady,ship,boarding}){
  const p=s.player,main=spec('main'),cabs={main:compartments(main),apc:s.apc?compartments(spec('apc')):null};
  const valid=u=>u==='main'||u==='apc'&&!!s.apc&&apcReady();
  const exposed=()=>!s.seat&&!s.transfer&&!chart.isHome(p)&&!!field;
@@ -92,19 +92,21 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady,ship}){
   if(kind==='seat'&&!nearStop(v)&&v.helm!=='auto')return 'stop';
   if(ship){const why=ship.beforeTransfer(kind,index);if(why)return why;}
   if(kind!=='seat')v.doorOpen=true;
-  const door=aperture(q),entry=ship?{...cab.entry}:{...cab.entry,y:cab.deck+1.12,yaw:0};
+  const door=aperture(q),entry=ship||q.shape==='drop'?{...cab.entry}:{...cab.entry,y:cab.deck+1.12,yaw:0};
   const outside={...door,y:1.6,yaw:-Math.PI*.5};
   const step={...entry,x:door.x*.69,y:1.34+cab.deck*.47,yaw:1.57};
   const origin=kind==='board'?{...cargoLocalPose(p,v),y:(p.y-v.y)+1.62}:copyPose(p.local);
   const target=index===-1?entry:copyPose(cab.seats[index]);
-  const path=kind==='leave'?[origin,entry,{...step,yaw:-1.57},outside]:kind==='board'?[origin,step,entry,target]:[origin,{...entry,z:(origin.z+target.z)*.5,x:0},target];
+  const guided=boarding?.supports(unit);
+  const path=guided?boarding.route(q.shape,kind,origin,target,entry,outside):kind==='leave'?[origin,entry,{...step,yaw:-1.57},outside]:kind==='board'?[origin,step,entry,target]:[origin,{...entry,z:(origin.z+target.z)*.5,x:0},target];
   if(ship&&kind==='seat'){
    const a=hullToDeck(ship.plan,origin),b=hullToDeck(ship.plan,target);
    const centre=t=>deckToHull(ship.plan,{x:0,z:t.z,y:cab.deck+1.6,yaw:t.yaw});
    path.splice(1,1,centre(a),centre(b));
   }
   const d=path.slice(1).reduce((a,t,i)=>a+distance(t,path[i]),0);
-  s.transfer={unit,kind,to:kind==='leave'?null:{unit,index},path,duration:clamp(.65+d*.23,.76,4.2),elapsed:0};
+  const duration=guided&&kind!=='seat'?q.shape==='drop'?clamp(.79+d*.208,1.9,index<0&&kind==='board'?2.74:2.24):clamp(.8+d*.26,1.98,2.52):clamp(.65+d*.23,.76,4.2);
+  s.transfer={unit,kind,to:kind==='leave'?null:{unit,index},path,duration,elapsed:0};
   p.crouch=false;p.pitch=0;p.moving=0;return null;
  }
  function animate(dt){
@@ -113,6 +115,7 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady,ship}){
   p.local=mix(a.path[i],a.path[i+1],t*n-i);p.local.y+=.036*Math.sin(s0*Math.PI*4);
   if(s0>=1){
    s.seat=a.to;s.transfer=null;
+   if(boarding?.supports(a.unit)&&a.to)p.yaw=wrap(v.yaw+p.local.yaw);
    if(!s.crew.some(m=>m.dest?.deploy===a.unit||m.order==='rally'&&m.dest?.unit===a.unit))v.doorOpen=false;
    if(!s.seat){
     Object.assign(p,hatchOf(spec(a.unit),v),{local:null,pitch:0,yaw:wrap(v.yaw-Math.PI/2)});
@@ -125,6 +128,7 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady,ship}){
   const u=s.transfer?.unit??s.seat?.unit,v=s[u],cab=cabs[u];
   if(v){
    if(!s.transfer&&s.seat.index<0&&ship)ship.walk(dt,i);
+   else if(!s.transfer&&s.seat.index<0&&boarding?.supports(u))boarding.walk(dt,i,u);
    else if(!s.transfer&&s.seat.index<0&&!spec(u).remote){
     const t=p.local,k=dt*1.52;
     t.yaw=wrap(p.yaw-v.yaw);
