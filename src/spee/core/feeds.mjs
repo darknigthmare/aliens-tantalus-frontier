@@ -31,6 +31,16 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
   return records.get(w);
  };
  const loose=(w,r)=>(reserve[w]??0)-r.belt.reduce((n,m)=>n+m.rounds,0);
+ // Preview the physical magazine that will come up in the support hand.
+ // Any loose stock is already accounted for in reserve. Assign a new
+ // identifier only at insertion, keeping an interrupted draw reversible.
+ function draw(w,r){
+  if(!r||r.mounted!==null||!(reserve[w]>0))return null;
+  const spare=loose(w,r),cap=spec(w).magCapacity-r.chamber;
+  let best=null;for(const m of r.belt)if(!best||m.rounds>best.rounds)best=m;
+  if(best&&spare>=cap&&best.rounds<cap)best=null;
+  return {id:best?.id??null,rounds:Math.min(cap,spare+(best?.rounds??0))};
+ }
  const consume=(w,n)=>{
   const r=records.get(w);if(!r)return;
   let left=Math.max(0,n-loose(w,r));
@@ -39,6 +49,7 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
  return {
   detachable:w=>detachable.has(profile(w)?.feed),
   absent(w){return records.get(w)?.mounted===null;},
+  draw(w){return draw(w,records.get(w));},
   inspect(w){const r=records.get(w);return r?structuredClone(r):null;},
   get ground(){return [...world.values()].map(m=>({...m}));},
   get size(){return world.size;},
@@ -56,13 +67,11 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
   insert(w){
    if(!this.detachable(w)||!count(loaded[w]))return false;
    const r=ensure(w);
-   if(r.mounted!==null||!(reserve[w]>0))return false;
-   const cap=spec(w).magCapacity-r.chamber,spare=loose(w,r);
-   let best=null;for(const m of r.belt)if(!best||m.rounds>best.rounds)best=m;
-   // Legacy saves can include loose rounds, which top up a retained container.
-   if(best&&(spare<cap||best.rounds>=cap)){r.belt.splice(r.belt.indexOf(best),1);r.mounted=best.id;best.rounds+=spare;}
-   else best={id:r.mounted=++serial,rounds:spare};
-   const amount=Math.min(cap,best.rounds);reserve[w]-=amount;loaded[w]+=amount;
+   const item=draw(w,r);
+   if(!item||!item.rounds)return false;
+   if(item.id)r.belt.splice(r.belt.findIndex(m=>m.id===item.id),1);
+   r.mounted=item.id??++serial;
+   reserve[w]-=item.rounds;loaded[w]+=item.rounds;
    return true;
   },
   seat(w){const r=records.get(w);if(r)r.chamber=chambered(w,loaded[w]);},

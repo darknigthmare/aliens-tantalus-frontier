@@ -134,7 +134,10 @@ const WEAPONS={
 const HELD={m314_motion_tracker:{grip:[0,-.0416,-.0052],fore:[0,-.20436,.10816],butt:[0,-.0416,-.0052],tracker:true,stockless:true,left:'under',screen:{position:[-.098,-.08528,.06416],width:.074165,height:.068,rotation:[0,Math.PI,0]}},m41a_pulse_rifle:{fore:[-.032,-.076,.422],left:'cradle',muzzle:[0,.042,.504],glMuzzle:[0,-.011,.5224],butt:[0,.003,-.197]},m56_smartgun:{grip:[0,-.045,0],fore:[.118,.03,.649],muzzle:[0,-.056,1.151],butt:[0,-.045,-.07],mount:[0,-.136,.567],hip:true,right:'under',left:'across'},m240_incinerator:{fore:[-.0315,.014,.428],left:'shielded',muzzle:[0,.051,.65],butt:[0,.065,-.139]},m37a2_shotgun:{fore:[0,.002,.423],muzzle:[0,.058,.575],butt:[0,.021,-.063],stockless:true},vp70_pistol:{fore:[.022,-.05,.0],muzzle:[0,.033,.152],butt:[0,0,0],pistol:true},m4a3_service_pistol:{grip:[0,-.043,-.02],fore:[.022,-.05,-.015],muzzle:[0,.03,.141],butt:[0,0,0],pistol:true},m83_sadar:{fore:[0,-.035,.233],muzzle:[0,.1,.556],butt:[0,.02,-.19]}};
 // Approximate Brown Bess under neutral light; custom finishes keep their chosen paint.
 const WARM={m41a_pulse_rifle:0x665b49,m240_incinerator:0x4a4334,m314_motion_tracker:0x574839};
-function sculptedWeapon(id,finish){const L=finishById(finish).look,c=finish==='issue'&&WARM[id]||L.body,b=[c,L.bodyRough??.6,L.bodyMetal??.25,'arms'],g=buildMachine(id,{hull:b,hull2:b,gun:[L.metal,.42,.72,'arms']});const u=structuredClone(HELD[id]??{});u.top=new T.Box3().setFromObject(g).max.y;g.userData=u;return g;}
+function sculptedWeapon(id,finish){const L=finishById(finish).look,c=finish==='issue'&&WARM[id]||L.body,b=[c,L.bodyRough??.6,L.bodyMetal??.25,'arms'],g=buildMachine(id,{hull:b,hull2:b,gun:[L.metal,.42,.72,'arms']});const u=structuredClone(HELD[id]??{});
+ const grip=FIRING_HAND[id];
+ if(grip){u.grip=grip.grip.slice();u.right=grip;}
+ u.top=new T.Box3().setFromObject(g).max.y;g.userData=u;return g;}
 export function buildWeapon(id,finish='issue',parts={}){
  const p=armProfile(id),previous=paintJob;
  try{
@@ -166,13 +169,19 @@ export function animateWeapon(g,shotAge=Infinity,grenadeAge=Infinity,handling={}
   const drum=g.getObjectByName('drum'),bolt=g.getObjectByName('bolt'),trigger=g.getObjectByName('trigger');
   for(const part of [drum,bolt,trigger])if(part){part.userData.serviceRest??={position:part.position.toArray(),rotation:part.rotation.toArray()};part.position.fromArray(part.userData.serviceRest.position);part.rotation.fromArray(part.userData.serviceRest.rotation);part.visible=true;}
   // The shipped drum and cocking handle move; travel and timing are presentation settings, not film measurements.
+  const checking=handling.action?.action==='check'&&!progress;
+  const t=checking?handling.action.progress:0;
+  // Follow the feed with the hand. Reading the belt leaves the drum latched.
+  const read=Math.min(1,Math.max(0,(t-.07)/.24),Math.max(0,(.96-t)/.26));
   const drumPull=progress<.08||progress>=.7?0:progress<.28?(progress-.08)/.2:progress<.5?1:(.7-progress)/.2;
   if(drum){drum.position.x+=.13*drumPull;drum.position.y-=.09*drumPull;drum.position.z-=.025*drumPull;drum.visible=!(progress>.3&&progress<.46);}
   const pull=progress>.72&&progress<.94?Math.sin((progress-.72)/.22*Math.PI):0;if(bolt)bolt.position.z-=.075*pull;
   if(trigger&&!(handling.remaining>0))trigger.rotation.x-=.08*Math.max(0,1-shotAge/.05);
   const weight=progress>.04&&progress<.7?Math.min(1,(progress-.04)/.1,(.7-progress)/.08):progress>.72&&progress<.97?Math.min(1,(progress-.72)/.04,(.97-progress)/.03):0;
   const part=progress>.72?bolt:drum;
-  g.userData.serviceGrip=weight>0&&part?g.userData.fore.map((v,i)=>v+(part.position.getComponent(i)+(progress>.72?[0,-.029,-.001]:[0,.072,-.005])[i]-v)*weight):null;
+  g.userData.serviceGrip=read>0&&drum?
+   g.userData.fore.map((v,i)=>v+(drum.position.getComponent(i)+[.069,.043+.044*Math.sin(t*Math.PI),.026-.052*t][i]-v)*read):
+   weight>0&&part?g.userData.fore.map((v,i)=>v+(part.position.getComponent(i)+(progress>.72?[0,-.029,-.001]:[0,.072,-.005])[i]-v)*weight):null;
   return 0;
  }
  if(g)serviceArm(g,shotAge,handling);
@@ -233,7 +242,7 @@ export function buildHuman({outfit='marine',skin=1,hair=1,scale=1,weapon,seed=0,
  const o=look?{boots:0x1b1a18,...look,weapon:OUTFITS.marine.weapon,lamp:look.lamp??Boolean(look.armor)}:OUTFITS[outfit]??OUTFITS.civil;bald||=Boolean(o.shaved);
  if(humansReady()&&!o.yautja){const male=o.joe||(sex?sex==='male':seed%2===0||outfit==='marine'&&seed%3!==1),hat=helmet??o.helmet,wid=weapon===undefined?o.weapon:weapon;
   const rigged=hmsEnabled&&armProfile(wid)?.smart&&machineReady('m56_hms');
-  const h=buildModelHuman(rigged&&o.kit?.includes('eyepiece')?{...o,kit:o.kit.filter(id=>id!=='eyepiece')}:o,{supportCurl:parts.grip?0:supportCurl(HELD[wid]?.left),sex:male?'male':'female',skin:SKIN[skin%5],hairHex:HAIR[o.joe?0:skin%5>2&&[2,3,5].includes(hair%6)?0:hair%6],seed,scale,child,outfit,wearsHelmet:hat===true?'m10':hat,bald,age:child?-.6:age??((seed*37)%10)/11,headgear:(f,sculpted)=>headgear(f,sculpted?'visor':hat,o,()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),mat('web',0x3b3a2c,{rough:.95}),null),
+  const h=buildModelHuman(rigged&&o.kit?.includes('eyepiece')?{...o,kit:o.kit.filter(id=>id!=='eyepiece')}:o,{supportCurl:parts.grip?0:supportCurl(HELD[wid]?.left),triggerPose:machineReady(wid)?FIRING_HAND[wid]:null,sex:male?'male':'female',skin:SKIN[skin%5],hairHex:HAIR[o.joe?0:skin%5>2&&[2,3,5].includes(hair%6)?0:hair%6],seed,scale,child,outfit,wearsHelmet:hat===true?'m10':hat,bald,age:child?-.6:age??((seed*37)%10)/11,headgear:(f,sculpted)=>headgear(f,sculpted?'visor':hat,o,()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),mat('web',0x3b3a2c,{rough:.95}),null),
    extras:h=>{const c=group(h.chest,0,h.fit.sh.y-.372,h.fit.sh.z+.006),web=mat('web',0x3b3a2c,{rough:.95});keepsakes(c,h.f,o,hat,web);if(o.vest)add(c,loft('vest',[[-.07,.176,.132,0],[.1,.186,.14,.006],[.28,.212,.156,.002],[.37,.19,.136,-.008],[.41,.15,.11,-.01]]),mat('vest',o.vest,{rough:.95}));if(o.tabs)for(const q of [-1,1])add(c,boxG(.03,.012,.004),mat('tab',0xc9b26a,{metal:.7,rough:.35}),q*.05,.405,.085,-.9);}});
   const w=wid?buildWeapon(wid,finish,parts):null;if(w){h.body.add(w);h.weapon=w;if(w.userData.mount&&machineReady('m56_harness')&&!o.coat)rigSmartgun(h,Boolean(o.armor));if(rigged)h.hms=createSmartgunHms(T,h,buildMachine('m56_hms'));}return h;}
  const camoCloth=()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),root=new T.Group(),cloth=c=>c==='camo'?camoCloth():mat(o.sealed?'suit':'cloth',c,{rough:.92,metal:0});
@@ -318,10 +327,10 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   const sr=shoulder(-1,5),sl=shoulder(1,6),wr=v(7,0,0,0).copy(grip).sub(sr).normalize().multiplyScalar(-.06).add(grip),wl=v(8,0,0,0).copy(fore).sub(sl).normalize().multiplyScalar(-.06).add(fore);
   if(h.model){
    // Alternate wrist reach and the rigid support envelope; neither limb nor arm linkage may stretch.
-   if(h.rig)for(let pass=0;pass<12;pass++){let error=0;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(20,0,0,0).copy(wrist).sub(h.arms[i].end);error=Math.max(error,correction.lengthSq());if(correction.lengthSq()>1e-14){W.position.sub(correction);W.updateMatrix();carry(h,W);grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore)).applyMatrix4(W.matrix);}}if(error<1e-14)break;}
+   if(h.rig)for(let pass=0;pass<12;pass++){let error=0;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right,i?u.serviceWeight:0),correction=v(20,0,0,0).copy(wrist).sub(h.arms[i].end);error=Math.max(error,correction.lengthSq());if(correction.lengthSq()>1e-14){W.position.sub(correction);W.updateMatrix();carry(h,W);grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore)).applyMatrix4(W.matrix);}}if(error<1e-14)break;}
    // Keep the rigid carbine inside both wrists' reach; keep both arm segments and the weapon at their shipped scale.
-   if(carbine||!h.rig&&u.kind&&!u.single)for(let pass=0;pass<6;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore));fore.z+=pump;fore.applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
-   hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null));}
+   if(carbine||!h.rig&&u.kind&&!u.single)for(let pass=0;pass<6;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right,i?u.serviceWeight:0),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore));fore.z+=pump;fore.applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
+   hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null),u.serviceWeight);}
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
   if(u.single){const L=h.arms[1];reach(L,sl,v(7,sl.x+.035,sl.y-.5,sl.z+.03+Math.cos(ph)*.1*m),v(9,.45,-.2,-1));if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}}
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
@@ -347,15 +356,26 @@ function settle(h,cheek,talk,dead){
  const nk=qt(1).copy(h.chest.quaternion).slerp(h.head.quaternion,.45);L.neck.quaternion.copy(nk);L.neck.position.set(0,F.neck[0],F.neck[1]).applyQuaternion(h.chest.quaternion).add(h.chest.position);h.head.position.set(0,F.head[0]-F.neck[0],F.head[1]-F.neck[1]).applyQuaternion(nk).add(L.neck.position);
  const t=h.t+h.seed*1.3,c=t%4.1,b=dead?1:c<.16?1-Math.abs(c-.08)/.08:0,m=talk?Math.max(0,Math.sin(t*13)*.5+Math.sin(t*7.3)*.35+.15):0;h.pose({grip:h.weapon?1:0,trigger:h.weapon?1:0,blink:b,talk:dead?.25:m*.8});}
 // Close a hand on a point of the weapon: palm frame first, then the wrist, then the arm that carries it.
-let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;
+import {FIRING_HAND,firingAxes} from './trigger-contact.mjs';
+let _hm,_hb,_firingAngle;function hold(h,i,at,wq,from,pole,palm,service=0){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;
  // Right: fingers forward around the pistol grip, thumb up. Left: palm up under the fore-end, fingers across.
  if(palm==='vertical'){Y.set(i?.10:-.10,.30,-1);Z.set(0,1,.22);}else if(palm==='under'){Y.set(-.86,-.5,-.12);Z.set(-.1,0,1);}else if(palm==='across'){Y.set(.15,.35,-1);Z.set(-1,0,0);}else if(palm==='cup'){Y.set(.55,.25,-.8);Z.set(-.25,1,.1);}else if(!i){Y.set(-.10,.30,-1);Z.set(0,1,.22);}else{Y.set(.86,-.62,-.12);Z.set(.1,0,1);}
+ if(palm?.angles){
+  _firingAngle??=new T.Euler();
+  firingAxes(Y,Z,qt(7),_firingAngle,palm);
+ }
  if(palm==='cradle'||palm==='shielded'){
   const angle=palm==='cradle'?.26:.33;
   const x=Math.cos(angle),y=Math.sin(angle);
   for(const axis of [Y,Z])axis.set(x*axis.x-y*axis.y,y*axis.x+x*axis.y,axis.z);
  }
- Y.normalize(); Z.addScaledVector(Y,-Z.dot(Y)).normalize();X.crossVectors(Y,Z);_hm.makeBasis(X,Y,Z);const q=qt(2).setFromRotationMatrix(_hm).premultiply(wq);
+ Y.normalize(); Z.addScaledVector(Y,-Z.dot(Y)).normalize();X.crossVectors(Y,Z);_hm.makeBasis(X,Y,Z);
+ const q=qt(2).setFromRotationMatrix(_hm);
+ if(service>0){
+  Y.set(.10,.30,-1).normalize();Z.set(0,1,.22);Z.addScaledVector(Y,-Z.dot(Y)).normalize();
+  q.slerp(qt(8).setFromRotationMatrix(_hm.makeBasis(X.crossVectors(Y,Z),Y,Z)),service);
+ }
+ q.premultiply(wq);
  const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);
  // Half of the roll goes to the forearm, as the radius does.
  const r=A.twist.userData.rest,tw=qt(4).copy(loc).multiply(qt(5).copy(A.hand.userData.rest).invert());const n=Math.hypot(tw.y,tw.w)||1;tw.set(0,tw.y/n,0,tw.w/n);if(tw.w<0)tw.set(0,-tw.y,0,-tw.w);A.twist.quaternion.copy(r).premultiply(qt(6).identity().slerp(tw,.55));return w;}
@@ -366,9 +386,60 @@ function rigSmartgun(h,armored){const m=buildMachine('m56_harness'),[plate,up,fo
 function carry(h,W){const R=h.rig,s=v(13,0,0,.016).applyQuaternion(R.plate.quaternion).add(R.plate.position).applyQuaternion(h.chest.quaternion).add(h.chest.position),e=v(14,...W.userData.mount).applyMatrix4(W.matrix);const la=.287,lb=Math.hypot(.287,.098),d=v(15,0,0,0).copy(e).sub(s),L=Math.min(la+lb-.003,Math.max(.04,d.length()));const shift=L-d.length();d.normalize();if(shift){W.position.addScaledVector(d,shift);e.addScaledVector(d,shift);W.updateMatrix();}const c=(la*la+L*L-lb*lb)/(2*la*L),p=v(16,.8,-.5,0).addScaledVector(d,-v(17,.8,-.5,0).dot(d)).normalize(),k=v(18,0,0,0).copy(s).addScaledVector(d,la*c).addScaledVector(p,la*Math.sqrt(Math.max(0,1-c*c))),t=v(19,0,0,0).copy(s).addScaledVector(d,L);
  for(const [g,a,b] of [[R.up,s,k],[R.fore,k,t]]){g.position.copy(a);const Z=_x.copy(b).sub(a).normalize(),X=_y.set(0,1,0).cross(Z).normalize(),Y=_z.crossVectors(Z,X);_m.makeBasis(X,Y,Z);g.quaternion.setFromRotationMatrix(_m);if(g===R.fore)g.rotateX(Math.atan2(.098,.287));}}
 // First person: each arm is a full sculpted arm whose shoulder sits just out of view.
-export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){const o=new T.Group(),q=new T.Quaternion(),at=[u.grip??GRIP0,u.fore],hip=u.hip;for(const i of [0,1]){const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'}),from=u.tracker?(i?v(5,.32,-.4,.15):v(5,-.28,-.38,.08)):i?v(5,supportCurl(u.left)?.209:.27,-.30,hip?u.fore[2]-.46:Math.min(-.02,u.fore[2]-.46)):v(5,-.07,-.27,hip?-.3:-.34);h.chest.position.copy(from);for(const n of [h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])]){n.position.copy(from);n.scale.setScalar(1e-4);}
-  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);const curl=i&&supportCurl(u.left);h.pose({grip:curl||1,trigger:curl?0:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};o.userData.smartgunService=target=>{at[1]=target??u.fore;pose(lastShift);};}o.add(h.root);}
- o.traverse(m=>{m.castShadow=false;});return o;}
+export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){
+ const o=new T.Group(),q=new T.Quaternion(),at=[u.grip??GRIP0,u.fore],hip=u.hip,links=[];
+ let lastShift=0;
+ for(const i of [0,1]){
+  const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms',triggerPose:!i&&u.right?.angles?u.right:null});
+  const from=u.tracker?(i?v(5,.32,-.4,.15):v(5,-.28,-.38,.08)):
+   i?v(5,supportCurl(u.left)?.209:.27,-.30,hip?u.fore[2]-.46:Math.min(-.02,u.fore[2]-.46)):v(5,-.07,-.27,hip?-.3:-.34);
+  const hidden=[h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])];
+  for(const n of hidden){n.position.copy(from);n.scale.setScalar(1e-4);}
+  const shoulder=from.clone(),rest=from.clone(),pole=new T.Vector3(),inv=new T.Quaternion(),correction=new T.Vector3();
+  const basePole=(u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):u.right?.angles?v(9,-.97,-.81,-1.62):v(9,-.8,-1,-.1)).clone();
+  const target=new T.Vector3();
+  function pose(group=null,weight=0){
+   pole.copy(basePole);shoulder.copy(rest);
+   if(group&&weight>0){
+    // Solve the original grip in weapon space, using the shoulder girdle
+    // and elbow direction of the camera. Neither arm rotates with the stock.
+    inv.copy(group.quaternion).invert();
+    const s=i?-1:1;
+    shoulder.lerp(correction.set(.218*s,-.312,i?-.06:.012).sub(group.position).applyQuaternion(inv),weight);
+    pole.lerp(correction.set(.73*s,-1,.16).applyQuaternion(inv),weight);
+    if(!i&&u.right?.angles)pole.lerp(basePole,.72);
+   }
+   const reachWeight=i&&at[i]!==u.fore&&u.feed!=='belt'?u.serviceWeight??1:0;
+   const shape=i?u.left??(u.pistol?'cup':null):u.right;
+   const aim=target.fromArray(at[i]);if(i)aim.z+=lastShift;
+   const wrist=hold(h,i,aim,q,shoulder,pole,shape,reachWeight);
+   if(group&&weight>0){
+    correction.copy(wrist).sub(h.arms[i].end);
+    if(correction.lengthSq()>1e-11){
+     // Lean the shoulder into a long reach while preserving both lengths.
+     shoulder.add(correction);hold(h,i,aim,q,shoulder,pole,shape,reachWeight);
+    }
+   }
+   for(const n of hidden)n.position.copy(shoulder);
+   const curl=i&&supportCurl(u.left);
+   h.pose({grip:curl?curl+(1-curl)*reachWeight:1,trigger:curl?0:1-reachWeight});
+  }
+  pose();links.push({pose,arm:h.arms[i]});o.add(h.root);
+ }
+ o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;links[1].pose();}};
+ o.userData.smartgunService=target=>{
+  if(!target&&at[1]===u.fore)return;
+  at[1]=target??u.fore;links[1].pose();
+ };
+ let following=false;
+ o.userData.follow=(group,weight=1)=>{
+  if(!following&&weight===0)return;
+  following=weight>0;
+  for(const l of links)l.pose(group,weight);
+ };
+ o.userData.wrist=(i,p)=>p.copy(links[i].arm.end);
+ o.traverse(m=>{m.castShadow=false;});return o;
+}
 // V218 — Free hands for the care of a wound: each is sent to a point, and the arm follows. Then the legs of whoever sits down to it.
 export function buildCareArms({look=null,skin=1,sex='male'}={}){const root=new T.Group(),q=new T.Quaternion(),hs=[0,1].map(()=>{const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'});root.add(h.root);return h;});root.traverse(m=>{m.castShadow=false;});
  return {root,elbow:(i,out)=>out.copy(hs[i].arms[i].b.position),hand(i,x,y,z,pose='grip',from=null,pole=null){const h=hs[i],s=i?1:-1,a=from?v(5,...from):v(5,s*.24,-.36,.0);h.chest.position.copy(a);for(const n of [h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])]){n.position.copy(a);n.scale.setScalar(1e-4);}

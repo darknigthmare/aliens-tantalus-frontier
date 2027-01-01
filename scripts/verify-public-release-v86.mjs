@@ -2136,6 +2136,10 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "src/spee/rendering/trigger-contact.mjs",
+  "src/spee/game/offhand.mjs",
+  "src/spee/rendering/slings.mjs",
+  "tools/spee-preview/verify-carry-view.mjs",
   "scripts/verify-spee-first-watch-v226.mjs",
   "src/spee/game/first-watch.mjs",
   "src/spee/rendering/first-watch-cryo.mjs",

@@ -35,7 +35,19 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
     hiss(profile.short?1900:1200,length,.33*k,{to:350});tone(profile.short?310:174,52,length,.23*k,{type:'square'});return;
    }
    switch(e){
-   case'magIn':case'magSeated':case'cycle':case'handle':hiss(e==='magSeated'?2400:1300,.065,.09,{to:480});tone(170,80,.035,.075);break;
+   case'magOut':case'magIn':case'magSeated':case'cycle':case'handle':{
+    const p=armProfile(arg?.weapon),m=p?.feed==='tank'?.64:p?.short?1.32:p?.heavy?.78:1;
+    const k=arg?.quiet?.42:1;
+    hiss((e==='magSeated'?2400:e==='magOut'?1750:1300)*m,.065,.09*k,{to:480});
+    tone(170*m,80*m,.035,.075*k);
+    if(e==='magOut'&&arg?.drop){
+     const t=Math.sqrt(2*(arg.height??1.13)/9.81);
+     hiss(1900*m,.076,.125,{delay:t,at:arg});
+     tone(320*m,100*m,.08,.102,{delay:t,at:arg});
+     tone(460*m,172*m,.033,.036,{delay:t+.132,at:arg});
+    }
+    break;
+   }
    case'ride_gun':hiss(820,.1,.42,{to:240});tone(170,58,.08,.32,{type:'square'});hiss(2600,.03,.12,{delay:.05});break;case'ride_door':hiss(520,.2,.26,{type:'lowpass',to:140,at:arg});tone(150,92,.12,.2,{type:'square',at:arg,delay:.16});hiss(1500,.05,.2,{at:arg,delay:.85});tone(110,60,.14,.26,{at:arg,delay:.86});break;case'ride_skid':once('skid',.2,()=>hiss(900,.26,.16,{to:500,q:2}));break;case'ride_pour':once('pour',.3,()=>{hiss(620,.34,.12,{q:3,to:900});tone(230,310,.2,.04);});break;case'ride_wrench':once('wrench',.34,()=>{for(let i=0;i<3;i++)hiss(2600,.018,.16,{delay:i*.06});tone(640,520,.04,.05,{type:'square',delay:.18});});break;case'ride_winch':once('winch',.22,()=>{tone(96,102,.24,.1,{type:'sawtooth'});hiss(1300,.2,.07,{q:3});});break;case'ride_can':hiss(1700,.04,.22,{at:arg});tone(240,170,.12,.16,{type:'triangle',at:arg});break;case'ride_crash':hiss(1400,.4,.4,{to:200});for(let i=0;i<4;i++)tone(900-i*130,500-i*60,.07,.1,{type:'square',delay:.05+i*.07});break;case'ride_hit':once('rhit',.08,()=>{hiss(1900,.06,.24,{to:700,at:arg});tone(520,210,.08,.14,{type:'square',at:arg});});break;
    case'm41a_pulse_rifle':hiss(1500,.09,.34,{to:420});tone(310,92,.07,.24,{type:'square'});tone(1180,520,.045,.1,{type:'sawtooth'});break;
    case'm56_smartgun':hiss(1100,.08,.36,{to:300});tone(220,70,.07,.28,{type:'square'});break;
@@ -45,7 +57,14 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'ally':once('ally',.05,()=>{hiss(1300,.08,.2,{to:420,at:arg});tone(290,90,.06,.12,{type:'square',at:arg});});break;
    case'enemyShot':hiss(1000,.1,.3,{to:300,at:arg});break;
    case'empty':tone(1900,1500,.025,.1,{type:'square'});break;
-   case'reload':hiss(2200,.05,.2);tone(700,300,.05,.12,{type:'square',delay:.1});hiss(1600,.06,.24,{delay:.9});tone(420,900,.05,.12,{type:'square',delay:1});break;
+   case'reload':if(arg?.weapon){
+    // Longer actions receive their sounds from the simulation markers. An
+    // interrupted reload must not play an insertion from a delayed timer.
+    hiss(1460,.095,arg.quiet?.035:.078,{to:510});
+    if(armProfile(arg.weapon)?.feed==='belt')hiss(190,.17,.138,{type:'lowpass'});
+    break;
+   }
+    hiss(2200,.05,.2);tone(700,300,.05,.12,{type:'square',delay:.1});hiss(1600,.06,.24,{delay:.9});tone(420,900,.05,.12,{type:'square',delay:1});break;
    case'm41ae2_heavy_rifle':hiss(1250,.1,.38,{to:340});tone(260,78,.08,.28,{type:'square'});tone(980,430,.045,.1,{type:'sawtooth'});break;
    case'm4ra_battle_rifle':hiss(1900,.16,.46,{to:420});tone(200,60,.1,.34,{type:'square'});break;
    case'm42a_scope_rifle':hiss(2300,.42,.62,{type:'lowpass',to:190});tone(150,38,.2,.5);hiss(1500,.06,.14,{delay:.5});break;

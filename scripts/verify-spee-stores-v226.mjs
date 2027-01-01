@@ -160,3 +160,63 @@ test('V226 holding the gamepad aim chord permits a full check, releasing then ra
  op.step(.03,{aim:true,checkAmmo:true});advance(op,.5,{aim:true});
  assert.equal(op.handling.action,'check');op.step(.03,{});op.step(.03,{aim:true});assert.equal(op.handling,null);
 });
+
+test('A tactical exchange tracks the retained id through the hand and resumes without another release',()=>{
+ for(const id of [m41,pistol,tank,find(316),find(13)]){
+  const op=range(id);op.arsenal.fireActiveWeapon(1);
+  const a=op.arsenal,before=total(op,id);
+  op.step(.025,{reload:true});const duration=op.player.reloading;
+  advance(op,duration*.37);
+  const kept=op.handling.retained;
+  assert.ok(kept?.id>0&&kept.rounds>0,id);
+  assert.deepEqual(a.feeds.inspect(id).belt,[kept]);assert.equal(a.feeds.size,0);
+  assert.equal(total(op,id),before);
+  const snapshot=roundTrip(op.checkpoint()),restored=range(id,[],snapshot);
+  assert.deepEqual(restored.handling.retained,kept);assert.deepEqual(restored.handling.incoming,op.handling.incoming);
+  advance(restored,duration*.38);
+  const attached=restored.arsenal.feeds.inspect(id).mounted;
+  assert.ok(attached&&attached!==kept.id,id);
+  assert.equal(restored.handling.retained,null);
+  assert.equal(total(restored,id),before);
+  const events=restored.drain();
+  assert.equal(events.filter(e=>e.type==='magOut').length,0);
+  assert.equal(events.filter(e=>e.type==='magIn'&&e.id===attached).length,1);
+  assert.deepEqual(restored.arsenal.feeds.inspect(id).belt,[kept]);
+  snapshot.weaponHandling.retained.rounds++;assert.throws(()=>range(id,[],snapshot),/weapon handling/);
+ }
+});
+
+test('A switch saved on either side of the grip change reaches the same weapon once',()=>{
+ for(const fromBelt of [true,false])for(const fraction of [0,.01,.46,.47,.54,.887,.9999]){
+  const op=range();
+  if(fromBelt){
+   op.step(.02,{holster:true});advance(op,1);
+   const idle=range(m41,[],roundTrip(op.checkpoint()));
+   assert.equal(idle.player.holstered,true);idle.step(.02,{fire:true});assert.equal(idle.player.shots,0);
+  }
+  assert.ok(op.switchWeapon(pistol));const duration=op.handling.duration;
+  advance(op,duration*fraction);
+  const cp=roundTrip(op.checkpoint()),got=range(m41,[],cp);
+  assert.equal(got.arsenal.active,op.arsenal.active);
+  assert.equal(got.handling.fromBelt,fromBelt);assert.equal(got.handling.swapped,op.handling.swapped);
+  advance(got,1);assert.equal(got.arsenal.active,pistol);assert.ok(!got.player.holstered);
+  assert.equal(got.drain().filter(e=>e.type==='equip').length,op.handling.swapped?0:1);
+  cp.handPose.pose.swapped=!cp.handPose.pose.swapped;assert.throws(()=>range(m41,[],cp),/weapon handling/);
+ }
+});
+
+test('The M314 takes over only below the belt line and never queues a released shot',()=>{
+ const op=range();const n=op.arsenal.rounds();
+ op.step(.02,{tracker:true});assert.equal(op.presentation.id,m41);
+ assert.ok(op.player.tracker&&op.presentation.down>0);
+ advance(op,.16);assert.equal(op.presentation.id,m41);assert.ok(op.presentation.down>.9);
+ advance(op,.09);assert.equal(op.presentation.id,'m314_motion_tracker');
+ advance(op,.32);assert.equal(op.presentation.down,0);
+ op.step(.03,{fire:true});assert.equal(op.player.tracker,false);assert.equal(op.arsenal.rounds(),n);
+ advance(op,.15);assert.ok(op.presentation.down>.93);
+ advance(op,.3);assert.equal(op.presentation.id,m41);assert.ok(op.presentation.ready);assert.equal(op.arsenal.rounds(),n);
+ op.step(.025,{fire:true});assert.equal(op.arsenal.rounds(),n-1);
+ op.step(.02,{holster:true});advance(op,1);
+ op.step(.03,{tracker:true});advance(op,.61);assert.equal(op.presentation.id,'m314_motion_tracker');
+ op.step(.03,{tracker:true});advance(op,.52);assert.equal(op.presentation.id,null);
+});

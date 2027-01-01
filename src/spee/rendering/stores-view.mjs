@@ -1,4 +1,6 @@
 import {buildFeed,mat} from './figures.mjs';
+import {chargeBars} from './weapon-parts.mjs';
+import {armProfile} from '../core/armory.mjs';
 import {rayDistance} from '../game/site.mjs';
 
 // The range, loose containers and pointer all use the same coordinates as the field simulation.
@@ -50,13 +52,22 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
  function drop(event,time,w){
   if(!event.drop)return;
   const at=w?.userData.feedAt;
-  const start=at?w.localToWorld(new T.Vector3(...at)):new T.Vector3(event.x,event.y+1.23,event.z);
+  const m=w?.getObjectByName(event.weapon===w.name?w.userData.container:'paired-tank');
+  if(m)m.updateWorldMatrix(true,true);
+  const start=m?new T.Box3().setFromObject(m).getCenter(new T.Vector3()):
+   at?w.localToWorld(new T.Vector3(...at)):new T.Vector3(event.x,event.y+1.23,event.z);
   falls.set(event.id,{start,time});
  }
- function ground(feeds,time,finish){
-  for(const q of feeds?.ground??[]){
+ function ground(feeds,time,finish,player){
+  const list=feeds?.ground??[];
+  for(const q of list){
+   // Dormant objects retain their serial and remaining fill on the site.
+   if(player&&(q.x-player.x)**2+(q.z-player.z)**2>48**2){falls.delete(q.id);continue;}
    const h=actor('dropped-feed-'+q.id,()=>{
     const root=buildFeed(q.weapon,finish(q.weapon));root.rotation.z=-Math.PI*.5;
+    root.userData.number=q.id;root.userData.rounds=q.rounds;
+    const profile=armProfile(q.weapon);
+    if(profile.feed==='cell')chargeBars(root,q.rounds/profile.magCapacity);
     const floor=-new T.Box3().setFromObject(root).min.y;
     return {root,floor};
    });
@@ -73,7 +84,8 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
    }else root.position.copy(end);
    root.rotation.set((1-t)*.38,q.yaw+.48*t,-Math.PI*t*.5,'YXZ');
   }
-  if(!feeds?.size)falls.clear();
+  if(!list.length)falls.clear();
+  else for(const n of falls.keys())if(!list.some(m=>m.id===n))falls.delete(n);
  }
  const dot=mesh(root,ballG,scarlet,0,0,0);dot.visible=false;dot.name='laser-pointer';
  function pointer(p,weapon,active){

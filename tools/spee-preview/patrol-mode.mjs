@@ -164,7 +164,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   for(const event of sim.field?.drain()??[]){
    G.view.event(event);
    if(event.type==='shot')audio.play(event.weapon);
-   if(['magIn','cycle','handle','reload'].includes(event.type))audio.play(event.type);
+   if(['magOut','magIn','magSeated','cycle','handle','reload'].includes(event.type))audio.play(event.type,event);
   }
   audio.listener(v.x,v.z,v.yaw);
   if(v.on||sim.s.launch)audio.play('engine',clamp(.24+v.burn*2.7,.3,1.52));

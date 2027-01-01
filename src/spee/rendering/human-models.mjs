@@ -1,5 +1,6 @@
 // V195 — Human figures from sculpted meshes: two bodies on one skeleton, cloth draped in Blender, M3 armour after the technical manual.
 // The files come from tools/spee-assets (see its README). This module binds them to the joints that figures.mjs animates.
+import {fitTriggerGlove} from './trigger-contact.mjs';
 import {enhance} from './surface-maps.mjs';
 import {rng} from '../game/site.mjs';
 import {CAMO} from '../game/wardrobe.mjs';
@@ -75,20 +76,23 @@ function hairGeo(L,part,cut,seed,age){const key='hair'+L.sex+cut+seed+'|'+age;le
 
 const IRIS=[0x5a3a20,0x3d6a86,0x4e6b46,0x2f2018,0x7a8a90];
 // Keep trigger flexion on the firing hand. The two shipped blend shapes affect both hands.
-// A cached grip variant changes only left-hand deltas. The armature, skin weights and scale stay intact.
+// Scale the two sides independently. Only the closed grip needs fingertip stabilisation.
 const grips=new WeakMap();
-function supportPose(q,curl){
- if(!curl||q.morph.grip===undefined||q.morph.trig===undefined)return q.geo;
+function supportPose(q,curl,trigger,L){
+ if(!curl&&!trigger||q.morph.grip===undefined||q.morph.trig===undefined)return q.geo;
  const src=q.geo,position=src.attributes.position;
  const cache=grips.get(src)??new Map();grips.set(src,cache);
- if(!cache.has(curl)){
+ const variant=(curl||0)+'/'+(trigger?.id??'');
+ if(!cache.has(variant)){
   const g=src.clone();
   for(const [name,targets] of Object.entries(g.morphAttributes)){
    const rest=src.attributes[name];
    if(!rest)continue;
-   for(const [index,ratio] of [[q.morph.grip,curl],[q.morph.trig,0]]){
+   for(const [index,left,right] of [[q.morph.grip,curl||1,trigger?.curl??1],[q.morph.trig,curl?0:1,trigger?.index??1]]){
     const target=targets[index];if(!target)continue;
-    for(let i=0;i<position.count;i++)if(position.getX(i)>0){
+    for(let i=0;i<position.count;i++){
+     const ratio=position.getX(i)>0?left:right;
+     if(ratio===1)continue;
      for(let c=0;c<target.itemSize;c++){
       const v=g.morphTargetsRelative?0:rest.getComponent(i,c);
       target.setComponent(i,c,v+(target.getComponent(i,c)-v)*ratio);
@@ -96,11 +100,12 @@ function supportPose(q,curl){
     }
    }
   }
-  cache.set(curl,g);
+  if(trigger)fitTriggerGlove(T,L,q,g,trigger);
+  cache.set(variant,g);
  }
- return cache.get(curl);
+ return cache.get(variant);
 }
-export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null,supportCurl=0}={}){
+export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null,supportCurl=0,triggerPose=null}={}){
  const L=lib[sex],R=L.rest,root=new T.Group(),body=new T.Group();root.add(body);const B={},P=n=>new T.Vector3().setFromMatrixPosition(R[n]),mk=(n,parent=body)=>{const g=new T.Bone();g.name=n;parent.add(g);B[n]=g;return g;};
  for(const n of ['pelvis','spine','chest','neck','head','bellL','bellR']){mk(n);B[n].position.copy(P(n));}
  const limb=(a,b)=>({a:mk(a),b:mk(b)}),len=(a,b)=>P(a).distanceTo(P(b)),arms=[],legs=[];
@@ -109,7 +114,7 @@ export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,see
  for(const n of ['upR','foreR','upL','foreL','thighR','shinR','thighL','shinL']){R[n].decompose(B[n].position,B[n].quaternion,B[n].scale);}
  const pv=P('pelvis'),ch=P('chest'),sh=P('upL'),hd=P('head'),hip=P('thighL'),fit={k:L.rig.k,py:P('footL').y+(legs[0].la+legs[0].lb)*.985+pv.y-hip.y,chest:ch.y-pv.y,sh:sh.sub(ch),head:[hd.y-ch.y,hd.z],neck:[P('neck').y-ch.y,P('neck').z],hip:hip.sub(pv),ankle:P('footL').y,arm:arms[0].la+arms[0].lb,splay:Math.atan2(R.footL.elements[8],R.footL.elements[10]),grip:L.rig.grip};
  const opt={...o,skin,hairC:hairHex,iris:IRIS[(seed*7+3)%5],shaved:bald||!hairHex,jk:o.coat??(typeof o.jacket==='number'?o.jacket:[0x54606a,0x6e5b48,0x4e5a43,0x7a4e3b][seed%4])};const beardy=sex==='male'&&!o.joe&&!child?[0,.35,.15,.55,0,.8,.25][seed%7]:0;opt.beard=beardy;
- const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part=name,remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):name==='arms'||name==='gloves'?supportPose(q,supportCurl):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
+ const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part=name,remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):name==='arms'||name==='gloves'?supportPose(q,supportCurl,triggerPose,L):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
  const skel=new Map(),bind=(m,q)=>{const k=q.names.join();let s=skel.get(k);if(!s){s=new T.Skeleton(q.names.map(n=>B[n]),q.names.map(n=>L.inv[n]));skel.set(k,s);}m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.bindMode='attached';body.add(m);m.bind(s,new T.Matrix4());if(m.morphTargetInfluences)m.morphTargetInfluences.fill(0);};
  if(only==='arms'){const long=!o.rolled&&!o.bare;if(o.jacket||o.coat)wear('jacket');else if(long)wear('long');else if(o.rolled){wear('shirt');wear('rolls');}wear('arms');if(o.armor||o.sealed)wear('gloves');const h={root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,arms,legs,bells:[B.bellR,B.bellL],fit,pose({grip=0,trigger=0}){for(const [m,d] of hands){m.morphTargetInfluences[d.grip]=grip;m.morphTargetInfluences[d.trig]=trigger;}}};return h;}
  // V218: the legs alone, for the eyes that look down at them.

@@ -54,6 +54,14 @@ try{
     nTargets:op.enemies.filter(e=>e.range).length,hits:op.player.hits,handling:op.handling?.action,
     reserve:op.arsenal.state.reserve[op.arsenal.active],recoverable:d[0]?.rounds};
   };
+  window.checkCarriers=()=>{
+   const p=q.G.view.root.getObjectByName('player-body'),g=q.camera.getObjectByName('m41a_pulse_rifle');
+   const carried=id=>!!p?.getObjectByName('secured-'+id)?.visible;
+   const box=g?.getObjectByName('magazine');
+   return {primary:carried('m41a_pulse_rifle'),pistol:carried('m4a3_service_pistol'),
+    tracker:carried('m314_motion_tracker'),visible:p?.getObjectByName(op.presentation.id)?.visible,
+    hand:op.presentation.id,placement:box?.userData.placement,number:box?.userData.number};
+  };
   return op.arsenal.service().parts;
  });
  assert.equal(results.pair.side_rail,'rail-light');assert.equal(results.pair.stock,'stock-recoil');
@@ -84,6 +92,29 @@ try{
  assert.equal(results.stowed.held,0);
  await sample(.034,{holster:true});await sample(.85,{pitch:0},true);
  await shot('09-troisieme-personne');
+ const carrier=()=>page.evaluate(()=>window.checkCarriers());
+ results.carry=await carrier();
+ assert.ok(!results.carry.primary&&results.carry.pistol&&results.carry.tracker);
+ await sample(.024,{tracker:true},true);await sample(.61,{},true);
+ results.tool=await carrier();
+ assert.ok(results.tool.primary&&results.tool.pistol&&!results.tool.tracker);
+ assert.equal(results.tool.hand,'m314_motion_tracker');
+ await shot('09b-detecteur');
+ await sample(.08,{},false);await shot('09c-ecran');
+ await sample(.031,{tracker:true});await sample(.65,{});
+ await sample(.03,{fire:true});await sample(.32);
+ await sample(.031,{reload:true});await sample(duration*.347);
+ results.keep=await carrier();
+ assert.equal(results.keep.placement,'pocket');assert.ok(results.keep.number>0);
+ await shot('09d-conserver');
+ await sample(duration*.24);
+ results.draw=await carrier();assert.equal(results.draw.placement,'draw');
+ await shot('09e-prelever');
+ await sample(duration*.46);
+ await page.evaluate(()=>window.__SPEE_QA.G.op.switchWeapon('m4a3_service_pistol'));
+ await sample(.85,{},true);results.drawn=await carrier();
+ assert.equal(results.drawn.hand,'m4a3_service_pistol');assert.ok(results.drawn.primary&&!results.drawn.pistol&&results.drawn.tracker);
+ await shot('09f-arme-de-poing');
  await page.evaluate(()=>{window.__SPEE_QA.G.panel=null;});
  await page.keyboard.press('Escape');
  await page.getByText('Retour à l’établi',{exact:true}).click();
