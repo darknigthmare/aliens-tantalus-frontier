@@ -18,6 +18,12 @@ export function createDutyBook(raw,ports){
  if(raw&&raw.version!==1)throw Error('Unknown duty log');
  if(raw?.patrol&&blocked())throw Error('Concurrent deployments');
  const yard=createShipyard(raw?.yard??null,{trial,reactor,pay,blocked:()=>busy()||blocked()||!!ports.sol?.()});
+ const circuit=id=>{
+  const q=patrolCard(id);
+  if(q?.family!=='ship'||!q.top||q.key==='ud4l')return null;
+  const [,rack,wires]=yard.checkpoint().racks.find(row=>row[0]===id)??[id,[],{ports:{},isolated:[],connected:[]}];
+  return {rack,...wires,reactor:Math.max(0,Math.min(100,reactor?.()??100))};
+ };
  const permits=new Set((raw?.permits??[]).filter(id=>patrolCard(id)&&!patrolCard(id).trial));
  const units=new Map(),paid=new Set((raw?.paid??[]).filter(k=>typeof k==='string'&&k.length<160));
  for(const [id,values] of raw?.units??[]){
@@ -72,15 +78,16 @@ export function createDutyBook(raw,ports){
   const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id),restoreBills:receipts.restore};
   // The simulator can staff all four helmet channels. Campaign duty retains
   // the exact selected crew, including empty places and unavailable Marines.
-  if(trial&&(q.card.shape==='apc'||q.card.base===9||q.card.key==='ud4l'))extra.crew=undefined;
-  live=createPatrol({...options(),...extra,id,trial,colours:paintFor(id),loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects});
+  if(trial&&(q.card.shape==='apc'||q.card.base===9||q.card.key==='ud4l'||
+   q.card.family==='ship'&&q.card.top&&!['skiff','lifeboat'].includes(q.card.shape)))extra.crew=undefined;
+  live=createPatrol({...options(),...extra,id,trial,colours:paintFor(id),loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects,board:circuit(id)});
   if(!trial)receipts.begin(live.s);
   return ok({patrol:live});
  }
  function resume(){
   if(!live&&pending){
    if(pending.world!==options().world)throw Error('Invalid patrol world');
-   live=createPatrol({...options(),kernel,trial,colours:paintFor(pending.id),loaderFit:outfit(pending.id),avp:yard.avp},pending);pending=null;
+   live=createPatrol({...options(),kernel,trial,colours:paintFor(pending.id),loaderFit:outfit(pending.id),avp:yard.avp,board:circuit(pending.id)},pending);pending=null;
   }
   return live;
  }

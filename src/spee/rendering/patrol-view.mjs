@@ -66,7 +66,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    }
    root.add(v.group);bridges.set(unit,{...v,root:v.group,apc:true});
   }else if(!q.remote&&q.shape!=='loader'){
-   const v=createBridge(K,sim,unit,{look,skin:profile.tone??1,sex:profile.body==='f'?'female':'male'});root.add(v.root);bridges.set(unit,v);
+   const v=createBridge(K,sim,unit,{look,lang,skin:profile.tone??1,sex:profile.body==='f'?'female':'male'});root.add(v.root);bridges.set(unit,v);
   }
  }
  const lamps=[0,1].map(k=>{
@@ -102,7 +102,8 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    return false;
   }
   // An occupied seat is in its parent's moving frame, outside the capture of helmet cameras.
-  h.root.visible=!!(bridge?.root.visible&&!cab.slim&&['apc','drop'].includes(sim.spec(u).shape)&&
+  h.root.visible=!!(bridge?.root.visible&&!cab.slim&&(['apc','drop'].includes(sim.spec(u).shape)||
+   sim.ship&&!sim.ship.state.deck&&!sim.ship.read().transit)&&
    s.player.local&&Math.hypot(s.player.local.x-seat.x,s.player.local.z-seat.z)>.53);
   if(!h.root.visible)return true;
   if(h.root.parent!==bridge.root)bridge.root.add(h.root);
@@ -217,7 +218,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    const roll=shakeOn&&!calmOn?v.hit*.018+Math.sin(s.time*47)*v.stress*.009:0;
    const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.37:role==='driver'&&!lens?.wheel ? .092:0);
    camera.position.copy(eye);
-   const yaw=lens?.zoom?lens.yaw:role==='gunner'?v.gun:(lens?.yaw??local.yaw)+offset;
+   const yaw=lens?.zoom?lens.yaw:role==='gunner'?v.gun+(sim.ship?.plan.arc?Math.PI*.5:0):(lens?.yaw??local.yaw)+offset;
    camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(lens?lens.pitch+(lens.zoom?0:pitch):pitch,Math.PI+yaw,roll,'YXZ')));
   }else{
    const [w,h,l]=q.size,back=Math.max(4.4,Math.max(w,l)*1.23,h*1.6);

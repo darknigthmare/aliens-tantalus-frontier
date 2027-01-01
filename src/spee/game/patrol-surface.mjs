@@ -1,5 +1,6 @@
 // A patrol has no finish trigger. On foot it uses the field arsenal, locomotion,
 // projectiles, trauma, sentries and recoverable magazines, in this very same clearing.
+import {patrolPlan} from './patrol-plans.mjs';
 import {createFieldOperation} from './field-sim.mjs';
 import {clearLine} from './site.mjs';
 import {at,distance,planar,clamp,wrap} from './patrol-chart.mjs';
@@ -50,6 +51,7 @@ export function hatchOf(q,v){const d=aperture(q);return at(v,d.x,d.y,d.z,Math.PI
 // The front edge of the command desk stays aft of the sliding side door.
 export const APC_CONSOLE_SHIFT=-1.03;
 export function compartments(q){
+ const plan=patrolPlan(q);if(plan)return plan.cab;
  const [w,h,l]=q.size,drop=q.shape==='drop',apc=q.shape==='apc',ship=q.family==='ship',slim=['bike','loader','remote','probe'].includes(q.shape);
  const deck=apc?.56:drop?2.16:ship?Math.min(h*.45,6):h*.31;
  const x=apc?.64:drop?.76:slim?.14:Math.min(w*.33,3);

@@ -245,7 +245,7 @@ function airMotion(v,q,chart,i,dt,path,ctx){
   v.vx*=-.26;v.vy*=-.2;v.vz*=-.26;
   if(out)ctx.signal('perimeter');
  }else Object.assign(v,atNext);
- consume(v,dt,(ocean?.026:.072)+v.speed*.003+Math.abs(v.vy)*.002+(boost?.38:0)+v.stress*.13);
+ consume(v,dt,((ocean?.026:.072)+v.speed*.003+Math.abs(v.vy)*.002+(boost?.38:0)+v.stress*.13)*(ctx.ship?.consumption??1));
  if(ocean){
   const low=chart.ground(v.x,v.z)+1,wave=waveAt(v.x,v.z,ctx.time);
   if(sub){

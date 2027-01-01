@@ -1,6 +1,7 @@
 import {aperture,compartments,hatchOf,inHull,stepFoot} from './patrol-surface.mjs';
 import {cargoLocalPose,cargoWorldPose} from './dropship-cargo.mjs';
 import {at,planar,distance,clamp,wrap,obstruction,CARRIER} from './patrol-chart.mjs';
+import {hullToDeck,deckToHull} from './patrol-plans.mjs';
 import {nearStop} from './patrol-motion.mjs';
 export const VESTIBULE=-1;
 export const ORDERS=Object.freeze(['follow','hold','sweep','cover','rally','evac']);
@@ -59,7 +60,7 @@ export function checkRoster(s,spec){
  const points=[...s.crew,s.player,...(s.transfer?.path??[]),s.player?.local].filter(Boolean);
  if(!s.player||points.some(p=>!['x','y','z','yaw'].every(k=>Number.isFinite(p[k])&&Math.abs(p[k])<1e5)))throw Error('Invalid patrol position');
 }
-export function crewDeck(s,chart,spec,field,{signal,apcReady}){
+export function crewDeck(s,chart,spec,field,{signal,apcReady,ship}){
  const p=s.player,main=spec('main'),cabs={main:compartments(main),apc:s.apc?compartments(spec('apc')):null};
  const valid=u=>u==='main'||u==='apc'&&!!s.apc&&apcReady();
  const exposed=()=>!s.seat&&!s.transfer&&!chart.isHome(p)&&!!field;
@@ -89,13 +90,19 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady}){
   if(kind!=='leave'&&occupant(s,unit,index))return 'taken';
   if(index>0&&s.order==='rally'&&s.crewHost===unit&&s.crew.length+s.evacuees.filter(r=>seated(r.mount,unit)).length>=q.seats.length-1)return 'capacity';
   if(kind==='seat'&&!nearStop(v)&&v.helm!=='auto')return 'stop';
+  if(ship){const why=ship.beforeTransfer(kind,index);if(why)return why;}
   if(kind!=='seat')v.doorOpen=true;
-  const door=aperture(q),entry={...cab.entry,y:cab.deck+1.12,yaw:0};
+  const door=aperture(q),entry=ship?{...cab.entry}:{...cab.entry,y:cab.deck+1.12,yaw:0};
   const outside={...door,y:1.6,yaw:-Math.PI*.5};
   const step={...entry,x:door.x*.69,y:1.34+cab.deck*.47,yaw:1.57};
   const origin=kind==='board'?{...cargoLocalPose(p,v),y:(p.y-v.y)+1.62}:copyPose(p.local);
   const target=index===-1?entry:copyPose(cab.seats[index]);
   const path=kind==='leave'?[origin,entry,{...step,yaw:-1.57},outside]:kind==='board'?[origin,step,entry,target]:[origin,{...entry,z:(origin.z+target.z)*.5,x:0},target];
+  if(ship&&kind==='seat'){
+   const a=hullToDeck(ship.plan,origin),b=hullToDeck(ship.plan,target);
+   const centre=t=>deckToHull(ship.plan,{x:0,z:t.z,y:cab.deck+1.6,yaw:t.yaw});
+   path.splice(1,1,centre(a),centre(b));
+  }
   const d=path.slice(1).reduce((a,t,i)=>a+distance(t,path[i]),0);
   s.transfer={unit,kind,to:kind==='leave'?null:{unit,index},path,duration:clamp(.65+d*.23,.76,4.2),elapsed:0};
   p.crouch=false;p.pitch=0;p.moving=0;return null;
@@ -117,7 +124,8 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady}){
   if(s.transfer)animate(dt);
   const u=s.transfer?.unit??s.seat?.unit,v=s[u],cab=cabs[u];
   if(v){
-   if(!s.transfer&&s.seat.index<0&&!spec(u).remote){
+   if(!s.transfer&&s.seat.index<0&&ship)ship.walk(dt,i);
+   else if(!s.transfer&&s.seat.index<0&&!spec(u).remote){
     const t=p.local,k=dt*1.52;
     t.yaw=wrap(p.yaw-v.yaw);
     t.x=clamp(t.x+((i.side||0)*Math.cos(t.yaw)+(i.forward||0)*Math.sin(t.yaw))*k,-cab.x,cab.x);

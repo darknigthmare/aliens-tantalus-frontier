@@ -1,5 +1,7 @@
 // Measured cockpit opening and front tube offsets from tools/spee-assets/build_ud4l_interior.py.
 // Green phosphor is reserved for navigation. Amber is routed to machinery and radio.
+import {createPatrolInteriorView} from './patrol-interior.mjs';
+import {deckToHull} from '../game/patrol-plans.mjs';
 import {buildCockpit} from './approach-view.mjs';
 import {dropshipCockpitFrame} from './dropship-flight-view.mjs';
 import {createDropshipDash} from './dropship-dash.mjs';
@@ -10,7 +12,7 @@ const cap=x=>String(x).toUpperCase();
 export function instrumentData(sim,unit='main'){
  const {s,cargo}=sim,q=sim.spec(unit),v=s[unit],goal=sim.destination(),radar=[];
  const desk=unit==='main'?sim.flightDeck?.read():null;
- const reach=(desk?.frequency??1)*Math.max(q.scan,q.top*4)*(1+(s.effects.detection??0)*.05)*v.systems.sensors/100;
+ const reach=(desk?.frequency??1)*(sim.ship?.watch??1)*Math.max(q.scan,q.top*4)*(1+(s.effects.detection??0)*.05)*v.systems.sensors/100;
  for(const p of [...sim.chart.pads,...sim.chart.probes,...s.crew.filter(m=>!m.aboard),...s.drones.filter(d=>s.drill&&d.hp>0)]){
   const r=distance(p,v);if(!reach||r>reach&&p.id!==goal.id)continue;
   const a=Math.atan2(p.x-v.x,p.z-v.z)-v.yaw,l=Math.min(r/reach,1);
@@ -19,6 +21,7 @@ export function instrumentData(sim,unit='main'){
  return {id:v.id,stencil:q.serialLabel,unit,x:v.x,y:v.y,z:v.z,yaw:v.yaw,roll:v.roll,pitch:v.pitch,altitude:sim.chart.depth?-v.altitude:sim.chart.air&&unit==='main'?v.altitude:v.y,
   heading:(360-Math.round(v.yaw*180/PI)%360)%360,vel:v.speed,climb:v.vy,goal:goal.id,range:distance(goal,v),
   bearing:wrap(Math.atan2(goal.x-v.x,goal.z-v.z)-v.yaw),mode:v.helm,gear:v.gear,door:v.door,hold:cargo?.state.phase??'free',clamped:!!cargo?.state.locked,
+  bus:sim.ship?{load:sim.ship.power?.live??0,budget:sim.ship.power?.budget??q.power,parts:v.kits}:null,
   ammo:v.rounds,heat:v.heat,fuel:v.fuel,maxFuel:q.tank,engines:[v.systems.port,v.systems.starboard],hull:v.systems.hull,sensors:v.systems.sensors,
   throttle:clamp(v.burn/.42,0,1),health:v.systems.glass,power:v.on,stress:v.stress,
   order:s.order,personnel:s.crew.filter(m=>m.aboard).length,party:s.crew.length,freight:s.shipments.filter(m=>m.location===unit).length,
@@ -112,7 +115,7 @@ function raster(ctx,k,d){
   const rows=[['P',d.engines[0]/100],['S',d.engines[1]/100],['THR',d.throttle],['FUEL',d.fuel/d.maxFuel]];
   rows.forEach(([name,n],i)=>{const y=65+i*32;text(12,y,name,gold,21);bar(99,y-15,183,n,n<.2?warn:gold);text(295,y,Math.round(n*100),gold,22);});
   text(14,202,'GEAR '+(d.gear>.95?'DN':d.gear<.04?'UP':'MOV')+'  '+(d.door>.1?'OPEN':'SEAL'),d.door>.1?warn:cyan,24);
-  text(14,234,'APC '+cap(d.hold),gold,23);text(14,267,f&&!f.radio?'RX OFF':desk?.delegated?'CMD '+cap(desk.pilot).slice(0,15):'RX '+cap(d.radio).slice(0,17),cyan,23);
+  text(14,234,d.bus?'BUS '+d.bus.load+'/'+d.bus.budget+'MW  KIT '+d.bus.parts:'APC '+cap(d.hold),gold,23);text(14,267,f&&!f.radio?'RX OFF':desk?.delegated?'CMD '+cap(desk.pilot).slice(0,15):'RX '+cap(d.radio).slice(0,17),cyan,23);
  }
  if(k!=='combiner'){
   ctx.fillStyle='rgba(0,0,0,.24)';for(let j=0;j<288;j+=4)ctx.fillRect(0,j,384,1);
@@ -148,7 +151,14 @@ export function createBridge(K,sim,unit='main',appearance={}){
   // An original passage between the measured front module and the stowed troop seats.
   for(let i=0;i<5;i++)B(root,steel,1.08,.12,.43,0,cab.deck+.13+i*.224,5.04+.36*i);
  }
- if(!cab.slim&&!q.remote){
+ const interior=sim.ship&&unit==='main'?createPatrolInteriorView(K,sim,root,appearance.lang):null;
+ if(interior){
+  const p=sim.ship.plan,f=p.seats[0],step=p.compact?.227:.352;
+  for(const [j,key] of ['nav','radar','machinery'].entries()){
+   const pos=deckToHull(p,{x:f.x+(1-j)*step,y:f.y-.282,z:f.z+.538});
+   face(key,step*.94,step*.66,pos.x,pos.y,pos.z,-.21,PI+pos.yaw);
+  }
+ }else if(!cab.slim&&!q.remote){
   const x=cab.x+.51,z0=cab.a-.33,z1=drop?5.3:cab.b+1.33,l=z1-z0,mid=(z0+z1)/2,y=cab.deck;
   B(root,dark,x*2,.09,l,0,y-.05,mid);B(root,steel,x*2,.075,l*.76,0,y+1.93,mid-l*.12);
   for(const a of [-1,1]){
@@ -184,13 +194,21 @@ export function createBridge(K,sim,unit='main',appearance={}){
  const deck=unit==='main'?sim.flightDeck:null;
  const dash=deck?createDropshipDash(K,sim,root,panels,{stick,rear,lever},appearance):null;
  let last=-1,lastAction='',reading;
- return {root,panels,dash,get reading(){return reading;},
+ return {root,panels,dash,interior,get reading(){return reading;},
   update(v,t){
    root.position.set(v.x,v.y,v.z);root.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');
    if(!root.visible)return;
+   if(interior){
+    interior.update();
+    for(const p of panels)p.plane.visible=!sim.ship.state.deck&&!interior.car.visible;
+   }
    if(stick)stick.rotation.z=-v.turn*.21;if(lever)lever.rotation.x=-v.burn*.94;if(rear)rear.rotation.z=Math.sin(v.gun)*.31;
    const alert=v.hp<q.hull*.35||v.fuel<q.tank*.16||v.hit>0;
    lamp.intensity=alert?3.5+Math.sin(t*7)*2:3.24;lamp.color.set(alert?0xff4924:0xd9f4e3);
+   if(interior){
+    const p=sim.ship.plan,origin=deckToHull(p,{x:0,y:p.cab.deck+2.32,z:p.fore-1.33});
+    lamp.position.set(origin.x,origin.y,origin.z);if(sim.ship.state.deck||interior.car.visible)lamp.intensity=0;
+   }
    if(dash)dash.update(deck.read());
    const d=deck?.state,stamp=d?[d.page,d.since,d.display,d.range,d.powerTest>0,deck.active].join('/'):null;
    if(t-last<.084&&stamp===lastAction)return;last=t;lastAction=stamp;reading=instrumentData(sim,unit);

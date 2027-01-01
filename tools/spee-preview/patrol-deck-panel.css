@@ -1,0 +1,42 @@
+#patrol-ui.on-patrol-deck :is(.flight-heading,.flight-marker){display:none}
+.pd-local,.pd-job{position:absolute;background:linear-gradient(125deg,#0d1b19ec,#111c1ade);border-top:2px solid #7db8a1;color:#e4eedf}
+.pd-local[hidden],.pd-job[hidden],.pd-local [hidden]{display:none}
+.pd-local{right:max(15px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:clamp(124px,15vw,179px);padding:8px;display:grid;gap:6px}
+.pd-local b,.pd-local span,.pd-local div{font:600 13px/1.15 var(--disp);letter-spacing:.03em}
+.pd-local div{font-variant-numeric:tabular-nums;color:#afcbbd}.pd-local span{color:#ff9979}
+.pd-local canvas{width:100%;display:block}
+.pd-job{bottom:105px;left:50%;transform:translateX(-50%);width:min(360px,65vw);padding:9px 14px;display:grid;gap:4px;text-align:center}
+.pd-job b{font:640 18px/1.18 var(--disp);color:#ffda8f}.pd-job small{font-size:13px;text-wrap:pretty}
+.pd-job div{height:3px;background-color:#59746788}.pd-job i{display:block;height:100%;background:#a2e8c5}
+.pd-chart nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pd-chart nav button{flex:1;font-size:15px;min-height:44px}
+#ui .pd-chart nav button.sel{background:#e2c180;color:#121d19;text-shadow:none}
+.pd-view{display:grid;grid-template-columns:32% auto;gap:18px;align-items:start}
+.pd-view>div:first-child{position:sticky;top:0;background:#101b1a}
+.pd-view canvas{width:100%;max-height:37vh;object-fit:contain;display:block}
+.pd-view p{margin:5px 0;line-height:1.28;font-size:14px}
+.pd-view section{padding:9px 10px;border-top:1px solid #9db8a477;background:#16221fee}
+.pd-view section:nth-of-type(even){background:#101a18}
+.pd-view section b{color:#b9dfc8;font:680 16px/1.15 var(--disp);letter-spacing:.025em}
+.pd-view section p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;color:#c5d2c8}
+.pd-view section strong{font-weight:550;color:#f0e2bf}
+.pd-view .pd-failed,.pd-view .pd-failed b{color:#ffa376}
+@media(max-width:720px){
+ .pd-view{grid-template-columns:1fr;gap:8px}
+ .pd-view>div:first-child{position:static}
+ .pd-chart nav button{min-width:42%;padding:5px;font-size:14px}
+ .pd-local{right:7px;top:9px;padding:5px;width:106px;gap:3px}
+ .pd-local b,.pd-local span,.pd-local div{font-size:11px}
+ .pd-job{bottom:142px;max-width:65vw;padding:6px}.pd-job b{font-size:15px}.pd-job small{font-size:12px}
+ #patrol-ui.on-patrol-deck .flight-radio{max-width:60vw;left:6px;transform:none;text-align:left;top:104px}
+ #patrol-ui.on-patrol-deck .flight-keys button{min-width:0;font-size:13px;padding:5px}
+}
+@media(max-height:520px){
+ .pd-local{top:6px;padding:4px;width:102px;gap:2px}
+ .pd-local b,.pd-local span,.pd-local div{font-size:11px}
+ .pd-job{bottom:54px;width:min(42vw,295px);padding:5px;gap:1px}
+ .pd-job b{font-size:14px}.pd-job small{font-size:12px}
+ .pd-view>div:first-child{position:static}
+ .pd-view canvas{max-height:64vh}
+}
+@media(min-width:721px){#patrol-ui.on-patrol-deck .flight-radio{top:82px;left:max(16px,env(safe-area-inset-left));max-width:28vw;transform:none;text-align:left}}

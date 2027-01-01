@@ -2136,6 +2136,17 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_INTERIEURS_PATROUILLE.md",
+  "scripts/verify-spee-interiors-v226.mjs",
+  "src/spee/game/patrol-interior-labels.mjs",
+  "src/spee/game/patrol-interior.mjs",
+  "src/spee/game/patrol-plans.mjs",
+  "src/spee/rendering/patrol-furnishings.mjs",
+  "src/spee/rendering/patrol-interior.mjs",
+  "tools/spee-preview/patrol-deck-panel.css",
+  "tools/spee-preview/patrol-deck-panel.mjs",
+  "tools/spee-preview/verify-interiors-browser.mjs",
+  "tools/spee-preview/verify-interiors-view.mjs",
   "docs/spee/V226_NAVIGATION.md",
   "src/spee/game/sky-target.mjs",
   "src/spee/rendering/flight-sound.mjs",

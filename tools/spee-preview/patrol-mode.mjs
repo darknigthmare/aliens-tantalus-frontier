@@ -51,7 +51,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   const r=flight().command(action,arg);
   if(r.ok&&(action==='seat'||action==='use')&&flight().post&&flight().s.transfer?.to?.unit===flight().post.unit&&[1,2].includes(flight().s.transfer.to.index))flight().s.camera='cockpit';
   if(!r.ok)audio.play('refuse');
-  else if(['flightDeck','cargo','cargoStep','order','post','drive','turret','use','seat','board','leave','launch','gear','helm','go','freight','passenger','handling','detach','service'].includes(action))persist();
+  else if(['flightDeck','cargo','cargoStep','order','post','drive','turret','use','cabin','cancel','seat','board','leave','launch','gear','helm','go','freight','passenger','handling','detach','service'].includes(action))persist();
   if(r.ok&&action==='flightDeck'&&arg?.cursor==null)audio.play('panel');
   panel?.update(true);return r;
  }
@@ -107,6 +107,11 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   if(hit('Tab')||H(8)){panel.menu();return;}
   if(panel.flightInput?.(i,{hit,H})||panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
   if(hit('KeyN')&&sim.chart.nested&&aboard&&sim.pilot()&&sim.atHome()){enterOrbit?.();return;}
+  if(sim.ship&&aboard&&!s.transfer&&(hit('KeyI')||H(12))){
+   if(sim.ship.aboard())panel.deckPlan();else send('cabin');
+   return;
+  }
+  if(sim.ship?.aboard()&&hit('KeyT')){send('seat',0);return;}
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!aboard){panel.perform(panel.primary(),i);return;}
   if(hit('KeyB')||H(11)&&!i.smartgunBrace)send('camera');
   if(sim.loader&&aboard){
@@ -121,6 +126,10 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
    return;
   }
   if(hit('KeyY')||H(5)&&aboard)send('speed');
+  if(i.usePressed&&sim.ship?.aboard()&&sim.ship.busy){
+   if(!sim.ship.read().transit)send('cancel');
+   i.use=i.usePressed=false;return;
+  }
   if(i.usePressed){
    const interaction=sim.freight.prompt();
    if(interaction&&(sim.freight.held()||!['recoverWeapon','recoverBolt','recoverMagazine'].includes(sim.field?.player.prompt))){
@@ -175,6 +184,10 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
      else audio.play('ride_gun');
      break;
     case 'crewShot':events.push({...event,type:'allyShot'});break;
+    case 'deckMoving':case 'deckArrive':audio.play('ride_door',v);autosave=4;break;
+    case 'deckFault':case 'deckBackup':audio.play('refuse');autosave=4;break;
+    case 'deckTrim':case 'deckGuard':case 'deckWatch':case 'deckOn':case 'deckOff':
+    case 'deckFixed':case 'deckCare':case 'deckReload':case 'deckCool':audio.play('ok');autosave=4;break;
     case 'aboard':case 'outside':case 'lowering':case 'lifting':audio.play('ride_door',v);break;
     case 'secured':case 'checked':case 'found':case 'returned':audio.play('ok');break;
     case 'delivered':case 'rescued':case 'passengerAboard':case 'freight':audio.play('ok');autosave=4;break;
