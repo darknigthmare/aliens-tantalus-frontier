@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EXPEDITION_ENGLISH_TABLES_V188, EXPEDITION_ENGLISH_ROOT_V188, buildExpeditionEnglishV188, entryProblems, scanLiterals, dataBodies }
   from './build-expedition-english-v188.mjs';
-import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206, EXPEDITION_ENGLISH_SOURCE_ONLY_20261206, expeditionEnglishPathAdmission20261206,
+import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206, EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132, EXPEDITION_ENGLISH_SOURCE_ONLY_20261206, expeditionEnglishPathAdmission20261206,
   verifyExpeditionEnglish20261206 } from './public-expedition-english-20261206.mjs';
 import { EXPEDITION_VOICE_TEXTS_V188 } from '../src/dlc-voice-texts-v188.js';
 import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_VOICE_CACHE_LIMIT_V188, compileExpeditionVoiceV188, followExpeditionFrameV188, installExpeditionVoiceV188 }
@@ -21,6 +21,20 @@ const exists = path => { try { readFileSync(new URL(path, root)); return true; }
 // ------------------------------------------------------------------------------------- RM-5-b-3 the expeditions in English
 /** The expeditions translated so far, in the owner's order (Aliens 1986, AVP, Isolation, then the others). */
 const TRANSLATED = Object.keys(EXPEDITION_ENGLISH_TABLES_V188).filter(id => exists(EXPEDITION_ENGLISH_TABLES_V188[id]));
+
+test('V132 English delivery advances one reviewed file while preserving every published receipt', () => {
+  const path = 'dlc/expedition-english/aliens-1986/game.html';
+  const published = EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.find(row => row.path === path);
+  assert.deepEqual(published, { path, bytes: 1455983,
+    sha256: 'ba6ddffb0a1b7251c7948f0d3966a22e9a00e6b18cbffe81e01b1659d6259354' });
+  assert.ok(Object.isFrozen(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) && Object.isFrozen(published));
+  assert.deepEqual(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.map(row => row.path),
+    EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => row.path));
+  const changed = EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.filter((row, i) => row !== EXPEDITION_ENGLISH_PUBLIC_FILES_20261206[i]);
+  assert.deepEqual(changed, [{ path, bytes: 1465766,
+    sha256: 'd2d98f6d58d8fa8a082174c7c594ad2d8fc2e25c6a342a39707aa7f8985651a5' }]);
+  assert.ok(Object.isFrozen(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132) && Object.isFrozen(changed[0]));
+});
 
 test('RM-5-b-3: the owner\'s order is kept — each translated expedition follows every one before it', () => {
   const order = ['aliens-1986', 'avp-2004', 'alien-isolation', 'covenant', 'alien-earth', 'fleuve-de-la-douleur', 'hors-des-ombres', 'mer-des-chagrins'];
@@ -73,7 +87,7 @@ test('RM-5-b-3: the language follows the saved setting — English copies in Eng
     assert.ok(targets.length >= 1, `${id} opens its English copy in English`);
     for (const target of targets) {
       const path = target.replace(/^\//, '').split('?')[0];
-      assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.some(row => row.path === path), `${id}: ${path} is an admitted English copy`);
+      assert.ok(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.some(row => row.path === path), `${id}: ${path} is an admitted English copy`);
     }
     for (const rule of spec.frames || []) assert.equal(rule.language, rule.language === 'fr' ? 'fr' : 'en', `${id}: no French rule rewrites the reviewed page`);
     if (Object.hasOwn(EXPEDITION_FRAME_TARGETS_V188, id)) assert.ok(!EXPEDITION_FRAME_TARGETS_V188[id].includes('expedition-english'), `${id}: French target unchanged`);
@@ -99,8 +113,8 @@ test('RM-5-b-3: the language follows the saved setting — English copies in Eng
 });
 
 test('RM-5-b-3: distribution — the English copies are admitted by exact path and bytes, the tooling stays in the source tree', async () => {
-  assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length >= TRANSLATED.length);
-  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {
+  assert.ok(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.length >= TRANSLATED.length);
+  for (const row of EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132) {
     assert.equal(isPublicDistributionPathV86(row.path, { built: true }), true, row.path);
     assert.equal(expeditionEnglishPathAdmission20261206(row.path, { built: true }), true);
   }
@@ -110,7 +124,7 @@ test('RM-5-b-3: distribution — the English copies are admitted by exact path a
     assert.equal(isPublicDistributionPathV86(path), true, `${path} admitted in the source tree`);
     assert.equal(isPublicDistributionPathV86(path, { built: true }), false, `${path} not published`);
   }
-  assert.deepEqual(await verifyExpeditionEnglish20261206(new URL('../', import.meta.url).pathname), { ok: true, files: EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length });
+  assert.deepEqual(await verifyExpeditionEnglish20261206(new URL('../', import.meta.url).pathname), { ok: true, files: EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.length });
   assert.match(read('scripts/build.mjs'), /await copyExpeditionEnglishPublicFiles20261206\(root, output\);/);
   assert.match(read('scripts/dev.mjs'), /ENGLISH_PUBLIC_PATHS\.has\(relative\)/);
   assert.match(read('package.json'), /"test:review-decisions-e:v188": "node --test scripts\/verify-review-decisions-e-20261206-v188\.mjs"/);

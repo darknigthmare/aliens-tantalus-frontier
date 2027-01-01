@@ -5,16 +5,17 @@ adaptations of the project's source plates, not canonical motion capture.
 import argparse, base64, json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('--base',default=os.environ.get('ATF_BASE_URL','http://127.0.0.1:4173'));p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--base',default=os.environ.get('ATF_BASE_URL','http://127.0.0.1:4173'));p.add_argument('--output',type=Path,required=True);p.add_argument('--native-profile',choices=['historical-v155','current-v230'],default='historical-v155');a=p.parse_args()
 out=a.output.resolve();root=Path(__file__).resolve().parents[1]
 if out==root or root in out.parents:raise SystemExit('Evidence must be outside the repository')
 out.mkdir(parents=True,exist_ok=True)
 report={'status':'running','checks':[],'captures':[],'pageErrors':[],'requestFailures':[],'httpErrors':[],
  'scope':'Twenty declared sequence render fixtures; isolated native controller with real Prowler/cultist and ordinary 1 HP rule. Not the full unlock/reward UI journey.',
  'limitations':['Original source-plate deformation; no new anatomy, full fall, voiced line or canonical certification.','Native result callback is observed, not a real cloud account or deployment.']}
+active_scope='historical-render-fixtures-v155'
 def check(label,ok,evidence=None):
  assert ok,label
- report['checks'].append({'label':label,'evidence':evidence})
+ report['checks'].append({'label':label,'evidence':evidence,'scope':active_scope})
 def capture(name,frame,scope):
  (out/name).write_bytes(base64.b64decode(frame.pop('png').split(',')[1]));report['captures'].append({'file':name,'scope':scope,'state':frame})
 HOST='''<!doctype html><html lang="fr"><meta charset="utf-8"><title>Trials sequences review</title><style>body{margin:0;background:#071119;color:#deeceb;font:16px monospace}canvas{display:block;max-width:100%;height:auto}button{min-height:44px;padding:12px;margin:10px}#review[hidden]{display:none}</style><canvas id="review" width="720" height="620" hidden></canvas><canvas id="arena" width="1000" height="560"></canvas><button data-xt="pause" id="pause">Pause</button><button data-xt="resume-overlay" id="resume">Reprendre</button><button data-xt="skip-sequence" id="skip">Passer</button><button id="stop">Fermer</button></html>'''
@@ -52,6 +53,9 @@ with sync_playwright() as pw:
     if s['kind'] in ['intro','outro-win','outro-loss'] and face==1:capture(s['id'].replace('::','-')+'.png',mid,'Explicit key-sequence render fixture')
    reduced=page.evaluate('x=>review(x)',{'id':s['id'],'progress':.24,'facing':1,'reduced':True})
    check(s['id']+': reduced motion exactly preserves native pixels',reduced['changed']==0 and reduced['receipt'] is None)
+  report['historicalRenderFixtureChecks']=len(report['checks']);report['nativeProfile']=a.native_profile
+  report['historicalNativeAssertionsExecuted']=a.native_profile=='historical-v155'
+  active_scope='native-'+a.native_profile
   ready=page.evaluate('''async()=>{
    const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.results=[];
    window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:'dd-darwin-era-cultist',opponentId:'prowler',seed:155,difficulty:'hard',rulesV119:{initialHp:1},roundSeconds:30},onResult:x=>results.push(structuredClone(x))});
@@ -67,17 +71,41 @@ with sync_playwright() as pw:
   check('Final result is emitted before the skippable animation completes',page.evaluate('()=>results.length===1') and frozen['outroV155']['phase']=='playing')
   page.wait_for_timeout(250);check('Keyboard pause freezes the terminal timeline and match',page.evaluate('()=>r.getState()')==frozen)
   page.keyboard.press('KeyP')
-  page.wait_for_function("()=>r.getState().outroV155.elapsedMs>=300&&r.getState().rigViewsV154.some(v=>v.sequenceIdV155?.endsWith('::outro-win'))",polling='raf')
-  page.keyboard.press('KeyP')
-  frame=page.evaluate("()=>({state:r.getState(),results:structuredClone(results),png:document.querySelector('#arena').toDataURL('image/png')})")
-  check('Both terminal reactions are drawn and physical combat remains frozen',len(frame['state']['rigViewsV154'])==2 and frame['state']['tick']==frozen['tick'] and frame['state']['fighters']==frozen['fighters'])
-  capture('native-outro-paused-v155.png',frame,'Native CPU outcome, paused by keyboard; no result/HP injection')
-  page.keyboard.press('KeyP');page.locator('#skip').click()
-  ended=page.evaluate('()=>r.getState()');check('Skip settles the terminal pose without restarting or re-paying',ended['outroV155']['phase']=='complete' and ended['outroV155']['skipped'] and page.evaluate('()=>results.length===1&&r.resume()===false'))
-  page.wait_for_timeout(250);check('No frame-rate work after final completion',page.evaluate('()=>r.getState()')==ended)
-  capture('native-outro-complete-v155.png',page.evaluate("()=>({state:r.getState(),png:document.querySelector('#arena').toDataURL('image/png')})"),'Native terminal pose after explicit skip')
-  page.locator('#stop').click();check('Close clears terminal and rig receipts',page.evaluate('()=>r.getState().outroV155===null&&r.getState().rigViewsV154.length===0'))
-  check('No browser exception, failed request or HTTP error',not(report['pageErrors'] or report['requestFailures'] or report['httpErrors']))
+  if a.native_profile=='current-v230':
+   # Current native painted victory and the retained defeated actor have separate owners.
+   plate=page.evaluate("async()=>{const {getXenoTrialsPresentationPlateV230}=await import('/src/xeno-trials-presentation-art-v230.js');return getXenoTrialsPresentationPlateV230('victory','prowler',null);}")
+   frame=page.wait_for_function("""path=>{const s=r.getState(),winner=s.rigViewsV154.find(v=>v.side==='opponent'),loss=s.rigViewsV154.find(v=>v.side==='player');
+    return s.outroV155?.phase==='playing'&&s.outroV155.elapsedMs>=300
+      &&winner?.presentationV230?.mode==='painted-victory'&&winner.presentationV230.kind==='win-final'
+      &&winner.presentationV230.platePath===path&&winner.poseV240?.path===path
+      &&loss?.drawn&&loss.sequenceIdV155==='dd-darwin-era-cultist::outro-loss'
+      ?{state:s,results:structuredClone(results),png:document.querySelector('#arena').toDataURL('image/png')}:null;}""",arg=plate['path'],polling='raf').json_value()
+   page.keyboard.press('KeyP')
+   winner=next(v for v in frame['state']['rigViewsV154']if v['side']=='opponent');loss=next(v for v in frame['state']['rigViewsV154']if v['side']=='player')
+   check('Current native victory uses the exact Prowler plate while the defeated Cultist keeps its loss reaction',
+     frame['state']['result']['winner']=='opponent'and frame['state']['fighters'][0]['hp']==0
+     and winner['presentationV230']['fighterId']=='prowler'and winner['poseV240']['sourceRect']==plate['sourceRect']
+     and loss['rigId']=='rig-v154-dd-darwin-era-cultist'and loss['clip']=='outro-loss',{'winner':winner,'defeated':loss,'plate':plate})
+   check('Both terminal reactions are drawn and physical combat remains frozen',len(frame['state']['rigViewsV154'])==2 and frame['state']['tick']==frozen['tick']and frame['state']['fighters']==frozen['fighters'])
+   capture('native-current-outro-v230.png',frame,'Actual current painted victory and actual legacy loss owner in one native Canvas frame; no transfer of the historical two-rig outro-win proof')
+   page.keyboard.press('KeyP');page.locator('#skip').click()
+   ended=page.evaluate('()=>r.getState()');check('Skip settles the terminal pose without restarting or re-paying',ended['outroV155']['phase']=='complete'and ended['outroV155']['skipped']and page.evaluate('()=>results.length===1&&r.resume()===false'))
+   page.wait_for_timeout(250);check('No frame-rate work after final completion',page.evaluate('()=>r.getState()')==ended)
+   capture('native-current-outro-complete-v230.png',page.evaluate("()=>({state:r.getState(),png:document.querySelector('#arena').toDataURL('image/png')})"),'Current terminal after native explicit skip')
+   page.locator('#stop').click();check('Close clears terminal and rig receipts',page.evaluate('()=>r.getState().outroV155===null&&r.getState().rigViewsV154.length===0'))
+   check('No browser exception, failed request or HTTP error',not(report['pageErrors']or report['requestFailures']or report['httpErrors']))
+  else:
+   page.wait_for_function("()=>r.getState().outroV155.elapsedMs>=300&&r.getState().rigViewsV154.some(v=>v.sequenceIdV155?.endsWith('::outro-win'))",polling='raf')
+   page.keyboard.press('KeyP')
+   frame=page.evaluate("()=>({state:r.getState(),results:structuredClone(results),png:document.querySelector('#arena').toDataURL('image/png')})")
+   check('Both terminal reactions are drawn and physical combat remains frozen',len(frame['state']['rigViewsV154'])==2 and frame['state']['tick']==frozen['tick'] and frame['state']['fighters']==frozen['fighters'])
+   capture('native-outro-paused-v155.png',frame,'Native CPU outcome, paused by keyboard; no result/HP injection')
+   page.keyboard.press('KeyP');page.locator('#skip').click()
+   ended=page.evaluate('()=>r.getState()');check('Skip settles the terminal pose without restarting or re-paying',ended['outroV155']['phase']=='complete' and ended['outroV155']['skipped'] and page.evaluate('()=>results.length===1&&r.resume()===false'))
+   page.wait_for_timeout(250);check('No frame-rate work after final completion',page.evaluate('()=>r.getState()')==ended)
+   capture('native-outro-complete-v155.png',page.evaluate("()=>({state:r.getState(),png:document.querySelector('#arena').toDataURL('image/png')})"),'Native terminal pose after explicit skip')
+   page.locator('#stop').click();check('Close clears terminal and rig receipts',page.evaluate('()=>r.getState().outroV155===null&&r.getState().rigViewsV154.length===0'))
+   check('No browser exception, failed request or HTTP error',not(report['pageErrors'] or report['requestFailures'] or report['httpErrors']))
   report['status']='passed'
  except Exception as e:
   report['status']='failed';report['error']=str(e)

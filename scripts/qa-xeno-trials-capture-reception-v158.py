@@ -103,7 +103,12 @@ with sync_playwright() as pw:
               window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',seed:1,difficulty:'hard',roundSeconds:120},onState:s=>{
                 const v=s.rigViewsV154.find(v=>v.side==='player');
                 if(v?.captureReceptionV158&&!receipts.reception){receipts.reception=frame();if(!frozeFirst){frozeFirst=true;r.pause();}}
-                if(v?.clip==='release'&&!receipts.release)receipts.release=frame();
+                const end=[...(s.events||[])].reverse().find(e=>e.type==='grapple-end-v153'&&e.side==='player');
+                // A prior timeout is a different release: retain the guard escape
+                // of the exact hold whose reception this run already observed.
+                if(v?.clip==='release'&&!receipts.release&&end?.reason==='escaped'
+                  &&end.grappleId===receipts.reception?.state.grappleV153?.id
+                  &&s.fighters[0].stats.grappleEscapesV153===1)receipts.release=frame();
               },onResult:result=>results.push(structuredClone(result))});
               document.querySelector('#stop').onclick=()=>r.stop();return await r.start();
             }''', t['fighterId'])
@@ -136,11 +141,13 @@ with sync_playwright() as pw:
             settled = page.evaluate('()=>frame()')
             check(t['fighterId'] + ': finite reception joins the existing supported hold without a lingering clip', not any(v.get('captureReceptionV158') for v in settled['state']['rigViewsV154']) and any(v.get('restraintPoseV156') for v in settled['state']['rigViewsV154']))
             capture(t['fighterId'] + '-native-settled-hold.png', settled, 'Native contact beyond the finite reception; unchanged V156 hold.')
+            guard_escapes_before = settled['state']['fighters'][0]['stats'].get('grappleEscapesV153', 0)
             page.keyboard.down('KeyS')
             page.wait_for_function('()=>Boolean(receipts.release)&&r.getState().fighters[0].stats.grappleEscapesV153===1', polling='raf')
             page.keyboard.up('KeyS')
             release = page.evaluate('()=>receipts.release')
-            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153'))
+            release_end = next((e for e in reversed(release['state']['events']) if e['type'] == 'grapple-end-v153' and e['side'] == 'player'), None)
+            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153') and release['state']['fighters'][0]['stats']['grappleEscapesV153'] == guard_escapes_before + 1 and bool(release_end) and release_end['reason'] == 'escaped' and release_end['grappleId'] == state['grappleV153']['id'])
             capture(t['fighterId'] + '-native-release.png', release, 'Actual guard escape; no synthetic result or capture event.')
             page.locator('#stop').click()
             stopped = page.evaluate('()=>r.getState()')

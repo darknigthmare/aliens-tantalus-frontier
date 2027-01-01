@@ -183,6 +183,18 @@ process.stdout.write(JSON.stringify({assets:r.assets,assetRevision:r.assetRevisi
         blob = (root / name).read_bytes()
         payload['provenance']['manifestHashes'][name] = sha(blob)
         assets.extend(json.loads(blob)['assets'])
+    if derivative['assetRevision'] >= 132:
+        # V132 keeps the complete 174-image prefix and adds nine existing
+        # originals in its pinned module table, rather than another JSON bible.
+        assert len(assets) == 174
+        name = 'modules/aliens-1986/v132/frame-assets-v132.mjs'
+        blob = (root / name).read_bytes()
+        payload['provenance']['manifestHashes'][name] = sha(blob)
+        code = """import {FRAME_ASSETS_V132} from './modules/aliens-1986/v132/frame-assets-v132.mjs';
+process.stdout.write(JSON.stringify(FRAME_ASSETS_V132));"""
+        frames = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', code], cwd=root, text=True))
+        assert len(frames) == 9
+        assets.extend(frames)
     assert len(assets) == len({a['id'] for a in assets}) == len(derivative['assets'])
     assert [{key: asset[key] for key in ('id', 'path', 'sha256', 'bytes')} for asset in assets] == derivative['assets']
     assert all(identity in {asset['id'] for asset in assets} for identity in IDS)

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 3,
+  "previousRevision": "002-visible-panel-correction.json",
+  "previousRevisionSha256": "41cd5b48f12ce799775af23d4e7a2267d7b0d6fc24c2c87c8bc5335c10fc1d80",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "priorAttempt": {
+    "archive": "/workspace/tantalus-uscm-review/resume-hadley/attempt-02",
+    "render": "after-v3/ops-wall.jpg",
+    "review": "/workspace/tantalus-uscm-review/resume-hadley/independent-review-v3.json",
+    "reviewSha256": "024ee5e9cb4f5762b1df00b1ed18b8f0bc289f8f8aaf132339e0e7551cb0724e",
+    "qualityReport": "quality-v3-reviewed.json",
+    "qualityVerdict": "fail",
+    "qualityExitCode": 1,
+    "rejectedCategories": [
+      "equipements",
+      "silhouette"
+    ],
+    "revisions001And002AndV2V3ImagesUnchanged": true
+  },
+  "changes": [
+    "True cylindrical upper crossbars with matching solid collision envelopes replace the flat-only upper wall construction.",
+    "The west crossbar stops at the round-cover support.",
+    "Panel outer and inner aspect ratios follow the clear source module, with a thicker multilevel border.",
+    "Existing local grille is unchanged; no additional grille is introduced."
+  ],
+  "sourceMeasurement": {
+    "reference": "https://www.avpcentral.com/images/dwayne-hicks/hicks-operations-battle.webp",
+    "sha256": "89decd2da5d1f0b37b3b41f88a4e8bc23b04e7c6bb134ef69f79faf9d38c5ed9",
+    "exactPixelCrops": "/workspace/tantalus-uscm-review/resume-hadley/reference-details/manifest.json",
+    "cropManifestSha256": "8bba2cf3adf3c2284109d7d435a8861ebc9af81c52a119ade609b8052e231ec0",
+    "manualOuterBoundsPx": [
+      812,
+      302,
+      1040,
+      471
+    ],
+    "manualInnerBoundsPx": [
+      835,
+      329,
+      1023,
+      445
+    ],
+    "uncertaintyPx": 3,
+    "localOuterAspect": 1.349112426035503,
+    "localInnerAspect": 1.6206896551724137,
+    "limits": "Local image ratios only; no absolute set dimensions or complete-set camera calibration."
+  },
+  "adaptations": [
+    "Absolute dimensions and repeated panel count fit the preserved SPEE room.",
+    "The complete film plan, compass orientation, materials, lighting, glass breakage and plenum remain unresolved."
+  ],
+  "files": [
+    {
+      "path": "src/spee/game/hadley-ops-architecture.mjs",
+      "sha256": "f63ee55fb35cfaafc39f756d6cdd0436d2362b19d51ee94c01246ae5f3fb42cf",
+      "bytes": 6342
+    },
+    {
+      "path": "src/spee/rendering/hadley-ops-view.mjs",
+      "sha256": "4aca3dabd74cbcf7ea797e9508bf63d648874dfe4c6b70a3005eb2c129dcbeee",
+      "bytes": 4507
+    },
+    {
+      "path": "scripts/verify-spee-hadley-ops-view.mjs",
+      "sha256": "15c21185cc2de32be7e907a2302e22990c52eb398d54da933ab196b9922c84bd",
+      "bytes": 8361
+    },
+    {
+      "path": "docs/development/hadley-film-operations-architecture.md",
+      "sha256": "fd4f335f31d04bd53c54d424b4fa3a9689616a7be7e1a5656ea209ce9bc38e65",
+      "bytes": 7428
+    }
+  ],
+  "verification": {
+    "focusedTests": {
+      "tests": 68,
+      "pass": 68,
+      "fail": 0,
+      "exitCode": 0,
+      "log": "/workspace/tantalus-uscm-review/resume-hadley/focused-tests-v4.log",
+      "sha256": "3ca055fcb405d2c8d57120a80422eea9102f147e165eb8b994f15165405ac215"
+    },
+    "newTests": {
+      "nativeField": 6,
+      "three": 7,
+      "checks": "Actual off-axis rays verify round crossbars, visible geometry stays inside physical envelopes, and real panel triangle vertices are projected through the declared native camera to compare local outer and inner aspect ratios."
+    },
+    "projectedGeometry": {
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/panel-projection-v4.json",
+      "sha256": "137ddb6f9699d84ba40558c4706c052f5a9a23aa88701f71f5f71125cf87580c",
+      "sourceOuterAspect": 1.349112426035503,
+      "sourceInnerAspect": 1.6206896551724137,
+      "projectedOuterAspect": 1.3667194072824824,
+      "projectedInnerAspect": 1.6399553930187452,
+      "limits": "Known runtime camera and geometry measurements; not independently sampled pixel edges or calibrated film optics."
+    },
+    "compatibility": {
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/compatibility-v4.json",
+      "sha256": "4290f51e4c293a880af3b9c100ecc2fa64985c86be3ce27cb27759eae451cfba",
+      "sameThreePosesCamerasAndBuffers": true,
+      "rpgJsonByteIdentical": true,
+      "renderErrors": []
+    },
+    "additionalDetail": {
+      "image": "after-v4-detail/ops-panel-module.jpg",
+      "sha256": "5c681f0eb991e6df29e562cdd9b39b9e834cbc2944221dc2a8e658daf0806e9b",
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/after-v4-detail/report.json",
+      "limits": "Additional native pose; no before image for this pose or film-camera match."
+    }
+  },
+  "fidelityControl": {
+    "folder": "/workspace/tantalus-uscm-review/resume-hadley",
+    "dossier": "control-v4.json",
+    "report": "quality-v4-initial.json",
+    "neutralBrief": "review-brief-v4.json",
+    "binding": "41ce630fe743aa18fb07d61c795450dc5ec93465c5804296db98c83e3149f40b",
+    "protocol": "f093ce64dedde5482898e86182a8b04f7e3ff04522b13b632ddc7441054bcd02",
+    "protocolPreserved": true,
+    "status": "unknown",
+    "exitCode": 3,
+    "review": "pending"
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}

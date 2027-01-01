@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {dirname,resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {validateSpriteEntriesV116} from '../modules/aliens-1986/v116/sprite-loader-v116.mjs';
+import {FRAME_ASSETS_V132} from '../modules/aliens-1986/v132/frame-assets-v132.mjs';
 export const SOURCE_FILES_V116=Object.freeze([
   'modules/aliens-1986/v116/sprite-loader-v116.mjs',
   'modules/aliens-1986/v116/raster-renderer-v116.mjs'
@@ -398,10 +399,15 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   const supplementV126Text=await readFile(resolve(root,SUPPLEMENT_PATH_V126),'utf8');
   const supplementV127Text=await readFile(resolve(root,SUPPLEMENT_PATH_V127),'utf8');
   const supplementV130Text=await readFile(resolve(root,SUPPLEMENT_PATH_V130),'utf8');
-  const {assets:manifestAssets,entries}=compileAliens1986RasterSupplementV130(manifestText,supplementText,supplementV118Text,supplementV119Text,supplementV120Text,supplementV121Text,supplementV122Text,supplementV123Text,supplementV124Text,supplementV126Text,supplementV127Text,supplementV130Text);
+  const prior=compileAliens1986RasterSupplementV130(manifestText,supplementText,supplementV118Text,supplementV119Text,supplementV120Text,supplementV121Text,supplementV122Text,supplementV123Text,supplementV124Text,supplementV126Text,supplementV127Text,supplementV130Text);
+  // Retain the exact V130 prefix and each existing installer's original catalogue.
+  const entries=prior.entries,frameEntries=validateSpriteEntriesV116(FRAME_ASSETS_V132);
+  const manifestAssets=[...prior.assets,...FRAME_ASSETS_V132];
+  if(entries.length!==174||frameEntries.length!==9||new Set(manifestAssets.map(a=>a.id)).size!==183)
+    throw new Error('Invalid V132 frame inventory');
   const assets=[],sourceHashes={},seenPaths=new Set();
   const canonicalRoot=await realpath(resolve(root)),assetScope=resolve(canonicalRoot,'assets')+sep;
-  for(const entry of entries) {
+  for(const entry of [...entries,...frameEntries]) {
     const original=manifestAssets.find(a=>a.id===entry.id);
     if(!/^[0-9a-f]{64}$/.test(original.sha256||''))throw new Error('Missing sprite hash: '+entry.id);
     if(seenPaths.has(entry.path))throw new Error('Duplicate raster path in manifest: '+entry.path);
@@ -553,6 +559,25 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   renderer.source+="\nimport {installRasterDoorStatesV130} from '../v130/raster-door-states-v130.mjs';\n";
   renderer.source+='installRasterDoorStatesV130(Renderer,'+JSON.stringify(entries)+');\n';
   renderer.deps['../v130/raster-door-states-v130.mjs']='v130/raster-door-states-v130.mjs';
+  {
+    const path='modules/aliens-1986/v132/raster-frames-v132.mjs';
+    const source=await readFile(resolve(root,path),'utf8'),sha256=hash(source),key='v132/raster-frames-v132.mjs';
+    sourceHashes[path]=sha256;
+    sourceHashes['modules/aliens-1986/v132/frame-assets-v132.mjs']=hash(await readFile(resolve(root,'modules/aliens-1986/v132/frame-assets-v132.mjs')));
+    registry[key]={source,sha256,deps:{
+      '../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs',
+      '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
+      '../v114/src/contact-v114.mjs':'src/contact-v114.mjs',
+      '../v129/raster-door-frames-v129.mjs':'v129/raster-door-frames-v129.mjs'
+    }};
+    renderer.source=replaceOnce(renderer.source,
+      '    const act=this.session?.action,active=act?.id===d.id',
+      '    this.rasterInternalFrameV132(d,world);\n    const act=this.session?.action,active=act?.id===d.id');
+    const frameArt=frameEntries.map((entry,i)=>({...entry,...(FRAME_ASSETS_V132[i].opening?{opening:FRAME_ASSETS_V132[i].opening}:{})}));
+    renderer.source+="\nimport {installFramesV132} from '../v132/raster-frames-v132.mjs';\n";
+    renderer.source+='installFramesV132(Renderer,'+JSON.stringify(frameArt)+');\n';
+    renderer.deps['../'+key]=key;
+  }
   renderer.sha256=hash(renderer.source);
   const app=registry['preview/app.mjs'];
   if(!app)throw new Error('V114 application was not found.');
@@ -579,8 +604,8 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   fidelity.source=replaceOnce(fidelity.source,'Œufs et ovipositeur procéduraux','Œufs et ovipositeur de décor');
   fidelity.sha256=hash(fidelity.source);
   let html=base.slice(0,start)+JSON.stringify(registry).replace(/<\//g,'<\\/')+base.slice(end);
-  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="130"><meta name="aliens-raster-asset-version" content="130"><title>');
-  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),supplementManifestSha256V126:hash(supplementV126Text),supplementManifestSha256V127:hash(supplementV127Text),supplementManifestSha256V130:hash(supplementV130Text),presentationExtensionRevision:130,assetRevision:130,baseSha256:V114_HTML_SHA256};
+  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="132"><meta name="aliens-raster-asset-version" content="132"><title>');
+  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),supplementManifestSha256V126:hash(supplementV126Text),supplementManifestSha256V127:hash(supplementV127Text),supplementManifestSha256V130:hash(supplementV130Text),presentationExtensionRevision:132,assetRevision:132,baseSha256:V114_HTML_SHA256};
 }
 export async function writeAliens1986RasterV116({root=process.cwd(),destination=resolve(root,'dist/dlc/aliens-1986/game.html')}={}) {
   if([V114_HTML_PATH,'dlc/aliens-1986/game.html'].some(path=>resolve(destination)===resolve(root,path)))throw new Error('Cannot overwrite a preserved V114 source HTML.');

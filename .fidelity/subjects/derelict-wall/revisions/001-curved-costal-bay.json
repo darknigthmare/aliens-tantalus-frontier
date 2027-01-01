@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "globalOneToOneCertified": false,
+  "fidelityToolCommit": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+  "subject": "derelict-wall",
+  "revision": 1,
+  "variant": "shared visible wall motif; Films and RPG levels remain separate",
+  "reference": {
+    "sha256": "14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b",
+    "scope": "one visible wall bay behind the fossil pilot",
+    "detailIsSamePhotogram": true
+  },
+  "baseline": {
+    "modelSha256": "d7f98085ffef50f3fd647d1aef27c2db761fcfeeebdfae41d3e3a2eb825789df",
+    "triangles": 13412,
+    "bounds": {
+      "min": [
+        -1.2433481216430664,
+        -0.016827862125147277,
+        -0.024628901836298976
+      ],
+      "max": [
+        1.2433481216430664,
+        5.314777614826877,
+        0.29767564841549055
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "5f53809fcf93536e562758e8266cea9347bbba3dfee443f1aa419d9ca4ab463f",
+      "bytes": 52077
+    },
+    {
+      "path": "src/spee/rendering/site-view.mjs",
+      "sha256": "e10542e107e7a9360ab45075fef33fa15a8c21021e650de8ef9e690126ae0651",
+      "bytes": 74762
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_wall.glb",
+      "sha256": "b5710fc63371e0da45c946d3b1db46e9e5d3227f874cb9060821ed94572e16af",
+      "bytes": 1038540
+    }
+  ],
+  "model": {
+    "bytes": 1038540,
+    "sha256": "b5710fc63371e0da45c946d3b1db46e9e5d3227f874cb9060821ed94572e16af",
+    "vertices": 21517,
+    "triangles": 29398,
+    "bounds": {
+      "min": [
+        -1.2307261228561401,
+        -3.4975717958465625e-08,
+        0.0011122158360255072
+      ],
+      "max": [
+        1.230390191078186,
+        5.300000902687392,
+        0.26031643354199263
+      ]
+    },
+    "baselineBytes": 683440,
+    "baselineTriangles": 13412
+  },
+  "changes": [
+    "Seven columns of small V ribs replaced by two fluted shafts, double collars and long curved costal ribs.",
+    "Variable secondary ridges join a continuous irregular central relief.",
+    "New geometry remains inside the six planes of the original SPEE module.",
+    "Macro wall-tile maps removed only from sculpted fossil/carbon materials, retaining backing-wall maps."
+  ],
+  "review": {
+    "binding": "fc666fdbcc521fcf5553eee6dab0d0af5aaa265a3484d8396c8ed4c53805feeb",
+    "scope": "Une travée de paroi visible de la référence A : champs de longues côtes courbes et montants annelés. Comparaison des surfaces visibles et des raccords dans trois vues du même module ; caméras estimées, dimensions du jeu conservées sans métrique du plateau. L'extrait est dérivé du même photogramme, pas une seconde vue indépendante.",
+    "artifact": "candidate-v6-gel/renders/bay-front.png",
+    "references": [
+      "references/film-a.webp",
+      "references/film-derelict-wall-detail.png"
+    ],
+    "reviewer": "Codex — relecture visuelle indépendante des images",
+    "checks": {
+      "equipements": {
+        "status": "pass",
+        "note": "Montants cannelés à colliers doubles, grandes côtes courbes, nervures de longueurs variables et cœur à raccords partagés sont présents dans les trois vues. Les plaques centrales étagées du candidat précédent ont disparu. Ce constat porte sur ces familles visibles, sans valider le nombre total de travées."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Géométrie grise et FIELD sombre sans lumière commune au photogramme. Couleur, rugosité, grain et réflexion ne sont pas établis. Les surfaces cachées restent inconnues."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Montants latéraux et côtes transversales observables ; caméras estimées, sans calibration. Orientation absolue dans la salle et courbure réelle de la paroi non établies."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune métrique du décor ni caméra commune. Échelle globale, largeur de travée et espacement réel ne sont pas établis. Aucun contrôle du plan complet de la salle."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Le cœur est désormais continu et irrégulier, avec branches fusionnées ; les faisceaux ne sont plus trois rails identiques. Les longues plages lisses et gonflées dominent cependant les côtes et leur raccord central. Le photogramme montre des sillons secondaires plus serrés et des lobes imbriqués dans ces mêmes zones visibles. Les accents isolés du candidat ne restituent pas encore cette densité de relief."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Trois vues Blender du même module examinées avec le photogramme et son extrait. Le FIELD compte pour une seule vue contrôlée ; correspondance du GLB chargé à confirmer séparément. Ni caméra film calibrée, ni faces cachées, ni certification globale 1:1."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "fc666fdbcc521fcf5553eee6dab0d0af5aaa265a3484d8396c8ed4c53805feeb"
+  },
+  "technicalValidation": [
+    "candidate decoded geometry and 133 sampled front rays",
+    "actual runtime buffers and instance matrices compared with decoded packed GLB",
+    "integrated Three scene checks preserve central linked passages in both variants",
+    "physical room/site geometry and the hull/arch GLBs retained"
+  ],
+  "unknown": [
+    "complete room bay count and layout from the film",
+    "absolute dimensions and calibrated camera",
+    "film materials, hidden surfaces and comparable lighting"
+  ]
+}

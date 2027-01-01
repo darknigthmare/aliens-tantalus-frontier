@@ -207,10 +207,10 @@ export class TitleScreenController {
   menuButtons() {
     if (dlcGroupedV188(this)) {
       if (this.state === 'dlc') return dlcButtonsV188(this);
-      return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.optionsButton]
+      return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.optionsButton, this.menu?.querySelector?.('[data-game-launcher-return]')]
         .filter((button) => button && !button.hidden && !button.disabled);
     }
-    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.expeditionsLink, this.optionsButton]
+    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.expeditionsLink, this.optionsButton, this.menu?.querySelector?.('[data-game-launcher-return]')]
       .filter((button) => button && !button.hidden && !button.disabled);
   }
 

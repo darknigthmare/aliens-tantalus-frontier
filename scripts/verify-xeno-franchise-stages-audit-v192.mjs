@@ -1,4 +1,5 @@
-import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
+import {publishedCiWorkflowPass5} from './ci-workflow-current-inputs-20270102.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const readBaseline = path => execFileSync('git', ['show', baseline + ':' + path], { cwd: root, maxBuffer: 32 * 1024 * 1024 });
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const changed = path => candidate => candidate === path ? Buffer.concat([read(candidate), Buffer.from('\nUNREVIEWED-V192')]) : read(candidate);

@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "subject": "hadley-rpg",
+  "revision": 2,
+  "previousRevision": "001-reference-baseline.json",
+  "previousRevisionSha256": "dcbf3019a50e77f6cd52287b5857c8b1ff00225b3698336df3ce1941244efdd6",
+  "baseCommit": "cb1b4e61e77e9a6ae59cd99181b961091b9075f5",
+  "status": "IMPLEMENTED_WITH_DECLARED_RENDER_AND_NATIVE_TESTS",
+  "missions": [
+    "homage-hadley-rpg",
+    "homage-hadley-sentries-rpg"
+  ],
+  "changes": [
+    "Official two-page RPG footprints and visible partitions use the printed 5 x 5 m reference square; masked regions remain unknown.",
+    "Rotated ATC strips bound the horizontal stair approximation to 0.45 m; outdoor courts and the upper grey exclusion remain open.",
+    "Separate L1, L2 and S1 simulation charts use the native shaft system and retain an authoritative route back to extraction.",
+    "The normal operation welds the real NORTH LOCK, scans both physical specimen tanks and operates the real maintenance breaker.",
+    "The defence operates actual supplied UA-571-C sentries and the same maintenance breaker."
+  ],
+  "adaptations": [
+    "3.4 m height, wall thickness, furniture and door states are project choices, not PDF dimensions.",
+    "Repeated ladder markers suggest L1/L2 pairs; their destinations, the basement connector and the ATC porch remain SPEE adaptations."
+  ],
+  "nativeCoverage": [
+    "Every named zone is reached by the real FIELD body and can return.",
+    "Normal mission: weld contact and fuel, both specimen scans, JSON resume, real breaker contact and extraction.",
+    "Defence: real supplied sentry, timed hold, real breaker contact and extraction."
+  ],
+  "subjectShaftOpenings": 24,
+  "files": [
+    {
+      "path": "src/spee/game/hadley-rpg-plan.mjs",
+      "sha256": "e4db7f1671aa492ba2dea1a0513f08d0821ae505207c9307f988b79e585247d3",
+      "bytes": 36623
+    },
+    {
+      "path": "src/spee/game/authored-plan.mjs",
+      "sha256": "c3e47b7cd03e53d0b3d62f7e1ab2a28f0898bb6cca3a95b0ca7345a4e36e3b5b",
+      "bytes": 7671
+    },
+    {
+      "path": "src/spee/game/hadley-rpg-site.mjs",
+      "sha256": "31a67e1109ebc67dabf41568624f2df373f914d6a128d1ca07d62b2f9b2b8aa2",
+      "bytes": 9470
+    },
+    {
+      "path": "src/spee/game/devices.mjs",
+      "sha256": "51f1447509a0118e8098636ed320978ac57fdc9a96cc09cb35a0700787ff77f9",
+      "bytes": 7919
+    },
+    {
+      "path": "scripts/verify-spee-hadley-rpg.mjs",
+      "sha256": "fae54586e52309803841909ffd06ed1a97176d980a2396735ce73c0dfe32dae7",
+      "bytes": 11043
+    }
+  ],
+  "captures": [
+    {
+      "browserCaptureName": "hadley-rpg-approach.jpg",
+      "path": "docs/spee/reviews-variants/hadley-approach.jpg",
+      "sha256": "dbf5964d3202eaa1fd5e489b51cc889336ef74ff02c97568417672117cd411e6",
+      "bytes": 89975
+    },
+    {
+      "browserCaptureName": "hadley-rpg-console-l2.jpg",
+      "path": "docs/spee/reviews-variants/hadley-command.jpg",
+      "sha256": "15a16d61765eeed8a247301578ddec73e49bac1e29238cc6d19f973c17de7984",
+      "bytes": 113707
+    }
+  ],
+  "verification": {
+    "node": {
+      "command": "npm run test:spee",
+      "tests": 682,
+      "pass": 682,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 94757.801208,
+      "sourceLog": "/tmp/atf-rpg-all-spee-final.log",
+      "sourceLogSha256": "1652f7e2b715213441f646a19e05c397809da1d5745860bfc6fb4aa41d4304b6",
+      "sourceLogBytes": 63922,
+      "scope": "Full SPEE Node suite, not repository-wide test:all and not an FPS benchmark."
+    },
+    "browser": {
+      "report": {
+        "path": "docs/spee/reviews-variants/browser.json",
+        "sha256": "97c0695810a3c8b14f488667682df6d49e47c1aef7beb4ce99bd8552194a23b8",
+        "bytes": 158161
+      },
+      "ok": true,
+      "nativeMenuTransitions": 18,
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "careerAndStorageUnchanged": true,
+      "captures": 7,
+      "shaftOpenings": 26,
+      "errors": [],
+      "failures": [],
+      "htmlSha256": "1d81ccdc5cc4bc89f8842f000a60e8a3d9d29245331e49c3cf6c90fce21e9f78",
+      "entryScripts": [
+        {
+          "url": "http://127.0.0.1:5183/assets/game-6iYlAqji.js",
+          "sha256": "251f0cb8bb17930f4f701094a16a20774f893b97e4d6b52a4008c4450945e349"
+        }
+      ],
+      "tool": {
+        "path": "tools/spee-preview/verify-scenario-variants-browser.mjs",
+        "sha256": "024b27e4f4cd8225f417a631fb3f75f76d5d35b25bf7b924a27cb2ae9755e14b",
+        "bytes": 12406
+      }
+    },
+    "fixtures": {
+      "simulationFrozen": true,
+      "quality": 0,
+      "pixelRatio": 0.75,
+      "shadows": false,
+      "chapterOne": "Real campaign completeChapterStage API applied before the menu checks; no career.s field is created or modified.",
+      "fieldStart": "Actual startField({mission,seed:2179,squad:[]}); no native traversal is claimed by the browser camera fixtures.",
+      "camera": "Explicit review player/camera poses recorded per capture; relay camera is 1.5 m in front of the real breaker.",
+      "enemies": "Enemy hp set to 0 for render review.",
+      "sentinels": "Separate localStorage sentinel and valid saved profile; whole storage and career.save() compared byte-for-byte across all menu selections.",
+      "gpu": "Chromium WebGL through SwiftShader; real renderer calls and pixels, no hardware-performance claim."
+    },
+    "limits": [
+      "No global 1:1 dimensional or visual approval.",
+      "No calibrated film-camera or pixel-match comparison.",
+      "No frame-rate or FPS benchmark.",
+      "Browser fixtures complement the native FIELD route and checkpoint tests."
+    ]
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}

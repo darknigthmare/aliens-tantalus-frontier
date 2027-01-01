@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "subject": "derelict-hull",
+  "revision": 2,
+  "previousRevision": "001-reference-baseline.json",
+  "status": "IMPLEMENTED_WITH_LIMITED_VISUAL_COMPARISON",
+  "baseCommit": "b27784eda55db0afd0be802d762e1e7ab4bfec3a",
+  "referenceIds": [
+    "film-1979-wide",
+    "film-1979-close"
+  ],
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+      "bytes": 9576
+    },
+    {
+      "path": "tools/spee-assets/derelict_hull_form.py",
+      "sha256": "59d4ce42727c5758f820995938b63a8e0c1ecd99fe72d791a5b060bf6c296b63",
+      "bytes": 4616
+    },
+    {
+      "path": "src/spee/game/derelict-hull-envelope.mjs",
+      "sha256": "cd9c089cc8965fab8881d32db1f6d8efdfa1b095f30d8fe3fcf4e3bfd1275f95",
+      "bytes": 13983
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_hull.glb",
+      "sha256": "3718182a93d6d7526d9e19bbc47e362f07e1171902c5fdc7ae74f52f555066b1",
+      "bytes": 557240
+    },
+    {
+      "path": "scripts/verify-spee-derelict-hull-envelope.mjs",
+      "sha256": "1c87fb2b8723e8ecc32bc42a16619daeee14f834257e2d602fc91439073ce614",
+      "bytes": 6605
+    }
+  ],
+  "changes": [
+    "Two necks rise along transported cross sections rather than a regular planar tubular U.",
+    "Unequal continuous cranial lofts replace the two rounded rectangular blocks.",
+    "The high head has a long overhang and pendant underside. The lower head has a shorter lateral overhang and a rounded downward terminal, with no inferred mouth or mechanism.",
+    "Continuous transverse ribs follow the changing neck and cranial sections.",
+    "The exterior remains continuous; only physical proxies reserve the historical mission cells."
+  ],
+  "gameDimensions": {
+    "units": "metres in the existing SPEE coordinate frame, not measured film dimensions",
+    "bounds": {
+      "min": [
+        -47.53514,
+        -0.51976,
+        -41.93562
+      ],
+      "max": [
+        47.26141,
+        30.58532,
+        53.07626
+      ]
+    },
+    "size": [
+      94.79655,
+      31.10508,
+      95.01188
+    ],
+    "defaultPose": {
+      "x": 0,
+      "y": 0,
+      "z": 15,
+      "yaw": 0
+    },
+    "entrance": {
+      "point": [
+        -30,
+        0,
+        -40
+      ],
+      "width": 10,
+      "height": 5.3,
+      "provenance": "ORIGINAL_CONNECTOR"
+    },
+    "headAxes": {
+      "upper": {
+        "origin": [
+          34.1,
+          -28
+        ],
+        "direction": [
+          -0.85,
+          -0.53
+        ]
+      },
+      "lower": {
+        "origin": [
+          -32.8,
+          -28
+        ],
+        "direction": [
+          0.98,
+          -0.2
+        ]
+      }
+    }
+  },
+  "collisions": {
+    "boxCount": 89,
+    "method": "Conservative AABB groups of the same sampled loft sections, with 0.24 m decorative-rib margin; all eleven ORIGINAL_CONNECTOR reserves are subtracted before export.",
+    "clearanceVolumes": [
+      {
+        "id": "pad",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -60.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          -49.6
+        ]
+      },
+      {
+        "id": "ridge",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -50.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          -39.6
+        ]
+      },
+      {
+        "id": "entry",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -40.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          -29.6
+        ]
+      },
+      {
+        "id": "passage",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -30.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          -19.6
+        ]
+      },
+      {
+        "id": "vestibule",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -20.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          -9.6
+        ]
+      },
+      {
+        "id": "pilot",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -10.4
+        ],
+        "max": [
+          -24.6,
+          8.9,
+          0.4
+        ]
+      },
+      {
+        "id": "throat",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          -0.4
+        ],
+        "max": [
+          -24.6,
+          5.7,
+          10.4
+        ]
+      },
+      {
+        "id": "eggs",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -35.4,
+          -0.6,
+          9.6
+        ],
+        "max": [
+          -24.6,
+          7.4,
+          20.4
+        ]
+      },
+      {
+        "id": "hold",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -25.4,
+          -0.6,
+          9.6
+        ],
+        "max": [
+          -14.6,
+          7.4,
+          20.4
+        ]
+      },
+      {
+        "id": "bypass",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -25.4,
+          -0.6,
+          -0.4
+        ],
+        "max": [
+          -14.6,
+          5.7,
+          10.4
+        ]
+      },
+      {
+        "id": "gallery",
+        "provenance": "ORIGINAL_CONNECTOR",
+        "min": [
+          -25.4,
+          -0.6,
+          -10.4
+        ],
+        "max": [
+          -14.6,
+          5.7,
+          0.4
+        ]
+      }
+    ],
+    "interiorPolicy": "EXTERIOR_SHELL_HIDDEN_IN_CLOSED_ROOMS",
+    "limitation": "Reserved historical interior volumes can overlap the decorative exterior mesh. The renderer hides that shell in closed rooms. The supported interior is not a reconstruction of a canonical ship plan."
+  },
+  "comparison": {
+    "cameras": [
+      {
+        "id": "studio",
+        "beforeSha256": "8f8185e02636f8bd81760b196d68232679aec78ef8e61a130931f169c9f9aab6",
+        "afterSha256": "cf386b41dbb6a1e9a32a2740ca855a0be9e6c785599c66a7449b69f15c130b1d"
+      },
+      {
+        "id": "low-oblique",
+        "beforeSha256": "dd14aca9d6a6b2b03c8b4df6c013530086321a84aac1993c02de329b4b62a661",
+        "afterSha256": "244d1f33109710c27e950c72139e5b4d41907e87e973307bef02266fadb1c9d6"
+      },
+      {
+        "id": "horns",
+        "beforeSha256": "23a7aaacec2dea61d207480c080f8334d53aff3a65c5b176eda1ce83bfd8742b",
+        "afterSha256": "5261f5ddc3ca2fa9cf8e8ea32cb78be0caa6233e831871a47e4ab141c37c9700"
+      }
+    ],
+    "settingsRevision": 1,
+    "filmCameraMatch": false,
+    "findings": [
+      "The attached block caps are gone and the neck rise/overhang is visible in the fixed low-oblique view.",
+      "The body has no rectangular surface cuts for the historical grid.",
+      "The low terminal and hidden backs remain interpretations; the film frames do not establish their complete shape."
+    ],
+    "limits": [
+      "Uncalibrated film cameras prevent metric or pixel-match claims.",
+      "No official dimensions or complete exterior elevations were available.",
+      "Fog, rocks, cropping and perspective conceal much of the ship.",
+      "No absolute fidelity percentage or 1:1 certification is established."
+    ],
+    "referenceImagesRedistributed": false
+  },
+  "verification": {
+    "geometry": "7/7 targeted tests pass: decoded GLB vertices and triangle centroids fit a proxy or explicit interior reserve; the entrance is clear of actual triangles and proxies; metadata and yaw match; other three GLB hashes remain exact.",
+    "command": "node --test scripts/verify-spee-derelict-hull-envelope.mjs",
+    "legacySetPieceCheck": "Existing set-piece GLB test passes.",
+    "untouchedFunctions": "arch, wall and pilot function sources match baseline exactly.",
+    "navigation": "Separate native traversal validation belongs to verify-spee-existing-level-traversal.mjs; geometric checks alone are not a completed mission or a visual match."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 1,
+  "status": "CAPTURED_BASELINE_NOT_VISUALLY_APPROVED",
+  "baseCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+  "scope": [
+    "Hadley sentry command portable case",
+    "one hinged configuration display",
+    "lower keyboard",
+    "visible left cable and hinges"
+  ],
+  "baselineModel": {
+    "path": "tools/spee-assets/models/ops_console.glb",
+    "bytes": 63328,
+    "sha256": "18755c4686e42325e49cfdc2f9c9511ec23024e694dfb79f5eea7056b62994cf",
+    "usage": "Old sentry renderer instanced the generic twin CRT console. Generic console remains unchanged for its other uses."
+  },
+  "baselineRenderer": {
+    "path": "src/spee/rendering/sentry-command-view.mjs",
+    "sha256": "3328c7f196a6ac216c8044a36908c3e3104d72a959fb4361135b1dc8e119c038"
+  },
+  "protected": [
+    "hh_sentry_command ID",
+    "existing prop pose and 1.28m interaction point",
+    "existing commandSentry and sentryCommandContext APIs",
+    "four-unit native E/T menu",
+    "busy hands refusal with readable state",
+    "generic ops_console and calibrated medlab_tank GLBs"
+  ],
+  "references": [
+    {
+      "id": "film-terminal-construction",
+      "url": "https://www.avpcentral.com/images/sentry-gun/sentry-gun-laptop.webp",
+      "contextUrl": "https://www.avpcentral.com/ua-571-c-automated-sentry-gun",
+      "kind": "Aliens film frame reproduced by a secondary host",
+      "role": "visible portable terminal construction; oblique perspective, badge B",
+      "inspected": true,
+      "redistributed": false,
+      "sha256": "99b5047a28e16163d9618dff7fe5542757f480f3868f25b1012a3fcfc8d8b950"
+    },
+    {
+      "id": "film-configuration-raster",
+      "url": "https://www.avpcentral.com/images/sentry-gun/sentry-gun-display.webp",
+      "contextUrl": "https://www.avpcentral.com/ua-571-c-automated-sentry-gun",
+      "kind": "Aliens configuration display frame reproduced by a secondary host",
+      "role": "frontal grid and literal labels, badge A; not the same operating state as the construction frame",
+      "inspected": true,
+      "redistributed": false,
+      "sha256": "55622c39216ba204fcf149006539166151a694c108d6e54f9e0539b6b791b444"
+    }
+  ],
+  "observed": [
+    "A single hinged upper display above a lower keyboard replaces the generic pair of CRTs.",
+    "Dark layered display surround, side cable and visible hinges belong to the portable case.",
+    "The frontal raster is approximately 2:1, with four upper columns and three lower profile columns.",
+    "Visible configuration labels include SYSTEM MODE, WEAPON STATUS, IFF STATUS, TEST ROUTINE and the three lower profile groups.",
+    "The reference configuration display has no four-unit ammunition counter field."
+  ],
+  "unknown": [
+    "absolute case dimensions and scale",
+    "orthographic casing and lid depth",
+    "camera pose, lens and calibrated exposure",
+    "complete keyboard layout and key legends",
+    "exact raster font and original pixels",
+    "hidden back and underside",
+    "IFF and TEST functional meanings beyond the visible labels",
+    "source-specific relationship of badges A and B to the current game unit IDs"
+  ],
+  "adaptations": [
+    "Absolute metre dimensions retain the SPEE interaction anchor, without claiming physical prop measurements.",
+    "A separate floor support fits the existing gameplay placement; it is not a filmed component.",
+    "The first contextual deployed unit drives real SAFE/ARMED state. Badge A is the first-unit convention; there is no selected-channel API.",
+    "Unsupported IFF, TEST and profile options are visible but unselected and uncommandable.",
+    "All four real ammunition counts and unit controls stay in the existing native panel."
+  ],
+  "comparisonConditions": {
+    "render": "actual compiled SPEE WebGL, Three 0.180.0, Chromium SwiftShader",
+    "viewport": [
+      960,
+      640
+    ],
+    "canvasPixels": [
+      720,
+      480
+    ],
+    "quality": 0,
+    "pixelRatio": 0.75,
+    "shadows": false,
+    "fov": 68,
+    "filmCameraMatch": false,
+    "fixtures": "Seed 2179, homage-hadley-sentries, no hostile actors, empty squad, four real kit deployments, player/cameras assigned. This is not a native walking route."
+  },
+  "baselineCaptureStorage": "Review workspace outside source delivery; comparison isolates old/new sentry renderer in the same captured scene."
+}

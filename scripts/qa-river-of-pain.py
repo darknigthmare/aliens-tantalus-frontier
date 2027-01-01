@@ -147,8 +147,10 @@ def main():
                       page.locator("#river-of-pain-game").evaluate("(el)=>el.src")==base+ROUTE+"visual-v1/JOUER.html")
                 check("Slashless wrapper resolves its stylesheet",
                       page.locator('link[rel="stylesheet"]').evaluate("(el)=>el.href")==base+ROUTE+"integration.css")
+                integration_script=page.locator('script[type="module"][src]')
                 check("Slashless wrapper resolves its integration script",
-                      page.locator('script[type="module"]').evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
+                      integration_script.count()==1 and
+                      integration_script.evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
                 # ROP_APP becomes available before the iframe's load event.
                 # Wait for the real shell handler while its PNG requests finish.
                 page.locator("#river-loading").wait_for(state="hidden",timeout=30000)

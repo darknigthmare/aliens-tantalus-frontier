@@ -21,6 +21,12 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 DLC_KEY = "aliens_1986_v114_fidelity_checkpoint"
+# Exact player-facing titles from aliens-1986.voice in dlc-voice-texts-v188.js.
+# The native V114 schema is checked separately on the real operation export.
+STAMP_TITLES = (
+    "HADLEY’S HOPE · OPÉRATION DE SAUVETAGE",
+    "HADLEY’S HOPE · RESCUE OPERATION",
+)
 
 @contextmanager
 def static_site(root, base):
@@ -160,10 +166,20 @@ def main():
             response=page.goto(base+"/dlc/aliens-1986/",wait_until="load")
             check("La route DLC repond en HTTP",response.status==200)
             child=frame(page)
-            check("Le derive V116 charge avec 25 inspections et le schema historique",
-                  child.locator("[data-sector]").count()==25
-                  and child.locator('meta[name="aliens-raster-version"]').get_attribute("content")=="116"
-                  and "V114" in child.locator(".stamp").inner_text())
+            child.wait_for_function(
+                "titles => titles.includes(document.querySelector('.stamp')?.innerText.split('\\n')[0])",
+                arg=STAMP_TITLES,
+            )
+            menu_witness = {
+                "inspections": child.locator("[data-sector]").count(),
+                "rasterVersion": child.locator('meta[name="aliens-raster-version"]').get_attribute("content"),
+                "stampTitle": child.locator(".stamp").inner_text().splitlines()[0],
+            }
+            check("Le derive V116 charge avec 25 inspections et le libelle joueur attendu",
+                  menu_witness["inspections"]==25
+                  and menu_witness["rasterVersion"]=="116"
+                  and menu_witness["stampTitle"] in STAMP_TITLES,
+                  menu_witness)
             check("Les profils natifs restent identiques au chargement",storage(page)==sentinels)
             screenshot(page,"01-dlc-menu.png","Route servie et menu historique du derive V116 dans l'iframe")
             child.locator("#start-operation").click()

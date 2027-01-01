@@ -6,10 +6,12 @@ import { tmpdir } from 'node:os';
 import { join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { TitleScreenController } from '../src/title-screen-v61.js';
 import { AudioDirector } from '../src/audio.js';
 import { EARTH_MODULE_ROOT_V12, EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_RASTER_FILES_V12,
   EARTH_SOURCE_ONLY_V12, EARTH_RECOVERY_V11, EARTH_RECOVERY_SHA256_V11,
+  EARTH_SHARED_SUPPORTS_V12, readEarthSharedSupportsV12, EARTH_ENGLISH_OUTPUTS_V12, EARTH_SCOPED_FILES_V12,
   publicEarthDlcPathAdmissionV12, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { buildAlienEarthDlc, renderEarthStandaloneV12, earthModuleGraphV12 } from './build-alien-earth-dlc.mjs';
 import { EARTH_MAIN_SUCCESSORS_V12, reviewedEarthMainDigestV12, verifyEarthMainSuccessionV12, reviewedMainTantalusMergeDigest20261129 } from './audit-native-qa-resources-v187.mjs';
@@ -220,6 +222,7 @@ test('closed admission rejects extra runtime files, reports, traversal and sourc
     assert.equal(publicEarthDlcPathAdmissionV12(path, { built: true }), false, path);
   }
   for (const path of EARTH_SOURCE_ONLY_V12) assert.equal(publicEarthDlcPathAdmissionV12(path, { built: true }), false, path);
+  assert.equal(publicEarthDlcPathAdmissionV12(EARTH_RUNTIME_ROOT_V12 + '/runtime-support/unlisted.js', { built: true }), false);
 });
 test('the real development router serves only the admitted Earth files', async () => {
   const source = await read('scripts/dev.mjs');
@@ -253,6 +256,8 @@ test('public derivative rejects missing files, changed bytes and added source re
     if (/\.(?:html|css|js)$/.test(file)) assert.equal(isPublicDistributionTextV86(await readFile(join(output, path), 'utf8')), true, path);
   }
   assert.deepEqual((await readdir(join(output, EARTH_RUNTIME_ROOT_V12))).sort(), ['assets', 'earth.css', 'index.html', 'src']);
+  assert.equal(result.distributionFiles.length, 86);
+  assert.deepEqual(result.distributionFiles, [...EARTH_SCOPED_FILES_V12]);
   const ui = join(output, EARTH_RUNTIME_ROOT_V12, 'src/alien-earth-ui.js'), original = await readFile(ui);
   await rm(ui); await assert.rejects(verifyEarthDlcV12(output, { built: true }), /Incomplete Earth package/);
   await writeFile(ui, Buffer.concat([original, Buffer.from('\n// altered derivative\n')]));
@@ -266,14 +271,82 @@ test('portable output is deterministic, scoped and embeds its scripts, styles an
   assert.equal(first.html, second.html);
   assert.doesNotMatch(first.html, /<script[^>]+src=|<link[^>]+rel="stylesheet"/);
   assert.match(first.html, /EARTH_RASTER_INLINE_V12/);
+  assert.doesNotMatch(first.html, /from '\/src\/dlc-voice-v188\.js'|href="\/assets\/openai\/pwa\//);
+  assert.match(first.html, /__earthModules\["src\/dlc-voice-v188\.js"\]\.installExpeditionVoiceV188/);
+  const icon = Buffer.from(first.html.match(/rel="icon"[^>]+href="data:image\/png;base64,([^"]+)"/)[1], 'base64');
+  assert.equal(createHash('sha256').update(icon).digest('hex'), EARTH_SHARED_SUPPORTS_V12[2].sha256);
   new Function(first.html.match(/<script>\n([\s\S]*)\n<\/script>/)[1]);
   assert.equal((await earthModuleGraphV12(root)).at(-1).path, 'src/alien-earth-ui.js');
+});
+test('shared Earth supports are exactly three pinned existing inputs and reject changed or linked bytes', async t => {
+  assert.deepEqual(EARTH_SHARED_SUPPORTS_V12.map(file => file.source), [
+    'src/dlc-voice-texts-v188.js', 'src/dlc-voice-v188.js', 'assets/openai/pwa/tantalus-frontier-icon-192-v68.png'
+  ]);
+  const files = await readEarthSharedSupportsV12(root), fixture = await temporary(t);
+  for (const file of EARTH_SHARED_SUPPORTS_V12) {
+    assert.ok(Object.isFrozen(file));
+    assert.equal(createHash('sha256').update(files.get(file.path)).digest('hex'), file.sha256);
+    await mkdir(join(fixture, file.source, '..'), { recursive: true });
+    await writeFile(join(fixture, file.source), files.get(file.path));
+  }
+  const file = EARTH_SHARED_SUPPORTS_V12[0], original = files.get(file.path), changed = Buffer.from(original);
+  changed[0] ^= 1;
+  await writeFile(join(fixture, file.source), changed);
+  await assert.rejects(readEarthSharedSupportsV12(fixture), /Earth support SHA mismatch/);
+  await rm(join(fixture, file.source));
+  await assert.rejects(readEarthSharedSupportsV12(fixture), /ENOENT/);
+  await symlink(join(root, file.source), join(fixture, file.source));
+  await assert.rejects(readEarthSharedSupportsV12(fixture), /Earth support symlink/);
+});
+test('scoped HTTP output closes the icon, voice graph and exact reviewed English copy', async t => {
+  const output = await temporary(t);
+  await buildAlienEarthDlc(root, output);
+  const server = createServer(async (request, response) => {
+    const path = new URL(request.url, 'http://localhost').pathname.slice(1);
+    if (!EARTH_SCOPED_FILES_V12.includes(path)) {
+      response.writeHead(404).end(); return;
+    }
+    response.writeHead(200); response.end(await readFile(join(output, path)));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/${EARTH_RUNTIME_ROOT_V12}/`;
+  const htmlResponse = await fetch(base + 'index.html'); assert.equal(htmlResponse.status, 200);
+  const html = await htmlResponse.text();
+  const voice = new URL(html.match(/import \{ installExpeditionVoiceV188 \} from '([^']+)'/)[1], base);
+  const icon = new URL(html.match(/rel="icon"[^>]+href="([^"]+)"/)[1], base);
+  const voiceResponse = await fetch(voice); assert.equal(voiceResponse.status, 200);
+  const voiceBytes = Buffer.from(await voiceResponse.arrayBuffer());
+  const texts = new URL(voiceBytes.toString('utf8').match(/from '([^']+)'/)[1], voice);
+  for (const url of [texts, voice, icon]) {
+    const file = EARTH_SHARED_SUPPORTS_V12.find(entry => url.pathname === '/' + entry.path);
+    assert.ok(file, 'Request must stay in the exact three-file support closure: ' + url);
+    const response = await fetch(url); assert.equal(response.status, 200);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(bytes.length, file.bytes); assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+  }
+  assert.equal((await fetch(new URL('runtime-support/unlisted.js', base))).status, 404);
+  assert.equal((await fetch(new URL('/src/unlisted.js', base))).status, 404);
+  assert.equal(EARTH_ENGLISH_OUTPUTS_V12.length, 24);
+  for (const file of EARTH_ENGLISH_OUTPUTS_V12) {
+    const response = await fetch(new URL('/' + file.path, base)); assert.equal(response.status, 200);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(bytes.length, file.bytes); assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+  }
 });
 test('builder refuses linked output before writing through it', async t => {
   const output = await temporary(t), elsewhere = await temporary(t);
   await mkdir(join(output, 'dlc/alien-earth'), { recursive: true });
   await symlink(elsewhere, join(output, EARTH_RUNTIME_ROOT_V12));
   await assert.rejects(buildAlienEarthDlc(root, output)); assert.deepEqual(await readdir(elsewhere), []);
+  await rm(join(output, EARTH_RUNTIME_ROOT_V12));
+  for (const path of ['src', 'dlc/expedition-english']) {
+    await mkdir(join(output, path, '..'), { recursive: true });
+    await symlink(elsewhere, join(output, path));
+    await assert.rejects(buildAlienEarthDlc(root, output), /Earth output symlink/);
+    assert.deepEqual(await readdir(elsewhere), []);
+    await rm(join(output, path));
+  }
 });
 test('Earth succession rejects fabricated predecessors and altered host bytes', async () => {
   const sources = new Map(await Promise.all(Object.keys(EARTH_MAIN_SUCCESSORS_V12).map(async path => [path, await historicalRead(path)])));

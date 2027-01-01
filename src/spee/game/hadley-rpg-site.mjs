@@ -1,0 +1,48 @@
+import {HADLEY_RPG_SOURCE as SOURCE,HADLEY_RPG_ZONES as ZONES,HADLEY_RPG_CORRIDORS as CORRIDORS,HADLEY_RPG_LADDERS as LADDERS,HADLEY_RPG_LOCKS as LOCKS,HADLEY_RPG_VERTICAL_PROPOSALS as VERTICAL,HADLEY_RPG_GOALS as GOALS,HADLEY_RPG_WALL_BANDS as WALL_BANDS,HADLEY_RPG_FOOTPRINT_PARTS as FOOTPRINT_PARTS,HADLEY_RPG_FLOOR_POLYGONS as FLOOR_POLYGONS,HADLEY_RPG_ATC_SAMPLING as ATC_SAMPLING,HADLEY_RPG_ATC_PARTITIONS as ATC_PARTITIONS,HADLEY_RPG_TRACED_FRAGMENTS as FRAGMENTS,HADLEY_RPG_MASKED_REGIONS as MASKED_REGIONS,HADLEY_RPG_PASSAGE_SAMPLES as PASSAGE_SAMPLES,pdfToPlan} from './hadley-rpg-plan.mjs';
+import {installSentryTerminalEnvelope} from './sentry-terminal-envelope.mjs';
+import {installHadleyRpgMainframe} from './hadley-rpg-mainframe.mjs';
+import {authoredRectSite as defaultAuthored,attachWells as defaultWells,corridorRects,polygonRects} from './authored-plan.mjs';
+export const HADLEY_RPG_POLICY=Object.freeze({height:3.4,wallThickness:.2,doorHeight:2.5,doorWidth:2.4,deckOffsets:Object.freeze({L1:0,L2:320,S1:-320}),provenance:'SPEE_TECHNICAL_ADAPTATION',simulation:'UNFOLDED_DECKS',verticalSpacing:'2 x project room height for existing climb renderer, not a PDF dimension'});
+export function createHadleyRpgSite(m,seed=2179,{authoredSite=defaultAuthored,attachWells=defaultWells,policy=HADLEY_RPG_POLICY}={}){
+ if(!['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(m.id))throw Error('Wrong RPG mission id');
+ const defence=m.id.endsWith('sentries-rpg'),k=SOURCE.scale.unitMetres/SOURCE.scale.squarePdfPoints;
+ const point=(deck,x,z)=>{const p=pdfToPlan(deck,x,z);return{x:p.x+policy.deckOffsets[deck],z:p.z};};
+ const rect=(deck,a)=>{const p=point(deck,a[0],a[1]),q=point(deck,a[2],a[3]);return{minX:p.x,maxX:q.x,minZ:p.z,maxZ:q.z,deck};};
+ const rooms=ZONES.map(r=>{const bounds=rect(r.level,r.rectPdf);return{...r,deck:r.level,bounds,x:(bounds.minX+bounds.maxX)/2,z:(bounds.minZ+bounds.maxZ)/2,props:[],fit:[],bare:true,vent:false};}),byId=id=>rooms.find(r=>r.id===id);
+ const floors=rooms.filter(r=>!r.subzone).flatMap(r=>FLOOR_POLYGONS[r.id]?polygonRects(FLOOR_POLYGONS[r.id].map(p=>point(r.deck,...p)),ATC_SAMPLING.stripMetres).map(p=>({...p,deck:r.deck})):(FOOTPRINT_PARTS[r.id]??[r.rectPdf]).map(p=>rect(r.deck,p)));
+ for(const c of CORRIDORS){const path=c.pathPdf.map(([x,z])=>point(c.level,x,z));floors.push(...corridorRects(path,c.widthPdf*k).map(r=>({...r,deck:c.level})));}
+ floors.push(rect('L1',[153,183,163,191])); // Explicit support porch: the source does not identify an exterior ATC entrance.
+ const exterior=[{minX:-150,maxX:105,minZ:-125,maxZ:90,deck:'L1'}],approach={id:'hh-rpg:approach',kind:'pad',open:true,deck:'L1',x:0,z:-100,bounds:{minX:-150,maxX:105,minZ:-125,maxZ:90},provenance:'SPEE_APPROACH_NOT_OVERVIEW_LANDING_PAD',bare:true,vent:false};
+ rooms.push(approach);
+ const openings=LOCKS.map(o=>({...point(o.level,...o.pointPdf),id:o.id,deck:o.level,axis:['west','east'].includes(o.side)?'x':'z',width:policy.doorWidth,a:o.zone,b:approach.id,provenance:'PLAN_OPENING_WITH_ADAPTED_DOOR'}));
+ openings.push({...point('L1',158,191),id:'hh-rpg:door:atc-access',deck:'L1',axis:'z',width:policy.doorWidth,a:'hh-rpg:l1-atc',b:approach.id,provenance:'SPEE_EXTERIOR_ACCESS_ADAPTATION'}, {...point('L1',306,384),id:'hh-rpg:door:vehicle-access',deck:'L1',axis:'z',width:4,a:'hh-rpg:l1-vehicle',b:approach.id,provenance:'SPEE_EXTERIOR_ACCESS_ADAPTATION'});
+ const links=CORRIDORS.map(c=>({id:c.id,a:c.a,b:c.b,provenance:c.provenance}));for(const o of openings)links.push({a:o.a,b:o.b});
+ const site=authoredSite({id:m.id,env:'colony',rooms,links,floors,openings,exterior,height:policy.height,wallThickness:policy.wallThickness,doorHeight:policy.doorHeight,start:approach.id});
+ site.deckBounds=Object.fromEntries(Object.keys(policy.deckOffsets).map(deck=>{const f=site.floorRects.filter(r=>r.deck===deck);return[deck,{minX:Math.min(...f.map(r=>r.minX))-1,maxX:Math.max(...f.map(r=>r.maxX))+1,minZ:Math.min(...f.map(r=>r.minZ))-1,maxZ:Math.max(...f.map(r=>r.maxZ))+1}];}));site.exterior={deck:'L1',bounds:{...exterior[0]},provenance:'SPEE_APPROACH_ADAPTATION'};
+ site.seed=seed;site.look='hadley-rpg';site.reference={variant:'RPG',source:SOURCE,metricStatus:'PRINTED_SCALE_RASTER_READING',traceStatus:'VISIBLE_PARTITIONS_WITH_MASKED_UNCERTAINTY',maskedRegions:MASKED_REGIONS,atcSampling:ATC_SAMPLING,policy};
+ const safe=(zone,p)=>{const q=byId(zone),b=q.bounds,candidates=floors.filter(f=>f.deck===q.deck).map(f=>({minX:Math.max(f.minX,b.minX),maxX:Math.min(f.maxX,b.maxX),minZ:Math.max(f.minZ,b.minZ),maxZ:Math.min(f.maxZ,b.maxZ)})).filter(f=>f.maxX-f.minX>1.8&&f.maxZ-f.minZ>2.7).map(f=>({x:Math.max(f.minX+.9,Math.min(f.maxX-.9,p.x)),z:Math.max(f.minZ+.9,Math.min(f.maxZ-1.8,p.z))})).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));if(candidates.length)return candidates[0];for(let ring=0;ring<=60;ring++)for(let dx=-ring;dx<=ring;dx++)for(let dz=-ring;dz<=ring;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!==ring)continue;const x=p.x+dx*.25,z=p.z+dz*.25,feet=[{x,z},{x,z:z+.8}];if(feet.every(p=>p.x>b.minX+.42&&p.x<b.maxX-.42&&p.z>b.minZ+.42&&p.z<b.maxZ-.42&&!site.boxes.some(v=>v.min[1]<1.75&&p.x+.42>v.min[0]&&p.x-.42<v.max[0]&&p.z+.42>v.min[2]&&p.z-.42<v.max[2])&&site.ceilingAt(p.x,p.z)!==Infinity))return{x,z};}throw Error('No supported ladder foot '+zone);};
+ const marker=id=>{const q=LADDERS.find(q=>q.id===id);if(!q)throw Error('Unknown marker '+id);return{...safe(q.zone,point(q.level,...q.pointPdf)),deck:q.level,sourceMarker:q.id,sourcePoint:point(q.level,...q.pointPdf),placement:'FEET_CLAMPED_INSIDE_DRAFT_ENVELOPE'};};
+ const pairs=VERTICAL.map(p=>({id:p.id,a:marker(p.a),b:marker(p.b),provenance:p.provenance}));
+ const basementFoot=marker('hh-rpg:ladder:L1:b');basementFoot.x+=3.2;basementFoot.placement='SEPARATE_SPEE_SHAFT_3_2M_FROM_UPPER_ACCESS';
+ pairs.push({id:'hh-rpg:vertical:basement-service',a:basementFoot,b:marker('hh-rpg:ladder:S1:central'),provenance:'SPEE_CONNECTOR_DESTINATION_NOT_GIVEN_BY_PDF'});
+ attachWells(site,pairs,{deckOffsets:policy.deckOffsets});
+ // Keep the L1 outdoor approach inside its own atlas, away from the two detached plans.
+ for(const [id,a,b]of [['west',[-150.2,0,-125.2],[-150,8,90.2]],['east',[105,0,-125.2],[105.2,8,90.2]],['north',[-150,0,-125.2],[105,8,-125]],['south',[-150,0,90],[105,8,90.2]]])site.boxes.push({id:'hh-rpg:perimeter:'+id,min:a,max:b,mat:'bound'});
+ const command=byId('hh-rpg:l2-command'),doorPoint=point('L2',354.6,410.5),commandDoor={id:'hh-rpg:door:command-access',x:doorPoint.x,z:doorPoint.z,axis:'x',width:3*k,a:command.id,b:'hh-rpg:l2-e',open:0,welded:false,provenance:'PLAN_OBSERVED_GAP_WITH_GAMEPLAY_DOOR'};
+ site.doors.push(commandDoor);
+ for(const w of WALL_BANDS){const b=rect(w.level,w.rectPdf);site.boxes.push({id:w.id,min:[b.minX,0,b.minZ],max:[b.maxX,policy.height,b.maxZ],mat:'wall',provenance:w.provenance});}
+ for(const f of FRAGMENTS)for(let i=1;i<f.pointsPdf.length;i++){const a=point(f.level,...f.pointsPdf[i-1]),b=point(f.level,...f.pointsPdf[i]),t=policy.wallThickness/2;site.boxes.push({id:f.id+':'+i,min:[Math.min(a.x,b.x)-t,0,Math.min(a.z,b.z)-t],max:[Math.max(a.x,b.x)+t,policy.height,Math.max(a.z,b.z)+t],mat:'wall',provenance:f.provenance});}
+ for(const f of ATC_PARTITIONS)for(let i=1;i<f.pointsPdf.length;i++){const a=point(f.level,...f.pointsPdf[i-1]),b=point(f.level,...f.pointsPdf[i]),L=Math.hypot(b.x-a.x,b.z-a.z),nx=-(b.z-a.z)/L*policy.wallThickness/2,nz=(b.x-a.x)/L*policy.wallThickness/2;for(const [j,r]of polygonRects([{x:a.x+nx,z:a.z+nz},{x:b.x+nx,z:b.z+nz},{x:b.x-nx,z:b.z-nz},{x:a.x-nx,z:a.z-nz}],.1).entries())site.boxes.push({id:f.id+':'+i+':'+j,min:[r.minX,0,r.minZ],max:[r.maxX,policy.height,r.maxZ],mat:'wall',provenance:f.provenance});}
+ site.passageSamples=PASSAGE_SAMPLES.map(q=>({...q,...point(q.level,...q.pointPdf)}));
+ site.points=m.objectives.map(o=>{const g=GOALS[o.stage];if(!g)throw Error('Unknown RPG stage '+o.stage);const room=byId(g.zone),p=point(room.deck,...g.pointPdf);return{...p,room:g.zone,provenance:'RPG_GAMEPLAY_ADAPTATION',...(o.stage==='hh_barricade'?{doorId:'hh-rpg:lock:north'}:{})};});
+ site.spots=rooms.filter(r=>!r.open&&!r.subzone).map((r,i)=>({x:r.x,z:r.z,room:r.id,depth:i+1}));
+ const put=(id,kind,p,room,size,yaw=0)=>{const turned=Math.abs(Math.sin(yaw))>.5,w=turned?size[2]:size[0],d=turned?size[0]:size[2];site.props.push({id,kind,x:p.x,y:0,z:p.z,yaw,room,provenance:'RPG_GAMEPLAY_FURNITURE_ADAPTATION',...(id==='hh-rpg:sentry-console'?{live:true}:{})});site.boxes.push({id:id+':body',min:[p.x-w/2,0,p.z-d/2],max:[p.x+w/2,size[1],p.z+d/2],mat:'prop'});};
+ const consolePoint=point('L2',348,418);put('hh-rpg:sentry-console','crt',consolePoint,command.id,[1,1.5,.8]);site.sentryConsole={id:'hh-rpg:sentry-console',x:consolePoint.x,y:1.28,z:consolePoint.z+.24,yaw:0,range:2.6,colliderId:'hh-rpg:sentry-console:body',prop:{...site.props.find(p=>p.id==='hh-rpg:sentry-console'),live:true}};
+ installSentryTerminalEnvelope(site);
+ const lab=byId('hh-rpg:l2-medlab'),labCentre=point('L2',340,381);site.specimens=[];
+ if(!defence)for(let i=0;i<2;i++){const p={x:labCentre.x-3,z:labCentre.z+(i?1.4:-1.4)},id='hh-rpg:specimen:'+i,propId='hh-rpg:tank:'+i;put(propId,'tank',p,lab.id,[1.1,1.785,1],Math.PI/2);site.specimens.push({id,propId,colliderId:propId+':body',room:lab.id,...p,y:1.324,yaw:Math.PI/2,approach:{x:p.x+1.6,z:p.z,yaw:-Math.PI/2},scan:{...p,y:1.324,range:2.1,facing:.7},provenance:'RPG_GAMEPLAY_FURNITURE_ADAPTATION'});}
+ site.sentryPositions=[632,640].map(z=>({...point('S1',237,z),yaw:Math.PI/2,provenance:'RPG_GAMEPLAY_ADAPTATION'}));
+ site.verticalConnections=pairs;site.proposedMarkerLinks=VERTICAL;
+ installHadleyRpgMainframe(site,policy.deckOffsets);
+ return site;
+}

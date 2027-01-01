@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import { loadAuditSuccessionV163, resolveAuditSourcesV163 } from './audit-succes
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { reviewedArbiterCampaignDigestV190 as later } from './audit-xeno-arbiter-campaign-v190.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const historic = Object.assign(Object.fromEntries(Object.entries(COMPLETION_SOURCES_V186).map(([p, r]) => [p, r.currentSha256])),
   Object.fromEntries(Object.entries(oldSuccessors).map(([p, r]) => [p, r.currentSha256])),

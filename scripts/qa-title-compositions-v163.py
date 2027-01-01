@@ -86,7 +86,7 @@ def composition_matches(before, preset, mode):
 
 report = {'status': 'running', 'stage': args.stage, 'phase': 'prepare', 'checks': [], 'captures': [], 'rows': [],
           'pageErrors': [], 'requestFailures': [], 'httpErrors': [],
-          'method': 'Declared initial profile via native Save file input; actual title preview, keyboard menu and Options/return controls; read-only title/profile observations.',
+          'method': 'Declared initial profile via native Save file input; actual title preview, keyboard menu, Options/return controls and native link to both game choices; read-only title/profile/launcher observations.',
           'limitations': ['Automated Chromium, not human QA or canonical1:1 certification.',
                          'Only the three existing dedicated compositions are represented. The seventeen additional planet art sets and35 historical art slots are not supplied by this matrix.',
                          'No fallback asset failure is induced; production asset readiness is measured.']}
@@ -166,7 +166,9 @@ if args.prepare_only:
 report['identityBefore'] = identity()
 
 OBSERVE = """()=>{const t=__ATF_V61__.snapshot(),root=document.querySelector('#title-scene-v79');
- return {title:t,focus:document.activeElement?.id,sceneData:{...root.dataset},
+ return {title:t,focus:document.activeElement?.id,
+ focusAction:document.activeElement?.id||(document.activeElement?.matches('[data-game-launcher-return]')?'[data-game-launcher-return]':null),
+ language:document.documentElement.lang,sceneData:{...root.dataset},
  flight:{x:root.style.getPropertyValue('--title-flight-x-v88'),y:root.style.getPropertyValue('--title-flight-y-v88')},
 layers:[...root.children].filter(n=>!n.matches('canvas.title-vfx-v188.title-vfx-v188--planet'))
  .map(n=>({id:n.dataset.layerId,role:n.dataset.role,renderer:n.dataset.renderer,assetId:n.dataset.assetId||null})),
@@ -175,9 +177,16 @@ planetEffects:[...root.children].filter(n=>n.matches('canvas.title-vfx-v188.titl
  id:n.id,dataset:{...n.dataset},childCount:n.children.length})),
  images:[...root.querySelectorAll('[data-renderer="image"]')].map(n=>({id:n.dataset.assetId,status:n.dataset.assetStatus,
  hidden:n.hidden,angle:n.dataset.shipAngle,background:getComputedStyle(n).backgroundImage})),
- controls:[...document.querySelectorAll('#title-menu button')].filter(n=>!n.hidden).map(n=>{const r=n.getBoundingClientRect();
- return{id:n.id,disabled:n.disabled,x:r.x,y:r.y,w:r.width,h:r.height,visible:!!n.getClientRects().length};}),
+ controls:[...document.querySelectorAll('#title-menu button, #title-menu a[href]')].filter(n=>!n.hidden).map(n=>{const r=n.getBoundingClientRect();
+ return{id:n.id,action:n.id||(n.matches('[data-game-launcher-return]')?'[data-game-launcher-return]':null),
+ tag:n.tagName,href:n.getAttribute('href'),text:n.textContent,disabled:!!n.disabled,x:r.x,y:r.y,w:r.width,h:r.height,visible:!!n.getClientRects().length};}),
  profile:structuredClone(__ATF_V51__.saveSystem.data)};}"""
+
+
+def observed_launcher(page):
+    return page.evaluate("""()=>({url:location.href,path:location.pathname,search:location.search,language:document.documentElement.lang,
+      launcherPresent:!!document.querySelector('#game-launcher'),
+      cards:[...document.querySelectorAll('#game-launcher .launcher-game')].map(n=>({id:n.id,href:n.getAttribute('href'),visible:!!n.getClientRects().length}))})""")
 
 
 def observed(page):
@@ -326,14 +335,18 @@ with sync_playwright() as pw:
                     # Alien: Blackout included, lives in the EXTENSIONS sub-menu.
                     page.keyboard.press('Home')
                     page.wait_for_function('()=>document.activeElement?.id==="title-continue"')
-                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options']
+                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options', '[data-game-launcher-return]']
+                    check(label + ': all six native main-menu actions include the single game-choice link',
+                          [c['action'] for c in before['controls'] if c['visible'] and not c['disabled']] == expected_focus
+                          and [(c['tag'], c['href'], c['text']) for c in before['controls'] if c['action'] == '[data-game-launcher-return]']
+                          == [('A', '/?lang=' + ('en' if before['language'] == 'en' else 'fr'), 'CHOOSE A GAME' if before['language'] == 'en' else 'CHOISIR UN JEU')])
                     focus_order = []
                     for _ in range(len(expected_focus)):
-                        focus_order.append(observed(page)['focus'])
+                        focus_order.append(observed(page)['focusAction'])
                         page.keyboard.press('ArrowDown')
                     check(label + ': native keyboard reaches each existing menu action once', focus_order == expected_focus)
                     check(label + ': native keyboard wraps to the first menu action',
-                          observed(page)['focus'] == expected_focus[0])
+                          observed(page)['focusAction'] == expected_focus[0])
                     page.keyboard.press('ArrowDown')
                     page.keyboard.press('ArrowDown')
                     page.wait_for_function('()=>document.activeElement?.id==="title-dlc"')
@@ -352,6 +365,11 @@ with sync_playwright() as pw:
                     page.keyboard.press('Escape')
                     page.wait_for_function('()=>__ATF_V61__.snapshot().state==="menu"&&document.activeElement?.id==="title-dlc"')
                     page.keyboard.press('End')
+                    page.wait_for_function("()=>document.activeElement?.matches('#title-menu [data-game-launcher-return]')")
+                    check(label + ': native End reaches the final game-choice action',
+                          observed(page)['focusAction'] == expected_focus[-1])
+                    page.keyboard.press('ArrowUp')
+                    page.wait_for_function('()=>document.activeElement?.id==="title-options"')
                     page.keyboard.press('Enter')
                     page.wait_for_function('()=>!__ATF_V61__.snapshot().visible&&document.querySelector("[data-panel=settings]").classList.contains("active")')
                     page.locator('#return-title').click()
@@ -381,6 +399,28 @@ with sync_playwright() as pw:
                     check(label + ': title and Options preserve every other exact profile value',
                           not profile_changes(expected_profile, after['profile']))
                     capture(page, label + '-options-return.png')
+                    check(label + ': game-choice link follows the current language after Options return',
+                          [(c['tag'], c['href'], c['text']) for c in after['controls'] if c['action'] == '[data-game-launcher-return]']
+                          == [('A', '/?lang=' + ('en' if after['language'] == 'en' else 'fr'), 'CHOOSE A GAME' if after['language'] == 'en' else 'CHOISIR UN JEU')])
+                    launcher_href = next(c['href'] for c in after['controls'] if c['action'] == '[data-game-launcher-return]')
+                    page.keyboard.press('End')
+                    page.wait_for_function("()=>document.activeElement?.matches('#title-menu [data-game-launcher-return]')")
+                    page.keyboard.press('Enter')
+                    page.wait_for_function('''()=>location.pathname==='/'&&document.querySelector('#game-launcher')
+                      &&document.querySelector('#launch-tantalus')?.getAttribute('href')==='/tantalus/#lang='+document.documentElement.lang
+                      &&document.querySelector('#launch-uscm')?.getAttribute('href')==='/uscm/game.html?lang='+document.documentElement.lang''')
+                    launcher = observed_launcher(page)
+                    launcher['requestedHref'] = launcher_href
+                    report['rows'][-1]['launcherReturn'] = launcher
+                    check(label + ': native End and Enter return to both real game choices in the current language',
+                          launcher_href == '/?lang=' + ('en' if after['language'] == 'en' else 'fr')
+                          and launcher['path'] == '/' and launcher['search'] == launcher_href[1:]
+                          and launcher['language'] == after['language']
+                          and [c['id'] for c in launcher['cards']] == ['launch-tantalus', 'launch-uscm']
+                          and all(c['visible'] for c in launcher['cards']))
+                    name = label + '-game-choice.png'
+                    page.locator('#game-launcher').screenshot(path=str(output / name))
+                    report['captures'].append(name)
                     context.close()
         check('no browser runtime, network or HTTP error during delivered title matrix', not report['pageErrors']
               and not report['requestFailures'] and not report['httpErrors'])
@@ -393,7 +433,7 @@ with sync_playwright() as pw:
         if 'page' in locals() and not page.is_closed():
             try:
                 page.screenshot(path=str(output / 'failure.png'), full_page=True)
-                report['failureObservation'] = observed(page)
+                report['failureObservation'] = observed(page) if page.locator('#title-scene-v79').count() else {'view': 'launcher-or-navigation', 'observation': observed_launcher(page)}
             except Exception:
                 pass
         raise

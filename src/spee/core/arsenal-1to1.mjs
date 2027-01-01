@@ -201,6 +201,11 @@ export function createUscmArsenalLoadout(checkpoint=null){
    reserve.m240_incinerator=Math.max(reserve.m240_incinerator,100);
    loaded.m4a3_service_pistol=12;
    if(carriedWeapons.includes('m56_smartgun')){loaded.m56_smartgun=500;reserve.m56_smartgun=Math.max(reserve.m56_smartgun,500);}
+   // Game supply policy for carried non-standard arms: a full load and at least one spare magazine.
+   for(const id of carriedWeapons){
+    if(id!=='m37a2_shotgun'&&!Object.hasOwn(USCM_ALTERNATE_ARMS,id))continue;
+    const capacity=ARSENAL[id].magCapacity;loaded[id]=capacity;reserve[id]=Math.max(reserve[id]??0,capacity);
+   }
    grenades30mm=Math.max(grenades30mm,4);
    flares=Math.max(flares,4);
    torchBatteryPct=100;

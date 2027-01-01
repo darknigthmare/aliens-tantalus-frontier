@@ -7,7 +7,10 @@ import { pathToFileURL } from 'node:url';
 /** Execute every declared Node test exactly once; overlapping suite aliases do
  * not inflate results. Browser and build checks remain separate CI steps. */
 export function collectReleaseTestsV143(scripts) {
-  const files = new Set(), cargoRendering = new Set(['tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs']);
+  const files = new Set(), renderingTests = new Set([
+    'tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs',
+    'tools/spee-preview/verify-rpg-deck-clip.mjs', 'tools/spee-preview/verify-rpg-floor-view.mjs'
+  ]);
   for (const [name, command] of Object.entries(scripts)) {
     if (!name.startsWith('test:') || !command.startsWith('node --test ')) continue;
     for (const file of command.slice('node --test '.length).trim().split(/\s+/)) {
@@ -31,7 +34,7 @@ export function collectReleaseTestsV143(scripts) {
         for (const entry of tests) files.add(directory + entry.name);
         continue;
       }
-      if (!/^scripts\/[a-z0-9-]+\.mjs$/.test(file) && !cargoRendering.has(file)) throw new Error(`Unsupported test entry: ${name}`);
+      if (!/^scripts\/[a-z0-9-]+\.mjs$/.test(file) && !renderingTests.has(file)) throw new Error(`Unsupported test entry: ${name}`);
       files.add(file);
     }
   }

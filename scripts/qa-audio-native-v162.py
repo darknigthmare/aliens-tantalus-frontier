@@ -30,6 +30,7 @@ report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], '
           'limitations': ['Automated Chromium, not human listening or physical speaker/headphone validation.',
                          'Every published effect buffer and the advancing original music loops prove decode/playback, not canonical franchise sound or recorded audible output.',
                          'No new audio asset, voice recording or artwork is introduced.',
+                         'Only menu, hub and mission music are played natively here; remaining scene files receive explicit HTTP byte/SHA/MIME verification without a playback claim.',
                          'Background playback may continue or pause under browser policy; only an actually observed hidden state is counted as hidden-tab coverage.']}
 
 
@@ -303,6 +304,14 @@ with sync_playwright() as pw:
         if selected.input_value() != 'pair-004-frontier':
             selected.select_option('pair-004-frontier')
         page.locator('#operation-launch').click()
+        # The first departure owns a native Velez choice before insertion exists.
+        reminder = page.locator('dialog.content-scene-v188[open]')
+        reminder.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True).wait_for(state='visible')
+        check('The first departure presents the native Velez loadout reminder',
+              reminder.locator('h2').inner_text() == 'Sergent Velez · avant le départ'
+              and reminder.locator('[data-content-choice-v188="depart"]').inner_text() == 'PARTIR AINSI')
+        reminder.get_by_role('button', name='PARTIR AINSI', exact=True).click()
+        reminder.wait_for(state='detached')
         for _ in range(12):
             if page.evaluate('()=>!!__ATF_GAME__?.running&&__ATF_GAME__.mission?.state==="active"'):
                 break
@@ -334,6 +343,23 @@ with sync_playwright() as pw:
         received = {}
         for entry in report['audioResponses']:
             received.setdefault(entry['path'], []).append(entry)
+        report['nativeAudioPaths'] = sorted(received)
+        native_required = {source['path'] for sources in expected_banks['sfx'].values() for source in sources}
+        native_required.update(source['path'] for scene in ['menu', 'hub', 'mission'] for source in expected_banks['music'][scene])
+        check('Every effect and the three exercised scenes transfer through native playback', native_required <= set(received))
+        # Other scenes load music on demand; qualify their files without claiming a played scene.
+        report['staticAudioResponses'] = []
+        for source in expected_sources:
+            if source['path'] in received:
+                continue
+            response = page.request.get(args.base.rstrip('/') + source['path'])
+            raw = response.body()
+            check('Supplementary published music request succeeds: ' + source['path'], response.status == 200)
+            transfer = {'path': source['path'], 'status': response.status,
+                        'mime': response.headers.get('content-type', '').split(';')[0].lower(),
+                        'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+            report['staticAudioResponses'].append(transfer)
+            received.setdefault(source['path'], []).append(transfer)
         report['bankTransferVerification'] = []
         for source in expected_sources:
             transfers = received.get(source['path'], [])
@@ -344,7 +370,7 @@ with sync_playwright() as pw:
         report['httpMimePolicy'] = {'exactTypes': ['audio/wav', 'audio/ogg'],
                                    'explicitAliases': {'audio/x-wav': 'audio/wav'},
                                    'unknownTypesAccepted': False, 'bytesAndSha256MustMatchExactly': True}
-        check('Every published audio source transfers once with exact bytes/SHA256 and the declared MIME or explicit WAV alias',
+        check('Every published audio source transfers once natively or by declared static verification, with exact bytes/SHA256 and the declared MIME or explicit WAV alias',
               set(received) == set(expected_paths) and not report['duplicateAudioPaths']
               and all(row['transferCount'] == 1 and row['mimeAccepted'] and row['bytesAndSha256Exact']
                       for row in report['bankTransferVerification']))

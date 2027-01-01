@@ -8,7 +8,7 @@ import {createAutopilot} from '../src/spee/game/autopilot.mjs';
 
 const ids=['homage-hadley-sentries','homage-derelict'];
 test('LV-426 operations remain separate homage destinations outside the original campaign',()=>{
- assert.equal(validateGameCatalog().count,58);
+ assert.equal(validateGameCatalog().count,61);
  for(const id of ids){const m=missionById(id);assert.equal(m.kind,'homage');assert.equal(m.homageSite,true);assert.equal(m.worldId,'lv-426');assert.equal(m.reward,0);}
  const defence=missionById(ids[0]);assert.equal(defence.sentryKit,2);assert.equal(defence.objectives.find(o=>o.type==='hold').seconds,40);
 });

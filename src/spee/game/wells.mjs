@@ -38,7 +38,16 @@ export function physicalPoint(site,p){const frame=site.deckFrames?.[site.deckAt(
 // The well a hand can reach: close, and in front of the eyes.
 export function aimedWell(site,p){let best=null,d=2;for(const w of site.wells??[]){const k=Math.hypot(w.x-p.x,w.z-p.z);if(k<d&&Math.abs(wrap(Math.atan2(w.x-p.x,w.z-p.z)-p.yaw))<.9){best=w;d=k;}}return best;}
 export const twinOf=(site,w)=>site.wells.find(q=>q.id===w.twin);
-// Which well leads from one deck toward another; the middle deck is on every road.
-export function wellToward(site,from,to){if(!site.wells||from===to)return null;return site.wells.find(w=>w.deck===from&&w.to===to)??site.wells.find(w=>w.deck===from&&w.to==='mid')??null;}
+// Select the first real shaft on a route, including plans whose levels are L1/L2/S1.
+export function wellToward(site,from,to){
+ if(!site.wells||from===to)return null;
+ const queue=[{deck:from,first:null}],seen=new Set([from]);
+ for(let i=0;i<queue.length;i++)for(const w of site.wells){
+  if(w.deck!==queue[i].deck||seen.has(w.to))continue;
+  const first=queue[i].first??w;if(w.to===to)return first;
+  seen.add(w.to);queue.push({deck:w.to,first});
+ }
+ return null;
+}
 // Up the ladder: the height above the deck of departure, then below the deck of arrival.
 export function climbStep(c,dt,height){c.t=Math.min(CLIMB_SECONDS,c.t+dt);const k=c.t/CLIMB_SECONDS,half=k<.5;return {half,done:k>=1,y:half?c.dir*height*Math.pow(k*2,1.5):-c.dir*height*Math.pow(2-k*2,1.5)};}

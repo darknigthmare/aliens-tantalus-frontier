@@ -1,3 +1,4 @@
+import {buildHiveArches} from './hive-arches-view.mjs';
 import {approachLandingPoint} from '../game/approach.mjs';
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
 import {buildLandmark} from './landmarks-view.mjs';
@@ -8,6 +9,11 @@ import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehug
 import {machineReady,buildMany,buildMachine,machineParts} from './machine-models.mjs';
 import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
 import {opticalDepth,SCATTER} from './atmosphere.mjs';
+import {createSentryCommandView} from './sentry-command-view.mjs';
+import {cutShaftSlabs,shaftCollarGeometry} from './rpg-floor-view.mjs';
+import {createDeckClipView} from './deck-clip-view.mjs';
+import {createHadleyOpsView} from './hadley-ops-view.mjs';
+import {createHadleyTableScreen} from './hadley-table-screen.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -131,7 +137,8 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
   for(const id of ['hive_roof','hive_floor']){if(!machineReady(id))continue;if(!by.has(id))by.set(id,[]);for(const x of [-2.5,2.5])for(const z of [-2.5,2.5])by.get(id).push({x:m.x+x,y:id==='hive_roof'?m.tall??site.height:.005,z:m.z+z,yaw:0,s:1});}
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const yaw=dx?-dx*Math.PI/2:dz>0?Math.PI:0,way=site.links.some(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));
    const put=(id,o,sz=1)=>{if(!by.has(id))by.set(id,[]);by.get(id).push({x:m.x+dx*4.78+(dz?o:0),y:0,z:m.z+dz*4.78+(dx?o:0),yaw,s:H,sx:1,sz});};
-   if(way){put('hive_arch',0);put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+   if(way){put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+ out.add(buildHiveArches(T,site,ctx.own));
  // Rooms lined with the panels of their own ship.
  for(const m of site.rooms)if(m.lining&&machineReady(m.lining)){const five=m.lining==='sulaco_hangar_wall',at=five?[-2.5,2.5]:[-3.75,-1.25,1.25,3.75];
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const l=site.links.find(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));if(l&&(l.wide||five))continue;
@@ -140,12 +147,12 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
  if(['colony','station','ship'].includes(site.env)&&site.indoor&&machineReady('intercom')){const put=(id,x,y,z,yaw)=>{if(!machineReady(id))return;if(!by.has(id))by.set(id,[]);by.get(id).push({x,y,z,yaw,s:1});};
   site.doors.forEach((d,i)=>{if(d.mode&&d.mode!=='auto')return;const X=d.axis==='x';for(const s of [-1,1]){const o=(d.width??2.4)/2+.42,n=s*.21,id=(i+(s>0))%3?'intercom':'extinguisher',y=0;put(id,X?d.x+n:d.x+o*s,y,X?d.z-o*s:d.z+n,X?s*Math.PI/2:s>0?0:Math.PI);}});
   for(const m of site.rooms){if(m.open||m.kind==='corridor'||m.kind==='nest')continue;const H=m.tall??site.height;for(const s of [-1,1]){put('cable_tray',m.x+s*3.4,H-.42,m.z-1.25,Math.PI/2);put('cable_tray',m.x+s*3.4,H-.42,m.z+1.25,Math.PI/2);}}}
- for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
+ for(const [id,list] of by){let slots=id==='ops_table'?createHadleyTableScreen(T,site,ctx.own):null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
   if(id==='medlab_tank'){const glass=new T.MeshPhysicalMaterial({color:0xc5d5d4,roughness:.22,metalness:.05,transparent:true,opacity:.18,depthWrite:false,side:T.FrontSide,clearcoat:.65,vertexColors:true}),light=new T.MeshStandardMaterial({color:0x92b9c9,emissive:0xb8deef,emissiveIntensity:1.5,roughness:.3});ctx.own.push(glass,light);slots={glass,lamp:light};}
   if(id==='medlab_tank'){for(const p of site.props.filter(p=>p.kind==='tank'&&!p.live)){const g=buildMany(id,[{x:0,y:0,z:0}],{slots});g.name=p.id??`medlab_tank:${p.x},${p.z}`;g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;g.scale.setScalar(p.scale??1);g.userData.cavity={center:{x:0,y:1.324,z:0},radius:.137,minY:1.067,maxY:1.581,safeRadius:.128,safeMinY:1.082,safeMaxY:1.566};let n=0;for(const part of machineParts(id))for(const surface of part.meshes){const m=g.children[n++];m.name=`stasis:${part.name}:${surface.slot}`;if(surface.slot==='glass'){m.renderOrder=10;m.receiveShadow=false;}}out.add(g);}}
   else out.add(buildMany(id,list,{slots}));}
- for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}
-  if(p.kind==='tank'&&site.passages){const record=site.specimens?.find(q=>q.propId===p.id),h=buildFacehugger(Math.round(p.x+p.z));h.root.name=record?.id??p.specimenId??`specimen:${p.id??`${p.x},${p.z}`}`;h.root.scale.setScalar(p.scale??1);h.root.rotation.y=record?.yaw??p.yaw;h.root.position.set(record?.x??p.x,record?.y??p.y+1.324,record?.z??p.z);h.root.userData={...h.root.userData,contained:true,specimenId:record?.id??p.specimenId,propId:p.id,recorded:Boolean(record?.recorded)};animateFacehugger(h,0,{contained:true});ctx.specimens.push({h,record});out.add(h.root);}}
+ for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);if(w.userData.dispose)ctx.own.push(w.userData);out.add(g);}
+  if(p.kind==='tank'&&(site.passages||site.specimens?.some(q=>q.propId===p.id))){const record=site.specimens?.find(q=>q.propId===p.id),h=buildFacehugger(Math.round(p.x+p.z));h.root.name=record?.id??p.specimenId??`specimen:${p.id??`${p.x},${p.z}`}`;h.root.scale.setScalar(p.scale??1);h.root.rotation.y=record?.yaw??p.yaw;h.root.position.set(record?.x??p.x,record?.y??p.y+1.324,record?.z??p.z);h.root.userData={...h.root.userData,contained:true,specimenId:record?.id??p.specimenId,propId:p.id,recorded:Boolean(record?.recorded)};animateFacehugger(h,0,{contained:true});ctx.specimens.push({h,record});out.add(h.root);}}
  return out;}
 let flakeMap=null;export const flake=T=>{if(!flakeMap){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);flakeMap=new T.CanvasTexture(c);}return flakeMap;};
 const rocks=[];function rockGeo(T,i){if(!rocks[i]){const g=new T.SphereGeometry(1,44,30),p=g.attributes.position,u=g.attributes.uv,r=rng('rock'+i),w=Array.from({length:14},()=>{const a=r()*6.28,b=r()*2-1,c=Math.sqrt(1-b*b);return [Math.cos(a)*c,b,Math.sin(a)*c,.42+r()*.38];}),k=Array.from({length:5},()=>[r()*3+1,r()*3+1,r()*3+1,r()*6]);for(let n=0;n<p.count;n++){const x=p.getX(n),y=p.getY(n),z=p.getZ(n);let s=1;
@@ -248,6 +255,9 @@ const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.h
 export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null}={}){
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
+ const outsideAt=eye=>site.outdoorAt?site.outdoorAt(eye.x,eye.z):!site.indoor||Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
+ // Sculpted fossils carry their own relief; wall tiles would paint false ribs across it.
+ const sculpture=(slot,color)=>keep(new T.MeshStandardMaterial({name:'derelict-sculpture:'+slot,color,roughness:1,metalness:0,vertexColors:true}));
  const height=site.height,grown=['resin','bio','derelict'].includes(pal.style),wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
  ctx.rock=keep(enhance(new T.MeshStandardMaterial({...groundTex(T),color:new T.Color(S.ground).multiplyScalar(.95)}),'ground'));ctx.rock.normalScale.setScalar(1.5);
@@ -255,27 +265,36 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const walls=site.boxes.filter(b=>['wall','lintel','fence'].includes(b.mat));
  if(walls.length)mesh(mergeBoxes(T,walls,height>4?5.2:3.4),wallM);
  if(site.indoor){
-  const half=CELL/2;mesh(mergeBoxes(T,site.rooms.filter(r=>!r.pit&&(!site.derelict||!r.open)&&(!site.passages||!r.open&&r.kind!=='corridor')).map(r=>({min:[r.x-half,-.3,r.z-half],max:[r.x+half,0,r.z+half]})),5),floorM,false);root.userData.floor=root.children.at(-1);
-  const roof=site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor'));const ceilM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal,pal.ceil)),'world'));if(roof.length)mesh(mergeBoxes(T,roof.map(r=>({min:[r.x-half,r.tall??height,r.z-half],max:[r.x+half,(r.tall??height)+.3,r.z+half]})),5),ceilM,false);
+  const half=CELL/2,adapted=Boolean(site.authored||site.deckBounds);
+  const floorRects=site.floorRects??site.rooms.filter(r=>!r.pit&&(!site.derelict||!r.open)&&(!site.passages||!r.open&&r.kind!=='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:0,deck:r.deck}));
+  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')&&r.id!==site.opsArchitecture?.room).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));
+  const slabs=(rects,ceiling,m)=>{const {pieces,openings}=adapted?cutShaftSlabs(site,rects,{ceiling}):{pieces:rects,openings:[]},g=new T.Group();
+   if(pieces.length){const o=mesh(mergeBoxes(T,pieces.map(r=>({min:[r.minX,ceiling?r.y:(r.y??0)-.3,r.minZ],max:[r.maxX,ceiling?r.y+.3:r.y??0,r.maxZ]})),5),m,false);g.add(o);}
+   for(const w of openings){const r=rects.find(r=>(r.deck===undefined||r.deck===w.deck)&&w.x>=r.minX-.8&&w.x<=r.maxX+.8&&w.z>=r.minZ-.8&&w.z<=r.maxZ+.8);if(r){const o=mesh(shaftCollarGeometry(T,w,(r.y??0)+.01),m,false);g.add(o);}}
+   root.add(g);return g;};
+  root.userData.floor=slabs(floorRects,false,floorM);
+  const ceilM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal,pal.ceil)),'world'));root.userData.roof=slabs(roofRects,true,ceilM);
   // Structure breaks the flat walls: ribs, ceiling beams, ducts and cable runs.
   const ribs=[],pipes=[];const free=(r,dx,dz)=>{const n=site.rooms.find(q=>q.gx===r.gx+dx&&q.gz===r.gz+dz);return !n||!site.links.some(l=>l.wide&&((l.a===r.id&&l.b===n.id)||(l.b===r.id&&l.a===n.id)));};
-  for(const r of site.rooms){if(site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
+  for(const r of site.rooms){if(site.authored||site.derelict||r.open||r.id===site.opsArchitecture?.room||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
     ribs.push({min:[r.x-4.8,height-.22,r.z+s*1.75-.13],max:[r.x+4.8,height,r.z+s*1.75+.13]});pipes.push({min:[r.x-5,height-.46,r.z+s*3.4-.17],max:[r.x+5,height-.12,r.z+s*3.4+.17]});}}
   if(ribs.length)mesh(mergeBoxes(T,ribs,2.6),keep(enhance(new T.MeshStandardMaterial({color:grown?0x8a8578:0xa9b2b4,map:wallM.map,normalMap:wallM.normalMap,roughnessMap:wallM.roughnessMap,metalnessMap:wallM.metalnessMap,roughness:1,metalness:1}),grown?'resin':'world')));if(pipes.length)mesh(mergeBoxes(T,pipes,1.4),mat('duct',pal.style==='resin'?0x1f1c19:0x4a5052,{rough:.5,metal:.45}));
   const pressed=(pal.style==='colony'||pal.style==='ship')&&machineReady('colony_door')&&site.doors.length;
-  if(pressed){const at=site.doors.map(d=>({x:d.x,z:d.z,yaw:d.axis==='x'?Math.PI/2:0}));root.add(buildMany('colony_door',at,{only:['frame']}));site.doors.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,0,d.z);if(d.axis==='x')g.rotation.y=Math.PI/2;const lm=new T.Mesh(new T.BoxGeometry(.36,.07,.86),mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8}));lm.position.set(0,2.72,0);g.add(lm);root.add(g);doors.push({d,lm,i,open:-1});});slide=[1,-1].map(s=>{const g=buildMany('colony_door',at,{only:[s>0?'leaf_l':'leaf_r']});for(const m of g.children)m.frustumCulled=false;root.add(g);return {s,g};});}
+  if(pressed){const at=site.doors.map(d=>({x:d.x,z:d.z,yaw:d.axis==='x'?Math.PI/2:0,sx:site.authored?d.width/2.4:1}));root.add(buildMany('colony_door',at,{only:['frame']}));site.doors.forEach((d,i)=>{const g=new T.Group();g.position.set(d.x,0,d.z);if(d.axis==='x')g.rotation.y=Math.PI/2;const lm=new T.Mesh(new T.BoxGeometry(.36,.07,.86),mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8}));lm.position.set(0,2.72,0);g.add(lm);root.add(g);doors.push({d,lm,i,open:-1});});slide=[1,-1].map(s=>{const g=buildMany('colony_door',at,{only:[s>0?'leaf_l':'leaf_r']});for(const m of g.children)m.frustumCulled=false;root.add(g);return {s,g};});}
   else for(const d of site.doors){const g=new T.Group();g.position.set(d.x,0,d.z);if(d.axis==='x')g.rotation.y=Math.PI/2;const leaves=[-1,1].map(s=>{const o=new T.Group();const pnl=new T.Mesh(new T.BoxGeometry(d.width/2,2.5,.14),pal.style==='resin'?mat('resin',0x2b241d,{rough:.26,metal:.2}):mat('door'+pal.style,{bio:0x34362f}[pal.style]??0x5b625a,{rough:.55,metal:.45}));pnl.position.set(s*d.width/4,1.25,0);pnl.castShadow=pnl.receiveShadow=true;o.add(pnl);const st=new T.Mesh(new T.BoxGeometry(.3,.5,.16),mat('pdark',0x24282a,{rough:.6,metal:.4}));st.position.set(s*.24,1.3,0);o.add(st);const wn=new T.Mesh(new T.BoxGeometry(.4,.26,.15),mat('dwin',0x10181c,{rough:.1,metal:.6}));wn.position.set(s*.72,1.75,0);o.add(wn);g.add(o);return o;});
    const lm=new T.Mesh(new T.BoxGeometry(.5,.07,.5),mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8}));lm.position.set(0,2.58,0);g.add(lm);const frame=pal.style==='bio'||pal.style==='resin'?mat('bio',0x3d3f38,{rough:.42,metal:.3}):mat('pyl',0xb08a2c,{rough:.6,metal:.25});for(const s of [-1,1]){const j=new T.Mesh(new T.BoxGeometry(.12,2.6,.56),frame);j.position.set(s*(d.width/2+.02),1.3,0);j.castShadow=true;g.add(j);}if(pal.style==='resin')for(const [i,o] of leaves.entries())for(let k=0;k<17;k++){const s=i?1:-1,n=k*1.7+i*5.3+d.x,e=new T.TubeGeometry(new T.CatmullRomCurve3([0,.33,.66,1].map(q=>new T.Vector3(s*(q*d.width/2+.02),.08+k*.15+Math.sin(n*2.1+q*4)*.24+q*Math.sin(n*3)*.4,(k%2?1:-1)*(.06+Math.sin(q*3.1)*(.05+k%4*.02))))),10,.022+k%5*.013,7);keep(e);const v=new T.Mesh(e,mat('resin',0x2b241d,{rough:.26,metal:.2}));v.castShadow=true;o.add(v);}root.add(g);doors.push({d,leaves,lm});}
   for(const v of site.vents){const o=new T.Mesh(new T.BoxGeometry(1.1,.06,1.1),mat('pdark',0x24282a,{rough:.6,metal:.4}));o.position.set(v.x,height-.02,v.z);root.add(o);for(let i=0;i<5;i++){const s=new T.Mesh(new T.BoxGeometry(1,.05,.06),mat('steel',0x6c7375,{rough:.55,metal:.45}));s.position.set(v.x,height-.06,v.z-.4+i*.2);root.add(s);}}
  }
  for(const p of site.props)if(p.kind!=='tree'&&!p.live){const g=buildProp(T,p,ctx);if(p.kind==='loader'&&site.airlock){parkedLoader=g;g.name='parked-loader';}root.add(g);}
  root.add(buildFurniture(T,site,ctx));
+ const hadleyOps=createHadleyOpsView(T,site,own);if(hadleyOps)root.add(hadleyOps.root);
+ const sentryCommand=site.sentryConsole?createSentryCommandView(T,site.sentryConsole,own):null;if(sentryCommand)root.add(sentryCommand.root);
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));
  else if(site.passages&&machineReady('colony_corridor'))root.add(buildMany('colony_corridor',site.passages.flatMap(p=>[-2.4,2.4].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?Math.PI/2:0,sz:1.2})))));
- if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
+ if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:sculpture('fossil',0x48463f),carbon:sculpture('carbon',0x242622)}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
  if(site.derelict){
-  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};
+  const fossil=sculpture('fossil',0x48463f),slots={fossil};
   if(machineReady('derelict_arch')){const at=site.derelictRibs.flatMap(q=>[-3,0,3].map(z=>({x:q.x,z:q.z+z,s:q.height/5.3,sx:1,sz:1})));root.add(buildMany('derelict_arch',at,{slots}));}
   if(machineReady('derelict_wall')){const at=[];for(const q of site.rooms.filter(q=>!q.open))for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]]){const linked=site.links.some(l=>[l.a,l.b].includes(q.id)&&site.rooms.some(r=>r.id!==q.id&&[l.a,l.b].includes(r.id)&&r.gx===q.gx+dx&&r.gz===q.gz+dz));for(const o of [-3.75,-1.25,1.25,3.75]){if(linked&&Math.abs(o)<2)continue;at.push({x:q.x+dx*4.65+(dz?o:0),z:q.z+dz*4.65+(dx?o:0),yaw:dx?-dx*Math.PI/2:dz>0?Math.PI:0,s:(q.tall??site.height)/5.3,sx:1,sz:1});}}root.add(buildMany('derelict_wall',at,{slots}));}
  }
@@ -286,7 +305,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  for(const l of site.lamps){if(l.bare)continue;const m=mat('tube'+(l.flicker?'f':''),0xffffff,{emissive:pal.lamp,glow:l.flicker?.7:2.4});const o=new T.Mesh(l.outdoor?new T.SphereGeometry(.16,10,8):new T.BoxGeometry(2.2,.09,.3),m);o.position.set(l.x,l.y,l.z);o.userData.outdoor=l.outdoor;root.add(o);keep(o.geometry);lampMeshes.push(o);}
  if(outdoor){
   skyMesh=buildSky(T,S,site.seed);root.add(skyMesh);
-  const {minX,maxX,minZ,maxZ}=site.bounds,W=Math.max(maxX-minX,maxZ-minZ)+(site.horizon?620:site.colony?260:200),seg=site.yard?quality>.5?170:110:site.horizon?130:site.indoor?40:Math.round(110*Math.max(.6,quality)),g=new T.PlaneGeometry(W,W,seg,seg);g.rotateX(-Math.PI/2);const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,p=g.attributes.position,col=[],c0=new T.Color(S.ground),r=rng('g'+site.id);
+  const {minX,maxX,minZ,maxZ}=site.exterior?.bounds??site.bounds,W=Math.max(maxX-minX,maxZ-minZ)+(site.horizon?620:site.colony?260:200),seg=site.yard?quality>.5?170:110:site.horizon?130:site.indoor?40:Math.round(110*Math.max(.6,quality)),g=new T.PlaneGeometry(W,W,seg,seg);g.rotateX(-Math.PI/2);const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,p=g.attributes.position,col=[],c0=new T.Color(S.ground),r=rng('g'+site.id);
   const far=(x,z)=>{const dx=Math.max(minX-x,x-maxX,0),dz=Math.max(minZ-z,z-maxZ,0),d=Math.max(0,Math.hypot(dx,dz)-(site.horizon?14:0));return d<=0?0:Math.min(26,d*d*.006+d*.12)*(.45+.55*Math.sin(x*.045+z*.03)*Math.sin(z*.06-x*.021)+.25);};
   for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cz,h=far(x,z)*(site.horizon?.16:1);p.setXYZ(i,x,(site.indoor?(site.passages||site.derelict?-.04:-.34):site.ground(x,z))+Math.max(0,h),z);const k=.82+r()*.2+Math.sin(x*.11)*Math.sin(z*.09)*.12;col.push(c0.r*k,c0.g*k,c0.b*k);}
   g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*W/6,uv.getY(i)*W/6);
@@ -330,6 +349,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x,q.l.y-.35,q.l.z);const f=q.l.flicker?(Math.sin(time*23+i)+Math.sin(time*7.3+q.l.x)>.35?1:.12):1,fade=Math.max(0,1-Math.sqrt(q.d)/34);p.intensity=(q.l.outdoor?26:lived(site)?34:21)*f*fade*(dark?.05:1)*(off&&!q.l.outdoor?i<1?.1:0:1)*(height>4?1.7:1);p.color.set(off||alarm>0&&i%2?0xff3b22:pal.lamp);});
  }
 
+ const deckClip=createDeckClipView(T,renderer,site,own),outdoorDeck=site.exterior?.deck??site.rooms.find(r=>r.open)?.deck;
+ deckClip.apply(root,[skyMesh,ground]);deckClip.update(site.spawn);
  return {root,specimens:ctx.specimens,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
   // Air for the volumetric pass.
   air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(lived(site)?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
@@ -343,22 +364,25 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    mm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
    const off=[floorMesh,...hidden].filter(o=>o?.visible);off.forEach(o=>o.visible=false);const tone=renderer.toneMapping,au=renderer.shadowMap.autoUpdate;renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.autoUpdate=false;const on=shared.planarOn.value;shared.planarOn.value=0;renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,mcam);renderer.setRenderTarget(null);shared.planarOn.value=on;renderer.toneMapping=tone;renderer.shadowMap.autoUpdate=au;off.forEach(o=>o.visible=true);
   },
-  update(dt,eye,{alarm=0,dark=false,off=false}={}){
-   if(off!==dimmed){dimmed=off;for(const o of lampMeshes){o.userData.lit??=o.material;o.material=off&&!o.userData.outdoor?mat('tubeoff',0x5c6260,{rough:.4}):o.userData.lit;}}
+  update(dt,eye,{alarm=0,dark=false,off=false,sentryCommandContext=null,chartPoint=null}={}){
+   const deck=deckClip.update(chartPoint??eye);if(ground&&site.deckBounds)ground.visible=deck===outdoorDeck;
+   sentryCommand?.update(sentryCommandContext);
+   if(off!==dimmed){dimmed=off;for(const o of lampMeshes){o.userData.lit??=o.material;o.material=off&&!o.userData.outdoor?mat('tubeoff',0x5c6260,{rough:.4}):o.userData.lit;deckClip.apply(o);}}
    time+=dt;shared.time.value=time;lighting={alarm,dark,off};
    for(const {h,record} of ctx.specimens){animateFacehugger(h,dt,{contained:true});h.root.userData.recorded=Boolean(record?.recorded);}
-   if(street.length){const out=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));for(const g of street)g.visible=out||!['hh_operations','derelict_hull'].includes(g.name);}
+   if(street.length){const out=outsideAt(eye);for(const g of street)g.visible=out||!['hh_operations','derelict_hull'].includes(g.name);}
    if(archiveAirlock){const k=site.airlock.open,o=k*k*(3-2*k);for(const {leaf,x,s} of archiveAirlock.leaves)leaf.position.x=x+s*1.8*o;}
    if(parkedLoader)parkedLoader.visible=site.airlock.loader==='parked';
-   if(slide)for(const q of doors){if(q.open===q.d.open)continue;q.open=q.d.open;const o=q.open*q.open*(3-2*q.open);for(const {s,g} of slide){sm.makeRotationY(q.d.axis==='x'?Math.PI/2:0);sm.setPosition(q.d.x,0,q.d.z);sp.makeTranslation(s*(.6+o*1.14),0,0);sm.multiply(sp);for(const m of g.children){m.setMatrixAt(q.i,sm);m.instanceMatrix.needsUpdate=true;}}}
+   if(slide)for(const q of doors){if(q.open===q.d.open)continue;q.open=q.d.open;const o=q.open*q.open*(3-2*q.open);for(const {s,g} of slide){sm.makeRotationY(q.d.axis==='x'?Math.PI/2:0);sm.setPosition(q.d.x,0,q.d.z);if(site.authored){sp.makeScale(q.d.width/2.4,1,1);sm.multiply(sp);}sp.makeTranslation(s*(.6+o*1.14),0,0);sm.multiply(sp);for(const m of g.children){m.setMatrixAt(q.i,sm);m.instanceMatrix.needsUpdate=true;}}}
    for(const {d,leaves,lm} of doors){const o=d.open*d.open*(3-2*d.open);if(leaves)leaves[0].position.x=-o*(d.width/2-.04);if(leaves)leaves[1].position.x=o*(d.width/2-.04);lm.material=d.welded||d.mode==='crank'&&!d.jacked?mat('dl1',0x140200,{emissive:0xff3a1a,glow:2}):d.mode==='panel'&&d.open<.5?mat('dl2',0x140a00,{emissive:0xffa62a,glow:1.8}):mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8});}
+   for(const {lm} of doors)deckClip.apply(lm);
    // Only the closest lamps are real lights; the others stay emissive tubes.
    lightAt(eye);
    if(skyMesh){skyMesh.position.set(eye.x,0,eye.z);skyMesh.material.uniforms.time.value=time;}
    if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x+SUN[0],SUN[1],eye.z+SUN[2]);}
-   if(this.air.sky&&site.indoor)this.air.sky.open=Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
-   if(weather){const inside=site.indoor&&!site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2);weather.visible=!inside;const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
+   if(this.air.sky&&site.indoor)this.air.sky.open=outsideAt(eye);
+   if(weather){weather.visible=outsideAt(eye);const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
   },
-  dispose(){release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
+  dispose(){deckClip.dispose();release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
  };
 }

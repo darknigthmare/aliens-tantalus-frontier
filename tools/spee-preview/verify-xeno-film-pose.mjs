@@ -215,10 +215,13 @@ for(const sex of ['male','female'])test(`M41A underbarrel pump follows accepted 
 });
 
 test('M41A fallback cycles its existing lower fore-end without moving the barrel',()=>{
- const pump=fallbackM41a.getObjectByName('pump'),rest=pump.position.z,fixed=fallbackM41a.children.filter(o=>o!==pump),positions=fixed.map(o=>o.position.toArray());assert.ok(pump.children.length>0);assert.deepEqual(fallbackM41a.userData.glMuzzle,[0,0,.614]);
+ const pump=fallbackM41a.getObjectByName('pump'),rest=pump.position.z,fixed=fallbackM41a.children.filter(o=>o!==pump),positions=fixed.map(o=>o.position.toArray());assert.ok(pump.children.length>0);
+ // The former [0,0,.614] was the uncalibrated primitive's local tip, not a metre-space contract.
+ const actualTip=(poison=0)=>{fallbackM41a.updateMatrixWorld(true);const tip=new T.Vector3(...fallbackM41a.userData.glMuzzle).applyMatrix4(fallbackM41a.matrixWorld),axis=new T.Vector3(0,0,1).transformDirection(fallbackM41a.matrixWorld),ray=new T.Raycaster(tip.addScaledVector(axis,.02+poison),axis.negate(),0,.03),hit=ray.intersectObject(fallbackM41a,true)[0];assert.ok(hit&&Math.abs(hit.distance-.02)<.0001,'accepted grenade emitter meets the actual visible barrel cap');};
+ actualTip();assert.throws(()=>actualTip(.04),/actual visible barrel cap/);
  assert.equal(animateWeapon(fallbackM41a,.38),0);assert.equal(pump.position.z,rest);
  assert.equal(animateWeapon(fallbackM41a,Infinity,.38),-.075);assert.equal(pump.position.z,rest-.075);assert.deepEqual(fixed.map(o=>o.position.toArray()),positions,'barrel and body stay fixed');
- assert.equal(animateWeapon(fallbackM41a,Infinity,.7),0);assert.equal(pump.position.z,rest);
+ assert.equal(animateWeapon(fallbackM41a,Infinity,.7),0);assert.equal(pump.position.z,rest);actualTip();
 });
 
 for(const sex of ['male','female'])test(`M41A ${sex} idle and aimed launches match the accepted direction without stretching hands`,()=>{

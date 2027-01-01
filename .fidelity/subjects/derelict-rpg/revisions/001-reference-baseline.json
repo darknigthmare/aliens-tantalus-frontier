@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "subject": "derelict-rpg",
+  "revision": 1,
+  "status": "OWNER_AUTHORIZED_EXTRAPOLATION_NOT_1_TO_1_APPROVAL",
+  "authorization": "Separate RPG variant based on the films and coherent extrapolation.",
+  "references": [
+    "https://www.avpcentral.com/space-jockey-ships"
+  ],
+  "scope": "Unchanged exterior mesh; a separate lower egg-hold route is an original SPEE extrapolation.",
+  "anchors": {
+    "filmMission": "homage-derelict",
+    "rpgMission": "homage-derelict-rpg",
+    "hullPose": [
+      0,
+      0,
+      15
+    ],
+    "entrance": [
+      -30,
+      0,
+      -25
+    ]
+  },
+  "unknowns": [
+    "Absolute hull and interior dimensions.",
+    "Unseen connecting spaces.",
+    "A canonical RPG map for this ship."
+  ],
+  "adaptations": [
+    "Lower deck and connecting shaft are authored for this variant.",
+    "2H separation is an engine convention, not a film measurement."
+  ]
+}

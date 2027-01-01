@@ -512,24 +512,32 @@ test('release runner includes the complete Earth suite once and keeps other glob
     'modules/unreviewed/tests/*.test.mjs', directory + '*.test.mjs;echo'])
     assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test ' + file }));
 });
-test('release runner expands SPEE once, includes only the two reviewed cargo render tests and rejects neighbouring globs', async () => {
+test('release runner expands SPEE once, includes exactly four reviewed Three render tests and rejects neighbouring entries', async () => {
   const directory = 'scripts/';
   const expected = (await readdir(new URL('../' + directory, import.meta.url)))
     .filter(name => /^verify-spee-[a-z0-9-]+\.mjs$/.test(name)).map(name => directory + name);
-  const rendered = ['tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs'];
+  const rendered = ['tools/spee-preview/verify-dropship-cargo-view.mjs', 'tools/spee-preview/verify-cargo-mode.mjs',
+    'tools/spee-preview/verify-rpg-deck-clip.mjs', 'tools/spee-preview/verify-rpg-floor-view.mjs'];
   assert.ok(expected.includes('scripts/verify-spee-dropship-cargo.mjs'));
   assert.ok(expected.includes('scripts/verify-spee-cargo-field.mjs'));
+  for (const path of ['scripts/verify-spee-scenario-variants.mjs', 'scripts/verify-spee-hadley-rpg.mjs',
+    'scripts/verify-spee-derelict-rpg.mjs']) assert.ok(expected.includes(path), path);
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   const actual = collectReleaseTestsV143({
-    'test:spee': 'node --test scripts/verify-spee-*.mjs',
-    'test:cargo': 'node --test scripts/verify-spee-dropship-cargo.mjs ' + rendered.join(' '),
-    'test:spee-alias': 'node --test scripts/verify-spee-*.mjs'
+    'test:spee': pkg.scripts['test:spee'],
+    'test:cargo': pkg.scripts['test:spee:cargo'],
+    'test:variants': pkg.scripts['test:spee:variants'],
+    'test:spee-alias': pkg.scripts['test:spee']
   });
   assert.deepEqual(actual, [...expected, ...rendered].sort());
-  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   const complete = collectReleaseTestsV143(pkg.scripts);
+  assert.deepEqual(complete.filter(path => path.startsWith('tools/')), [...rendered].sort());
   for (const path of [...expected, ...rendered]) assert.equal(complete.filter(file => file === path).length, 1, path);
   for (const file of ['scripts/verify-*.mjs','scripts/verify-spee-*.mjs;echo',
-    'tools/spee-preview/*.mjs','tools/spee-preview/verify-cargo-mode-other.mjs','tools/spee-preview/../verify-cargo-mode.mjs'])
+    'tools/spee-preview/*.mjs','tools/spee-preview/verify-cargo-mode-other.mjs','tools/spee-preview/../verify-cargo-mode.mjs',
+    'tools/spee-preview/verify-rpg-*.mjs','tools/spee-preview/verify-rpg-deck-clip-other.mjs',
+    'tools/spee-preview/verify-rpg-floor-view-other.mjs','tools/spee-preview/../verify-rpg-floor-view.mjs',
+    'tools/spee-preview/verify-rpg-floor-view.mjs;echo','tools/spee-preview/verify-rpg-floor-view.mjs?qa=1'])
     assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test ' + file }));
 });
 test('release and save format are distinct; package and runtime agree', async () => {

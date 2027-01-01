@@ -336,7 +336,16 @@ def main():
                 page.goto(earth_url, wait_until="networkidle")
             page.locator('#shell[data-state="title"]').wait_for()
             assert page.evaluate("()=>typeof window.__EARTH_QA") == "undefined", "QA observer exposed on normal route"
-            assert "12.0.0" in page.locator("#panel").inner_text(), "Title version is not 12.0.0"
+            # Exact player copy from dlc-voice-texts-v188; the layer removes
+            # production versions without changing the admitted V12 runtime.
+            title_notices = {
+                "Alien: Earth — Les enfants de Neverland": "Dialogues et plans originaux · Les enfants de Neverland.",
+                "Alien: Earth — The children of Neverland": "Original dialogue and maps · The children of Neverland.",
+            }
+            title = page.title()
+            assert title in title_notices, f"Unexpected Earth player title: {title}"
+            assert title_notices[title] in page.locator("#panel").inner_text().splitlines(), "Exact Earth player notice missing"
+            report["normalTitle"] = {"title": title, "notice": title_notices[title]}
             page.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))")
             page.wait_for_timeout(200)
             assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Title/visibility overwrote existing Earth save"
