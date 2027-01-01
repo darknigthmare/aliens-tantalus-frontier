@@ -14,7 +14,7 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
   const v=new T.Mesh(geo,m);v.position.set(x,y,z);v.scale.set(w,h,d);parent.add(v);return v;
  }
  let ring,blue,white,ink;
- if(site.lanes){
+ if(site.lanes?.length){
   ring=keep(new T.CircleGeometry(1,32));
   blue=signal(0x256bd2);white=signal(0xfafdfb);ink=signal(0x13100f);
   const lane=new T.Group();lane.name='lane-C-02';root.add(lane);

@@ -9,10 +9,17 @@ function body(r,id,kind,orbitM,parentMass){
  const pressurePa=r()<.35?0:Math.round(range(r,100,250000));
  return {id,kind,provenance:'ORIGINAL',radiusM,massKg,gravity:G*massKg/radiusM**2,orbitM,periodSeconds:2*Math.PI*Math.sqrt(orbitM**3/(G*(parentMass+massKg))),atmosphere:{pressurePa,kind:pressurePa===0?'vacuum':'unclassified'},moons:[]};
 }
-export function generateSystem(seed,cell){
+function startSystem(seed,cell){
  if(!Number.isSafeInteger(seed)||!Array.isArray(cell)||cell.length!==3||!cell.every(Number.isSafeInteger))throw Error('Invalid system address');
  const id=GENERATOR+':'+seed+':'+cell.join(','),r=rng(id);
  const star={id:id+':star',massKg:range(r,.35,1.8)*1.98847e30,temperatureK:Math.round(range(r,3200,8500)),provenance:'ORIGINAL'};
+ return {id,r,star};
+}
+// An address can be drawn and targeted without allocating a single planet.
+// Both paths consume the same two stellar draws from the original V1 seed.
+export function stellarSeed(seed,cell){return startSystem(seed,cell).star;}
+export function generateSystem(seed,cell){
+ const {id,r,star}=startSystem(seed,cell);
  const planets=[];let orbit=range(r,.15,.6)*AU;
  const count=1+Math.floor(r()*8);
  for(let i=0;i<count;i++){const p=body(r,id+':p'+i,'planet',orbit,star.massKg);const n=Math.floor(r()*4);let moonOrbit=p.radiusM*5;for(let j=0;j<n;j++){p.moons.push(body(r,p.id+':m'+j,'moon',moonOrbit,p.massKg));moonOrbit*=2;}planets.push(p);orbit*=range(r,1.5,2.1);}

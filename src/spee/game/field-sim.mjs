@@ -156,7 +156,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  let airlockAge=sulaco?.state.airlockFlushed?Math.max(0,Number(resume?.sulaco?.airlockAge)||0):-1;
  if(sulaco)player.loader=sulaco.state.powerLoaderEquipped&&!sulaco.state.airlockFlushed;
  const savedProjectiles=resume?.projectiles??[];let projectileSerial=resume?.projectileSerial??0;
- const projectiles=readProjectiles(savedProjectiles,projectileSerial,canOwn,GRENADE_FLIGHT);
+ const projectiles=readProjectiles(savedProjectiles,projectileSerial,canOwn,site.gravityMps2?{...GRENADE_FLIGHT,gravity:site.gravityMps2}:GRENADE_FLIGHT);
  const savedSentries=resume?.sentries!==undefined?resume.sentries:[];
  if(resume?.sentryKits!==undefined&&!Number.isSafeInteger(resume.sentryKits)||!Number.isSafeInteger(player.turrets)||player.turrets<0||player.turrets>SENTRY_HANDLING.maxCount||!Array.isArray(savedSentries)||savedSentries.length>SENTRY_HANDLING.maxCount||savedSentries.some(q=>!q||typeof q.id!=='string'||!q.id||q.id.length>64||!['x','y','z','yaw','aimYaw','aimPitch','cool'].every(k=>Number.isFinite(q[k]))||Math.max(Math.abs(q.x),Math.abs(q.y),Math.abs(q.z))>1e6||Math.abs(q.yaw)>Math.PI+.000001||Math.abs(q.aimYaw)>Math.PI+.000001||Math.abs(wrap(q.aimYaw-q.yaw))>SENTRY_HANDLING.halfArc+.000001||Math.abs(q.aimPitch)>SENTRY_HANDLING.pitchLimit||!Number.isSafeInteger(q.rounds)||q.rounds<0||q.rounds>SENTRY_HANDLING.capacity||q.cool<0||q.cool>sentryDelay(q)||q.enabled!==undefined&&typeof q.enabled!=='boolean'||q.firing!==undefined&&(!Number.isFinite(q.firing)||q.firing<0||q.firing>.1))||new Set(savedSentries.map(q=>q.id)).size!==savedSentries.length)throw Error('Invalid field sentries');
  const fromArms=savedSentries.filter(t=>t.issue!==undefined);
@@ -724,7 +724,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   const n=Math.ceil(dt*120),h=dt/n;
   const ceiling=roofAt;
   for(let i=projectiles.length;i--;){const p=projectiles[i],preset=armProfile(p.weapon);let impact=false;
-   const gravity=site.zeroG||isMissile(preset)?0:GRENADE_FLIGHT.gravity,fuse=fused(preset);
+   const gravity=site.zeroG||isMissile(preset)?0:site.gravityMps2??GRENADE_FLIGHT.gravity,fuse=fused(preset);
    if(p.resting){p.age+=dt;if(p.age<fuse)continue;impact=true;}
    if(p.planted){
     p.age=Math.min(1,p.age+dt);
@@ -1181,8 +1181,8 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   else{const k=Math.min(1,dt*(player.grounded?11:2.5));player.vx+=(wx*sp-player.vx)*k;player.vz+=(wz*sp-player.vz)*k;if(player.latched||player.grabbedBy){player.vx*=.6;player.vz*=.6;}
    if(player.loader){const speed=Math.hypot(player.vx,player.vz);if(speed>sp){player.vx*=sp/speed;player.vz*=sp/speed;}}
    const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?LOADER_HANDLING.radius:.36,player.loader?LOADER_HANDLING.height:player.crouch?1.1:1.75);const g=floor(player.x,player.z);
-   if(input.jump&&!player.grabbedBy&&player.grounded&&!player.loader&&!player.crouch){player.vy=4.3;player.grounded=false;}
-   player.vy-=(site.underwater?3:9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
+   if(input.jump&&!player.grabbedBy&&player.grounded&&!player.loader&&!player.crouch){player.vy=site.jumpSpeedMps??4.3;player.grounded=false;}
+   player.vy-=(site.underwater?3:site.gravityMps2??9.81)*dt;player.y=y0+player.vy*dt;if(player.y<=g||(player.grounded&&y0-g<.5&&player.vy<=0)){player.y=g;player.vy=0;player.grounded=true;}}
   const v=Math.hypot(player.x-bx,player.z-bz)/dt;player.moving=v/3.5;player.running=v>4&&!site.zeroG&&!player.loader;
   // The one behind comes along by the harness, on the ground or adrift.
   if(body.s.drag){const m=mates.find(q=>q.id===body.s.drag),h=m&&haul(player,m);if(!m||!m.down||h.d>2.6)letGo();else if(h.x||h.z){slide(m,h.x,h.z,.3,.5);m.y=site.zeroG?player.y:floor(m.x,m.z);m.yaw=Math.atan2(player.x-m.x,player.z-m.z);if(dist(m,site.exit)<EXIT_SAFE&&!m.safe){m.safe=true;emit('mateSafe',{id:m.id});}}}
@@ -1199,7 +1199,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  let beads=0;
  function splash(e,acid){const n=2+Math.round(acid*2);for(let i=0;i<n;i++){const a=i/n*6.283+r(),v=.35+r()*.5;pools.push({id:'g'+(++beads),float:true,x:e.x,y:(e.mid??1)+(r()-.5)*.5,z:e.z,r:.05+r()*.08,vx:Math.sin(a)*v,vy:(r()-.45)*.4,vz:Math.cos(a)*v,until:time+20});}}
  function stepBead(p,dt){
-  if(!site.zeroG){p.vy-=9.81*dt;p.y+=p.vy*dt;const g=floor(p.x,p.z);if(p.y<=g+.05){p.float=false;p.y=g;p.r=p.r*4;p.until=Math.min(p.until,time+9);}return;}
+  if(!site.zeroG){p.vy-=(site.gravityMps2??9.81)*dt;p.y+=p.vy*dt;const g=floor(p.x,p.z);if(p.y<=g+.05){p.float=false;p.y=g;p.r=p.r*4;p.until=Math.min(p.until,time+9);}return;}
   const o={x:p.x,y:p.y-.15,z:p.z},b=slide(o,p.vx*dt,p.vz*dt,.14,.3);p.x=o.x;p.z=o.z;if(b[0])p.vx*=-.8;if(b[2])p.vz*=-.8;p.y+=p.vy*dt;if(p.y<.3||p.y>site.height-.4){p.vy*=-1;p.y=clamp(p.y,.3,site.height-.4);}
   if(!player.vehicle&&Math.hypot(p.x-player.x,p.z-player.z)<.48+p.r&&p.y>player.y-.1&&p.y<player.y+1.9){p.until=0;emit('bead',{x:p.x,z:p.z});hurtPlayer(9,'acid_burn');}
  }
@@ -1366,6 +1366,11 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  };
  stepSulaco(0);
  return {
+  // A ground sortie can return an incapacitated Marine to the landed craft.
+  // Normal campaign failures and training results keep their existing outcome.
+  ...(site.planetary&&mission.id==='patrol-surface'?{recoverMarine(){
+   if(player.health>0)return false;status='active';fail=null;player.health=25;player.down=0;emit('revived');return true;
+  }}:{}),
   strikePlate(index,amount){const e=enemies.find(q=>q.range?.index===index&&q.hp>0);if(!e||!Number.isFinite(amount)||amount<=0)return false;hitEnemy(e,amount,'vehicle','impact');return true;},
   mission,rig,site,nav,player,claws,access,fireteam,enemies,mates,civilians,pools,flares,projectiles,turrets,eggs,cocoons,loot,traces,syncM577Cargo,get solved(){return solved;},get pressure(){return pressure;},get sulaco(){return sulaco?{...sulaco.state,completed:sulaco.state.airlockFlushed&&airlockAge>=2.6,airlockAge}:null;},vehicle,get arsenal(){return gun;},medical:med,body,armed,allowed,
   get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},

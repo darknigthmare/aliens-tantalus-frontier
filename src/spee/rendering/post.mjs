@@ -57,6 +57,19 @@ void main(){vec2 q=vUv-.5;float v=dot(q,q);vec2 ca=q*v*.006*grain,u=vUv;
  c+=texture2D(tBloom,vUv).rgb*bloom;c*=1.-v*.75;c=aces(c);
 float n=fract(sin(dot(gl_FragCoord.xy+mod(time,10.)*37.,vec2(12.9898,78.233)))*43758.5453)-.5;c=mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c))+n*.018*grain*(1.-c*.6);gl_FragColor=vec4(c,1.);}`;
 
+// A flight deck has a second depth interval measured in real metres. Draw
+// its colour into the same HDR target and start a fresh depth buffer so far
+// geometry cannot erase switches a few centimetres from the observer.
+export function renderLayers(renderer,scene,camera,near=null){
+ renderer.render(scene,camera);
+ if(!near)return camera;
+ const auto=renderer.autoClear;
+ try{
+  renderer.autoClear=false;renderer.clearDepth();renderer.render(near.scene,near.camera);
+ }finally{renderer.autoClear=auto;}
+ return near.camera;
+}
+
 export function createImageChain(T,renderer,{ao=true,fog=true,bloom=true,samples=4,steps=14,temporal=true,fine=steps>=15}={}){
  const cam=new T.OrthographicCamera(-1,1,1,-1,0,1),tri=new T.Mesh(new T.PlaneGeometry(2,2)),sc=new T.Scene();tri.frustumCulled=false;sc.add(tri);
  const u=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{value:v}])),pass=(fs,un,extra={})=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:u(un),depthTest:false,depthWrite:false,toneMapped:false,...extra});
@@ -78,7 +91,7 @@ export function createImageChain(T,renderer,{ao=true,fog=true,bloom=true,samples
   stats:()=>current,
   setSize(w,h){w=Math.max(2,Math.floor(w));h=Math.max(2,Math.floor(h));if(w===W&&h===H)return;W=w;H=h;main.setSize(w,h);tMix.setSize(w,h);const a=w>>1,b=h>>1;prior.scene=null;for(const p of planes){p.depth.setSize(a,b);p.volume.setSize(a,b);}tRays.setSize(a,b);down.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));up.forEach((t,i)=>t.setSize(Math.max(2,w>>(i+1)),Math.max(2,h>>(i+1))));},
   // air: {colour, density, floorY, maxD, lights:[PointLight], torch, sun, sunPower}
-  render(scene,camera,{exposure=1,time=0,air=null,quality=0,token=scene,calm=false,sharpness=0,skipAO=false,edgeAA=false}={}){
+  render(scene,camera,{exposure=1,time=0,air=null,quality=0,token=scene,calm=false,sharpness=0,skipAO=false,edgeAA=false,foreground=null}={}){
    const prev=planes[1-index],out=planes[index],tAo=out.depth,tFog=out.volume;
    const occlusion=ao&&!skipAO&&quality<4;
    const f=fog&&air&&air.density>0&&air.colour?air:null;
@@ -86,7 +99,7 @@ export function createImageChain(T,renderer,{ao=true,fog=true,bloom=true,samples
    const march=Math.max(4,Math.round(steps*[1,.72,.54,.42,.3][Math.min(4,Math.max(0,quality|0))]));
    current={frame:++frame,ao:occlusion,fog:!!f,steps:f?march:0,beams:0,temporal:false,history:0,bloom:!!bloom&&quality<4,samples,edgeAA:!samples&&!!edgeAA};
    try{
-   renderer.toneMapping=T.NoToneMapping;renderer.setRenderTarget(main);renderer.clear();renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;
+   renderer.toneMapping=T.NoToneMapping;renderer.setRenderTarget(main);renderer.clear();camera=renderLayers(renderer,scene,camera,foreground);renderer.shadowMap.autoUpdate=false;
    const d=main.depthTexture;let src=main.texture;
    if(occlusion||f){
     const q=mAo.uniforms;q.tDepth.value=d;q.invP.value.copy(camera.projectionMatrixInverse);

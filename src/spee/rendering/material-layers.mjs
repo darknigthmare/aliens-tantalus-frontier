@@ -150,7 +150,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   m.userData.surfaceProfile=profile;m.onBeforeCompile=patch;m.customProgramCacheKey=key;m.needsUpdate=true;
   return profile;
  }
- function prepare(scene,{level=1,token=scene,time=0,force=false}={}){
+ function prepare(scene,{level=1,token=scene,time=0,force=false,foreground=null}={}){
   if(dead)return;
   const l=max<14?0:Math.min(2,Math.max(0,level|0)),changed=lastLevel!==l;
   if(changed){clear();lastLevel=l;}
@@ -168,7 +168,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
    };
    if(Array.isArray(o.material))o.material.forEach(take);else take(o.material);
   };
-  if(l>0||changed||initial>0)scene.traverseVisible(visit);
+  if(l>0||changed||initial>0){scene.traverseVisible(visit);foreground?.scene?.traverseVisible(visit);}
   initial=l;
   summary={meshes,standard:mats.size,affected:custom,counts};
  }

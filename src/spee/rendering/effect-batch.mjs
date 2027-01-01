@@ -1,5 +1,5 @@
 // Short-lived lights, trails, oriented waves and surface marks share a single draw.
-// Positions are world-space. A trail has two endpoints, a disc has a centre and normal.
+// Positions are in the batch parent frame. A trail has two endpoints, a disc has a centre and normal.
 export const SHAPE=Object.freeze({
  glow:0,flash:1,vapour:2,arc:3,web:4,
  line:5,cone:6,streak:7,
@@ -12,10 +12,10 @@ varying vec2 vLocal;
 varying vec4 vColour, vParams;
 void main(){
  float kind=aEnd.w;
- vec3 v=(viewMatrix*vec4(aStart.xyz,1.)).xyz;
+ vec3 v=(modelViewMatrix*vec4(aStart.xyz,1.)).xyz;
  float width=aStart.w;
  if(kind>=5. && kind<8.){
-  vec3 b=(viewMatrix*vec4(aEnd.xyz,1.)).xyz;
+  vec3 b=(modelViewMatrix*vec4(aEnd.xyz,1.)).xyz;
   vec3 r=cross(b-v,v);
   // A streak viewed along its axis collapses to a point. The sprite at its tip stays visible.
   float t=.5+.5*position.y;
@@ -24,7 +24,7 @@ void main(){
  }else if(kind>=8. && kind<=10.){
   vec3 n=dot(aEnd.xyz,aEnd.xyz)>.0001?normalize(aEnd.xyz):vec3(0.,1.,0.);
   vec3 right=normalize(cross(n,abs(n.y)<.98?vec3(0.,1.,0.):vec3(1.,0.,0.)));
-  v+=mat3(viewMatrix)*(right*position.x+cross(n,right)*position.y)*width;
+  v+=mat3(modelViewMatrix)*(right*position.x+cross(n,right)*position.y)*width;
  }else{
   v.xy+=position.xy*width;
  }

@@ -283,7 +283,7 @@ export function createOrdnance({site,player,gun,issued,enemies,mates,eggs,pools,
  }
  function stepBolt(q,dt){
   const p=armProfile(q.weapon),kind=q.kind;
-  const [,g,life]=BOLTS[kind],gravity=site.zeroG||p.base===34?0:g;
+  const [,g,life]=BOLTS[kind],gravity=site.zeroG||p.base===34?0:site.gravityMps2?g*site.gravityMps2/9.81:g;
   if(kind==='disc'&&q.age>=life)q.returning=true;
   if(q.returning){
    const a=eye(),L=dist(a,q);

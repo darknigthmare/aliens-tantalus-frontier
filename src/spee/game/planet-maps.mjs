@@ -2,15 +2,21 @@
 // the caller should fall back to its own terrain. No network or DOM here.
 import {longitudeRad as loop,wgsCurvature} from './solar-geodesy.mjs';
 const TAU=Math.PI*2,HPI=Math.PI/2,MAX_PATCHES=4;
-let world=null,version=0;
+let world=null,version=0,flight=null;
 const patches=[];
+const sources=()=>flight?.list??patches;
 const earth=b=>b?.id==='earth';
 const valid=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=HPI+1e-10;
 export const mapRevision=b=>earth(b)&&world?version:0;
+// A lightweight extent for the chart. The sampler retains the grid.
+export function flightFootprint(body){
+ const p=earth(body)&&world&&flight?.list[0];
+ return p?{lat:p.lat,lon:p.lon,radiusM:p.radius,halfLat:p.radius/p.north,halfLon:p.radius/p.east}:null;
+}
 export function mapMemory(){
  const globalBytes=world?world.topo.byteLength+world.land.byteLength+world.day.byteLength+(world.night?.byteLength??0):0;
- const localBytes=patches.reduce((sum,p)=>sum+p.grid.byteLength,0);
- return {globalBytes,localBytes,count:patches.length,version};
+ const localBytes=patches.reduce((sum,p)=>sum+p.grid.byteLength,0)+(flight?.list[0]?.grid.byteLength??0);
+ return {globalBytes,localBytes,count:patches.length+(flight?.list.length??0),version};
 }
 const checked=q=>{
  if(!Number.isInteger(q?.width)||!Number.isInteger(q?.height)||q.width!==q.height*2||q.width<4||q.width>8192||
@@ -40,8 +46,8 @@ export function setEarthAtlas({data,day,night}){
  return ++version;
 }
 export function clearEarthAtlas(){
- if(!world&&!patches.length)return;
- world=null;patches.length=0;version++;
+ if(!world&&!patches.length&&!flight)return;
+ world=null;patches.length=0;flight=null;version++;
 }
 // The images sample pixel centres. U wraps across the date line, V
 // clamps at each pole. Geographic north is at row zero.
@@ -90,12 +96,13 @@ export function mapHeight(body,lat,lon){
 function relief(lat,lon,waterOnly){
  const land=read(world.land,world.w,world.h,lat,lon);
  let water=land<128;
- if(waterOnly&&!patches.length)return water;
+ const local=sources();
+ if(waterOnly&&!local.length)return water;
  const weight=Math.max(0,(land-128)/127),shore=weight*weight*(3-2*weight);
  let metres=shore?read(world.topo,world.w,world.h,lat,lon)*shore:0;
  // A newer visit fades into the previous one in overlapping zones.
  // Positive measured heights can reveal an island hidden by the atlas.
- for(const p of patches){
+ for(const p of local){
   const x=loop(lon-p.lon)*p.east,y=(p.lat-lat)*p.north;
   const edge=1-Math.max(Math.abs(x),Math.abs(y))/p.radius;
   if(edge<=0)continue;
@@ -122,7 +129,7 @@ function relief(lat,lon,waterOnly){
 }
 // Keep only a bounded copy of the relief grid after a real V224 visit.
 // Its source uses degrees, east-positive and south-positive metres.
-export function captureEarthRelief(zone,{radius=1600,n=321}={}){
+export function makeEarthPatch(zone,{radius=1600,n=321}={}){
  if(!Number.isFinite(zone?.lon)||!Number.isFinite(zone.lat)||
   Math.abs(zone.lat)>84||!Number.isFinite(radius)||radius<50||radius>25000||
   !Number.isInteger(n)||n<3||n>513||typeof zone.patch!=='function')return false;
@@ -135,9 +142,40 @@ export function captureEarthRelief(zone,{radius=1600,n=321}={}){
  const {eastM,northM}=wgsCurvature(lat);
  const [e,s]=zone.projection?.metres?.(zone.lon+1,zone.lat-1)??[eastM*Math.PI/180,northM*Math.PI/180];
  if(!Number.isFinite(e)||!Number.isFinite(s)||e<=0||s<=0)return false;
- const i=patches.findIndex(p=>p.lat===lat&&p.lon===lon);
+ return {lat,lon,n,step,radius,grid,east:e*180/Math.PI,north:s*180/Math.PI};
+}
+export function captureEarthRelief(zone,options){
+ const patch=makeEarthPatch(zone,options);
+ if(!patch)return false;
+ const i=patches.findIndex(p=>p.lat===patch.lat&&p.lon===patch.lon);
  if(i>=0)patches.splice(i,1);
- patches.push({lat,lon,n,step,radius,grid,east:e*180/Math.PI,north:s*180/Math.PI});
+ patches.push(patch);
  while(patches.length>MAX_PATCHES)patches.shift();
- version++;return true;
+ if(!flight)version++;
+ return true;
+}
+
+// The free-flight checkpoint has one exact surface. While it owns a
+// terrain, the historical V224 visits must not influence that surface
+// or a resume on a different device. Closing an older view is harmless.
+export function beginFlightMap(){
+ const previous=sources(),owner={list:[]};
+ flight=owner;
+ if(previous.length)version++;
+ return {
+  owns:()=>flight===owner,
+  set(patch){
+   if(flight!==owner)return false;
+   if((owner.list[0]??null)===patch)return true;
+   owner.list=patch?[patch]:[];
+   version++;
+   return true;
+  },
+  dispose(){
+   if(flight!==owner)return;
+   flight=null;
+   if(owner.list.length||patches.length)version++;
+   owner.list=[];
+  }
+ };
 }
