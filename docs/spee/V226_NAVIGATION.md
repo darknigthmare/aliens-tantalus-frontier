@@ -51,7 +51,7 @@ Le journal conserve les huit dernières escales, 64 événements, 256 identifian
 | Domaine | Documents |
 |---|---|
 | Catalogues et positions | [Sol](V226_SOL_ET_CARTOGRAPHIE.md) · [Étoiles proches](V226_VOISINAGE_SOLAIRE.md) |
-| Vol | [Postes et commandes](V226_PILOTAGE.md) · [Ciel](V226_CIEL_SYSTEME.md) · [Atmosphères](V226_ATMOSPHERES.md) · [Météo](V226_METEO_PLANETAIRE.md) |
+| Vol | [Transits](V226_TRANSIT_STELLAIRE.md) · [Postes et commandes](V226_PILOTAGE.md) · [Ciel](V226_CIEL_SYSTEME.md) · [Atmosphères](V226_ATMOSPHERES.md) · [Météo](V226_METEO_PLANETAIRE.md) |
 | Cartographie | [Orbites](V226_CARTE_ORBITALE.md) · [Surface](V226_CARTE_PLANETAIRE.md) · [Tuiles](V226_TERRAIN.md) · [Lumière au sol](V226_SURFACE_PLANETAIRE.md) |
 | Terrain | [Débarquement](V226_DEBARQUEMENT.md) · [Équipe](V226_EQUIPE_PLANETAIRE.md) · [Sites](V226_SITES.md) |
 

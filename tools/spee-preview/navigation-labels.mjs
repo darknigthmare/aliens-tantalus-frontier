@@ -3,6 +3,7 @@ import {LIGHT_YEAR} from '../../src/spee/core/spatial.mjs';
 import {AU_M} from '../../src/spee/game/solar-system.mjs';
 
 const words={
+ driveFull:['Réserve FTL reconstituée','FTL tanks replenished'],
  geology:['Géologie','Geology'],survey:['Relevé','Survey'],extract:['Extraction','Extraction'],
  build:['Construction','Construction'],restore:['Remise en état','Restoration'],
  testPass:['Contrôle de bord réussi','Check complete'],testFail:['Avarie ou verrou de sécurité · voir le diagnostic','Fault or interlock · check diagnostics'],
@@ -29,6 +30,10 @@ const words={
  asteroid:['Astéroïde','Asteroid'],minor:['Petit corps','Minor body'],planet:['Planète','Planet'],
 };
 const errors={
+ driveFuel:['Réserve FTL insuffisante. Demandez un ravitaillement.','Insufficient FTL fuel. Call for a refill.'],
+ fullDrive:['Réserve FTL pleine.','FTL tanks full.'],
+ noLane:['Les liaisons choisies ne permettent aucun itinéraire. Rétablissez un passage.','No route with these exclusions. Reopen a crossing.'],
+ tooManyLanes:['Limite de 24 liaisons évitées.','Up to 24 crossings can be avoided.'],
  door:['Refermez l’écoutille et attendez son verrouillage.','Close the hatch and wait for its lock.'],
  startPower:['Alimentez le bus et activez les deux turbines.','Power the bus and both turbines.'],
  engineFault:['Turbine hors service','Turbine offline'],spooling:['Attendez la montée en régime.','Allow the engines to spool up.'],
@@ -68,7 +73,7 @@ export function clockUTC(stamp,short=false){
  const d=new Date(Date.UTC(2000,0,1,12)+stamp*1000);
  return Number.isFinite(d.getTime())?d.toISOString().slice(short?11:0,19).replace('T',' ')+' Z':'—';
 }
-export const decimal=(value,n=1,fr=true)=>Number.isFinite(value)?value.toFixed(n).replace('.',fr?',':'.'):'—';
+export const decimal=(value,n=1,fr=true)=>Number.isFinite(value)?value.toFixed(n).replace(/^-0(?=\.0+$|$)/,'0').replace('.',fr?',':'.'):'—';
 const step=(x,fr)=>decimal(x,Math.abs(x)<10?2:Math.abs(x)<100?1:0,fr);
 export function distance(m,fr=true){
  if(!Number.isFinite(m))return '∞';

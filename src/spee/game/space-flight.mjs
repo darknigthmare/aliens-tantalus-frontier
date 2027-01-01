@@ -1,6 +1,7 @@
 // Continuous survey flight. Simulation is independent of Three, the DOM and
 // the clock. All public coordinates use SI units or explicit light-years.
 import {at} from './patrol-chart.mjs';
+import {plotCourse,departDrive,advanceDrive,restoreDrive,maintainDrive} from './stellar-drive.mjs';
 import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
 import {createOrbitalConsole} from './orbital-console.mjs';
@@ -135,6 +136,7 @@ export function createSpaceFlight(options={},saved=null){
   check(Array.isArray(s.crew)&&s.crew.length<=4&&Array.isArray(s.crewSeats)&&Array.isArray(s.rackReturns));
   check(atlas.get(s.origin.systemId).has(s.origin.bodyId));
  }
+ restoreDrive(s,atlas);
  s.operations=operationTotals(s.operations);
  s.geology=geologyTotals(s.geology);
  if(options.localOnly)check(s.localOnly&&s.origin.systemId===options.systemId);
@@ -256,6 +258,15 @@ export function createSpaceFlight(options={},saved=null){
   if(!fromGround)resumeClimb(g,body,f,s.r,s.v);
   return startLeg(g);
  }
+ function jumpPlan(id,bodyId){
+  const next=atlas.get(id),stop=bodyId?next.body(bodyId):next.home;
+  return planFold(system,body,next,stop,s.carrier,s.stamp);
+ }
+ function price(address){
+  if(voyage(s.mode))return fail('busy');
+  if(s.localOnly)return fail('local');
+  try{return plotCourse(atlas,s.drive,system.id,address);}catch{return fail('address');}
+ }
  function quote(address,bodyId){
   if(voyage(s.mode))return fail('busy');
   try{
@@ -264,15 +275,21 @@ export function createSpaceFlight(options={},saved=null){
    const jump=next.id!==system.id;
    if(s.localOnly&&jump)return fail('local');
    if(!jump&&target.id===body.id)return fail('here');
-   const g=jump?planFold(system,body,next,target,s.carrier,s.stamp):
+   const route=jump?price(address):null;
+   if(route&&!route.ok)return {ok:false,reason:route.reason,route,target,system:next};
+   const g=jump?jumpPlan(route.systems[1],route.legs.length===1?target.id:null):
     planCoast(system,body,target,s.carrier,s.stamp);
-   return {ok:true,plan:g,target,system:next};
+   return {ok:true,plan:g,route,target,system:next};
   }catch{return fail('address');}
  }
  function travel(address,id){
   if(s.mode!=='berth')return fail('berth');
   const q=quote(address,id);
-  if(!q.ok)return q;
+  if(!q.ok)return fail(q.reason);
+  if(q.route){
+   const receipt=departDrive(s,q.route,q.target.id);
+   if(!receipt.ok)return receipt;
+  }
   s.target=null;
   return startLeg(q.plan);
  }
@@ -305,6 +322,17 @@ export function createSpaceFlight(options={},saved=null){
    if(!String(value??'').trim())return fail('empty');
    log.record(s,'note',f,value,site?.origin);signal('recorded');
    return OK;
+  }
+  if(name==='drive'){
+   const r=maintainDrive(s,atlas,value?.action,value?.value);
+   if(r.seconds){
+    s.stamp+=r.seconds;s.time+=r.seconds;
+    const berth=formation(s.carrier,s.stamp,BERTH);
+    s.r=berth.r;s.v=berth.v;
+    pilotHeading(place(),1);
+    signal('driveFull');
+   }
+   return r;
   }
   if(name==='warp'){
    if(site||s.mode==='distress')return fail('busy');
@@ -410,7 +438,7 @@ export function createSpaceFlight(options={},saved=null){
   s.mode='landed';s.yaw=terrain.yaw;s.landings++;
   createSite();log.record(s,'landing',terrain);signal('landed');
  }
- function settleTravel(g,t){
+ function settleTravel(g,t,adv){
   const result=g.type==='fold'?foldAt(atlas,g,t):coastAt(system,g,t);
   const old=body;
   system=result.system??system;body=result.body;
@@ -418,10 +446,16 @@ export function createSpaceFlight(options={},saved=null){
   s.r=result.r;s.v=result.v;s.stamp=result.t;
   if(old!==body)signal('primary',{id:body.id});
   s.thermal*=.6;
+  const next=g.type==='fold'&&advanceDrive(s,adv,t>=g.durationS);
   if(t>=g.durationS){
    s.carrier=g.endOrbit;
    if(g.type==='fold'){s.distanceLy+=g.lightYears;s.jumps++;}
    else s.odometer+=g.distanceM;
+   if(next){
+    const prefs=s.warp;
+    log.visit(s,place());
+    startLeg(jumpPlan(next.systemId,next.bodyId));s.warp=prefs;return;
+   }
    arriving();signal('attached');
   }
  }
@@ -464,11 +498,13 @@ export function createSpaceFlight(options={},saved=null){
  }
  function programmed(dt){
   const g=s.plan,cruise=voyage(g.type),circuit=g.type==='dock'||g.type==='undock';
-  const ratio=cruise?cruiseWarp(g):circuit?6:corridorWarp(g);
+  const passage=s.drive.passage;
+  const cruiseFactor=passage&&!passage.transit.hypersleep ? .63 : 1;
+  const ratio=cruise?cruiseWarp(g)*cruiseFactor:circuit?6:corridorWarp(g);
   const warp=s.warp||ratio;
   const t=Math.min(g.durationS,g.elapsed+warp*dt),adv=t-g.elapsed;
   s.time+=adv;s.rate=warp;g.elapsed=t;
-  if(cruise)settleTravel(g,t);
+  if(cruise)settleTravel(g,t,adv);
   else if(circuit)berthCycle(g,t,adv);
   else corridor(g,t,adv,dt);
  }
@@ -582,6 +618,6 @@ export function createSpaceFlight(options={},saved=null){
  }
  return {s,spec,atlas,log,flightDeck,get system(){return system;},get body(){return body;},get site(){return site;},
   get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
-  quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
+  price,quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};
 }

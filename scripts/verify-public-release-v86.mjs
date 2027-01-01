@@ -2136,6 +2136,11 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_TRANSIT_STELLAIRE.md",
+  "scripts/verify-spee-stellar-drive-v226.mjs",
+  "src/spee/game/stellar-drive.mjs",
+  "tools/spee-preview/drive-panel.mjs",
+  "tools/spee-preview/verify-stellar-drive-browser.mjs",
   "docs/spee/V226_POSTES_PLANETAIRES.md",
   "tools/spee-preview/verify-planet-cabin-view.mjs",
   "docs/spee/V226_CHARGEMENT.md",

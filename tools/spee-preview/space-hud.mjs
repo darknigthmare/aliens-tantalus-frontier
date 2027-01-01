@@ -126,7 +126,10 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const crossing=r?.cabin?.progress;
   bar.hidden=!g&&!crossing;
   if(g||crossing)ramp.style.width=(100*(g?g.elapsed/g.durationS:crossing))+'%';
-  const cue=g?word(g.type,fr)+'  ·  '+duration(g.durationS-g.elapsed,fr):
+  const jump=s.drive?.passage;
+  const cue=jump?l('Étape ','Leg ')+(jump.index+1)+'/'+(jump.systems.length-1)+'  ·  '+
+    (jump.transit.hypersleep?l('Stase','Stasis'):l('Quart','Watch'))+'  ·  '+duration(jump.transit.remainingDays*86400,fr):
+   g?word(g.type,fr)+'  ·  '+duration(g.durationS-g.elapsed,fr):
    s.mode==='distress'?word(s.distress,fr):f.moored?(duty&&sim.canReturn?l('N  /  Pont C','N  /  Deck C'):l('T  /  Viser un astre     C  /  Étoiles proches','T  /  Aim at a body     C  /  Nearby stars')):
    caption?.objective??(s.mode==='station'?l('Poussée pour prendre la main','Apply thrust to take control'):l('P  /  Mode   G  /  Train   R  /  Retour','P  /  Mode   G  /  Gear   R  /  Return'));
   set(objective,cue??'');

@@ -10,6 +10,7 @@ const gain=pt=>pt.source==='procedural'?1:1.55;
 const tone=pt=>pt.star.temperatureK<3700?'#ffbf90':pt.star.temperatureK<6100?'#fbf5dd':pt.star.temperatureK<8100?'#d7f0ff':'#8ab8ff';
 export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
  const ctx=canvas.getContext('2d',{alpha:false}),win=canvas.ownerDocument.defaultView;
+ let itinerary=[],refused=false;
  let radius=17,yaw=-.48,pitch=.68,atlas,home,target,quality=1,selected=null,hover=null;
  let dirty=false,closed=false,buffer=null,request=0,labels=[],entries=[],ids=new Set(),cosmos=false,serial=0;
  let width=0,height=0,midX=0,midY=0,X=0,Y=0,scale=1,spots=[],cursor=null;
@@ -58,18 +59,26 @@ export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
   if(!p||p.id===home.id){yaw=-.48;pitch=.68;setRadius(17);return;}
   const [x,y,z]=vectorLy(home,p),d=distanceLy(home,p);
   // Align this vector in the plane of the chart, above the reference ring.
-  yaw=Math.atan2(x,z);pitch=0;
-  setRadius(Math.max(.02,d*1.25));wake();
+  yaw=Math.atan2(x,z);
+  const local=Math.abs(y)<d*.19;
+  // Tilting the orbital plane keeps Ophir stops readable, instead of
+  // projecting all authored systems onto the same horizontal line.
+  pitch=local?.84:.2;
+  if(local&&itinerary.length>2)yaw+=.42;
+  setRadius(Math.max(.02,d*(local?.78:1.25)));wake();
  }
  function update(data){
   const reset=home?.id!==data.home.id||quality!==data.quality||atlas!==data.atlas;
   home=data.home;target=data.target??null;quality=data.quality??1;atlas=data.atlas;
   selected=target?.id??null;
+  itinerary=(data.route?.systems??[]).map(id=>atlas.glimpse(id));
+  refused=!!data.route&&!data.route.ok;
   if(reset){populate();center();}
   else{
    if(target)push(target,atlas.landmarks.find(g=>target.id===addressOf([0,0,0],g.id)));
    wake();
   }
+  for(const p of itinerary)push(p);
  }
  function line(x,y,a,b,color,dashed=false){
   ctx.strokeStyle=color;if(dashed)ctx.setLineDash([3,5]);
@@ -128,7 +137,19 @@ export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
    const a=TAU*i/12+yaw;
    line(midX,midY,midX+Math.cos(a)*X,midY+Math.sin(a)*sy*X,'#1b3c48',true);
   }
-  const significant=[];
+  const significant=[],stops=new Set(itinerary.slice(1,-1).map(q=>q.id));
+  if(itinerary.length>1){
+   const c=refused?'#ff8b6a':'#ffc374';
+   const pts=itinerary.map(p=>project(vectorLy(home,p)));
+   ctx.lineWidth=1.5;
+   for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i];
+    line(a.x,a.y,b.x,b.y,c,true);
+    if(i===pts.length-1||b.x<15||b.x>width-15||b.y<25||b.y>height-27)continue;
+    ctx.strokeStyle=c;ctx.strokeRect(b.x-6,b.y-6,12,12);
+   }
+   ctx.lineWidth=1;
+  }
   let best=16*16;hover=null;
   for(const q of entries){
    if(q.d>radius*3&&q.p.id!==selected)continue;
@@ -136,23 +157,23 @@ export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
    const p=project(q.local);
    if(p.x<1||p.x>width-1||p.y<20||p.y>height-21)continue;
    const d=q.d/radius,alpha=clamp(.85+.29*p.depth/radius-.16*d,.18,1);
-   const bright=q.galaxy||chosen||near;
+   const layover=stops.has(q.p.id),bright=q.galaxy||chosen||near||layover;
    const size=bright?2.8:clamp(gain(q.p)*(1.33-.3*d),.52,2.1);
-   const color=near?'#77ffc2':chosen?'#ffbf60':q.galaxy?'#b8e4f9':tone(q.p);
-   const pick={...p,q,color,near,chosen};
+   const color=near?'#77ffc2':chosen||layover?'#ffbf60':q.galaxy?'#b8e4f9':tone(q.p);
+   const pick={...p,q,color,near,chosen,layover};
    spots.push(pick);
    if(cursor){
     const dist=(p.x-cursor.x)**2+(p.y-cursor.y)**2;
     if(dist<best){best=dist;hover=pick;}
    }
    if(chosen){
-    line(midX,midY,p.x,p.y,'#ffb04a',true);
+    if(!itinerary.length&&!refused)line(midX,midY,p.x,p.y,'#ffb04a',true);
     line(p.x,p.y,p.x,p.floor,'#b5864d');
    }
    ctx.globalAlpha=bright?1:alpha;
    if(bright||size>1.65)disc(p.x,p.y,size*2.6,color+'30');
    disc(p.x,p.y,size,color);ctx.globalAlpha=1;
-   if(!chosen&&!near&&!q.galaxy&&q.p.source==='procedural'&&d>.45)continue;
+   if(!bright&&q.p.source==='procedural'&&d>.45)continue;
    if(chosen||near){
     ctx.strokeStyle=color;ctx.lineWidth=1.5;
     ctx.beginPath();
@@ -167,12 +188,12 @@ export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
    ctx.strokeStyle='#e2feff';ctx.strokeRect(x-8,y-8,16,16);
    tag(x,y,q.label+' · '+lightYears(q.d,fr),'#e3ffff',true);
   }
-  const weight=p=>p.chosen?-5:p.near?-4:p.q.galaxy?-3:p.q.d;
+  const weight=p=>p.chosen?-6:p.near?-5:p.layover?-4:p.q.galaxy?-3:p.q.d;
   significant.sort((a,b)=>weight(a)-weight(b));
   for(const p of significant){
    if(labels.length>=(compact?4:11)||p===hover)continue;
    if(!p.chosen&&!p.near&&p.q.d<radius*.065)continue;
-   tag(p.x,p.y,p.q.label,p.chosen||p.near?p.color:'#cedee1',p.near||p.chosen,p.near);
+   tag(p.x,p.y,p.q.label,p.chosen||p.near||p.layover?p.color:'#cedee1',p.near||p.chosen||p.layover,p.near);
   }
   ctx.restore();ctx.fillStyle='#081c25';ctx.fillRect(0,0,width,19);ctx.fillRect(0,height-20,width,20);
   ctx.fillStyle='#81d2d1';ctx.fillText('/// '+(cosmos?(fr?'UNIVERS':'UNIVERSE'):asName(atlas.sector(home.id),fr).toUpperCase()),9,13);
@@ -244,7 +265,7 @@ export function createSectorChart(canvas,{onSelect=()=>{},fr=true}={}){
  canvas.setAttribute('aria-label',fr?'Carte stellaire. Flèches pour tourner, plus ou moins pour zoomer.':'Star chart. Use arrows to rotate, plus or minus to zoom.');
  const observer=new ResizeObserver(()=>wake());
  observer.observe(canvas);
- return {update,center,zoom,setRadius,status:()=>({ready:!buffer,radius,stars:entries.length,cosmos,
+ return {update,center,zoom,setRadius,status:()=>({ready:!buffer,radius,stars:entries.length,cosmos,course:itinerary.map(q=>q.id),refused,
   marks:spots.map(o=>({x:o.x,y:o.y,id:o.q.p.id}))}),
   dispose(){closed=true;buffer=null;entries=[];fingers.clear();listeners.forEach(f=>f());observer.disconnect();win.cancelAnimationFrame(request);}};
 }

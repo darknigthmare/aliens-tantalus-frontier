@@ -1,4 +1,5 @@
 import {chartControls} from './chart-controls.mjs';
+import {driveReadout} from './drive-panel.mjs';
 import {surfacePanel} from './surface-panel.mjs';
 import {stellarPanel,systemPanel} from './stellar-panel.mjs';
 import {siteReadout,siteActions} from './planet-site-panel.mjs';
@@ -63,6 +64,7 @@ function flightPanel(m){
   !voyage&&f.target&&!site&&!f.target.ok?ink(why(f.target.reason,fr),'warning'):null,
   row(key(l('Système','System'),()=>{state.star=s.systemId;state.body=s.bodyId;open('system');},'system'),
    key(l('Étoiles','Stars'),()=>open('stars'),'stars')),
+  moored||s.drive?.passage?driveReadout(m,{summary:true}):null,
   f.orbit?h('div',{cls:'nav-orbit'},badge(l('Orbite osculatrice','Osculating orbit')),
    pairs([l('Périastre','Periapsis'),distance(f.orbit.periapsisM,fr)],[l('Apoastre','Apoapsis'),distance(f.orbit.apoapsisM,fr)],
    [l('Période','Period'),duration(f.orbit.periodS,fr)],[l('Échappement','Escape speed'),speed(f.orbit.escapeMps,fr)])):null);
@@ -111,6 +113,9 @@ function logPanel(m){
  return {root:h('div',{cls:'nav-register'},h('section',{cls:'nav-section'},badge(l('Journal de bord','Ship’s log')),
   h('h3',{},clockUTC(s.stamp)),pairs([l('Posers','Landings'),s.landings],[l('Sauts','Jumps'),s.jumps],
    [l('Parcours local','Local travel'),distance(s.odometer,fr)],[l('Interstellaire','Interstellar'),lightYears(s.distanceLy,fr)],
+   !s.localOnly&&s.drive&&[l('Dépense FTL','FTL consumption'),s.drive.spent+' U'],
+   !s.localOnly&&s.drive&&[l('Hypersommeil','Hypersleep'),duration(s.drive.sleepDays*86400,fr)],
+   !s.localOnly&&s.drive&&[l('Veille en transit','Watch in transit'),duration(s.drive.watchDays*86400,fr)],
    [l('Échantillons archivés','Filed samples'),r.specimens],[l('Secours','Rescues'),r.rescues],
    [l('Relevés / extractions','Surveys / extractions'),r.geology.surveys+' / '+r.geology.extractions],
    [l('Constructions','Structures built'),r.geology.structures],

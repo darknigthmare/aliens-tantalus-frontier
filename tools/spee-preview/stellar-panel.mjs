@@ -1,3 +1,4 @@
+import {driveReadout} from './drive-panel.mjs';
 import {createOrbitChart} from './orbit-chart.mjs';
 import {createSectorChart} from './sector-chart.mjs';
 import {asName,clockUTC,duration,decimal,distance,lightYears,word,why} from './navigation-labels.mjs';
@@ -14,10 +15,11 @@ export function stellarPanel(model){
  const graphic=h('canvas',{'data-star-chart':''}),details=h('aside',{cls:'nav-detail'});
  const status=h('p',{cls:'nav-ink',role:'status'});
  const chart=createSectorChart(graphic,{fr,onSelect:id=>choose(id,false)});
- const draw=()=>chart.update({home,target:state.star?atlas.glimpse(state.star):null,atlas,quality:opt.quality});
  const info=point=>{
   const cost=jumpCost(home,point),here=point.id===home.id;
   const star=point.star,d=cost.lightYears;
+  const route=here||s.localOnly||s.mode!=='berth'?null:sim.price(point.id);
+  chart.update({home,target:point,atlas,quality:opt.quality,route});
   const cite=point.source==='astronomy'?l('Catalogue','Catalogue')+' · '+(point.sourceRef??'JPL'):
    point.source==='ophir'?l('Coordonnées de campagne.','Campaign positions.'):l('Étoile et cortège générés à cette adresse.','Star and planets generated for this address.');
   const blocked=s.localOnly&&!here?'local':s.mode!=='berth'?'berth':null;
@@ -26,17 +28,18 @@ export function stellarPanel(model){
    pairs([l('Distance','Distance'),lightYears(d,fr)],
     [l('Étoile','Star'),(star.spectralType??'')+' '+Math.round(star.temperatureK)+' K'],
     [l('Rayon','Radius'),distance(star.radiusM,fr)],
-    !here&&[cost.relay?l('Relais longue portée','Long-range relay'):l('Vol FTL','FTL travel'),duration(cost.days*86400,fr),'hot']),
+    !here&&route?.reason!=='noLane'&&[(route?.relays??cost.relay)?l('Relais longue portée','Long-range relay'):l('Vol FTL','FTL travel'),duration(route?.durationS??cost.days*86400,fr),'hot']),
    ink(cite),blocked&&ink(why(blocked,fr),'warning'),
    key(l('Voir les planètes','View planets'),()=>open('system'),'planets',{cls:'nav-fill'}),
-   !here?key(l('Saut vers ','Jump to ')+label(point),()=>go('travel',{systemId:point.id}),'jump',{cls:'main nav-fill',disabled:!!blocked}):null].filter(Boolean));
+   !here?key(l('Saut vers ','Jump to ')+label(point),()=>go('travel',{systemId:point.id}),'jump',{cls:'main nav-fill',disabled:!!blocked||!!route&&!route.ok}):null,
+   driveReadout(model,{quote:route,to:point.id,refresh:()=>info(point)})].filter(Boolean));
  };
  function choose(id,focus=true){
   try{
    const point=atlas.glimpse(id);
    state.star=point.id;state.body=null;
    sim.log.sight(point.id);status.textContent='';
-   draw();info(point);finder.highlight();if(focus)chart.center(point);
+   info(point);finder.highlight();if(focus)chart.center(point);
    return true;
   }catch{status.textContent=why('address',fr);return false;}
  }
@@ -81,7 +84,7 @@ export function stellarPanel(model){
    key('Sol',()=>choose('sol'),'sol'),key(l('Origine','Origin'),()=>choose(s.origin.systemId),'homeStar')),
   ink(l('Adresse locale sur 48 bits. Exemple','48-bit local address, e.g.')+'  C0DE-2A7B-104F  ·  M31/8000-8000-8000','code'));
  const root=h('div',{cls:'nav-three'},figure,details,finder.root);
- draw();info(atlas.glimpse(state.star??home.id));group(state.starGroup??'named');
+ info(atlas.glimpse(state.star??home.id));group(state.starGroup??'named');
  return {root,dispose:chart.dispose,chart};
 }
 
@@ -123,11 +126,11 @@ export function systemPanel(model){
     [star?l('Distance à l’étoile','Distance to star'):l('Demi-grand axe','Semimajor axis'),star?decimal(distanceNow/AU_M,3,fr)+(fr?' ua':' au'):distance(distanceNow,fr)],
     [l('Rotation','Spin'),duration(Math.abs(b.rotationS),fr)],
     [l('Période orbitale','Orbit period'),duration(b.periodS,fr)]),
-   ink(source),plan?pairs([l('Parcours','Journey'),plan.type==='fold'?lightYears(plan.lightYears,fr):distance(plan.distanceM,fr)],
+   ink(source),q.route?driveReadout(model,{quote:q.route,to:sys.id,refresh:paint}):plan?pairs([l('Parcours','Journey'),plan.type==='fold'?lightYears(plan.lightYears,fr):distance(plan.distanceM,fr)],
     [plan.relay?l('Relais','Relay'):l('Transit','Transit'),duration(plan.durationS,fr),'hot']):null,
    current&&!sim.s.plan&&b.landable?key(l('Carte de surface','Surface chart'),()=>open('surface'),'surface',{cls:'main nav-fill'}):
     current?ink(l('Astre actuel','Current body')):h('div',{},
-     reason?ink(why(reason,fr),'warning'):null,
+     reason&&!q.route?ink(why(reason,fr),'warning'):null,
      key(l('Rejoindre ','Travel to ')+name(b),()=>go('travel',{systemId:sys.id,bodyId:b.id}),'travel',{disabled:!!reason,cls:'main nav-fill'}))].filter(Boolean));
  }
  const figure=h('figure',{},graphic,
