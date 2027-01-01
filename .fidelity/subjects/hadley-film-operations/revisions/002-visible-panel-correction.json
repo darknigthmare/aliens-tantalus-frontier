@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 2,
+  "previousRevision": "001-visible-structure.json",
+  "previousRevisionSha256": "6ba68b71c0ee43a0917f915d80faeae324ad2f60d7bc00974598208ef754d121",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "attemptHistory": {
+    "previousState": "/workspace/tantalus-uscm-review/resume-hadley/attempt-01",
+    "previousRender": "after-v2/ops-wall.jpg",
+    "previousIndependentReview": {
+      "path": "/workspace/tantalus-uscm-review/resume-hadley/independent-review.json",
+      "sha256": "78e7ef3c6c9995a0d958a6aadb63ae9b01bbf22b07ce7cba14beefb1f1382ded",
+      "rejectedCategories": [
+        "equipements",
+        "proportions",
+        "silhouette"
+      ],
+      "machineValidation": "Original notes exceed the quality script 500-character limit; original rejection remains preserved unchanged."
+    },
+    "previousImagesAndRevisionUnchanged": true
+  },
+  "changes": [
+    "Plain side-wall lining occludes the former generic small-louvre texture.",
+    "Real raised frames, sloped bevels and recessed centre fields replace the flat lower inserts.",
+    "A dark upper channel and a separate lower horizontal band follow the visible wall registers.",
+    "Round covers start near the top of their column and stand above a local vertical grille with a projecting lip."
+  ],
+  "adaptations": [
+    "Absolute dimensions, complete panel count and placement fit the existing SPEE room; they are not measured film-set coordinates.",
+    "Existing bay and room layout, roof height and the unresolved plenum remain unchanged.",
+    "Materials and colours are uncalibrated; glazing remains solid and non-destructible."
+  ],
+  "files": [
+    {
+      "path": "src/spee/game/hadley-ops-architecture.mjs",
+      "sha256": "2bef61d5b0b57d121d5f0ca661f3572ea1c53bd8c0216d4c16db8a19dfe68403",
+      "bytes": 5501
+    },
+    {
+      "path": "src/spee/rendering/hadley-ops-view.mjs",
+      "sha256": "855738b661e0c8ab2d4ee8c116283b651fdc45ac7d340edd25f28f4f26130ccb",
+      "bytes": 3903
+    },
+    {
+      "path": "scripts/verify-spee-hadley-architecture.mjs",
+      "sha256": "2349c4bd80113a2cfe8b86b95387075da0f659fdc955eed4240302a46bc74d28",
+      "bytes": 5302
+    },
+    {
+      "path": "scripts/verify-spee-hadley-ops-view.mjs",
+      "sha256": "0132a3ffc244f5dffcf558ee33a5a870c3e0029a52f3d839b8203d612f59a23c",
+      "bytes": 5899
+    },
+    {
+      "path": "docs/development/hadley-film-operations-architecture.md",
+      "sha256": "79a087c5f4880ae8c9fcd9ca8f827decb44fa51eb3ea1ca7e85dab650ac85b36",
+      "bytes": 6152
+    }
+  ],
+  "verification": {
+    "focusedTests": {
+      "tests": 66,
+      "pass": 66,
+      "fail": 0,
+      "exitCode": 0,
+      "log": "/workspace/tantalus-uscm-review/resume-hadley/focused-tests-v3.log",
+      "sha256": "e1bba02b850ef97fa00fc2880542b087c4598ff83990bbcf1fba05b4d8d79e65"
+    },
+    "newTests": {
+      "nativeField": 6,
+      "three": 5,
+      "checks": "Real rays test raised rim, sloping bevel, recessed field, lining occlusion, physical envelopes, local grille and projecting lip; existing perception, body, weapons, entry, objectives, JSON resume and return tests pass."
+    },
+    "cameraCompatibility": {
+      "path": "/workspace/tantalus-uscm-review/resume-hadley/compatibility-v3.json",
+      "sha256": "93c44219891f1674987612db5752dabdacec14636ed92f5576e044982df183d0",
+      "samePosesCamerasAndBuffers": true,
+      "rpgJsonByteIdentical": true
+    },
+    "browser": {
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/after-v3/report.json",
+      "sha256": "500b8d7f760b84158bd911da085d45414c552f31cbfd870fae3d233ebafa5974",
+      "errors": []
+    }
+  },
+  "fidelityControl": {
+    "folder": "/workspace/tantalus-uscm-review/resume-hadley",
+    "dossier": "control-v3.json",
+    "report": "quality-v3-initial.json",
+    "neutralBrief": "review-brief-v3.json",
+    "binding": "65b72cb644d9cd26eaff4abb649214953b350435666748240f6f89346ed20ab9",
+    "protocol": "f093ce64dedde5482898e86182a8b04f7e3ff04522b13b632ddc7441054bcd02",
+    "protocolMatchesRevisionOne": true,
+    "status": "unknown",
+    "exitCode": 3,
+    "review": "pending"
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}

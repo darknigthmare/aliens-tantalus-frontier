@@ -151,7 +151,11 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  const floor=(x,z)=>site.ground(x,z);
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
  const eye=o=>(o.y??0)+(o.climb>.5?-.9:o.loader?LOADER_HANDLING.eye:o.crouch?1:1.5);
- const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});
+ const sees=(a,b,vision=true)=>{
+  // Rays from or toward the occupied cargo chassis exclude only its own solids.
+  const trace=cargoApc&&(b===player&&player.vehicle||a.cargoChassis===true)?{...site,boxes:site.boxes.filter(q=>q.owner!=='cargo-apc')}:site;
+  return clearLine(trace,a,b,{y0:eye(a),y1:eye(b),vision});
+ };
  const makeNoise=(x,z,range,shot=false)=>{if(!shot&&x===player.x&&z===player.z)range*=perks.noise??1;if(!noise||range>=noise.range)noise={x,z,range,shot,until:time+.35};};
 
  function spawnEnemy(kind,x,z,extra={}){
@@ -438,7 +442,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(CLIMBERS.has(e.kind)){const can=site.indoor&&!site.zeroG&&!site.underwater&&e.awake&&t&&td>4.4&&td<24&&e.attack<=0&&Number(e.id.slice(1))%2===0&&!site.doors.some(d=>Math.hypot(d.x-e.x,d.z-e.z)<2.3)&&(site.authored?Number.isFinite(roofAt(e.x,e.z)):!roomAt(e.x,e.z)?.open);
    const was=e.climb;e.climb=clamp(e.climb+(can?dt*2:-dt*3.4),0,1);if(was>.6&&e.climb<=.6&&td<8)emit('drop',{x:e.x,z:e.z});if(e.climb>.35&&td<p.reach*1.2){e.moving=0;return;}}
   if(p.cloak)e.cloak=clamp(e.cloak+(td<5?-dt*1.5:dt*.4),0,1);
-  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}
+  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)&&sees(e,t,false)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}
   if(e.attack>.2&&!p.ranged){e.moving=0;return;}
   const xeno=p.family==='xeno',mode=e.ai.mode,sp=p.speed*(e.awake?1:.28);
   if(e.fear>time){const s=site.spots.reduce((a,b)=>Math.hypot(b.x-player.x,b.z-player.z)>Math.hypot(a.x-player.x,a.z-player.z)?b:a);walk(e,'far'+Math.round(s.x)+','+Math.round(s.z),s.x,s.z,sp,dt);return;}
@@ -456,7 +460,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(!e.goal||e.goalAt<time){const s=site.spots[Math.floor(r()*site.spots.length)];e.goal=s?{x:s.x+(r()-.5)*3,z:s.z+(r()-.5)*3}:null;e.goalAt=time+9+r()*9;}
   if(e.goal&&walk(e,'g'+Math.round(e.goal.x)+','+Math.round(e.goal.z),e.goal.x,e.goal.z,p.speed*.28,dt))e.goalAt=Math.min(e.goalAt,time+3);
  }
- function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}
+ function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e,false)){bd=d;best=e;}}
   if(!best)return null;o.yaw=Math.atan2(best.x-o.x,best.z-o.z);emit('allyShot',{from:[o.x,(o.y??0)+1.35,o.z],to:[best.x,best.mid,best.z]});if(r()<chance)hitEnemy(best,damage,by);return best;}
  function friendlyInBore(from,direction,end){
   return [player,...mates,...civilians].some(a=>{
@@ -487,7 +491,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   else if(d>Math.min(H.reach,q.range??H.reach)||d<.05)reason='range';
   // yaw 0 faces +Z: the operator must stand in front of the screen and look at it.
   else if((player.x-q.x)*Math.sin(q.yaw)+(player.z-q.z)*Math.cos(q.yaw)<=.05||(dx*Math.sin(player.yaw)*cp+dy*Math.sin(pitch)+dz*Math.cos(player.yaw)*cp)/d<Math.cos(H.halfCone))reason='facing';
-  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';
+  else if(!clearLine({...site,boxes:site.boxes.filter(b=>(!q.colliderId||b.id!==q.colliderId)&&!q.colliderIds?.includes(b.id))},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';
   const readable=!reason;
   if(readable&&(player.vehicle||player.loader||player.carry||player.climb||rig?.climb||player.latched||player.down>0||player.health<=0||player.reloading>0||player.cooldown>0||player.firing||player.choosing||player.tracker||body.s.care||body.s.drag||player.welding||sentryWork))reason='hands';
   return {id:q.id,readable,available:!reason,reason,point,units:readable?turrets.map(t=>({id:t.id,rounds:t.rounds,capacity:SENTRY_HANDLING.capacity,enabled:t.enabled,state:!t.enabled?'hold':t.rounds<=0?'empty':t.state??'searching',yaw:t.yaw,halfArc:SENTRY_HANDLING.halfArc})):[]};
@@ -771,10 +775,10 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
     movePlayer(dt,input);if(input.sentryAction)beginSentryWork(input.sentryAction,input);stepSentryWork(dt,input);stepSmartgun(dt);{const kept=player.use;if(!sentryWork)interact(dt,input);else{player.use=0;player.prompt=null;player.welding=null;}if(caring)player.use=Math.max(player.use,kept);}
     player.firing=false;
     if(rig&&(player.vehicle||rig.climb||player.carry)){player.firing=player.vehicle&&player.seat==='gun'&&vehicle.firing>0;}
-    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}
+    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,cargoChassis:Boolean(cargoApc),y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}
     else if(input.fire&&!player.latched&&!sentryWork){
-     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}
-     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}
+     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,cargoChassis:Boolean(cargoApc),y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}
+     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e,false))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}
      else if(armed&&player.reloading<=0&&!(gun.state.activeWeapon==='m240_incinerator'&&(body.s.drag||player.climb))){player.firing=true;if(player.cooldown<=0)fire();}
     }
     if(input.reload&&!sentryWork&&!(rig&&player.vehicle))reload();

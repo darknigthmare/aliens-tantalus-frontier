@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "subject": "derelict-pilot",
+  "revision": 1,
+  "status": "REFERENCE_SCOPE_RECORDED",
+  "promotesReference": false,
+  "variant": "Films",
+  "reference": {
+    "id": "film-a",
+    "url": "https://www.avpcentral.com/images/space-jockeys/original-space-jockey.webp",
+    "sha256": "14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b",
+    "bytes": 65186,
+    "dimensions": [
+      1200,
+      800
+    ],
+    "kind": "film still, visible sculpture and instrument"
+  },
+  "baseline": {
+    "commit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+    "asset": {
+      "path": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "2c742907e82494a4d8d5d82e9b6785c5a9b206408accb2bb0e4fdf96248a9e0a",
+      "bytes": 760516
+    },
+    "generator": {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3"
+    }
+  },
+  "scope": "Silhouette et volumes visibles du siège, du corps fossilisé, de l’instrument et de ses supports dans le photogramme film-a.",
+  "unknown": [
+    "cotes absolues du plateau",
+    "surfaces cachées",
+    "caméra et focale exactes",
+    "matières et couleurs sous lumière calibrée"
+  ],
+  "constraints": [
+    "Les variantes Films et RPG conservent leurs salles, ancres et passages propres.",
+    "Une vue Blender ne certifie pas le rendu final SPEE.",
+    "Une comparaison à caméra fixe entre deux candidats ne certifie pas une projection calibrée sur le film.",
+    "Les générateurs et GLB de coque, arche et paroi restent hors de cette correction."
+  ]
+}

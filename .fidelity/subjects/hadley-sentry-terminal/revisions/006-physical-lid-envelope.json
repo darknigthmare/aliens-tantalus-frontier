@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 6,
+  "previousRevision": "005-independent-visible-review.json",
+  "previousRevisionSha256": "3ebb4b711eabd4d1c6fe3bfb70f4a98ebb955581a8fbdd755d3b4ed36266dceb",
+  "status": "PHYSICAL_ENVELOPE_REPAIRED",
+  "promotesReference": false,
+  "scope": "Contain the shipped terminal at the authored game scale and stop native standing rifle shots; both Films and RPG placements.",
+  "unchangedModelSha256": "d462a98456029e11c9a9f8317e676ee0f8f0d93044701187f9056fe3e1026650",
+  "files": [
+    {
+      "path": "src/spee/game/sentry-terminal-envelope.mjs",
+      "sha256": "15016522f084e91d6c961139565701aa7bed498e42ea5c7624d429606b5718d6",
+      "bytes": 2066
+    },
+    {
+      "path": "src/spee/game/site.mjs",
+      "sha256": "b573a698ab1637cb8c6b588067e97e0a2630340961cea73f5732d233080c9a7c",
+      "bytes": 52732
+    },
+    {
+      "path": "src/spee/game/hadley-rpg-site.mjs",
+      "sha256": "975fe6d32d5353c4416e0f36a9a2579a5ca848e172c73adce36ceae69a402d6d",
+      "bytes": 9586
+    },
+    {
+      "path": "src/spee/game/field-sim.mjs",
+      "sha256": "4daaf34905f4ff7f6a737678f9a4e9748be8c18fc0531af3e050d63fb6425430",
+      "bytes": 107628
+    },
+    {
+      "path": "scripts/verify-spee-sentry-terminal-envelope.mjs",
+      "sha256": "4432c9052efefa7389debf6559ba07908a5d88ff154863af14d7059077a3b07e",
+      "bytes": 3543
+    }
+  ],
+  "changes": [
+    "The historical support collider keeps its ID and 1.5m height, with only the decoded small X/Z overhangs included.",
+    "Sixteen thin height bands cover the lid above the support. These are clipped decoded-triangle AABBs at 1cm intervals with millimetre rounding, not a full-height rectangular obstruction.",
+    "Native station access ignores only its own explicit collider IDs. External walls, glass and doors retain their ordinary blocking role."
+  ],
+  "verification": {
+    "decodedGeometryAndNativeTests": {
+      "passed": 12,
+      "failed": 0,
+      "variants": [
+        "homage-hadley",
+        "homage-hadley-sentries",
+        "homage-hadley-rpg",
+        "homage-hadley-sentries-rpg"
+      ],
+      "cases": [
+        "all decoded terminal vertices contained; no obstruction above 1.67m",
+        "actual op.step standing rifle shot meets the visible model within 12mm and consumes one cartridge",
+        "native station access allowed, then refused by an external glass obstacle"
+      ]
+    },
+    "beforeProofSha256": "33338ce814ec3fe7e0cf67a377f5facb75e89c14e6f16f620e4317c4f67c50fc",
+    "afterProofSha256": "850a078d9ba332045667b3fe7ae03dcdd63ac5e637e1077511d8c45f075e0348",
+    "afterNativeShots": [
+      {
+        "mission": "homage-hadley",
+        "ray": {
+          "origin": [
+            -4.05,
+            1.6,
+            47.85
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "max": 3,
+          "firstPhysical": 2.213000000000001,
+          "firstVisible": {
+            "distance": 2.215950547246436,
+            "point": [
+              -4.05,
+              1.6000000000000003,
+              45.634049452753565
+            ],
+            "part": "portable_case",
+            "material": "casing"
+          }
+        },
+        "nativeShot": {
+          "type": "shot",
+          "weapon": "m41a_pulse_rifle",
+          "end": [
+            -4.05,
+            1.6,
+            45.637
+          ],
+          "hit": false,
+          "wall": true
+        }
+      },
+      {
+        "mission": "homage-hadley-rpg",
+        "ray": {
+          "origin": [
+            313.9950980392157,
+            1.6,
+            71.36274509803921
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "max": 3,
+          "firstPhysical": 2.212999999999994,
+          "firstVisible": {
+            "distance": 2.215950547246436,
+            "point": [
+              313.9950980392157,
+              1.6000000000000003,
+              69.14679455079278
+            ],
+            "part": "portable_case",
+            "material": "casing"
+          }
+        },
+        "nativeShot": {
+          "type": "shot",
+          "weapon": "m41a_pulse_rifle",
+          "end": [
+            313.9950980392157,
+            1.6,
+            69.14974509803922
+          ],
+          "hit": false,
+          "wall": true
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Collision proxies approximate the delivered game model; no film measurements or new visual certification.",
+    "The lower support remains its pre-existing conservative box; this record repairs the observed missing overhang and upper lid.",
+    "Source model and independent visible review are unchanged."
+  ]
+}

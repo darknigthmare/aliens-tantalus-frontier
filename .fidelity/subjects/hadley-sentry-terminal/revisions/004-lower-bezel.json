@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 4,
+  "previousRevision": "003-lid-and-raster-inversions.json",
+  "previousRevisionSha256": "5436a42dab9de82765bf42e3360d4cdea6d12bfd3efe49a5b5bfa6bf239006a3",
+  "referenceRevision": "001-reference-baseline.json",
+  "status": "FROZEN_PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "promotesReference": false,
+  "referenceIds": [
+    "film-terminal-construction",
+    "film-configuration-raster"
+  ],
+  "files": [
+    {
+      "path": "tools/spee-assets/build_sentry_terminal.py",
+      "bytes": 4917,
+      "sha256": "c8af1829eb8ea1277dcbabc7341d0474ce455e7331aeb37fce7f6e3d79fa381d"
+    },
+    {
+      "path": "tools/spee-assets/models/hh_sentry_terminal.glb",
+      "bytes": 97724,
+      "sha256": "d462a98456029e11c9a9f8317e676ee0f8f0d93044701187f9056fe3e1026650"
+    },
+    {
+      "path": "src/spee/rendering/sentry-command-view.mjs",
+      "bytes": 2810,
+      "sha256": "d811416e5c87d6e8427aade6bb1a3537c94d4d404240f9ab495a79d6f6f7b9a7"
+    },
+    {
+      "path": "tools/spee-preview/verify-iconic-equipment.mjs",
+      "bytes": 13124,
+      "sha256": "1f7bacc048e8418b6e519ce7b4d598685f43a7655b1e304e6bd1497a37bd7e53"
+    }
+  ],
+  "changes": [
+    "The display surround has a broad lower band and a real recessed bevel, followed by a separate full face whose inclination changes before the transverse liaison. These surfaces are geometry, not an overlay on the raster.",
+    "The raster and top enclosure rise by 0.11 game metres along the inclined lid, allowing the two observed lower regions above the existing liaison. This project dimension is authored from the visible arrangement, not a measured original.",
+    "The existing native interaction point remains unchanged. Its 1.28m height lies within the real raised raster bounds; its historical forward offset remains unchanged. Keyboard and support are decoded byte-exact from revision003.",
+    "Fallback display height follows the shipped model. The real model, one full UV raster, all four native units, busy-hands guard, and command state remain covered by the existing tests."
+  ],
+  "model": {
+    "triangles": 3564,
+    "bytes": 97724,
+    "compression": "EXT_meshopt_compression; glTF Transform4.2.1 / meshoptimizer0.22.0",
+    "displayGameY": {
+      "min": 1.241627164751841,
+      "max": 1.5307860357063783
+    },
+    "metricProvenance": "Authored project proportions; no original metric reconstruction."
+  },
+  "comparison": {
+    "workspace": "resume-props/attempt-02-lower-bezel",
+    "renders": "resume-props/after-v3-terminal",
+    "mainArtifact": "after-reference-wide.jpg",
+    "method": "Controlled revision003 scene snapshot; only terminal GLB and matching renderer fallback advance. Raster module stays exact. Four before/after cameras and native interaction points are equal.",
+    "preservedParts": [
+      "keyboard",
+      "support_adapter"
+    ],
+    "revisedPriorAuthorConstraint": "Revision003 display-transform preservation is superseded by vertical containment of the unchanged native interaction height.",
+    "raster": {
+      "after-fps-screen.png": {
+        "sha256": "71e7e29784341c887462639196d606c7fc2d5be39d2224598dbec3e637b7772f",
+        "unchangedFromRevision003": true
+      },
+      "after-native-standby-screen.png": {
+        "sha256": "b343606a1742098906e4392b7a0e42c30550bf32c0ff3fe731d20616acc9930d",
+        "unchangedFromRevision003": true
+      }
+    },
+    "images": [
+      {
+        "file": "after-fps.jpg",
+        "sha256": "5bd5a2bc16e70ba92a1f5ca3d622d22724eb84e57a731d957de5cf94be918217",
+        "pose": {
+          "position": [
+            -4.05,
+            1.66,
+            47.690000000000005
+          ],
+          "quaternion": [
+            0.1163259413897851,
+            1.2163327859826856e-16,
+            1.4245819178080293e-17,
+            -0.9932110930511098
+          ],
+          "fov": 68
+        }
+      },
+      {
+        "file": "after-oblique.jpg",
+        "sha256": "a66ec046f1eb16382c7950a1c49043ddbf7b1073e21b1c2937dab00e7fd587c7",
+        "pose": {
+          "position": [
+            -3.1999999999999997,
+            1.56,
+            47.34
+          ],
+          "quaternion": [
+            -0.11739531088528075,
+            0.29194373840993365,
+            0.036133122871794744,
+            0.948515467463189
+          ],
+          "fov": 68
+        }
+      },
+      {
+        "file": "after-reference-oblique.jpg",
+        "sha256": "2b4d386ebbf1919c2ad9bef5acc93ea332b1654b1775a1bff5c8db37f69c086b",
+        "pose": {
+          "position": [
+            -4.7,
+            1.28,
+            46.940000000000005
+          ],
+          "quaternion": [
+            -0.03556163781285521,
+            -0.3231361513761822,
+            -0.01215226076876773,
+            0.9456060068274018
+          ],
+          "fov": 38
+        }
+      },
+      {
+        "file": "after-reference-wide.jpg",
+        "sha256": "265f606886459c3e58b66ccb90787a6ee3f4f5478dff2cd3594e749540d8b20d",
+        "pose": {
+          "position": [
+            -4.8999999999999995,
+            1.31,
+            47.190000000000005
+          ],
+          "quaternion": [
+            -0.027331827712559226,
+            -0.32500070552956695,
+            -0.009397150270629304,
+            0.9452720276015608
+          ],
+          "fov": 38
+        }
+      },
+      {
+        "file": "before-fps.jpg",
+        "sha256": "31e930211f3ede3ea7ffb137f6024001c3bd02a6107cb06c11406367fb2f4631",
+        "pose": {
+          "position": [
+            -4.05,
+            1.66,
+            47.690000000000005
+          ],
+          "quaternion": [
+            0.1163259413897851,
+            1.2163327859826856e-16,
+            1.4245819178080293e-17,
+            -0.9932110930511098
+          ],
+          "fov": 68
+        }
+      },
+      {
+        "file": "before-oblique.jpg",
+        "sha256": "b4327727687fa3b388b9dbdebcb700d2abdd117ff49966fadde93cb453795032",
+        "pose": {
+          "position": [
+            -3.1999999999999997,
+            1.56,
+            47.34
+          ],
+          "quaternion": [
+            -0.11739531088528075,
+            0.29194373840993365,
+            0.036133122871794744,
+            0.948515467463189
+          ],
+          "fov": 68
+        }
+      },
+      {
+        "file": "before-reference-oblique.jpg",
+        "sha256": "2db4412d73624cea05f76ecddbb419d7039c4dd931c71bc13fa2567df5c7d687",
+        "pose": {
+          "position": [
+            -4.7,
+            1.28,
+            46.940000000000005
+          ],
+          "quaternion": [
+            -0.03556163781285521,
+            -0.3231361513761822,
+            -0.01215226076876773,
+            0.9456060068274018
+          ],
+          "fov": 38
+        }
+      },
+      {
+        "file": "before-reference-wide.jpg",
+        "sha256": "7a89206ffed7f66b2f0274ff0ece8966bb62833118807e58d7ba15e96c69f000",
+        "pose": {
+          "position": [
+            -4.8999999999999995,
+            1.31,
+            47.190000000000005
+          ],
+          "quaternion": [
+            -0.027331827712559226,
+            -0.32500070552956695,
+            -0.009397150270629304,
+            0.9452720276015608
+          ],
+          "fov": 38
+        }
+      }
+    ]
+  },
+  "verification": {
+    "node": {
+      "passed": 10,
+      "failed": 0,
+      "command": "node --test tools/spee-preview/verify-iconic-equipment.mjs",
+      "scope": "Decoded compressed geometry, distinct lower physical planes, whole-raster UV, authored shading and accepted native state."
+    },
+    "browser": {
+      "ok": true,
+      "captures": 8,
+      "controls": [
+        "KeyE",
+        "KeyT",
+        "native standby button",
+        "standard pad X / use",
+        "native reload then T",
+        "real touchscreen T button"
+      ],
+      "errors": [],
+      "fixtures": {
+        "seed": 2179,
+        "mission": "homage-hadley-sentries",
+        "squad": [],
+        "fourNativeKits": true,
+        "enemiesNeutralised": true,
+        "playerPosesAssigned": true,
+        "nativeWalkingClaimed": false,
+        "raf": "one real browser frame on demand; no simulated input events",
+        "quality": 0,
+        "pixelRatio": 0.75,
+        "shadows": false,
+        "controller": "software standard pad through navigator.getGamepads, not physical hardware"
+      }
+    },
+    "protectedParts": {
+      "status": "passed",
+      "method": "Both compressed exports decoded by the actual project Three GLTFLoader and MeshoptDecoder. Compare unchanged parts independently of changed whole-file buffers.",
+      "parts": [
+        {
+          "part": "keyboard",
+          "primitives": 2,
+          "attributes": 6,
+          "transformsEqual": true,
+          "decodedAttributesAndTriangleIndicesByteExact": true
+        },
+        {
+          "part": "support_adapter",
+          "primitives": 2,
+          "attributes": 6,
+          "transformsEqual": true,
+          "decodedAttributesAndTriangleIndicesByteExact": true
+        }
+      ]
+    },
+    "anchor": {
+      "decodedTriangles": 3564,
+      "bytes": 97724,
+      "displayGameY": {
+        "min": 1.241627164751841,
+        "max": 1.5307860357063783
+      },
+      "nativeAnchorY": 1.28,
+      "nativeAnchorGameYWithinDisplay": true,
+      "pointZPolicy": "The native point is preserved, including its pre-existing forward offset; only the display vertical containment is asserted.",
+      "pairs": [
+        {
+          "id": "fps",
+          "interactionPointEqual": true,
+          "cameraEqual": true
+        },
+        {
+          "id": "oblique",
+          "interactionPointEqual": true,
+          "cameraEqual": true
+        },
+        {
+          "id": "reference-oblique",
+          "interactionPointEqual": true,
+          "cameraEqual": true
+        },
+        {
+          "id": "reference-wide",
+          "interactionPointEqual": true,
+          "cameraEqual": true
+        }
+      ]
+    },
+    "quality": {
+      "toolPin": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+      "status": "unknown",
+      "briefBinding": "5af7134d168b9d0edc63d2e6b8decf155ef3a8f3421160928d6cb52618816323",
+      "scope": "Terminal UA 571-C : couvercle, encadrement inférieur, liaison transversale, clavier et raster. Référence oblique pour le boîtier, référence frontale pour les grilles et libellés. Rendu principal et vues de consultation de la même version.",
+      "independentReview": "Pending; the brief has no proposed findings or verdicts."
+    }
+  },
+  "unknowns": [
+    "Original absolute dimensions and calibrated opening angle",
+    "Film camera and projection",
+    "Hidden back/underside and manufacturing marks",
+    "Exact font, material, exposure and colour"
+  ]
+}

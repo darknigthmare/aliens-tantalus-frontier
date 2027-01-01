@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 2,
+  "previousRevision": "001-reference-baseline.json",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "baseCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+  "referenceIds": [
+    "film-terminal-construction",
+    "film-configuration-raster"
+  ],
+  "files": [
+    {
+      "path": "src/spee/rendering/sentry-command-view.mjs",
+      "sha256": "a6a4207520ea42c05beb98496e6f896d390deeb0cbebc54c2dadcc2094fa5107",
+      "bytes": 2765
+    },
+    {
+      "path": "src/spee/rendering/sentry-terminal-screen.mjs",
+      "sha256": "068e870937b571e01087810afb699cc9870ed91fd20cd0dbb301483ec594fb84",
+      "bytes": 1931
+    },
+    {
+      "path": "tools/spee-assets/build_sentry_terminal.py",
+      "sha256": "25e2219661de961bfe3d2ccad09455c11621c7530d3460de2c5dda5606f05995",
+      "bytes": 3522
+    },
+    {
+      "path": "tools/spee-assets/models/hh_sentry_terminal.glb",
+      "sha256": "0ae8c9f583ecc3366f4f7272130614835dbd65de167700685fbf057fdfda70b5",
+      "bytes": 94120
+    },
+    {
+      "path": "tools/spee-preview/models.mjs",
+      "sha256": "a6d45349173ebd5b665f1205b08b3bd3fefcecc37c7e84e3a8328c628c7a3d1c",
+      "bytes": 2893
+    },
+    {
+      "path": "tools/spee-preview/verify-iconic-equipment.mjs",
+      "sha256": "1dc7c6f532dbdebf169508065c4c33957cc4461151ca69ba18119837a39ed83b",
+      "bytes": 9825
+    },
+    {
+      "path": "tools/spee-preview/verify-sentry-terminal-browser.mjs",
+      "sha256": "3711feae3d9e3d3e302c0023edf9a0d22fe39461cec045e230bade2519edf8db",
+      "bytes": 10828
+    }
+  ],
+  "changes": [
+    "The Hadley sentry renderer uses its own single hinged portable terminal, lower keyboard, layered surround, hinges and visible left cable. The generic twin CRT console asset remains unchanged.",
+    "One full configuration raster maps once onto a single 2:1 display surface. A local repeat compensates for the established loader UV contract without changing the loader.",
+    "Observed grid and literal labels replace the generic green text screen; only remote mode and the first contextual unit SAFE/ARMED value are highlighted.",
+    "All four exact unit IDs, rounds, enabled values and states remain readable through the existing context, including hands-busy state.",
+    "Locally assigned construction materials retain the authored COLOR_0 shading; the actual one-screen canvas updates after a native standby command."
+  ],
+  "model": {
+    "triangles": 3500,
+    "bytes": 94120,
+    "compression": "EXT_meshopt_compression; glTF Transform 4.2.1 / meshoptimizer 0.22.0",
+    "nodes": [
+      "support_adapter",
+      "portable_case",
+      "keyboard",
+      "single_display"
+    ],
+    "gameMetreBoundsRounded": {
+      "min": [
+        -0.51,
+        0,
+        -0.36
+      ],
+      "max": [
+        0.49,
+        1.45,
+        0.38
+      ]
+    },
+    "physicalRasterGameMetres": [
+      0.6,
+      0.3
+    ],
+    "metricProvenance": "Project dimensions around the retained 1.28m interaction point, not original prop measurements."
+  },
+  "comparison": {
+    "method": "Same captured scene and asset copies for before/after; only the active sentry renderer and its new screen helper differ. The before sentry renderer is byte-exact from d9e48269. New model is present in both bundles and unused by the historical renderer. Fresh client profiles per case.",
+    "rendererBeforeSha256": "3328c7f196a6ac216c8044a36908c3e3104d72a959fb4361135b1dc8e119c038",
+    "rendererAfterSha256": "a6a4207520ea42c05beb98496e6f896d390deeb0cbebc54c2dadcc2094fa5107",
+    "compiledSiteView": {
+      "before": {
+        "file": "site-view-56oEayta.js",
+        "bytes": 232580,
+        "sha256": "eb3f2a2ff2447ed98bf6d8416d4220578b7c3633f99fc3413869cd72bf2d6534"
+      },
+      "after": {
+        "file": "site-view-CgreeTtp.js",
+        "bytes": 234234,
+        "sha256": "b179407704fe3977ce23e25ab90abc2db1d3ecebe7db6693538029d40a38595e"
+      }
+    },
+    "cameraPairEqualityAsserted": true,
+    "cameras": [
+      {
+        "id": "fps",
+        "pose": {
+          "position": [
+            -4.05,
+            1.66,
+            47.690000000000005
+          ],
+          "quaternion": [
+            0.1163259413897851,
+            1.2163327859826856e-16,
+            1.4245819178080293e-17,
+            -0.9932110930511098
+          ],
+          "fov": 68
+        },
+        "armsHidden": false,
+        "afterSha256": "0299be530c292549ffbf91a20d4d24a1c2034eb915038bde7363cffdfcc102b1",
+        "beforeSha256": "cfc1afc0ed1182874156418759a3d4e9cd137e273527ecb05be5e6270dc75e1d"
+      },
+      {
+        "id": "oblique",
+        "pose": {
+          "position": [
+            -3.1999999999999997,
+            1.56,
+            47.34
+          ],
+          "quaternion": [
+            -0.11739531088528075,
+            0.29194373840993365,
+            0.036133122871794744,
+            0.948515467463189
+          ],
+          "fov": 68
+        },
+        "armsHidden": true,
+        "afterSha256": "44ce1c87eb41d17197579924c1b0620b0fdf532139ecdaf0ec7cd62d25783faa",
+        "beforeSha256": "a34304ed29f1f899315b4228ddb439dfb1b9d33b0f0a2ccaf1a010f788063874"
+      },
+      {
+        "id": "reference-oblique",
+        "pose": {
+          "position": [
+            -4.7,
+            1.28,
+            46.940000000000005
+          ],
+          "quaternion": [
+            -0.03556163781285521,
+            -0.3231361513761822,
+            -0.01215226076876773,
+            0.9456060068274018
+          ],
+          "fov": 38
+        },
+        "armsHidden": "reference",
+        "afterSha256": "cbbfa3f55c58810c738f07b4bff1b5dac4a654f641093138926e01fa32274a4a",
+        "beforeSha256": "722822ded3324598e12681ca797416e4fb68e2edbd6b7bb3d2ad3cb2d00c0523"
+      }
+    ],
+    "configurationRasterSha256": "4b86dea71e4bb16ef81c86afb965a7562d803d0e961278d3f2b51c5fce2e8176",
+    "nativeStandbyRasterSha256": "f9ac42b1609230aece7e762a58d0c2d7222ef233ff290223525246f2263c8998",
+    "filmCameraMatch": false,
+    "referenceImagesRedistributed": false,
+    "captureStorage": "External review workspace resume-props/browser-vertex-final; source-only receipts here.",
+    "findings": [
+      "Same-camera before/after views show one portable hinged display replacing the generic twin CRT pedestal.",
+      "The close left view shows keyboard, display surround and cable on the observed side.",
+      "The initial live raster highlights ARMED; the actual native standby button changes the canvas to SAFE after the paused menu closes."
+    ],
+    "limitations": [
+      "Absolute original case dimensions and scale remain unmeasured; game metre values preserve the old interaction point.",
+      "The new floor support is an explicit SPEE adaptation, separate from the observed portable terminal.",
+      "Rear and underside, exact keyboard layout and legends are not established by the available film frame.",
+      "Grid labels and broad divisions are redrawn, but the exact raster font, source pixels and bezel manufacturer inscription are not reconstructed.",
+      "Dark case material and emissive raster are authored; film exposure, lighting and colour calibration are unknown. The native flashlight changes their apparent colour.",
+      "The close left camera estimates a similar viewing side; camera pose and lens remain uncalibrated. No metric, pixel identity or overall 1:1 verdict is established.",
+      "IFF, TEST and profile options are labels only. No unsupported selected state, telemetry or command is fabricated.",
+      "Badge A means the first contextual unit by project convention; there is no selected-channel API. Four counters and commands remain native E/T menu fields."
+    ]
+  },
+  "verification": {
+    "node": {
+      "command": "node --test tools/spee-preview/verify-iconic-equipment.mjs",
+      "passed": 8,
+      "failed": 0,
+      "scope": "Six existing M314/UA571 checks plus two terminal checks decoding the compressed GLB, authored shading, whole raster UV, pose and real accepted-state propagation."
+    },
+    "browser": {
+      "command": "BASE_URL=http://127.0.0.1:5187/ BASELINE_URL=http://127.0.0.1:5186/ PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tools/spee-preview/verify-sentry-terminal-browser.mjs /path/to/review-output",
+      "passed": true,
+      "captures": 6,
+      "controls": [
+        "KeyE",
+        "KeyT",
+        "native standby button",
+        "standard pad X / use",
+        "native reload then T",
+        "real touchscreen T button"
+      ],
+      "errors": [],
+      "fixtures": {
+        "seed": 2179,
+        "mission": "homage-hadley-sentries",
+        "squad": [],
+        "fourNativeKits": true,
+        "enemiesNeutralised": true,
+        "playerPosesAssigned": true,
+        "nativeWalkingClaimed": false,
+        "raf": "one real browser frame on demand; no simulated input events",
+        "quality": 0,
+        "pixelRatio": 0.75,
+        "shadows": false,
+        "controller": "software standard pad through navigator.getGamepads, not physical hardware"
+      },
+      "limits": "Player and cameras assigned, no hostile actors, four accepted native deployments; no walking-route or physical controller-hardware claim."
+    },
+    "quality": {
+      "toolPin": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+      "subjectAudit": "5 observed traits conform, 4 unknowns, no discrepancy. Exit 3 is expected. Separate tool subject SUBJECT_001 is local to the external resume-props review workspace.",
+      "reportStatus": "unknown",
+      "briefBinding": "3a05c916019be43c71217e83a382064fc3a48eb2e1362261cff6d13d0ef3dc01",
+      "independentReview": "Pending; unknown metric/material/hidden-surface categories are retained."
+    },
+    "unchangedAssets": {
+      "ops_console.glb": {
+        "sha256": "18755c4686e42325e49cfdc2f9c9511ec23024e694dfb79f5eea7056b62994cf",
+        "bytes": 63328
+      },
+      "medlab_tank.glb": {
+        "sha256": "61bb0d67412a78221a5237ba39018cfb5e96bcc2d1414fa8ed947f69f52492c4",
+        "bytes": 83064
+      }
+    }
+  }
+}

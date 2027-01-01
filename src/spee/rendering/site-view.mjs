@@ -11,6 +11,7 @@ import {opticalDepth,SCATTER} from './atmosphere.mjs';
 import {createSentryCommandView} from './sentry-command-view.mjs';
 import {cutShaftSlabs,shaftCollarGeometry} from './rpg-floor-view.mjs';
 import {createDeckClipView} from './deck-clip-view.mjs';
+import {createHadleyOpsView} from './hadley-ops-view.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -261,7 +262,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  if(site.indoor){
   const half=CELL/2,adapted=Boolean(site.authored||site.deckBounds);
   const floorRects=site.floorRects??site.rooms.filter(r=>!r.pit&&(!site.derelict||!r.open)&&(!site.passages||!r.open&&r.kind!=='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:0,deck:r.deck}));
-  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));
+  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')&&r.id!==site.opsArchitecture?.room).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));
   const slabs=(rects,ceiling,m)=>{const {pieces,openings}=adapted?cutShaftSlabs(site,rects,{ceiling}):{pieces:rects,openings:[]},g=new T.Group();
    if(pieces.length){const o=mesh(mergeBoxes(T,pieces.map(r=>({min:[r.minX,ceiling?r.y:(r.y??0)-.3,r.minZ],max:[r.maxX,ceiling?r.y+.3:r.y??0,r.maxZ]})),5),m,false);g.add(o);}
    for(const w of openings){const r=rects.find(r=>(r.deck===undefined||r.deck===w.deck)&&w.x>=r.minX-.8&&w.x<=r.maxX+.8&&w.z>=r.minZ-.8&&w.z<=r.maxZ+.8);if(r){const o=mesh(shaftCollarGeometry(T,w,(r.y??0)+.01),m,false);g.add(o);}}
@@ -270,7 +271,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   const ceilM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal,pal.ceil)),'world'));root.userData.roof=slabs(roofRects,true,ceilM);
   // Structure breaks the flat walls: ribs, ceiling beams, ducts and cable runs.
   const ribs=[],pipes=[];const free=(r,dx,dz)=>{const n=site.rooms.find(q=>q.gx===r.gx+dx&&q.gz===r.gz+dz);return !n||!site.links.some(l=>l.wide&&((l.a===r.id&&l.b===n.id)||(l.b===r.id&&l.a===n.id)));};
-  for(const r of site.rooms){if(site.authored||site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
+  for(const r of site.rooms){if(site.authored||site.derelict||r.open||r.id===site.opsArchitecture?.room||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
     ribs.push({min:[r.x-4.8,height-.22,r.z+s*1.75-.13],max:[r.x+4.8,height,r.z+s*1.75+.13]});pipes.push({min:[r.x-5,height-.46,r.z+s*3.4-.17],max:[r.x+5,height-.12,r.z+s*3.4+.17]});}}
   if(ribs.length)mesh(mergeBoxes(T,ribs,2.6),keep(enhance(new T.MeshStandardMaterial({color:grown?0x8a8578:0xa9b2b4,map:wallM.map,normalMap:wallM.normalMap,roughnessMap:wallM.roughnessMap,metalnessMap:wallM.metalnessMap,roughness:1,metalness:1}),grown?'resin':'world')));if(pipes.length)mesh(mergeBoxes(T,pipes,1.4),mat('duct',pal.style==='resin'?0x1f1c19:0x4a5052,{rough:.5,metal:.45}));
   const pressed=(pal.style==='colony'||pal.style==='ship')&&machineReady('colony_door')&&site.doors.length;
@@ -281,6 +282,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  }
  for(const p of site.props)if(p.kind!=='tree'&&!p.live){const g=buildProp(T,p,ctx);if(p.kind==='loader'&&site.airlock){parkedLoader=g;g.name='parked-loader';}root.add(g);}
  root.add(buildFurniture(T,site,ctx));
+ const hadleyOps=createHadleyOpsView(T,site,own);if(hadleyOps)root.add(hadleyOps.root);
  const sentryCommand=site.sentryConsole?createSentryCommandView(T,site.sentryConsole,own):null;if(sentryCommand)root.add(sentryCommand.root);
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));

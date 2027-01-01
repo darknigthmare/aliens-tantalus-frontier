@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 3,
+  "previousRevision": "002-single-display.json",
+  "previousRevisionSha256": "c0f8392830a380825f461325baee42eb54e19b22bc56712574f452a8630bac0b",
+  "referenceRevision": "001-reference-baseline.json",
+  "status": "FROZEN_PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "promotesReference": false,
+  "baseCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+  "referenceIds": [
+    "film-terminal-construction",
+    "film-configuration-raster"
+  ],
+  "files": [
+    {
+      "path": "tools/spee-assets/build_sentry_terminal.py",
+      "sha256": "7f91ce6c3efb0292fd9a99253d2e8b12a94ff07bbc4b39a9eb9ec8afa03e42ef",
+      "bytes": 3928
+    },
+    {
+      "path": "tools/spee-assets/models/hh_sentry_terminal.glb",
+      "sha256": "3e3f8c84ede2ca9c301cbe6ac5b118b6d44ee0af9ee1cc73b4d8caadd873f1c4",
+      "bytes": 97412
+    },
+    {
+      "path": "src/spee/rendering/sentry-terminal-screen.mjs",
+      "sha256": "c053659e7253474a01423bb73a4229ca62cf8979eef0287a31541e2d5a1ce79a",
+      "bytes": 2136
+    },
+    {
+      "path": "src/spee/rendering/sentry-command-view.mjs",
+      "sha256": "09012c81f6688c37f55f12a7c89982999f47c14694e19f8f4fa4fef9c8e9b859",
+      "bytes": 2808
+    },
+    {
+      "path": "tools/spee-preview/verify-iconic-equipment.mjs",
+      "sha256": "40c24536fd55441afc66671280850f11f02830ba2bf9f0b973c495e3281750b4",
+      "bytes": 12039
+    },
+    {
+      "path": "tools/spee-preview/verify-sentry-terminal-browser.mjs",
+      "sha256": "62677cbeec7e16d6fd11ebcd81cb73f399a2bde6c627b3f8d5be9c3ff1ccc70f",
+      "bytes": 11143
+    }
+  ],
+  "changes": [
+    "SEARCH row and TEST ROUTINE header retain the inverse graphics visible in the frontal source. They remain static read-only reference graphics; no IFF or test command is added.",
+    "The upper case has a deeper enclosure and wider surround around the unchanged display. A continuous lower liaison with thick side cheeks replaces the two small exposed barrels.",
+    "Keyboard, single display and separate support retain byte-exact decoded transforms, geometry attributes and triangle indices. Existing interaction point, four native units, accepted SAFE/ARMED state and E/T guards remain preserved."
+  ],
+  "model": {
+    "triangles": 3552,
+    "bytes": 97412,
+    "compression": "EXT_meshopt_compression; glTF Transform4.2.1 / meshoptimizer0.22.0",
+    "nodes": [
+      "support_adapter",
+      "portable_case",
+      "keyboard",
+      "single_display"
+    ],
+    "physicalRasterGameMetres": [
+      0.6,
+      0.3
+    ],
+    "metricProvenance": "Authored project enclosure proportions at the existing interaction point, not measured original prop dimensions."
+  },
+  "comparison": {
+    "workspace": "resume-props/attempt-01",
+    "renders": "resume-props/after-v2-terminal",
+    "method": "Controlled prior portable-terminal scene snapshot; only terminal renderer modules and model advance. Four before/after cameras and native interaction contexts match.",
+    "mainArtifact": "after-reference-wide.jpg",
+    "protectedParts": [
+      "keyboard",
+      "single_display",
+      "support_adapter"
+    ],
+    "raster": {
+      "nativePixels": [
+        1024,
+        512
+      ],
+      "states": [
+        "ARMED initial native unit",
+        "SAFE after accepted native standby command"
+      ],
+      "changedOnlyInside": {
+        "testHeader": [
+          721,
+          84,
+          1022,
+          156
+        ],
+        "searchBand": [
+          432,
+          167,
+          718,
+          195
+        ]
+      },
+      "changedPixelsOutside": 0
+    }
+  },
+  "verification": {
+    "node": {
+      "passed": 10,
+      "failed": 0,
+      "command": "node --test tools/spee-preview/verify-iconic-equipment.mjs"
+    },
+    "browser": {
+      "ok": true,
+      "captures": 8,
+      "controls": [
+        "KeyE",
+        "KeyT",
+        "native standby button",
+        "standard pad X / use",
+        "native reload then T",
+        "real touchscreen T button"
+      ],
+      "errors": [],
+      "fixtures": {
+        "seed": 2179,
+        "mission": "homage-hadley-sentries",
+        "squad": [],
+        "fourNativeKits": true,
+        "enemiesNeutralised": true,
+        "playerPosesAssigned": true,
+        "nativeWalkingClaimed": false,
+        "raf": "one real browser frame on demand; no simulated input events",
+        "quality": 0,
+        "pixelRatio": 0.75,
+        "shadows": false,
+        "controller": "software standard pad through navigator.getGamepads, not physical hardware"
+      }
+    },
+    "quality": {
+      "toolPin": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+      "status": "unknown",
+      "briefBinding": "eba535efdfe135f956685b1bb514979c5d98b33871b46b89b61b85519eb8033e",
+      "previousReviewStatus": "FAIL",
+      "newIndependentReview": "Pending; frozen candidate does not become an accepted reference.",
+      "recheckRequired": [
+        "equipements",
+        "fiche",
+        "proportions",
+        "silhouette"
+      ]
+    }
+  },
+  "unknowns": [
+    "Original absolute dimensions, calibrated film camera and precise opening angle",
+    "Hidden rear/underside details",
+    "Exact font, manufacturing marks, materials and exposure",
+    "Global1:1 fidelity; no such certification is made"
+  ]
+}

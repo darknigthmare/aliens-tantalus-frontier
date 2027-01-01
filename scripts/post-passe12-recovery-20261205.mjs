@@ -1031,6 +1031,21 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "src/game-launcher.js": [
     {
+      "currentSha256": "741c77d8d252c97fb0fa7708555d4a09de90c58dcf4c7d504201b0f0424a9632",
+      "previousSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
+      "edits": [
+        [
+          0,
+          6930
+        ],
+        "  document.body.append(back);\n",
+        [
+          7662,
+          8880
+        ]
+      ]
+    },
+    {
       "currentSha256": "d7afedd8dfc3a44ce8a3385faf8311e286302554cd1cce4e261ee544e399ddf1",
       "previousSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
       "edits": [
@@ -1867,6 +1882,68 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-title-compositions-v163.py": [
     {
+      "currentSha256": "61d79353ace7026ec1123d51ca70479d43a21ebfa2192472927c54a798d18b5c",
+      "previousSha256": "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",
+      "edits": [
+        [
+          0,
+          4823
+        ],
+        "          'method': 'Declared initial profile via native Save file input; actual title preview, keyboard menu and Options/return controls; read-only title/profile observations.',\n",
+        [
+          5045,
+          9000
+        ],
+        " return {title:t,focus:document.activeElement?.id,sceneData:{...root.dataset},\n",
+        [
+          9262,
+          10075
+        ],
+        " controls:[...document.querySelectorAll('#title-menu button')].filter(n=>!n.hidden).map(n=>{const r=n.getBoundingClientRect();\n return{id:n.id,disabled:n.disabled,x:r.x,y:r.y,w:r.width,h:r.height,visible:!!n.getClientRects().length};}),\n",
+        [
+          10489,
+          10549
+        ],
+        [
+          10950,
+          17060
+        ],
+        "                    page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          17159,
+          20296
+        ],
+        "                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options']\n",
+        [
+          20981,
+          21075
+        ],
+        "                        focus_order.append(observed(page)['focus'])\n",
+        [
+          21149,
+          21417
+        ],
+        "                          observed(page)['focus'] == expected_focus[0])\n",
+        [
+          21495,
+          22968
+        ],
+        [
+          23405,
+          26010
+        ],
+        [
+          28113,
+          28802
+        ],
+        "                report['failureObservation'] = observed(page)\n",
+        [
+          28988,
+          29184
+        ]
+      ]
+    },
+    {
       currentSha256: "e3ba725e2cfdab3f8d4ef54423c3bc553e071d7c90937c600409ae963fea6584",
       previousSha256: "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",
       edits: [[0, 16295], [16322, 25133]]
@@ -2166,6 +2243,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "9483a8f0a35c457f033bea061d3c9a27ef8759f35c5581d8920f3fde35017c6d",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          168953,
+          187839
+        ],
+        [
+          188002,
+          192119
+        ],
+        [
+          192172,
+          196515
+        ]
+      ]
+    },
     {
       "currentSha256": "fb00e118e88b3b8279fc85add36d7dca7363ec88aaaa18c7a4d666f41b92804c",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

@@ -1,5 +1,6 @@
 // Alien (1979) landmarks plus owner-authorized SPEE extrapolation, in a separate mission.
 // Not an official Alien RPG plan. Grid, unseen rooms and the 2H floor separation are project dimensions.
+import {pilotBaseLipBoxes} from './derelict-pilot-envelope.mjs';
 export function createDerelictRpgSite(m,seed,{indoorSite,roomDepths,hullBoxes,deckGap=100}){
  if(m.id!=='homage-derelict-rpg')throw Error('Invalid Derelict RPG mission');
  if(![indoorSite,roomDepths,hullBoxes].every(q=>typeof q==='function')||!Number.isSafeInteger(deckGap)||deckGap<80||deckGap%10)throw Error('Invalid Derelict RPG site helpers');
@@ -37,6 +38,7 @@ export function createDerelictRpgSite(m,seed,{indoorSite,roomDepths,hullBoxes,de
  site.decor=[{id:'derelict_hull',x:0,z:15,yaw:0},{id:'derelict_pilot',x:pilot.x,z:pilot.z,yaw:0}];
  site.derelictRibs=rooms.filter(q=>q.kind==='gallery'&&!q.id.endsWith('_pilot')).map(q=>({x:q.x,z:q.z,height:q.tall??site.height}));
  site.boxes.push({id:'rpg-pilot-dais',min:[pilot.x-1.65,0,pilot.z-1.8],max:[pilot.x+1.65,4.6,pilot.z+2.6],mat:'prop'});
+ site.boxes.push(...pilotBaseLipBoxes(pilot.x,pilot.z,'rpg-pilot-base-lip'));
  for(const key of ['eggs','hold']){
   const q=at('low',key);
   for(const [i,[dx,dz]]of [[-3,-3],[3,-3],[-3,3],[3,3],[-1.5,3],[1.5,-3]].entries()){

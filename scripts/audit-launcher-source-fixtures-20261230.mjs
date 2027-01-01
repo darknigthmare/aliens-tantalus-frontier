@@ -1257,6 +1257,22 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/game-launcher.js": {
     "fixtureSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
     "variants": [
+    {
+      "currentSha256": "741c77d8d252c97fb0fa7708555d4a09de90c58dcf4c7d504201b0f0424a9632",
+      "fixtureSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          6930
+        ],
+        "  document.body.append(back);\n",
+        [
+          7662,
+          8880
+        ]
+      ]
+    },
       {
         "currentSha256": "d7afedd8dfc3a44ce8a3385faf8311e286302554cd1cce4e261ee544e399ddf1",
         "fixtureSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
@@ -3017,6 +3033,69 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-title-compositions-v163.py": {
     "fixtureSha256": "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",
     "variants": [
+    {
+      "currentSha256": "61d79353ace7026ec1123d51ca70479d43a21ebfa2192472927c54a798d18b5c",
+      "fixtureSha256": "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          4823
+        ],
+        "          'method': 'Declared initial profile via native Save file input; actual title preview, keyboard menu and Options/return controls; read-only title/profile observations.',\n",
+        [
+          5045,
+          9000
+        ],
+        " return {title:t,focus:document.activeElement?.id,sceneData:{...root.dataset},\n",
+        [
+          9262,
+          10075
+        ],
+        " controls:[...document.querySelectorAll('#title-menu button')].filter(n=>!n.hidden).map(n=>{const r=n.getBoundingClientRect();\n return{id:n.id,disabled:n.disabled,x:r.x,y:r.y,w:r.width,h:r.height,visible:!!n.getClientRects().length};}),\n",
+        [
+          10489,
+          10549
+        ],
+        [
+          10950,
+          17060
+        ],
+        "                    page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          17159,
+          20296
+        ],
+        "                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options']\n",
+        [
+          20981,
+          21075
+        ],
+        "                        focus_order.append(observed(page)['focus'])\n",
+        [
+          21149,
+          21417
+        ],
+        "                          observed(page)['focus'] == expected_focus[0])\n",
+        [
+          21495,
+          22968
+        ],
+        [
+          23405,
+          26010
+        ],
+        [
+          28113,
+          28802
+        ],
+        "                report['failureObservation'] = observed(page)\n",
+        [
+          28988,
+          29184
+        ]
+      ]
+    },
       {
         "currentSha256": "e3ba725e2cfdab3f8d4ef54423c3bc553e071d7c90937c600409ae963fea6584",
         "fixtureSha256": "e0d97bce9becba347bd40b3eb44a54067f27d3f57e8a719de32e4fd93992dcdb",

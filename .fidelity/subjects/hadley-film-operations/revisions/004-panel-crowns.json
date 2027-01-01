@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 4,
+  "previousRevision": "003-visible-crossbar.json",
+  "previousRevisionSha256": "ec34f374f7c03aa650cc41c4da3e23268f699d0a8bd834834ca2b8eb6b8b45e4",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "priorAttempt": {
+    "archive": "/workspace/tantalus-uscm-review/resume-hadley/attempt-03",
+    "render": "after-v4/ops-wall.jpg",
+    "detailRender": "after-v4-detail/ops-panel-module.jpg",
+    "review": "/workspace/tantalus-uscm-review/resume-hadley/independent-review-v4.json",
+    "reviewSha256": "7407d2565aca6e6cd466b8dd651950e21e4849e638aebeb6c8af2381583744e1",
+    "qualityReport": "quality-v4-reviewed.json",
+    "qualityVerdict": "fail",
+    "qualityExitCode": 1,
+    "rejectedCategory": "silhouette",
+    "revisions001To003AndPriorImagesUnchanged": true
+  },
+  "sourceAudit": {
+    "inventory": "/workspace/tantalus-uscm-review/resume-hadley/visible-traits-v5.json",
+    "inventorySha256": "cb925799a4e372be6d84a1c363de95572d3f9d01525576be2feebb222a9876b5",
+    "newExactCrop": "/workspace/tantalus-uscm-review/resume-hadley/reference-details/crowns-v5-manifest.json",
+    "cropManifestSha256": "472d463e0addb7f410a5eb1390d81f91d2070c0239912fefffefc7b7d702a399",
+    "scope": "All visible traits around frames, crowns, crossbar, support, pair and local grille reviewed before capture. Occluded geometry, highlights, film optics and absolute dimensions are not inferred."
+  },
+  "changes": [
+    "One extruded crown above each existing large frame, with oblique shoulders and a narrowed trapezoid top.",
+    "Bevelled crown rim surrounding a recessed face.",
+    "One actual round horizontal raised bead on each crown face.",
+    "Dedicated hh_ops_crown_* collider prefix appended after existing colliders; no old collider is replaced."
+  ],
+  "preserved": [
+    "Panel geometry and local aspect ratios",
+    "Cylindrical crossbars, cover support and pair",
+    "Existing local grille and lip; no additional grille",
+    "Bay geometry, room and door IDs, room height, objectives and routes",
+    "Separate Hadley RPG variants"
+  ],
+  "adaptations": [
+    "Crown depth, repeated module count and metre placement fit the current SPEE level.",
+    "Exact film dimensions, camera optics, material, lighting, glass breakage and plenum remain unresolved."
+  ],
+  "files": [
+    {
+      "path": "src/spee/game/hadley-ops-architecture.mjs",
+      "sha256": "efb9755e21e7e120c954ef1ea4f41e8db4a819b6d5268d6278a70009c2a4c94b",
+      "bytes": 6864
+    },
+    {
+      "path": "src/spee/rendering/hadley-ops-view.mjs",
+      "sha256": "05bfe74c3e230283ac8fc0b7c149decf0c4d04745f303ac28f2d9a25a4e7f4bc",
+      "bytes": 6198
+    },
+    {
+      "path": "scripts/verify-spee-hadley-ops-view.mjs",
+      "sha256": "42807267048ef11b4870f9ab8a2b4ef3e640a490d3b86b18122ad19ac893074a",
+      "bytes": 10587
+    },
+    {
+      "path": "docs/development/hadley-film-operations-architecture.md",
+      "sha256": "f33b6884e524aefdc743099ab7bde7e4f9269da495061f6b54394ea7ee789a5b",
+      "bytes": 8826
+    }
+  ],
+  "verification": {
+    "focusedTests": {
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "exitCode": 0,
+      "log": "/workspace/tantalus-uscm-review/resume-hadley/focused-tests-v5.log",
+      "sha256": "e8e72a0b445cd91ebf929fd608fc7022504825771864a83404e3d4600ebc0a0c",
+      "prior68ContractsPassed": true
+    },
+    "newTests": {
+      "nativeField": 6,
+      "three": 9,
+      "checks": "Real rays verify oblique shoulder clearance and recessed crown face; actual vertices prove a narrowed top and stay inside their solid envelope; each raised bead is actual round geometry and protrudes from the face."
+    },
+    "legacyColliders": {
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/legacy-architecture-v5.json",
+      "sha256": "88d91791118dc5795977247e92739a57e4460aec3184ddba42eba4dfc533b0fe",
+      "changedOldColliderIds": [],
+      "changedOldArchitectureFields": [],
+      "addedCrownCollidersPerFilmVariant": 16,
+      "roomAndDoorGeometryPreserved": true,
+      "roofHeightPreserved": true
+    },
+    "compatibility": {
+      "report": "/workspace/tantalus-uscm-review/resume-hadley/compatibility-v5.json",
+      "sha256": "71f68f00e1996fb68286a6ccb162070e56cf77f8fd2600f3a9624602683d0046",
+      "sameThreeBroadCamerasAndSameDetailCamera": true,
+      "rpgJsonByteIdentical": true,
+      "renderErrors": []
+    },
+    "render": {
+      "main": "after-v5/ops-wall.jpg",
+      "mainSha256": "22cae4c01f525c937c2876ea33b53204e7004eee3e31991aea3ec51b3b07f940",
+      "detail": "after-v5-detail/ops-panel-module.jpg",
+      "detailSha256": "82b102caac81658267c0b673dcbfaa0fdfe24b0046c63643977fdf5e05fbf2f1",
+      "scope": "Actual FIELD with declared neutralized actors and fixed review poses. Not a calibrated film-camera match."
+    }
+  },
+  "fidelityControl": {
+    "folder": "/workspace/tantalus-uscm-review/resume-hadley",
+    "dossier": "control-v5.json",
+    "report": "quality-v5-initial.json",
+    "neutralBrief": "review-brief-v5.json",
+    "binding": "2ac6ed6be70da2a01b97351d5d131bc66f390798c5cb26e61a8110fc386b97db",
+    "protocol": "f093ce64dedde5482898e86182a8b04f7e3ff04522b13b632ddc7441054bcd02",
+    "protocolPreserved": true,
+    "status": "unknown",
+    "exitCode": 3,
+    "review": "pending"
+  },
+  "approval": {
+    "global1to1": false,
+    "filmCameraMatch": false,
+    "fpsBenchmark": false
+  }
+}
