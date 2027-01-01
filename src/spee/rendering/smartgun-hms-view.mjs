@@ -1,6 +1,8 @@
-// The HMS is on the operator's left, as in the documented film still. Its lower cable disappears into the collar.
+// The reviewed HMS has a right optic and left radio/boom. Its separate lead reaches the collar.
 export function createSmartgunHms(T,h,root){
  const face=h.f??h.head;face.add(root);root.name='m56_hms';
+ // Keep the microphone supplied by an actually worn helmet/headset; do not draw a second boom.
+ const microphone=root.getObjectByName('microphone_left');if(microphone&&h.headgearMicrophone)microphone.visible=false;
  const count=13,sides=6,positions=new Float32Array(count*sides*3),normals=new Float32Array(positions.length),indices=[];
  for(let i=0;i<count-1;i++)for(let j=0;j<sides;j++){const a=i*sides+j,b=i*sides+(j+1)%sides,c=a+sides,d=b+sides;indices.push(a,b,c,b,d,c);}
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(positions,3));geometry.setAttribute('normal',new T.BufferAttribute(normals,3));geometry.setIndex(indices);

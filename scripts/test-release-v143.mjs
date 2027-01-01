@@ -42,10 +42,15 @@ export function collectReleaseTestsV143(scripts) {
   return [...files].sort();
 }
 export async function runReleaseTestsV143() {
+  const shard = process.env.ATF_RELEASE_TEST_SHARD;
+  if (shard !== undefined && shard !== '1/2' && shard !== '2/2')
+    throw new Error('Invalid ATF_RELEASE_TEST_SHARD: use 1/2 or 2/2, or leave it unset.');
   const pkg = JSON.parse(await readFile('package.json', 'utf8'));
   const files = collectReleaseTestsV143(pkg.scripts);
   console.log(`Release test files: ${files.length} (unique; no suite aliases counted twice).`);
-  const child = spawn(process.execPath, ['--test', '--test-concurrency=2', ...files], { stdio: 'inherit' });
+  const args = ['--test', '--test-concurrency=2', ...files];
+  if (shard !== undefined) args.splice(2, 0, `--test-shard=${shard}`);
+  const child = spawn(process.execPath, args, { stdio: 'inherit' });
   const code = await new Promise((ok, fail) => { child.once('error', fail); child.once('exit', (status, signal) => ok(signal ? 1 : status ?? 1)); });
   process.exitCode = code;
 }

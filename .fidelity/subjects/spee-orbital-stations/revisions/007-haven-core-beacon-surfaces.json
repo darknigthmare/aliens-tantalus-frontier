@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 7,
+  "previousRevision": "006-haven-core-structural-contacts.json",
+  "previousRevisionSha256": "38fe10ece4f1e393ab1f8b7c96ef61e4ce0a1d7e1977ab8b90a0e81946d03e92",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EXTERIOR_CLEAR_BEACON_ARRIVALS_QUALIFIED_PREEXISTING_PENETRATING_SPAWN_FAIL",
+  "files": [
+    {
+      "path": "src/spee/game/haven-core-geometry.mjs",
+      "sha256": "101221de32116688ade97b94b64663c978d0f288b551126f7d4309a08ad25b03",
+      "bytes": 180179
+    },
+    {
+      "path": "src/spee/game/haven-core-beacons-data.mjs",
+      "sha256": "1b0d5122a66cd7e09c22ea1fe0d02d84b9dc0e3fc00052b7ecc6d8b94285af8f",
+      "bytes": 16402
+    },
+    {
+      "path": "scripts/verify-spee-haven-core.mjs",
+      "sha256": "90f4e64ba9054a0b9eec895526f26fda4f2111854b3cb4e28bacc5c9342092a4",
+      "bytes": 10639
+    },
+    {
+      "path": "scripts/verify-spee-haven-core-beacons.mjs",
+      "sha256": "caa4e6a3c3a0ff4a3eae189e42586ee07db15fa2093e50b124798f3834491600",
+      "bytes": 9063
+    }
+  ],
+  "sourceGeometry": {
+    "beacons": 36,
+    "templates": 2,
+    "faces": 4320,
+    "sourceFaceSupportChecksAcrossThreeYaws": 12960,
+    "sourceTypes": "actual SphereGeometry Float32 faceted surfaces, including negative zero",
+    "separateConvexMeshes": true,
+    "analyticSphereOrConvexBridge": false
+  },
+  "validation": {
+    "rootCasesPassed": 73,
+    "sameBeforeNativeAssertionFailed": true,
+    "nativeArrivals": {
+      "targetedBeaconCases": 432,
+      "originalRingReproductionCases": 12,
+      "all36BeaconsIncluded": true,
+      "minimumFullRenderedExteriorStartClearance": 4.282969441317411,
+      "maximumMotionlessAdmissionMoved": 0,
+      "before": {
+        "cases": 444,
+        "beacons": 36,
+        "minimumStartClearance": 4.282969441317411,
+        "maximumAdmissionMoved": 0,
+        "minimumAfterClearance": 1.4312786390092873,
+        "minimumWreckClearance": 2.9215497215877213,
+        "penetratingWrecks": 102,
+        "missingFatalContacts": 120
+      },
+      "after": {
+        "cases": 444,
+        "beacons": 36,
+        "minimumStartClearance": 4.282969441317411,
+        "maximumAdmissionMoved": 0,
+        "minimumAfterClearance": 4.298816084663785,
+        "minimumWreckClearance": 3.200000500000408,
+        "penetratingWrecks": 0,
+        "missingFatalContacts": 0
+      }
+    },
+    "sourceOracleExclusions": [],
+    "wholeRender": {
+      "unchanged": true,
+      "scope": "Complete actual Haven render before/current-source and after: all raw Float32 attributes, indices, world matrices as Float64 bytes, instance matrices, materials, order and shadows. Node sun-sprite Canvas double only; no GPU/FPS claim.",
+      "rows": [
+        {
+          "owner": "before",
+          "sha256": "b968bfc3a123f2d1c0fef968aaf147b1759f6c1af146e9f801254007be86bf8a",
+          "meshes": 404,
+          "triangles": 85744,
+          "instances": 1404
+        },
+        {
+          "owner": "after",
+          "sha256": "b968bfc3a123f2d1c0fef968aaf147b1759f6c1af146e9f801254007be86bf8a",
+          "meshes": 404,
+          "triangles": 85744,
+          "instances": 1404
+        }
+      ]
+    },
+    "compiledQualifiedAtRegistration": false
+  },
+  "retainedFail": {
+    "status": "FAIL",
+    "proof": "stress-spawn-limit.json",
+    "beforeAdmittedAtFirstNativeStep": true,
+    "beforeAdmissionMoved": 0,
+    "beforeRenderedClearance": 2.94531919956205,
+    "afterMoved": 0.049999999999954525,
+    "afterRenderedClearance": 2.8953191995620955,
+    "meaning": "Already-penetrating amber-pair spawn is admitted by current-before but cleanup16 still cannot fully resolve it after the fix. Not observed in qualified exterior-clear arrivals. No claim that it is invalid input or an old persisted career/orbit save."
+  },
+  "contracts": {
+    "CCDContacts": 4,
+    "CCDIterations": 64,
+    "epsilon": 1e-06,
+    "bodyRadiusMetres": 3.2,
+    "cleanupPasses": 16,
+    "timeFuelDamageAndRenderUnchanged": true
+  },
+  "limits": [
+    "No general recovery guarantee for already-penetrating or mutually constrained spawned poses; named stress FAIL remains.",
+    "All4320facets are bound/queried for individual whole-sphere R3.2 support; simultaneous global accessibility of every facet is not claimed.",
+    "Crown, dishes, supports and spokes are outside this correction.",
+    "The1404window instances are included in measurement but not newly physical.",
+    "Station-mesh projectile occlusion is unchanged.",
+    "Body is the unchanged native R3.2 sphere; no oriented whole-airframe claim.",
+    "No Chrome/build/GPU/FPS/film metric or global gameplay certificate."
+  ]
+}

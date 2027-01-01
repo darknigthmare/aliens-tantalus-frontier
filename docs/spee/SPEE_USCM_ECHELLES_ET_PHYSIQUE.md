@@ -14,6 +14,8 @@ Le Pont C réapprovisionnait déjà les treize armes par la carrière. Le correc
 
 La batterie et la tête orientée des UA-571-C sont contenues par deux enveloppes physiques conservatrices. Munitions, commandes, service et identification ami/ennemi conservent leurs systèmes existants. Ces enveloppes ne sont pas une collision continue avec tous les triangles de la tourelle.
 
+Le HMS M56 reprend la pièce de visée sombre à droite et la radio à gauche, avec une perche de micro distincte du câble de col. Le casque M10 conserve son propre micro ; l’assemblage évite le doublon. Le cadre et les prises restent à échelle native sur les deux morphologies. Les cotes physiques, profondeurs masquées et plusieurs propriétés visuelles demeurent inconnues. [Vue neutre du montage M10](reviews-lv426-visual/hms-v2.png).
+
 ## Ruche
 
 La bouche d’une arche conserve sa taille quand la hauteur de la pièce varie : seule sa partie supérieure suit le plafond. Les tirs et la vision rencontrent le modèle décodé ; les corps utilisent des bandes physiques conservatrices. Ces requêtes se composent avec celles des arches du Derelict.
@@ -24,7 +26,9 @@ Le champ facultatif `hiveLife` du checkpoint de mission conserve œufs, cocons, 
 
 Les impacts sur les œufs sont traités par leur cible ; leur boîte stationnaire ne masque plus leur propre surface au tir. La libération d’un hôte exige aussi une ligne de vue, au lieu de fonctionner à travers une paroi.
 
-Les œufs libres vivants reprennent le volume de jeu des œufs placés : 0,8 × 0,9 × 0,8 m. Ils bloquent la marche et la navigation, puis libèrent leur nouveau volume après un tir létal. Leurs poses sauvegardées sont restaurées avant la création des contacts. Les débris des œufs placés gardent encore un volume trop haut ; ce défaut reste séparé de cette correction des œufs libres.
+Les œufs libres vivants reprennent le volume de jeu des œufs placés : 0,8 × 0,9 × 0,8 m. Ils bloquent la marche et la navigation, puis libèrent leur nouveau volume après un tir létal. Leurs poses sauvegardées sont restaurées avant la création des contacts.
+
+Les coques placées détruites suivent le même âge natif pour leur tassement visible et leur hauteur physique. La reconstruction conserve la pose ; le joueur peut sauter dessus puis y poser les pieds sans traverser la coque ni monter automatiquement depuis le sol. La hauteur physique tend vers 0,378 m ; l’empreinte horizontale reste conservatrice, avec les racines décoratives hors du proxy. [Contrôle neutre du volume](reviews-lv426-visual/egg-husk.png).
 
 ## Vaisseaux et stations
 
@@ -32,11 +36,13 @@ VESTA-6 et le port annulaire sont des conceptions originales SPEE. La baie exté
 
 Les contacts du port suivent son anneau de rayon 46 m, son axe, ses rayons, colliers et panneaux. Le vide central ne devient plus un assemblage de sphères bloquantes. La rotation visible et les contacts partagent l’horloge de simulation.
 
+Lorsque le GLB UD4 facultatif manque, le repère du cockpit de secours et ses six accessoires avant suivent leur montage réel. Le parcours natif d’entrée et de recul dans VESTA conserve temps, carburant et coque, avec le nez dégagé du panneau arrière. La soute facultative manque encore à cette forme de secours et plusieurs écarts fins de gabarit restent ouverts ; ce suivi ne force aucune cote de film non vérifiée.
+
 Un balayage borné contre les surfaces de VESTA et du port annulaire évite de traverser une paroi ou un panneau à grande vitesse entre deux pas. Il conserve le temps, le carburant et la règle d’impact ; les parois ne sont pas épaissies. Le corps orbital reste la sphère native de rayon 3,2 m. Le gabarit complet du dropship est vérifié sur les trajets et poses déclarés ; cela ne constitue pas un contact orienté exact de toute sa carlingue dans toutes les orientations.
 
 Hautes-Routes utilise désormais les triangles de ses 18 radiateurs, 48 pièces de mât, 205 pièces de tours, trois tubes courbes et huit solides du cœur pour les contacts et les balayages. Les ouvertures des tubes et des anneaux restent ouvertes. Les volumes de navigation conservateurs restent distincts des surfaces physiques. Le rendu de cette station originale est inchangé ; les [révisions de contacts](../../.fidelity/subjects/spee-orbital-stations/README.md) consignent les contrôles natifs et les limites de chaque étape.
 
-Le dégagement du corps contre les petites balises lumineuses du cœur reste imparfait : un contact natif laisse une distance de 2,9717 m à une balise pour un rayon de corps de 3,2 m. Le contrôle des huit solides structurels ne vaut donc pas validation de la station entière. Couronne, antennes paraboliques, supports et rayons restent à reprendre ; les projectiles orbitaux n’utilisent pas encore les maillages de station pour leur occultation.
+Les 36 balises lumineuses du cœur possèdent leurs surfaces physiques. Le cas d’arrivée qui laissait une distance de 2,9717 m pour un rayon de corps de 3,2 m est corrigé ; les contrôles d’arrivée prennent tout le rendu en compte. Un départ déjà pénétrant entre deux balises ambre, admis par la physique précédente, reste mal dégagé par les 16 projections. Couronne, antennes paraboliques, supports et rayons restent à reprendre ; les projectiles orbitaux n’utilisent pas encore les maillages de station pour leur occultation.
 
 ## Périmètre visuel
 
@@ -46,4 +52,4 @@ Le lanceur conserve le jeu Canvas 2D et l’entrée **USCM : THE PERPETUAL CONQU
 
 Le lot fonctionnel `4b487588` passe 861 cas SPEE. Le suivi de disponibilité des caisses passe les 876 cas SPEE, sans échec ni cas ignoré. Ces exécutions ne qualifient pas les reprises visuelles ultérieures ni leur futur build publié.
 
-Le suivi des contacts de Hautes-Routes, des œufs libres et des reliefs passe localement 921 cas SPEE et 87 contrôles de poses/rendu Three, sans échec ni cas ignoré. Le contrôle des sources compte 15 241 fichiers, 2 691 ressources et aucun document privé. Ces contrôles natifs restent distincts des parcours compilés et des avis de fidélité visuelle, dont les écarts demeurent consignés.
+La révision `c31d4122` des contacts de Hautes-Routes, des œufs libres et des reliefs passe localement 921 cas SPEE et 87 contrôles de poses/rendu Three, sans échec ni cas ignoré. Son contrôle des sources compte 15 241 fichiers, 2 691 ressources et aucun document privé. Ces contrôles natifs restent distincts des suivis ultérieurs, des parcours compilés et des avis de fidélité visuelle, dont les écarts demeurent consignés.

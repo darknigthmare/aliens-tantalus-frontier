@@ -21,6 +21,116 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "scripts/test-release-v143.mjs": [
+    {
+      "currentSha256": "d0a762aadf9e77b971374b3c804a2532e4ef3b53bdd0e5934c586b3740675d0f",
+      "previousSha256": "b69c0e58bed0ab61f43b986da4e5a6bb039052216ae219721428bfb7d5c867c4",
+      "edits": [
+        [
+          0,
+          2501
+        ],
+        [
+          2709,
+          2925
+        ],
+        "  const child = spawn(process.execPath, ['--test', '--test-concurrency=2', ...files], { stdio: 'inherit' });\n",
+        [
+          3126,
+          3423
+        ]
+      ]
+    },
+  ],
+  "src/spee/rendering/dropship-flight-view.mjs": [
+    {
+      "currentSha256": "e39fc5f82d928bf542398dbbe16a120b6732ea450a3b8c8e4a17b3ddd3b4b550",
+      "previousSha256": "02ac9419cebefb9e7184f1e97df4f11ae66de82779ff7e6ae02491c9d9ed397c",
+      "edits": [
+        [
+          0,
+          401
+        ],
+        " return {eye:marker?marker.pos.toArray():[0,3.16,5.3],scale:valid(meta.cockpitScale)&&meta.cockpitScale.every(x=>x>0&&x<=2)?[...meta.cockpitScale]:[1,1,1],sourceEye:valid(meta.cockpitSourceEye)?[...meta.cockpitSourceEye]:[0,3.16,5.3]};\n",
+        [
+          638,
+          3443
+        ]
+      ]
+    },
+  ],
+  "tools/spee-assets/build_m56_hms.py": [
+    {
+      "currentSha256": "b0c9e2a4d3f708a9d9d6ea890268c026185f7a4db1e58476cc288299cb0683c5",
+      "previousSha256": "9619b0083f5c92438841c6b1e89c9ea02dc131198f3cdf4a61bac655cc72f135",
+      "edits": [
+        "\"\"\"M56 Head Mounted Sight, visible left-side assembly in the Aliens (1986) film still:\n",
+        [
+          145,
+          210
+        ],
+        "Photo-scaled to the existing human head, not surveyed prop dimensions. The unseen back is plain;\n",
+        [
+          380,
+          708
+        ],
+        "from lib import reset, box, cyl, mesh, join, box_uv, export, apply, Matrix, Vector\n",
+        [
+          803,
+          1670
+        ],
+        "    # Flat support and the visible hinge carry the near-eye monitor, rather than a rifle-style sight on the gun.\n    parts.append(cyl('side_hinge', .011,.009,'gun',(.122,.024,.011),axis='x',n=24,bev=.001))\n    parts.append(box('side_arm', (.009,.014,.075), 'gun', (.126,.024,.05), (0,.18,0), bev=.0015))\n    parts.append(box('end_arm', (.026,.012,.018), 'gun', (.138,.024,.087), bev=.001))\n    # Only the front rectangle and its thin case are visible in the reference. Keep the rear cap undecorated.\n    centre=Vector((.149,.02,.116)); rotation=Matrix.Rotation(-.4,4,'Y')\n    housing=[]\n    housing.append(box('plain_back',(.006,.074,.061),'gun',(.004,0,0),bev=.0015))\n    for side in (-1,1):\n        housing.append(box('frame_side',(.015,.074,.006),'gun',(-.004,0,side*.028),bev=.001))\n        housing.append(box('frame_edge',(.015,.006,.061),'gun',(-.004,side*.034,0),bev=.001))\n    glass=mesh('hms_glass',[(-.012,-.0305,-.0245),(-.012,-.0305,.0245),\n                           (-.012,.0305,.0245),(-.012,.0305,-.0245)],[(0,1,2,3)],'hms_display')\n    housing.append(glass)\n    for o in housing:\n        apply(o); o.matrix_world=Matrix.Translation(centre)@rotation@o.matrix_world\n    parts += housing\n",
+        [
+          4309,
+          4516
+        ],
+        "    export([result],'m56_hms')\n",
+        [
+          5900,
+          5932
+        ]
+      ]
+    },
+  ],
+  "src/spee/rendering/smartgun-hms-view.mjs": [
+    {
+      "currentSha256": "189354704e301d9d7f1a406aa4d77ca83e9ff77b30ae0042ed89b7bf7c39692d",
+      "previousSha256": "3ea91eafe5cb9c00f58d2ed406dff5d6bb727ace25ab1c0c932ab53af491de07",
+      "edits": [
+        "// The HMS is on the operator's left, as in the documented film still. Its lower cable disappears into the collar.\n",
+        [
+          97,
+          202
+        ],
+        [
+          418,
+          2656
+        ]
+      ]
+    },
+  ],
+  "src/spee/rendering/human-models.mjs": [
+    {
+      "currentSha256": "06f3e7d5d5fc2b55f24c5aa1d8d9476e09d09b191881097940eec7f28db5af5a",
+      "previousSha256": "e56ee68af1472a202f35a61eb55dc3d9636ad70db0ba9f1138c4b779e0a534f9",
+      "edits": [
+        [
+          0,
+          16179
+        ],
+        " const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part='top',remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};\n",
+        [
+          16885,
+          20844
+        ],
+        " root.scale.setScalar(scale);if(child){B.head.scale.setScalar(1.26);B.neck.scale.setScalar(.92);}const h={root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,eyeOffset:new T.Vector3(...L.rig.eye).sub(hd),arms,legs,bells:[B.bellR,B.bellL],restUp:['R','L'].map(s=>new T.Quaternion().setFromRotationMatrix(R['up'+s])),weapon:null,kind:'human',phase:seed*1.7,seed,t:0,blend:0,fall:0,outfit,fit,model:true,f,skeletons:[...skel.values()],\n",
+        [
+          21322,
+          21909
+        ]
+      ]
+    },
+  ],
   "src/spee/game/autopilot.mjs": [
     {
       "currentSha256": "b90c7051aa7d41dc040487e893aa2bbad5c48f73f14d6adbb560d20febc49de0",
@@ -74,6 +184,50 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "tools/spee-preview/verify-xeno-film-pose.mjs": [
     {
+      "currentSha256": "c5b204afa82f196ead04f849f1187daaca73381d569129355a1491daf984f32f",
+      "previousSha256": "9104df1f0aeaf70b93e61bc70e837b739c068c566220797c8f1a112e1946c148",
+      "edits": [
+        [
+          0,
+          109
+        ],
+        [
+          149,
+          2888
+        ],
+        "// Machine meshes are the shipped GLBs. Human tests use their shipped rest rig without meshes or face maps.\n",
+        [
+          3063,
+          20832
+        ],
+        " const pump=fallbackM41a.getObjectByName('pump'),rest=pump.position.z,fixed=fallbackM41a.children.filter(o=>o!==pump),positions=fixed.map(o=>o.position.toArray());assert.ok(pump.children.length>0);assert.deepEqual(fallbackM41a.userData.glMuzzle,[0,0,.614]);\n",
+        [
+          21679,
+          21959
+        ],
+        " assert.equal(animateWeapon(fallbackM41a,Infinity,.7),0);assert.equal(pump.position.z,rest);\n",
+        [
+          22064,
+          27295
+        ],
+        "test('M56 HMS uses the shipped left-side film-reference assembly and its near-eye glass faces the operator',()=>{\n const parts=machineParts('m56_hms');assert.ok(parts.length);const glass=parts.flatMap(p=>p.meshes).find(m=>m.slot==='hms_display');assert.ok(glass);glass.geo.computeBoundingBox();const centre=glass.geo.boundingBox.getCenter(new T.Vector3()),normal=new T.Vector3(),N=glass.geo.attributes.normal;\n for(let i=0;i<N.count;i++)normal.add(new T.Vector3().fromBufferAttribute(N,i));normal.normalize();assert.ok(centre.x>.1,'operator left is +X, never mirror the photo');\n const eye=new T.Vector3(.0305,.0105,.0612);assert.ok(normal.dot(eye.sub(centre).normalize())>.9,'glass faces inward toward the eye');\n",
+        [
+          31979,
+          31983
+        ],
+        "for(const sex of ['male','female'])test(`M56 HMS ${sex}: head, personalised helmet and flexible collar lead stay connected through pose changes`,()=>{\n for(const helmet of [false,'m10','cap']){\n  const h=buildHuman({look:bareLook,weapon:'m56_smartgun',seed:0,sex,helmet}),baseline=buildHuman({look:bareLook,weapon:'m41a_pulse_rifle',seed:0,sex,helmet});assert.ok(h.hms);assert.equal(h.hms.root.parent,h.f);assert.equal(h.hms.cable.parent,h.body);\n  assert.deepEqual(h.f.children.filter(c=>c!==h.hms.root).map(c=>c.name),baseline.f.children.map(c=>c.name),'HMS must not remove or replace chosen headgear');\n  const local=h.hms.root.matrix.clone(),count=h.hms.cable.geometry.attributes.position.count;\n  for(const speed of [0,2])for(const pitch of [-.8,0,.8])for(const crouch of [false,true]){\n   for(let n=0;n<12;n++)animateHuman(h,1/60,{speed,pitch,crouch,aim:.5,weaponPitch:pitch});h.root.updateMatrixWorld(true);assert.deepEqual(h.hms.root.matrix.elements,local.elements);\n",
+        [
+          34403,
+          34862
+        ],
+        "   assert.ok(ring(0).distanceTo(start)<1e-6);assert.ok(ring(count-6).distanceTo(end)<1e-6);assert.ok([...P.array].every(Number.isFinite));\n",
+        [
+          35082,
+          41760
+        ]
+      ]
+    },
+    {
       "currentSha256": "156798d5eb1c49a016caff51fab73792526189949d8304fe9712888b9689492f",
       "previousSha256": "9104df1f0aeaf70b93e61bc70e837b739c068c566220797c8f1a112e1946c148",
       "edits": [
@@ -95,6 +249,94 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "src/spee/rendering/figures.mjs": [
+    {
+      "currentSha256": "9408814c133c341844e1d27bd811c17bd50a250e81fbc242c0372654fe3625f4",
+      "previousSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
+      "edits": [
+        [
+          131,
+          17280
+        ],
+        " m41ae2_heavy_rifle(g){const k=steel(),d=dark();if(machineReady('m41a_pulse_rifle')){const m=sculptedWeapon('m41a_pulse_rifle','issue');g.add(m);for(const c of m.children)if(c.name==='magazine')c.visible=false;tube(g,k,.017,.49,.86,.042);ringsOn(g,d,.021,.52,.82,9,.042,.012);tube(g,k,.024,.85,.91,.042);add(g,cylG(.058,.058,.066,26),k,0,-.13,.13,0,0,Math.PI/2);add(g,cylG(.047,.047,.07,26),d,0,-.13,.13,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.22,10),k,s*.045,-.07,.62,.35,0,s*.4);g.userData={...m.userData,muzzle:[0,.042,.92]};return;}\n  WEAPONS.m41a_pulse_rifle(g);tube(g,k,.02,.6,1.0,.066);ringsOn(g,d,.024,.64,.96,9,.066,.012);tube(g,k,.027,.99,1.05,.066);add(g,cylG(.062,.062,.07,26),k,0,-.075,.18,0,0,Math.PI/2);add(g,cylG(.05,.05,.074,26),d,0,-.075,.18,0,0,Math.PI/2);for(const s of [-1,1])add(g,cylG(.006,.008,.24,10),k,s*.045,-.05,.72,.35,0,s*.4);g.userData={...g.userData,muzzle:[0,.066,1.06]};},\n",
+        [
+          18358,
+          23214
+        ],
+        " nsg23_assault_rifle(g){const b=body(),k=steel(),d=dark();add(g,slab('nsr',[[-.24,-.03],[-.25,.1],[-.1,.12],[.3,.122],[.42,.1],[.44,.05],[.4,.02],[.1,.008],[-.05,.0]],.05),b);tube(g,k,.012,.42,.7,.07);tube(g,k,.019,.64,.72,.07);tube(g,d,.0075,.718,.724,.07);tube(g,k,.0155,.4,.56,.038);gripOn(g,.02);add(g,slab('nsm',[[.14,-.17],[.2,-.15],[.2,.01],[.13,.01]],.032),d);scopeOn(g,.02,.158,.16,.015);railOn(g,-.06,.28,.124);vents(g,.026,.25,7,.06,.02);screws(g,.0255,[[-.2,.02],[-.2,.08],[.1,.04]]);add(g,boxG(.004,.05,.16),k,.026,.075,-.12);g.userData={fore:[0,-.0,.34],muzzle:[0,.07,.73],butt:[0,.03,-.24]};},\n m4ra_battle_rifle(g){const b=body(),k=steel(),d=dark();add(g,slab('mrr',[[-.27,-.05],[-.28,.09],[-.2,.11],[.36,.112],[.42,.094],[.42,.03],[.32,.01],[.08,.0],[-.03,-.004],[-.2,-.06]],.05),b);tube(g,k,.015,.41,.78,.066);ringsOn(g,d,.021,.46,.6,5,.066,.01);tube(g,k,.021,.74,.82,.066);for(let i=0;i<3;i++)add(g,boxG(.044,.008,.008),d,0,.066,.755+i*.02);gripOn(g,.02);add(g,slab('mrm',[[-.16,-.15],[-.1,-.156],[-.085,-.01],[-.15,-.03]],.034),k);railOn(g,-.1,.34,.116);scopeOn(g,.0,.152,.18,.017);add(g,slab('mrc',[[-.24,.1],[-.23,.13],[-.1,.13],[-.09,.1]],.034,.006),d);vents(g,.026,.2,7,.07);screws(g,.0255,[[-.24,.04],[.06,.04],[.38,.05]]);g.userData={fore:[0,-.0,.32],muzzle:[0,.066,.83],butt:[0,.02,-.26]};},\n",
+        [
+          24542,
+          25036
+        ],
+        "  add(g,slab('m42s',[[-.36,-.06],[-.365,.09],[-.3,.1],[-.1,.075],[-.1,.035],[-.24,.02],[-.3,-.06]],.034,.008),b);add(g,slab('m42c',[[-.29,.1],[-.28,.125],[-.14,.12],[-.13,.09]],.026,.008),d);for(const s of [-1,1])add(g,cylG(.005,.006,.24,10),k,s*.03,-.05,.5,.5,0,s*.35);screws(g,.0235,[[-.07,.05],[.25,.05],[.46,.055]]);g.userData={fore:[0,-.0,.38],muzzle:[0,.064,1.17],butt:[0,.03,-.34]};},\n",
+        [
+          25434,
+          29244
+        ],
+        " }const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}\n",
+        [
+          29674,
+          57336
+        ],
+        "  const W=h.weapon,u=W.userData,carbine=W.name==='m41a_pulse_rifle'||W.name==='m240_incinerator',pump=animateWeapon(W,shotAge,grenadeAge,{remaining:weaponReload,duration:4.2}),a=h.aim,hy=h.head.position.y+(h.model?-.017*F.k:0),ix=h.model?.032*a:0,low=1-a,sway=sn*.012*m;let wx,wy,wz;\n",
+        [
+          57657,
+          58779
+        ],
+        [
+          59114,
+          59723
+        ],
+        "   // Keep the rigid carbine inside both wrists' reach; keep both arm segments and the weapon at their shipped scale.\n   if(carbine)for(let pass=0;pass<4;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}\n",
+        [
+          60463,
+          63000
+        ],
+        "let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;\n",
+        [
+          63170,
+          63770
+        ],
+        " const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);\n",
+        [
+          64253,
+          66818
+        ],
+        "  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);h.pose({grip:1,trigger:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};o.userData.smartgunService=target=>{at[1]=target??u.fore;pose(lastShift);};}o.add(h.root);}\n",
+        [
+          67320,
+          83570
+        ],
+        " const root=new T.Group(),k=.92+(seed*37%10)/50;root.scale.setScalar(k);root.rotation.y=seed*1.7;\n",
+        [
+          83667,
+          84791
+        ],
+        "export function animateEgg(h,dt,state){h.t+=dt;const to=state==='closed'?0:state==='opening'?.62:state==='open'?1:.75;h.open+=(to-h.open)*Math.min(1,dt*(state==='opening'?2.2:5));h.petals.forEach((p,i)=>{p.rotation.x=h.open*(1.75+i%2*.2)+Math.sin(h.t*2.2+i)*.015;});h.skin.visible=state==='opening'||state==='closed';h.skin.position.y=.5+h.open*.12+Math.sin(h.t*7)*.012*h.open;if(state==='dead'){h.root.scale.y+=(.42-h.root.scale.y)*Math.min(1,dt*4);}}\n",
+        [
+          85488,
+          92547
+        ],
+        " add(g,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(g,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(g,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);\n",
+        [
+          92907,
+          93832
+        ],
+        " for(const o of g.children){if(o===ramp||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}\n",
+        [
+          94154,
+          94250
+        ],
+        [
+          94323,
+          99268
+        ],
+        " const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);\n const barrelPivot=group(h,0,.02,.15),muzzle=group(h,0,.02,.695),sensor=group(h,0,.07,.22);g.userData={head:h,barrelPivot,muzzle,sensor};return g;\n",
+        [
+          100898,
+          108406
+        ]
+      ]
+    },
     {
       "currentSha256": "8513f22099130501433ae510833f0cb49ab6f3911579fb8a737e767143c44296",
       "previousSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
@@ -305,6 +547,40 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "src/spee/rendering/game-view.mjs": [
+    {
+      "currentSha256": "5a0f7eba2f77765694ac48af6828e743481c10e12d98f8ec0d23581a45b52481",
+      "previousSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
+      "edits": [
+        [
+          0,
+          15558
+        ],
+        [
+          15860,
+          23790
+        ],
+        "   if(e.type==='shot'){if(e.weapon==='m240_incinerator')return p;if(['m37a2_shotgun','m56_smartgun'].includes(e.weapon))pumpShotAt=op.time;const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);\n",
+        [
+          23976,
+          25381
+        ],
+        "   else if(e.type==='rocket'){const o=new T.Mesh(ballG,fireCore),a=new T.Vector3(.12,-.08,-.8).applyMatrix4(camera.matrixWorld),b=new T.Vector3(...e.end);later(o,.16,k=>{o.position.copy(a).lerp(b,1-k);o.scale.set(.09,.09,.09);});for(let i=1;i<7;i++){const s=new T.Mesh(ballG,smokeMat);later(s,.5+i*.12,k=>{s.position.copy(a).lerp(b,i/7);s.position.y+=(1-k)*.4;s.scale.setScalar(.12+(1-k)*.5);});}flash.color.set(0xffb070);flash.position.copy(a);flash.intensity=calm?12:60;shake=1;}\n",
+        [
+          25840,
+          40824
+        ],
+        "    op.eggs.forEach(g=>{const h=actor(g.id,()=>buildEgg(g.seed));h.root.position.set(g.x,g.y,g.z);animateEgg(h,dt,g.state);});\n",
+        [
+          41013,
+          45931
+        ],
+        "  dispose(){camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}\n",
+        [
+          46666,
+          46672
+        ]
+      ]
+    },
     {
       "currentSha256": "50f72a27485741984fc12178148af025688f865adfdbba747529ce0d65eb4a74",
       "previousSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
@@ -559,6 +835,136 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "src/spee/game/field-sim.mjs": [
+    {
+      "currentSha256": "9362250b3526f7a33a9413d33a9c5c88973aff297e86379bc091d69d435d385f",
+      "previousSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "edits": [
+        [
+          112,
+          1376
+        ],
+        "import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';\n",
+        [
+          1467,
+          5539
+        ],
+        [
+          6417,
+          21463
+        ],
+        " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+        [
+          21520,
+          22114
+        ],
+        " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+        [
+          22434,
+          23739
+        ],
+        " if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}\n",
+        [
+          24923,
+          25995
+        ],
+        [
+          26367,
+          27556
+        ],
+        [
+          28006,
+          28583
+        ],
+        [
+          28883,
+          43756
+        ],
+        "   if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<.5)crackEgg(g,shot.damage);}\n",
+        [
+          43867,
+          44029
+        ],
+        " function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}\n",
+        [
+          44583,
+          49984
+        ],
+        "  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);\n",
+        [
+          50106,
+          51867
+        ],
+        "    if(e.grown){e.hp=0;e.gone=true;if(c){const n=spawnEnemy('drone',c.x,c.z);n.awake=true;emit('vent',{x:n.x,z:n.z});}return;}\n",
+        [
+          52041,
+          54996
+        ],
+        "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+        [
+          55169,
+          57061
+        ],
+        " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+        [
+          57270,
+          59804
+        ],
+        "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+        [
+          59995,
+          72515
+        ],
+        "   else if(g.state==='opening'){g.left-=dt;if(g.left<=0){g.state='open';const e=spawnEnemy('facehugger',g.x,g.z);e.awake=true;e.cool=.5;}}}\n",
+        [
+          72691,
+          73002
+        ],
+        " function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}\n",
+        [
+          73332,
+          78190
+        ],
+        "   const y0=player.y;slide(player,player.vx*dt,player.vz*dt,player.loader?LOADER_HANDLING.radius:.36,player.loader?LOADER_HANDLING.height:player.crouch?1.1:1.75);const g=floor(player.x,player.z);\n",
+        [
+          78441,
+          89037
+        ],
+        "  const k=cocoons.find(q=>q.state==='held'&&dist(q,player)<1.9);if(k&&!player.vehicle){player.prompt='cocoon';player.useNeed=2.4;if(want){player.use+=dt*work;if(player.use>=2.4){player.use=0;k.state='free';const c=nav.center(nav.snap(k.x+Math.sin(k.yaw),k.z+Math.cos(k.yaw)));civilians.push({id:'r'+k.id,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:k.yaw,hp:55,follow:true,moving:0,look:k.look,safe:false,rescued:true,infected:k.infected,left:k.left+75});emit('freedHost',{infected:k.infected&&Boolean(perks.medkits)});}}else player.use=0;return;}\n",
+        [
+          89632,
+          91653
+        ],
+        "  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');emit('checkpoint',{reason:'supply'});}return;}}\n",
+        [
+          92184,
+          96394
+        ],
+        [
+          96681,
+          101758
+        ],
+        "   player.reach=Math.max(0,(player.reach??0)-dt);time+=dt;input_sprint=Boolean(input.sprint);\n",
+        [
+          101874,
+          103630
+        ],
+        "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+        [
+          104005,
+          104060
+        ],
+        "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+        [
+          104755,
+          110028
+        ],
+        "  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,\n",
+        [
+          111342,
+          111744
+        ]
+      ]
+    },
     {
       "currentSha256": "39354834f042d726e66dde2fa62054c96b691542de939054fcbdca8bcd61265f",
       "previousSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
@@ -1575,6 +1981,109 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-reload-ci-parallel-pass5.mjs": [
+    {
+      "currentSha256": "0f1a6d40d30fc4eb69b76cbb17596787338a60769eeed900ea048e72d76a9a58",
+      "previousSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+      "edits": [
+        [
+          94,
+          691
+        ],
+        "const branch=workflow.match(/^            weapons-title\\)[\\s\\S]*?^              ;;/m)?.[0];\nassert.ok(branch,'Missing actual weapons-title workflow branch');\n",
+        [
+          853,
+          8275
+        ],
+        "    const run=spawnSync('bash',['-c',script],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1',WORKSTREAM:'weapons-title',RUNNER_TEMP:temp,\n",
+        [
+          8425,
+          9168
+        ],
+        "    assert.equal(calls.at(-1).script,'scripts/qa-title-compositions-v163.py');\n",
+        [
+          9379,
+          9439
+        ],
+        "// Release orchestration doubles below execute the real shell with actual child\n// process groups. They replace only npm/browser drivers and HTTP requests;\n// no success here is a native gameplay observation.\nconst fullWorkflow=readFileSync(join(root,'.github/workflows/full-release-v143.yml'),'utf8');\nconst fullRun=fullWorkflow.split('      - name: Complete Node suite and native journeys in parallel\\n')[1]?.split('      - name: Retain results without distributing private documents\\n')[0]?.split('        run: |\\n')[1]?.split('\\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\\n');\nassert.ok(fullRun,'Missing actual release supervisor');\n",
+        [
+          10530,
+          10676
+        ],
+        "function releaseHarness(temp,fail='',hold=''){\n",
+        [
+          10738,
+          11252
+        ],
+        "const mark=(name)=>writeFileSync(join(dir,name),String(process.pid));\nconst barrier=async(other,budget=3000)=>{const end=Date.now()+budget;while(!existsSync(join(dir,other))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));if(!existsSync(join(dir,other)))throw Error('Sibling did not start concurrently');};\n",
+        [
+          11377,
+          11434
+        ],
+        [
+          11543,
+          11561
+        ],
+        " mark('node.started');await barrier('native.started');\n if(process.env.QA_HOLD==='cancel')await hold();\n if(process.env.QA_HOLD==='node-last'){\n  await barrier('native-last',15000);\n  const end=Date.now()+15000;while(!existsSync(join(dir,'server.exited'))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));\n  if(!existsSync(join(dir,'server.exited')))throw Error('Native server survived lane completion while Node waited');\n }\n",
+        [
+          11640,
+          12042
+        ],
+        " const script=args[0];appendFileSync(events,JSON.stringify({kind,script,args:args.slice(1)})+'\\n');\n if(script==='scripts/qa-service-worker-v143.py'){mark('native.started');await barrier('node.started');}\n",
+        [
+          12138,
+          12266
+        ],
+        " if(script==='scripts/qa-xeno-trials-capture-reception-v158.py')mark('native-last');\n",
+        [
+          12362,
+          12689
+        ],
+        "  writeFileSync(join(temp,'bin','git'),`#!/bin/bash\\nprintf '%s\\\\n' '${fixtureSource}'\\n`,{mode:0o755});\n",
+        [
+          12875,
+          13073
+        ],
+        "  const prefix=`export PATH=\"${join(temp,'bin')}:$PATH\"\\n`;\n  return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};\n",
+        [
+          13325,
+          13327
+        ],
+        "test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{\n",
+        [
+          14766,
+          14852
+        ],
+        "  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);\n  assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);\n  assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));\n  assert.match(fullWorkflow,/if: always\\(\\)[\\s\\S]*name: full-release-evidence/);\n",
+        [
+          16523,
+          16527
+        ],
+        "for(const fail of ['', 'node','native','both'])test('release parallel supervisor retains both lane results when '+(fail||'neither')+' fails',()=>{\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-lanes-'));\n",
+        [
+          16798,
+          16805
+        ],
+        "    const h=releaseHarness(temp,fail,'node-last');\n    const run=spawnSync('bash',['-c',h.script],{...h.options,timeout:20000});\n    assert.equal(run.status,fail?1:0,run.stderr+'\\n'+run.stdout);\n    const summary=JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json')));\n    assert.equal(summary.node,['node','both'].includes(fail)?7:0);\n    assert.equal(summary.native,['native','both'].includes(fail)?1:0);assert.equal(summary.identity,0);\n    assert.deepEqual(readFileSync(h.events,'utf8').trim().split('\\n').map(JSON.parse).map(x=>x.script),nativeScripts);\n    assert.ok(readFileSync(join(temp,'server.exited'),'utf8'));\n",
+        [
+          20404,
+          20462
+        ],
+        "test('release parallel cancellation stops both groups and their real server child',async()=>{\n  const {spawn}=await import('node:child_process');const {existsSync}=await import('node:fs');\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-cancel-'));\n  try{\n    const h=releaseHarness(temp,'','cancel'),child=spawn('bash',['-c',h.script],{...h.options,stdio:'ignore'});\n    const end=Date.now()+5000;while(!existsSync(join(temp,'native.held'))&&Date.now()<end)await new Promise(r=>setTimeout(r,10));\n    assert.ok(existsSync(join(temp,'native.held')),'Both lanes and server must start before cancellation');\n    const done=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));child.kill('SIGTERM');\n    const result=await done;assert.equal(result.code,143);\n    for(const name of ['node.started','server.started','native.held']){\n      const pid=Number(readFileSync(join(temp,name)));let alive=true;\n      for(let i=0;i<100;i++){try{process.kill(pid,0);if(readFileSync('/proc/'+pid+'/stat','utf8').split(' ')[2]==='Z'){alive=false;break;}}catch{alive=false;break;}await new Promise(r=>setTimeout(r,10));}\n      assert.equal(alive,false,'Child survived cancellation: '+name);\n    }\n    assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');\n  }finally{rmSync(temp,{recursive:true,force:true});}\n",
+        [
+          20861,
+          20865
+        ],
+        [
+          20866,
+          20986
+        ],
+        "  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');\n",
+        [
+          21107,
+          21687
+        ]
+      ]
+    },
     {
       "currentSha256": "b2d85c84cb2bce8ee417703976cfd1f3983252ed4e7cb0af37f045b2dca246ec",
       "previousSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
@@ -3174,6 +3683,99 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   ".github/workflows/full-release-v143.yml": [
     {
+      "currentSha256": "c503898bf3deaa2da107ac35a4393c0cb9ff62a036bafa40891878328f773642",
+      "previousSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
+      "edits": [
+        [
+          0,
+          252
+        ],
+        "  release:\n",
+        [
+          398,
+          492
+        ],
+        [
+          531,
+          849
+        ],
+        "        run: npm ci --ignore-scripts --no-audit --no-fund\n",
+        [
+          1002,
+          1754
+        ],
+        "          python -m pip install playwright==1.57.0\n",
+        [
+          1820,
+          1983
+        ],
+        "      - name: Complete Node suite and native journeys in parallel\n",
+        [
+          2023,
+          2960
+        ],
+        "            npm run test:all 2>&1 | tee \"$QA_DIR/node-tests.log\"\n",
+        [
+          3086,
+          8187
+        ],
+        "              python scripts/qa-xeno-trials-sequences-v155.py --output \"$RUNNER_TEMP/atf-release-qa/sequences\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/sequences.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }\n              python scripts/qa-xeno-trials-presentations-v156.py --output \"$RUNNER_TEMP/atf-release-qa/presentations-v156\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/presentations-v156.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }\n",
+        [
+          8847,
+          12074
+        ],
+        "            \"${lane}_lane\"\n",
+        [
+          12323,
+          12445
+        ],
+        [
+          12612,
+          12663
+        ],
+        "          # Each lane owns its own process group. Node opens no fixed browser port;\n          # only the serial native lane owns4173. Internal synthetic servers use port0.\n          setsid bash -c 'run_lane node' &\n          node_pid=$!\n          setsid bash -c 'run_lane native' &\n          native_pid=$!\n          cleanup_lanes() {\n            kill -TERM -- \"-$node_pid\" \"-$native_pid\" 2>/dev/null || true\n            kill -KILL -- \"-$node_pid\" \"-$native_pid\" 2>/dev/null || true\n            wait \"$node_pid\" 2>/dev/null || true\n            wait \"$native_pid\" 2>/dev/null || true\n",
+        [
+          13018,
+          13082
+        ],
+        "            cleanup_lanes\n            printf '{\"status\":\"cancelled\"}\\n' > \"$QA_DIR/orchestration.json\"\n",
+        [
+          13212,
+          13245
+        ],
+        "          trap cleanup_lanes EXIT\n",
+        [
+          13278,
+          13312
+        ],
+        "          # Waiting for both is deliberate: one failure never discards sibling evidence.\n",
+        [
+          13312,
+          13329
+        ],
+        "          wait \"$node_pid\"; node_status=$?\n          wait \"$native_pid\"; native_status=$?\n",
+        [
+          13372,
+          13571
+        ],
+        "          for lane in node native; do\n            if [[ ! -s \"$QA_DIR/${lane}-exit.txt\" ]]; then\n              echo \"::error title=Release QA::Missing ${lane} exit receipt.\"\n              identity_status=1\n            fi\n          done\n          printf '{\"node\":%s,\"native\":%s,\"identity\":%s}\\n' \"$node_status\" \"$native_status\" \"$identity_status\" > \"$QA_DIR/orchestration.json\"\n          [[ \"$node_status\" == 0 ]] || echo '::error title=Node QA::Full Node suite failed; inspect node-tests.log.'\n          [[ \"$native_status\" == 0 ]] || echo '::error title=Browser QA::Native journeys failed; inspect retained reports.'\n",
+        [
+          14029,
+          14141
+        ],
+        "          [[ \"$node_status\" == 0 && \"$native_status\" == 0 && \"$identity_status\" == 0 ]]\n",
+        [
+          14204,
+          14386
+        ],
+        "          name: full-release-evidence\n",
+        [
+          14443,
+          14556
+        ]
+      ]
+    },
+    {
       "currentSha256": "c618a1b10cbeed3d5b68558301e0a83c0ec1b249db1417b01be3a9dc42618c76",
       "previousSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
       "edits": [
@@ -3336,6 +3938,24 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "package.json": [
+    {
+      "currentSha256": "23adc60a4fc080e28314aba2985d45a7c723c91396c3575dc3b5222afc740d33",
+      "previousSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
+      "edits": [
+        [
+          0,
+          205
+        ],
+        [
+          1181,
+          9680
+        ],
+        [
+          9771,
+          49713
+        ]
+      ]
+    },
     {
       "currentSha256": "a809a11d3dd18b6c5f41a38469a950ceeecc4c76019a7ef254c4cd6384420adc",
       "previousSha256": "f913b63085b7f73731fbf3a5dfcf512f70a00f5ad7a4bcf8b6b1bb9d21d89079",
@@ -4174,6 +4794,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "282c8b5d96f5a202e28f5fb70f8bba304b4dac1fd1623b67390a712a6d7d373b",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          176467,
+          195353
+        ],
+        [
+          195516,
+          199633
+        ],
+        [
+          199686,
+          204029
+        ]
+      ]
+    },
     {
       "currentSha256": "47e7114cc5701062898a14d8de4a24be714db03d24fa061179fa4f8ed25a009c",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

@@ -53,6 +53,7 @@
     "test:audit": "node --test scripts/verify-audit-v143.mjs scripts/verify-save-lifecycle-v143.mjs",
     "test:alien-base": "node --test scripts/verify-alien-base-bridge-v1.mjs scripts/verify-alien-base-import-contract-v179.mjs scripts/verify-alien-base-pr7-proposal-v1.mjs",
     "test:all": "node scripts/test-release-v143.mjs",
+    "test:release:shards:v143": "node --test scripts/verify-release-test-shards-v143.mjs",
     "test:voyage:v188": "node --test scripts/verify-voyage-v188.mjs",
     "qa:voyage:v188": "node scripts/qa-voyage-v188.mjs",
     "test:added-cinematics:v188": "node --test scripts/verify-added-cinematics-v188.mjs",

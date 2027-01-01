@@ -5,6 +5,11 @@ import {publishedCiWorkflowPass5 as historical} from './ci-workflow-fixtures-pas
 export {CI_WORKFLOW_FIXTURES_PASS5} from './ci-workflow-fixtures-pass5.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function publishedCiWorkflowPass5(path,bytes){
+ if(path==='.github/workflows/full-release-v143.yml'&&Buffer.isBuffer(bytes)&&sha(bytes)==="c503898bf3deaa2da107ac35a4393c0cb9ff62a036bafa40891878328f773642"){
+  const edits=[[0, 378], [388, 2971], [3032, 12086], [12091, 12093], "{lane}_", [12093, 12098], [12322, 12495], [12504, 14694], "bo", [14698, 14700], [14703, 14945], "Bo", [14949, 14951], [14954, 15057]];
+  bytes=Buffer.concat(edits.map(e=>typeof e==='string'?Buffer.from(e):bytes.subarray(...e)));
+  assert.equal(sha(bytes),"c618a1b10cbeed3d5b68558301e0a83c0ec1b249db1417b01be3a9dc42618c76",'Partitioned Node input must recover the exact pre-partition release workflow');
+ }
  if(path==='.github/workflows/non-forge-regression-v163.yml'&&Buffer.isBuffer(bytes)&&sha(bytes)==="c5d6de6349ecee340c5c66b16907e7dc8aeec0d59cad75774cbfea2633fbb7d7"){
   const edits=[[0, 418], "        workstream: [campaign, crew-lifts, crew-leases, weapons-title, trials, player-v165, ship-v165, costumes-v165, rigs-v165, workposts-v165, cal-v165, david-v165, inez-v165, maksim-v165, jun-v165]\n", [628, 11943], "            weapons-title)\n", [11972, 13311], [13347, 16911]];
   bytes=Buffer.concat(edits.map(e=>typeof e==='string'?Buffer.from(e):bytes.subarray(...e)));
@@ -24,4 +29,16 @@ export function publishedCiWorkflowPass5(path,bytes){
   assert.equal(sha(bytes),'d662bfab2240fe94c55601a6fd0faf7fcdf6b59a45f99da9433441e8c7dbdbe1','Reviewed workflow must recover the exact pre-profile input');
  }
  return historical(path,bytes);
+}
+
+// Exact earlier matrix input for the unchanged two-lane contract reader only.
+export function previousReleaseMatrixInput20270103(bytes){
+ assert.ok(Buffer.isBuffer(bytes),'Matrix witness requires source bytes');
+ const digest=sha(bytes);
+ if(digest==="c618a1b10cbeed3d5b68558301e0a83c0ec1b249db1417b01be3a9dc42618c76")return Buffer.from(bytes);
+ assert.equal(digest,"c503898bf3deaa2da107ac35a4393c0cb9ff62a036bafa40891878328f773642",'Unreviewed release matrix witness input');
+ const edits=[[0, 378], [388, 2971], [3032, 12086], [12091, 12093], "{lane}_", [12093, 12098], [12322, 12495], [12504, 14694], "bo", [14698, 14700], [14703, 14945], "Bo", [14949, 14951], [14954, 15057]];
+ const previous=Buffer.concat(edits.map(e=>typeof e==='string'?Buffer.from(e):bytes.subarray(...e)));
+ assert.equal(sha(previous),"c618a1b10cbeed3d5b68558301e0a83c0ec1b249db1417b01be3a9dc42618c76",'Matrix witness must restore the exact earlier source');
+ return previous;
 }

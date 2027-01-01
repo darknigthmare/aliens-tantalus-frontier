@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "subject": "uscm-weapons",
+  "revision": 3,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "SOURCE_GUIDED_HMS_AND_SINGLE_MICROPHONE_COMPOSITION_WITH_FOUR_VISUAL_UNKNOWNS",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_m56_hms.py",
+      "sha256": "b0c9e2a4d3f708a9d9d6ea890268c026185f7a4db1e58476cc288299cb0683c5",
+      "bytes": 5932
+    },
+    {
+      "path": "tools/spee-assets/models/m56_hms.glb",
+      "sha256": "60ad929d26af290cc2dd2314990d72808e57e6a8ef540e6ca7b04b9486930c5a",
+      "bytes": 228256
+    },
+    {
+      "path": "src/spee/rendering/human-models.mjs",
+      "sha256": "06f3e7d5d5fc2b55f24c5aa1d8d9476e09d09b191881097940eec7f28db5af5a",
+      "bytes": 21909
+    },
+    {
+      "path": "src/spee/rendering/smartgun-hms-view.mjs",
+      "sha256": "189354704e301d9d7f1a406aa4d77ca83e9ff77b30ae0042ed89b7bf7c39692d",
+      "bytes": 2656
+    },
+    {
+      "path": "tools/spee-preview/verify-xeno-film-pose.mjs",
+      "sha256": "c5b204afa82f196ead04f849f1187daaca73381d569129355a1491daf984f32f",
+      "bytes": 46062
+    }
+  ],
+  "previousRevision": "002-field-crate-availability.json",
+  "previousRevisionSha256": "ffd63d09b34b83a643c01ac623124d699306cbfc317c94d252c5df9e304434b3",
+  "geometry": {
+    "protectedBandRadioTrianglesExact": 568,
+    "weaponGeometriesAndProfilesUnchanged": 13,
+    "glbDeltaBytes": 95688,
+    "rootScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "visualReview": {
+    "binding": "a8dff50ea6e2707d4bc6ae266fd32204688db8913361e93e344514af3d08db27",
+    "status": "UNKNOWN",
+    "passedCategories": 4,
+    "unknownCategories": [
+      "colours",
+      "materials",
+      "preciseProportions",
+      "textures"
+    ],
+    "failedCategories": 0,
+    "hiddenBackAndDepth": "estimated",
+    "sourceUrls": [
+      "https://www.avpcentral.com/images/smartgun/drake-with-smartgun-hero.webp",
+      "https://www.avpcentral.com/images/smartgun/smartgun-harness.webp"
+    ]
+  },
+  "composition": {
+    "rightHeadUnit": true,
+    "leftRadioAndCollarLeadPreserved": true,
+    "capAndBareHeadUseHmsMicrophone": true,
+    "actuallyLoadedM10FlightHeadsetKeepOwnMicrophone": true,
+    "onlyHmsMicrophoneSubgroupHidden": true,
+    "sharedGeometryMaterialsUnchanged": true
+  },
+  "validation": {
+    "rootTargetedCasesPassed": 87,
+    "authorFullFilmPoseCasesPassed": 30,
+    "independentHmsCasesPassed": 4,
+    "realSkinFixtures": 36,
+    "poses": 1296,
+    "newVisibleSkinHelmetCrossingsAfter": 0,
+    "sameBeforeCompositionAssertion": "FAIL:2microphones instead of1",
+    "compiledQualifiedAtRegistration": false
+  },
+  "limits": [
+    "Photo fits are not surveyed prop dimensions.",
+    "Four visual categories remain unknown; no whole loadout or M10 film certification.",
+    "Without the optional HMS GLB, its absence is still a fidelity limitation."
+  ]
+}
