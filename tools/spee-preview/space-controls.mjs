@@ -1,3 +1,4 @@
+import {orbitalCabinInput} from './orbital-cabin-controls.mjs';
 import {cabinInput} from './planet-cabin-controls.mjs';
 import {defaultAction} from './navigation-labels.mjs';
 import {bound,wrap} from '../../src/spee/game/orbital-mechanics.mjs';
@@ -30,13 +31,13 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   }
   if(id==='camera')return changeCamera();
   if(id==='flightDeck')return send(id,'toggle');
-  if(id==='recenter')return recenter();
+  if(id==='recenter')return sim.cabin?.active?send('ocCentre'):recenter();
   if(id==='primary')return handle(defaultAction(sim,opt.lang!=='en')[0]);
   send(id);
  }
  const siteRole=()=>sim.site?.cabin?.station??(sim.site?.turret?.active?'turret':sim.site?.state.role);
  function sync(){
-  const role=sim.traffic?.visitor?'visitor':siteRole()??(sim.s.mode==='manual'||sim.s.mode==='assist'?'pilot':'passenger');
+  const role=sim.cabin?.active?'orbitalCabin':sim.traffic?.visitor?'visitor':siteRole()??(sim.s.mode==='manual'||sim.s.mode==='assist'?'pilot':'passenger');
   if(role!==mode){reset();mode=role;}
   return role;
  }
@@ -47,6 +48,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   delete i.yaw;delete i.pitch;
   if(hit('Tab')||H(8)){menu(sim.record?'records':'flight');return;}
   if(hit('F2'))toggleHud();
+  if(!site&&orbitalCabinInput(sim,i,{hit,H,P},send,dx,dy))return;
   if(!site&&!s.plan&&s.mode!=='distress'&&hit('KeyU'))return menu('traffic',{orbital:null});
   if(role==='visitor'){
    const v=sim.traffic.visitor;

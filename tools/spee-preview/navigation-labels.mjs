@@ -1,3 +1,4 @@
+import {cabinAction,CABIN_FAILURES} from '../../src/spee/game/orbital-cabin-labels.mjs';
 import {trafficWord,trafficAction,TRAFFIC_FAILURES} from '../../src/spee/game/orbital-labels.mjs';
 import {siteReason,siteReadout} from './planet-site-panel.mjs';
 import {LIGHT_YEAR} from '../../src/spee/core/spatial.mjs';
@@ -33,6 +34,7 @@ const words={
  asteroid:['Astéroïde','Asteroid'],minor:['Petit corps','Minor body'],planet:['Planète','Planet'],
 };
 const errors={
+ ...CABIN_FAILURES,
  driveFuel:['Réserve FTL insuffisante. Demandez un ravitaillement.','Insufficient FTL fuel. Call for a refill.'],
  fullDrive:['Réserve FTL pleine.','FTL tanks full.'],
  noLane:['Les liaisons choisies ne permettent aucun itinéraire. Rétablissez un passage.','No route with these exclusions. Reopen a crossing.'],
@@ -116,6 +118,7 @@ export function rateLabel(n,fr){
  return n===0?'AUTO':'×'+(n>99999?step(n/1000,fr)+'k':decimal(n,n<2&&n!==1?1:0,fr));
 }
 export function defaultAction(sim,fr=true){
+ if(sim.cabin?.active)return cabinAction(sim.cabin.read(),fr);
  const {s,site}=sim,l=(a,b)=>fr?a:b;
  if(site){
   if(site.stranded())return ['rescue',l('Secours','Rescue')];

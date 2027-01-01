@@ -41,7 +41,11 @@ export function createOrbitalPanel({view,sim,h,btn,ui,opt,send,keyName,touchDevi
  }
  const cockpit=createFlightConsole({sim,root,h,btn,keyName,opt,send:tapped,touchDevice,orbital:display,
   pickFlight:(x,y)=>view.deck.pick(x,y),t:id=>word(id,fr())});
- return {input:cockpit.input,
+ return {input(i,keys){
+   // LB + Down is a watch handover. Plain Down still moves the CRT cursor.
+   if(sim.cabin?.available&&(keys.hit('KeyK')||keys.P(4)&&keys.H(13)))return false;
+   return cockpit.input(i,keys);
+  },
   update(f){
    const active=cockpit.update(f);
    document.body.classList.toggle('using-orbital-pilot',active);

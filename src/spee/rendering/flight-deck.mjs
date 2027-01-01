@@ -7,6 +7,7 @@ import {buildVesta,clear} from './orbit-view.mjs';
 import {createTrafficView} from './traffic-view.mjs';
 import {createGasPlumes} from './orbital-plumes.mjs';
 import {flightLens} from './dropship-dash.mjs';
+import {createOrbitalCabinView,cabinEye} from './orbital-cabin-view.mjs';
 import {createOrbitalTubes} from './orbital-tubes.mjs';
 import {dropshipCockpitFrame} from './dropship-flight-view.mjs';
 import {transitCradle,createTransitDrive} from './transit-drive.mjs';
@@ -60,9 +61,12 @@ export function createFlightDeck(T,sim,options={}){
   temp.makeBasis(basis[0].copy(axes.x),basis[1].copy(axes.y),basis[2].copy(axes.z));
   g.quaternion.setFromRotationMatrix(temp);
  };
- let stopped=false;
+ let stopped=false,interior=null;
  function prepare(f,{lookYaw=0,lookPitch=0,zoom=1,fov=74,clock=0,dt=.016}={}){
   if(stopped)return;
+  const room=f.orbitalCabin,pose=room&&cabinEye(room);
+  if(room)interior??=createOrbitalCabinView(T,sim,pilot,cab,ship,{...options,camera});
+  else if(interior){interior.dispose();interior=null;}
   const visitor=f.traffic?.walk,cockpit=s.camera===1&&!f.traveling&&!visitor,ground=!f.airborne;
   const stowed=f.moored||s.mode==='undock'||s.mode==='dock';
   const display=stowed&&!cockpit,travel=f.traveling;
@@ -105,8 +109,9 @@ export function createFlightDeck(T,sim,options={}){
    const face=attitude(direction);
    yaw=face.yaw;pitch=face.pitch-.058;roll=0;angle=55;
   }else if(cockpit){
-   if(attached)offset.set(...eye).applyMatrix4(matrix);
-   else offset.set(...eye).applyEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
+   if(room)offset.copy(pose);else offset.set(...eye);
+   if(attached)offset.applyMatrix4(matrix);
+   else offset.applyEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
    angle=bound(fov+13,77,102);pitch-=.155;roll=-s.roll;
   }else{
    const range=beside?39:28;
@@ -127,14 +132,15 @@ export function createFlightDeck(T,sim,options={}){
    // A selected tube is fixed in the cabin, including during a bank.
    // In free look the head follows the same axes as the seat.
    const lens=sim.flightDeck.active?flightLens(sim.flightDeck,aspect):null;
-   const localPitch=lens?.pitch??(lookPitch-.155+shake*Math.sin(clock*31));
-   const localYaw=lens?.yaw??(lookYaw+shake*Math.sin(clock*22));
+   const localPitch=pose?.pitch??lens?.pitch??(lookPitch-.155+shake*Math.sin(clock*31));
+   const localYaw=pose?.yaw??lens?.yaw??(lookYaw+shake*Math.sin(clock*22));
    if(attached)cameraLocal.setFromRotationMatrix(matrix);
    else cameraLocal.setFromEuler(cameraAngles.set(-tilt,heading,s.roll,'YXZ'));
    cameraLocal.multiply(orientation.setFromEuler(cameraAngles.set(localPitch,PI+localYaw,lens?0:shake*Math.cos(clock*17),'YXZ')));
    cameraAngles.setFromQuaternion(cameraLocal,'YXZ');
    pitchLook=cameraAngles.x;yawLook=wrap(cameraAngles.y-PI);roll=cameraAngles.z;
    if(lens){zoom=1;angle=lens.fov;}
+   if(room&&zoom===1&&aspect<.73)angle=Math.min(118,Math.max(angle,2*Math.atan(.594/aspect)*180/PI));
   }else if(travel){
    // During a transfer 'up' follows the hull. The tangent at the nearest
    // body can turn by half a revolution when the reference body changes.
@@ -168,8 +174,10 @@ export function createFlightDeck(T,sim,options={}){
   current.position.copy(offset).negate();
   if(travel)current.position.add(globalOffset(axes,BERTH));
   if(pilot.visible){f.spec=sim.spec;screens?.update(f,clock);}
+  interior?.update(room,clock,dt);
   traffic.update(f,offset,current);
   scene.updateMatrixWorld(true);
+  if(room)room.aim=sim.cabin.pick();
   exhaust.update(camera,clock,s.main.burn,f.air,carrier,travel?.88:0);
  }
  function light(f,key){
@@ -207,10 +215,11 @@ export function createFlightDeck(T,sim,options={}){
   }
   if(scene.environment!==f.environment)scene.environment=f.environment??null;
   scene.environmentIntensity=.38;
+  if(f.orbitalCabin){lamp.intensity*=.14;ambient.intensity=f.orbitalCabin.alarm?.26:1.04;fill.intensity=.41;}
   if(f.traffic?.walk){lamp.intensity=.45;ambient.intensity=1.55;fill.intensity=.8;}
  }
  function dispose(){
-  stopped=true;traffic.dispose();drive.dispose();bay.dispose();exhaust.dispose();clear(carrier);K.drop();
+  stopped=true;interior?.dispose();interior=null;traffic.dispose();drive.dispose();bay.dispose();exhaust.dispose();clear(carrier);K.drop();
   const materials=new Set();
   carrier.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)materials.add(o.material);});
   for(const m of materials)m.dispose();
@@ -218,6 +227,6 @@ export function createFlightDeck(T,sim,options={}){
   scene.clear();
  }
  return {scene,camera,prepare,light,dispose,volumeLevel:exhaust.volumeLevel,ship,carrier,pilot,drive,bay,screens,eye,traffic,
-  pick:(x,y)=>screens?.dash.pick(camera,x,y)??null};
+  get interior(){return interior;},pick:(x,y)=>screens?.dash.pick(camera,x,y)??null};
 }
 function globalOffset(axes,p){return add(add(mul(axes.x,p.x),axes.y,p.y),axes.z,p.z);}

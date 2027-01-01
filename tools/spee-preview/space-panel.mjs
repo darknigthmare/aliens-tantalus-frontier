@@ -9,7 +9,9 @@ import {siteReadout,siteActions} from './planet-site-panel.mjs';
 import {WARP_STEPS} from '../../src/spee/game/space-flight.mjs';
 import {asName,clockUTC,duration,decimal,distance,coordinate,lightYears,word,why,postTitle,geoTitle,speed,cruiseSpeed,rateLabel,heading} from './navigation-labels.mjs';
 
+import {orbitalCabinPanel} from './orbital-cabin-panel.mjs';
 function flightPanel(m){
+ if(m.sim.cabin?.active)return orbitalCabinPanel(m);
  const {h,fr,l,go,sim,open,key,pairs,ink,badge,row,state,duty,view}=m;
  const s=sim.s,f=sim.observer(),v=s.main,{site,body,spec}=sim,air=f.air;
  const a=site?siteReadout(site,fr):null;
@@ -24,6 +26,8 @@ function flightPanel(m){
  const controls=section(a?a.role:l('Manœuvres','Manoeuvres'),h('h3',{},a?a.objective:word(s.mode,fr)),
   sim.record?row(key(recordPrompt(sim,fr),()=>open('records',{record:sim.record.id}),'record-current',{cls:'main'})):null,
   sim.flightDeck?.available?row(action('flightDeck',l('I · Instruments du pilote','I · Pilot instruments'),'open')):null,
+  sim.cabin?.available?row(action('ocWalk',l('K · Cabine','K · Cabin')),
+   action('ocAuto',l('Quart automatique','Auto watch'),undefined,{title:l('Conserver l’équipage assis','Keep crew seated')})):null,
   !site&&!s.plan&&s.mode!=='distress'?row(
    key(l('U · Trafic orbital','U · Orbital traffic'),()=>open('traffic',{orbital:null}),'traffic',{cls:s.mode==='traffic'?'main':''}),
    s.mode==='traffic'?action('return',l('Retour au Vesta','Return to Vesta')):null):null,

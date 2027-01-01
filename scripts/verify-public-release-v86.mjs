@@ -2136,6 +2136,19 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_CABINE_ORBITALE.md",
+  "scripts/verify-spee-orbital-cabin-v226.mjs",
+  "src/spee/game/orbital-cabin-jobs.mjs",
+  "src/spee/game/orbital-cabin-labels.mjs",
+  "src/spee/game/orbital-cabin-path.mjs",
+  "src/spee/game/orbital-cabin.mjs",
+  "src/spee/rendering/orbital-cabin-input.mjs",
+  "src/spee/rendering/orbital-cabin-view.mjs",
+  "tools/spee-preview/orbital-cabin-controls.mjs",
+  "tools/spee-preview/orbital-cabin-panel.mjs",
+  "tools/spee-preview/orbital-cabin.css",
+  "tools/spee-preview/verify-orbital-cabin-browser.mjs",
+  "tools/spee-preview/verify-orbital-cabin-view.mjs",
   "scripts/spee-muzzle-assertions-v226.mjs",
   "docs/spee/V226_NAVIGATION_IA.md",
   "scripts/verify-spee-route-fields-v226.mjs",

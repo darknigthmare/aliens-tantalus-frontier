@@ -6,6 +6,7 @@ import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
 import {recordIssue} from './record-issue.mjs';
 import {recordById,recordTime} from './recorded-sites.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
+import {createOrbitalCabin} from './orbital-cabin.mjs';
 import {createOrbitalTraffic} from './orbital-traffic.mjs';
 import {createOrbitalConsole} from './orbital-console.mjs';
 import {createSurveyLog,operationTotals,geologyTotals} from './survey-log.mjs';
@@ -144,7 +145,7 @@ export function createSpaceFlight(options={},saved=null){
  let body=system.body(source?.state.bodyId??options.bodyId??system.home);
  const spec=MOTOR_BY_ID[source?.state.main?.id??options.id??UD4L.id];
  if(!spec||spec.shape!=='drop'||spec.avp&&!options.avp||body.kind==='star')throw Error('Invalid ascent vehicle or body');
- const s=source?.state??startState(atlas,system,body,copy({...options,atlas:undefined,watch:undefined}),spec);
+ const s=source?.state??startState(atlas,system,body,copy({...options,atlas:undefined,watch:undefined,manifest:undefined}),spec);
  const correctAddress=(a,b)=>!record||a===record.systemId&&b===record.bodyId;
  if(record){
   s.recordId=record.id;
@@ -211,6 +212,8 @@ export function createSpaceFlight(options={},saved=null){
   const pose=s.plan?dockingAt(s.carrier,s.stamp,s.plan.elapsed,s.mode==='undock',s.plan.capture):formation(s.carrier,s.stamp,BERTH);
   s.r=pose.r;s.v=pose.v;
  }
+ if(record)check(!s.orbitalCabin);
+ const cabin=record?null:createOrbitalCabin({s,spec,getSite:()=>site,flightDeck,manifest:options.manifest,command:takeControl});
  flightDeck.mode();
  function checkpoint(){
   return {version:1,state:copy(s),journal:log.checkpoint(),site:site?.checkpoint()??null};
@@ -351,6 +354,7 @@ export function createSpaceFlight(options={},saved=null){
  }
  function takeControl(name,value){
   if(disposed)return fail('inactive');
+  const post=cabin?.dispatch(name,value);if(post)return post;
   const contact=traffic.dispatch(name,value);if(contact)return contact;
   if(name==='flightDeck')return flightDeck.dispatch(value);
   if(name==='note'){
@@ -599,6 +603,7 @@ export function createSpaceFlight(options={},saved=null){
   if(!finite(dt)||dt<0||dt>.100001)throw Error('Invalid helm time step');
   if(!dt)return;
   dt=Math.min(.1,dt);
+  if(cabin?.active){cabin.step(dt,input);input={};}
   input=flightDeck.update(dt,input);
   if(traffic.step(dt,input))return;
   if(site){
@@ -646,6 +651,7 @@ export function createSpaceFlight(options={},saved=null){
   if(traveling)f.leg=legReadings(system,body,s);
   if(!site&&!traveling){
    traffic.observe(f);
+   if(cabin?.active)f.orbitalCabin=cabin.read();
    f.orbit=orbitTrace(body,s.r,s.v);
    f.hangar=hangarState(s.mode,s.plan);
    const aim=piloting.has(s.mode)||s.mode==='station'?CAPTURE:BERTH;
@@ -672,8 +678,8 @@ export function createSpaceFlight(options={},saved=null){
    operations:operationTotals(s.operations,site?.state.operations),geology:geologyTotals(s.geology,site?.geology?.result()),
    specimens:log.book.sites.reduce((n,q)=>n+q.data.survey.samples.filter(a=>a.place==='ship').length,0)};
  }
- return {s,spec,atlas,log,record,flightDeck,traffic,get system(){return system;},get body(){return body;},get site(){return site;},
-  get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
+ return {s,spec,atlas,log,record,flightDeck,traffic,cabin,apcPaint:options.apcPaint,get system(){return system;},get body(){return body;},get site(){return site;},
+  get canReturn(){return !cabin?.active&&s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
   price,quote,step:traffic.calendar?(dt,input)=>{update(dt,input);traffic.calendar();}:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};
 }

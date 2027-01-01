@@ -107,7 +107,7 @@ export function createDutyNavigation(raw,ports){
   const fleetWatch=!trial&&s.world!=='sol'?ports.fleetWatch:null;
   const owed=(s.sortie?.seconds??0)-(s.sortie?.credited??0);
   check(Number.isFinite(owed)&&owed>=-.0001);
-  return {...extra,watch:fleetWatch?{book:fleetWatch,owed}:null,cockpit:copyStation(s.cockpit),systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
+  return {...extra,manifest:()=>s.shipments,watch:fleetWatch?{book:fleetWatch,owed}:null,cockpit:copyStation(s.cockpit),systemId:s.world,id:s.main.id,paint:p.paint('main'),apcPaint:p.paint('apc'),
    localOnly:!trial,seed:cfg.seed,difficulty:cfg.difficulty,crew:crewManifest(s),
    crewSeats:s.evacuees.map(m=>m.mount).filter(Boolean)};
  }
