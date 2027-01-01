@@ -7,6 +7,11 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 export const ASSISTANT_SKILLS_FILES_20261222 = Object.freeze([
+  // GameFactory-3A — source-only agent guides, lock and offline reader.
+  Object.freeze({ path: '.agents/skills/gamefactory-3a/SKILL.md', bytes: 3093, sha256: 'c918090359fa9bd3732f92ecf1e2ab8c72f9e4d4636ce6aa1e85d83e258e4938' }),
+  Object.freeze({ path: '.ai-tools/gamefactory-3a/read.py', bytes: 2762, sha256: '0fa2b5cb81507bb629a04e237afff567baf39e031c1b9ac8b5800cea8d4d1897' }),
+  Object.freeze({ path: '.ai-tools/gamefactory-3a/source.json', bytes: 3239, sha256: 'ece4fa350e33111939f258d61ef46ece43c3b528b73f55e8a2285721245528ba' }),
+  Object.freeze({ path: '.claude/skills/gamefactory-3a/SKILL.md', bytes: 3093, sha256: 'c918090359fa9bd3732f92ecf1e2ab8c72f9e4d4636ce6aa1e85d83e258e4938' }),
   // Level Design Master — central guide pointers, verified separately from game assets.
   Object.freeze({ path: '.agents/skills/level-design-master/SKILL.md', bytes: 3172, sha256: '2d078b13da4202b8eeab18d4608ece62b7b9a25ecaab93a5bb6aa671213d5d09' }),
   Object.freeze({ path: '.claude/skills/level-design-master/SKILL.md', bytes: 3172, sha256: '2d078b13da4202b8eeab18d4608ece62b7b9a25ecaab93a5bb6aa671213d5d09' }),
@@ -25,7 +30,7 @@ export const ASSISTANT_SKILLS_FILES_20261222 = Object.freeze([
   Object.freeze({ path: '.claude/skills/ponytail/SKILL.md', bytes: 3496, sha256: '9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509' })
 ]);
 const files = new Map(ASSISTANT_SKILLS_FILES_20261222.map(row => [row.path, row]));
-const roots = Object.freeze([...['.agents/skills', '.claude/skills'].flatMap(base => ['caveman', 'claude-mem', 'ponytail', 'level-design-master'].map(name => `${base}/${name}`)), '.ai-tools/assistant-skills']);
+const roots = Object.freeze([...['.agents/skills', '.claude/skills'].flatMap(base => ['caveman', 'claude-mem', 'ponytail', 'level-design-master', 'gamefactory-3a'].map(name => `${base}/${name}`)), '.ai-tools/assistant-skills', '.ai-tools/gamefactory-3a']);
 const directories = new Set([...roots, ...['caveman', 'claude-mem', 'ponytail'].map(name => `.ai-tools/assistant-skills/${name}`)]);
 
 /** null outside this delivery; an unlisted member of these folders is refused. */
