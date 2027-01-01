@@ -70,6 +70,18 @@ export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist
   const w=G.walker,car=w.lift;
   if(car?.running&&Math.hypot(w.player.x,w.player.z+3)<7)audio.play('liftMotor',car.s.v);
   for(const e of w.systems.drain()){
+   if(e.type==='airlock'){
+    const effect=({handle:'tick',closeIn:'door',seal:'panel',vent:'hissing',fill:'hissing',openOut:'door',closeOut:'door',
+     openIn:'door',rest:'ok',wear:'buckle',practice:'buckle',stow:'plate',online:'ok',emergency:'alarm',
+     vacuum:'done_lever',power:'alarm',low:'alarm',obstruction:'refuse',reject:'refuse'})[e.what];
+    if(effect)audio.play(effect,e);
+    if(['practice','wear','vacuum','obstruction','low'].includes(e.what))say(null,L('lock_'+e.what),3.7);
+    if(e.what==='power'||e.what==='emergency')say(null,L('lock_emergency'),4);
+    if(e.what==='rest')say(null,L('lock_resume'),2.1);
+    if(e.what==='reject')say(null,L(({suit:'lock_missing',power:'lock_emergency',sealed:'sv_sealed'})[e.reason]??'lock_busy'),3);
+    if(e.what!=='handle')save=true;
+    continue;
+   }
    if(e.type==='lift'){
     const effect=({button:'panel',locked:'door',run:'lift',closing:'door',opening:'door',level:'liftStop',arrival:'liftChime',
      stop:'alarm',brake:'liftStop',online:'ok',reset:'panel',jam:'refuse'})[e.what];
@@ -81,6 +93,11 @@ export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist
    }
    sound(e);
    if(['linked','denied','locked','release','disconnect','latch'].includes(e.what))save=true;
+  }
+  const seal=w.airlock;
+  if(seal?.s.suited){
+   audio.play('breath',seal.s.oxygen<20);audio.setMuffle(seal.s.p<76);
+   if(seal.on()&&(seal.s.phase==='vent'||seal.s.phase==='fill'))audio.play('hissing', {x:-11.3,z:0});
   }
   if(holding&&!G.walker.player.grip)save=true;
   holding=!!G.walker.player.grip;

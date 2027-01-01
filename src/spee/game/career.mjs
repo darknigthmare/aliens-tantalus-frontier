@@ -33,7 +33,7 @@ import {surveyMissions,surveyMission,groundOf} from './survey.mjs';
 import {rng} from './site.mjs';
 
 import {readPark,readUnit,carries,fit,condition as rideState,RIDES,PALLET_PAY} from './vehicles.mjs';
-import {evaNeeds} from './eva.mjs';
+import {evaNeeds,createEva} from './eva.mjs';
 import {orbitContacts} from './orbit.mjs';
 import {SPECIALTIES,perksOf,makeRecruit,RECRUIT_PLACES,REPLACEMENT_DAYS,freshCondition,mateStats,DECORATIONS,readShip,repairCost,travelPenalty,wearShip,readStanding,standingAfter,GOODS,HOLD_UNITS,market,contractBoard,contractMission,encounterById,rollEncounter,encounterMission,codexOpen,CODEX} from './service.mjs';
 export const CAREER_KEY='uscm.spee.career.v1.';
@@ -216,7 +216,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    note('Retour de patrouille · '+outcome.xp+' XP · '+outcome.req+' RQ','Patrol returned · '+outcome.xp+' XP · '+outcome.req+' RQ');
   }
  });
- const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day,mains:()=>ship.reactor>=15});
+ const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day,mains:()=>ship.reactor>=15,permitted:()=>!career.evaWhy()});
  const career={
   decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor,turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},
@@ -252,6 +252,25 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // V214 — The hatch behind the bridge: what a hand mends outside costs no requisitions, only air and hours.
   evaWhy(){return career.sortieWhy()??(evaNeeds(ship).length?null:'sound');},
   evaOptions(){return {ship:{...ship},seed:profile.seed+':'+day.toFixed(2),tough:perksOf(profile.specialty).vehicle??1,worldId:location};},
+  leaveAirlock(p={}){
+   const b=decks.airlock.s;
+   if(b.phase!=='exterior')return null;
+   if(decks.outside)return decks.outside;
+   const opts=career.evaOptions();
+   if(b.training)opts.ship={...opts.ship,hull:68,life:100,reactor:100,engines:100,sensors:100};
+   const eva=createEva({...opts,service:{z:p.z,yaw:p.yaw,pitch:p.pitch,oxygen:b.oxygen,integrity:b.integrity},resume:decks.suit});
+   decks.bindEva(eva);
+   return eva;
+  },
+  returnThroughLock(){
+   const a=decks.airlock,r=decks.outside?.result();
+   if(!r||a.s.phase!=='exterior')return {ok:false,reason:'invalid'};
+   const training=a.s.training;
+   const result=training?{ok:true,xp:0,mended:{}}:career.settleEva(r);
+   if(r.how==='lost')a.rescue();else a.back(r);
+   decks.bindEva(null);
+   return {...result,training,suit:r.suit,oxygen:r.oxygen,how:r.how};
+  },
   settleEva(r){
    if(career.evaWhy()||!r)return {ok:false,reason:'invalid'};const can=evaNeeds(ship),out={ok:true,xp:0,mended:{}};
    for(const id of new Set(r.fixed??[]))if(can.includes(id)){const was=ship[id];ship={...ship,[id]:Math.min(100,was+EVA_GAIN)};out.mended[id]=[Math.round(was),Math.round(ship[id])];out.xp+=15;}

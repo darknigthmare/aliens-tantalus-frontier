@@ -1,4 +1,5 @@
 // V192 — Walking aboard VESTA-6 and inside the player's own colony: one body, doors, crew routines, points of use.
+import {nearLock,lockWalls,lockFocus,LOCK} from './airlock.mjs';
 import {liftAim,cabinWalls,CAB} from './lift.mjs';
 import {nearestGrip,doorSolids,stepDoor} from './bulkheads.mjs';
 import {moveBody} from '../core/collision.mjs';
@@ -6,7 +7,9 @@ import {createNav,rng} from './site.mjs';
 import {aimedPanel,workPanel,doorShut,doorWanted,aimedDeck} from './devices.mjs';
 import {aimedFixture,createHold,REPLACED} from './aboard.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export function createWalker(site,{people=[],absent=[],fixtures=null,access=null,lift=null,systems=null}={}){
+export function createWalker(site,{people=[],absent=[],fixtures=null,access=null,lift=null,systems=null,watch=false}={}){
+ const airlock=site.deck==='D'&&!watch?systems?.airlock:null;
+ if(airlock&&!site.boxes.some(b=>b.id==='sas:spine1'))site.boxes.push(...lockWalls());
  if(lift&&!site.boxes.some(b=>b.id==='lift:rear'))site.boxes.push(...cabinWalls());
  const nav=createNav(site),r=rng('walk'+site.id),player={x:site.spawn.x,z:site.spawn.z,y:0,yaw:0,pitch:0,vx:0,vz:0,moving:0,crouch:false};let time=0;
  const spots=[...(site.stations??[]).filter(s=>s.id!=='lift'),...(site.lamps??[]).map(l=>({x:l.x,z:l.z}))];
@@ -14,6 +17,10 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
  const near=(x,z)=>site.boxes.filter(b=>x>b.min[0]-2.5&&x<b.max[0]+2.5&&z>b.min[2]-2.5&&z<b.max[2]+2.5);
  const slide=(o,dx,dz)=>{
   const leaves=[];
+  if(airlock&&o.x<-6&&Math.abs(o.z)<3.3){
+   if(o===player)leaves.push(...airlock.barriers());
+   else leaves.push({min:[LOCK.inner-.2,0,-1.34],max:[LOCK.inner+.15,3,1.34]});
+  }
   if(lift&&Math.abs(o.x)<2.6&&o.z<-.4){
    if(o===player)leaves.push(...lift.barriers(site.deck));
    else leaves.push({min:[-1.6,0,CAB.front],max:[1.6,2.6,CAB.landing]});
@@ -27,7 +34,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
   o.x=q.position[0];o.z=q.position[2];
  };
  const hold=createHold();
- return {site,nav,player,npcs,fixtures,access,lift,systems,get time(){return time;},
+ return {site,nav,player,npcs,fixtures,access,lift,systems,airlock,get time(){return time;},
   step(dt,input={}){
    access?.step(player,dt);
    const grip=access?.grip.step(player,dt,access.active?{}:input,[player,...npcs],slide);
@@ -45,6 +52,10 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
     if(!p.goal){p.moving=0;p.wait-=dt;if(p.wait<=0){const away=Math.hypot(p.x-p.home.x,p.z-p.home.z)>1.5,g=away?p.home:spots[Math.floor(r()*spots.length)]??p.home,c=nav.center(nav.snap(g.x+(r()-.5)*1.6,g.z+(r()-.5)*1.6));p.goal=c;p.field=nav.field(c.x,c.z);p.limit=40;}continue;}
     p.limit-=dt;const v=nav.toward(p.field,p.x,p.z);if(!v||(!v.x&&!v.z)||p.limit<=0){p.goal=null;p.wait=9+r()*22;p.moving=0;continue;}
     const block=d<1.1&&(v.x*(player.x-p.x)+v.z*(player.z-p.z))>0;if(block){p.moving=0;continue;}slide(p,v.x*1.35*dt,v.z*1.35*dt);p.moving=1.35;p.yaw+=wrap(Math.atan2(v.x,v.z)-p.yaw)*Math.min(1,dt*7);
+   }
+   if(airlock){
+    airlock.step(player,dt,npcs);
+    player.suited=airlock.s.suited;
    }
    if(lift){
     lift.step(dt,{site:site.deck,player,actors:npcs});
@@ -69,12 +80,14 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
    if(done?.pad){access.start(done,done,player);return null;}
    return done;
   },
-  focus(){if(lift){const key=liftAim(player,lift,site.deck);if(key)return key;if(lift.inside(site.deck,player))return null;}
+  focus(){
+   if(airlock&&nearLock(player)){const q=lockFocus(player);if(q||player.x<LOCK.inner)return q;}
+   if(lift){const key=liftAim(player,lift,site.deck);if(key)return key;if(lift.inside(site.deck,player))return null;}
    if(fixtures){const fx=aimedFixture(fixtures,player);if(fx)return {type:'fixture',fx,panel:fx};}
    const panel=!lift&&site.stations?.find(s=>s.panel)?.panel,deck=panel&&aimedDeck(panel,player);if(deck)return {type:'lift',deck,panel};const h=aimedPanel(site.doors,player);if(h)return {type:'door',door:h.door,panel:h.panel};
    const grip=access&&nearestGrip(site.doors,player);if(grip)return {type:'grip',panel:grip.point};
    let best=null,bd=2.5;const look=o=>{const d=Math.hypot(o.x-player.x,o.z-player.z);return d+Math.abs(wrap(Math.atan2(o.x-player.x,o.z-player.z)-player.yaw))*.5;};
-   for(const s of site.stations??[]){if(lift&&s.id==='lift'||fixtures&&REPLACED.includes(s.id))continue;const d=look(s);if(Math.hypot(s.x-player.x,s.z-player.z)<2.4&&d<bd){bd=d;best={type:'station',id:s.id};}}
+   for(const s of site.stations??[]){if(lift&&s.id==='lift'||airlock&&s.id==='eva-airlock'||fixtures&&REPLACED.includes(s.id))continue;const d=look(s);if(Math.hypot(s.x-player.x,s.z-player.z)<2.4&&d<bd){bd=d;best={type:'station',id:s.id};}}
    for(const p of npcs){const d=look(p);if(Math.hypot(p.x-player.x,p.z-player.z)<2.2&&d<bd){bd=d;best={type:'npc',id:p.id,npc:p};}}return best;}
  };
 }
