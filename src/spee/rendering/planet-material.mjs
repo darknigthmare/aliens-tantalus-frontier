@@ -1,4 +1,6 @@
 import {mapTexture,mapTextureNight,mapTextureLand} from '../game/planet-maps.mjs';
+import {createPlanetPages,mipBytes} from './planet-pages.mjs';
+import {pageGLSL,pageNormal} from './planet-pages-glsl.mjs';
 import {terrainProfile} from '../game/planet-terrain.mjs';
 import {cutoutGLSL,cutoutTest,cutoutUniforms,uploadCuts} from './planet-cutouts.mjs';
 import {RING_PROFILES} from '../game/planet-rings.mjs';
@@ -54,6 +56,7 @@ const varying=`
 `;
 const declarations=`
  ${cutoutGLSL}
+ ${pageGLSL}
  #ifdef PLANET_MOTORS
   ${vehicleProjection}
  #endif
@@ -109,11 +112,20 @@ const surface=`
  float film=0.;
  float noon=dot(surfaceBasis*radial,surfaceSun);
  float footprint=length(fwidth(radial));
+ #ifdef PLANET_PAGES
+  vec3 surveyGrad=vec3(0.);
+  #ifdef PLANET_PATCH
+   float surveySpan=length(fwidth(vSurfaceDelta));
+  #endif
+ #endif
  if(withDay){
    vec2 geo=vec2(atan(radial.x,radial.z)*.15915494309+.5,.5-asin(clamp(radial.y,-1.,1.))*.31830988618);
    vec2 gx=dFdx(geo),gy=dFdy(geo);
    gx.x-=floor(gx.x+.5);gy.x-=floor(gy.x+.5);
    diffuseColor.rgb=textureGrad(planetDay,geo,gx,gy).rgb;
+   #ifdef PLANET_PAGES
+    surveyDetail(diffuseColor.rgb,surveyGrad,geo,gx,gy);
+   #endif
    #ifdef PLANET_SEAS
     coastAtlas=128./255.-textureGrad(planetLand,geo,gx,gy).r;
    #endif
@@ -232,12 +244,15 @@ const lighting=`
  }
 `;
 
-export function createSurfaceMaterial(T,body,cloudDomain,motors){
+export function createSurfaceMaterial(T,body,cloudDomain,motors,options){
  const profile=terrainProfile(body),grain=surfaceNoise(T);
- const day=raster(T,mapTexture(body),T.RGBAFormat,T.SRGBColorSpace),night=raster(T,mapTextureNight(body),T.RedFormat);
+ const image=mapTexture(body),pages=createPlanetPages(T,body,image,options);
+ const day=raster(T,pages.fallback??image,T.RGBAFormat,T.SRGBColorSpace),night=raster(T,mapTextureNight(body),T.RedFormat);
  const land=raster(T,mapTextureLand(body),T.RedFormat);
  const material=new T.MeshStandardMaterial({roughness:.85,vertexColors:true,metalness:0,fog:false});
  material.name='SPEE · relief';
+ if(pages.active)material.defines.PLANET_PAGES=1;
+ if(pages.patch)material.defines.PLANET_PATCH=1;
  const ring=RING_PROFILES[body.id];
  if(ring)material.defines.PLANET_RINGS=1;
  const sea=profile.water&&!profile.gas&&!profile.star?createSea(T,body):null;
@@ -247,7 +262,7 @@ export function createSurfaceMaterial(T,body,cloudDomain,motors){
  const local=motors&&!profile.gas&&!profile.star?motors:null;
  if(local)material.defines.PLANET_MOTORS=1;
  const uniforms={
-  ...cutoutUniforms(T),
+  ...cutoutUniforms(T),...pages.uniforms,
   ...local,...clouds,...sea?.uniforms,
   deposits:{value:new T.Vector2()},surfaceEye:{value:new T.Vector3()},inverseRadius:{value:1/body.radiusM},
   surfaceCaster:{value:new T.Vector4()},solarOccultation:{value:new T.Vector4()},
@@ -268,10 +283,11 @@ export function createSurfaceMaterial(T,body,cloudDomain,motors){
   shader.fragmentShader=varying+declarations+shader.fragmentShader
    .replace('#include <color_fragment>','#include <color_fragment>\n'+surface)
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(mix(roughnessFactor,.29,film),.21,water);\n#ifdef PLANET_SEAS\n'+seaRoughness+'\n#endif')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal-mat3(viewMatrix)*surfaceBasis*relief*mix(.18,1.,smoothstep(-.08,.22,noon)));')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+pageNormal+'\n normal=normalize(normal-mat3(viewMatrix)*surfaceBasis*relief*mix(.18,1.,smoothstep(-.08,.22,noon)));')
    .replace('#include <opaque_fragment>',lighting+'\n#include <opaque_fragment>');
  };
- function update(f,eye,basis){
+ function update(f,eye,basis,packets){
+  pages.update?.(f,eye,packets);
   uploadCuts(uniforms,f);
   const u=uniforms,air=f.terrainLighting;
   sea?.update(f);
@@ -290,7 +306,8 @@ export function createSurfaceMaterial(T,body,cloudDomain,motors){
   u.surfaceQuality.value=f.quality??1;
   u.airDensity.value=air?.density||0;u.airTint.value.fromArray(air?.hazeColor??[.13,.21,.33]);
  }
- function dispose(){material.dispose();grain.dispose();day?.dispose();night?.dispose();land?.dispose();}
+ function dispose(){pages.dispose();material.dispose();grain.dispose();day?.dispose();night?.dispose();land?.dispose();}
  const textureBytes=[day,night,land,grain].reduce((sum,t)=>sum+(t?.image.data?.byteLength||0),0);
- return {material,update,dispose,textureBytes};
+ const textureGpuBytes=[day,night,land,grain].reduce((sum,t)=>sum+mipBytes(t),pages.bytes??0);
+ return {material,update,dispose,textureBytes:textureBytes+(pages.bytes??0),textureGpuBytes,pages:pages.stats};
 }

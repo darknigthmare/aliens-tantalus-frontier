@@ -11,7 +11,7 @@ export async function planetLab(modules={},options={}){
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
  renderer.setSize(innerWidth,innerHeight);
  document.documentElement.style.cssText='background:#000;overflow:hidden';document.body.replaceChildren(renderer.domElement);document.body.style.margin=0;
- const stage=createPlanetStage(T,scene,{...await load(tiles),...await load(sky),...await load(layers),...options});
+ const stage=createPlanetStage(T,scene,{...await load(tiles),...await load(sky),...await load(layers),renderer,...options});
  const body=SOLAR_SYSTEM?.bodies.find(b=>b.id==='earth')??{id:'earth',name:'Earth',kind:'rock',radiusM:6371008,massKg:5.97e24,gravity:9.80665,orbitM:149597870700,pressurePa:101325,seed:'earth',rotationS:86164,parentId:'sun'};
  const f={body,lat:.45,lon:.05,altitudeM:366000,speedMps:7800,verticalMps:0,time:0,sun:new T.Vector3(-.43,.25,.77).normalize(),camera,quality:2,calm:false,yaw:0,pitch:-.42,roll:0};
  function draw(next={}){

@@ -74,7 +74,7 @@ export function createSpaceMode(deps){
   if(!sim||guard)return;
   controls.sync();
   const f=view.update(dt,{...controls.camera(),quality:opt.quality,calm:opt.calm||!opt.shake,atmosphere:opt.atmosphere!==false,
-   fov:opt.fov,time:G.time});
+   fov:opt.fov,time:G.time,texturePages:opt.materials!==false});
   if(!cockpit.update(f))hud.update(f,G.time,aimed,force);
   if(!G.panel)sound.update(f,sim);
  }

@@ -17,16 +17,16 @@ export function createSpaceView(T,scene,camera,sim,options={}){
   fov:camera.fov,near:camera.near,far:camera.far,exposure:options.renderer?.toneMappingExposure};
  scene.fog=null;scene.background=new T.Color(0x020508);scene.environmentIntensity=.38;
  shared.planarMatrix.value??=new T.Matrix4();shared.planarOn.value=shared.wet.value=shared.caustic.value=0;
- const stage=createPlanetStage(T,scene,{createPlanetTiles,createSkyShells,skyLighting,terrainLighting,getSite:()=>sim.site,worker:options.worker??true});
+ const stage=createPlanetStage(T,scene,{createPlanetTiles,createSkyShells,skyLighting,terrainLighting,getSite:()=>sim.site,worker:options.worker??true,renderer:options.renderer});
  const solar=createSolarSky(T,scene),stars=createStellarVault(T,scene,sim.atlas),deck=createFlightDeck(T,sim,options);
  const surface=createPlanetSiteView(T,scene,options),relays=createRelayViews(T);
  let last=null,closed=false,fg=null,clock=0,pressure=0,volume=true;
- function update(dt=0,{quality=1,calm=false,lookYaw=0,lookPitch=0,zoom=1,fov=74,time,atmosphere=true}={}){
+ function update(dt=0,{quality=1,calm=false,lookYaw=0,lookPitch=0,zoom=1,fov=74,time,atmosphere=true,texturePages=true}={}){
   if(closed)return;
   clock=time??clock+dt;
   const f=sim.observer({pilotEye:deck.eye});
   f.camera=camera;f.quality=Math.max(0,quality-(pressure>=3?1:0));f.calm=calm;f.atmosphere=atmosphere;
-  f.viewportHeight=options.renderer?.domElement?.height;
+  f.viewportHeight=options.renderer?.domElement?.height;f.texturePages=texturePages;
   f.environment=scene.environment;
   shared.time.value=clock;
   const parked=f.role==='ship'&&!f.airborne&&sim.s.camera===1&&!sim.site?.cabin?.active;

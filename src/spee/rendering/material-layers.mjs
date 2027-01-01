@@ -66,6 +66,17 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
  let worker=null,dead=false,running=false,offline=!makeWorker,serial=0,stamp=-1,revision=null,lastLevel=-1,initial=0;
  let readyCount=0,misses=0,compiled=0,bytes=0,workerJobs=0,mainJobs=0,summary={};
  let queue=[],neutral=null,timer=null,activeGrid=null;
+ // Neutral and cached maps can disappear from all live uniforms before
+ // context loss. Detach their old GL handles while the context is lost.
+ // CPU sources remain available for the next upload.
+ function detachTextures(){
+  neutral?.dispatchEvent({type:'dispose'});
+  for(const s of textures.values())if(s.ready){
+   s.unit.n.value.dispatchEvent({type:'dispose'});
+   s.unit.o.value.dispatchEvent({type:'dispose'});
+  }
+ }
+ renderer?.domElement?.addEventListener?.('webglcontextlost',detachTextures);
  // At most one transfer in flight. A tier change cancels pending builds.
  function fallback(){
   if(offline||dead)return;
@@ -236,6 +247,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
  }
  function dispose(scene){
   if(dead)return;
+  renderer?.domElement?.removeEventListener?.('webglcontextlost',detachTextures);
   dead=true;clear();
   scene?.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)restore(m);});
  }

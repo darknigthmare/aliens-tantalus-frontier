@@ -77,6 +77,12 @@ export function mapTextureLand(body){
  if(!earth(body)||!world)return null;
  return {width:world.w,height:world.h,data:world.land};
 }
+// Borrowed positive elevations in metres, before shoreline weighting. A
+// renderer can read adjacent samples without duplicating this global field.
+export function mapTextureRelief(body){
+ if(!earth(body)||!world)return null;
+ return {width:world.w,height:world.h,data:world.topo};
+}
 export function mapTextureNight(body){
  if(!earth(body)||!world?.night)return null;
  return {width:world.nightW,height:world.nightH,data:world.night};

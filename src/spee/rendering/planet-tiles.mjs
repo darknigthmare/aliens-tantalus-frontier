@@ -6,7 +6,10 @@ import {createSurfaceMaterial} from './planet-material.mjs';
 
 function surfaceBatch(T,scene,body,limits,options){
  const {leaves,n}=limits,count=(n+1)**2,max=leaves*count;
- const skin=createSurfaceMaterial(T,body,options.cloudDomain,options.projection),geometry=new T.BufferGeometry();
+ const createSkin=texturePages=>createSurfaceMaterial(T,body,options.cloudDomain,options.projection,
+  {quality:limits.quality,renderer:options.renderer,texturePages});
+ const geometry=new T.BufferGeometry();
+ let enabled=options.texturePages!==false,skin=createSkin(enabled);
  function attribute(array,width,normalized=false){
   return new T.BufferAttribute(array,width,normalized).setUsage(T.DynamicDrawUsage);
  }
@@ -52,9 +55,14 @@ function surfaceBatch(T,scene,body,limits,options){
   }
   mesh.matrix.set(...basis.west,0,...basis.up,f.altitudeM,...basis.north,0,0,0,0,1);
   mesh.matrixWorldNeedsUpdate=true;
-  skin.update(f,eye,basis);
+  if(enabled!==(f.texturePages!==false)){
+   enabled=f.texturePages!==false;
+   skin.dispose();skin=createSkin(enabled);mesh.material=skin.material;
+  }
+  skin.update(f,eye,basis,packets);
  }
- function stats(){return {visible:live.length,triangles:geometry.drawRange.count/3,level,stitches,joins,batchBytes,textureBytes:skin.textureBytes};}
+ function stats(){return {visible:live.length,triangles:geometry.drawRange.count/3,level,stitches,joins,batchBytes,textureBytes:skin.textureBytes,
+  textureGpuBytes:skin.textureGpuBytes,pages:skin.pages()};}
  function dispose(){scene.remove(mesh);geometry.dispose();skin.dispose();live=[];}
  return {mesh,update,stats,dispose};
 }
@@ -72,7 +80,7 @@ export function createPlanetTiles(T,scene,options={}){
   const limits=surfaceLimits(f.quality??1),key=terrainKey(f.body)+'/'+limits.n;
   if(key!==session?.key){
    clear();restarts++;
-   session={key,stream:createPlanetStream(f.body,limits,options),batch:surfaceBatch(T,scene,f.body,limits,options)};
+   session={key,stream:createPlanetStream(f.body,limits,options),batch:surfaceBatch(T,scene,f.body,limits,{...options,texturePages:f.texturePages})};
   }
   const plan=planner.plan(f,limits),packets=session.stream.select(plan);
   session.batch.update(f,plan,packets);

@@ -2136,6 +2136,14 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_PAGES_PLANETAIRES.md",
+  "src/spee/rendering/planet-pages-demand.mjs",
+  "src/spee/rendering/planet-pages-glsl.mjs",
+  "src/spee/rendering/planet-pages-source.mjs",
+  "src/spee/rendering/planet-pages.mjs",
+  "tools/spee-preview/verify-planet-pages-browser.mjs",
+  "tools/spee-preview/verify-planet-pages-game.mjs",
+  "tools/spee-preview/verify-planet-pages.mjs",
   "docs/spee/V226_DOCTRINE.md",
   "docs/spee/V226_ECLAIRAGE_INTERIEUR.json",
   "docs/spee/V226_ECLAIRAGE_INTERIEUR.md",
