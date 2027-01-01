@@ -2136,6 +2136,7 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "tools/spee-preview/verify-launcher-browser.mjs",
   "scripts/verify-spee-loader-v226.mjs",
   "src/spee/core/loader-kit.mjs",
   "src/spee/game/loader-arms.mjs",

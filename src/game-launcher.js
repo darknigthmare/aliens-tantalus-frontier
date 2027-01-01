@@ -10,8 +10,22 @@ export function launcherLanguage(url, browserLanguage = 'fr') {
   return (choice || browserLanguage).toLowerCase().startsWith('en') ? 'en' : 'fr';
 }
 const COPY = {
-  fr: { imprint:'DARKNIGTHMARE · FRONTIÈRE COLONIALE', language:'LANGUE', eyebrow:'DEUX JEUX · DEUX DESTINÉES', heading:'Choisissez votre affectation.', intro:'La frontière attend. À vous de choisir comment la traverser.', games:'Choix du jeu', twoD:'AVENTURE 2D', threeD:'CARRIÈRE USCM · 3D', tantalus:'Explorez le Tantalus, préparez Echo-9 et menez vos opérations sur la Frontière.', uscm:'Incarnez votre Marine. Vie à bord, voyages, descentes et combats avec votre escouade.', enterTantalus:'REJOINDRE LE TANTALUS', enterUscm:'PRENDRE DU SERVICE', saves:'Chaque jeu conserve sa propre progression.', controls:'FLÈCHES / CROIX · ENTRÉE / A POUR CHOISIR', back:'CHOISIR UN JEU' },
-  en: { imprint:'DARKNIGTHMARE · COLONIAL FRONTIER', language:'LANGUAGE', eyebrow:'TWO GAMES · TWO DESTINIES', heading:'Choose your assignment.', intro:'The frontier awaits. Choose how you will cross it.', games:'Choose a game', twoD:'2D ADVENTURE', threeD:'USCM CAREER · 3D', tantalus:'Explore the Tantalus, prepare Echo-9 and lead your operations on the Frontier.', uscm:'Become your Marine. Life aboard ship, voyages, landings and combat with your squad.', enterTantalus:'BOARD THE TANTALUS', enterUscm:'REPORT FOR DUTY', saves:'Each game keeps its own progress.', controls:'ARROWS / D-PAD · ENTER / A TO CHOOSE', back:'CHOOSE A GAME' }
+  fr: {
+    language:'Langue', heading:'Choix du jeu', games:'Choisir un jeu', sound:'Ambiance sonore',
+    twoD:'Campagne 2D', threeD:'Carrière 3D',
+    tantalus:'À bord du Tantalus, prenez le commandement d’Echo-9 et préparez chaque mission.',
+    uscm:'Rejoignez le VESTA-6. Pilotez la navette et combattez au sol avec votre escouade.',
+    enterTantalus:'Embarquer', enterUscm:'Prendre du service',
+    saves:'Sauvegardes séparées', controls:'Flèches ou croix pour choisir · Entrée ou A pour lancer', back:'CHOISIR UN JEU'
+  },
+  en: {
+    language:'Language', heading:'Game selection', games:'Choose a game', sound:'Ambient sound',
+    twoD:'2D campaign', threeD:'3D career',
+    tantalus:'Take command of Echo-9 aboard the Tantalus and plan each mission.',
+    uscm:'Join the VESTA-6. Fly the dropship and fight alongside your squad on the ground.',
+    enterTantalus:'Board the Tantalus', enterUscm:'Report for duty',
+    saves:'Separate saves', controls:'Arrows or D-pad to select · Enter or A to launch', back:'CHOOSE A GAME'
+  }
 };
 export function createLauncherGamepad({move,confirm}) {
   let direction=0,repeatAt=0,confirmDown=true;
@@ -28,51 +42,182 @@ export function createLauncherGamepad({move,confirm}) {
     confirmDown=down;
   };
 }
+// The menu owns no saved state. Images are only requested on the selector,
+// even when /tantalus/ shares its HTML. Links remain usable without the art.
+function loadScene(frame) {
+  const img = frame.ownerDocument.createElement('img');
+  img.alt = '';
+  img.decoding = 'async';
+  img.draggable = false;
+  img.addEventListener('load', () => img.classList.add('is-ready'), {once:true});
+  img.addEventListener('error', () => img.remove(), {once:true});
+  frame.append(img);
+  img.src = frame.dataset.scene;
+}
+
+function atmosphere(frame, rain) {
+  const c = frame.ownerDocument.createElement('canvas'), ctx = c.getContext?.('2d');
+  if (!ctx) return () => {};
+  frame.append(c);
+  const pts=Array.from({length:rain?94:35},()=>[Math.random(),Math.random(),Math.random()]);
+  let w=0,h=0;
+  return time => {
+    const width=Math.min(1920,frame.clientWidth),height=Math.min(1250,frame.clientHeight);
+    if (w!==width||h!==height) {
+      w=c.width=width;
+      h=c.height=height;
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=rain?'#dbc9b4':'#e0f9ff';
+    for (const [x,y,a] of pts) {
+      const t=time*.001,px=(x+t*(rain?-.046:.001)%1+1)%1*w,py=(y+t*(rain?.46+a*.37:.002))%1*h;
+      ctx.beginPath();
+      ctx.globalAlpha=rain?.05+a*.18:.21+a*.3+.16*Math.sin(t*.6+y*33);
+      ctx.lineWidth=.6+a;
+      ctx.moveTo(px,py);
+      ctx.lineTo(px+(rain?-1.4:.25),py+(rain?6+a*10:1));
+      ctx.stroke();
+    }
+  };
+}
+
+// A quiet fan and filtered rain. The control explicitly starts both after
+// a gesture. A hidden tab suspends audio, including a history-cache entry.
+function bed(button) {
+  let context,fan,rain,enabled=false,leaving=false;
+  const Context=globalThis.AudioContext||globalThis.webkitAudioContext;
+  if(!Context)button.hidden=true;
+  const hush=()=>{
+    if(context?.state==='running')context.suspend().catch(()=>{});
+  };
+  const visible=()=>{
+    if (enabled&&!leaving&&button.ownerDocument.visibilityState!=='hidden')context?.resume().catch(()=>{});
+    else hush();
+  };
+  function source(buffer,hz,type) {
+    const stream=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();
+    stream.buffer=buffer;stream.loop=true;
+    filter.type=type;filter.frequency.value=hz;
+    gain.gain.value=0;
+    stream.connect(filter);filter.connect(gain);gain.connect(context.destination);stream.start();
+    return gain.gain;
+  }
+  function change(index,exit=false) {
+    if(!context)return;
+    const time=context.currentTime;
+    fan.setTargetAtTime(exit?.005:index===1?.1:.22,time,exit?.09:.4);
+    rain.setTargetAtTime(exit?.005:index===1?.034:.006,time,exit?.09:.38);
+  }
+  function toggle(index) {
+    try {
+      if(!context){
+        context=new Context();
+        const noise=context.createBuffer(1,context.sampleRate*3,context.sampleRate),s=noise.getChannelData(0);
+        for(let i=0;i<s.length;i++)s[i]=2*Math.random()-1;
+        fan=source(noise,160,'lowpass');
+        rain=source(noise,2800,'bandpass');
+      }
+      enabled=!enabled;
+      button.setAttribute('aria-pressed',String(enabled));change(index);visible();
+    } catch {enabled=false;button.hidden=true;hush();}
+  }
+  return {change,toggle,visible,pause(){leaving=true;hush();},restore(index){leaving=false;change(index);visible();}};
+}
+
 export function mountGameLauncher(document, url = new URL(globalThis.location.href)) {
   const root = document.querySelector('#game-launcher');
   if (!root) return;
-  const language = document.querySelector('#launcher-language');
-  const cards = [...root.querySelectorAll('.launcher-game')];
+  const language = document.querySelector('#launcher-language'),audio=document.querySelector('#launcher-audio');
+  const games = [...root.querySelectorAll('.launcher-game')],frames=games.map(a=>a.querySelector('.launcher-art'));
+  const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const sound=bed(audio);
+  let paint=[],lastPaint=0,frame=0,selected=-1,travel=null;
   const render = lang => {
+    const text=COPY[lang];
     document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'Choose a game · Tantalus / USCM' : 'Choisir un jeu · Tantalus / USCM';
+    document.title = text.games+' · Tantalus / USCM';
     language.value = lang;
-    for (const node of root.querySelectorAll('[data-launch-text]')) node.textContent = COPY[lang][node.dataset.launchText];
-    for (const node of root.querySelectorAll('[data-launch-aria]')) node.setAttribute('aria-label', COPY[lang][node.dataset.launchAria]);
-    document.querySelector('#launch-tantalus').href = GAME_LAUNCH_ROUTES.tantalus + '#lang=' + lang;
-    document.querySelector('#launch-uscm').href = GAME_LAUNCH_ROUTES.uscm + '?lang=' + lang;
+    for (const node of root.querySelectorAll('[data-launch-text]')) node.textContent = text[node.dataset.launchText];
+    for (const node of root.querySelectorAll('[data-launch-aria]')) node.setAttribute('aria-label', text[node.dataset.launchAria]);
+    games[0].href = GAME_LAUNCH_ROUTES.tantalus + '#lang=' + lang;
+    games[1].href = GAME_LAUNCH_ROUTES.uscm + '?lang=' + lang;
   };
   render(launcherLanguage(url, globalThis.navigator?.language));
-  const stepPad=createLauncherGamepad({
-    move:direction=>{const index=cards.indexOf(document.activeElement);cards[((index<0?0:index)+direction+cards.length)%cards.length]?.focus();},
-    confirm:()=>{(cards.includes(document.activeElement)?document.activeElement:cards[0])?.click();}
-  });
-  let frame=0;
+  frames.forEach(loadScene);
+  function select(index,focus=false){
+    if(travel!==null)return;
+    games.forEach((g,i)=>g.classList.toggle('is-selected',i===index));
+    if(index!==selected)sound.change(index);
+    selected=index;
+    if(focus)games[index].focus({preventScroll:false});
+  }
+  function move(direction){
+    select(selected<0?(direction>0?1:0):(selected+direction+games.length)%games.length,true);
+  }
+  const action=()=>games[Math.max(0,selected)].click();
+  const stepPad=createLauncherGamepad({move,confirm:action});
   const poll=now=>{
-    if(!root.isConnected) return;
-    if(document.visibilityState!=='hidden') {
-      try { stepPad(globalThis.navigator?.getGamepads?.() || [],now); } catch { /* The menu also supports keyboard and touch. */ }
+    if(!root.isConnected)return;
+    if(document.visibilityState!=='hidden'&&travel===null) {
+      try {stepPad(globalThis.navigator?.getGamepads?.() || [],now);} catch { /* Optional input. */ }
+      if(!motion?.matches&&now-lastPaint>41) {
+        if(!paint.length)paint=frames.map((f,i)=>atmosphere(f,i===1));
+        for(const draw of paint)draw(now);
+        lastPaint=now;
+      }
     }
     frame=globalThis.requestAnimationFrame(poll);
   };
-  if(globalThis.requestAnimationFrame) {
-    frame=globalThis.requestAnimationFrame(poll);
-    globalThis.addEventListener('pagehide',()=>{globalThis.cancelAnimationFrame(frame);frame=0;});
-    globalThis.addEventListener('pageshow',()=>{if(!frame && root.isConnected)frame=globalThis.requestAnimationFrame(poll);});
+  function resume(){
+    if(travel!==null)globalThis.clearTimeout(travel);
+    travel=null;root.classList.remove('is-leaving');
+    sound.restore(selected);
+    if(!frame&&root.isConnected&&globalThis.requestAnimationFrame)frame=globalThis.requestAnimationFrame(poll);
   }
+  resume();
+  globalThis.addEventListener('pagehide',()=>{
+    globalThis.cancelAnimationFrame?.(frame);frame=0;sound.pause();stepPad([],0);
+  });
+  globalThis.addEventListener('pageshow',resume);
+  document.addEventListener('visibilitychange',sound.visible);
+  audio.addEventListener('click',()=>sound.toggle(selected));
+  root.querySelector('.launcher-settings').addEventListener('focusin',()=>select(-1));
   language.addEventListener('change', () => {
     const lang = language.value === 'en' ? 'en' : 'fr';
     render(lang);
-    globalThis.history?.replaceState(null, '', '#lang=' + lang);
+    const next=new URL(globalThis.location.href);
+    next.searchParams.set('lang',lang);
+    if(next.hash.startsWith('#lang='))next.hash='';
+    globalThis.history?.replaceState(null, '', next);
   });
-  root.addEventListener('keydown', event => {
-    if (!cards.includes(document.activeElement)) return;
-    const current = cards.indexOf(document.activeElement);
-    const target = event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1
-      : ['ArrowRight','ArrowDown'].includes(event.key) ? (current + 1) % cards.length
-      : ['ArrowLeft','ArrowUp'].includes(event.key) ? (current + cards.length - 1) % cards.length : null;
-    if (target !== null) { event.preventDefault(); cards[target].focus(); }
-    if (event.key === ' ') { event.preventDefault(); document.activeElement.click(); }
+  games.forEach((game,index)=>{
+    game.addEventListener('pointerenter',e=>{
+      if(e.pointerType==='touch')return;
+      if(games.includes(document.activeElement)&&document.activeElement!==game)document.activeElement.blur();
+      select(index);
+    });
+    game.addEventListener('pointerleave',()=>select(games.indexOf(document.activeElement)));
+    game.addEventListener('focus',()=>select(index));
+    game.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||motion?.matches)return;
+      e.preventDefault();
+      if(travel!==null)return;
+      select(index);sound.change(index,true);
+      root.classList.add('is-leaving');
+      travel=globalThis.setTimeout(()=>globalThis.location.assign(game.href),264);
+    });
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||travel!==null)return;
+    const active=document.activeElement;
+    if(active!==document.body&&!games.includes(active))return;
+    if(e.key==='Home')select(0,true);
+    else if(e.key==='End')select(games.length-1,true);
+    else if(['ArrowRight','ArrowDown'].includes(e.key))move(1);
+    else if(['ArrowLeft','ArrowUp'].includes(e.key))move(-1);
+    else if(e.key===' '||e.key==='Enter'){if(!e.repeat)action();}
+    else return;
+    e.preventDefault();
   });
 }
 export async function startTantalus(document) {
