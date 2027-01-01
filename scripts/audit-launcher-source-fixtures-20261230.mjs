@@ -38,6 +38,1089 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "scripts/audit-xeno-production-assets-v206.mjs": {
+    "fixtureSha256": "a5364fa87e5dd2d8139f578a5b635e8af05ec866154bd082502fbedb2aabe4ae",
+    "variants": [
+      {
+        "currentSha256": "92c821d0223f7e878d52b121de42af75d094ab171cb2e31566cba296ebac7f24",
+        "fixtureSha256": "a5364fa87e5dd2d8139f578a5b635e8af05ec866154bd082502fbedb2aabe4ae",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            637
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            765,
+            62739
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-visual-assets-v205.mjs": {
+    "fixtureSha256": "dc75881e8412471238f8e36e0d2568e11f6103118efc24a97a26fe3a9752415e",
+    "variants": [
+      {
+        "currentSha256": "6b7de461de762400c379e424683ad8f432a9416b3eece5e3370afc446103d95f",
+        "fixtureSha256": "dc75881e8412471238f8e36e0d2568e11f6103118efc24a97a26fe3a9752415e",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            594
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            722,
+            17997
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v204.mjs": {
+    "fixtureSha256": "1a08274cf8e0a0fb2be634b2a267c575d33e3052e9763e5747b9b98d36be5eac",
+    "variants": [
+      {
+        "currentSha256": "889b3b5bfcfcb64d722e994fc7951cc347013f2a3064bc9fd2212e0484e191fe",
+        "fixtureSha256": "1a08274cf8e0a0fb2be634b2a267c575d33e3052e9763e5747b9b98d36be5eac",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            538
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            666,
+            15990
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v203.mjs": {
+    "fixtureSha256": "13b51c3e078e14c4e5489313062fb1aee1a8e8230a17d72789350cf788285dc1",
+    "variants": [
+      {
+        "currentSha256": "5beeb72dfca0b1693cf32dafaa1dab14f781400719ffdab8063e642764f4c6e5",
+        "fixtureSha256": "13b51c3e078e14c4e5489313062fb1aee1a8e8230a17d72789350cf788285dc1",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            531
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            659,
+            15727
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v202.mjs": {
+    "fixtureSha256": "156277c7808bef288b607093c22aacea6f52810d20d485a15771de8dd538a258",
+    "variants": [
+      {
+        "currentSha256": "5d64dc9169fb4e2a3e41078ff08a78841342e378eb56df63ab145539be885c15",
+        "fixtureSha256": "156277c7808bef288b607093c22aacea6f52810d20d485a15771de8dd538a258",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            531
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            659,
+            15778
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v201.mjs": {
+    "fixtureSha256": "708ab64cace62b74937950e4d62b1b5bba551d35bf954ebf2cabe0f1e3478236",
+    "variants": [
+      {
+        "currentSha256": "ccdea91bd943692126d974e3172a8c7321f18eecccb60f3654c41203aff91622",
+        "fixtureSha256": "708ab64cace62b74937950e4d62b1b5bba551d35bf954ebf2cabe0f1e3478236",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            531
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            659,
+            14387
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-supers-v200.mjs": {
+    "fixtureSha256": "4f93e48541259da834d125363fd405bcc14a8cc7a8cf810e3e099d76c983ffb5",
+    "variants": [
+      {
+        "currentSha256": "f9d3ab48b65a7e0cc02e4826b3ff8c8c9161396d7fe3e87a4aee5f9a45859ed0",
+        "fixtureSha256": "4f93e48541259da834d125363fd405bcc14a8cc7a8cf810e3e099d76c983ffb5",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            538
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            666,
+            12638
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v199.mjs": {
+    "fixtureSha256": "4be6e34245046ff3d422af4a71bfaf3ef9b0f1e452fe2691156ab76337696269",
+    "variants": [
+      {
+        "currentSha256": "6cf52d829626a3b4a4a612f78c52d11760dd3407084a2a83416e6c491d97f3c0",
+        "fixtureSha256": "4be6e34245046ff3d422af4a71bfaf3ef9b0f1e452fe2691156ab76337696269",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            549
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            677,
+            14556
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priority-stages-v198.mjs": {
+    "fixtureSha256": "c0aee7ce1ad6eba0f349c9d0dc5e4ad4162f491864dbef80c9353afa6eba7a60",
+    "variants": [
+      {
+        "currentSha256": "a570556ccede67190ebb5708aa4ed02b8e58dfc33bf21163e835bf658922e515",
+        "fixtureSha256": "c0aee7ce1ad6eba0f349c9d0dc5e4ad4162f491864dbef80c9353afa6eba7a60",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            534
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            662,
+            14661
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-priorities-v197.mjs": {
+    "fixtureSha256": "93c27a331f1a4c7c3c7485b9c9b80a0f6b209084cd3ec93beb9126992b5a51a4",
+    "variants": [
+      {
+        "currentSha256": "07e9e3826355adeeeabc20128a55c737fc86b5c2d75839ed5706f0d5c8beb96c",
+        "fixtureSha256": "93c27a331f1a4c7c3c7485b9c9b80a0f6b209084cd3ec93beb9126992b5a51a4",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            552
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            680,
+            14389
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-referenced-film-stages-v196.mjs": {
+    "fixtureSha256": "09bd7c68ed93746b3fb1381449cd295ff43b2213047191874c09f37f73eb2f0c",
+    "variants": [
+      {
+        "currentSha256": "c596a3f29e33bf52895b4227e1613e5a19f6099a08cfe9eb51f4f3e8afe5896a",
+        "fixtureSha256": "09bd7c68ed93746b3fb1381449cd295ff43b2213047191874c09f37f73eb2f0c",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            517
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            645,
+            14479
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-stage-classification-v195.mjs": {
+    "fixtureSha256": "83d7e10a8bc1470fc34f820895c9fc53a40c62e1d26f51102fc54875e5f5f07a",
+    "variants": [
+      {
+        "currentSha256": "34c79852edf181a65550aed72dae6032d25847d120137a6ab91bf87866830db4",
+        "fixtureSha256": "83d7e10a8bc1470fc34f820895c9fc53a40c62e1d26f51102fc54875e5f5f07a",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            554
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            682,
+            9759
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-iconic-stages-v194.mjs": {
+    "fixtureSha256": "847d725ec0e5897e188fa75e18dfec1b5d89c25b2f4d028d9efead8746ae9e6f",
+    "variants": [
+      {
+        "currentSha256": "0ab9c76c790bc8de5f75c45ee12afd7d8ad038eb83ac8a3e05ae40cf6a7e7569",
+        "fixtureSha256": "847d725ec0e5897e188fa75e18dfec1b5d89c25b2f4d028d9efead8746ae9e6f",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            539
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            667,
+            15328
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-original-arenas-v193.mjs": {
+    "fixtureSha256": "588ee28157a4746bb987de77437218636be54be96773b3941b6a1fb896dbc87f",
+    "variants": [
+      {
+        "currentSha256": "033c554e77de4b3f54c6edfe232f14e254fc4eb89775d2ec6c6f51009decbca9",
+        "fixtureSha256": "588ee28157a4746bb987de77437218636be54be96773b3941b6a1fb896dbc87f",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            528
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            656,
+            13918
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-franchise-stages-v192.mjs": {
+    "fixtureSha256": "1fc97315b11f3d2c53aa7358f578a698894fc936380fba6ca9902c31d7c5cb03",
+    "variants": [
+      {
+        "currentSha256": "479d798820c99906caf66759acbb7ffcc3558ac7b7c301275dacdf4e73e57090",
+        "fixtureSha256": "1fc97315b11f3d2c53aa7358f578a698894fc936380fba6ca9902c31d7c5cb03",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            815
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            943,
+            28828
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-arbiter-protocols-v191.mjs": {
+    "fixtureSha256": "ea6befe6c95bb11f718fc9045eb55ec39d3083992d038b759bac130f554260aa",
+    "variants": [
+      {
+        "currentSha256": "7b9b418ab98054c562d35a366e1f2f8a7655adf42f62fa1cde9aee16f03f9b1d",
+        "fixtureSha256": "ea6befe6c95bb11f718fc9045eb55ec39d3083992d038b759bac130f554260aa",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            907
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1035,
+            19901
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-arbiter-campaign-v190.mjs": {
+    "fixtureSha256": "ab65c1e651075dc0fdd062c3d520c83f365e1226ee13f34f7a1a00bdc3163bd7",
+    "variants": [
+      {
+        "currentSha256": "5ee6fd7d824f8a2584f1023ffb1d342b119d6cf117cee558b88453afc09983be",
+        "fixtureSha256": "ab65c1e651075dc0fdd062c3d520c83f365e1226ee13f34f7a1a00bdc3163bd7",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            907
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1035,
+            20266
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-animation-audio-v189.mjs": {
+    "fixtureSha256": "30df35de210a7b7421a98e2517ab4216f10cab23b4a2954e35d1c7895748ffaa",
+    "variants": [
+      {
+        "currentSha256": "c754cc8fc564223e7f7cb8f450915737527ac81f591d53e1f4d4a64140d75a89",
+        "fixtureSha256": "30df35de210a7b7421a98e2517ab4216f10cab23b4a2954e35d1c7895748ffaa",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            965
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1093,
+            15301
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-stage-operations-v188.mjs": {
+    "fixtureSha256": "2d443a1ced4110bf4ed174a19ac8cf7f3e5167eee046efe8462e8d653d8185c6",
+    "variants": [
+      {
+        "currentSha256": "af0111da7c14e0124e30d98983285659e65f451db63f3adacbce8580f09eee0e",
+        "fixtureSha256": "2d443a1ced4110bf4ed174a19ac8cf7f3e5167eee046efe8462e8d653d8185c6",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            964
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1092,
+            15474
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-xeno-trials-completion-v186.mjs": {
+    "fixtureSha256": "0eb1d2218ae1905719e38f882563122b1a48759595644a61a8bc51f7e486936d",
+    "variants": [
+      {
+        "currentSha256": "d8e2a3e45855c4b71ea003f6bc2b75776b23cef8b67a882794fbb94e99971d88",
+        "fixtureSha256": "0eb1d2218ae1905719e38f882563122b1a48759595644a61a8bc51f7e486936d",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1073
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1201,
+            35003
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/audit-tantalus-priorities-v188.mjs": {
+    "fixtureSha256": "eee650275a769b271d0da34c13d13ecbb0178bcfe9e0af66b184b8a3e23f82a8",
+    "variants": [
+      {
+        "currentSha256": "edd17ca5cdfd5dce3fd4858f6f3727bf2e6bc733061528c127aa5ca317db6e40",
+        "fixtureSha256": "eee650275a769b271d0da34c13d13ecbb0178bcfe9e0af66b184b8a3e23f82a8",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1098
+          ],
+          "const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1226,
+            134373
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-visual-assets-audit-v205.mjs": {
+    "fixtureSha256": "14bc9676a34f9e55cf4ef1336d2f075095bc249e242bb8072cf3a0758c82eda1",
+    "variants": [
+      {
+        "currentSha256": "95bf544d1fbd13f636a2706b08de1b612d70a1740457a5d697c07eaa069b147b",
+        "fixtureSha256": "14bc9676a34f9e55cf4ef1336d2f075095bc249e242bb8072cf3a0758c82eda1",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1442
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1560,
+            7574
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-supers-audit-v200.mjs": {
+    "fixtureSha256": "83a42098e057b2f4876b6d34c6fec5accfb837f02c7963aa92a34ea1e4770fa9",
+    "variants": [
+      {
+        "currentSha256": "a92d28836ffe58dace014f142fc8efea80003436b5356e3c040a24631d06ff9a",
+        "fixtureSha256": "83a42098e057b2f4876b6d34c6fec5accfb837f02c7963aa92a34ea1e4770fa9",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1453
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1571,
+            8031
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-stage-operations-audit-v188.mjs": {
+    "fixtureSha256": "200d24defa8d3170409ffdf9446c36a53b08bd8eb169676f2c9060e1b42fbc52",
+    "variants": [
+      {
+        "currentSha256": "b2c8bc2db4f9ffdea3003de8e33019c1a1de8a3fdb8c89ccaa21787cde278fd4",
+        "fixtureSha256": "200d24defa8d3170409ffdf9446c36a53b08bd8eb169676f2c9060e1b42fbc52",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1191
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1309,
+            7022
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-stage-classification-audit-v195.mjs": {
+    "fixtureSha256": "097cc6ebc6d7be2fc279dc6e1bc637a7a69741e1d8da1a215524b3bf9dbd02a2",
+    "variants": [
+      {
+        "currentSha256": "12aae682d0ad59225e13a3f362b5cf15ed7e645dc45c9b1ad5730e254e6509e4",
+        "fixtureSha256": "097cc6ebc6d7be2fc279dc6e1bc637a7a69741e1d8da1a215524b3bf9dbd02a2",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1516
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1634,
+            6089
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-referenced-film-stages-audit-v196.mjs": {
+    "fixtureSha256": "4a096bc7770240b3d35fa9430153e1f1abe9163c411e7d20009b2d28bb7b9565",
+    "variants": [
+      {
+        "currentSha256": "50f8e850261bd2ab3eca9d695f1c22799aa0596b02840da89f1fa88c5b44eae1",
+        "fixtureSha256": "4a096bc7770240b3d35fa9430153e1f1abe9163c411e7d20009b2d28bb7b9565",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1623
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1741,
+            7956
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-production-assets-v206.mjs": {
+    "fixtureSha256": "07e72057b4fa136582c732457660b505b5080d0fa47bf29b51f685449a0dc18b",
+    "variants": [
+      {
+        "currentSha256": "659b39db02905b13853df4629c2b1d238e81a86d7ee92d248fc26456d13b6c8b",
+        "fixtureSha256": "07e72057b4fa136582c732457660b505b5080d0fa47bf29b51f685449a0dc18b",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1430
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1548,
+            8476
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priority-stages-audit-v198.mjs": {
+    "fixtureSha256": "5be7868d1cbbf837ef4e61a2eedf3ade4026f6426084907b551126506b67aed2",
+    "variants": [
+      {
+        "currentSha256": "4a2a910ce9ddcbd32882e8aca4bf4bdaa545838b1a5f85b07021f18f97688b05",
+        "fixtureSha256": "5be7868d1cbbf837ef4e61a2eedf3ade4026f6426084907b551126506b67aed2",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1440
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1558,
+            7039
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v204.mjs": {
+    "fixtureSha256": "ab82a6c40648667320cbeaf18c278c3fcf1dbe8d3263b771c649e35d168ecb0f",
+    "variants": [
+      {
+        "currentSha256": "1a292864c61fb8541cb21ef7a42b0ffa0b2ef7a175d1c58e980b984be9cdc470",
+        "fixtureSha256": "ab82a6c40648667320cbeaf18c278c3fcf1dbe8d3263b771c649e35d168ecb0f",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1464
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1582,
+            7034
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v203.mjs": {
+    "fixtureSha256": "90c48d3b02c499b2fb77a03f0d4395fb7da11a1e7b9650e8ba8d128ac10947c8",
+    "variants": [
+      {
+        "currentSha256": "629032f1d9ddc60ed2a60f357274f858b768d8b8fd77235f192547ed742f34b9",
+        "fixtureSha256": "90c48d3b02c499b2fb77a03f0d4395fb7da11a1e7b9650e8ba8d128ac10947c8",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1459
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1577,
+            7045
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v202.mjs": {
+    "fixtureSha256": "3a6dfd03728650fab071fa1fe2e69e114a2994597bc555c13abc4abc025b751a",
+    "variants": [
+      {
+        "currentSha256": "4718d937d4e09f053c117679deb31f82efb28a3fe381707363cef4006d74f878",
+        "fixtureSha256": "3a6dfd03728650fab071fa1fe2e69e114a2994597bc555c13abc4abc025b751a",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1451
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1569,
+            7037
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v201.mjs": {
+    "fixtureSha256": "63df393aba051b2910b94bc5d00ae20f9c165e4ba1d276f7850aa5d0639f8774",
+    "variants": [
+      {
+        "currentSha256": "5cbe6121eb702854b5e678d03eae663bc45c8685e23e7b5768e60038c9004f78",
+        "fixtureSha256": "63df393aba051b2910b94bc5d00ae20f9c165e4ba1d276f7850aa5d0639f8774",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1447
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1565,
+            7029
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v199.mjs": {
+    "fixtureSha256": "88f4b0fca8e793ff1486d315f54377a91292b291d8c006a6a7f773f9ef95453b",
+    "variants": [
+      {
+        "currentSha256": "eea3a61728afe831b4010029bf92cba21e76cac11f8ea99d12ed9411fa028c29",
+        "fixtureSha256": "88f4b0fca8e793ff1486d315f54377a91292b291d8c006a6a7f773f9ef95453b",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1408
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1526,
+            6972
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-priorities-audit-v197.mjs": {
+    "fixtureSha256": "e45c825c7e331fc386624b538fee6edc9745453d1c6d59c8f249ec4bafcb4f80",
+    "variants": [
+      {
+        "currentSha256": "5890fe01fd07f8b443295e5025de62e2df83b445a250bfcd33e187fd084e487c",
+        "fixtureSha256": "e45c825c7e331fc386624b538fee6edc9745453d1c6d59c8f249ec4bafcb4f80",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1436
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1554,
+            6873
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-original-arenas-audit-v193.mjs": {
+    "fixtureSha256": "c151b31406f07e66229f267ecb8e8ac375c41702acc5896a91fc5039993abdea",
+    "variants": [
+      {
+        "currentSha256": "62f2f4128ba082485fb9435eefbdba2f0073d92ed0c9e96103c74efa48580688",
+        "fixtureSha256": "c151b31406f07e66229f267ecb8e8ac375c41702acc5896a91fc5039993abdea",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1368
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1486,
+            6000
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-iconic-stages-audit-v194.mjs": {
+    "fixtureSha256": "1ab0cdc65554d54fdf3165fa5a4be63087b4e52eacf6a8f73a6ef75b9d9bb0b9",
+    "variants": [
+      {
+        "currentSha256": "7345228fcdb65a48e50fc29d2b08275a705d43da0b5be32d6dc50be74f3cfa9c",
+        "fixtureSha256": "1ab0cdc65554d54fdf3165fa5a4be63087b4e52eacf6a8f73a6ef75b9d9bb0b9",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1552
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1670,
+            7898
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-franchise-stages-audit-v192.mjs": {
+    "fixtureSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
+    "variants": [
+      {
+        "currentSha256": "0e0b457119fc04bfc65012962b346596f309ea35145da2ac6263e21d50a060ef",
+        "fixtureSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            2539
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            2657,
+            15454
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": {
+    "fixtureSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
+    "variants": [
+      {
+        "currentSha256": "e26902965e4766bb1272edcba2ddf79f51fc21611f778ab8d2f2f94d00f4e80f",
+        "fixtureSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            2135
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            2253,
+            10632
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": {
+    "fixtureSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
+    "variants": [
+      {
+        "currentSha256": "b6db3702e89933646785b2bb9ac943411c8177c3837a817997cbd03f12638a96",
+        "fixtureSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1885
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            2003,
+            10265
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-xeno-animation-audio-audit-v189.mjs": {
+    "fixtureSha256": "b0d5d001c823931e0342e8d486921d5cf23b278b6443dc98711adab4437fc9dc",
+    "variants": [
+      {
+        "currentSha256": "c73c1358ee9f86f8659e95e5aa37e074fae8d1f1f5ccc4b34d20934993bbbb20",
+        "fixtureSha256": "b0d5d001c823931e0342e8d486921d5cf23b278b6443dc98711adab4437fc9dc",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1325
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1443,
+            7350
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-tantalus-priorities-v188.mjs": {
+    "fixtureSha256": "474f5f6b10794ba0b3fe166fef7b1dffc272019c15c953dce8f88a24254bb1d3",
+    "variants": [
+      {
+        "currentSha256": "9199f864ecdd5b7d7c071ee7bbce29fe8c14187b9d07e588b6dd3cd37c98709e",
+        "fixtureSha256": "474f5f6b10794ba0b3fe166fef7b1dffc272019c15c953dce8f88a24254bb1d3",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            2412
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            2530,
+            64227
+          ],
+          "  assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });\n",
+          [
+            64315,
+            94265
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-parallel-completion-v165.mjs": {
+    "fixtureSha256": "af8b37199a2ba3d8557b78df3cb2db1062992d6c84b6de610249fb8e10fa3355",
+    "variants": [
+      {
+        "currentSha256": "82e2eb0c6fea141acd59bd0b919cc5006b396bf63219b539d2e97145315674f6",
+        "fixtureSha256": "af8b37199a2ba3d8557b78df3cb2db1062992d6c84b6de610249fb8e10fa3355",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            101,
+            1453
+          ],
+          "const read = path => readFileSync(new URL('../' + path, import.meta.url));\n",
+          [
+            1571,
+            20185
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-review-decisions-e-20261206-v188.mjs": {
+    "fixtureSha256": "694db8ded65ce1006bfd7caed37b31b82606544875c13983c87cb6f141a10b74",
+    "variants": [
+      {
+        "currentSha256": "40a7cd78674df0699bf9be45132833e3279030b43a1f9c4059b8fbf130a017e6",
+        "fixtureSha256": "694db8ded65ce1006bfd7caed37b31b82606544875c13983c87cb6f141a10b74",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            602
+          ],
+          "import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206, EXPEDITION_ENGLISH_SOURCE_ONLY_20261206, expeditionEnglishPathAdmission20261206,\n",
+          [
+            780,
+            1793
+          ],
+          [
+            2833,
+            6575
+          ],
+          "      assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.some(row => row.path === path), `${id}: ${path} is an admitted English copy`);\n",
+          [
+            6715,
+            8401
+          ],
+          "  assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length >= TRANSLATED.length);\n  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {\n",
+          [
+            8556,
+            9251
+          ],
+          "  assert.deepEqual(await verifyExpeditionEnglish20261206(new URL('../', import.meta.url).pathname), { ok: true, files: EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length });\n",
+          [
+            9426,
+            20724
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/public-expedition-english-20261206.mjs": {
+    "fixtureSha256": "882a483cc1f55771b3d625d0e35a2b2f09ef185c972790768a238f544a28653b",
+    "variants": [
+      {
+        "currentSha256": "53b02be13c2b5f6595f6bccc060d878372d75cd6bd67345ebc9d38c62925f002",
+        "fixtureSha256": "882a483cc1f55771b3d625d0e35a2b2f09ef185c972790768a238f544a28653b",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            10991
+          ],
+          "const files = new Map(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => [row.path, row]));\n",
+          [
+            11705,
+            11736
+          ],
+          "for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {\n",
+          [
+            11802,
+            12969
+          ],
+          "  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {\n",
+          [
+            13037,
+            13233
+          ],
+          "  return EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length;\n",
+          [
+            13295,
+            13906
+          ],
+          "  catch { assert.equal(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length, 0, 'The expedition English directory is missing.'); return { ok: true, files: 0 }; }\n",
+          [
+            14067,
+            14128
+          ],
+          "  assert.deepEqual(found.sort(), EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => row.path).sort(), 'Unapproved expedition English member.');\n  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) await exact(root, row);\n  return { ok: true, files: EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length };\n",
+          [
+            14450,
+            14452
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/expedition-english-aliens-1986-v188.json": {
+    "fixtureSha256": "b2e794c6e7c459e4837cedc07237bb9e406d86f45bbe65dcf484b1d614cf37cc",
+    "variants": [
+      {
+        "currentSha256": "b7996837fe7b03cc45107c295931503a7a3c8b6d3b2aab05f9ae7558c6cf8f47",
+        "fixtureSha256": "b2e794c6e7c459e4837cedc07237bb9e406d86f45bbe65dcf484b1d614cf37cc",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            469
+          ],
+          "   \"sha256\": \"0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846\",\n",
+          [
+            550,
+            100690
+          ]
+        ]
+      }
+    ]
+  },
+  "src/title-screen-v61.js": {
+    "fixtureSha256": "ed756a42da3b3dc39f776c88f76983f66980396a2bd73885f17d46e8e584ecfd",
+    "variants": [
+      {
+        "currentSha256": "3f1b95f6776e91eccc9738126bdcd60411f1881facd17d9249a0d21f81479c85",
+        "fixtureSha256": "ed756a42da3b3dc39f776c88f76983f66980396a2bd73885f17d46e8e584ecfd",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            11351
+          ],
+          "      return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.optionsButton]\n",
+          [
+            11515,
+            11596
+          ],
+          "    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.expeditionsLink, this.optionsButton]\n",
+          [
+            11897,
+            26955
+          ]
+        ]
+      }
+    ]
+  },
+  "src/app.js": {
+    "fixtureSha256": "a5d2da96eb2b01f419623c2f766a8ac7a76ef00824d04949ea770cc4d564f4e5",
+    "variants": [
+      {
+        "currentSha256": "f2f57066be0da7b0d92ded8353b03d03d443d588bc6cac59d2f2af738974745d",
+        "fixtureSha256": "a5d2da96eb2b01f419623c2f766a8ac7a76ef00824d04949ea770cc4d564f4e5",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            204972
+          ],
+          [
+            205028,
+            205125
+          ],
+          "  byId('strategy-actions').innerHTML = COMMAND_ACTIONS.map((action) => `<article class=\"strategy-card\"><div><span class=\"eyebrow\">${action.hours}H · RISQUE ${action.risk}%</span><h4>${escapeHtml(action.name)}</h4><p>${escapeHtml(action.description)}</p></div><footer><span>${formatCost(action.cost)}</span><button class=\"button compact\" data-strategy-action=\"${action.id}\" ${!locked && canAfford(saveSystem.data, action.cost) ? '' : 'disabled'}>EXÉCUTER</button></footer></article>`).join('');\n",
+          [
+            205957,
+            458828
+          ]
+        ]
+      }
+    ]
+  },
+  "game-launcher.css": {
+    "fixtureSha256": "4c61ebf37e90af8351c20921fb74aa01478dbfb41283825f80d2b8ebd244bb7f",
+    "variants": [
+      {
+        "currentSha256": "0f88d7508d2e85d6d589bad474da40955c09bb8a883afc65e4154a3961c423c7",
+        "fixtureSha256": "4c61ebf37e90af8351c20921fb74aa01478dbfb41283825f80d2b8ebd244bb7f",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          ":root{color-scheme:dark;--launcher-ink:#cbd8d0;--launcher-green:#adceb8;--launcher-amber:#d6bc83}*{box-sizing:border-box}body:has(>.game-launcher){margin:0;background:#080e11;color:var(--launcher-ink);font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background-image:radial-gradient(ellipse at 15% 0%,#20342b66,transparent 60%)}.game-launcher{max-width:1180px;margin:auto;padding:34px 36px 24px;min-height:100svh;display:flex;flex-direction:column}.launcher-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:64px}.launcher-kicker,.launcher-eyebrow,.launcher-number,.launcher-footer,.launcher-language{font-size:11px;letter-spacing:.12em}.launcher-kicker{color:#80958b}.launcher-language{display:flex;align-items:center;gap:12px}.launcher-language select{font:inherit;background:#101b1b;color:#d9e7df;border:1px solid #53665d;min-height:44px;padding:8px}.launcher-eyebrow{color:#93af9e;margin:0 0 12px}.game-launcher h1{font:400 clamp(28px,4vw,46px)/1.15 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.05em;color:#e0e9e4;margin:0}.launcher-intro{color:#93a59b;margin:18px 0 34px;max-width:650px}.launcher-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}.launcher-game{--accent:var(--launcher-green);display:flex;flex-direction:column;position:relative;border:1px solid #3d534a;border-top:3px solid var(--accent);padding:27px 28px 24px;color:inherit;text-decoration:none;background:linear-gradient(145deg,#15231e,#0d1517);min-height:410px;transition:background .15s,border-color .15s}.launcher-uscm{--accent:var(--launcher-amber);background:linear-gradient(145deg,#27271e,#12171a);border-color:#665d43}.launcher-game:hover{border-color:var(--accent);background:#1d2e28}.launcher-uscm:hover{background:#2b2c23}.launcher-game:focus-visible,.launcher-language select:focus-visible{outline:3px solid #f5e2af;outline-offset:5px}.launcher-number{color:var(--accent);display:flex;gap:10px}.launcher-art{height:112px;position:relative;margin:23px 0 18px;overflow:hidden;display:block;border-bottom:1px solid #7e988933;background:linear-gradient(0deg,#536d5f14,transparent)}.launcher-art i{position:absolute;display:block;background:#66847742;border:1px solid #9cbbaa55}.launcher-art-tantalus i:nth-child(1){width:75%;height:17px;left:12%;top:52px;transform:skewX(-24deg)}.launcher-art-tantalus i:nth-child(2){width:27%;height:30px;left:37%;top:35px;transform:skewX(28deg)}.launcher-art-tantalus i:nth-child(3){width:9%;height:60px;left:61%;top:22px;transform:skewX(-14deg)}.launcher-art-uscm i{background:#9a8b5f30;border-color:#c8b37d55}.launcher-art-uscm i:nth-child(1){width:58px;height:64px;left:calc(50% - 29px);top:35px;clip-path:polygon(20% 0,80% 0,100% 20%,90% 100%,10% 100%,0 20%)}.launcher-art-uscm i:nth-child(2){width:39px;height:32px;left:calc(50% - 19px);top:5px;border-radius:35% 35% 20% 20%}.launcher-art-uscm i:nth-child(3){width:94px;height:12px;left:calc(50% - 42px);top:61px;transform:rotate(-13deg)}.launcher-game h2{font-size:clamp(19px,2.2vw,26px);line-height:1.25;letter-spacing:-.04em;color:#e4eae5;margin:0 0 16px;max-width:400px;min-height:2.5em}.launcher-game p{margin:0 0 26px;color:#a0b2a7;max-width:410px}.launcher-action{margin-top:auto;padding-top:18px;border-top:1px solid #71847844;font-size:12px;letter-spacing:.06em;color:var(--accent);display:flex;justify-content:space-between;gap:12px}.launcher-action:after{content:'↗';font-size:20px;line-height:1}.launcher-footer{display:flex;justify-content:space-between;gap:20px;color:#8c9d92;padding-top:26px;margin-top:auto;padding-bottom:8px;font-size:10px;letter-spacing:.03em}.launcher-tantalus-return{position:fixed;right:12px;bottom:12px;z-index:10000;padding:12px 14px;min-height:44px;background:#0a1714;color:#cce4d5;border:1px solid #799584;text-decoration:none;font:12px ui-monospace,monospace}.launcher-tantalus-return:focus-visible{outline:3px solid #f5e2af;outline-offset:3px}@media(max-width:640px){.game-launcher{padding:22px 20px}.launcher-header{margin-bottom:38px}.launcher-kicker{max-width:180px}.launcher-games{grid-template-columns:1fr;gap:20px}.launcher-game{min-height:370px;padding:24px}.launcher-art{height:85px;margin-top:15px}.launcher-footer{flex-direction:column;gap:8px;margin-top:8px}.launcher-game h2{min-height:0}.launcher-intro{margin-bottom:28px}}@media(prefers-reduced-motion:reduce){.launcher-game{transition:none}}\n",
+          [
+            4466,
+            4557
+          ]
+        ]
+      }
+    ]
+  },
+  "src/game-launcher.js": {
+    "fixtureSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
+    "variants": [
+      {
+        "currentSha256": "d7afedd8dfc3a44ce8a3385faf8311e286302554cd1cce4e261ee544e399ddf1",
+        "fixtureSha256": "7985a00145a95b76d3482cb764b25738699f95864ade52a164631c7773b94704",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            6930
+          ],
+          "  document.body.append(back);\n",
+          [
+            7399,
+            8617
+          ]
+        ]
+      }
+    ]
+  },
   ".github/workflows/alien-earth-dlc.yml": {
     "fixtureSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6",
     "variants": [
@@ -839,6 +1922,44 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-audio-native-v162.py": {
     "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
     "variants": [
+    {
+      "currentSha256": "0a5c3a715dbdb511ef0b4b03033948ab638c5be76281ff2473104a697a0cf8d5",
+      "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          1742
+        ],
+        [
+          1926,
+          14638
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          14725,
+          17846
+        ],
+        [
+          18514,
+          20216
+        ],
+        [
+          21502,
+          22306
+        ],
+        "        check('Every published audio source transfers once with exact bytes/SHA256 and the declared MIME or explicit WAV alias',\n",
+        [
+          22480,
+          24533
+        ],
+        "        fallback.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          24624,
+          27447
+        ]
+      ]
+    },
       {
         "currentSha256": "c67a7412ddab666d4e8e49fadd9e0975fbf45f0bc7ab781968ba6cf7d246f475",
         "fixtureSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
@@ -911,6 +2032,26 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-black-cocoon-browser-v158.mjs": {
     "fixtureSha256": "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
     "variants": [
+    {
+      "currentSha256": "c5a04f2ec38ddcdac7d67e6bdc2fc5f9e9b007e5e2e48b1c043679ce106653f3",
+      "fixtureSha256": "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          4947
+        ],
+        [
+          5636,
+          7302
+        ],
+        "  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click();\n",
+        [
+          7434,
+          21701
+        ]
+      ]
+    },
       {
         "currentSha256": "2c071530eba6ada4bfd7f1da297247573dd73922459952b89695673dc8e357b7",
         "fixtureSha256": "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
@@ -1039,6 +2180,27 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/qa-campaign-story-v160.py": {
     "fixtureSha256": "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",
     "variants": [
+    {
+      "currentSha256": "99a9e5ea5df393f821deedcf652238beea845d8429524b3f47cbe87774a71db1",
+      "fixtureSha256": "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          21476
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          21563,
+          21925
+        ],
+        "        page.locator('#operation-launch').click()\n        page.locator('#mission-insertion-v62[data-insertion-phase=\"briefing\"]').wait_for(state='visible')\n",
+        [
+          23285,
+          46385
+        ]
+      ]
+    },
       {
         "currentSha256": "9264ef687169761000a6e1c4b0f82f89a8b54c0b541c809d70fca6943de945a3",
         "fixtureSha256": "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",

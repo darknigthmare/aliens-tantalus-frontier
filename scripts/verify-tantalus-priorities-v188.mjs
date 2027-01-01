@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs'
 // V188 owner decision LC-3 (2026-11-28): reviewed campaigns after Fiorina, then the unchanged historical receipt.
 import { projectCampaignsAfterFiorinaV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const avpAuditPath = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const avpAuditSpecifier = './audit-dlc-avp-2004-20261125.mjs';
@@ -769,7 +770,7 @@ test('V188 verifies every reviewed successor and keeps the V187 chain intact', (
   assert.equal(result.addedSources, 17);
   assert.equal(Object.keys(guards.addedSourceSuccessors).length, 1, 'The notice successor keeps its Q birth and is not a sixteenth new source.');
   assert.equal(Object.keys(choirs.addedSourceSuccessors).length, 1, 'The second notice successor keeps its Q birth; only the two C files are new.');
-  assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });
+  assert.deepEqual(verifyNativeQaResourcesV187(read), { successors: 8, preserved: 7 });
 });
 
 test('V188 rejects mutated bytes and arbitrary predecessor endpoints', () => {

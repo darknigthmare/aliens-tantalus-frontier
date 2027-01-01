@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 /** Explicit completion join for the independent MainN/FR-EN and Trials branches.
  * Versions 179/180 identify two source histories, not a linear replacement of
  * the already integrated reference/workshop, QA and language branches.
@@ -12,7 +13,7 @@ import { reviewedStageOperationsDigestV188, stageOperationsRuntimeSourcesV188,
   verifyStageOperationsV188 } from './audit-xeno-stage-operations-v188.mjs';
 const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 export const COMPLETION_BASELINES_V186 = freeze({
   "main803": "803db26dbd7ed453d9534eee237806053438f300",

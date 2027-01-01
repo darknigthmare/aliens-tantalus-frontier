@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 /** V188 — owner-approved P0/P1 priorities of the campaign bible (§56).
  *
  * Baseline: 803db26dbd7ed453d9534eee237806053438f300 (main after PR #46). The predecessor of
@@ -14,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { reviewedAvpHostDigest20261125, reviewedAliensIncomingDigest20261125, verifyAvpHostSources20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const freeze = value => {

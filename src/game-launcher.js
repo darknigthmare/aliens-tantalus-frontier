@@ -93,7 +93,13 @@ export async function startTantalus(document) {
   back.textContent = COPY[document.documentElement.lang === 'en' ? 'en' : 'fr'].back;
   // Its small stylesheet has no game selectors and is also available offline.
   const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = '/game-launcher.css'; document.head.append(style);
-  document.body.append(back);
+  // Keep the single return link in the visible menu/header flow, outside game controls.
+  const placeBack = () => {
+    const parent = document.querySelector(document.documentElement.classList.contains('title-mode') ? '#title-menu' : '.topbar .top-metrics');
+    if (parent && back.parentElement !== parent) parent.append(back);
+  };
+  placeBack();
+  new MutationObserver(placeBack).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   for (const original of scripts) await new Promise((resolve, reject) => {
     const script = document.createElement('script');
     for (const attribute of original.attributes) script.setAttribute(attribute.name, attribute.value);

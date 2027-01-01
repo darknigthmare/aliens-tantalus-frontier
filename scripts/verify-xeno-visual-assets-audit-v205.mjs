@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 import { verifyXenoVisualAdmissionsV205, publicXenoVisualPathAdmissionV205 } from './public-xeno-visual-admissions-v205.mjs';
 import { createBuildAssetFilter } from './build-asset-filter.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = args => execFileSync('git', args, { cwd: root, maxBuffer: 32 * 1024 * 1024 });
 

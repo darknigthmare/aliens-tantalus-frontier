@@ -480,6 +480,43 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "scripts/qa-audio-native-v162.py": [
     {
+      "currentSha256": "0a5c3a715dbdb511ef0b4b03033948ab638c5be76281ff2473104a697a0cf8d5",
+      "previousSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
+      "edits": [
+        [
+          0,
+          1742
+        ],
+        [
+          1926,
+          14638
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          14725,
+          17846
+        ],
+        [
+          18514,
+          20216
+        ],
+        [
+          21502,
+          22306
+        ],
+        "        check('Every published audio source transfers once with exact bytes/SHA256 and the declared MIME or explicit WAV alias',\n",
+        [
+          22480,
+          24533
+        ],
+        "        fallback.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          24624,
+          27447
+        ]
+      ]
+    },
+    {
       "currentSha256": "c67a7412ddab666d4e8e49fadd9e0975fbf45f0bc7ab781968ba6cf7d246f475",
       "previousSha256": "25b9f61d43375cdb14b339cbde91521127312a07c08e292aa19b93121e519c43",
       "edits": [
@@ -517,6 +554,25 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/qa-black-cocoon-browser-v158.mjs": [
+    {
+      "currentSha256": "c5a04f2ec38ddcdac7d67e6bdc2fc5f9e9b007e5e2e48b1c043679ce106653f3",
+      "previousSha256": "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
+      "edits": [
+        [
+          0,
+          4947
+        ],
+        [
+          5636,
+          7302
+        ],
+        "  await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click();\n",
+        [
+          7434,
+          21701
+        ]
+      ]
+    },
     {
       currentSha256: "2c071530eba6ada4bfd7f1da297247573dd73922459952b89695673dc8e357b7",
       previousSha256: "fc5b73f2315d19766cf1a609066f3f4fa89b557caf64e6b4e4bf618e1702cef8",
@@ -587,6 +643,26 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/qa-campaign-story-v160.py": [
+    {
+      "currentSha256": "99a9e5ea5df393f821deedcf652238beea845d8429524b3f47cbe87774a71db1",
+      "previousSha256": "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",
+      "edits": [
+        [
+          0,
+          21476
+        ],
+        "        page.goto(args.base, wait_until='domcontentloaded')\n",
+        [
+          21563,
+          21925
+        ],
+        "        page.locator('#operation-launch').click()\n        page.locator('#mission-insertion-v62[data-insertion-phase=\"briefing\"]').wait_for(state='visible')\n",
+        [
+          23285,
+          46385
+        ]
+      ]
+    },
     {
       currentSha256: "9264ef687169761000a6e1c4b0f82f89a8b54c0b541c809d70fca6943de945a3",
       previousSha256: "7d3ded62763a4db3f5fa1a2554c91d46656f87d0f18459896e2b804301ee3e71",
@@ -913,6 +989,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "cb15f735d0fb3007a679c3734944621b95e0c29f6d2d081f3a8205a76825c34f",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          167879,
+          186765
+        ],
+        [
+          186928,
+          191045
+        ],
+        [
+          191098,
+          195441
+        ]
+      ]
+    },
     {
       "currentSha256": "7057706ca4b3b662790a90a2804b4a83be4b41b3a9a60d544292a08ba8d66c29",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",

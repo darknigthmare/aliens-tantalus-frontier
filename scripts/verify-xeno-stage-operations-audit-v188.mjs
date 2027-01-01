@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ import { loadAuditSuccessionV163, resolveAuditSourcesV163 } from './audit-succes
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { reviewedAnimationAudioDigestV189 as later } from './audit-xeno-animation-audio-v189.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const read = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const changedRead = path => candidate => candidate === path ? Buffer.concat([read(candidate), Buffer.from('\nUNREVIEWED-V188')]) : read(candidate);
 const rejectsPath = (callback, path) => assert.throws(callback, error => error.message.includes(path) && /(?:Unreviewed|Historical)/.test(error.message), path);

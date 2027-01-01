@@ -81,9 +81,19 @@ export const EXPEDITION_ENGLISH_SOURCE_ONLY_20261206 = Object.freeze([
   // Review E, Q-IF-4-d: the additive successor that runs the published depot suites on the reviewed mission bytes.
   'scripts/verify-depot-ditch-reviewed-20261206-v188.mjs'
 ]);
-const files = new Map(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => [row.path, row]));
+// The V132 source review keeps the published 2026-12-06 receipts intact. Only this
+// exact Aliens English delivery advances; all other paths and bytes retain their receipt.
+const ALIENS_1986_ENGLISH_DELIVERY_V132 = Object.freeze({
+  path: 'dlc/expedition-english/aliens-1986/game.html', bytes: 1465766,
+  sha256: 'd2d98f6d58d8fa8a082174c7c594ad2d8fc2e25c6a342a39707aa7f8985651a5'
+});
+export const EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132 = Object.freeze(
+  EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => row.path === ALIENS_1986_ENGLISH_DELIVERY_V132.path
+    ? ALIENS_1986_ENGLISH_DELIVERY_V132 : row)
+);
+const files = new Map(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.map(row => [row.path, row]));
 const directories = new Set();
-for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {
+for (const row of EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132) {
   for (let dir = posix.dirname(row.path); dir.startsWith(EXPEDITION_ENGLISH_ROOT_20261206); dir = posix.dirname(dir)) directories.add(dir);
 }
 directories.add(EXPEDITION_ENGLISH_ROOT_20261206);
@@ -105,12 +115,12 @@ async function exact(root, row) {
 }
 
 export async function copyExpeditionEnglishPublicFiles20261206(root, output) {
-  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {
+  for (const row of EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132) {
     await exact(root, row);
     await mkdir(dirname(join(resolve(output), row.path)), { recursive: true });
     await copyFile(join(resolve(root), row.path), join(resolve(output), row.path));
   }
-  return EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length;
+  return EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.length;
 }
 
 async function walk(root, relative, out) {
@@ -124,9 +134,9 @@ async function walk(root, relative, out) {
 export async function verifyExpeditionEnglish20261206(root) {
   const base = resolve(root), found = [];
   try { await lstat(join(base, EXPEDITION_ENGLISH_ROOT_20261206)); }
-  catch { assert.equal(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length, 0, 'The expedition English directory is missing.'); return { ok: true, files: 0 }; }
+  catch { assert.equal(EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.length, 0, 'The expedition English directory is missing.'); return { ok: true, files: 0 }; }
   await walk(base, EXPEDITION_ENGLISH_ROOT_20261206, found);
-  assert.deepEqual(found.sort(), EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => row.path).sort(), 'Unapproved expedition English member.');
-  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) await exact(root, row);
-  return { ok: true, files: EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length };
+  assert.deepEqual(found.sort(), EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.map(row => row.path).sort(), 'Unapproved expedition English member.');
+  for (const row of EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132) await exact(root, row);
+  return { ok: true, files: EXPEDITION_ENGLISH_CURRENT_PUBLIC_FILES_V132.length };
 }
