@@ -106,3 +106,9 @@ Le pilote v10 contient 554 946 triangles et 3 930 872 octets ; la travée v7 con
 La [suite ruche, armement, vaisseaux et stations](SPEE_USCM_ECHELLES_ET_PHYSIQUE.md) détaille les dimensions de jeu, contacts et reprises, ainsi que les limites de fidélité encore ouvertes.
 
 Le parement suivant reprend les branches et les courbures ; ses écarts de rythme et de cœur restent ouverts. [Paroi en jeu](reviews-lv426-visual/wall-v9.jpg).
+
+Le tracé suivant de table réduit empâtements et mouchetis ; les doubles contours et plusieurs raccords restent à reprendre. [Table en jeu](reviews-lv426-visual/table-v7.png).
+
+La sculpture suivante reprend mâchoire, thorax, bord du siège et carter. Le rythme des côtes et le champ dorsal restent différents de la source. [Pilote, vue de comparaison](reviews-lv426-visual/pilot-v11.png).
+
+La correction locale suivante prolonge des limites parallèles et retire quelques raccords douteux ; l’ensemble du plan reste imparfait. [Table, contrôle FIELD](reviews-lv426-visual/table-v9.png).

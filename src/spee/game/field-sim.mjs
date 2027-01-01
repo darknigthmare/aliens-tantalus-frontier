@@ -13,7 +13,7 @@ import {tracesFor,crisisOf,TRACE_SECONDS} from './traces.mjs';
 import {createDiegeticTerminalSession} from '../core/diegetic-terminal.mjs';
 import {placeDevices,deviceBoxes,aimedDevice,aimedPanel,workPanel,doorShut,doorWanted,CHOICE_SECONDS,GRAVITY_SECONDS,GRID_BUDGET,FORCE_SECONDS} from './devices.mjs';
 import {createRig,parkSpot} from './vehicles.mjs';
-import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';
+import {createMissionSite,createNav,clearLine,rayDistance,rng,propSize} from './site.mjs';
 import {aimedWell,twinOf,wellToward,climbStep,WELL_SECONDS,physicalPoint} from './wells.mjs';
 
 export const ENEMIES=Object.freeze({
@@ -204,6 +204,9 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(told){const rooms=[...site.spots].sort((a,b)=>(a.x*5+a.z*11+seed*3)%13-(b.x*5+b.z*11+seed*3)%13);
   for(const q of rooms){if(traces.length>=3)break;for(let k=0;k<14;k++){const a=k*2.4+seed,d=1.4+k%4*.7,x=q.x+Math.sin(a)*d,z=q.z+Math.cos(a)*d;if(spare(x,z,.6)&&!loot.some(l=>Math.hypot(l.x-x,l.z-z)<2)&&Math.hypot(site.spawn.x-x,site.spawn.z-z)>4){traces.push({id:'t'+traces.length,index:traces.length,shape:told[traces.length][0],x,z,y:floor(x,z),yaw:a,read:Boolean(resume?.traces?.[traces.length])});break;}}}
   solved=traces.length===3&&traces.every(q=>q.read);}
+ // Loose eggs use the existing placed-egg body envelope, after saved poses are restored.
+ const solidLooseEggs=eggs.filter(g=>g.loose&&g.state!=='dead');
+ if(solidLooseEggs.length){const [w,h,d]=propSize('egg');for(const g of solidLooseEggs){const owner='hive-egg:'+g.id;site.boxes.push({id:owner,owner,queryRole:'body',mat:'prop',min:[g.x-w/2,g.y,g.z-d/2],max:[g.x+w/2,g.y+h,g.z+d/2]});}nav.open.set(createNav(site).open);}
  // First population: rooms far from the way in, seen again only by whoever survived.
  const killedBefore=resume?.cleared??0;
  {const list=[];for(const [k,n] of Object.entries(mission.threat))for(let i=0;i<n;i++)list.push(k);
@@ -366,7 +369,11 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   if(hit)player.hits++;
   emit('shot',{weapon:id,kind:hit?.kind,end:[o[0]+dir[0]*end,o[1]+dir[1]*end,o[2]+dir[2]*end],hit:Boolean(hit),wall:!hit&&end<range});
  }
- function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}
+ function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;
+  // Preserve the formerly non-solid loose husk; do not leave its new live body behind.
+  if(g.loose){const i=site.boxes.findIndex(b=>b.owner==='hive-egg:'+g.id);if(i>=0){site.boxes.splice(i,1);nav.open.set(createNav(site).open);fields.clear();}}
+  emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}
+
  function reload(){if(player.loader||player.reloading>0)return;const s=gun.state,w=s.activeWeapon;if(s.loaded[w]>=weaponSpec(w).magCapacity||!(s.reserve[w]>0))return;player.reloading=handling(w)[0];emit('reload');}
  function blast(x,y,z,radius,damage){
   const reaches=(p,h)=>{const dx=p.x-x,dy=h-y,dz=p.z-z,d=Math.hypot(dx,dy,dz);return d<radius&&clearLine(site,{x,z},p,{y0:y,y1:h})&&(d<.001||rayDistance(site,[x,y,z],[dx/d,dy/d,dz/d],d)>=d-.001)?d:null;};

@@ -5,6 +5,11 @@ import {SOL} from './sol.mjs';
 import {RING_PORT_SHELLS,ringPortContact,ringPortSweepSurfaces} from './orbital-port-geometry.mjs';
 import {VESTA_BAY,VESTA_HOME_BAY,vestaHullContact,vestaSweepSurfaces} from './vesta-bay-geometry.mjs';
 import {sweepOrbitalBody} from './orbital-surface-sweep.mjs';
+import {HAVEN_RADIATOR_NAV,havenRadiatorContact,havenRadiatorSweepSurfaces} from './haven-radiator-geometry.mjs';
+import {HAVEN_MAST_NAV,havenMastContact,havenMastSweepSurfaces} from './haven-mast-geometry.mjs';
+import {HAVEN_TOWER_NAV,havenTowerContact,havenTowerSweepSurfaces} from './haven-tower-geometry.mjs';
+import {HAVEN_ARC_NAV,havenArcContact,havenArcNearContact,havenArcSweepSurfaces} from './haven-arc-geometry.mjs';
+import {HAVEN_CORE_NAV,havenCoreContact,havenCoreNearContact,havenCoreSweepSurfaces} from './haven-core-geometry.mjs';
 import {WORLDS} from './catalog.mjs';
 import {encounterById} from './service.mjs';
 const f=Object.freeze,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -20,7 +25,12 @@ const COLLAR=53,DOWN=f([-.619,-.404,.673]);
 function lane(c,port,t){const a=c.lane*TAU/3+t*.045,R=port.skin?265:205,w=.045*R;c.pos=[port.pos[0]+Math.sin(a)*R,port.pos[1]+Math.sin(a*2)*26,port.pos[2]+Math.cos(a)*R];c.vel=[Math.cos(a)*w,Math.cos(a*2)*52*.045,-Math.sin(a)*w];c.yaw=Math.atan2(c.vel[0],c.vel[2]);}
 // Over Earth: the great station, its lighters, the way down. The station is long: its shell follows the arc and the mast.
 const HAVEN=f([...line(5,20,17,0).map(s=>f([s[0],s[1],s[2],s[0]?10:17])),...line(7,42,13,1),...Array.from({length:15},(_,i)=>{const a=-1.95+i*3.9/14;return f([0,Math.sin(a)*150,-Math.cos(a)*150,16]);})]);
-export const shellsOf=c=>c.skin==='haven'?HAVEN:SHELLS[c.kind];
+const HAVEN_NAV=f([...HAVEN,...HAVEN_RADIATOR_NAV,...HAVEN_MAST_NAV,...HAVEN_TOWER_NAV,...HAVEN_ARC_NAV,...HAVEN_CORE_NAV]);
+// The original Haven spheres remain route bounds, not invisible hulls.
+const HAVEN_PHYSICAL=f([]);
+const HAVEN_CONTACT_PASSES=16;
+export const shellsOf=c=>c.skin==='haven'?HAVEN_NAV:SHELLS[c.kind];
+const physicalShells=c=>c.skin==='haven'?HAVEN_PHYSICAL:shellsOf(c);
 function solContacts(){const port={id:'port',kind:'port',skin:'haven',pos:[430,70,640],vel:[0,0,0],yaw:-.9,known:true,done:false},list=[{id:'home',kind:'home',pos:[0,0,0],vel:[0,0,0],yaw:0,known:true,done:false},{id:'corridor',kind:'corridor',pos:DOWN.map(v=>v*1050),vel:[0,0,0],yaw:Math.atan2(DOWN[0],DOWN[2]),known:true,done:false},port];for(let i=0;i<3;i++){const c={id:'barge'+i,kind:'barge',pos:[0,0,0],vel:[0,0,0],yaw:0,known:true,done:false,lane:i};lane(c,port,0);list.push(c);}return list;}
 export function orbitContacts(worldId,{done=[],meeting=null,fleet=[],day=0,yard=null}={}){
  if(worldId===SOL)return solContacts();if(!WORLDS[worldId])throw Error('Unknown world');
@@ -60,7 +70,7 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
   if(!c)return null;if(p.pod)return c.kind==='home'?'land':c.kind==='port'?'dock':null;if(c.kind==='home')return p.tow?'deliver':'land';if(c.done)return null;if(!c.known)return 'identify';
   return {port:'dock',wreck:'board',derelict:'board',relay:'mend',yard:'weld',pod:p.tow?null:'hook',moon:'survey',distress:'rescue',corridor:'descend'}[c.kind]??null;};
  const need=c=>{const a=actionOf(c);return a==='identify'?{near:SCAN_RANGE,slow:999,hold:1.2}:ACTIONS[c.kind];};
- const gap=c=>{const surface=vestaHullContact(c,p.pos)??ringPortContact(c,p.pos,time);if(surface)return surface.distance;let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};
+ const gap=c=>{const surface=vestaHullContact(c,p.pos)??ringPortContact(c,p.pos,time);if(surface)return surface.distance;let d=1e9;for(const s of physicalShells(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}for(const surface of[havenRadiatorContact(c,p.pos),havenMastContact(c,p.pos),havenTowerContact(c,p.pos),havenArcContact(c,p.pos),havenCoreContact(c,p.pos)])if(surface)d=Math.min(d,surface.distance);return d;};
  function place(c,s){const k=Math.cos(c.yaw),n=Math.sin(c.yaw);return [c.pos[0]+s[0]*k+s[2]*n,c.pos[1]+s[1],c.pos[2]-s[0]*n+s[2]*k];}
  // Why the hand cannot act yet: too far, or closing too fast.
  // The port takes a craft by one of its two collars, at the ends of the axle, nose on.
@@ -107,14 +117,17 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
    if(p.tow){const c=contacts.find(q=>q.id===p.tow),v=sub(c.pos,p.pos),d=len(v)||1;if(d>17)for(let n=0;n<3;n++)c.pos[n]=p.pos[n]+v[n]/d*(17+(d-17)*Math.exp(-dt*5));c.vel=[...p.vel];}
    // Home/port thin surfaces are swept over the whole admitted step. Thrust,
    // fuel and simulation time were integrated once above, unchanged.
-   const flightSurfaces=contacts.filter(c=>!c.stowed&&c.id!==p.tow).flatMap(c=>[...vestaSweepSurfaces(c),...ringPortSweepSurfaces(c)].map(q=>({...q,velocity:c.vel})));
+   const flightSurfaces=contacts.filter(c=>!c.stowed&&c.id!==p.tow).flatMap(c=>[...vestaSweepSurfaces(c),...ringPortSweepSurfaces(c),...havenRadiatorSweepSurfaces(c),...havenMastSweepSurfaces(c),...havenTowerSweepSurfaces(c),...havenArcSweepSurfaces(c),...havenCoreSweepSurfaces(c)].map(q=>({...q,velocity:c.vel})));
    const swept=sweepOrbitalBody(flightFrom,p.vel,dt,time-dt,flightSurfaces,hit=>{p.pos=[...hit.position];p.vel=[...hit.velocity];if(hit.relativeNormalSpeed<-6){emit('bump');hurt(Math.min(60,(-hit.relativeNormalSpeed-6)*.9),'bump');}return{velocity:p.vel,stop:status!=='flying'};});p.pos=swept.position;p.vel=swept.velocity;
    // Contact with a hull or a rock: pushed out, and paid for by the speed of the blow.
    const bump=(o,r,vel)=>{const v=sub(p.pos,o),d=len(v)||1,q=r+3.2-d;if(q<=0)return;const nrm=v.map(x=>x/d),rel=dot(sub(p.vel,vel),nrm);for(let n=0;n<3;n++){p.pos[n]+=nrm[n]*q;if(rel<0)p.vel[n]-=nrm[n]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}};
    for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done)){
     const surface=vestaHullContact(c,p.pos)??ringPortContact(c,p.pos,time);
     if(surface){const depth=3.2-surface.distance;if(depth>0){const normal=surface.normal,rel=dot(sub(p.vel,c.vel),normal);for(let n=0;n<3;n++){p.pos[n]+=normal[n]*depth;if(rel<0)p.vel[n]-=normal[n]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}}}
-    else for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);
+    else for(const s of physicalShells(c))bump(place(c,s),s[3],c.vel);
+    // Exact radiator/mast/tower/arc/core contacts remain separate from conservative route bounds.
+    // Compound panel/strip edges may need more than one bounded projection.
+    for(let n=0;n<HAVEN_CONTACT_PASSES;n++){const hit=[havenRadiatorContact(c,p.pos),havenMastContact(c,p.pos),havenTowerContact(c,p.pos),havenArcNearContact(c,p.pos),havenCoreNearContact(c,p.pos)].filter(Boolean).sort((a,b)=>a.distance-b.distance)[0];if(!hit||hit.distance>=3.2)break;const depth=3.2-hit.distance,normal=hit.normal,rel=dot(sub(p.vel,c.vel),normal);for(let k=0;k<3;k++){p.pos[k]+=normal[k]*depth;if(rel<0)p.vel[k]-=normal[k]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}}
    }for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);
    if(status!=='flying')return;
    // The nose gun: heat is the only magazine.

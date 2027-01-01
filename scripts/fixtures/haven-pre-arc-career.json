@@ -1,0 +1,1839 @@
+{
+  "scope": "Genuine frozen phase3 createCareer save, normalized by that same pre-arc runtime; SOL admitted through existing hub tasks and travel API, no edited gameplay counters, resources or results. Orbital body position is not persisted by career saves.",
+  "checkpoint": {
+    "version": 1,
+    "profile": {
+      "name": "PreArc",
+      "callsign": "Petrel-1",
+      "body": "m",
+      "tone": 1,
+      "hair": 1,
+      "difficulty": 1,
+      "seed": 24691,
+      "specialty": "rifleman"
+    },
+    "day": 13,
+    "location": "OR-11",
+    "fuel": 100,
+    "xp": 120,
+    "armor": 100,
+    "turretKit": false,
+    "op": null,
+    "active": null,
+    "spent": {
+      "req": 0,
+      "credits": 0
+    },
+    "stats": {
+      "kills": 0,
+      "shots": 0,
+      "hits": 0,
+      "missions": 0,
+      "failed": 0,
+      "civiliansSaved": 0,
+      "civiliansLost": 0,
+      "closeCall": 0,
+      "clean": 0,
+      "hives": 0,
+      "surveys": 0,
+      "contracts": 0,
+      "intel": 0
+    },
+    "injured": {},
+    "tasks": [
+      "briefing_koury",
+      "armory_prep",
+      "ftl_hypersleep_jump"
+    ],
+    "done": [],
+    "flags": {},
+    "log": [
+      {
+        "day": 13,
+        "fr": "Arrivée en orbite de la Terre",
+        "en": "Arrival in Earth orbit"
+      },
+      {
+        "day": 1,
+        "fr": "Brevet d'escouade validé",
+        "en": "Squad certificate granted"
+      }
+    ],
+    "squad": [
+      "lindholm",
+      "zielinski"
+    ],
+    "wardrobe": {
+      "outfit": "m3_standard",
+      "squad": "m3_standard",
+      "finish": "issue"
+    },
+    "rack": [],
+    "serial": 4,
+    "nextRecruit": null,
+    "ship": {
+      "hull": 100,
+      "reactor": 100,
+      "engines": 100,
+      "life": 100,
+      "sensors": 100
+    },
+    "standing": {
+      "uscm": 20,
+      "weyland_yutani": 0,
+      "seegson": 0,
+      "upp": -10,
+      "colonists": 5
+    },
+    "job": null,
+    "meeting": null,
+    "conduct": 80,
+    "roster": [
+      {
+        "id": "rec0",
+        "name": "Castellan",
+        "cls": "medic",
+        "skin": 4,
+        "hair": 4,
+        "missions": 0
+      },
+      {
+        "id": "rec1",
+        "name": "Petrov",
+        "cls": "technician",
+        "skin": 0,
+        "hair": 4,
+        "missions": 0
+      },
+      {
+        "id": "rec2",
+        "name": "Tanaka",
+        "cls": "scout",
+        "skin": 2,
+        "hair": 3,
+        "missions": 0
+      },
+      {
+        "id": "rec3",
+        "name": "Whitlock",
+        "cls": "scout",
+        "skin": 3,
+        "hair": 2,
+        "missions": 0
+      }
+    ],
+    "fallen": [],
+    "condition": {},
+    "medals": [],
+    "cargo": {
+      "ore": 0,
+      "alloy": 0,
+      "parts": 0,
+      "water": 0,
+      "food": 0,
+      "medical": 0
+    },
+    "seen": {},
+    "read": [],
+    "care": {
+      "scan": -1,
+      "done": {},
+      "tended": {},
+      "salute": -1,
+      "ended": null
+    },
+    "paid": [],
+    "city": null,
+    "apcCargo": {
+      "version": 1,
+      "phase": "parked",
+      "progress": 0,
+      "lift": 0,
+      "locked": false,
+      "paused": false,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 28,
+        "yaw": 1.5707963267948966,
+        "pitch": 0
+      },
+      "stageZ": 20,
+      "startZ": 20,
+      "location": "hangar",
+      "siteId": "vesta6-C",
+      "vehicle": {
+        "hp": 300
+      },
+      "deployedPose": null,
+      "lockProgress": 0,
+      "securing": false
+    },
+    "sol": {
+      "site": null
+    },
+    "front": {
+      "version": 1,
+      "worlds": {
+        "OR-11": {
+          "owner": "uscm",
+          "mandate": "uscm",
+          "garrison": 4,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 60,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-12": {
+          "owner": "weyland_yutani",
+          "mandate": "weyland_yutani",
+          "garrison": 2,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 60,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-14": {
+          "owner": "colonists",
+          "mandate": "colonists",
+          "garrison": 2,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 60
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-17": {
+          "owner": "seegson",
+          "mandate": "seegson",
+          "garrison": 2,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 60,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-22": {
+          "owner": "uscm",
+          "mandate": "uscm",
+          "garrison": 3,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 60,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-27": {
+          "owner": "weyland_yutani",
+          "mandate": "weyland_yutani",
+          "garrison": 2,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 60,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-29": {
+          "owner": "colonists",
+          "mandate": "colonists",
+          "garrison": 2,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 60
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-31": {
+          "owner": "upp",
+          "mandate": "upp",
+          "garrison": 4,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 60,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-36": {
+          "owner": "weyland_yutani",
+          "mandate": "weyland_yutani",
+          "garrison": 4,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 60,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-38": {
+          "owner": "seegson",
+          "mandate": "seegson",
+          "garrison": 4,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 60,
+            "upp": 12,
+            "colonists": 12
+          },
+          "closed": null,
+          "why": 0
+        },
+        "OR-41": {
+          "owner": "colonists",
+          "mandate": "colonists",
+          "garrison": 4,
+          "supply": 80,
+          "dry": 0,
+          "rest": 0,
+          "lost": 0,
+          "inf": {
+            "uscm": 12,
+            "weyland_yutani": 12,
+            "seegson": 12,
+            "upp": 12,
+            "colonists": 60
+          },
+          "closed": null,
+          "why": 0
+        }
+      },
+      "ships": {
+        "garde": {
+          "at": "OR-11",
+          "way": null,
+          "gone": 0,
+          "force": 90,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "ardoise": {
+          "at": "OR-36",
+          "way": null,
+          "gone": 0,
+          "force": 85.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "cobalt": {
+          "at": "OR-27",
+          "way": null,
+          "gone": 0,
+          "force": 67.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "cuivre": {
+          "at": "OR-38",
+          "way": null,
+          "gone": 0,
+          "force": 76.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "aurore": {
+          "at": "OR-31",
+          "way": null,
+          "gone": 0,
+          "force": 85.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "givre": {
+          "at": "OR-31",
+          "way": null,
+          "gone": 0,
+          "force": 67.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        },
+        "convois": {
+          "at": "OR-41",
+          "way": null,
+          "gone": 0,
+          "force": 58.5,
+          "task": null,
+          "order": false,
+          "stay": 0
+        }
+      },
+      "ties": {
+        "upp|weyland_yutani": {
+          "heat": 60,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "seegson|weyland_yutani": {
+          "heat": 50,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "colonists|weyland_yutani": {
+          "heat": 50,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "upp|uscm": {
+          "heat": 46,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "seegson|upp": {
+          "heat": 38,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "colonists|seegson": {
+          "heat": 36,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "colonists|upp": {
+          "heat": 30,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "uscm|weyland_yutani": {
+          "heat": 26,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "seegson|uscm": {
+          "heat": 18,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        },
+        "colonists|uscm": {
+          "heat": 8,
+          "state": "peace",
+          "until": 0,
+          "weary": 0,
+          "why": 0
+        }
+      },
+      "convoys": [],
+      "serial": 1,
+      "news": []
+    },
+    "park": {
+      "pick": "cairn",
+      "units": {
+        "skerry": {
+          "hull": 100,
+          "engine": 100,
+          "glass": 100,
+          "wheels": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "fuel": 38
+        },
+        "cairn": {
+          "hull": 100,
+          "engine": 100,
+          "glass": 100,
+          "wheels": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "fuel": 90
+        },
+        "burro": {
+          "hull": 100,
+          "engine": 100,
+          "glass": 100,
+          "wheels": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "fuel": 140
+        }
+      }
+    },
+    "nests": {},
+    "shelved": null,
+    "orbits": {},
+    "outposts": {
+      "depot-6": {
+        "owner": "enemy",
+        "garrison": 0,
+        "attack": null,
+        "since": 0
+      },
+      "fort-cinabre": {
+        "owner": "enemy",
+        "garrison": 0,
+        "attack": null,
+        "since": 0
+      },
+      "relais-nord": {
+        "owner": "enemy",
+        "garrison": 0,
+        "attack": null,
+        "since": 0
+      },
+      "basse-rade": {
+        "owner": "enemy",
+        "garrison": 0,
+        "attack": null,
+        "since": 0
+      },
+      "carriere-3": {
+        "owner": "enemy",
+        "garrison": 0,
+        "attack": null,
+        "since": 0
+      }
+    },
+    "fleet": {
+      "version": 1,
+      "ships": [
+        {
+          "id": "halde",
+          "at": "OR-11",
+          "path": null,
+          "gone": 0,
+          "hull": 100,
+          "dock": 0
+        },
+        {
+          "id": "marguerite",
+          "at": "OR-11",
+          "path": null,
+          "gone": 0,
+          "hull": 100,
+          "dock": 0
+        },
+        {
+          "id": "falaise",
+          "at": "OR-11",
+          "path": null,
+          "gone": 0,
+          "hull": 100,
+          "dock": 0
+        },
+        {
+          "id": "courlis",
+          "at": "OR-11",
+          "path": null,
+          "gone": 0,
+          "hull": 100,
+          "dock": 0
+        }
+      ],
+      "yard": null,
+      "charted": []
+    },
+    "campaign": {
+      "version": 3,
+      "ledger": {
+        "version": 1,
+        "uscmRequisitions": 250,
+        "civilCredits": 500,
+        "quests": {
+          "ch01-vesta6-briefing": {
+            "id": "ch01-vesta6-briefing",
+            "title": "Ch. 01 — Briefing Maj. Nadia Koury & Saut FTL (VESTA-6)",
+            "role": "main",
+            "mechanics": [
+              "fetch_delivery",
+              "investigate_track"
+            ],
+            "worldId": "OR-11",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "briefing_koury",
+                "done": true
+              },
+              {
+                "id": "armory_prep",
+                "done": true
+              },
+              {
+                "id": "ftl_hypersleep_jump",
+                "done": true
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 150,
+            "status": "completed"
+          },
+          "ch02-silent-colony": {
+            "id": "ch02-silent-colony",
+            "title": "Ch. 02 — Opération Silent Colony (OR-12)",
+            "role": "main",
+            "mechanics": [
+              "investigate_track",
+              "clear_secure",
+              "escort_protect"
+            ],
+            "worldId": "OR-12",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "read_s2_log",
+                "done": false
+              },
+              {
+                "id": "s5_recon_contact",
+                "done": false
+              },
+              {
+                "id": "tactical_choice",
+                "done": false
+              },
+              {
+                "id": "extract_or12",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 300,
+            "status": "active"
+          },
+          "ch03-uscss-alcor": {
+            "id": "ch03-uscss-alcor",
+            "title": "Ch. 03 — Épave USCSS Alcor 0-G (OR-14)",
+            "role": "main",
+            "mechanics": [
+              "stealth_infiltrate",
+              "diegetic_puzzle",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-14",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "board_alcor_zerog",
+                "done": false
+              },
+              {
+                "id": "airlock_power_puzzle",
+                "done": false
+              },
+              {
+                "id": "recover_alcor_blackbox",
+                "done": false
+              },
+              {
+                "id": "return_vesta6",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 450,
+            "status": "active"
+          },
+          "ch04-cendres-mining": {
+            "id": "ch04-cendres-mining",
+            "title": "Ch. 04 — Avant-poste minier Cendres (OR-17)",
+            "role": "main",
+            "mechanics": [
+              "investigate_track",
+              "stealth_infiltrate"
+            ],
+            "worldId": "OR-17",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "audit_seegson_sabotage",
+                "done": false
+              },
+              {
+                "id": "extract_miners",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 350,
+            "status": "active"
+          },
+          "ch05-borealis-relay": {
+            "id": "ch05-borealis-relay",
+            "title": "Ch. 05 — Relais FTL Borealis & Blocus UPP (OR-22)",
+            "role": "main",
+            "mechanics": [
+              "clear_secure",
+              "diegetic_puzzle"
+            ],
+            "worldId": "OR-22",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "counter_emp_jamming",
+                "done": false
+              },
+              {
+                "id": "restore_ftl_beacon",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 400,
+            "status": "active"
+          },
+          "ch06-styx-quarantine": {
+            "id": "ch06-styx-quarantine",
+            "title": "Ch. 06 — Station de quarantaine Styx (OR-27)",
+            "role": "main",
+            "mechanics": [
+              "escort_protect",
+              "stealth_infiltrate"
+            ],
+            "worldId": "OR-27",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "seal_bio_wing",
+                "done": false
+              },
+              {
+                "id": "purge_or_sample",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 450,
+            "status": "active"
+          },
+          "ch07-wy-upp-blockade": {
+            "id": "ch07-wy-upp-blockade",
+            "title": "Ch. 07 — Blocus corporatif WY / UPP (OR-31)",
+            "role": "main",
+            "mechanics": [
+              "clear_secure",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-31",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "board_blockade_frigate",
+                "done": false
+              },
+              {
+                "id": "seize_special_order",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 500,
+            "status": "active"
+          },
+          "ch08-solstice-hive": {
+            "id": "ch08-solstice-hive",
+            "title": "Ch. 08 — Ruche centrale Solstice (OR-36)",
+            "role": "main",
+            "mechanics": [
+              "clear_secure",
+              "escort_protect",
+              "diegetic_puzzle"
+            ],
+            "worldId": "OR-36",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "breach_processor_core",
+                "done": false
+              },
+              {
+                "id": "final_solstice_dilemma",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 750,
+            "status": "active"
+          },
+          "ch09-solstice-outpost": {
+            "id": "ch09-solstice-outpost",
+            "title": "Ch. 09 — Le premier avant-poste Solstice (OR-41)",
+            "role": "main",
+            "mechanics": [
+              "fetch_delivery",
+              "diegetic_puzzle",
+              "escort_protect"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "survey_solstice_pad",
+                "done": false
+              },
+              {
+                "id": "establish_p1_life_support",
+                "done": false
+              },
+              {
+                "id": "secure_settler_drop",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 600,
+            "status": "active"
+          },
+          "ch10-living-colony": {
+            "id": "ch10-living-colony",
+            "title": "Ch. 10 — Une colonie prend vie & Griefs ouvriers (OR-41)",
+            "role": "main",
+            "mechanics": [
+              "investigate_track",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "audit_worker_charter",
+                "done": false
+              },
+              {
+                "id": "arbitrate_wy_quotas",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 750,
+            "status": "active"
+          },
+          "ch11-fragile-network": {
+            "id": "ch11-fragile-network",
+            "title": "Ch. 11 — Réseau fragile (OR-41 <-> OR-22 <-> OR-11)",
+            "role": "main",
+            "mechanics": [
+              "fetch_delivery",
+              "escort_protect",
+              "clear_secure"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "escort_o2_convoy",
+                "done": false
+              },
+              {
+                "id": "reignite_ophir_relay",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 650,
+            "status": "active"
+          },
+          "ch12-long-frontier": {
+            "id": "ch12-long-frontier",
+            "title": "Ch. 12 — La longue frontière : Climax Vespera / Solstice (OR-41)",
+            "role": "main",
+            "mechanics": [
+              "clear_secure",
+              "escort_protect",
+              "investigate_track",
+              "diegetic_puzzle"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "coordinate_fleet_defense",
+                "done": false
+              },
+              {
+                "id": "resolve_ophir_charter",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 1000,
+            "status": "active"
+          },
+          "loyalty-lindholm": {
+            "id": "loyalty-lindholm",
+            "title": "Loyauté — Sgt. Henrik Lindholm (Convoi perdu OR-17)",
+            "role": "major_side",
+            "mechanics": [
+              "escort_protect"
+            ],
+            "worldId": "OR-17",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "recover_dogtags",
+                "done": false
+              },
+              {
+                "id": "debrief_lindholm",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 180,
+            "status": "active"
+          },
+          "loyalty-zielinski": {
+            "id": "loyalty-zielinski",
+            "title": "Loyauté — Cpl. Tomasz Zielinski (Piste du Traqueur)",
+            "role": "major_side",
+            "mechanics": [
+              "investigate_track"
+            ],
+            "worldId": "OR-22",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "track_vent_nest",
+                "done": false
+              },
+              {
+                "id": "calibrate_m314",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 180,
+            "status": "active"
+          },
+          "loyalty-alden3": {
+            "id": "loyalty-alden3",
+            "title": "Loyauté — ALDEN-3 (Conflit DirectiveStack 937)",
+            "role": "major_side",
+            "mechanics": [
+              "diegetic_puzzle"
+            ],
+            "worldId": "OR-27",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "audit_directive_stack",
+                "done": false
+              },
+              {
+                "id": "resolve_alden_protocol",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 220,
+            "status": "active"
+          },
+          "loyalty-marceau": {
+            "id": "loyalty-marceau",
+            "title": "Loyauté — Dr. Hélène Marceau (Protocole Quarantaine)",
+            "role": "major_side",
+            "mechanics": [
+              "fetch_delivery"
+            ],
+            "worldId": "OR-27",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "secure_medpod_serum",
+                "done": false
+              },
+              {
+                "id": "sign_ethics_report",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 300,
+            "status": "active"
+          },
+          "loyalty-deshmukh": {
+            "id": "loyalty-deshmukh",
+            "title": "Loyauté — Lt. Priya Deshmukh (« Chaîne rompue »)",
+            "role": "major_side",
+            "mechanics": [
+              "escort_protect",
+              "investigate_track"
+            ],
+            "worldId": "OR-22",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "review_ua_order",
+                "done": false
+              },
+              {
+                "id": "escort_civilian_shuttle",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 200,
+            "status": "active"
+          },
+          "loyalty-mensah": {
+            "id": "loyalty-mensah",
+            "title": "Loyauté — Tech. Kwame Mensah (« Sous la coque »)",
+            "role": "major_side",
+            "mechanics": [
+              "diegetic_puzzle",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-14",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "eva_relay_patch",
+                "done": false
+              },
+              {
+                "id": "stabilize_hull_bus",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 260,
+            "status": "active"
+          },
+          "loyalty-morales": {
+            "id": "loyalty-morales",
+            "title": "Loyauté — Admin. Esteban Morales (« Charte d'Ophir »)",
+            "role": "major_side",
+            "mechanics": [
+              "investigate_track",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "audit_colony_debt",
+                "done": false
+              },
+              {
+                "id": "file_icc_charter",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 320,
+            "status": "active"
+          },
+          "faction-uscm-ua": {
+            "id": "faction-uscm-ua",
+            "title": "Arc Faction — USCM / UA Allied Command (Logistique frontalière)",
+            "role": "major_side",
+            "mechanics": [
+              "fetch_delivery",
+              "clear_secure"
+            ],
+            "worldId": "OR-11",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "inspect_supply_manifest",
+                "done": false
+              },
+              {
+                "id": "clear_pirate_beacon",
+                "done": false
+              },
+              {
+                "id": "ratify_garrison_pact",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 260,
+            "status": "active"
+          },
+          "faction-weyland-yutani": {
+            "id": "faction-weyland-yutani",
+            "title": "Arc Faction — Weyland-Yutani (Clauses & concessions)",
+            "role": "major_side",
+            "mechanics": [
+              "investigate_track",
+              "stealth_infiltrate"
+            ],
+            "worldId": "OR-17",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "decrypt_wy_clause",
+                "done": false
+              },
+              {
+                "id": "inspect_specimen_vault",
+                "done": false
+              },
+              {
+                "id": "negotiate_concession",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 400,
+            "status": "active"
+          },
+          "faction-seegson": {
+            "id": "faction-seegson",
+            "title": "Arc Faction — Seegson (Colonies économiques & Working Joes)",
+            "role": "major_side",
+            "mechanics": [
+              "diegetic_puzzle",
+              "fetch_delivery"
+            ],
+            "worldId": "OR-22",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "audit_apollo_node",
+                "done": false
+              },
+              {
+                "id": "deliver_seegson_parts",
+                "done": false
+              },
+              {
+                "id": "certify_joe_safety",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 320,
+            "status": "active"
+          },
+          "faction-upp-3we": {
+            "id": "faction-upp-3we",
+            "title": "Arc Faction — UPP & Three World Empire (Détente frontalière)",
+            "role": "major_side",
+            "mechanics": [
+              "escort_protect",
+              "investigate_track"
+            ],
+            "worldId": "OR-31",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "establish_hotline",
+                "done": false
+              },
+              {
+                "id": "escort_border_envoys",
+                "done": false
+              },
+              {
+                "id": "sign_detente_accord",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "uscm_req",
+            "rewardAmount": 240,
+            "status": "active"
+          },
+          "faction-colonists-cmb": {
+            "id": "faction-colonists-cmb",
+            "title": "Arc Faction — Colons indépendants & Colonial Marshal Bureau",
+            "role": "major_side",
+            "mechanics": [
+              "escort_protect",
+              "clear_secure"
+            ],
+            "worldId": "OR-41",
+            "homageSite": false,
+            "stages": [
+              {
+                "id": "protect_water_convoy",
+                "done": false
+              },
+              {
+                "id": "resolve_marshal_warrant",
+                "done": false
+              },
+              {
+                "id": "ratify_family_rights",
+                "done": false
+              }
+            ],
+            "rewardCurrency": "civil_credits",
+            "rewardAmount": 360,
+            "status": "active"
+          }
+        },
+        "settledIds": [
+          "ch01-vesta6-briefing"
+        ],
+        "incidents": []
+      },
+      "activeChapter": 2,
+      "unlockedChapters": [
+        1,
+        2
+      ],
+      "choices": {
+        "or12": null,
+        "aldenDirective": null,
+        "solsticeEnd": null,
+        "workerCharter": null,
+        "ophirCharter": null
+      },
+      "factionDelta": {
+        "uscm": 0,
+        "colonists": 0,
+        "weyland_yutani": 0,
+        "upp": 0,
+        "seegson": 0
+      },
+      "loyalMembers": [],
+      "completedFactionArcs": []
+    },
+    "board": {
+      "version": 1,
+      "activeRun": null,
+      "completedIds": [],
+      "unlockedRewards": [],
+      "archivedRuns": [],
+      "uscmRequisitions": 0,
+      "civilCredits": 0
+    },
+    "war": {
+      "version": 1,
+      "tick": 0,
+      "uscmRequisitions": 500,
+      "civilCredits": 1200,
+      "colonies": [
+        {
+          "worldId": "OR-11",
+          "name": "Orbite VESTA-6 / Relais",
+          "grid": {
+            "version": 1,
+            "id": "col-or-11",
+            "tier": 3,
+            "gridUnitM": 5,
+            "civilCredits": 7126,
+            "structures": [
+              {
+                "instanceId": "OR-11-s0",
+                "profileId": "CB-SUP-01",
+                "kit": "wy",
+                "gx": 0,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-11-s1",
+                "profileId": "CB-ADM-01",
+                "kit": "wy",
+                "gx": 5,
+                "gz": 0,
+                "enabled": true
+              }
+            ]
+          },
+          "security": 75,
+          "morale": 80,
+          "oxygenReserve": 100,
+          "crisis": null,
+          "jurisdiction": "wy_concession",
+          "terraformingPct": 22,
+          "industry": {
+            "ore": 40,
+            "alloy": 20,
+            "parts": 12
+          },
+          "grievanceIndex": 10
+        },
+        {
+          "worldId": "OR-12",
+          "name": "Silent Colony (Solstice Nord)",
+          "grid": {
+            "version": 1,
+            "id": "col-or-12",
+            "tier": 3,
+            "gridUnitM": 5,
+            "civilCredits": 7540,
+            "structures": [
+              {
+                "instanceId": "OR-12-s0",
+                "profileId": "CB-SUP-01",
+                "kit": "frontier",
+                "gx": 0,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-12-s1",
+                "profileId": "CB-HAB-01",
+                "kit": "frontier",
+                "gx": 5,
+                "gz": 0,
+                "enabled": true
+              }
+            ]
+          },
+          "security": 75,
+          "morale": 80,
+          "oxygenReserve": 100,
+          "crisis": null,
+          "jurisdiction": "independent_free",
+          "terraformingPct": 34,
+          "industry": {
+            "ore": 40,
+            "alloy": 20,
+            "parts": 12
+          },
+          "grievanceIndex": 10
+        },
+        {
+          "worldId": "OR-17",
+          "name": "Avant-poste minier Cendres",
+          "grid": {
+            "version": 1,
+            "id": "col-or-17",
+            "tier": 3,
+            "gridUnitM": 5,
+            "civilCredits": 7456,
+            "structures": [
+              {
+                "instanceId": "OR-17-s0",
+                "profileId": "CB-SUP-01",
+                "kit": "seegson",
+                "gx": 0,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-17-s1",
+                "profileId": "CB-IND-01",
+                "kit": "seegson",
+                "gx": 5,
+                "gz": 0,
+                "enabled": true
+              }
+            ]
+          },
+          "security": 75,
+          "morale": 80,
+          "oxygenReserve": 100,
+          "crisis": null,
+          "jurisdiction": "seegson_budget",
+          "terraformingPct": 22,
+          "industry": {
+            "ore": 40,
+            "alloy": 20,
+            "parts": 12
+          },
+          "grievanceIndex": 10
+        },
+        {
+          "worldId": "OR-22",
+          "name": "Relais FTL Borealis",
+          "grid": {
+            "version": 1,
+            "id": "col-or-22",
+            "tier": 3,
+            "gridUnitM": 5,
+            "civilCredits": 7506,
+            "structures": [
+              {
+                "instanceId": "OR-22-s0",
+                "profileId": "CB-SUP-01",
+                "kit": "wy",
+                "gx": 0,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-22-s1",
+                "profileId": "CB-DEF-01",
+                "kit": "wy",
+                "gx": 5,
+                "gz": 0,
+                "enabled": true
+              }
+            ]
+          },
+          "security": 75,
+          "morale": 80,
+          "oxygenReserve": 100,
+          "crisis": null,
+          "jurisdiction": "wy_concession",
+          "terraformingPct": 22,
+          "industry": {
+            "ore": 40,
+            "alloy": 20,
+            "parts": 12
+          },
+          "grievanceIndex": 10
+        },
+        {
+          "worldId": "OR-36",
+          "name": "Colonie Solstice Sud",
+          "grid": {
+            "version": 1,
+            "id": "col-or-36",
+            "tier": 3,
+            "gridUnitM": 5,
+            "civilCredits": 7280,
+            "structures": [
+              {
+                "instanceId": "OR-36-s0",
+                "profileId": "CB-SUP-01",
+                "kit": "frontier",
+                "gx": 0,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-36-s1",
+                "profileId": "CB-HAB-01",
+                "kit": "frontier",
+                "gx": 5,
+                "gz": 0,
+                "enabled": true
+              },
+              {
+                "instanceId": "OR-36-s2",
+                "profileId": "CB-SCI-01",
+                "kit": "frontier",
+                "gx": 10,
+                "gz": 0,
+                "enabled": true
+              }
+            ]
+          },
+          "security": 75,
+          "morale": 80,
+          "oxygenReserve": 100,
+          "crisis": null,
+          "jurisdiction": "independent_free",
+          "terraformingPct": 58,
+          "industry": {
+            "ore": 40,
+            "alloy": 20,
+            "parts": 12
+          },
+          "grievanceIndex": 10
+        }
+      ],
+      "fleets": [
+        {
+          "id": "uss-vesta-6",
+          "class": "Conestoga",
+          "worldId": "OR-11",
+          "strength": 90,
+          "fuel": 100,
+          "status": "ready"
+        },
+        {
+          "id": "ud4l-wing-alpha",
+          "class": "UD-4L Wing",
+          "worldId": "OR-12",
+          "strength": 55,
+          "fuel": 100,
+          "status": "ready"
+        }
+      ],
+      "convoys": [],
+      "freightRoutes": [],
+      "resolvedCrises": 0
+    },
+    "incidents": {
+      "version": 1,
+      "tick": 12,
+      "active": {
+        "id": "inc-mining_convoy_ambush-t12",
+        "kind": "mining_convoy_ambush",
+        "triggerZone": "surface",
+        "title": "Convoi minier bloqué / pilleurs humains",
+        "startedTick": 12,
+        "expiresTick": 16,
+        "resolved": false,
+        "persistentDeltaRef": null
+      },
+      "seenKinds": [
+        "eev_distress_capsule",
+        "abandoned_camp_memorial",
+        "mining_convoy_ambush"
+      ],
+      "resolvedHistory": [],
+      "expiredCount": 2
+    },
+    "population": {
+      "version": 1,
+      "hour": 8,
+      "jurisdiction": "independent_free",
+      "grievanceLevel": 15,
+      "strikeActive": false,
+      "citizens": [
+        {
+          "id": "cit-morales",
+          "name": "Esteban Morales",
+          "role": "administrator",
+          "familyId": "fam-morales",
+          "isChild": false,
+          "nonCombatant": true,
+          "synthetic": false,
+          "morale": 78,
+          "routine": "work_shift",
+          "x": -6,
+          "z": 4
+        },
+        {
+          "id": "cit-elena",
+          "name": "Elena Morales",
+          "role": "hydroponics",
+          "familyId": "fam-morales",
+          "isChild": false,
+          "nonCombatant": true,
+          "synthetic": false,
+          "morale": 76,
+          "routine": "work_shift",
+          "x": -3.5999999999999996,
+          "z": 5.2
+        },
+        {
+          "id": "cit-leo",
+          "name": "Léo Morales",
+          "role": "child_family",
+          "familyId": "fam-morales",
+          "isChild": true,
+          "nonCombatant": true,
+          "synthetic": false,
+          "morale": 84,
+          "routine": "work_shift",
+          "x": -1.2,
+          "z": 6.4
+        },
+        {
+          "id": "cit-kovacs",
+          "name": "Marek Kovacs",
+          "role": "miner_tech",
+          "familyId": "fam-kovacs",
+          "isChild": false,
+          "nonCombatant": false,
+          "synthetic": false,
+          "morale": 68,
+          "routine": "work_shift",
+          "x": 1.2,
+          "z": 7.6
+        },
+        {
+          "id": "cit-amara",
+          "name": "Dr. Amara Diallo",
+          "role": "medic",
+          "familyId": "fam-diallo",
+          "isChild": false,
+          "nonCombatant": true,
+          "synthetic": false,
+          "morale": 82,
+          "routine": "work_shift",
+          "x": 3.5999999999999996,
+          "z": 8.8
+        },
+        {
+          "id": "syn-maint-04",
+          "name": "SEEGSON-M04",
+          "role": "maintenance_synth",
+          "familyId": null,
+          "isChild": false,
+          "nonCombatant": true,
+          "synthetic": true,
+          "nonHost": true,
+          "morale": 100,
+          "routine": "work_shift",
+          "x": 6,
+          "z": 10
+        }
+      ]
+    },
+    "medical": {
+      "version": 1,
+      "zones": {
+        "head": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        },
+        "torso": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        },
+        "left_arm": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        },
+        "right_arm": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        },
+        "left_leg": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        },
+        "right_leg": {
+          "integrity": 100,
+          "bleeding": false,
+          "trauma": null
+        }
+      },
+      "hypersleepSicknessSec": 46,
+      "evaOxygenPct": 100,
+      "co2ScrubberPct": 100,
+      "heartRateBpm": 90,
+      "quarantineStatus": "clean",
+      "medpodUses": 0,
+      "deconCycles": 0
+    },
+    "arsenal": {
+      "version": 1,
+      "activeWeapon": "m41a_pulse_rifle",
+      "carriedWeapons": [
+        "m41a_pulse_rifle",
+        "m240_incinerator",
+        "m4a3_service_pistol"
+      ],
+      "loaded": {
+        "m41a_pulse_rifle": 95,
+        "m56_smartgun": 0,
+        "m37a2_shotgun": 0,
+        "m240_incinerator": 100,
+        "m4a3_service_pistol": 12
+      },
+      "reserve": {
+        "m41a_pulse_rifle": 285,
+        "m56_smartgun": 0,
+        "m37a2_shotgun": 16,
+        "m240_incinerator": 100,
+        "m4a3_service_pistol": 24
+      },
+      "grenades30mm": 4,
+      "flares": 4,
+      "torchBatteryPct": 100,
+      "m314BatteryPct": 100,
+      "welderCartridges": 2,
+      "welderFuelPct": 100,
+      "armoryResupplyCount": 0
+    },
+    "hub": {
+      "version": 1,
+      "deck": "B",
+      "elevatorDeck": "B",
+      "marine": {
+        "x": 0,
+        "y": 0,
+        "z": -4,
+        "yaw": 0
+      },
+      "network": {
+        "rooms": [
+          {
+            "id": "deck-A",
+            "circuit": "deck-a"
+          },
+          {
+            "id": "deck-B",
+            "circuit": "deck-b"
+          },
+          {
+            "id": "deck-C",
+            "circuit": "deck-c"
+          },
+          {
+            "id": "deck-D",
+            "circuit": "deck-d"
+          },
+          {
+            "id": "eva-chamber",
+            "circuit": "deck-d"
+          },
+          {
+            "id": "space-exterior",
+            "circuit": "deck-d"
+          }
+        ],
+        "circuits": {
+          "deck-a": true,
+          "deck-b": true,
+          "deck-c": true,
+          "deck-d": true
+        },
+        "emergency": true,
+        "portals": [
+          {
+            "id": "hangar-bay-door",
+            "a": "deck-C",
+            "b": "space-exterior",
+            "circuit": "deck-c",
+            "kind": "sliding",
+            "open": false,
+            "locked": false,
+            "position": 0,
+            "target": 0
+          },
+          {
+            "id": "eva-inner",
+            "a": "deck-D",
+            "b": "eva-chamber",
+            "circuit": "deck-d",
+            "kind": "airlock",
+            "group": "vesta6-eva",
+            "open": false,
+            "locked": false,
+            "position": 0,
+            "target": 0
+          },
+          {
+            "id": "eva-outer",
+            "a": "eva-chamber",
+            "b": "space-exterior",
+            "circuit": "deck-d",
+            "kind": "airlock",
+            "group": "vesta6-eva",
+            "open": false,
+            "locked": false,
+            "position": 0,
+            "target": 0
+          }
+        ]
+      },
+      "stationsVisited": [],
+      "kitLoaded": false
+    },
+    "avp": {
+      "version": 1,
+      "enabled": false,
+      "mode": "disabled",
+      "yautjaCloaked": true,
+      "honorScore": 100,
+      "hunterMode": "stalk_armed",
+      "encountersResolved": 0
+    }
+  },
+  "sortieOptions": {
+    "worldId": "SOL",
+    "done": [],
+    "meeting": null,
+    "ground": false,
+    "yard": null,
+    "fleet": [],
+    "day": 13,
+    "perks": {
+      "spread": 0.8,
+      "grenades": 2
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-table",
+  "revision": 3,
+  "previousRevision": "002-continuous-printed-contours.json",
+  "previousRevisionSha256": "8e6579ff3784d31db227d24554efe300276e88c3e5edbd1c7ed42dc024e1752a",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "PARTIAL_LINEWORK_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "src/spee/rendering/hadley-table-screen.mjs",
+      "sha256": "8fafbfe8f49741b172c913faeaf61ad8c52efb53c810672fbed44e70d850b27d",
+      "bytes": 2076
+    },
+    {
+      "path": "src/spee/rendering/hadley-table-plan-data.mjs",
+      "sha256": "acd0fdbf6bd69f2ce7b4163b2d52851ceba5d22b3302ee6f78d4b0bab4c86739",
+      "bytes": 272927
+    }
+  ],
+  "preserved": [
+    "all visible-plan coverage including centre and foreground",
+    "source-only true cup/hand/arm masks",
+    "film metadata and Canvas dimensions",
+    "normalized UV ops_table GLB ae1e00cebc1b5bf7660c0fee59550c20c7c2914d9eba6b186a533cc589c68dcf",
+    "machine loader exception and film material selector",
+    "physical table placement and gameplay"
+  ],
+  "changes": [
+    "Fitted continuous line paths replace broad threshold-contour fills.",
+    "Finer anti-aliased strokes reduce blobs and speckle without embedding the photograph or substituting the RPG plan."
+  ],
+  "review": {
+    "binding": "e0d20e0a5c0c35e4b286d98a7697a5dbb15088e7431bfa4eacfc1ac5f1b9956a",
+    "scope": "Graphisme de TOUTE la table dégagée dans la photographie Films, centre et bord avant compris. Toute omission visible est un écart. Seules les vraies occultations cup/main/bras ne sont pas complétées. Registration projective estimée non calibrée ; caméra, cotes, couleurs et matières restent inconnues.",
+    "artifact": "after/table-close.png",
+    "references": [
+      "references/reference-a.webp"
+    ],
+    "reviewer": "root-independent-20270101",
+    "checks": {
+      "couleurs": {
+        "status": "unknown",
+        "note": "Source photographiée sous éclairage de plateau et rendu jeu non calibré ; pas de colorimétrie mesurée."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Le cadre lumineux et un réseau de compartiments et longues bandes restent présents sur toute la surface dégagée, y compris au centre et vers le bord avant. Pas de remplacement par le plan RPG."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Émissivité et surface de la table ne sont pas calibrées sur le film ; les vues comparent le dessin, sans établir le matériau réel."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Les bandes principales restent dans leur repère V6 ; leur orientation métrique exacte sur la vraie table n’est pas établie."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Registration projective estimée et photographie oblique ; aucune cote physique ni caméra calibrée."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Le trait V7 est plus fin et moins empâté que V6. De nombreux raccords restent cependant des zigzags/cols étroits et contours arrondis ; la photo montre de longues doubles lignes parallèles et retours architecturaux plus rectilignes. Plusieurs séparations proches se fondent en un seul réseau de traits."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Le mouchetis et les bords crénelés sont réduits. Des petites liaisons et contours restent fragmentés ou simplifiés sur le Canvas entier, notamment à droite et dans le réseau avant ; le détail visible de la photographie n’est pas encore restitué exactement."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Photographie originale, deux Canvas complets et quatre vues FIELD ouverts. Relecture source vers rendu puis inverse sur toutes les zones dégagées ; pas de complétion des véritables masques main, bras et tasse. La couverture globale est conservée malgré les écarts de tracé."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "e0d20e0a5c0c35e4b286d98a7697a5dbb15088e7431bfa4eacfc1ac5f1b9956a"
+  },
+  "qualification": {
+    "existingNativeCasesPassed": 3,
+    "comparativeFieldCaptures": 4,
+    "fullCanvasCaptures": 2,
+    "actualReceivedModelsCheckedPerSide": 180,
+    "samePosesCamerasAndFieldState": true,
+    "browserErrors": 0,
+    "baseline": "isolated exact V6 snapshot",
+    "finalIntegratedBuildQualified": false
+  },
+  "openVisibleDifferences": [
+    "some narrow pinched or rounded connections remain",
+    "parallel double boundaries merge into single line networks",
+    "small connections remain fragmented or simplified"
+  ],
+  "unknown": [
+    "projective registration and calibrated film camera",
+    "absolute table dimensions",
+    "hidden plan",
+    "colour and material calibration"
+  ]
+}
