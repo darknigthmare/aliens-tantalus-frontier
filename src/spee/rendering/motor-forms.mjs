@@ -2,6 +2,7 @@
 // forward, +X port frame. Measured mounts on the existing M577 and UD-4L stay intact.
 import {buildApc,buildDropship,buildLoader,animateApc,animateDropship,animateLoader,initFigures} from './figures.mjs';
 import {createLoaderMechanism} from './loader-mechanics.mjs';
+import {paintHull,FIT_COLOR,FIT_ACCENT} from './fleet-paint.mjs';
 import {machineReady,buildMachine} from './machine-models.mjs';
 
 export function makeYardSet(T){
@@ -39,9 +40,7 @@ export function makeYardSet(T){
  function drop(){for(const o of own)o.dispose?.();own.clear();cache.clear();}
  return {T,unit,tube,own,keep,metal,node,mesh,box,cyl,ball,rod,stencil,drop};
 }
-const FIT_COLOR={Recon:0x557c7b,Assault:0x524f3e,Rescue:0x9d5537,Frontier:0x918467,Colonial:0xbda667,Prototype:0x665a53,Apex:0x48475b,Study:0x497886};
 const BASE_COLOR={ground:0x66715a,space:0xd9d3b9,air:0x626e63,rail:0xb68037,submersible:0xc78728,maritime:0x465964,ship:0x8e9795};
-const FIT_ACCENT={Recon:0xb1cebf,Assault:0xd8b855,Rescue:0xedebdf,Frontier:0x393e3b,Colonial:0xaf5124,Prototype:0x74b7bd,Apex:0xffac33,Study:0xf8c161};
 const PI=Math.PI,half=PI*.5;
 function baseColors(K,q){
  const M=K.metal;
@@ -291,10 +290,10 @@ function edition(K,q,g,M,parts){
   if(q.fit==='Rescue')for(const [x,z] of [[.11,.02],[.025,.074]])B(g,0xad2d18,w*x,.038,l*z,a*w*.23,h*.999,-l*.29);
  }
 }
-export function buildMotor(K,q,arms=null){
+export function buildMotor(K,q,arms=null,finish=null){
  const {T,node,box:B}=K;initFigures(T);
  const M=baseColors(K,q),[w,h,l]=q.size,parts={wheels:[],wings:[],lights:[],gear:[],jets:[],rings:[]};
- const asset=({sulaco:'uss_sulaco',nostromo:'uscss_nostromo',lv426:'derelict_hull'})[q.key];
+ const asset=q.shape!=='probe'&&({sulaco:'uss_sulaco',nostromo:'uscss_nostromo',lv426:'derelict_hull'})[q.key];
  const body=q.shape==='apc'?buildApc():q.shape==='drop'?buildDropship():q.shape==='loader'?buildLoader():null;
  const g=body??node(null,q.id);g.name=q.id;
  if(asset&&machineReady(asset)){
@@ -330,6 +329,7 @@ export function buildMotor(K,q,arms=null){
    if(body)K.stencil(g,q.serialLabel,1.08,.29,x*a,y,z,a*half);
   }
  }
+ paintHull(T,g,q,finish,{K,M,loader:arms?.fit?.paint});
  const update=(v,dt,time=0,{cargo=false,turntable=false}={})=>{
   if(!turntable){
    g.position.set(v.x,v.y,v.z);g.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');

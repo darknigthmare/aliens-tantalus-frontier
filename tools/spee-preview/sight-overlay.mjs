@@ -71,6 +71,7 @@ export function createSightOverlay({hud,opt,L,keyName,touchDevice}){
    edge(w,h,a,8,1,s.contacts.length,s.integrity/100);
    edge(w,h,a,8,-1,s.contacts.length,s.rounds/s.capacity);
    compass(w,h,8,p.yaw);
+   if(!p.aiming||!op.optic){
    const dot=aimed?hot:paper;
    for(const i of [-1,1])for(const j of [-1,1]){
     const theta=Math.atan2(i,j);
@@ -81,6 +82,7 @@ export function createSightOverlay({hud,opt,L,keyName,touchDevice}){
     path([[b,y+i*cross*.7],[b,y+i*cross*1.35]],aqua,1.4);
    }
    rect(b-1.5,y-1.5,3,3,dot);
+   }
    if(!small&&!touchDevice){
     for(const i of [-1,1])for(const j of [-2,-1,0,1,2]){
      const shift=Math.round((p.pitch*100)%10)*1.45;
@@ -110,11 +112,19 @@ export function createSightOverlay({hud,opt,L,keyName,touchDevice}){
   label(digits(s.rounds,3),x+bw-11,ty+bh*.13,f*2.35,scarce?hot:paper,'right',bw*.32);
   label(status,x+12,t+bh*.576,f,tint,'left',bw*.613);
   label('/ '+s.reserve,x+bw-11,t+bh*.593,f,ink,'right',bw*.28);
-  const st=s.phase==='acquiring'?s.progress:s.phase==='reloading'?1-p.reloading/Math.max(.001,op.handling?.duration??4.2):s.rounds/s.capacity;
+  const brace=s.mount&&!s.mount.ready;
+  const st=brace?s.mount.extension:s.phase==='acquiring'?s.progress:s.phase==='reloading'?1-p.reloading/Math.max(.001,op.handling?.duration??4.2):s.rounds/s.capacity;
   const m=24,u=(bw-26)/m;
   for(let i=0;i<m;i++)rect(x+11+u*i,t+bh*.656,u-1.35,4,i/m<st?scarce?hot:aqua:'#234251');
   label('HMS '+s.integrity+'%   '+digits(s.contacts.length)+' '+L('sg_contacts'),x+11,t+bh-6,Math.max(10,f-1),critical?hot:ink,'left',bw*.66);
   label(touchDevice?'× '+s.capacity:keyName('KeyJ')+'  /  L3+Y',x+bw-16,t+bh-6,Math.max(10,f-1),amber,'right',bw*.27);
+  if(s.mount&&!touchDevice){
+   const cap=L(s.mount.tight?'sg_push':'sg_pull');
+   const note=keyName('AltLeft')+'   '+cap.toUpperCase()+'    L3+R3';
+   const tone=s.mount.obstructed?hot:brace?amber:aqua;
+   rect(x+18,t-20,bw-18,18,'#04121ab8');
+   label(note,x+bw-8,t-7,Math.max(10,f-1),tone,'right',bw-31);
+  }
   g.shadowBlur=0;
  }
  function update(op,s,visible,project){
@@ -129,8 +139,8 @@ export function createSightOverlay({hud,opt,L,keyName,touchDevice}){
    wide=w;high=h;unit=Math.max(.78,Math.min(1.34,h/730));
    screen.width=Math.round(w*dpr);screen.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);last='';
   }
-  const stamp=[s.phase,s.weapon,s.mode,s.rounds,s.reserve,s.integrity,Math.round(s.progress*50),bridgeHeading(op.player.yaw),
-   Math.round(op.player.pitch*100),opt.third,opt.lang,Math.round(op.player.recoil*100),Math.round(op.player.reloading*20)].join('/');
+  const stamp=[s.phase,s.mount?.tight,Math.round((s.mount?.extension??1)*24),s.weapon,s.mode,s.rounds,s.reserve,s.integrity,Math.round(s.progress*50),bridgeHeading(op.player.yaw),
+   Math.round(op.player.pitch*100),op.player.aiming,opt.third,opt.lang,Math.round(op.player.recoil*100),Math.round(op.player.reloading*20)].join('/');
   if(!s.contacts.length&&stamp===last)return;
   last=s.contacts.length?'':stamp;g.clearRect(0,0,w,h);paint(op,s,project);
  }

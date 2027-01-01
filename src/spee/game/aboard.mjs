@@ -8,6 +8,7 @@ import {FLEET} from './fleet.mjs';
 import {WORLDS} from './catalog.mjs';
 import {CITYBUILDER_STRUCTURES_V167,COLONY_KITS,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {FITTED} from './aboard-plan.mjs';
+import {boardFacts} from './board-ports.mjs';
 import {warFixtures,warFacts,workWar} from './war-table.mjs';
 import {RIDE_IDS} from './vehicles.mjs';
 import {CARE_FIXTURES,careFacts,careWork,bedsOf} from './infirmary.mjs';
@@ -75,10 +76,15 @@ export function fixtures(deck,career,desk=null,craft=null){
  for(const [id,kind,n,dx,y,out,r,hold,act] of CARE_FIXTURES[deck]??[])put(id,kind==='carecart'?'drawer':kind,front(on(kind,deck,n),dx,y,out),r,hold,act);
  if(deck==='B')for(const b of bedsOf(career))put('tend:'+b.id,'drip',{x:b.drip[0],y:1.35,z:b.drip[1],yaw:b.z>0?Math.PI:0},.3,1.6,['tend',b.id]);
  if(deck==='A'&&!career.sol&&!career.nextTask())put('star:'+SOL,'star',{...starAt(SOL),yaw:0},.08,1.4,['course',SOL],{reach:3.4});
+ const n='ABCD'.indexOf(deck);
+ // V223 reserves the bridge controls for the globe and return lever in Sol.
+ if(n>=0&&!(deck==='A'&&career.sol))for(const panel of FITTED[deck].filter(p=>p.kind==='switchboard')){
+  put('circuit:'+deck+(panel.port+1),'switchboard',front(panel,0,1.42,.16),.5,.25,['circuit',n,panel.port]);
+ }
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['flightDeck','stores','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
+const KEPT=new Set(['circuit','flightDeck','stores','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -87,6 +93,7 @@ function solFixtures(deck,list,put){
 export function factsOf(career,fx){
  const s=career.state,[what,id]=fx.act,a=career.arsenal.state;{const q=careFacts(career,fx);if(q)return q;}
  switch(what){
+  case'circuit':return boardFacts(career.duty,id,fx.act[2]);
   case'flightDeck':case'stores':return {state:'counter',can:true};
   case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
   case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
@@ -130,6 +137,7 @@ export function factsOf(career,fx){
 export function workFixture(career,fx){
  const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};{const w=careWork(career,fx);if(w)return w;}
  switch(what){
+  case'circuit':return {ok:true,journey:'circuit',deck:id,port:fx.act[2]};
   case'flightDeck':return {ok:true,journey:'flightDeck'};
   case'stores':return {ok:true,journey:'stores'};
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};

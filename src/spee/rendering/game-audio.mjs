@@ -1,17 +1,19 @@
 import {armProfile} from '../core/armory.mjs';
+import {createWeaponAudio} from './weapon-audio.mjs';
 // V192 — Sound of the 3D game, synthesised at run time. No sample, no recording.
 export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globalThis.webkitAudioContext;return C?new C():null;}){
  let c=null,out=null,busF=null,busA=null,busM=null,mix={fx:1,amb:1,music:.6},score=null,muffle=null,noise=null,volume=.7,bed=null,pos={x:0,z:0,yaw:0},last={};
  const ready=()=>c&&c.state!=='closed',score0={id:null,g:null,o:[]};
- function unlock(){if(!c){c=make();if(!c)return false;out=c.createGain();[busF,busA,busM]=[mix.fx,mix.amb,mix.music].map(v=>{const g=c.createGain();g.gain.value=v;g.connect(out);return g;});muffle=c.createBiquadFilter();muffle.type='lowpass';muffle.frequency.value=16000;const k=c.createDynamicsCompressor();out.connect(muffle);muffle.connect(k);k.connect(c.destination);out.gain.value=volume;const n=c.sampleRate*2;noise=c.createBuffer(1,n,c.sampleRate);const d=noise.getChannelData(0);let s=9177;for(let i=0;i<n;i++){s=(Math.imul(s,1103515245)+12345)>>>0;d[i]=s/2147483648-1;}}if(c.state==='suspended')c.resume();return true;}
+ function unlock(){if(!c){c=make();if(!c)return false;out=c.createGain();[busF,busA,busM]=[mix.fx,mix.amb,mix.music].map(v=>{const g=c.createGain();g.gain.value=v;g.connect(out);return g;});muffle=c.createBiquadFilter();muffle.type='lowpass';muffle.frequency.value=16000;const k=c.createDynamicsCompressor();out.connect(muffle);muffle.connect(k);k.connect(c.destination);out.gain.value=volume;const n=c.sampleRate*2;noise=c.createBuffer(1,n,c.sampleRate);const d=noise.getChannelData(0);let s=9177;for(let i=0;i<n;i++){s=(Math.imul(s,1103515245)+12345)>>>0;d[i]=s/2147483648-1;}}if(c.state==='suspended'&&!c.startRendering)c.resume();return true;}
  function route(at){if(!at)return busF;const dx=at.x-pos.x,dz=at.z-pos.z,d=Math.hypot(dx,dz),g=c.createGain();g.gain.value=1/(1+d*.16);let e=g;if(c.createStereoPanner){const p=c.createStereoPanner(),a=Math.atan2(dx,dz)-pos.yaw;p.pan.value=Math.max(-1,Math.min(1,-Math.sin(a)*.85));g.connect(p);e=p;}e.connect(busF);return g;}
  const tone=(f0,f1,dur,g,{type='sine',at=null,delay=0}={})=>{if(!ready())return;const n=c.currentTime+delay,o=c.createOscillator(),k=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),n+dur);k.gain.setValueAtTime(.0001,n);k.gain.linearRampToValueAtTime(g,n+.006);k.gain.exponentialRampToValueAtTime(.0001,n+dur);o.connect(k);k.connect(route(at));o.start(n);o.stop(n+dur+.02);};
  const hiss=(freq,dur,g,{type='bandpass',q=1,to=freq,at=null,delay=0}={})=>{if(!ready())return;const n=c.currentTime+delay,s=c.createBufferSource(),f=c.createBiquadFilter(),k=c.createGain();s.buffer=noise;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(freq,n);f.frequency.exponentialRampToValueAtTime(Math.max(30,to),n+dur);k.gain.setValueAtTime(g,n);k.gain.exponentialRampToValueAtTime(.0001,n+dur);s.connect(f);f.connect(k);k.connect(route(at));s.start(n,(n*7.3)%1.5);s.stop(n+dur+.02);};
  const once=(id,gap,fn)=>{if(!ready())return;const n=c.currentTime;if(n-(last[id]??-9)<gap)return;last[id]=n;fn();};
+ const bench=()=>ready()?{c,out,fx:busF,amb:busA,noise,get pos(){return pos;}}:null;
  return {
-  unlock,get running(){return ready();},
+  unlock,weapons:createWeaponAudio(bench),get running(){return ready();},
   // For a place that makes its own sounds: the context, the two volumes of the player and the head.
-  bench:()=>ready()?{c,out,fx:busF,amb:busA,noise,get pos(){return pos;}}:null,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
+  bench,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
   // Score: a low bed that tightens with danger, and rare notes a semitone apart. Nothing is recorded; it is played as you play.
   tension(level){if(!ready()||mix.music<=0)return;const n=c.currentTime;if(!score){const g=c.createGain(),l=c.createBiquadFilter();g.gain.value=0;l.type='lowpass';l.frequency.value=160;l.connect(g);g.connect(busM);for(const [f,d] of [[36.7,0],[55,3],[55.4,-4],[73.4,2]]){const o=c.createOscillator(),k=c.createGain();o.type=f<40?'sine':'sawtooth';o.frequency.value=f;o.detune.value=d;k.gain.value=f<40?.5:.16;o.connect(k);k.connect(l);o.start();}score={g,l,next:n+2,level:0};}
    score.level+=(level-score.level)*.04;const v=score.level;score.g.gain.setTargetAtTime(level<0?0:.05+v*.13,n,.8);score.l.frequency.setTargetAtTime(120+v*v*760,n,.6);
@@ -57,6 +59,12 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'ally':once('ally',.05,()=>{hiss(1300,.08,.2,{to:420,at:arg});tone(290,90,.06,.12,{type:'square',at:arg});});break;
    case'enemyShot':hiss(1000,.1,.3,{to:300,at:arg});break;
    case'empty':tone(1900,1500,.025,.1,{type:'square'});break;
+   case'armDrop':
+    hiss(1980,.118,.089,{to:350});hiss(330,.12,.19,{type:'lowpass',to:188,delay:.39});
+    hiss(1600,.054,.084,{to:970,delay:.425});break;
+   case'brace':
+    hiss(arg?.tight?940:580,.126,.094,{to:arg?.tight?405:1180});
+    hiss(198,.052,.109,{type:'lowpass',to:87,delay:.135});break;
    case'reload':if(arg?.weapon){
     // Longer actions receive their sounds from the simulation markers. An
     // interrupted reload must not play an insertion from a delayed timer.
@@ -75,6 +83,21 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'm83_sadar':case'rocket':hiss(600,.9,.7,{type:'lowpass',to:140});tone(110,40,.3,.45);hiss(2600,.5,.2,{delay:.05,to:700});break;
    case'grenadeLaunch':hiss(650,.13,.2,{type:'lowpass',to:160,at:arg});tone(140,46,.12,.32,{at:arg});break;
    case'blast':hiss(420,1.1,.9,{type:'lowpass',to:50,at:arg});tone(90,26,.8,.7,{at:arg});break;
+   case'trackerPing':{
+    const k=arg.interference??0;
+    if(k)once('static',.28,()=>hiss(3700,.21,.115*k,{to:830}));
+    if(arg.interval){
+     const u=Math.min(1,Math.max(0,1-arg.interval/1300));
+     const g=.148*(1-.5*k);
+     tone(940+1150*u,895+1010*u,.076,g,{type:'triangle'});
+     tone(560,185,.026,g*.44);
+    }
+    break;
+   }
+   case'fixtureSound':
+    if(arg.mist)hiss(2100,.75,.115,{to:460,at:arg});
+    else{tone(1480,750,.047,.069,{at:arg});hiss(1650,.081,.075,{at:arg});}
+    break;
    case'ping':tone(1080+arg*900,1040+arg*860,.07,.16,{type:'triangle'});break;
    case'radio':hiss(1900,.064,.045,{to:1100});break;
    case'tick':tone(410,400,.03,.045,{type:'triangle'});break;

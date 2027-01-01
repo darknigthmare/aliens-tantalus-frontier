@@ -1,7 +1,11 @@
 import {makeYardSet,buildMotor} from './motor-forms.mjs';
+import {createPatrolWake} from './patrol-wake.mjs';
 import {patrolLandscape} from './patrol-landscape.mjs';
 import {createBridge} from './patrol-instruments.mjs';
 import {buildInterior} from './vehicle-interior.mjs';
+import {postLens} from './apc-command-display.mjs';
+import {suspension,driverLens} from './apc-dashboard.mjs';
+import {rigApcTurrets} from './apc-turret-rig.mjs';
 import {createDropshipCargoView} from './dropship-cargo-view.mjs';
 import {loaderYardView,createLoaderReadout} from './loader-yard-view.mjs';
 import {rayDistance} from '../game/site.mjs';
@@ -18,7 +22,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const K=makeYardSet(T),{keep,node,box:B,metal:M}=K,{chart,s,cargo,field}=sim;
  const root=node(scene,'patrol'),initial={far:camera.far,near:camera.near,fov:camera.fov};
  camera.near=.04;camera.far=4600;camera.updateProjectionMatrix();
- const stage=patrolLandscape(K,scene,root,sim,quality,renderer),main=buildMotor(K,sim.spec('main'),sim.loader?.arms),apc=cargo?buildMotor(K,sim.spec('apc')):null;
+ const stage=patrolLandscape(K,scene,root,sim,quality,renderer),main=buildMotor(K,sim.spec('main'),sim.loader?.arms,sim.paint?.('main')),apc=cargo?buildMotor(K,sim.spec('apc'),null,sim.paint?.('apc')):null;
  root.add(main.root);if(apc)root.add(apc.root);
  const work=sim.loader?loaderYardView(K,root,sim.loader):null;
  const readout=work?createLoaderReadout(K,main.root,sim.loader,lang):null;
@@ -26,6 +30,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const stores=cargo?createDropshipCargoView(T,{dropship:main.root,apc:apc.root}):null;
  if(stores)sim.attachSupports((data,ground)=>stores.supportCheck(data,ground));
  const moving=new Map([['main',main]]);if(apc)moving.set('apc',apc);
+ const turretRig=sim.turret?rigApcTurrets(K,moving.get(sim.turret.unit).root,sim.turret):null;
  for(const f of moving.values())f.root.userData.outside=true;
  // Reuse the mission renderer for the player's body, tracker, recoil, lights, casings,
  // loose magazines and targets. Only the terrain provider changes.
@@ -48,11 +53,12 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  for(const [unit] of moving){
   const q=sim.spec(unit);
   if(q.shape==='apc'){
-   const v=buildInterior(T,{renderer,scene,quality,transmitter:id=>mates.get(id)?.root});
+   const v=buildInterior(T,{renderer,scene,quality,station:!!sim.post,kitCount:q.kits,transmitter:id=>mates.get(id)?.root});
    for(const seat of sim.deck.cabs[unit].seats.slice(3)){
     const pad=M(0x232521);
     B(v.group,pad,.46,.12,.58,seat.x,.94,seat.z);
-    B(v.group,pad,.105,.69,.57,seat.x+Math.sign(seat.x)*.225,1.31,seat.z);
+    if(seat.yaw)B(v.group,pad,.105,.69,.57,seat.x+Math.sign(seat.x)*.225,1.31,seat.z);
+    else B(v.group,pad,.57,.69,.105,seat.x,1.31,seat.z-.225);
     B(v.group,stage.colors.steel,.24,.31,.16,seat.x,.72,seat.z);
    }
    root.add(v.group);bridges.set(unit,{...v,root:v.group,apc:true});
@@ -63,6 +69,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const lamps=[0,1].map(k=>{
   const light=keep(new T.SpotLight(0xffeed9,0,66,.42,.6,1.52));root.add(light,light.target);return light;
  });
+ const wake=createPatrolWake(K,root,sim,moving,stage,lamps,quality);
  const spray=createSpray(T,{capacity:quality>.6?520:224,scale:quality>.63?1:.53});root.add(spray.mesh);
  const crates=s.shipments.map(p=>{
   const g=node(root,p.id);B(g,stage.colors.ochre,1.41,.84,.88,0,.42,0);
@@ -86,9 +93,9 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const muzzle=keep(new T.PointLight(0xffbf4f,0,12,1.6));root.add(muzzle);
  const streak=B(root,M(0xffd18a,.2,.1,0xff9832,3),.02,.02,1,0,0,0);streak.visible=false;
  const q0=new T.Quaternion(),e=new T.Euler(),eye=new T.Vector3(),to=new T.Vector3(),prevEye=new T.Vector3();
- let dust=0,shot=0,previousMode='',fromEye=null,transition=1;
+ let shot=0,previousMode='',fromEye=null,transition=1;
  function rider(h,m,dt){
-  const u=m.mount?.unit,bridge=bridges.get(u),cab=sim.deck.cabs[u],seat=cab?.seats[m.mount?.index];
+  const u=m.mount?.unit,bridge=bridges.get(u),cab=sim.deck.cabs[u],seat=sim.drive?.riderSeat(m)??cab?.seats[m.mount?.index];
   if(!seat){
    if(h.root.parent!==root)root.add(h.root);
    if(h.weapon)h.weapon.visible=true;
@@ -125,6 +132,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  }
  function updateModels(dt){
   main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked)});
+  if(sim.drive?.unit==='main')suspension(main.root,s.main,chart);
   if(work){
    work.update(s.time);readout?.(s.time,s.seat&&s.camera==='cockpit');
    if(main.parts.linkage.flame.spark)main.parts.linkage.flame.spark.visible=!!sim.loader.jet;
@@ -137,10 +145,12 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
     apc.root.position.set(s.apc.x,s.apc.y,s.apc.z);apc.root.rotation.y=s.apc.yaw;
    }
    if(loose)apc.update(s.apc,dt,s.time);
+   suspension(apc.root,s.apc,chart,loose);
    if(!c.locked&&!loose)apc.root.position.set(s.apc.x,s.apc.y,s.apc.z);
    apc.root.visible=cargo.visible;
    main.root.userData.ramp.visible=true;
   }
+  turretRig?.update(!cargo||cargo.state.phase==='deployed');
   for(const [i,p] of plates.entries()){
    const plate=field.enemies.find(q=>q.range?.index===i);
    p.visible=!sim.deck.exposed()&&!!plate?.hp;
@@ -195,15 +205,23 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    camera.position.add(eyeOffset);
    camera.rotation.set(v.pitch+clamp(viewPitch,-.92,.88)-.462,Math.PI+v.yaw+clamp(viewYaw,-1.23,1.23),
     shakeOn&&!calmOn?(v.hit+sim.loader.arms.s.blink)*.023:0,'YXZ');
+  }else if(turret&&interior&&sim.turret?.active){
+   const o=sim.turret.optics();
+   eye.copy(o.eye);to.copy(o.direction).add(eye);
+   camera.position.copy(eye);camera.up.copy(o.up);camera.lookAt(to);
+   if(camera.fov!==o.fov){camera.fov=o.fov;camera.updateProjectionMatrix();}
   }else if(interior){
    q0.setFromEuler(e.set(v.pitch,v.yaw,v.roll,'YXZ'));
    const local=p.local??a?.path[0]??sim.deck.cabs[u].seats[0],x=local.x,y=local.y,z=local.z;
-   eye.set(x,y,z).applyQuaternion(q0);eye.x+=v.x;eye.y+=v.y;eye.z+=v.z;
-   const offset=role==='cabin'||a?0:clamp(viewYaw,-1.25,1.25);
+   const lens=sim.post?.active?postLens(sim.post.state,local,camera.aspect):sim.drive?.active?driverLens(camera.aspect,fov):null;
+   eye.set(x,y,z+(lens?.lean??0)).applyQuaternion(q0);eye.x+=v.x;eye.y+=v.y;eye.z+=v.z;
+   if(lens&&lens.fov!==camera.fov){camera.fov=lens.fov;camera.updateProjectionMatrix();}
+   const offset=role==='cabin'||a||lens?.zoom?0:clamp(viewYaw,-1.25,1.25);
    const roll=shakeOn&&!calmOn?v.hit*.018+Math.sin(s.time*47)*v.stress*.009:0;
-   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.292:role==='driver'?.092:0);
+   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.292:role==='driver'&&!lens?.wheel ? .092:0);
    camera.position.copy(eye);
-   camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(pitch,Math.PI+(role==='gunner'?v.gun:local.yaw+offset),roll,'YXZ')));
+   const yaw=role==='gunner'?v.gun:(lens?.yaw??local.yaw)+offset;
+   camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(lens?lens.pitch+(lens.zoom?0:pitch):pitch,Math.PI+yaw,roll,'YXZ')));
   }else{
    const [w,h,l]=q.size,back=Math.max(4.4,Math.max(w,l)*1.23,h*1.6);
    const home=chart.isHome(v),moving=s.main.airborne&&home,apcWork=cargo?.state.controlled||cargo?.state.phase==='parked'&&home&&!s.launch;
@@ -248,45 +266,37 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   for(const [unit,b] of bridges){
    if(!b.root.visible)continue;
    if(!b.apc){b.update(s[unit],s.time);continue;}
-   const feeds={vehicle:s[unit],site:chart.site,mates:s.crew,target:sim.destination(),contacts:sim.contacts,time:s.time,
-    mission:{hazard:s[unit].systems.sensors<34?'emp':''}};
+   const post=sim.post?.read()??null;
+   const feeds={vehicle:s[unit],site:chart.site,mates:s.crew,target:sim.destination(),contacts:post?.contacts??sim.contacts,time:s.time,
+    post,tracks:post?.crew,drive:sim.drive?.read(),atWheel:sim.drive?.active,lang:lang(),mission:{hazard:s[unit].systems.sensors<34?'emp':''}};
    b.update(dt,feeds,sim.role()==='commander'?'command':'drive',[camera,moving.get(unit).root]);
   }
  }
  function visuals(dt){
-  const v=sim.body(),q=sim.model(),speed=Math.abs(v.speed),power=v.lights&&!v.lost,wet=v.wet;
-  const service=!s.seat||sim.role()==='cabin'||sim.role()==='commander';
-  for(let i=0;i<lamps.length;i++){
-   const L=lamps[i],k=(i-.5)*Math.min(q.size[0]*.63,3.8),z=q.size[2]*.49,h=Math.min(2.3,q.size[1]*.51);
-   const t=at(v,k,h,z),b=at(v,k,h-.93,z+25);
-   L.position.set(t.x,t.y,t.z);L.target.position.set(b.x,b.y,b.z);
-   L.intensity=service||!power?0:210;
-   if(work){
+  if(work)for(let i=0;i<lamps.length;i++){
+    const L=lamps[i],v=sim.body();
     const type=sim.loader.light,p=sim.loader.arms.pose(i?'r':'l'),spot=type==='spot';
     const a=spot?at(v,p.x+(i?-.186:.186),p.y+.289,p.wrist+.375):at(v,i?-.29:.29,2.78,.2);
     const target=at(v,spot?p.x*2:i?-1.6:1.6,spot?p.y-.7:0,spot?10:4);
     L.position.set(a.x,a.y,a.z);L.target.position.set(target.x,target.y,target.z);
     L.angle=spot?.28:.65;L.distance=spot?38:14;L.intensity=type?(spot?130:79):0;
-   }
   }
-  if(!v.lost&&(speed>2||v.airborne&&v.altitude<8)&&!chart.space&&!chart.isHome(v)&&!chart.rail){
-   dust+=dt*Math.min(46,speed*3+(v.airborne?5:0));
-   while(dust>1){
-    const p=at(v,(Math.random()-.5)*q.size[0],.14,-q.size[2]*.31);
-    if(v.airborne&&v.altitude>10){
-     if(sim.activity==='entry'||sim.activity==='clouds')spray.emit('soot',[p.x,p.y+1,p.z],[-v.vx*.12,1,-v.vz*.12],1);
-    }else spray.emit(wet?'splash':'dust',[p.x,chart.ocean?.23:chart.ground(p.x,p.z)+.26,p.z],[-Math.sin(v.yaw),.4,-Math.cos(v.yaw)],wet?2:.73);
-    dust--;
-   }
-  }
-  if(v.hit>.86||v.lost)spray.emit(v.lost?'soot':'spark',[v.x,v.y+q.size[1]*.68,v.z],[0,1,0],.5);
   spray.update(dt,stage.ambient.color);
   shot=Math.max(0,shot-dt);streak.visible=shot>0;muzzle.intensity=shot*1280;
  }
- return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,
+ return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,wake,turretRig,
+  pickDrive(x,y){
+   if(!sim.drive?.active||s.camera!=='cockpit')return null;
+   return bridges.get(sim.drive.unit)?.dash?.pick(camera,x,y)??null;
+  },
+  pickPost(x,y){
+   if(!sim.post?.active||s.camera!=='cockpit')return null;
+   return bridges.get(sim.post.unit)?.pick?.(camera,x,y)??null;
+  },
   event(event){
    if(event.type){foot?.event(event);return;}
-   if(event.key!=='mountShot')return;
+   wake.event(event);
+   if(event.key!=='mountShot'||event.from&&event.end)return;
    const v=s[event.unit],m=sim.spec(event.unit),o=at({...v,yaw:v.yaw+v.gun},0,m.size[1]*.92,m.size[2]*.42);
    const end=event.end??at({...v,yaw:v.yaw+v.gun},0,m.size[1]+v.aim*110,110);
    eye.set(o.x,o.y,o.z);to.set(end.x,end.y,end.z);
@@ -295,10 +305,10 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   },
   update(dt,options={}){
    const focus=s.seat?sim.body():s.player;
-   stage.update(dt,focus);updateModels(dt);visuals(dt);chooseCamera(dt,options);occupants(dt);instruments(dt);
+   stage.update(dt,focus);updateModels(dt);visuals(dt);chooseCamera(dt,options);wake.update(dt,camera,options);occupants(dt);instruments(dt);
   },
   dispose(){
-   sim.attachSupports(null);stores?.dispose();foot?.dispose();stage.dispose();spray.dispose();
+   sim.attachSupports(null);stores?.dispose();foot?.dispose();wake.dispose();stage.dispose();spray.dispose();
    for(const bridge of bridges.values())bridge.dispose?.();
    for(const h of [human,...mates.values(),...passengers]){
     h.hms?.dispose();h.weapon?.userData.dispose?.();h.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();});

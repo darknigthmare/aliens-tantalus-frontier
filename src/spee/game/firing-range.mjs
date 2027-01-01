@@ -1,5 +1,7 @@
 import {createUscmArsenalLoadout} from '../core/arsenal-1to1.mjs';
-import {armProfile} from '../core/armory.mjs';
+import {armProfile,ARMORY} from '../core/armory.mjs';
+import {equipmentIssue} from './ballistic-plates.mjs';
+import {courseMission,ISSUE} from './range-course.mjs';
 import {TRAINING} from './catalog.mjs';
 import {kitPerks} from './wardrobe.mjs';
 export const RANGE=Object.freeze({...TRAINING[0],id:'training-arsenal',fr:'Pas de tir C-02',en:'Firing lane C-02',
@@ -12,14 +14,22 @@ export function loanGun(id,config=null,{crossover=false}={}){
  const p=armProfile(id);
  if(!p||p.avp&&!crossover)throw Error('Unavailable loan weapon');
  const gun=createUscmArsenalLoadout();
- gun.equipWeapon(id);gun.fill(id,6);
+ gun.equipWeapon(id);
  for(const m of Object.values(config?.parts??{}))gun.install(id,m,{trial:true});
+ gun.fill(id,6);
  if(config?.finish)gun.paint(id,config.finish);
  return gun;
 }
-export function rangeOptions(weapon,wardrobe){
- const kit=weapon.checkpoint(),id=kit.activeWeapon;
- kit.carriedWeapons=[...new Set([id,'m4a3_service_pistol',...(weapon.mods.paired||armProfile(id).base===266?['m240_incinerator']:[])])];
+export function rangeOptions(weapon,wardrobe,exercise='line'){
+ const mission=courseMission(RANGE,exercise);
+ const copy=createUscmArsenalLoadout(weapon.checkpoint());
+ const tools=[];
+ if(exercise==='recovery')for(const n of ISSUE){
+  const id=ARMORY.find(p=>p.base===n&&!p.finish).id;
+  tools.push(id);copy.fill(id,2);
+ }
+ const kit=copy.checkpoint(),id=kit.activeWeapon;
+ kit.carriedWeapons=[...new Set([id,...tools,'m4a3_service_pistol',...(weapon.mods.paired||armProfile(id).base===266?['m240_incinerator']:[])])];
  if(armProfile(id).kind==='sentry')kit.carriedWeapons.push('m41a_pulse_rifle');
- return {mission:RANGE,arsenal:kit,turret:false,seed:2179,squad:[],perks:kitPerks(wardrobe),difficulty:1};
+ return {mission,arsenal:kit,turret:false,seed:2179,squad:[],perks:{...kitPerks(wardrobe),equipment:equipmentIssue(wardrobe)},difficulty:1};
 }

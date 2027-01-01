@@ -1,0 +1,99 @@
+/* Compact touch layout. Right hand operates the action cluster. The gap
+   between the clusters remains a free drag surface for steering and aiming. */
+#hud #gun small{display:block;max-width:min(42vw,400px);line-height:1.28}
+#touch{
+ --pad:clamp(44px,min(7.4vw,16vh),70px);
+ --hi:clamp(39px,11.3vh,59px);
+ --gap:clamp(4px,.7vw,8px);
+ --step:calc(var(--pad) + var(--gap));
+ --rise:calc(var(--hi) + var(--gap));
+ --r:max(9px,env(safe-area-inset-right));--l:max(9px,env(safe-area-inset-left));
+ --base:max(8px,env(safe-area-inset-bottom));--safe:max(9px,env(safe-area-inset-top))
+}
+#touch button[data-control]{
+ --col:0;--row:0;
+ right:calc(var(--r) + var(--step)*var(--col));
+ bottom:calc(var(--base) + var(--rise)*var(--row));
+ box-sizing:border-box;min-width:0;min-height:0;
+ width:var(--pad);height:var(--hi);border-radius:8px;
+ padding:1px 2px;color:#ebeee9;font-size:clamp(10px,1.52vw,13px);
+ font-weight:550;letter-spacing:0;white-space:normal;line-height:1.04;
+ background:linear-gradient(180deg,#131e22a8,#0f171bc4);
+ border:1px solid #d5e0dc52;box-shadow:0 2px 6px #0003;
+ -webkit-user-select:none;user-select:none
+}
+#touch button[hidden]{display:none}
+#touch button[data-control]:is(:active,[aria-pressed=true]){
+ background:#5a83798f;color:#fff;border-color:#94efd1;box-shadow:inset 0 0 0 1px #0f1919a1
+}
+#touch [data-control="Mouse0"][type]{
+ --row:1;height:calc(var(--rise) + var(--hi));border-radius:22px;
+ color:#f8e6d3;background:#49282499;border-color:#db998aa1;font-size:clamp(12px,1.8vw,15px)
+}
+#touch [data-control="Mouse2t"][type]{--row:3}
+#touch [data-control="cycle"][type]{--row:4}
+#touch [data-control="KeyG"][type]{--col:1}
+#touch [data-control="KeyE"][type]{--col:1;--row:1;background:#173631b8;border-color:#9bd5c490}
+#touch [data-control="Space"][type]{--col:1;--row:2}
+#touch [data-control="KeyM"][type]{--col:1;--row:3}
+#touch [data-control="KeyF"][type]{--col:1;--row:4}
+#touch [data-control="KeyH"][type]{--col:2}
+#touch [data-control="KeyQ"][type],#touch [data-control="KeyZ"][type]{--col:2;--row:1}
+#touch [data-control="KeyV"][type]{--col:2;--row:2}
+#touch [data-control="KeyJ"][type],#touch [data-control="KeyDigi"][type]{--col:2;--row:3}
+#touch [data-control="AltLeft"][type]{--col:2;--row:4}
+#touch :is([data-control="KeyCt"],[data-control="ShiftT"],[data-control="KeyX"],[data-control="KeyT"])[type]{
+ right:auto;left:calc(var(--l) + var(--step)*var(--col))
+}
+#touch [data-control="ShiftT"][type]{--col:1}
+#touch [data-control="KeyX"][type]{--col:2}
+#touch [data-control="KeyT"][type]{--row:1}
+#touch :is([data-control="pause"],[data-control="KeyB"],[data-control="Tab"],[data-control="hands"])[type]{
+ --n:0;top:var(--safe);bottom:auto;left:calc(50% + (var(--n) - 2)*var(--step));
+ right:auto;height:clamp(36px,10vh,49px)
+}
+#touch [data-control="pause"][type]{--n:1;font-size:17px}
+#touch [data-control="KeyB"][type]{--n:2}
+#touch [data-control="hands"][type]{--n:3}
+@media(pointer:coarse){
+ #hud #gun{top:max(9px,env(safe-area-inset-top));bottom:auto;right:max(12px,env(safe-area-inset-right));width:29vw;font-size:.81em;line-height:1.13}
+ #hud #gun b{font-size:2em}
+ #hud #gun small{display:block;font-size:.86em}
+ #hud #sqd{top:auto;bottom:calc(13vh + 8px);left:calc(17vw + 10px);right:auto;font-size:.66em;max-width:29vw;flex-wrap:wrap;gap:4px}
+ #hud #vit{left:calc(max(10px,env(safe-area-inset-left)) + 109px);right:auto;width:103px}
+ #hud #trk{left:max(10px,env(safe-area-inset-left));width:98px;height:74px}
+ #hud #obj{max-width:32vw}
+ #hud #say{pointer-events:none}
+}
+@media(pointer:coarse) and (max-width:680px){
+ #touch{--pad:clamp(42px,8.35vw,54px);--gap:4px}
+ #hud #gun{font-size:.72em}
+ #hud #obj{font-size:.75em}
+ #hud #vit{left:98px;font-size:.65em;width:92px}
+ #hud #trk{width:80px;height:60px}
+}
+@media(pointer:coarse) and (max-height:380px){
+ #touch{--hi:clamp(33px,10.4vh,40px);--gap:4px}
+ #hud #gun{font-size:.7em}
+ #hud #sqd>div{max-width:55px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(pointer:coarse) and (max-aspect-ratio:1/1){
+ #touch{--pad:clamp(43px,14.4vw,63px);--hi:clamp(43px,6.1vh,54px);--gap:5px}
+ #touch button[data-control]{font-size:clamp(10px,2.95vw,13px)}
+ #touch [data-control="AltLeft"][type]{--col:2;--row:5}
+ #touch [data-control="KeyX"][type]{--col:1;--row:1}
+ #touch :is([data-control="pause"],[data-control="KeyB"],[data-control="Tab"],[data-control="hands"])[type]{
+  right:var(--r);top:calc(var(--safe) + var(--rise)*var(--n));left:auto;height:var(--hi)
+ }
+ #touch [data-control="pause"][type]{--n:0}
+ #touch [data-control="Tab"][type]{--n:1}
+ #hud #obj{max-width:65vw}
+ #hud #gun{top:max(164px,23vh);right:calc(20vw + 6px);width:47vw;font-size:.8em}
+ #hud #trk{top:72px;width:86px;height:64px}
+ #hud #vit{top:72px;left:110px;width:115px}
+ #hud #sqd{left:12px;bottom:calc(16vh + 5px);flex-direction:column;max-width:21vw}
+ #hud #say{font-size:.82em;bottom:41%;width:80vw}
+}
+
+#hud #gun b.m314-charge{font-size:clamp(13px,1.36em,23px);line-height:1.35;white-space:normal}
+#hud #gun b.m314-charge+div{font-variant-numeric:tabular-nums;letter-spacing:.025em}

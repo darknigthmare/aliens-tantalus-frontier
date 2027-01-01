@@ -1,7 +1,11 @@
 // Palm centres, roll and finger flexion fitted against horizontal sections
-// of the five shipped meshes with both Marine skeletons. Grip is in metres.
+// of the shipped meshes with both Marine skeletons. Grip is in metres.
 const right=(id,grip,curl,index,...angles)=>({id,grip,curl,index,angles});
+const tracker=right('tracker',[-.02461,-.07497,.02391],.555,.988,-.352,-.365,-.402);
+export const TRACKER_LEFT={...tracker,left:true,grip:[-tracker.grip[0],...tracker.grip.slice(1)],
+ angles:tracker.angles.map((v,i)=>i===0?v:-v)};
 export const FIRING_HAND={
+ m314_motion_tracker:tracker,
  m41a_pulse_rifle:right('pulse',[-0.01544,-0.06661,0.0222],0.379,0.602,0.258,-0.428,-0.108),
  m240_incinerator:right('flame',[-0.00561,-0.07296,0.03746],0.567,0.995,-0.308,-0.124,-0.156),
  m4a3_service_pistol:right('service',[-0.0072,-0.05227,0.00443],0.418,0.909,0.027,-0.392,-0.04),
@@ -13,6 +17,7 @@ export const FIRING_HAND={
 // Depth along the grip, rear edge, forward edge, half-width (mm).
 // Simple rounded rectangles avoid catching the fingertip on screw heads.
 const SECTIONS={
+ tracker:[[-7,-31,17,18.5],[21,-31,18,18.5],[38,-33,17,18.5],[57,-33,12,18.5],[78,-34,8,18.5],[97,-36,6,18.5],[111,-34,7,18.5]],
  pulse:[[9,-16,48,16],[32,-21,46,16.5],[41,-25,30,17],[52,-35,16,17],[64,-45,8,17],[90,-58,-4,17],[102,-55,-7,16],[112,-44,-10,15]],
  flame:[[12,-34,30,17],[26,-33,25,17],[39,-32,21,17],[60,-34,20,17],[90,-44,18,17],[119,-54,14,17]],
  service:[[0,-34,26,15],[16,-37,17,16],[40,-46,5,16],[61,-50,-2,16],[76,-47,-7,16],[84,-44,-10,11]],
@@ -21,7 +26,7 @@ const SECTIONS={
 };
 export function firingAxes(y,z,q,euler,pose){
  q.setFromEuler(euler.set(...pose.angles,'XYZ'));
- y.set(-.10,.30,-1).applyQuaternion(q).normalize();
+ y.set(pose.left?.10:-.10,.30,-1).applyQuaternion(q).normalize();
  z.set(0,1,.22).applyQuaternion(q);
  z.addScaledVector(y,-z.dot(y)).normalize();
 }
@@ -32,7 +37,7 @@ export function firingAxes(y,z,q,euler,pose){
 export function fitTriggerGlove(T,rig,source,geo,pose){
  const sections=SECTIONS[pose.id];
  if(!sections)return;
- const hand=source.names.indexOf('handR');
+ const key=pose.left?'handL':'handR',hand=source.names.indexOf(key);
  const {position,skinWeight,skinIndex}=geo.attributes,targets=geo.morphAttributes.position;
  const closed=targets[source.morph.grip],trig=targets[source.morph.trig];
  if(!closed||!trig||hand<0||!geo.morphTargetsRelative)return;
@@ -40,18 +45,18 @@ export function fitTriggerGlove(T,rig,source,geo,pose){
  firingAxes(y,z,new T.Quaternion(),new T.Euler(),pose);
  const matrix=new T.Matrix4().makeBasis(new T.Vector3().crossVectors(y,z),y,z);
  const [gx,gy,gz]=rig.rig.grip;
- matrix.setPosition(v.set(Math.abs(gx),gy,gz).applyMatrix4(matrix).negate().add(d.fromArray(pose.grip)));
- matrix.multiply(rig.inv.handR);
+ matrix.setPosition(v.set((pose.left?-1:1)*Math.abs(gx),gy,gz).applyMatrix4(matrix).negate().add(d.fromArray(pose.grip)));
+ matrix.multiply(rig.inv[key]);
  const back=new T.Matrix3().setFromMatrix4(matrix).invert();
  for(let i=0;i<position.count;i++){
-  if(position.getX(i)>=0)continue;
+  if(pose.left?position.getX(i)<0:position.getX(i)>=0)continue;
   let weight=0;
   for(let k=0;k<4;k++)if(skinIndex.getComponent(i,k)===hand)weight=skinWeight.getComponent(i,k);
   if(weight<.19)continue;
   // The twist bone contributes up to 7 percent even at the fingertips.
   // Taper it out between the wrist crease and the base of the fingers.
   v.fromBufferAttribute(position,i);
-  const u=Math.min(1,Math.max(0,(-d.copy(v).applyMatrix4(rig.inv.handR).y+.03)/.064));
+  const u=Math.min(1,Math.max(0,(-d.copy(v).applyMatrix4(rig.inv[key]).y+.03)/.064));
   if(!u)continue;
   const blend=u*u*(3-2*u);
   if(weight<1){

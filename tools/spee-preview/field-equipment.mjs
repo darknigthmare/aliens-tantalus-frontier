@@ -62,10 +62,19 @@ export function createFieldEquipment({sightOverlay=null,G,h,btn,sheet,hide,keyNa
    sg.hidden=!visible;sentry.hidden=!q&&!command?.available;lock.hidden=true;
    const modeButton=document.querySelector('[data-control="KeyJ"]'),sentryButton=document.querySelector('[data-control="KeyT"]');
    if(modeButton)modeButton.hidden=!visible;
+   const armButton=document.querySelector('[data-control="AltLeft"]');
+   if(armButton){
+    const mount=op?.smartMount;
+    armButton.hidden=!mount||op.player.vehicle||op.player.loader||op.player.holstered||op.player.tracker||op.player.welding;
+    if(mount){
+     const label=L(mount.tight?'sg_push':'sg_pull');
+     if(armButton.textContent!==label)armButton.textContent=label;
+    }
+   }
    if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!command?.available&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
    if(visible){
     sg.dataset.phase=s.phase;
-    put('smartgun',[s.weapon,s.rounds,s.reserve,s.mode,s.phase,s.integrity,s.contacts?.length,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
+    put('smartgun',[s.weapon,s.rounds,s.reserve,s.mode,s.phase,s.mount?.state,s.integrity,s.contacts?.length,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
      h('b',{},`${s.weapon&&s.weapon!=='m56_smartgun'?armProfile(s.weapon)?.name:'M56'} · ${s.rounds??'—'} / ${s.reserve??'—'} · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
      h('div',{},L('sg_'+s.phase)),h('div',{},'HMS '+s.integrity+' % · '+(s.contacts?.length??0)+' '+L('sg_contacts')) ,
      s.phase==='acquiring'?h('progress',{value:s.progress??0,max:1,'aria-label':L('sg_acquiring')}):null,

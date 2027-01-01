@@ -1,3 +1,5 @@
+import {createCloudBanks,installSurfaceFilm} from './patrol-atmosphere.mjs';
+import {entryHeat,patrolAir,planeHeight} from './patrol-signals.mjs';
 import {CARRIER,clamp,planar,waveAt} from '../game/patrol-chart.mjs';
 import {rng} from '../game/site.mjs';
 import {buildStars,buildPlanet} from './approach-view.mjs';
@@ -57,19 +59,20 @@ function soilGrain(K){
  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;
  t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(78,78);t.anisotropy=4;t.needsUpdate=true;return t;
 }
-function makeTerrain(K,g,chart,M,quality){
+function makeTerrain(K,g,chart,M,quality,clock){
  const {T,keep,mesh,box:B,cyl:C,node,stencil}=K,n=quality>.6?208:124,r=chart.R+140;
  const geo=keep(new T.PlaneGeometry(r*2,r*2,n,n));geo.rotateX(-half);
  const attr=geo.attributes.position,colors=[],c=new T.Color(),rand=rng('soil'+chart.world),land=chart.landPads;
  for(let i=0;i<attr.count;i++){
   const x=attr.getX(i),z=attr.getZ(i),h=chart.ground(x,z),d=land.reduce((prev,p)=>Math.min(prev,Math.hypot(x-p.x,z-p.z)),1e6);
   attr.setY(i,h-.046);
-  c.set(chart.ocean?0x4c7777:chart.wet(x,z)?0x454947:d<45?0x827362:0x9b8167);
+  c.set(chart.ocean?0x4c7777:d<45?0x827362:0x9b8167);
   c.multiplyScalar(.72+.48*rand()+.17*Math.sin(z*.077+x*.052));colors.push(c.r,c.g,c.b);
  }
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
  const soil=mesh(g,geo,keep(new T.MeshStandardMaterial({map:soilGrain(K),vertexColors:true,roughness:.97})));soil.castShadow=false;soil.name='basalt-plain';
  if(chart.ocean)return;
+ installSurfaceFilm(K,soil.material,chart,clock,quality,r);
  const cone=keep(new T.ConeGeometry(1,1,7)),rock=keep(new T.IcosahedronGeometry(1,0));
  for(const b of chart.hills){const p=mesh(g,cone,M.scree,b.x,b.h*.19,b.z,.11,.27+b.x*.52,.23);p.scale.set(b.r*1.3,b.h*1.14,b.r*1.08);}
  for(const b of chart.boxes){
@@ -100,7 +103,9 @@ function makeTerrain(K,g,chart,M,quality){
  }
  for(const [i,p] of land.entries()){
   const pad=node(g,'pad-'+p.id,p.x,p.y,p.z);
-  C(pad,M.deck,20,.13,0,-.076,0);C(pad,M.hazard,19,.082,0,-.03,0);C(pad,M.deck,18.55,.088,0,-.031,0);
+  C(pad,M.deck,20,.13,0,-.076,0);C(pad,M.deck,18.55,.088,0,-.031,0);
+  // A full second disc fought with the landing surface at flight-camera distances.
+  mesh(pad,keep(new T.RingGeometry(18.55,19,16)),M.hazard,0,.019,0,-half).castShadow=false;
   const mark=mesh(pad,keep(new T.RingGeometry(12.26,12.58,48)),M.white,0,.033,0,-half);mark.castShadow=false;
   for(let j=0;j<24;j++){
    const a=j*PI/12,X=Math.sin(a),Z=Math.cos(a);
@@ -119,6 +124,7 @@ function makeTerrain(K,g,chart,M,quality){
    C(pad,M.dark,.28,.8,x,.4,z);C(pad,M.blue,.21,.25,x,.96,z);
   }
  }
+ return planeHeight(soil,r*2,n);
 }
 function hangar(K,g,M){
  const {T,node,box:B,cyl:C,rod,stencil}=K,carrier=node(g,'VESTA-6',0,CARRIER.y,CARRIER.z),floor=node(carrier,'Deck C');
@@ -190,7 +196,7 @@ function otherSectors(K,g,sim,M){
    stencil(r,'0'+(i+1),size*.74,size*.43,0,y+2.53,-size*.87,0,-half);
   }
   if(card.envelope==='mooring'){
-   const hull=buildMotor(K,card);g.add(hull.root);
+   const hull=buildMotor(K,card,null,sim.paint?.('main'));g.add(hull.root);
    hull.root.position.set(-135,-.46*card.size[1],chart.pads[0].z+20);
    hull.root.rotation.z=card.kind==='wreck'?.71:0;
    return hull;
@@ -246,7 +252,8 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
  }
  root.add(sun,sun.target,ambient);
  const fixed=node(root,'operating-area'),site=node(fixed,'outposts'),hang=chart.nested?hangar(K,root,colors):null;
- if(!chart.space&&!chart.rail)makeTerrain(K,site,chart,colors,quality);
+ const clock={value:0};
+ let surfaceHeight=!chart.space&&!chart.rail?makeTerrain(K,site,chart,colors,quality,clock):chart.ground;
  const patches=['main','apc'].map(unit=>contactPatch(K,root,sim,unit,quality));
  const orbit=otherSectors(K,site,sim,colors);
  const iron=keep(new T.IcosahedronGeometry(1,1));
@@ -260,10 +267,11 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
  let water;
  if(chart.ocean){
   const waterMat=keep(new T.MeshStandardMaterial({color:0x287482,metalness:.31,roughness:.27,transparent:true,opacity:.77,side:T.DoubleSide}));
+  installSurfaceFilm(K,waterMat,chart,clock,quality);
   const geo=keep(new T.PlaneGeometry(1250,1250,98,98));geo.rotateX(-half);
-  water=mesh(root,geo,waterMat,0,-.17,0);water.castShadow=false;
+  water=mesh(root,geo,waterMat,0,-.17,0);water.castShadow=false;surfaceHeight=planeHeight(water,1250,98);
  }
- let stars,planet,cloud,spaceBackdrop;
+ let stars,planet,spaceBackdrop;
  if(chart.nested||chart.space){
   spaceBackdrop=node(root,'starlight');
   stars=buildStars(T,quality>.65?2700:1200,2800);spaceBackdrop.add(stars);
@@ -272,32 +280,17 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
   planet.position.set(...(chart.space?[640,-290,1320]:[-496,810,450]));spaceBackdrop.add(planet);
   spaceBackdrop.traverse(o=>{if(o.geometry)keep(o.geometry);if(o.material)keep(o.material);});
  }
- const clouds=[];
- if(chart.air){
-  const c=document.createElement('canvas');c.width=128;c.height=64;
-  const x=c.getContext('2d'),r=rng('cloud-'+chart.world);
-  for(let n=0;n<68;n++){
-   const X=26+76*r(),Y=19+26*r(),a=x.createRadialGradient(X,Y,0,X,Y,15+r()*8);
-   a.addColorStop(0,'rgba(215,228,228,.26)');a.addColorStop(1,'rgba(171,201,216,0)');
-   x.fillStyle=a;x.fillRect(0,0,c.width,c.height);
-  }
-  const map=keep(new T.CanvasTexture(c));map.colorSpace=T.SRGBColorSpace;
-  cloud=keep(new T.SpriteMaterial({map,transparent:true,depthWrite:false,opacity:.42}));
-  for(let i=0;i<34;i++){
-   const o=new T.Sprite(cloud);o.position.set((r()-.5)*1400,r()*200+147,420-r()*1360);
-   o.scale.set(185+r()*190,37+r()*59,1);clouds.push(o);root.add(o);
-  }
- }
+ const clouds=createCloudBanks(K,root,sim,quality,sky),plasma=new T.Color(0xff7139);
  let lastSea=-1;
  function update(dt,focus){
-  const t=s.time,altitude=chart.space?900:chart.nested||chart.air?focus.y:0;
-  const vacuum=clamp((altitude-220)/438,0,1),turbulence=chart.air?Math.max(0,1-Math.abs(altitude-257)/84):0;
-  const below=chart.ocean&&focus.y<-.3,hangar=chart.nested&&focus.y>762&&planar(focus,CARRIER)<42;
+  const t=s.time,airmass=patrolAir(chart,focus),{altitude,space:vacuum,bank:turbulence,hangar}=airmass;
+  const below=chart.ocean&&focus.y<-.3,heat=chart.air?entryHeat(s.main,sim.spec('main')):0;
   sky.copy(below?sea:air).lerp(dark,vacuum);fog.color.copy(sky);
   fog.density=below?.026:hangar?.0011:chart.space?.000115:.0023*(1-vacuum)*clamp(1-altitude*.0022,.22,1)+.0041*turbulence;
   sun.target.position.set(focus.x,focus.y,focus.z);sun.position.copy(sun.target.position).add(new T.Vector3(-56,87,-35));
-  sun.intensity=hangar?.81:below?.67:2.44+vacuum*.71;
-  ambient.intensity=hangar?1.11:below?1.21:1.75-vacuum*.91;
+  sun.color.setHex(0xffe4c4).lerp(plasma,.72*heat);
+  sun.intensity=hangar?.81:below?.67:2.44+vacuum*.71+heat*.39-turbulence*1.04;
+  ambient.intensity=hangar?1.11:below?1.21:1.75-vacuum*.91+turbulence*.28;
   if(hang){
    hang.carrier.visible=altitude>410;
    const open=s.launch?clamp((1.86-s.launch)/1.7,0,1):s.main.airborne?1:0;
@@ -307,7 +300,7 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
   if(stars){stars.position.set(focus.x,focus.y,focus.z);stars.material.opacity=vacuum;spaceBackdrop.visible=altitude>240;planet.userData.step?.(t);}
   for(const project of patches)project();
   if(orbit)orbit.update(s.main,dt,t,{turntable:true});
-  for(const c of clouds)c.position.x+=dt*1.15;
+  clock.value=t;clouds?.update(airmass);
   if(water&&t-lastSea>.09){
    lastSea=t;const pos=water.geometry.attributes.position;
    for(let i=0;i<pos.count;i++)pos.setY(i,waveAt(pos.getX(i)*.091,pos.getZ(i)*.08,t)*1.8);
@@ -318,5 +311,5 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
    led.material=s.surveyed.includes(p.id)?colors.blue:Math.sin(t*7)<.3?colors.red:colors.white;
   }
  }
- return {colors,ambient,sun,update,dispose(){scene.background=original.background;scene.fog=original.fog;}};
+ return {colors,ambient,sun,clouds,surfaceHeight,update,dispose(){scene.background=original.background;scene.fog=original.fog;}};
 }

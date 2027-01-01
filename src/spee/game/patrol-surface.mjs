@@ -42,6 +42,8 @@ export function inHull(p,v,q,r=.33){
  return Math.abs(a.x)<width+r&&Math.abs(a.z)<length+r;
 }
 export function hatchOf(q,v){const d=aperture(q);return at(v,d.x,d.y,d.z,Math.PI/2);}
+// The front edge of the command desk stays aft of the sliding side door.
+export const APC_CONSOLE_SHIFT=-1.03;
 export function compartments(q){
  const [w,h,l]=q.size,drop=q.shape==='drop',apc=q.shape==='apc',ship=q.family==='ship',slim=['bike','loader','remote','probe'].includes(q.shape);
  const deck=apc?.56:drop?2.16:ship?Math.min(h*.45,6):h*.31;
@@ -49,9 +51,10 @@ export function compartments(q){
  const a=apc?-2.86:drop?-2.91:Math.max(-l*.29,-6),b=apc?1.77:drop?5.12:Math.min(l*.34,9);
  const door=aperture(q),entry={x:-x*.58,y:deck,z:clamp(door.z,a,b),yaw:Math.PI*.5};
  const seats=q.seats.map((s,i)=>{
-  if(apc&&i<3)return [{x:.3,y:1.72,z:1.72,yaw:0},{x:0,y:3.06,z:-.68,yaw:0},{x:.02,y:1.5,z:-.55,yaw:-Math.PI/2}][i];
+  if(apc&&i<3)return [{x:.3,y:1.72,z:1.72,yaw:0},{x:0,y:3.06,z:-.68,yaw:0},{x:.02,y:1.5,z:-.55+APC_CONSOLE_SHIFT,yaw:-Math.PI/2}][i];
   if(apc){
-   const [x,z]=[[.87,.34],[.87,-.6],[.87,-1.62],[.87,-2.61],[-.83,-2.6]][i-3];
+   if(i===7)return {x:-.23,y:1.72,z:-2.85,yaw:0};
+   const [x,z]=[[.87,.34],[.87,-.6],[.87,-1.62],[.87,-2.61]][i-3];
    return {x,y:1.72,z,yaw:-Math.sign(x)*Math.PI/2};
   }
   if(drop&&i<2)return {x:0,y:i?4.93:4.66,z:i?7.11:7.85,yaw:0};

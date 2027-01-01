@@ -33,9 +33,10 @@ export function reloadSpec(gun,id,handling){
 export function magazineReading(gun){
  const w=gun.active,p=armProfile(w),spec=weaponSpec(w),n=gun.state.loaded[w],record=gun.feeds.inspect(w);
  const absent=record?.mounted===null,chamber=record?.chamber??(p.feed==='box'&&n>0?1:0);
+ const capacity=gun.capacity(w);
  const exact=spec.hasLedCounter||['cell','single','carried','cylinder','none'].includes(p.feed);
- return {weapon:w,feed:p.feed,count:n,capacity:spec.magCapacity,absent,chamber,exact,
-  fraction:n/spec.magCapacity,quarters:n>0?Math.ceil(n*4/spec.magCapacity):0};
+ return {weapon:w,feed:p.feed,count:n,capacity,absent,chamber,exact,
+  fraction:n/capacity,quarters:n>0?Math.ceil(n*4/capacity):0};
 }
 export function createHands({gun,player,handling,emit,point,noise,read,stance,swap,allowed}){
  let reload=null,pose=null;
@@ -45,7 +46,7 @@ export function createHands({gun,player,handling,emit,point,noise,read,stance,sw
  function begin(weapon,drop,repeat=false){
   if(!canHandle(weapon)||!armProfile(weapon)?.ranged||player.holstered||player.loader||player.vehicle||player.reloading>0||pose)return false;
   const s=gun.state,n=s.loaded[weapon];
-  if(n>=weaponSpec(weapon).magCapacity||!(s.reserve[weapon]>0))return false;
+  if(n>=gun.capacity(weapon)||!(s.reserve[weapon]>0))return false;
   const spec=reloadSpec(gun,weapon,handling);
   const empty=n<=(gun.feeds.inspect(weapon)?.chamber??(armProfile(weapon).feed==='box'&&n?1:0));
   reload={weapon,...spec,step:0,drop:Boolean(drop||spec.fast||empty)};
@@ -75,7 +76,7 @@ export function createHands({gun,player,handling,emit,point,noise,read,stance,sw
   if(!legacy)required(typeof read.drop==='boolean'&&Number.isInteger(step)&&step===(conf.separate?stageAt(progress):0));
   const mounted=gun.feeds.inspect(w)?.mounted;
   if(step>=2)required(mounted>0&&s.loaded[w]>0);
-  else required(s.reserve[w]>0&&s.loaded[w]<weaponSpec(w).magCapacity);
+  else required(s.reserve[w]>0&&s.loaded[w]<gun.capacity(w));
   if(step===1)required(mounted===null);
   reload={weapon:w,...conf,step,drop:read.drop??false};
   if(read.retained!==undefined){

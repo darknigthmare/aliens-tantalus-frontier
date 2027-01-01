@@ -1,5 +1,8 @@
+import {shotAudio} from './field-readings.mjs';
+import {createPatrolSound} from '../../src/spee/rendering/patrol-sound.mjs';
 import {createPatrolView} from '../../src/spee/rendering/patrol-view.mjs';
 import {motorScreen,motorScreenState} from './motor-screen.mjs';
+import {boardScreen} from './board-screen.mjs';
 import {loaderInput} from './loader-controls.mjs';
 import {patrolPanel} from './patrol-panel.mjs';
 import {createCareer} from '../../src/spee/game/career.mjs';
@@ -7,7 +10,7 @@ import {UD4L,P5000} from '../../src/spee/core/motor-pool.mjs';
 import {toC,fromC,clamp} from '../../src/spee/game/patrol-chart.mjs';
 export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,
  audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch}){
- let panel=null,state=null,mark=null,autosave=0,cameraYaw=0,cameraPitch=0,mode='';
+ let sound=null,panel=null,state=null,mark=null,autosave=0,cameraYaw=0,cameraPitch=0,mode='';
  const l=(fr,en)=>opt.lang==='en'?en:fr;
  const flight=()=>G.patrol;
  function practice(){
@@ -31,6 +34,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
  function pool(next=motorScreenState()){
   const c=G.career;state=next;
   motorScreen({h,btn,show,studio:openStudio(),c,lang:opt.lang,close:c.duty.trial?title:hide,persist,audio,state,
+   diagnose:(deck,port)=>boardScreen({c,h,btn,show,lang:opt.lang,audio,persist,close:()=>pool(state),deck,port}),
    launch:(id,options)=>{
     if(G.fadeBusy)return {ok:false,reason:'busy'};
     const r=c.duty.launch(id,options);
@@ -45,8 +49,9 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
  function send(action,arg){
   if(!flight())return;
   const r=flight().command(action,arg);
+  if(r.ok&&(action==='seat'||action==='use')&&flight().post&&flight().s.transfer?.to?.unit===flight().post.unit&&[1,2].includes(flight().s.transfer.to.index))flight().s.camera='cockpit';
   if(!r.ok)audio.play('refuse');
-  else if(['cargo','cargoStep','order','seat','board','leave','launch','gear','helm','go','freight','passenger','detach','service'].includes(action))persist();
+  else if(['cargo','cargoStep','order','post','drive','turret','use','seat','board','leave','launch','gear','helm','go','freight','passenger','detach','service'].includes(action))persist();
   panel?.update(true);return r;
  }
  function enter(sim){
@@ -54,10 +59,10 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   mark??=null;autosave=cameraYaw=cameraPitch=0;mode='';look.yaw=look.pitch=0;
   document.body.classList.add('in-patrol');
   G.view=createPatrolView(T,scene,camera,sim,{renderer,quality:qualities[opt.quality],lang:()=>opt.lang,profile:G.career.profile,wardrobe:G.career.dress});
-  audio.ambience(sim.chart.space?'space':'surface');
-  panel=patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
+  audio.ambience(null);sound=createPatrolSound(audio,sim);
+  panel=patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost:(x,y)=>G.view?.pickPost?.(x,y),pickDrive:(x,y)=>G.view?.pickDrive?.(x,y),title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
    storage:!!G.slot,touchDevice,touchKey:(code,on)=>{if(on){pressed.add(code);touch.held.add(code);}else touch.held.delete(code);}});
-  hide();G.view.update(.01,viewOpts());
+  hide();G.view.update(.01,viewOpts());sound.update(camera);
  }
  function finish(emergency){
   if(!flight()||G.fadeBusy)return;
@@ -99,8 +104,9 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   i.boost=i.sprint;i.brake=i.aim&&role!=='gunner';
   i.takeOver=Math.abs(i.forward)+Math.abs(i.side)+Math.abs(i.vertical)>.15;
   if(hit('Tab')||H(8)){panel.menu();return;}
+  if(panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!aboard){panel.perform(panel.primary(),i);return;}
-  if(hit('KeyB')||H(11))send('camera');
+  if(hit('KeyB')||H(11)&&!i.smartgunBrace)send('camera');
   if(sim.loader&&aboard){
    loaderInput(i,opt,{hit,down,H,P});
    if(i.usePressed)send('leave');
@@ -115,7 +121,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   if(hit('KeyY')||H(5)&&aboard)send('speed');
   if(i.usePressed){
    if(aboard){send(role==='cabin'?'use':'leave');i.use=i.usePressed=false;}
-   else if(!foot||sim.available.boarding&&Math.hypot(s.player.x-sim.available.boarding.at.x,s.player.z-sim.available.boarding.at.z)<3.05){send('board');i.use=i.usePressed=false;}
+   else if(!foot||!['recoverWeapon','recoverBolt','recoverMagazine'].includes(sim.field?.player.prompt)&&sim.available.boarding&&Math.hypot(s.player.x-sim.available.boarding.at.x,s.player.z-sim.available.boarding.at.z)<3.05){send('board');i.use=i.usePressed=false;}
   }
   if(hit('KeyK'))send('cargo');
   if(hit('KeyO')||H(13)&&aboard)send('go');
@@ -133,7 +139,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
    if(hit('KeyP'))send('helm');
    if(i.weapon!==undefined)send('seat',i.weapon);
   }else if(foot){
-   const f=sim.field,owned=f.arsenal.state.carriedWeapons,selected=i.cycle?(owned.indexOf(f.arsenal.active)+1)%owned.length:i.weapon;
+   const f=sim.field,owned=f.arsenal.state.carriedWeapons,selected=i.cycle&&owned.length?(owned.indexOf(f.arsenal.active)+1)%owned.length:i.weapon;
    if(owned[selected])send('switch',owned[selected]);
   }
  }
@@ -143,8 +149,11 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   const v=sim.body(),id=sim.active()+sim.role()+sim.s.camera;
   if(id!==mode){cameraYaw=cameraPitch=0;mode=id;}
   if(!sim.s.seat)cameraYaw=cameraPitch=0;
+  const listener=sim.s.seat?v:sim.s.player;
+  audio.listener(listener.x,listener.z,listener.yaw);
+  const events=sim.field?.drain()??[];
   for(const event of sim.drain()){
-   G.view.event(event);
+   G.view.event(event);sound?.event(event);
    switch(event.key){
     case 'contact':case 'impact':case 'lost':audio.play('thud');break;
     case 'loader':{
@@ -155,26 +164,32 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
      if(['clamped','delivered','complete','released','fault','shutter'].includes(event.action))autosave=4;
      break;
     }
-    case 'mountShot':audio.play('ride_gun');break;
+    case 'mountShot':
+     if(sim.field&&event.from&&event.end)events.push({...event,type:'mountShot'});
+     else audio.play('ride_gun');
+     break;
+    case 'crewShot':events.push({...event,type:'allyShot'});break;
     case 'aboard':case 'outside':case 'lowering':case 'lifting':audio.play('ride_door',v);break;
     case 'secured':case 'checked':case 'found':case 'returned':audio.play('ok');break;
     case 'order':case 'mustered':case 'ignition':audio.play('panel');break;
    }
   }
-  for(const event of sim.field?.drain()??[]){
+  shotAudio(audio,sim.field,events,{listener,cabin:!!sim.s.seat,sealed:G.view.foot?.sealed});
+  for(const event of events){
+   if(event.key==='crewShot'||event.key==='mountShot')continue;
    G.view.event(event);
-   if(event.type==='shot')audio.play(event.weapon);
-   if(['magOut','magIn','magSeated','cycle','handle','reload'].includes(event.type))audio.play(event.type,event);
+   if(event.type==='trackerPing'||event.type==='fixtureSound')audio.play(event.type,event);
+   if(event.type==='weaponDrop'||event.type==='weaponRecovered')autosave=4;
   }
-  audio.listener(v.x,v.z,v.yaw);
-  if(v.on||sim.s.launch)audio.play('engine',clamp(.24+v.burn*2.7,.3,1.52));
   audio.tension(v.hit?.46:.02);
-  G.view.update(dt,viewOpts(i));panel.update();
+  G.view.update(dt,viewOpts(i));sound?.update(camera);panel.update();
   autosave+=dt;if(autosave>=4){autosave=0;persist();}
  }
  function dispose(){
+  audio.weapons?.reset();
+  sound?.dispose();sound=null;
   panel?.dispose();panel=null;G.patrol=null;document.body.classList.remove('in-patrol');
  }
  const workshop=()=>pool({...motorScreenState(P5000.id),tab:'loader'});
- return {practice,pool,workshop,threshold,enter,step,mapInput,send,finish,dispose,menu:()=>panel?.menu(),get panel(){return panel;}};
+ return {practice,pool,workshop,threshold,enter,step,mapInput,send,finish,dispose,menu:()=>panel?.menu(),get panel(){return panel;},get sound(){return sound;}};
 }

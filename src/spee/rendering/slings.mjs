@@ -28,7 +28,7 @@ export function createSlings(T,op,finishFor){
  const holders=new Map(),tracker=!(op.mission.archiveIsolated&&op.mission.weapons&&op.mission.year);
  const v=new T.Vector3(),axis=new T.Vector3(0,0,1);
  const q=new T.Quaternion(),tilt=new T.Quaternion();
- let lastId,lastSlots;
+ let lastId,lastSlots,revision;
  function make(slot){
   const group=node(null,'carrier-'+slot),side=slot==='left'||slot==='starboard'?1:-1;
   const hip=slot==='left'||slot==='right';
@@ -103,23 +103,25 @@ export function createSlings(T,op,finishFor){
  function update(h,presentation,time,pace){
   if(!op.armed||!h.model)return;
   const gun=op.arsenal,active=gun.active;
-  if(lastId!==active){
+  if(lastId!==active||revision!==gun.locationRevision){
+   revision=gun.locationRevision;
    const ids=gun.state.carriedWeapons.filter(id=>op.allowed.includes(id));
    lastSlots=carrySlots(ids,active,tracker);lastId=active;
+   for(const [slot,r] of holders)if(!lastSlots[slot])r.group.removeFromParent();
   }
   const held=h.weapon,handId=presentation?.id;
   for(const [slot,id] of Object.entries(lastSlots)){
    const r=holders.get(slot)??make(slot);load(r,id);fit(r,h,time,Math.min(1,pace));
-   const show=id!==handId||!held;
+   const show=(id!==handId||!held)&&id!==presentation?.aux;
    r.mesh.visible=show;r.base.visible=show||r.hip;
    if(!show){
-    if(presentation.stow>.14)lower(r,held,presentation.stow);
+    if(id===handId&&presentation.stow>.14)lower(r,held,presentation.stow);
     continue;
    }
    if(id!==TRACKER){
     const p=armProfile(id),absent=gun.feeds.absent(id);
-    animateWeapon(r.mesh,Infinity,Infinity,{absent,pairedAbsent:gun.feeds.absent('m240_incinerator'),
-     fraction:gun.rounds(id)/p.magCapacity});
+    animateWeapon(r.mesh,Infinity,Infinity,{absent,pairedAbsent:gun.feeds.absent('m240_incinerator'),pairedOff:gun.isDropped?.('m240_incinerator'),
+     fraction:gun.rounds(id)/gun.capacity(id)});
    }
   }
   // The welder is attached to the work surface during an active weld.

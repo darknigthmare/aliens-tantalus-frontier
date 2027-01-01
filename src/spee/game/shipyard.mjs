@@ -44,59 +44,117 @@ const known=id=>Object.hasOwn(SYSTEM_BY_ID,id);
 const measures=f(['morale','security','research','repair','healing','detection']);
 export const SYSTEM_EFFECTS=measures;
 export const SOCKETS=2;
-export function boardLoad(rack,hull=HOME_HULL,reactor=100){
+const empty=()=>({rack:[],ports:{},isolated:[],connected:[]});
+const fail=reason=>({ok:false,reason});
+// Physical sockets remain stable when their neighbour is removed. Rack
+// order is electrical priority and can differ from physical placement.
+export function boardLoad(rack,hull=HOME_HULL,reactor=100,wiring={}){
+ if(!Number.isFinite(reactor)||!Number.isFinite(hull?.power)||hull.power<=0)throw Error('Invalid power source');
+ if(!wiring||typeof wiring!=='object'||Array.isArray(wiring)||wiring.ports!==undefined&&(!wiring.ports||typeof wiring.ports!=='object'||Array.isArray(wiring.ports)))throw Error('Invalid wiring');
  const budget=Math.floor(hull.power*(.45+.55*clamp(reactor,0,100)/100));
- const sockets=Array.from({length:4},()=>[]),effects=Object.fromEntries(measures.map(k=>[k,0])),offline=[];
+ const bays=Array.from({length:4},()=>Array(SOCKETS).fill(null));
+ const effects=Object.fromEntries(measures.map(k=>[k,0])),offline=[],online=[],ports={},lines=new Set();
+ const {isolated=[],connected=[]}=wiring;
+ for(const set of [isolated,connected])if(!Array.isArray(set)||new Set(set).size!==set.length||set.some(id=>!rack.includes(id)))throw Error('Invalid circuit');
+ if(!Array.isArray(rack)||new Set(rack).size!==rack.length||Object.keys(wiring.ports??{}).some(k=>!rack.includes(k)))throw Error('Invalid rack');
  let draw=0,live=0;
  for(const id of rack){
-  if(!known(id))throw Error('Unknown fitting');
-  const q=SYSTEM_BY_ID[id];sockets[q.deck].push(id);
-  if(sockets[q.deck].length>SOCKETS||new Set(sockets[q.deck]).size!==sockets[q.deck].length)throw Error('Invalid fitting slot');
-  draw+=q.power;
-  if(live+q.power>budget){offline.push(id);continue;}
-  live+=q.power;effects[q.effect]+=q.rating;
+  if(typeof id!=='string'||!known(id))throw Error('Unknown fitting');
+  const q=SYSTEM_BY_ID[id],slots=bays[q.deck];
+  const port=Object.hasOwn(wiring.ports??{},id)?wiring.ports[id]:slots.indexOf(null);
+  if(!Number.isInteger(port)||port<0||port>=SOCKETS||slots[port])throw Error('Invalid fitting slot');
+  slots[port]=id;ports[id]=port;
+  const linked=connected.includes(id);
+  if(linked&&lines.has(q.deck))throw Error('Duplicate mission link');
+  if(linked)lines.add(q.deck);
+  if(isolated.includes(id))continue;
+  const need=q.power+(linked?q.uplink:0);
+  draw+=need;
+  if(live+need>budget){offline.push(id);continue;}
+  live+=need;effects[q.effect]+=q.rating;
+  if(linked)online.push(id);
  }
- // Overloaded racks shed the last installed loads until power is restored.
  for(const k of measures)effects[k]=Math.round(effects[k]*100)/100;
- return {budget,sockets,effects,draw,live,offline};
+ return {budget,sockets:bays.map(row=>row.filter(Boolean)),effects,draw,live,offline,bays,ports,
+  isolated:[...isolated],connected:[...connected],online};
 }
-export function createShipyard(snapshot=null,{trial=false,pay=()=>false,reactor=()=>100}={}){
+export function createShipyard(snapshot=null,{trial=false,pay=()=>false,reactor=()=>100,blocked=()=>false}={}){
  const owned=new Set(),racks=new Map();
  let selected=HOME_HULL,allow=false;
  if(snapshot!==null){
   if(snapshot?.version!==1||!Array.isArray(snapshot.owned)||!Array.isArray(snapshot.racks))throw Error('Invalid shipyard');
-  for(const id of snapshot.owned){if(!known(id))throw Error('Unknown fitting');owned.add(id);}
-  for(const [id,rack] of snapshot.racks){
+  for(const id of snapshot.owned){if(typeof id!=='string'||!known(id))throw Error('Unknown fitting');owned.add(id);}
+  for(const [id,rack,wiring] of snapshot.racks){
    const h=HULL_BY_ID[id];
-   if(!h||h.trial&&!trial||racks.has(id)||!Array.isArray(rack)||!trial&&rack.some(k=>!owned.has(k)))throw Error('Invalid board');
-   boardLoad(rack,h);racks.set(id,[...rack]);
+   if(!Object.hasOwn(HULL_BY_ID,id)||h.trial&&!trial||racks.has(id)||!Array.isArray(rack)||!trial&&rack.some(k=>!owned.has(k)))throw Error('Invalid board');
+   // V1 saves originally stored installation order only.
+   const {ports,isolated,connected}=boardLoad(rack,h,100,wiring);
+   racks.set(id,{rack:[...rack],ports,isolated,connected});
   }
   allow=trial&&snapshot.avp===true;
   const h=HULL_BY_ID[snapshot.selected];
-  if(h&&(!h.trial||trial)&&(!h.avp||allow))selected=h;
+  if(Object.hasOwn(HULL_BY_ID,snapshot.selected)&&(!h.trial||trial)&&(!h.avp||allow))selected=h;
  }
- const current=()=>racks.get(selected.id)??[],has=id=>known(id)&&(trial||owned.has(id));
- const view=()=>boardLoad(current(),selected,reactor());
- function quote(id){
-  const q=SYSTEM_BY_ID[id];
-  if(!q||!known(id))return {ok:false,reason:'unknown'};
-  const rack=current(),drop=rack.includes(id),next=drop?rack.filter(x=>x!==id):[...rack,id];
-  if(!drop&&view().sockets[q.deck].length>=SOCKETS)return {ok:false,reason:'sockets'};
-  const load=boardLoad(next,selected,reactor());
-  if(!drop&&load.draw>load.budget)return {ok:false,reason:'power'};
-  return {ok:true,drop,next,cost:has(id)?0:q.cost,load};
+ const current=()=>racks.get(selected.id)??empty(),has=id=>known(id)&&(trial||owned.has(id));
+ const view=(state=current())=>boardLoad(state.rack,selected,reactor(),state);
+ function plan(id,action,port,replace=false,apply=false){
+  if(typeof id!=='string'||!known(id))return fail('unknown');
+  if(blocked())return fail('busy');
+  const q=SYSTEM_BY_ID[id],state=current(),before=view(state);
+  const next=structuredClone(state),drop=action==='fit'&&state.rack.includes(id);
+  const remove=k=>{
+   next.rack=next.rack.filter(t=>t!==k);delete next.ports[k];
+   next.isolated=next.isolated.filter(t=>t!==k);next.connected=next.connected.filter(t=>t!==k);
+  };
+  let cost=0,removed=null,check=false;
+  if(action==='fit'){
+   if(port!==undefined&&(!Number.isInteger(port)||port<0||port>=SOCKETS))return fail('sockets');
+   if(drop){
+    if(port!==undefined&&port!==next.ports[id])return fail('placed');
+    remove(id);
+   }else{
+    const row=before.bays[q.deck],at=port??row.indexOf(null);
+    if(at<0)return fail('sockets');
+    if(row[at]){
+     if(!replace)return fail('occupied');
+     removed=row[at];remove(removed);
+    }
+    next.rack.push(id);next.ports[id]=at;
+    cost=has(id)?0:q.cost;check=true;
+   }
+  }else if(!state.rack.includes(id))return fail('missing');
+  else if(action==='isolate'){
+   if(next.isolated.includes(id)){next.isolated=next.isolated.filter(t=>t!==id);check=true;}
+   else next.isolated.push(id);
+  }else if(action==='link'){
+   const disconnect=next.connected.includes(id);
+   next.connected=next.connected.filter(k=>SYSTEM_BY_ID[k].deck!==q.deck);
+   if(!disconnect){
+    if(next.isolated.includes(id))return fail('isolated');
+    if(before.offline.includes(id))return fail('offline');
+    next.connected.push(id);check=true;
+   }
+  }else if(action==='priority'){
+   next.rack=[id,...next.rack.filter(k=>k!==id)];
+  }else return fail('unknown');
+  const load=view(next),bill={drop,next:[...next.rack],cost,load,removed};
+  if(check&&load.draw>load.budget)return {...fail('power'),...bill};
+  if(apply){
+   if(cost&&!pay(cost))return {...fail('funds'),...bill};
+   if(!trial)owned.add(id);racks.set(selected.id,next);
+  }
+  return {ok:true,...bill};
  }
  return {
-  get hull(){return selected;},get avp(){return allow;},get load(){return view();},get rack(){return [...current()];},has,quote,
-  crossover(on){allow=trial&&on===true;if(!allow&&selected.avp)selected=HOME_HULL;return allow;},
-  select(id){const h=HULL_BY_ID[id];if(!Object.hasOwn(HULL_BY_ID,id)||h.trial&&!trial||h.avp&&!allow)return false;selected=h;return true;},
-  fit(id){
-   const q=quote(id);if(!q.ok)return q;
-   if(q.cost&&!pay(q.cost))return {ok:false,reason:'funds'};
-   if(!trial)owned.add(id);racks.set(selected.id,q.next);
-   return q;
-  },
-  checkpoint(){return {version:1,avp:allow,selected:selected.id,owned:[...owned],racks:[...racks].map(([key,row])=>[key,[...row]])};}
+  get hull(){return selected;},get avp(){return allow;},get load(){return view();},get rack(){return [...current().rack];},has,
+  crossover(on){if(blocked())return allow;allow=trial&&on===true;if(!allow&&selected.avp)selected=HOME_HULL;return allow;},
+  select(id){const h=HULL_BY_ID[id];if(!Object.hasOwn(HULL_BY_ID,id)||h.trial&&!trial||h.avp&&!allow||blocked()&&id!==selected.id)return false;selected=h;return true;},
+  quote(id,{port,replace,action='fit'}={}){return plan(id,action,port,replace);},
+  fit(id,{port,replace}={}){return plan(id,'fit',port,replace,true);},
+  route(id,action){return action==='fit'?fail('unknown'):plan(id,action,undefined,false,true);},
+  checkpoint(){return {version:1,avp:allow,selected:selected.id,owned:[...owned],racks:[...racks].map(([key,row])=>{
+   const {rack,...wires}=structuredClone(row);return [key,rack,wires];
+  })};}
  };
 }
 export {BOARD_SYSTEMS};

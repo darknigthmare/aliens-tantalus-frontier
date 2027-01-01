@@ -1,5 +1,6 @@
 // V202 — Draws the things the hand works (src/spee/game/devices.mjs) and moves them with it: a wheel turns as the valve opens, a lever
 // comes down as it is pulled, a lid lifts, a seam glows. Lamps say what is next, what is running and what is done.
+import {DOCK_HEIGHT} from '../game/cell-dock.mjs';
 import {mat} from './figures.mjs';
 import {panelsOf,LIFT_DECKS,LIFT_TOP,LIFT_STEP} from '../game/devices.mjs';
 const ease=k=>k*k*(3-2*k);
@@ -37,9 +38,50 @@ export function createDevicesView(T,site,{devices=[],lang=()=>'fr',liftDeck=null
     return (k,s,t,o,dt)=>{const progress=doorSeamProgress(door,s,k),n=Math.floor(progress*line.length);line.forEach((v,i)=>v.visible=i<n&&door.open<.05);heat=s==='run'&&door.welding?1:Math.max(0,heat-dt*.35);bead.emissiveIntensity=heat*3.2;tip.position.y=.3+(s==='run'?k:progress)*1.9;return [];};
    }foot(g);add(g,slab(.9,1.02,.1,.02),paint,0,.565,-.05);const plate=add(g,slab(.66,.7,.03,.01),steel,0,.62,.015);plate.rotation.z=.02;for(const [x,y] of [[-.29,.31],[.29,.31],[-.29,-.31],[.29,-.31]])add(g,cyl(.022,.022,.03,6),dark,x,.62+y,.035,Math.PI/2);const bead=lampMat(0xff7a2a),gap=add(g,slab(.028,.6,.012,.004),rubber,0,.62,.036),line=[];for(let i=0;i<20;i++){const o=add(g,G('bead',()=>new T.SphereGeometry(.02,10,8)),bead,Math.sin(i*2.7)*.004,.335+i*.03,.04);o.scale.set(1,.95,.55);line.push(o);}const tip=grp(g,0,.33,.05),l=lamp(g,.36,1.0,.02,.016);gap.castShadow=false;let heat=0;
    return (k,s,t,d,dt)=>{const n=s==='done'?20:Math.floor(k*20);line.forEach((o,i)=>o.visible=i<n);heat=s==='run'?1:Math.max(0,heat-dt*.35);bead.emissiveIntensity=heat*3.2;tip.position.y=.335+k*.6;d.tip=tip;return [l];};},
-  switch(g,d){if(d.first){const c=grp(g,.39,0,0);add(c,slab(1.16,1.5,.16,.03),paint,0,1.02,-.12);for(const x of [-.5,.5])add(c,slab(.07,.3,.12),dark,x,.15,-.12);add(c,slab(1.02,.1,.03),dark,0,1.66,-.03);for(let i=0;i<8;i++)add(c,slab(.09,.03,.012,.004),yellow,-.42+i*.12,1.66,-.012,0,0,.7);for(const x of [-.46,.46])add(c,cyl(.03,.03,.9,12),rubber,x,2.2,-.12);}
+  switch(g,d){
+   let dock=null;
+   if(d.first){const c=grp(g,.39,0,0);add(c,slab(1.16,1.5,.16,.03),paint,0,1.02,-.12);for(const x of [-.5,.5])add(c,slab(.07,.3,.12),dark,x,.15,-.12);add(c,slab(1.02,.1,.03),dark,0,1.66,-.03);for(let i=0;i<8;i++)add(c,slab(.09,.03,.012,.004),yellow,-.42+i*.12,1.66,-.012,0,0,.7);for(const x of [-.46,.46])add(c,cyl(.03,.03,.9,12),rubber,x,2.2,-.12);
+    if(d.dock){
+     const u=grp(c,0,DOCK_HEIGHT,0);u.name='tactical-cell-dock';
+     add(u,slab(1.055,.309,.107,.017),dark,0,0,-.004);
+     const viz=screen(u,.596,.211,0,0,.053);
+     const bays=[-1,1].map(side=>{
+      const x=side*.408;
+      add(u,cyl(.093,.093,.027,24),steel,x,0,.049,Math.PI/2);
+      add(u,cyl(.073,.073,.028,24),rubber,x,0,.056,Math.PI/2);
+      const carrier=grp(u,x,0,.05);
+      add(carrier,cyl(.05,.056,.127,24),yellow,0,0,0,Math.PI/2);
+      for(const z of [-.024,.02,.051])add(carrier,cyl(.056,.056,.009,18),rubber,0,0,z,Math.PI/2);
+      add(carrier,slab(.035,.12,.02,.006),dark,0,0,.067);
+      const led=lamp(u,x,.117,.052,.012);
+      return {carrier,led};
+     });
+     dock=()=>{
+      const v=d.dock(),off=v.status==='power',bad=v.status==='emp',n=Math.round(v.progress*100);
+      for(const {carrier,led} of bays){
+       carrier.position.z=.051+.068*Math.min(1,n/14,(100-n)/15);
+       carrier.rotation.z=-Math.min(1,n/17,(100-n)/21)*1.57;
+       led.emissiveIntensity=off?0:v.progress?2.8:.94;
+       led.emissive.setHex(bad?0xed5133:v.status==='full'?0x64ffb7:0xffae36);
+      }
+      const levels=[Math.ceil(v.light),Math.ceil(v.tracker)];
+      viz([v.status,n,...levels].join('-'),(ctx,W,H)=>{
+       if(off)return;
+       const ink=bad?'#ff8b4e':'#9de9bb';
+       ctx.fillStyle=ink;ctx.font='bold 34px monospace';ctx.textAlign='center';
+       ctx.fillText(bad?'EMP':v.progress?'DC   '+n+' %':'DC    •    AUX',W*.5,36);
+       for(const i of [0,1]){
+        const x=i*W*.5+W*.25;
+        ctx.font='600 25px monospace';ctx.fillText((i?'M314 ':'TNR ')+levels[i]+'%',x,77);
+        for(let j=0;j<10;j++){ctx.fillStyle=j*10<levels[i]?ink:'#173522';ctx.fillRect(x-79+j*16,94,12,16);}
+        ctx.fillStyle=ink;
+       }
+      });
+     };
+    }
+   }
    add(g,slab(.235,.92,.05,.014),dark,0,1.12,-.03);const say=screen(g,.2,.12,0,1.47,.0),arm=grp(g,0,1.1,.0);add(arm,cyl(.012,.014,.17,12),steel,0,.0,.08,Math.PI/2);add(arm,G('knob2',()=>new T.SphereGeometry(.026,18,12)),red,0,0,.17);add(g,slab(.05,.2,.02,.008),steel,0,1.1,.0);const l=lamp(g,0,1.32,.0,.018);d.k=d.on()?1:0;
-   return (k,s,t,o,dt)=>{const on=d.on();d.k+=((on?1:0)-d.k)*Math.min(1,dt*14);arm.rotation.x=.55-d.k*1.1;const w=d.name();say(w+on,(q,W,H)=>{q.fillStyle=on?'#8fe0a8':'#ffb84a';q.textAlign='center';let z=84;do q.font=`600 ${z-=4}px "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif`;while(q.measureText(w).width>W-36&&z>30);q.fillText(w,W/2,H*.62);});return [l];};},
+   return (k,s,t,o,dt)=>{dock?.();const on=d.on();d.k+=((on?1:0)-d.k)*Math.min(1,dt*14);arm.rotation.x=.55-d.k*1.1;const w=d.name();say(w+on,(q,W,H)=>{q.fillStyle=on?'#8fe0a8':'#ffb84a';q.textAlign='center';let z=84;do q.font=`600 ${z-=4}px "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif`;while(q.measureText(w).width>W-36&&z>30);q.fillText(w,W/2,H*.62);});return [l];};},
   lever(g,d){post(g,.8);add(g,slab(.34,.16,.3,.02),dark,0,.92,0);const arm=grp(g,0,.97,.02);add(arm,cyl(.016,.02,.34,14),steel,0,.17,0);add(arm,G('knob',()=>new T.SphereGeometry(.042,20,14)),red,0,.35,0);add(g,cyl(.045,.045,.2),steel,0,.97,.02,0,0,Math.PI/2);if(d.free&&!d.fr){const l=lamp(g,.12,1.01,.1,.016);return k=>{arm.rotation.x=-.6+ease(k)*1.35;return [l];};}const b=grp(g,0,1.52,-.05),draw=(q,W,H)=>{q.fillStyle='#ffb84a';q.lineWidth=5;q.strokeStyle='#ffb84a';q.strokeRect(9,9,W-18,H-18);words(q,lang()==='en'?d.en:d.fr,28,58,W-56,40);};add(g,cyl(.016,.016,.5),steel,0,1.2,-.07);add(b,slab(.62,.38,.04,.012),dark);const faces=[screen(b,.57,.33,0,0,.0215),screen(b,.57,.33,0,0,-.0215,0,Math.PI)],l=lamp(g,.12,1.01,.1,.016);
    return k=>{arm.rotation.x=-.6+ease(k)*1.35;faces.forEach(f=>f(lang(),draw));return [l];};}
  };

@@ -47,6 +47,7 @@ const FEATURES={admin:['admindesk','serverrack','terminal','shelf'],habitat:['ba
 const HANGING={medcab:1.15,drawings:1.05,terminal:.75};
 export const propSize=kind=>PROP_SIZE[kind]??[1,1,1];
 
+import {prepareLane} from './range-course.mjs';
 export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],seed='site'}){
  const r=rng(seed),byCell=new Map(rooms.map(m=>[m.gx+','+m.gz,m]));
  const boxes=[],doors=[],props=[],lamps=[],vents=[],half=CELL/2,T=.2;
@@ -306,17 +307,19 @@ export function createPostSite(mission,seed=2179){
 }
 function firingLane(m,seed){
  const rooms=Array.from({length:5},(_,i)=>({id:'lane'+i,kind:i?'corridor':'workshop',gx:0,gz:i,props:i?[]:['locker',null,'crate'],bare:true,vent:false}));
- const links=rooms.slice(1).map((q,i)=>({a:rooms[i].id,b:q.id,wide:true,gap:9}));
+ const links=rooms.slice(1).map((q,i)=>({a:rooms[i].id,b:q.id,...(m.course==='recovery'&&i<3?{}:{wide:true,gap:9})}));
  const site=indoorSite({id:m.id,env:'station',rooms,links,start:'lane0',height:4.5,seed});
  site.exit={x:2.9,z:-2.7};site.points=[{x:0,z:13,room:'lane1'}];
  site.spots=rooms.slice(1).map(({x,z,id},depth)=>({x,z,room:id,depth:depth+1}));
- site.lanes=[[-2,3,0],[0,6,0],[2.5,10,.65],[-2,16,.85],[.7,27,1.8],[-1.2,38,2.1]];
+ site.lanes=m.course==='blackout'||m.course==='recovery'?null:[[-2,3,0],[0,6,0],[2.5,10,.65],[-2,16,.85],[.7,27,1.8],[-1.2,38,2.1]];
  return site;
 }
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
- setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
+ setDoorModes(site,mission);
+ if(mission.id==='training-arsenal'&&mission.course)prepareLane(site,mission.course);
+ site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }
 

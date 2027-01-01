@@ -3,13 +3,13 @@
 const detachable=new Set(['box','drum','cell','tank']);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const validPoint=p=>p&&[p.x,p.y,p.z,p.yaw].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6);
-export function createFeeds(raw,profile,spec,loaded,reserve){
+export function createFeeds(raw,profile,spec,loaded,reserve,capacity=w=>spec(w)?.magCapacity){
  const records=new Map(),world=new Map();
  let serial=raw?.serial??0;
  if(!count(serial)||serial>Number.MAX_SAFE_INTEGER-10000)throw Error('Invalid magazine sequence');
  const used=new Set();
- const read=(id,rounds,weapon)=>{
-  if(!id||!count(id)||id>serial||used.has(id)||!spec(weapon)||!count(rounds)||rounds>spec(weapon).magCapacity)throw Error('Invalid magazine');
+ const read=(id,rounds,weapon,limit=capacity(weapon))=>{
+  if(!id||!count(id)||id>serial||used.has(id)||!spec(weapon)||!count(rounds)||rounds>limit)throw Error('Invalid magazine');
   used.add(id);
  };
  for(const [w,r] of Object.entries(raw?.weapons??{})){
@@ -21,7 +21,9 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
   records.set(w,structuredClone(r));
  }
  for(const m of raw?.ground??[]){
-  read(m.id,m.rounds,m.weapon);
+  const standard=spec(m.weapon)?.magCapacity,limit=m.capacity??standard;
+  if(!count(limit)||limit<standard||limit>Math.round(standard*1.65))throw Error('Invalid magazine capacity');
+  read(m.id,m.rounds,m.weapon,limit);
   if(!validPoint(m)||!detachable.has(profile(m.weapon).feed))throw Error('Invalid pickup');
   world.set(m.id,{...m});
  }
@@ -36,7 +38,7 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
  // identifier only at insertion, keeping an interrupted draw reversible.
  function draw(w,r){
   if(!r||r.mounted!==null||!(reserve[w]>0))return null;
-  const spare=loose(w,r),cap=spec(w).magCapacity-r.chamber;
+  const spare=loose(w,r),cap=capacity(w)-r.chamber;
   let best=null;for(const m of r.belt)if(!best||m.rounds>best.rounds)best=m;
   if(best&&spare>=cap&&best.rounds<cap)best=null;
   return {id:best?.id??null,rounds:Math.min(cap,spare+(best?.rounds??0))};
@@ -55,12 +57,24 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
   get size(){return world.size;},
   fired(w){const r=records.get(w);if(r)r.chamber=chambered(w,loaded[w]);},
   consume,
+  // At the bench, excess from a mounted feed goes back to loose stock.
+  // Excess from the belt was already counted there. Nothing on the ground
+  // is affected by refitting the weapon or is teleported into the pack.
+  resize(w){
+   if(!this.detachable(w))return;
+   const limit=capacity(w),r=records.get(w);
+   if(loaded[w]>limit){
+    reserve[w]=(reserve[w]??0)+loaded[w]-limit;
+    loaded[w]=limit;
+   }
+   if(r)for(const m of r.belt)m.rounds=Math.min(m.rounds,limit);
+  },
   eject(w,drop,point){
    if(!this.detachable(w)||!count(loaded[w])||drop&&!validPoint(point))return null;
    const r=ensure(w);if(r.mounted===null)return null;
    const m={id:r.mounted,rounds:loaded[w]-r.chamber};
    r.mounted=null;loaded[w]=r.chamber;
-   if(drop)world.set(m.id,{...m,weapon:w,x:point.x,y:point.y,z:point.z,yaw:point.yaw});
+   if(drop)world.set(m.id,{...m,weapon:w,...(capacity(w)>spec(w).magCapacity?{capacity:capacity(w)}:{}),x:point.x,y:point.y,z:point.z,yaw:point.yaw});
    else if(m.rounds){r.belt.push(m);reserve[w]=(reserve[w]??0)+m.rounds;}
    return {...m,drop};
   },
@@ -77,7 +91,7 @@ export function createFeeds(raw,profile,spec,loaded,reserve){
   seat(w){const r=records.get(w);if(r)r.chamber=chambered(w,loaded[w]);},
   recover(id){
    const m=world.get(id);if(!m)return null;
-   const w=m.weapon;if(m.rounds){ensure(w).belt.push({id:m.id,rounds:m.rounds});reserve[w]=(reserve[w]??0)+m.rounds;}
+   const w=m.weapon;if(m.rounds){ensure(w).belt.push({id:m.id,rounds:Math.min(m.rounds,capacity(w))});reserve[w]=(reserve[w]??0)+m.rounds;}
    world.delete(id);return {...m};
   },
   fill(w){const r=records.get(w);if(r){r.mounted??=++serial;r.chamber=chambered(w,loaded[w]);}},

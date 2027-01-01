@@ -1,6 +1,7 @@
 // Flight, surface and railway dynamics. All input modes pass through the same bounds,
 // floor, speed, fuel, collision and undercarriage checks. +Z ahead and +X to port.
 import {stepRide} from './vehicles.mjs';
+import {apcRide,apcFeedback} from './apc-ground.mjs';
 import {M577} from '../core/motor-pool.mjs';
 import {at,clamp,wrap,planar,distance,windAt,waveAt,obstruction,CARRIER} from './patrol-chart.mjs';
 export const HELMS=Object.freeze(['assist','manual','auto']);
@@ -57,8 +58,12 @@ export function strikeCraft(v,spec,zone,amount,{security=0,tough=1}={}){
  if(v.hp<=0){v.on=false;v.lost=true;v.speed=v.vx=v.vz=0;}
  return n;
 }
+export function canPatch(v,spec){
+ return v.kits>0&&!v.lost&&!v.airborne&&Math.abs(v.speed)<=.35&&
+  (v.hp<hullOf(spec)||SYSTEMS.some(k=>v.systems[k]<100)||v.wheels.some(n=>n<100));
+}
 export function fieldPatch(v,spec,full=false){
- if(!full&&(v.kits<=0||v.lost||v.airborne||Math.abs(v.speed)>.35||v.hp>=hullOf(spec)&&SYSTEMS.every(k=>v.systems[k]>=100)&&v.wheels.every(n=>n===100)))return false;
+ if(!full&&!canPatch(v,spec))return false;
  if(!full)v.kits--;else {v.lost=false;v.kits=spec.kits;v.fuel=spec.tank;v.rounds=spec.charge;v.belts=3;}
  const n=full?100:38;
  v.hp=Math.min(hullOf(spec),v.hp+hullOf(spec)*n/100);
@@ -91,9 +96,10 @@ export function stopCraft(v){
 }
 const hitZone=(v,b)=>b?.min&&b.min[0]>v.x?'port':b?.max&&b.max[0]<v.x?'starboard':'hull';
 function landMotion(v,q,chart,i,dt,ctx){
- const R=rideSpec(q),foot=q.family==='exosuit',p=power(v);
+ const base=rideSpec(q),axles=q.shape==='apc'?apcRide(v,chart,base,ctx.apc):null;
+ const R=axles?.ride??base,foot=q.family==='exosuit',p=power(v);
  const forward=p?input(i.forward):0,side=input(i.side),brake=i.brake||v.door>.12||!p;
- const wet=chart.wet(v.x,v.z),radius=R.radius,h=q.size[2]/2-radius;
+ const wet=axles?axles.surface.kind!=='dry':chart.wet(v.x,v.z),radius=R.radius,h=q.size[2]/2-radius;
  v.wet=wet;v.moored=false;
  const block=(dx,dz)=>{
   const loc={x:v.x+dx,y:v.y,z:v.z+dz,yaw:v.yaw};
@@ -104,10 +110,18 @@ function landMotion(v,q,chart,i,dt,ctx){
   v.x=loc.x;v.z=loc.z;return false;
  };
  const before=v.fuel;
- const res=stepRide(v,{forward,side:foot?0:side,brake,wet},dt,chart.ground,block,R);
+ const res=stepRide(v,{forward,side:foot?0:side,brake,wet:!axles&&wet},dt,chart.ground,block,R);
  if(foot&&p)v.yaw=wrap(v.yaw+side*dt*1.6);
- if(i.boost&&p&&!brake&&v.speed>0)v.speed=Math.min(v.speed+dt*R.pull*.5,R.top*1.06);
- if(res.crash>5)ctx.hit(v,q,Math.abs(side)>.32?'gear':'hull',Math.min(122,(res.crash-4)**1.51*1.46));
+ if(i.boost&&p&&!brake&&v.speed>0&&!(axles&&ctx.apc?.low))v.speed=Math.min(v.speed+dt*R.pull*.5,R.top*1.06);
+ if(res.crash>5){
+  const force=Math.min(122,(res.crash-4)**1.51*1.46);
+  ctx.hit(v,q,Math.abs(side)>.32?'gear':'hull',force);
+  if(axles&&res.crash>9){
+   ctx.hit(v,q,'glass',force*.59);
+   ctx.hit(v,q,'sensors',force*.31);
+  }
+ }
+ if(axles)apcFeedback(v,dt,axles.surface,res.turn);
  v.burn=lag(v.burn,(before-v.fuel)/dt,3,dt);v.rotor+=v.speed*dt/(q===M577?.66:Math.max(.21,q.size[1]*.19));
  if(v.fuel<=0)v.on=false;
  if(q===M577){v.y+=.014925*(1-Math.exp(-dt*12));if(nearStop(v)&&Math.abs(v.y-chart.ground(v.x,v.z))<.035)v.y=chart.ground(v.x,v.z)+.014925;}
@@ -256,27 +270,34 @@ function airMotion(v,q,chart,i,dt,path,ctx){
 function driveLane(v,q,chart,dt,path,ctx){
  // Automatic fine alignment uses the deck tractors' crab drive only at walking pace.
  const goal=path[0],d=planar(v,goal),delta=wrap(yawTo(v,goal)-v.yaw),reverse=Math.abs(delta)>Math.PI*.56;
- const k=power(v),travel=Math.min(q.top*k*.7,Math.sqrt(Math.max(0,d-.02)*8),d*1.35);
- if(!k||v.door>.05){v.speed=approach(v.speed,0,dt*6.2);return false;}
+ const axles=q.shape==='apc'?apcRide(v,chart,rideSpec(q),ctx.apc):null;
+ const grip=axles?.surface.traction??1;
+ const k=power(v),travel=Math.min((axles?.ride.top??q.top)*k*.7,Math.sqrt(Math.max(0,d-.02)*8*grip),d*1.35);
+ if(!k||v.door>.05){v.speed=approach(v.speed,0,dt*6.2);if(axles)apcFeedback(v,dt,axles.surface,0);return false;}
  const end=goal.final&&d<5;
  const heading=end?goal.yaw:wrap(yawTo(v,goal)+(reverse?Math.PI:0));
  v.turn=clamp(wrap(heading-v.yaw)*2.8,-1.16,1.16);v.yaw=wrap(v.yaw+dt*v.turn);v.steer=v.turn*.4;
  const nextSpeed=Math.min(end?2.45:travel,travel)*Math.max(.06,end?1:Math.cos(heading-v.yaw));
  const dir=reverse?-1:1;
- v.speed=approach(v.speed,nextSpeed*dir,dt*6.4);
+ const before=v.speed;
+ v.speed=approach(v.speed,nextSpeed*dir,dt*6.4*grip);
  const steer=end||d<1.6?yawTo(v,goal):v.yaw+(reverse?Math.PI:0),run=Math.min(d,Math.abs(v.speed)*dt);
  const p=at({...v,yaw:steer},0,0,run);p.yaw=v.yaw;
  const radius=q.size[0]*.49,h=Math.max(0,q.size[2]/2-radius);
  for(const z of [-h,0,h]){
   const t=at(p,0,.2,z);
   if(obstruction(chart.boxes,t,radius,q.size[1])||ctx.obstacle?.(v,t,radius)){
-   ctx.signal('blocked');v.speed=0;return false;
+   ctx.signal('blocked');v.speed=0;if(axles)apcFeedback(v,dt,axles.surface,0);return false;
   }
  }
  v.x=p.x;v.z=p.z;v.rotor+=run*dir/Math.max(.22,q.size[1]*.24);v.wet=chart.wet(p.x,p.z);
  const ahead=at(v,0,0,1.8),behind=at(v,0,0,-1.8);
  v.pitch=lag(v.pitch,-Math.atan2(chart.ground(ahead.x,ahead.z)-chart.ground(behind.x,behind.z),3.6),7,dt);
- v.roll=lag(v.roll,v.turn*v.speed*.014,6,dt);
+ v.roll=lag(v.roll,(axles?.surface.camber??0)+v.turn*v.speed*.014,6,dt);
+ if(axles){
+  v.wet=axles.surface.kind!=='dry';v.accel=lag(v.accel,(v.speed-before)/dt,8,dt);
+  apcFeedback(v,dt,axles.surface,v.turn);
+ }
  v.y=chart.ground(v.x,v.z)+(q===M577?.014925:0);
  consume(v,dt,.015+.07*Math.abs(v.speed)/q.top);
  if(!goal.final&&d<1.3){path.shift();return false;}

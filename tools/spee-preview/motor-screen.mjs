@@ -1,3 +1,5 @@
+import {paintLabel,paintPanel} from './paint-panel.mjs';
+import {moduleInfo,circuit} from '../../src/spee/game/board-services.mjs';
 import {LOADER_PARTS,LOADER_PAINTS,loaderStats} from '../../src/spee/core/loader-kit.mjs';
 import {MOTORS,UD4L,M577,P5000,BOARD_SYSTEMS,SYSTEM_BY_ID} from '../../src/spee/core/motor-pool.mjs';
 import {HULLS,HOME_HULL} from '../../src/spee/game/shipyard.mjs';
@@ -9,8 +11,9 @@ const names={morale:['Moral','Morale'],security:['Protection','Protection'],rese
 const deck=i=>'ABCD'[i];
 const key=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 export const motorScreenState=(id=UD4L.id)=>({tab:patrolCard(id)?.family==='ship'?'ships':'motors',id,find:'',kind:'',page:0,feedback:''});
-export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state:s,audio}){
+export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,diagnose,state:s,audio}){
  const en=lang==='en',l=(fr,uk)=>en?uk:fr,word=t=>t[+en],d=c.duty,y=d.yard,trial=d.trial;
+ const tr=q=>en?q.en:q.fr;
  const title=h('h2',{},l('Parc de bord','Flight deck'));
  const header=h('header',{},h('i',{cls:'leds'}),title,btn(l('Fermer','Close'),close,{'data-close':''}));
  const body=h('div',{cls:'body'}),footer=h('footer',{}),side=h('div',{cls:'bench-side'});
@@ -46,8 +49,9 @@ export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state
   badge.textContent=[q.serialLabel,type,ship?(q.className??q.shape):q.fit].join(' / ').toUpperCase();
   name.textContent=q.name;
   const loader=q.shape==='loader',fittings=loader?d.bench.read(q.base):null;
-  const tag=q.id+JSON.stringify(fittings);
-  if(shown!==tag){studio.motor(q,stage,fittings);shown=tag;}
+  const livery=d.livery(q.id),tag=q.id+JSON.stringify(fittings)+livery;
+  if(livery)badge.textContent+='  ·  '+paintLabel(livery,tr);
+  if(shown!==tag){studio.motor(q,stage,fittings,livery);shown=tag;}
   if(s.tab==='loader'){
    const details=loaderStats(q.base,fittings);
    const count=Object.keys(fittings).length-1;
@@ -64,7 +68,7 @@ export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state
     const r=launch(q.id,{worksite:true});if(!r?.ok){say(r??{ok:false});refreshMessage();}
    },{cls:'main','data-loader-start':q.id,disabled:!offer.ok}));
    if(!trial&&offer.service>0)actions.append(btn(l('Réviser','Service')+' · '+offer.service+' RQ',()=>{say(d.service(q.id));fill();},{'data-loader-repair':''}));
-   actions.append(btn(l('Voir dans le parc','Motor pool'),()=>switchTab('motors')));
+   actions.append(colourButton(),btn(l('Voir dans le parc','Motor pool'),()=>switchTab('motors')));
    refreshMessage();return;
   }
   const cards=h('div',{cls:'bench-specs'},
@@ -83,19 +87,50 @@ export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state
    const r=launch(control.id);if(!r?.ok){say(r??{ok:false});refreshMessage();}
   },{cls:'main','data-launch-patrol':control.id}));
   if(!trial&&!offer.cost&&(offer.service>0||offer.reason==='nested'))actions.append(btn(l('Réviser','Service')+' · '+(offer.reason==='nested'?36:offer.service)+' RQ',()=>{say(d.service(q.id));fill();}));
+  if(!m)actions.append(colourButton());
   if(loader)actions.append(btn(l('Atelier Loader','Loader workshop'),()=>switchTab('loader'),{'data-loader-workshop':''}));
   else if(!m)actions.append(btn(l('Modules de bord','Ship modules'),()=>switchTab('systems')));
-  else actions.append(btn(l('Parc','Motor pool'),()=>switchTab('motors')));
+  else actions.append(btn(l('Parc','Motor pool'),()=>switchTab('motors')),
+   btn(l('Diagnostic et liaisons','Diagnostics and links'),()=>diagnose(0,0),{'data-bus-diagnostic':''}));
   if(!m&&q.id!==UD4L.id)actions.append(btn('UD-4L',()=>{switchTab('motors');select(UD4L.id);}));
   refreshMessage();
  }
+ function colourButton(){
+  return btn(l('Livrées','Finishes'),openColours,{'data-pool-paint':''});
+ }
+ function openColours(){
+  const q=patrolCard(s.id),offer=d.offer(q.id),kit=q.shape==='loader'?d.bench.read(q.base):null;
+  const allowed=offer.reason==='nested'||offer.ok&&!offer.cost;
+  const exit=()=>{shown='';switchTab(s.tab,false);};
+  function render(){
+   const applied=d.livery(s.id);
+   const preview=(id,test=true)=>{
+    studio.motor(q,stage,kit,id);shown='';
+    badge.textContent=q.serialLabel+'  /  '+(id?paintLabel(id,tr):l('Couleurs de série','Original finish'));
+    s.feedback=test?l('Aperçu seul · la peinture reste inchangée','Preview only · paint is unchanged'):!allowed?l('Obtenez le brevet pour appliquer une livrée.','Qualify to apply a finish.'):'';
+    refreshMessage();
+   };
+   const apply=id=>{
+    const y=body.scrollTop,out=d.paint(q.id,id);
+    say(out);
+    if(out.ok){render();body.scrollTop=y;}else refreshMessage();
+   };
+   const reset=l('Rétablir la série','Restore series colours')+(q.fit?' · '+q.fit:'');
+   const pane=paintPanel({h,btn,tr,en,c,trial,applied,canPaint:allowed,reset,state:s.paint??={},apply,
+    preview:id=>preview(id),restore:()=>preview(applied,false)});
+   body.replaceChildren(tabs,h('div',{cls:'bench-rule'},h('b',{},q.serialLabel),h('small',{},q.name)),pane);
+   actions.replaceChildren(btn(l('Retour au parc','Back to motor pool'),exit,{cls:'main','data-back-pool':''}));
+   preview(applied,false);
+  }
+  render();body.scrollTop=0;
+ }
  function report(){
-  const {live,draw,budget,offline,sockets,effects}=y.load;
+  const {live,draw,budget,offline,sockets,effects,ports,isolated,online}=y.load;
   return {power:live+' / '+budget+(draw!==live?' · '+(draw-live)+' '+l('hors ligne','offline'):''),
    info:h('div',{cls:'motor-bus'},h('div',{cls:'bench-rule'},h('b',{},l('Bus de bord','Power bus')),h('b',{},live+' / '+budget)),
    h('div',{cls:'bus-effects'},Object.entries(effects).map(([k,n])=>h('span',{},word(names[k]),h('b',{},' +'+n.toFixed(1))))),
-   h('div',{cls:'bus-rack'},sockets.flatMap((list,n)=>list.map(id=>btn(deck(n)+' · '+id.slice(-3)+' ×',()=>{say(d.fit(id));fill();},
-   {cls:offline.includes(id)?'bad':'sel','data-unfit':id,title:word(names[SYSTEM_BY_ID[id].effect])})))) )};
+   h('div',{cls:'bus-rack'},sockets.flatMap((list,n)=>list.map(id=>btn(circuit(n,ports[id])+' · '+id.slice(-3)+(online.includes(id)?' ↗':'')+' ×',()=>{say(d.fit(id));fill();},
+   {cls:offline.includes(id)?'bad':isolated.includes(id)?'':'sel','data-unfit':id,title:moduleInfo(SYSTEM_BY_ID[id],en).label})))) )};
  }
  const token=q=>s.tab==='motors'?q.family:s.tab==='ships'?q.kind:q.effect;
  const tabs=h('div',{cls:'tabs'}),wrap=h('div',{cls:'pool-list'}),bar=h('div',{cls:'bench-find'}),list=h('div',{cls:'list'}),pages=h('div',{cls:'bench-pages'});
@@ -108,9 +143,9 @@ export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state
   const x=body.scrollTop;
   const select=h('select',{cls:'issue-cut','aria-label':l('Châssis','Chassis'),on:{change:e=>{s.id=e.target.value;s.feedback='';fill();}}},
    ...MOTORS.filter(a=>a.shape==='loader'&&(!a.trial||trial)).map(a=>h('option',{value:a.id,selected:a.id===s.id},a.serialLabel+'  '+a.name)));
-  const action=(slot,id)=>{say(b.fit(q.base,slot,id));fill();};
+  const action=(slot,id)=>{const r=b.fit(q.base,slot,id);if(r.ok&&slot==='paint'&&d.livery(q.id))d.paint(q.id,null);say(r);fill();};
   const paint=h('div',{cls:'loader-swatches'},LOADER_PAINTS.map(p=>{
-   const live=fit.paint===p.id;
+   const live=!d.livery(q.id)&&fit.paint===p.id;
    const label=(en?p.en:p.fr)+(b.has(p.id)?'':' · '+p.cost+' RQ');
    return btn([h('i',{style:'background:#'+p.body.toString(16).padStart(6,'0')}),h('small',{},label)],()=>action('paint',p.id),
     {cls:live?'sel':'','aria-pressed':String(live),'data-loader-paint':p.id});
@@ -128,15 +163,15 @@ export function motorScreen({h,btn,show,studio,c,lang,close,persist,launch,state
  function fill(){
   if(s.tab==='loader'){workshop();return;}
   const modules=s.tab==='systems';
-  const filter=key(s.find),items=source().filter(m=>(!s.kind||token(m)===s.kind)&&(!filter||key([m.id,m.name,m.serialLabel,token(m),m.className,m.fit,modules?word(names[m.effect]):''].join(' ')).includes(filter)));
+  const filter=key(s.find),items=source().filter(m=>(!s.kind||token(m)===s.kind)&&(!filter||key([m.id,m.name,m.serialLabel,token(m),m.className,m.fit,modules?word(names[m.effect]):'',modules?moduleInfo(m,en).label:'',modules?moduleInfo(m,en).task:''].join(' ')).includes(filter)));
   const total=Math.max(1,Math.ceil(items.length/20));
   s.page=Math.min(s.page,total-1);const jump=n=>{s.page=(s.page+n+total)%total;body.scrollTop=0;fill();};
   pages.replaceChildren(btn('‹',()=>jump(-1),{disabled:total===1,'aria-label':l('Précédent','Previous')}),
    h('span',{},items.length+' · '+(s.page+1)+' / '+total),btn('›',()=>jump(1),{disabled:total===1,'aria-label':l('Suivant','Next')}));
   list.replaceChildren(...items.slice(s.page*20,s.page*20+20).map(q=>{
    if(modules){
-    const mounted=y.rack.includes(q.id);
-    return btn([h('small',{},deck(q.deck)+' '+q.id.slice(-3)),h('span',{},word(names[q.effect])+' +'+q.rating.toFixed(1),h('small',{},q.power+' MW · '+l('niveau ','grade ')+q.level)),
+    const mounted=y.rack.includes(q.id),m=moduleInfo(q,en);
+    return btn([h('small',{},deck(q.deck)+' '+q.id.slice(-3)),h('span',{},m.name,h('small',{},m.effect+' +'+Number(q.rating.toFixed(2))+' · '+q.power+' MW · '+l('Niv. ','Lv. ')+q.level)),
      h('small',{},mounted?l('Retirer','Remove'):y.has(q.id)?l('Installer','Fit'):q.cost+' RQ')],
     ()=>{say(d.fit(q.id));fill();},{cls:'item'+(mounted?' sel':''),'data-fit':q.id});
    }

@@ -12,9 +12,10 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
  function mesh(parent,geo,m,x,y,z,w=1,h=1,d=1){
   const v=new T.Mesh(geo,m);v.position.set(x,y,z);v.scale.set(w,h,d);parent.add(v);return v;
  }
- let ring;
+ let ring,blue,white,ink;
  if(site.lanes){
   ring=keep(new T.CircleGeometry(1,32));
+  blue=signal(0x256bd2);white=signal(0xfafdfb);ink=signal(0x13100f);
   const lane=new T.Group();lane.name='lane-C-02';root.add(lane);
   for(const s of [-1,1]){
    mesh(lane,boxG,gold,3.55*s,.009,18.5,.047,.012,44);
@@ -26,7 +27,13 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
  }
  function target(e){
   const root=new T.Group(),face=new T.Group();root.name='plate-'+e.range.index;
+  const guard=e.range.holdFire,arms=[],scars=[];
   mesh(root,boxG,black,0,.105,0,.52,.163,.405);
+  if(e.range.drift)for(const sign of [-1,1]){
+   mesh(root,boxG,steel,.274*sign,.126,0,.115,.124,.312);
+   mesh(root,boxG,blue,.275*sign,.124,.16,.085,.074,.022);
+   mesh(root,boxG,hit,.275*sign,.055,0,.085,.027,.207);
+  }
   mesh(root,boxG,steel,0,.284,0,.109,.42,.122);
   root.add(face);face.position.y=.38;
   mesh(face,boxG,steel,0,.514,0,.073,.954,.049);
@@ -34,20 +41,51 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
   mesh(face,boxG,ivory,0,.834,.03,.543,.877,.005);
   mesh(face,boxG,black,0,1.33,0,.359,.304,.062);
   const bulbs=[];
-  for(const y of [.91,1.349]){
+  if(guard){
+   root.name='protected-'+e.range.index;
+   mesh(face,boxG,blue,0,.843,.036,.558,.894,.013);
+   mesh(face,boxG,blue,0,1.33,.038,.328,.277,.012);
+   for(const a of [0,Math.PI/2])mesh(face,boxG,white,0,.927,.046,.446,.14,.012).rotation.z=a;
+   for(const x of [-.21,0,.21])mesh(face,boxG,white,x,.488,.046,.108,.028,.012);
+  }else for(const y of [.91,1.349]){
    const radius=y===.91?.26:.141;
    for(let i=0;i<5;i++){
     const r=radius*(1-.19*i);mesh(face,ring,i===4?lit:i%2?ivory:black,0,y,.034+i*.001,r,r);
    }
   }
   for(const x of [-.29,.29])bulbs.push(mesh(face,boxG,lit,x,1.17,.03,.022,.253,.03));
-  return {root,face,bulbs};
+  if(e.range.pursue)for(const s of [-1,1]){
+   mesh(root,boxG,gold,.245*s,.125,.02,.128,.21,.468);
+   const elbow=mesh(face,boxG,steel,.36*s,1.02,.08,.102,.136,.284);
+   const pad=mesh(face,boxG,gold,.36*s,.99,.272,.169,.216,.127);
+   mesh(face,boxG,scarlet,.196*s,.31,0,.263,.063,.043).rotation.z=.39*s;
+   arms.push({elbow,pad});
+  }
+  return {root,face,bulbs,arms,scars};
  }
  function plate(e,time){
   const h=actor(e.id,()=>target(e));h.root.position.set(e.x,e.y,e.z);h.root.rotation.y=e.yaw;
   const dead=e.hp<=0,age=time-(e.struck??-1),fall=Math.min(1,(time-e.diedAt)*3.2);
   h.face.rotation.x=dead?-1.5*fall*fall:-.16*Math.sin(Math.PI*Math.min(1,age*5));
-  for(const b of h.bulbs)b.material=dead?dark:age<.12?hit:e.hp<e.max/2?scarlet:lit;
+  for(const b of h.bulbs)b.material=dead?dark:age<.12?hit:e.range.holdFire?blue:e.hp<e.max/2?scarlet:lit;
+  if(h.arms.length){
+   // The battering pads extend on the last beat before contact.
+   const swing=dead?0:Math.max(0,1-Math.abs(e.cool>1.3?e.cool-1.6:e.cool)/.29);
+   for(const {pad,elbow} of h.arms){
+    pad.position.z=.272+swing*.452;
+    elbow.position.z=.08+swing*.226;elbow.scale.z=.284+swing*.452;
+   }
+  }
+  for(const [i,q] of (e.range.marks??[]).entries()){
+   let scar=h.scars[i];
+   if(!scar){
+    scar=mesh(h.face,ring,lit,q.x,.91+q.y,.044,.019,.019);
+    mesh(scar,ring,ink,0,0,.0007,.66,.66);
+    h.scars.push(scar);
+   }
+   scar.material=q.grade===10?hit:lit;
+   scar.position.set(q.x,.91+q.y,.044+.00004*i);
+  }
  }
  function drop(event,time,w){
   if(!event.drop)return;
@@ -58,16 +96,16 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
    at?w.localToWorld(new T.Vector3(...at)):new T.Vector3(event.x,event.y+1.23,event.z);
   falls.set(event.id,{start,time});
  }
- function ground(feeds,time,finish,player){
+ function ground(feeds,time,finish,player,service){
   const list=feeds?.ground??[];
   for(const q of list){
    // Dormant objects retain their serial and remaining fill on the site.
    if(player&&(q.x-player.x)**2+(q.z-player.z)**2>48**2){falls.delete(q.id);continue;}
    const h=actor('dropped-feed-'+q.id,()=>{
-    const root=buildFeed(q.weapon,finish(q.weapon));root.rotation.z=-Math.PI*.5;
+    const root=buildFeed(q.weapon,finish(q.weapon),service?.(q.weapon)?.parts);root.rotation.z=-Math.PI*.5;
     root.userData.number=q.id;root.userData.rounds=q.rounds;
     const profile=armProfile(q.weapon);
-    if(profile.feed==='cell')chargeBars(root,q.rounds/profile.magCapacity);
+    if(profile.feed==='cell')chargeBars(root,q.rounds/(q.capacity??profile.magCapacity));
     const floor=-new T.Box3().setFromObject(root).min.y;
     return {root,floor};
    });
@@ -90,7 +128,7 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
  const dot=mesh(root,ballG,scarlet,0,0,0);dot.visible=false;dot.name='laser-pointer';
  function pointer(p,weapon,active){
   dot.visible=false;if(!active||!weapon?.userData.accessory)return;
-  const at=weapon.localToWorld(new T.Vector3(...weapon.userData.accessory));
+  const at=weapon.localToWorld(new T.Vector3(...(weapon.userData.pointerMuzzle??weapon.userData.accessory)));
   const cp=Math.cos(p.pitch),direction=new T.Vector3(Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp);
   const start=new T.Vector3(p.x,p.y+(p.crouch?1.05:1.6),p.z);
   const d=rayDistance(site,start.toArray(),direction.toArray(),60);

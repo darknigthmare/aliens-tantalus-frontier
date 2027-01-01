@@ -49,5 +49,6 @@ export const UD4L=MOTORS[8],M577=MOTORS[0],P5000=MOTORS[6];
 export const FAMILIES=f([...new Set(MOTORS.map(q=>q.family))]);
 export const canTake=(spec,index,action)=>Boolean((spec.remote&&index===-1?spec.actions:spec.seats[index]?.actions)?.includes(action));
 export const BOARD_SYSTEMS=f(SHIP_ROWS.map(([id,name,deck,category,level,power,effect])=>f({id,name,deck,category,level,power,effect,
- cost:Math.ceil(7+level*5+power*1.5),rating:level+power*.22})));
+ family:name.split(' Module ')[0],uplink:1+level,
+ cost:Math.ceil(7+level*5+power*1.5),rating:Math.round((level+power*.22)*100)/100})));
 export const SYSTEM_BY_ID=f(Object.fromEntries(BOARD_SYSTEMS.map(q=>[q.id,q])));

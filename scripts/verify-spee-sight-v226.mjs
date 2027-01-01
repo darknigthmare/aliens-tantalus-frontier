@@ -85,13 +85,15 @@ test('Acquisition and peripheral sweep obey separate cones, view direction, moti
 });
 test('A floating acid hit to the head interrupts the real operation, survives resume and allows emergency firing',()=>{
  const opts={...kit(),seed:8},o=createFieldOperation(opts);o.site.zeroG=true;
+ // A headset holds the HMS but leaves the face without a hard shell.
+ assert.equal(o.protection.parts.head,'headset');assert.equal(o.protection.hp('head'),null);
  o.pools.push({float:true,x:o.player.x,y:1,z:o.player.z,r:.2,until:20,vx:0,vy:0,vz:0});
  o.step(.03);const events=o.drain();
  assert.equal(events.find(q=>q.type==='hurt').zone,'head');assert.ok(events.some(q=>q.reason==='sight'));
- assert.equal(o.sight.state,'blackout');assert.equal(o.result().sightIntegrity,89);
+ assert.equal(o.sight.state,'blackout');assert.equal(events.find(q=>q.type==='hurt').amount,9);assert.equal(o.result().sightIntegrity,82);
  const b=createFieldOperation({...opts,resume:JSON.parse(JSON.stringify(o.checkpoint()))});
  assert.deepEqual(o.sight,b.sight);assert.equal(b.hms,false);assert.ok(fire(b));assert.equal(b.arsenal.rounds(),499);
- run(b,10);assert.ok(b.hms);assert.equal(b.smartgun.integrity,89);assert.ok(b.smartgun.progress<1);
+ run(b,10);assert.equal(b.hms,false);run(b,2);assert.ok(b.hms);assert.equal(b.smartgun.integrity,82);assert.ok(b.smartgun.progress<1);
  assert.ok(b.drain().some(q=>q.type==='sight'&&q.state==='online'));
 });
 test('Integrity limits, latency, outage recovery and invalid snapshots',()=>{

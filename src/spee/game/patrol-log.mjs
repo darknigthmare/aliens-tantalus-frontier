@@ -1,10 +1,12 @@
 // The duty book is owned by a career, including while its pilot is off the ship.
 // It posts each beacon, load and passenger once per world, independently of load/save count.
+import {finishById,isUnlocked} from './wardrobe.mjs';
 import {createLoaderBench} from '../core/loader-kit.mjs';
 import {M577,UD4L,P5000} from '../core/motor-pool.mjs';
 import {createPatrol,patrolCard} from './patrol.mjs';
 import {unitCondition} from './patrol-motion.mjs';
 import {createShipyard,HOME_HULL} from './shipyard.mjs';
+import {missionSupport} from './board-services.mjs';
 import {HANGAR_C} from './aboard-plan.mjs';
 const ok=more=>({ok:true,...more}),no=reason=>({ok:false,reason});
 const issued=new Set([UD4L.id,M577.id,P5000.id,HOME_HULL.id]);
@@ -12,7 +14,7 @@ export function createDutyBook(raw,ports){
  const {trial,pay,reactor,options,blocked,settle,kernel}=ports;
  if(raw&&raw.version!==1)throw Error('Unknown duty log');
  if(raw?.patrol&&blocked())throw Error('Concurrent deployments');
- const yard=createShipyard(raw?.yard??null,{trial,reactor,pay});
+ const yard=createShipyard(raw?.yard??null,{trial,reactor,pay,blocked:()=>busy()||blocked()});
  const permits=new Set((raw?.permits??[]).filter(id=>patrolCard(id)&&!patrolCard(id).trial));
  const units=new Map(),paid=new Set((raw?.paid??[]).filter(k=>typeof k==='string'&&k.length<160));
  for(const [id,values] of raw?.units??[]){
@@ -26,6 +28,16 @@ export function createDutyBook(raw,ports){
   return q?.shape==='loader'?bench.read(q.base):null;
  };
  const owned=id=>trial||issued.has(id)||permits.has(id);
+ const colours=new Map();
+ if(Array.isArray(raw?.colours)){
+  for(const entry of raw.colours){
+   if(!Array.isArray(entry)||entry.length!==2)continue;
+   const [id,value]=entry,q=patrolCard(id);
+   if(q&&owned(id)&&(trial||!q.trial)&&typeof value==='string'&&finishById(value).id===value)colours.set(id,value);
+  }
+ }
+ const livery=id=>colours.get(id)??null;
+ const paintFor=id=>({main:livery(id),apc:livery(M577.id)});
  function offer(id){
   const q=patrolCard(id);if(!q||q.trial&&!trial||q.avp&&!yard.avp)return no('loan');
   if(busy()||blocked())return no('busy');
@@ -42,13 +54,16 @@ export function createDutyBook(raw,ports){
   if(q.cost)return no('license');
   if(!trial&&(q.unit.hp<=0||q.unit.fuel<3))return no('service');
   const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id)};
-  live=createPatrol({...options(),...extra,id,trial,loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects});
+  // The simulator can staff all four helmet channels. Campaign duty retains
+  // the exact selected crew, including empty places and unavailable Marines.
+  if(trial&&(q.card.shape==='apc'||q.card.base===9||q.card.key==='ud4l'))extra.crew=undefined;
+  live=createPatrol({...options(),...extra,id,trial,colours:paintFor(id),loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects});
   return ok({patrol:live});
  }
  function resume(){
   if(!live&&pending){
    if(pending.world!==options().world)throw Error('Invalid patrol world');
-   live=createPatrol({...options(),kernel,trial,loaderFit:outfit(pending.id),avp:yard.avp},pending);pending=null;
+   live=createPatrol({...options(),kernel,trial,colours:paintFor(pending.id),loaderFit:outfit(pending.id),avp:yard.avp},pending);pending=null;
   }
   return live;
  }
@@ -105,7 +120,18 @@ export function createDutyBook(raw,ports){
   live=null;pending=null;return ok({report,...outcome});
  }
  return {
-  yard,bench,offer,launch,resume,finish,service,tow,
+  yard,bench,offer,launch,resume,finish,service,tow,livery,
+  get issuedPaint(){return {ud4l:livery(UD4L.id),m577:livery(M577.id),p5000:livery(P5000.id),loader:bench.read(P5000.base).paint};},
+  paint(id,value){
+   const q=offer(id);if(!q.ok&&q.reason!=='nested')return q;
+   if(q.cost)return no('license');
+   if(value===null){colours.delete(id);return ok({});}
+   const paint=finishById(value);
+   if(paint.id!==value)return no('unknown');
+   if(!trial&&!isUnlocked(paint,ports.unlockContext?.()??{rank:0,chapters:0,kills:0,saved:0,done:[],loyal:0}))return no('locked');
+   colours.set(id,value);
+   return ok({});
+  },
   get active(){return busy();},get trial(){return trial;},get effects(){return yard.load.effects;},
   get parked(){return kernel.state;},
   permit(id){
@@ -113,7 +139,9 @@ export function createDutyBook(raw,ports){
    if(!q.cost)return ok({cost:0});
    if(!pay(q.cost))return no('funds');permits.add(id);return ok({cost:q.cost});
   },
-  fit(id){return busy()||blocked()?no('busy'):yard.fit(id);},
+  fit(id,place){return yard.fit(id,place);},
+  route(id,action){return yard.route(id,action);},
+  support(base){return missionSupport(yard.load,base);},
   day(){
    const {repair}=yard.load.effects;
    for(const [id,u] of units){
@@ -129,7 +157,7 @@ export function createDutyBook(raw,ports){
    // The career already writes the cargo kernel. Never store a second authoritative sled.
    const cp=live?.checkpoint()??(pending?structuredClone(pending):null);
    if(cp&&!trial)delete cp.cargo;
-   return {version:1,permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
+   return {version:1,...(colours.size?{colours:[...colours]}:{}),permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
   }
  };
 }

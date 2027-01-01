@@ -1,9 +1,12 @@
 // V195 — Human figures from sculpted meshes: two bodies on one skeleton, cloth draped in Blender, M3 armour after the technical manual.
 // The files come from tools/spee-assets (see its README). This module binds them to the joints that figures.mjs animates.
+import {glovePair} from './glove-seams.mjs';
 import {fitTriggerGlove} from './trigger-contact.mjs';
+import {fitArmorShell} from './armor-wear.mjs';
+import {paintSurface} from './paint-shop.mjs';
 import {enhance} from './surface-maps.mjs';
 import {rng} from '../game/site.mjs';
-import {CAMO} from '../game/wardrobe.mjs';
+import {CAMO,finishById} from '../game/wardrobe.mjs';
 import {signMaterial} from './marine-marks.mjs';
 let T=null;const lib={},mats=new Map(),geos=new Map();
 export const humansReady=()=>Boolean(lib.male&&lib.female);
@@ -30,14 +33,59 @@ const SLOTS={dark:[0x101214,.55,.35,'arms'],gun:[0x15171a,.42,.75,'arms'],gund:[
 // Field kit: cloth, paint and signs that follow the look.
 const FIELD={pouch:o=>std('pouch'+(o.camo??''),()=>phys('cloth',o.camo?palette(o.camo)[1].clone().multiplyScalar(.8):0x3d3f30,.95)),capcloth:o=>o.top==='camo'?cloth('camo',o):cloth(typeof o.legs==='number'?o.legs:0x4a4f38,o),helm:o=>std('helm'+(o.armor??0),()=>phys('paint',o.armor??0x33352e,.5,.15)),grip:()=>std('gripk',()=>phys('arms',0x17120e,.6)),shade:()=>std('shade',()=>new T.MeshStandardMaterial({color:0x16110b,roughness:.04,metalness:.75,transparent:true,opacity:.86})),gold:()=>std('goldk',()=>phys('arms',0xb08d3e,.25,.95)),leaf:()=>std('leaf',()=>phys('cloth',0x3a2214,.85)),ash:()=>std('ashk',()=>new T.MeshStandardMaterial({color:0x5a5550,roughness:.9,emissive:0xff4a10,emissiveIntensity:.5})),screen:()=>std('screenk',()=>new T.MeshStandardMaterial({color:0x04140c,roughness:.2,emissive:0x4fd8a4,emissiveIntensity:.8})),bandana:o=>o.bandana?std('bandana'+o.bandana,()=>phys('cloth',o.bandana,.95)):signMaterial(T,'bandana')};
 const SIGN={d_cross:()=>'cross',d_flares:()=>'flares',d_flag:()=>'flag',d_rank:()=>'rank',d_wing:()=>'wing',d_name:()=>'tape',d_chestL:o=>o.marks?.markChest,d_chestR:o=>o.marks?.markChest!=='name'&&o.name?'name':null,d_back:o=>o.marks?.markBack,d_helmL:o=>o.marks?.markHelm,d_helmR:o=>o.marks?.markHelm==='tally'?'braindead':null,d_helmB:o=>o.marks?.markHelm==='tally'?'eight':null};
+const ageing={field:.29,damaged:.65,'acid-scarred':.94};
+const textile=new Set(['cloth','armor','plates','roll','jk','camo','boot','helm','capcloth']);
+const sleeves=new Set(['long','longUnder','shirtUnder','shirt','jacket']);
+const sleeveCache=new WeakMap();
 function material(slot,o,L){
+ if(o.headTint&&['m10','bandana','flight','cap','headset'].includes(o.part)&&['armor','bandana','capcloth','helm','camo','gun'].includes(slot)){
+  return slot==='armor'||slot==='helm'?plates(o.headTint,{...o,solid:true}):cloth(o.headTint,o);
+ }
+ if(o.lensTint&&o.part==='aviators'&&slot==='shade')return std('glass'+o.lensTint,()=>new T.MeshStandardMaterial({color:o.lensTint,roughness:.08,metalness:.45,transparent:true,opacity:o.lensTint===0x839d9c?.42:.88}));
+ if(o.coatId&&['armor','plates','helm'].includes(slot)){
+  const choice=finishById(o.coatId),colour=choice.look;
+  const src=std('armour-'+o.coatId,()=>phys('paint',colour.body,colour.bodyRough??.64,colour.bodyMetal??.26));
+  return paintSurface(T,src,choice,Math.max(ageing[o.wear]??0,choice.id==='acid'?.56:choice.id==='worn'?.28:0),.66);
+ }
+ const original=tailor(slot,o,L);
+ if(!original||!textile.has(slot))return original;
+ const wear=ageing[o.part==='legs'?o.legWear??o.wear:o.wear]??0;
+ const surface=wear?paintSurface(T,original,{id:'cloth',look:{}},wear,1.4):original;
+ // The archive shirt and sleeves share one skinned mesh. The seam follows
+ // the bind pose so the two dyes stay separate as the elbows move.
+ if(!['cloth','jk'].includes(slot)||!sleeves.has(o.part)||o.sleeve===undefined||o.sleeve===(slot==='jk'?o.jk:o.top)&&(!o.sleeveCamo||o.sleeveCamo===o.camo))return surface;
+ const cache=sleeveCache.get(surface)??new Map();
+ sleeveCache.set(surface,cache);
+ const key=[o.sleeve,o.sleeveCamo,L.sex,o.sleeveWear].join(':');
+ if(!cache.has(key)){
+  const m=surface.clone(),compile=surface.onBeforeCompile,prior=surface.customProgramCacheKey;
+  const swatch=o.sleeve==='camo'?palette(o.sleeveCamo??o.camo):[new T.Color(o.sleeve),new T.Color(o.sleeve)];
+  const seam=L.sex==='male'?.182:.162;
+  m.onBeforeCompile=s=>{
+   compile(s);
+   Object.assign(s.uniforms,{uSleeve:{value:swatch[0]},uSleeveB:{value:swatch[1]},uSeam:{value:seam},uSleeveAge:{value:ageing[o.sleeveWear]??0}});
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uSleeve,uSleeveB;uniform float uSeam,uSleeveAge;')
+    .replace('#include <roughnessmap_fragment>',`{
+     float seam=smoothstep(uSeam-.009,uSeam+.01,abs(vO.x));
+     float dye=vn(vO*17.);
+     vec3 thread=mix(uSleeve,uSleeveB,smoothstep(.43,.58,dye));
+     diffuseColor.rgb=mix(diffuseColor.rgb,thread*(.88+.23*dye)*(1.-uSleeveAge*.32),seam);
+    }
+    #include <roughnessmap_fragment>`);
+  };
+  m.customProgramCacheKey=()=>prior()+'-sleeve';
+  cache.set(key,m);
+ }
+ return cache.get(key);
+}
+function tailor(slot,o,L){
  if(FIELD[slot])return FIELD[slot](o);if(slot.startsWith('d_')){const k=SIGN[slot]?.(o);return k&&k!=='none'?signMaterial(T,k,o):null;}
+ if(slot==='armor'&&o.alloy)return std('alloy'+o.armor,()=>phys('paint',o.armor,.32,.78));
  if(slot==='armor')return plates(o.armor??0x5b6049,o);if(slot==='plates')return plates(o.plates??o.armor??0x5b6049,o.plates?{...o,solid:true}:o);
  if(slot==='cloth'){
   if(o.part==='legs')return cloth(o.legs,o.legCamo?{...o,camo:o.legCamo}:o);
-  if(o.sleeve!==undefined&&['long','longUnder','shirtUnder','shirt','rolls'].includes(o.part))return cloth(o.sleeve,o.sleeveCamo?{...o,camo:o.sleeveCamo}:o);
   return cloth(o.top,o);
- }if(slot==='roll')return o.top==='camo'?std('roll'+o.camo,()=>phys('cloth',palette(o.camo)[3].clone().lerp(new T.Color(0xffffff),.15),.95)):cloth(o.top,o);if(slot==='tee')return std('tee'+(o.tee??''),()=>phys('cloth',o.tee??0x8b8a78,.95));
+ }if(slot==='roll'&&o.sleeve!==undefined)return cloth(o.sleeve,o.sleeveCamo?{...o,camo:o.sleeveCamo}:o);if(slot==='roll')return o.top==='camo'?std('roll'+o.camo,()=>phys('cloth',palette(o.camo)[3].clone().lerp(new T.Color(0xffffff),.15),.95)):cloth(o.top,o);if(slot==='tee')return std('tee'+(o.tee??''),()=>phys('cloth',o.tee??0x8b8a78,.95));
  if(slot==='jk')return std('jk'+o.jk,()=>phys('cloth',o.jk,.92));if(slot==='camo')return o.top==='camo'?cloth('camo',o):cloth(o.legs==='camo'?0x4a4f38:o.legs,o);
  if(slot==='boot')return std('boot'+o.boots,()=>phys('suit',o.boots,.52));if(slot==='glove')return std('glove'+(o.glove??0),()=>phys('cloth',o.glove??0x23231e,.9));
  if(slot==='skin')return o.joe?std('joeskin',()=>phys('joe',0xd9cfc0,.36)):std('skin'+o.skin,()=>phys('skin',o.skin,.56));
@@ -78,17 +126,17 @@ const IRIS=[0x5a3a20,0x3d6a86,0x4e6b46,0x2f2018,0x7a8a90];
 // Keep trigger flexion on the firing hand. The two shipped blend shapes affect both hands.
 // Scale the two sides independently. Only the closed grip needs fingertip stabilisation.
 const grips=new WeakMap();
-function supportPose(q,curl,trigger,L){
- if(!curl&&!trigger||q.morph.grip===undefined||q.morph.trig===undefined)return q.geo;
+function supportPose(q,curl,trigger,L,off=null){
+ if(!curl&&!trigger&&!off||q.morph.grip===undefined||q.morph.trig===undefined)return q.geo;
  const src=q.geo,position=src.attributes.position;
  const cache=grips.get(src)??new Map();grips.set(src,cache);
- const variant=(curl||0)+'/'+(trigger?.id??'');
+ const variant=(curl||0)+'/'+(trigger?.id??'')+'/'+(off?.id??'');
  if(!cache.has(variant)){
   const g=src.clone();
   for(const [name,targets] of Object.entries(g.morphAttributes)){
    const rest=src.attributes[name];
    if(!rest)continue;
-   for(const [index,left,right] of [[q.morph.grip,curl||1,trigger?.curl??1],[q.morph.trig,curl?0:1,trigger?.index??1]]){
+   for(const [index,left,right] of [[q.morph.grip,off?.curl??(curl||1),trigger?.curl??1],[q.morph.trig,off?.index??(curl?0:1),trigger?.index??1]]){
     const target=targets[index];if(!target)continue;
     for(let i=0;i<position.count;i++){
      const ratio=position.getX(i)>0?left:right;
@@ -101,11 +149,12 @@ function supportPose(q,curl,trigger,L){
    }
   }
   if(trigger)fitTriggerGlove(T,L,q,g,trigger);
+  if(off)fitTriggerGlove(T,L,q,g,off);
   cache.set(variant,g);
  }
  return cache.get(variant);
 }
-export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null,supportCurl=0,triggerPose=null}={}){
+export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null,supportCurl=0,triggerPose=null,offPose=null}={}){
  const L=lib[sex],R=L.rest,root=new T.Group(),body=new T.Group();root.add(body);const B={},P=n=>new T.Vector3().setFromMatrixPosition(R[n]),mk=(n,parent=body)=>{const g=new T.Bone();g.name=n;parent.add(g);B[n]=g;return g;};
  for(const n of ['pelvis','spine','chest','neck','head','bellL','bellR']){mk(n);B[n].position.copy(P(n));}
  const limb=(a,b)=>({a:mk(a),b:mk(b)}),len=(a,b)=>P(a).distanceTo(P(b)),arms=[],legs=[];
@@ -114,16 +163,20 @@ export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,see
  for(const n of ['upR','foreR','upL','foreL','thighR','shinR','thighL','shinL']){R[n].decompose(B[n].position,B[n].quaternion,B[n].scale);}
  const pv=P('pelvis'),ch=P('chest'),sh=P('upL'),hd=P('head'),hip=P('thighL'),fit={k:L.rig.k,py:P('footL').y+(legs[0].la+legs[0].lb)*.985+pv.y-hip.y,chest:ch.y-pv.y,sh:sh.sub(ch),head:[hd.y-ch.y,hd.z],neck:[P('neck').y-ch.y,P('neck').z],hip:hip.sub(pv),ankle:P('footL').y,arm:arms[0].la+arms[0].lb,splay:Math.atan2(R.footL.elements[8],R.footL.elements[10]),grip:L.rig.grip};
  const opt={...o,skin,hairC:hairHex,iris:IRIS[(seed*7+3)%5],shaved:bald||!hairHex,jk:o.coat??(typeof o.jacket==='number'?o.jacket:[0x54606a,0x6e5b48,0x4e5a43,0x7a4e3b][seed%4])};const beardy=sex==='male'&&!o.joe&&!child?[0,.35,.15,.55,0,.8,.25][seed%7]:0;opt.beard=beardy;
- const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part=name,remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):name==='arms'||name==='gloves'?supportPose(q,supportCurl,triggerPose,L):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
+ const arm=L.parts.arms?.[0],mitt=L.parts.gloves?.[0];
+ const handsFit=(o.armor||o.sealed)&&only!=='legs'&&arm&&mitt&&L.parts.arms.length===1&&L.parts.gloves.length===1?
+  glovePair(supportPose(arm,supportCurl,triggerPose,L,offPose),supportPose(mitt,supportCurl,triggerPose,L,offPose),arm,mitt):null;
+ const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part=name,remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):name==='arms'||name==='gloves'?handsFit?.[name]??supportPose(q,supportCurl,triggerPose,L,offPose):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;m.userData.surface=slot;if(o.plating)fitArmorShell(m,name,slot,o.plating);if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
  const skel=new Map(),bind=(m,q)=>{const k=q.names.join();let s=skel.get(k);if(!s){s=new T.Skeleton(q.names.map(n=>B[n]),q.names.map(n=>L.inv[n]));skel.set(k,s);}m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.bindMode='attached';body.add(m);m.bind(s,new T.Matrix4());if(m.morphTargetInfluences)m.morphTargetInfluences.fill(0);};
  if(only==='arms'){const long=!o.rolled&&!o.bare;if(o.jacket||o.coat)wear('jacket');else if(long)wear('long');else if(o.rolled){wear('shirt');wear('rolls');}wear('arms');if(o.armor||o.sealed)wear('gloves');const h={root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,arms,legs,bells:[B.bellR,B.bellL],fit,pose({grip=0,trigger=0}){for(const [m,d] of hands){m.morphTargetInfluences[d.grip]=grip;m.morphTargetInfluences[d.trig]=trigger;}}};return h;}
  // V218: the legs alone, for the eyes that look down at them.
- if(only==='legs'){const armored=Boolean(o.armor)&&!o.jacket&&!o.coat;wear(!L.parts.bloused||o.coat||o.jacket||o.sealed||o.wings||!armored&&!o.camo?'trousers':armored&&o.greaves!==false?'bloused':'booted',{part:'legs'});wear('boots');if(armored&&o.greaves!==false)wear('greaves');return {root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,arms,legs,fit};}
+ if(only==='legs'){const armored=Boolean(o.armor)&&!o.jacket&&!o.coat;wear(!L.parts.bloused||o.coat||o.jacket||o.sealed||o.wings||!armored&&!o.camo?'trousers':armored&&o.greaves!==false?'bloused':'booted',{part:'legs'});wear('boots');if(armored&&o.greaves!==false||o.plating&&o.greaves)wear('greaves');if(o.plating&&o.kit?.includes('kneepads'))wear('kneepads');return {root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,arms,legs,fit};}
  wear('head');wear('eyes');if(!o.joe)wear('lashes');const long=!o.rolled&&!o.bare,armored=Boolean(o.armor)&&!o.jacket&&!o.coat;
  if(o.jacket||o.coat){wear('jacket');wear('teeCollar');if(o.coat)wear('coat');}
  else if(o.bare)wear('tank');else if(long){wear(armored?'longUnder':'long');wear('collar');}else{wear(armored?'shirtUnder':'shirt');wear('rolls');wear('teeCollar');}
  if(o.harness&&!o.armor&&!o.jacket&&!o.coat)wear('braces');
  wear('arms');if(o.armor||o.sealed)wear('gloves');wear(!L.parts.bloused||o.coat||o.jacket||o.sealed||o.wings||!armored&&!o.camo?'trousers':armored&&o.greaves!==false?'bloused':'booted',{part:'legs'});wear('boots');if(!o.coat&&!(o.jacket&&!o.armor))wear('belt');
+ if(!armored&&o.plating&&o.greaves)wear('greaves');
  if(armored){wear('m3',{remap:null});if(o.lamp)wear('lamp');if(!o.noBells)wear('bells',{remap:{armor:'plates'}});if(o.greaves!==false)wear('greaves');wear('gear');for(const n of ['markL','markR','markBack'])wear(n);}
  const sculpted=L.parts.flight&&['m10','dark','flight','cap','bandana'].includes(wearsHelmet)?wearsHelmet==='dark'?'m10':wearsHelmet:wearsHelmet==='m10'?'m10':null;if(sculpted){wear(sculpted);if(sculpted==='m10')wear('markHelm');}
  if(L.parts.flight&&!o.jacket&&!o.coat&&!o.joe&&!o.bare&&(o.rank||o.camo&&outfit==='marine'))wear(long?'patchLong':'patchShort');if(o.wings)wear('wings');

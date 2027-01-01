@@ -1,5 +1,6 @@
 // V226. The deck C racks keep their old save keys. The stores counter uses the stable Tantalus IDs.
 // Capacities, handling, prices and effects are gameplay tuning, never a claim about a real mechanism.
+import {AFE_PARTS} from './afe-parts.mjs';
 import {ARM_ROWS, RANGE_ROWS, RESEARCH_LINKS} from './stores-data.mjs';
 const frozen=Object.freeze;
 const LEGACY=frozen({
@@ -62,7 +63,13 @@ export const modelForSource=sourceId=>bySource.get(sourceId)??null;
 export const fieldArms=frozen(ARMORY.map(p=>p.id));
 export const catalogNames=frozen(Object.fromEntries(ARMORY.map(p=>[p.id,p.name])));
 export const catalogFire=frozen(Object.fromEntries(ARMORY.map(p=>[p.id,p.fire])));
-export const editionFor=p=>p.finish?['issue','black','company','acid'][p.finish]:'issue';
+// The base platform owns grips, moving parts and the magazine well. Each
+// catalog serial keeps its own progress, paint, wear and ammunition ledger.
+export function modelWeapon(id){
+ const p=byId.get(id);
+ return p?.base===263?LEGACY[5]:p?.base===266?LEGACY[1]:LEGACY[p?.base]??id;
+}
+export const editionFor=p=>p.finish?['issue','field','veteran','prototype'][p.finish]:'issue';
 
 const box=p=>p.feed==='box'&&!['sentry','explosive'].includes(p.kind);
 const rifle=p=>['Rifle','Sniper','SMG'].includes(p.role);
@@ -88,8 +95,8 @@ part('ub-u1','underbarrel','U1 · grenades','U1 · grenades',pulse);
 part('ub-m240-tape','underbarrel','Jumelage M240','M240 coupling',pulse,95,2,.38);
 part('fc-safe','fire_control','Sûreté','Safety',p=>p.ranged);
 part('fc-single','fire_control','Coup par coup','Single fire',p=>box(p)||p.feed==='cell');
-part('fc-auto','fire_control','Automatique','Automatic',p=>box(p)&&rifle(p),45,2);
-part('fc-burst','fire_control','Rafale de trois','Three-round burst',p=>p.mode==='burst-3'||[236,247].includes(p.base));
+part('fc-auto','fire_control','Automatique','Automatic',p=>box(p)&&(rifle(p)||p.base===255),45,2);
+part('fc-burst','fire_control','Rafale de trois','Three-round burst',p=>p.mode==='burst-3'||[236,247,253].includes(p.base));
 part('mag-standard','magwell','Magasin standard','Standard magazine',box);
 part('mag-fastdrop','magwell','Éjection rapide','Quick release',box,35);
 part('mag-silent-seat','magwell','Insertion amortie','Quiet seating',box,30);
@@ -122,11 +129,14 @@ part('tantalus-m240-tank','tank_mount','Cuve renforcée','Reinforced tank',p=>p.
 part('tantalus-uscm-finish','cosmetic','Marquage USCM','USCM stencil',p=>[1,2,5,6].includes(p.base),20,2);
 export const MODULES=frozen(all);
 export const MAX_SLOTS=5;
-const moduleIndex=new Map(all.map(m=>[m.id,m]));
+export const ACCESSORIES=frozen([...MODULES,...AFE_PARTS]);
+const moduleIndex=new Map(ACCESSORIES.map(m=>[m.id,m]));
 export const moduleById=id=>moduleIndex.get(id)??null;
 export function canFit(weaponId,parts,id){
  const p=armProfile(weaponId),mod=moduleById(id);
  if(!p||!mod||!mod.when(p))return {ok:false,reason:'incompatible'};
+ if(mod.stats?.pointer&&Object.entries(parts).some(([slot,key])=>slot!==mod.slot&&(key==='rail-pointer'||moduleById(key)?.stats?.pointer))||
+    id==='rail-pointer'&&Object.entries(parts).some(([slot,key])=>slot!==mod.slot&&moduleById(key)?.stats?.pointer))return {ok:false,reason:'duplicate'};
  if(!parts[mod.slot]&&Object.keys(parts).length>=MAX_SLOTS)return {ok:false,reason:'full'};
  if(mod.slot==='grip'&&parts.underbarrel==='ub-m240-tape'||id==='ub-m240-tape'&&parts.grip)return {ok:false,reason:'clash'};
  return {ok:true,slot:mod.slot};
@@ -147,7 +157,7 @@ export function mastery(xp=0){
 export function modifiers(parts={}){
  const heavy=parts.belt_harness==='tantalus-m56-harness',light=parts.side_rail==='rail-light',pointer=parts.side_rail==='rail-pointer';
  const scope={'optic-4x':4,'optic-8x':8,'tantalus-m41a-optic':1.65}[parts.optic]??1;
- return frozen({quiet:parts.magwell==='mag-silent-seat',repeater:parts.optic==='opt-m41a-counter',
+ const mods={capacity:1,quiet:parts.magwell==='mag-silent-seat',repeater:parts.optic==='opt-m41a-counter',
   folded:parts.stock==='stock-fold',tank:parts.tank_mount==='tantalus-m240-tank',ir:parts.optic==='optic-ir-smartgun',
   weight:Object.values(parts).reduce((sum,id)=>sum+(moduleById(id)?.kg??0),0),scope,light,pointer,
   spread:(parts.grip==='tantalus-m41a-grip'?.81:parts.grip?.87:1)*(pointer?.94:1)*(heavy?.84:1)*(parts.tank_mount==='tank-valve'?.85:1),
@@ -156,5 +166,13 @@ export function modifiers(parts={}){
   reload:parts.magwell==='mag-fastdrop'?.78:parts.magwell==='mag-silent-seat'?1.13:parts.magwell==='mag-speedloader'?.59:parts.belt_harness==='mag-belthook'?.9:1,
   flash:parts.muzzle==='muzzle-flashguard'?.9:parts.muzzle==='muzzle-suppressor'?.5:1,
   cooldown:parts.cell_port==='port-overcharge'?1.5:1,shield:parts.shield_arm==='shield-predator',selector:parts.fire_control,
-  paired:parts.underbarrel==='ub-m240-tape',tip:parts.projectile_head});
+  paired:parts.underbarrel==='ub-m240-tape',tip:parts.projectile_head};
+ for(const id of Object.values(parts)){
+  const stats=moduleById(id)?.stats;
+  if(stats)for(const [key,value] of Object.entries(stats)){
+   if(typeof value==='boolean')mods[key]=value;
+   else mods[key]*=value;
+  }
+ }
+ return frozen(mods);
 }

@@ -1,0 +1,64 @@
+#patrol-ui.using-driver>div,#patrol-ui .apc-driver[hidden],#patrol-ui .apc-driver [hidden]{display:none}
+.apc-driver{
+ --p:clamp(7px,1.3vw,20px);position:absolute;inset:max(var(--p),env(safe-area-inset-top)) max(var(--p),env(safe-area-inset-right)) max(var(--p),env(safe-area-inset-bottom)) max(var(--p),env(safe-area-inset-left));
+ display:flex;flex-direction:column;justify-content:space-between;font:600 clamp(12px,1.02vw,17px)/1.22 var(--disp);color:#e2edde
+}
+.apc-driver .ad-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.apc-driver .ad-heading,.apc-driver .ad-status{display:grid;gap:3px;padding:.44em .85em;background:#081713eb;border-left:3px solid #38805e}
+.apc-driver .ad-heading b,.apc-driver .ad-warning{color:#ffd088}
+.apc-driver .ad-heading b{font-size:1.13em}
+.apc-driver .ad-status output{font-size:.92em;white-space:pre-wrap}
+.apc-driver button{
+ pointer-events:auto;min-height:40px;padding:.53em .93em;font:inherit;border:1px solid #49635a;
+ color:#e4eedf;background:#0d211eea;text-align:center;touch-action:manipulation
+}
+.apc-driver button:hover,.apc-driver button:focus-visible{background:#29483b}
+.apc-driver button[aria-pressed=true]{color:#a1f2c0;background:#15392d}
+.apc-driver button.ad-marked{border-color:#ffcd7d;color:#ffcd7d;background:#382d16}
+.apc-driver button[data-helm=primary]{background:linear-gradient(#ffdd97,#dfaa51);color:#1c160b;max-width:49%;min-height:44px}
+.apc-driver .ad-bank{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:min(454px,72vw);align-self:flex-end;
+ padding:7px;border:1px solid #4d685a;background:#04100eee;box-shadow:0 10px 24px #0005
+}
+.apc-driver .ad-bank button{padding-inline:3px}
+.apc-driver.ad-passenger .ad-bank{align-self:center}
+@media(max-height:500px){
+ .apc-driver{--p:5px;font-size:11px}
+ .apc-driver button{min-height:32px}
+ .apc-driver .ad-heading,.apc-driver .ad-status{padding:.32em .6em}
+ .apc-driver button[data-helm=primary]{min-height:36px}
+}
+@media(max-width:600px){
+ .apc-driver{--p:5px;font-size:11px}
+ .apc-driver button{min-height:38px;padding:.42em .72em}
+ .apc-driver .ad-row{gap:4px}
+ .apc-driver .ad-heading,.apc-driver .ad-status{padding:.42em .58em}
+ .apc-driver .ad-bank{width:100%;margin-top:auto;margin-bottom:12px}
+ .apc-driver .ad-status output{font-size:10px}
+}
+
+.apc-driver .ad-pedals{
+ position:absolute;bottom:55px;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none
+}
+.apc-driver .ad-pedals button{
+ touch-action:none;user-select:none;min-height:48px;min-width:48px;padding:.22em;background:#0c1a17cf;font-size:1.55em
+}
+.apc-driver .ad-pedals button[data-helm-pedal=brake]{color:#ffdc94;font-size:1.1em;background:#35291ecf}
+.apc-driver .ad-pedals button:active{border-color:#ffcf74;background:#675335}
+.apc-driver .ad-summary{display:none}
+@media(max-height:500px){
+ .apc-driver .ad-pedals{bottom:42px}
+ .apc-driver .ad-pedals button{min-height:40px;min-width:42px}
+}
+@media(max-width:600px){
+ .apc-driver .ad-summary{
+  display:block;position:absolute;align-self:center;top:58px;background:#081713eb;padding:.54em .76em;
+  color:#a5ebc2;border-bottom:1px solid #498263;max-width:100%;text-align:center;white-space:pre-wrap
+ }
+ .apc-driver .ad-status{max-width:65%}
+}
+@media(max-width:350px){
+ .apc-driver .ad-pedals button{min-width:41px}
+ .apc-driver .ad-row button{padding-inline:.4em}
+ .apc-driver .ad-heading{max-width:46%}
+}

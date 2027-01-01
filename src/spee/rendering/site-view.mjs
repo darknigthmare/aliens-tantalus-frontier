@@ -1,3 +1,4 @@
+import {paintIssued} from './fleet-paint.mjs';
 import {approachLandingPoint} from '../game/approach.mjs';
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
 import {buildLandmark} from './landmarks-view.mjs';
@@ -248,7 +249,7 @@ export function buildColonyBuilding(T,b){
 }
 
 const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.has(key))envs.set(key,createEnvironment(T,renderer,o).texture);return envs.get(key);}
-export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null}={}){
+export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null,motorPaint=null}={}){
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
  const outsideAt=eye=>site.outdoorAt?site.outdoorAt(eye.x,eye.z):!site.indoor||Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
@@ -309,9 +310,9 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    weather.material.onBeforeCompile=q=>{q.uniforms.dry=shared.dry;q.vertexShader='uniform float dry;\n'+q.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nif(length(mvPosition.xyz)<dry)gl_Position=vec4(2.,2.,2.,1.);');};root.add(weather);}
  }
  // The way in.
- if(site.deck!=='C'&&((site.env==='surface'&&!site.colony)||(site.indoor&&site.rooms[0].open&&!lived(site))||site.ship?.full)){const s=buildDropship(),at=approachLandingPoint(site);s.position.set(at.x,at.y,at.z);root.add(s);root.userData.arrivalDropship=s;}
+ if(site.deck!=='C'&&((site.env==='surface'&&!site.colony)||(site.indoor&&site.rooms[0].open&&!lived(site))||site.ship?.full)){const s=paintIssued(T,buildDropship(),'ud4l',motorPaint),at=approachLandingPoint(site);s.position.set(at.x,at.y,at.z);root.add(s);root.userData.arrivalDropship=s;}
  if(site.deck==='C'){
-  const s=buildDropship(),a=buildApc(),l=buildLoader();s.position.set(site.ship.x,0,site.ship.z);s.rotation.y=site.ship.yaw;a.position.set(site.apc.x,0,site.apc.z);a.rotation.y=site.apc.yaw;l.position.set(site.loader.x,site.loader.y,site.loader.z);l.rotation.y=site.loader.yaw;root.add(s,a,l);root.userData.hangarVehicles={dropship:s,apc:a,loader:l};
+  const s=paintIssued(T,buildDropship(),'ud4l',motorPaint),a=paintIssued(T,buildApc(),'m577',motorPaint),l=paintIssued(T,buildLoader(),'p5000',motorPaint);s.position.set(site.ship.x,0,site.ship.z);s.rotation.y=site.ship.yaw;a.position.set(site.apc.x,0,site.apc.z);a.rotation.y=site.apc.yaw;l.position.set(site.loader.x,site.loader.y,site.loader.z);l.rotation.y=site.loader.yaw;root.add(s,a,l);root.userData.hangarVehicles={dropship:s,apc:a,loader:l};
   const strips=[],mark=(x,z,w,d)=>{strips.push({min:[x-w/2,.006,z-d/2],max:[x+w/2,.014,z+d/2]});};
   for(const x of [-14,14])mark(x,28,.08,18);for(const z of [19,37])mark(0,z,28,.08);
   for(const x of [-2.6,2.6])mark(site.apc.x+x,site.apc.z,.08,9);for(const z of [-4.5,4.5])mark(site.apc.x,site.apc.z+z,5.2,.08);
@@ -325,7 +326,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   const first=Math.min(...[...rows.values()].map(r=>r.z)),last=Math.max(...[...rows.values()].map(r=>r.z));for(const r of rows.values())B(Math.max(3,Math.max(r.b,0)-Math.min(r.a,0)+4),.05,2.2,track,(Math.max(r.b,0)+Math.min(r.a,0))/2,.0,r.z-1.2);B(3.6,.055,Math.max(2,first-site.spawn.z+2),track,0,0,(first+site.spawn.z)/2-1);
   for(let z=site.spawn.z;z<first-3;z+=6)for(const s of [-1,1]){B(.1,.9,.1,yl,s*2.6,.45,z);B(.12,.1,.12,mat('win',0x140f05,{emissive:0xffd58a,glow:1.3}),s*2.6,.95,z);}
   const px=-3.6,pz=site.spawn.z+6.8;B(2,2.1,.7,mat('postb',0x4d5a55,{rough:.6,metal:.35}),px,1.05,pz);B(2.2,.14,1.5,yl,px,2.35,pz-.3);B(1.3,.75,.05,mat('scrn',0x031209,{emissive:0x5dffa0,glow:.9}),px,1.55,pz-.37);B(1.5,.1,.5,pole,px,1.05,pz-.55);B(.06,2.6,.06,pole,px+.95,3.2,pz);
-  root.add(fuse(T,g));if(!site.m577Cargo){const a=buildApc();a.position.set(7,0,site.spawn.z+5);a.rotation.y=.5;root.add(a);}}
+  root.add(fuse(T,g));if(!site.m577Cargo){const a=paintIssued(T,buildApc(),'m577',motorPaint);a.position.set(7,0,site.spawn.z+5);a.rotation.y=.5;root.add(a);}}
  const amb=new T.HemisphereLight(outdoor&&!site.indoor?S.sun:0xc4d2dc,outdoor&&!site.indoor?S.ground:0x4c463c,pal.ambient*(site.indoor?1.35:1.25));root.add(amb);
  const pool=Array.from({length:quality>.8?7:quality>.5?5:3},()=>{const l=new T.PointLight(pal.lamp,0,17,1.7);root.add(l);return l;});
  scene.fog=new T.Fog(outdoor&&!site.indoor?new T.Color(S.low).multiplyScalar(.8):pal.fog,site.indoor?(quality>.5?26:14):site.colony?70:26,site.indoor?(quality>.5?95:52):site.colony?260:(S.rain||S.snow||S.dust?120:165));

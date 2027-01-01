@@ -1,5 +1,8 @@
 // Primitive replacements for missing meshes. Coordinates in the grip frame (+X left, +Z forward).
 // A feed, pump, bolt or attachment can be addressed independently of the furniture.
+import {magazineCapacity} from '../core/arsenal-1to1.mjs';
+import {modifiers} from '../core/armory.mjs';
+import {attachParts} from './arm-sockets.mjs';
 import {stowAmount} from '../game/offhand.mjs';
 import {transferAt,POCKET_TIME,DRAW_TIME} from '../game/handling.mjs';
 const DETACHABLE=new Set(['box','drum','cell','tank']);
@@ -132,11 +135,20 @@ export function primitiveArm(E,g,p){
    vents(g,w*.5+.001,len-.096,4,y+.016,.019);mark(w*.5,len-.101);
   }
   if(bolt){
-   tube(g,k,.006,.02,muzzle+.092,y+.046);tube(g,d,.015,muzzle+.076,muzzle+.124,y+.046,0,8,.001);
+   const nocked=tag(group(g),'nocked-bolt');
+   tube(nocked,k,.006,.02,muzzle+.092,y+.046);tube(nocked,d,.015,muzzle+.076,muzzle+.124,y+.046,0,8,.001);
    u.muzzle=[0,y+.046,muzzle+.124];
    if(isBow)for(const s of [-1,1]){add(g,plateG(.362,.019,.036),b,s*.162,y,.411,0,s*.51);add(g,boxG(.004,.004,.357),k,s*.158,y,.239,0,s*1.12);}
   }
-  if(p.kind==='rotary')for(let j=0;j<6;j++)tube(g,k,.012,muzzle-.027,muzzle+.103,y+.034*Math.sin(j*Math.PI/3),.034*Math.cos(j*Math.PI/3));
+  if(p.kind==='rotary'){
+   const mount=tag(group(g,0,y,muzzle+.103),'rotary-barrels');
+   for(let j=0;j<6;j++){
+    const x=.034*Math.cos(j*Math.PI/3),h=.034*Math.sin(j*Math.PI/3);
+    tube(mount,k,.012,-.13,0,h,x);tube(mount,d,.007,-.001,.001,h,x);
+   }
+   tube(mount,k,.048,-.059,-.042);tube(mount,hi,.047,-.044,-.039);
+   u.muzzle=[0,y,muzzle+.103];
+  }
   if(!compact)screws(g,w*.5,[[rear+.04,y-.026],[len-.025,y-.018]]);
  }
  if(DETACHABLE.has(p.feed)||p.feed==='belt'){
@@ -149,11 +161,11 @@ export function primitiveArm(E,g,p){
 
 // A display canted toward the eye remains on the left face in the world and while inspecting.
 export function finishArm(E,g,p,parts={}){
- const {T,mat,boxG,cylG,plateG,add,group,steel,dark,body,tube,scopeOn,railOn,lens}=E;
+ const {T,mat,boxG,cylG,plateG,add,group,steel,dark,body,tube}=E;
  const k=steel(),d=dark(),b=body(),u=g.userData,id=p.id;
- const amber=mat('imark',0xe1a334),red=mat('led',0xd52b1a,{emissive:0xff2211,glow:1.9}),blue=mat('led',0x699ea1,{emissive:0x91ffef,glow:1.2});
- const fore=u.fore[2],top=u.top??new T.Box3().setFromObject(g).max.y,short=u.pistol;
- u.parts={...parts};u.kind=p.kind;u.feed=p.feed;u.role=p.role;u.feedCapacity=p.magCapacity;
+ const amber=mat('imark',0xe1a334);
+ const fore=u.fore[2],short=u.pistol;
+ u.parts={...parts};u.kind=p.kind;u.feed=p.feed;u.role=p.role;u.feedCapacity=magazineCapacity(id,modifiers(parts));
  const role=p.feed==='tank'?'tank':p.feed==='belt'?'drum':'magazine';
  let m=g.getObjectByName(role);
  if(!m&&DETACHABLE.has(p.feed)){
@@ -165,6 +177,21 @@ export function finishArm(E,g,p,parts={}){
   u.feedAt=ctr.divideScalar(g.scale.x).toArray();
   u.feedAt[1]=Math.max(-.171,u.feedAt[1]-.027);
  }
+ // Dedicated secondary receivers follow the primary barrel. The feed and
+ // support hand remain behind the mount, and the bore owns its own FX socket.
+ if([202,212,227,308,310,312,313].includes(p.base)){
+  const fire=p.base===313,r=fire?.017:.024,start=p.base===202?.243:.236;
+  const z=u.muzzle[2]-(fire?.013:.044),y=u.muzzle[1]-.061;
+  const block=tag(group(g,0,y,0),fire?'aux-burner':'aux-launcher');
+  tube(block,k,r,start,z);
+  tube(block,b,r+.006,start+.006,z-.057);
+  for(const at of [start+.024,z-.083])add(block,plateG(r*2+.009,.067,.028),k,0,.026,at);
+  tube(block,d,r+.003,z-.046,z);
+  tube(block,fire?amber:k,r+.004,z-.043,z-.032);
+  tube(block,mat('hole',0x050604),r-.005,z,z+.001);
+  u[fire?'flameMuzzle':'glMuzzle']=[0,y,z+.004];
+  u.fore=[0,y-r-.024,Math.min(z-.139,fore)];
+ }
  if(p.hasLedCounter){
   const frame=tag(group(g,.041,-.006,.125),'left-counter');
   frame.rotation.y=Math.PI*.629;
@@ -174,86 +201,7 @@ export function finishArm(E,g,p,parts={}){
   const pos=new T.Vector3(0,0,.0111).applyQuaternion(frame.quaternion).add(frame.position);
   u.led=[...pos.toArray(),.049,.023,frame.rotation.y];
  }else if(u.led)delete u.led;
- for(const [slot,part] of Object.entries(parts)){
-  const a=tag(group(g),'socket-'+slot);a.userData.module=part;
-  switch(slot){
-   case 'optic':{
-    const y=top+.016;
-    if(part==='opt-m41a-counter'){
-     add(a,boxG(.055,.032,.034),k,0,y,-.031);
-     u.ledMirror=[0,y,-.0482,.047,.024,Math.PI];
-    }else if(['optic-8x','optic-4x'].includes(part))scopeOn(a,-.045,y+.021,part==='optic-8x'?.27:.181,part==='optic-8x'?.026:.019);
-    else if(part==='optic-iron'){
-     for(const z of [-.027,short?.095:.233])add(a,boxG(.008,.015,.013),k,0,top+.006,z);
-    }else{
-     add(a,boxG(.053,.015,.063),k,0,y-.014,.066);
-     for(const x of [-.02,.02])add(a,boxG(.005,.04,.028),k,x,y+.012,.066);
-     add(a,boxG(.044,.004,.028),k,0,y+.032,.066);
-     add(a,boxG(.003,.003,.003),part==='optic-ir-smartgun'?blue:red,0,y+.011,.066);
-    }
-    u.top=new T.Box3().setFromObject(a).max.y;break;
-   }
-   case 'side_rail':{
-    const z=Math.max(.107,fore-.089);
-    add(a,boxG(.023,.037,.113),k,.035,.034,z);
-    if(part==='tantalus-m41a-rail'){for(let i=0;i<6;i++)add(a,boxG(.013,.041,.009),d,.047,.034,z-.045+i*.018);break;}
-    const r=part==='rail-light'?.021:.011;
-    tube(a,d,r,z-.06,z+.089,.038,.06);tube(a,k,r+.005,z+.055,z+.084,.038,.06);
-    tube(a,part==='rail-light'?blue:red,r-.003,z+.089,z+.091,.038,.06);
-    u.accessory=[.06,.038,z+.092];break;
-   }
-   case 'muzzle':{
-    const [x,y,z]=u.muzzle,length=part==='muzzle-flashguard'?.051:part==='sound-suppressed'?.098:.168;
-    tube(a,d,.022,z-.021,z+length,y,x);tube(a,k,.023,z+length-.014,z+length-.003,y,x);
-    tube(a,mat('hole',0x030403),.011,z+length,z+length+.001,y,x);
-    u.muzzle=[x,y,z+length];break;
-   }
-   case 'grip':{
-    const y=u.fore[1];
-    add(a,plateG(.035,.146,.039),k,0,y-.041,fore,-.06);
-    for(let i=0;i<5;i++)add(a,boxG(.036,.006,.041),d,0,y-.04-i*.015,fore+.004);
-    u.fore=[0,y-.064,fore+.004];u.left='vertical';break;
-   }
-   case 'stock':{
-    if(part==='stock-fold'){
-     const original=g.getObjectByName('stock');if(original)original.visible=false;
-     add(a,boxG(.017,.024,.265),b,.041,.057,.042);add(a,boxG(.023,.107,.019),d,.042,.061,.181);
-    }else add(a,plateG(.054,.128,.037),d,...u.butt);
-    break;
-   }
-   case 'underbarrel':{
-    if(part==='ub-u1'){tube(a,k,.031,.257,.324,-.016);add(a,boxG(.066,.008,.02),amber,0,.009,.263);break;}
-    break;
-   }
-   case 'cosmetic':{
-    const tone=part==='skin-uscm-worn'?mat('scuff',0x8e8477):part==='skin-prop-authentic'?amber:mat('stencil',0xe4e5cf);
-    for(let i=0;i<3;i++)add(a,boxG(short?.043:.064,.02,.005),tone,0,.032,(short?.021:.092)+i*.012,.39);
-    break;
-   }
-   case 'projectile_head':{
-    const [x,y,z]=u.muzzle;tube(a,part==='projectile-shock'?blue:red,.019,z-.03,z+.021,y,x,8,.001);break;
-   }
-   case 'shield_arm':add(a,plateG(.222,.32,.022),k,.12,-.06,.096,0,.56);break;
-   case 'fire_control':{
-    const state=['fc-single','fc-auto','fc-safe','fc-burst'].indexOf(part);
-    add(a,cylG(.013,.013,short?.045:.073),d,0,.01,.018,0,0,Math.PI/2);
-    add(a,boxG(.004,.027,.007),state===2?red:amber,short?.024:.039,.01,.018,state*.74);break;
-   }
-   case 'belt_harness':{
-    for(const s of [-1,1])add(a,plateG(.017,.117,.086),b,s*.05,-.055,.236,-.28);
-    add(a,boxG(.102,.013,.065),k,0,-.111,.252);break;
-   }
-   case 'tank_mount':case 'cell_port':case 'magwell':case 'chamber':{
-    if(m){
-     const x=p.feed==='tank'?.058:.025,ctr=u.feedAt;
-     m.add(a);a.position.set(ctr[0]-m.position.x,ctr[1]-m.position.y,ctr[2]-m.position.z);
-     add(a,boxG(x*2,.011,p.feed==='tank'?.085:.064),part==='mag-fastdrop'?amber:k);
-     add(a,boxG(.01,.029,.019),part==='port-overcharge'?blue:amber,x,.009);
-    }else add(a,boxG(.052,.021,.057),k,0,.018,.063);
-    break;
-   }
-  }
- }
+ attachParts(E,g,p,parts,m);
  if(parts.underbarrel==='ub-m240-tape'||p.base===266){
   const a=g.getObjectByName('socket-underbarrel')??tag(group(g),'paired-m240');
   tube(a,k,.023,.196,.644,-.049,-.048);tube(a,b,.032,.198,.428,-.049,-.048);
@@ -279,11 +227,11 @@ export function chargeBars(cell,fraction){
  }
 }
 
-export function serviceArm(g,age,{action,absent=false,pairedAbsent=false,fraction=1}={}){
+export function serviceArm(g,age,{action,absent=false,pairedAbsent=false,pairedOff=false,fraction=1}={}){
  const u=g.userData;if(!u.kind)return;
  const t=action?.progress??0,loading=action?.action==='reload',check=action?.action==='check';
  const paired=g.getObjectByName('paired-tank'),own=u.container&&g.getObjectByName(u.container);
- if(paired)paired.visible=!pairedAbsent;
+ if(paired){paired.visible=!pairedAbsent;paired.parent.visible=!pairedOff;}
  if(own)own.visible=!absent;
  u.serviceGrip=null;u.serviceWeight=0;
  const secondary=paired&&action?.weapon==='m240_incinerator',m=secondary?paired:own,missing=secondary?pairedAbsent:absent;
