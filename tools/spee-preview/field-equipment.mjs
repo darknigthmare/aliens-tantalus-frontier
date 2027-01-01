@@ -1,7 +1,7 @@
 // Controls and readouts use the operation's accepted equipment state.
 import {armProfile} from '../../src/spee/core/armory.mjs';
 const sentryName=q=>armProfile(q.issue)?.name??'UA-571-C';
-export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,checkpoint=()=>{}}){
+export function createFieldEquipment({sightOverlay=null,G,h,btn,sheet,hide,keyName,L,put,project,checkpoint=()=>{}}){
  let pending=null;
  const queue=(op,action)=>{pending={op,action};hide();};
  const stateName=q=>({hold:'standby',searching:'ready',friendly:'iff',servicing:({reload:'reloading',recover:'recovering',orient:'orienting'})[q.task?.kind]??'standby'})[q.state]??q.state;
@@ -58,15 +58,16 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,c
    const op=G.mode==='field'?G.op:null,s=op?.smartgun,q=op?.sentryNear,command=op?.sentryCommandContext?.();
    const visible=s&&op.armed&&op.hms!==false&&s.phase!=='unavailable'&&!op.player.holstered&&!op.player.vehicle&&!op.player.loader&&!op.player.tracker&&!op.player.welding;
    const sg=document.getElementById('smartgun'),lock=document.getElementById('smartgun-lock'),sentry=document.getElementById('sentry');
+   sightOverlay?.update(op,s,visible,project);
    sg.hidden=!visible;sentry.hidden=!q&&!command?.available;lock.hidden=true;
    const modeButton=document.querySelector('[data-control="KeyJ"]'),sentryButton=document.querySelector('[data-control="KeyT"]');
    if(modeButton)modeButton.hidden=!visible;
    if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!command?.available&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
    if(visible){
     sg.dataset.phase=s.phase;
-    put('smartgun',[s.weapon,s.rounds,s.mode,s.phase,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
-     h('b',{},`${s.weapon&&s.weapon!=='m56_smartgun'?armProfile(s.weapon)?.name:'M56'} · ${s.rounds??'—'} · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
-     h('div',{},L('sg_'+s.phase)),
+    put('smartgun',[s.weapon,s.rounds,s.reserve,s.mode,s.phase,s.integrity,s.contacts?.length,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
+     h('b',{},`${s.weapon&&s.weapon!=='m56_smartgun'?armProfile(s.weapon)?.name:'M56'} · ${s.rounds??'—'} / ${s.reserve??'—'} · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
+     h('div',{},L('sg_'+s.phase)),h('div',{},'HMS '+s.integrity+' % · '+(s.contacts?.length??0)+' '+L('sg_contacts')) ,
      s.phase==='acquiring'?h('progress',{value:s.progress??0,max:1,'aria-label':L('sg_acquiring')}):null,
      h('small',{},`${keyName('KeyJ')} / L3 + Y (△) · ${L('sg_switch')}`)
     ]);

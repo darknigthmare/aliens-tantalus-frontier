@@ -134,6 +134,7 @@ export function createUscmArsenalLoadout(checkpoint=null){
   catalog:USCM_ARSENAL_1TO1,
   feeds,
   rounds(id=activeWeapon){return loaded[id]??0;},
+  stock(id=activeWeapon){return reserve[id]??0;},
   get activeLed(){return formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon]);},
   get active(){return activeWeapon;},
   get mods(){return tuning.get(activeWeapon)??plain;},

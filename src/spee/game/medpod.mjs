@@ -134,7 +134,9 @@ export function createMedPods(career,saved=null,{power=()=>career.state.ship.rea
   return s?null:{back,applied};
  }
  return {get active(){return s;},get unit(){return s?MEDPODS[s.id]:null;},
-  get visor(){return s?podVisor(career.wardrobe):null;},
+  get visor(){if(!s)return null;
+   const visor=podVisor(career.wardrobe);
+   return visor==='HMS'&&career.sight.integrity<=0?null:visor;},
   get progress(){return s?unitTime(s,MEDPODS[s.id]):0;},
   get chart(){return chartOf(career);},stopped,primary,begin,press,step,release,
   drain:()=>events.splice(0),

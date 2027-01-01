@@ -49,6 +49,8 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {loadModels,extras,EARTH} from './models.mjs';
 import {createWarMode} from './war-mode.mjs';
 import {createGameAudio} from '../../src/spee/rendering/game-audio.mjs';
+import {createSightOverlay} from './sight-overlay.mjs';
+import './sight.css';
 import './armory.css';
 import './patrol.css';
 import {createMedPodMode} from './medpod-mode.mjs';
@@ -184,7 +186,8 @@ const medic=createMedPodMode({G,canvas,hud,look,opt,release,clearKeys,audio,pers
 const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say});
 const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch});
 const cargo=createCargoMode({T,G,FIG,scene,L,persist,audio,say});
-const equipment=createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put:(...args)=>put(...args),project:point=>v3.set(point.x,point.y,point.z).project(camera),checkpoint:op=>{G.career.recordCheckpoint(op.checkpoint());persist();}});
+const sightOverlay=createSightOverlay({hud,opt,L,keyName,touchDevice});
+const equipment=createFieldEquipment({sightOverlay,G,h,btn,sheet,hide,keyName,L,put:(...args)=>put(...args),project:point=>v3.set(point.x,point.y,point.z).project(camera),checkpoint:op=>{G.career.recordCheckpoint(op.checkpoint());persist();}});
 function readInput(dt){
  const down=c=>keys.has(c)||touch.held.has(c),hit=c=>pressed.has(c),i={forward:0,side:0};
  i.forward=(down('KeyW')||down('ArrowUp')?1:0)-(down('KeyS')||down('ArrowDown')?1:0)+touch.my;i.side=(down('KeyD')||down('ArrowRight')?1:0)-(down('KeyA')||down('ArrowLeft')?1:0)+touch.mx;
@@ -685,7 +688,7 @@ function weaponHud(op,w,a,action,profile,heat){
   h('div',{},WEAPON_NAMES[w]+(profile.ranged?'  /  '+(a.reserve[w]??0):'')),
   h('small',{},[line,L('kFlare')+' '+a.flares,op.player.turrets?L('turretKit'):''].filter(Boolean).join(' · ')),
   profile.thermal?h('div',{},g.hot?L('gunHot'):'ΔT   '+heat+' %',bar(heat)):null,
-  profile.smart&&!op.hms?h('small',{},L('noHeadset')):null,
+  profile.smart&&!op.hms?h('small',{},L(op.sight.equipped?'sg_'+op.sight.state:'noHeadset')):null,
   service?h('div',{},'XP '+service.xp+'  ·  '+(opt.lang==='en'?'Wear ':'Usure ')+Math.round(service.wear)+' %'):null,
   action?.action==='check'?h('small',{},L('kAmmoCheck')+' · '+(gauge.absent?'—':gauge.capacity)):null
  ];
@@ -705,6 +708,8 @@ function fieldEvents(){
   switch(e.type){
    case'keypad':case'grip':tactile.sound(e);break;
    case'hatch':audio.play('door',e);break;
+   case'sight':audio.play(op.hms?'ok':'refuse');say(null,L('sg_'+e.state),2);break;
+   case'smartgunMode':audio.play('panel');break;
    case'weaponBlocked':audio.play('refuse');say(null,L(e.reason==='hot'?'gunHot':e.reason==='safe'?'gunSafe':'gunMissing'),1.25);break;
    case'magRecovered':say(null,L('magRecovered')+' · '+e.rounds,1.8);audio.play('reload');break;
    case'magIn':case'magSeated':case'cycle':case'handle':audio.play(e.type);break;
@@ -764,7 +769,7 @@ function updateHud(){
   const env=op.site.airless||op.site.underwater?['oxy',p.oxygen]:p.suit<99?['suit',p.suit]:null;
   put('vit',[p.health|0,p.armor|0,p.medkits,env?.[1]|0,opt.lang,SV.key(op)].join(),()=>[SV.figure(op),h('div',{cls:'row sp'},h('span',{},L('health')),h('span',{},`${Math.ceil(p.health)}`)),bar(p.health),h('div',{cls:'row sp'},h('span',{},L('armor')),h('span',{},`${Math.ceil(p.armor)}`)),env?[h('div',{cls:'row sp'},h('span',{},L(env[0])),h('span',{},`${Math.ceil(env[1])}`)),bar(env[1])]:null,h('div',{cls:'row sp'},h('span',{},L('dressings')),h('span',{},`${p.medkits}`))]);
   const w=a.activeWeapon,handling=op.handling,weapon=armProfile(w),heat=op.arsenal.heat|0;
-  put('gun',[w,handling?.action,handling?.step,heat,p.holstered,op.hms,a.loaded.m240_incinerator,a.loaded[w],a.reserve[w],a.grenades30mm,a.flares,p.reloading>0,p.vehicle&&(op.rig?rides.signature(op):p.seat),p.loader,p.tracker,Boolean(p.welding),p.welding?Math.ceil(a.welderFuelPct):0,op.armed,p.turrets,opt.lang].join(),()=>p.tracker?[h('b',{},'M314'),h('div',{},'30 m'),h('small',{},`${keyName('KeyM')} — ${L('kTracker')}`)]:p.welding?[h('b',{},L(p.welding.cut?'p_cut':'p_weld')),h('div',{},`${Math.ceil(a.welderFuelPct)} %`)]:p.loader?[h('b',{},'P-5000'),h('div',{},L('ld_claws')),h('small',{},L('ld_controls'))]:!op.armed?null:p.vehicle&&op.rig?[h('b',{},rides.corner(op)[0]),h('div',{},rides.corner(op)[1]),h('small',{},`${keyName('KeyB')} — ${L('seatNext')}`)]:p.vehicle?[h('b',{},'M577'),h('div',{},L('seat_'+p.seat)),h('small',{},`${keyName('KeyB')} — ${L('seatNext')}`)]:weaponHud(op,w,a,handling,weapon,heat));
+  put('gun',[w,handling?.action,handling?.step,heat,p.holstered,op.hms,op.sight.state,a.loaded.m240_incinerator,a.loaded[w],a.reserve[w],a.grenades30mm,a.flares,p.reloading>0,p.vehicle&&(op.rig?rides.signature(op):p.seat),p.loader,p.tracker,Boolean(p.welding),p.welding?Math.ceil(a.welderFuelPct):0,op.armed,p.turrets,opt.lang].join(),()=>p.tracker?[h('b',{},'M314'),h('div',{},'30 m'),h('small',{},`${keyName('KeyM')} — ${L('kTracker')}`)]:p.welding?[h('b',{},L(p.welding.cut?'p_cut':'p_weld')),h('div',{},`${Math.ceil(a.welderFuelPct)} %`)]:p.loader?[h('b',{},'P-5000'),h('div',{},L('ld_claws')),h('small',{},L('ld_controls'))]:!op.armed?null:p.vehicle&&op.rig?[h('b',{},rides.corner(op)[0]),h('div',{},rides.corner(op)[1]),h('small',{},`${keyName('KeyB')} — ${L('seatNext')}`)]:p.vehicle?[h('b',{},'M577'),h('div',{},L('seat_'+p.seat)),h('small',{},`${keyName('KeyB')} — ${L('seatNext')}`)]:weaponHud(op,w,a,handling,weapon,heat));
   put('sqd',op.mates.map(q=>q.id+(q.hp|0)+q.down).join()+op.order+opt.lang+(G.orders>G.time),()=>op.mates.length?[op.mates.map(q=>h('div',{},q.name,bar(q.down?0:q.hp,q.max))),G.orders>G.time?SQUAD_ORDERS.map((o,i)=>h('div',{style:o===op.order?'color:var(--amber)':''},`${L(o)}  ${i+1}`)):h('small',{},L(op.order))]:null);
   if(p.prompt){prompt=p.device?p.device.gravity?L(op.site.zeroG?'g_on':'g_off'):p.device.circuit?`${op.grid.circuits[p.device.circuit]?L('gr_cut'):L('gr_feed')} ${pair(GRID_NAMES[p.device.circuit])} (${op.grid.powerUsed}/${op.grid.powerBudget})`:p.device.kind==='lever'?(opt.lang==='en'?p.device.en:p.device.fr):L('w_'+p.device.kind):L(p.prompt.startsWith('vh_')?p.prompt:'p_'+p.prompt);if(p.prompt==='revive')prompt+=`   ${keyName('KeyQ')} : ${L(op.body.s.drag?'sv_drop':'sv_drag').toLowerCase()}`;spot=p.device?{x:p.device.x,z:p.device.z,y:op.site.ground(p.device.x,p.device.z)+DEVICE_HEIGHT[p.device.kind]}:p.prompt==='wellUp'||p.prompt==='wellDown'?{x:p.well.x,z:p.well.z,y:p.prompt==='wellUp'?2.75:.35}:p.point??p.panel?.panel??null;if(p.use>0&&p.well&&/^well/.test(p.prompt))audio.play('work_wheel');if(p.device&&p.use>0&&p.reach>0)audio.play(p.device.kind==='seam'?'weld':'work_'+p.device.kind);prog=p.prompt==='latched'?1-Math.max(0,p.latched.need)/12:p.useNeed?p.use/p.useNeed:0;}else mark=m;
   if(p.prompt==='keypad')prompt=L('p_keypad');

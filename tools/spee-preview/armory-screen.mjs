@@ -57,7 +57,9 @@ export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,t
   const labels=[l('Masse','Weight'),l('Impact','Impact'),l('Portée','Range'),l('Charge','Load')];
   const values=[(spec.weightKg+mod.weight).toFixed(1)+' kg',spec.damagePerRound,FIRE[p.id][1]+' m',p.ranged?spec.magCapacity:'—'];
   const mounted=Object.values(service.parts).map(id=>tr(moduleById(id)));
-  const note=p.smart&&!kit.hms?l('Mode manuel. Choisir le rôle Servant de smartgun au vestiaire pour activer le HMS.','Manual. Select the Smartgunner role in the locker to enable HMS.'):
+  const note=p.smart&&kit.hms?!s.loan&&c.sight.integrity===0?l('HMS hors service. Réparation dans Entretien.','HMS offline. Repair under Service.'):
+   'HMS   ·   '+(s.loan?100:c.sight.integrity)+' %   /   J   '+l('Changer de mode','Change mode'):
+   p.smart&&!kit.hms?l('Mode manuel. Choisir le rôle Servant de smartgun au vestiaire pour activer le HMS.','Manual. Select the Smartgunner role in the locker to enable HMS.'):
    (mod.paired||p.base===266)?l('Maintenir G pour le M240. Les deux armes doivent être portées.','Hold G for M240. Carry both weapons.'):
    p.kind==='sentry'?l('Tir pour poser, T pour reprendre.','Fire to deploy, T to service.'):'';
   details.replaceChildren(
@@ -75,6 +77,14 @@ export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,t
    }else if(has)controls.push(button(l('Emporter','Carry'),()=>c.take(s.id),{disabled:busy,cls:'main'}));
    controls.push(btn(l('Essayer','Try out'),mode,{'data-loan':''}));
   }else controls.push(btn(l('Ouvrir le pas de tir','Enter firing range'),()=>trial(draft(s.id)),{cls:'main','data-trial':''}));
+  if(p.smart&&s.practice)controls.push(button(kit.hms?l('Retirer le HMS','Remove HMS'):l('Porter le HMS','Fit HMS'),
+   ()=>{
+     if(kit.hms)return c.wearPart('eyes','none');
+     if(!['bandana','headset'].includes(c.wardrobe.parts?.head)){
+      const q=c.wearPart('head','bandana');if(!q.ok)return q;
+     }
+     return c.wearPart('eyes','eyepiece');
+    },{'data-hms-kit':'','aria-pressed':String(kit.hms)}));
   controls.push(btn(l('Vestiaire','Locker'),locker,{'data-locker':''}));
   actions.replaceChildren(...controls);
   feedback.textContent=s.feedback||(!s.loan&&state.op?l('Paquetage verrouillé en mission','Deployed loadout locked'):s.loan?l('Prêt sans frais. La carrière est préservée.','Free loan. Career progress is preserved.'):
@@ -127,6 +137,8 @@ export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,t
   const a=gun(),id=s.id,status=a.service(id),owns=s.loan||c.owns(id),changePaint=key=>s.loan?{ok:a.paint(id,key)}:c.paintWeapon(id,key);
   return h('div',{},h('div',{cls:'bench-rule'},h('b',{},l('Usure','Wear')),h('span',{},Math.floor(status.wear)+' %')),
    !s.loan?button(l('Réviser','Service')+' · '+Math.ceil(status.wear*.4)+' RQ',()=>c.serviceWeapon(id),{disabled:!status.wear||!owns||!!c.state.op}):null,
+   !s.loan&&armProfile(id).smart?button(l('Réparer le HMS','Repair HMS')+'  ('+c.sight.integrity+' %)  ·  '+c.sight.cost+' RQ',()=>c.serviceSight(),
+    {'data-service-hms':'',disabled:!c.sight.cost||!!c.state.op||c.sight.cost>c.state.wallet.req}):null,
    h('h3',{},l('Finition individuelle','Individual finish')),h('div',{cls:'list'},[null,...FINISH_CATALOG].map(q=>{
     const locked=!s.loan&&q&&!isUnlocked(q,c.unlockContext()),selected=(q?.id??null)===status.finish;
     return button([h('span',{},q?tr(q):l('Hériter du vestiaire','Use locker finish')),h('i',{style:'width:34px;background:#'+(q?.look.body??0x4b5140).toString(16).padStart(6,'0')})],()=>changePaint(q?.id??null),{cls:'item'+(selected?' sel':''),disabled:!owns||locked||selected,'data-finish':q?.id??'reset'});

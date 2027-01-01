@@ -1,6 +1,24 @@
 // The HMS is on the operator's left, as in the documented film still. Its lower cable disappears into the collar.
 export function createSmartgunHms(T,h,root){
  const face=h.f??h.head;face.add(root);root.name='m56_hms';
+ const screen=[];
+ // A machine shares materials between operators. Only the near-eye glass is
+ // instanced so a cable failure cannot black out the entire squad.
+ root.traverse(m=>{
+  if(m.isMesh&&m.material?.emissive?.getHex()===0xe3f0dc){
+   m.material=m.material.clone();screen.push(m.material);
+  }
+ });
+ let last='';
+ function signal(state){
+  if(last===state)return;last=state;
+  const off=['blackout','broken','absent'].includes(state);
+  for(const mat of screen){
+   mat.color.setHex(off?0x202c2f:state==='weak'?0xbf7245:0xb9e8ef);
+   mat.emissive.setHex(state==='weak'?0xff704a:0x84e8ff);
+   mat.emissiveIntensity=off?0:.91;
+  }
+ }
  const count=13,sides=6,positions=new Float32Array(count*sides*3),normals=new Float32Array(positions.length),indices=[];
  for(let i=0;i<count-1;i++)for(let j=0;j<sides;j++){const a=i*sides+j,b=i*sides+(j+1)%sides,c=a+sides,d=b+sides;indices.push(a,b,c,b,d,c);}
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(positions,3));geometry.setAttribute('normal',new T.BufferAttribute(normals,3));geometry.setIndex(indices);
@@ -18,5 +36,5 @@ export function createSmartgunHms(T,h,root){
   }
   geometry.attributes.position.needsUpdate=true;geometry.attributes.normal.needsUpdate=true;
  }
- update();return {root,cable,update,dispose(){geometry.dispose();cable.material.dispose();}};
+ update();return {root,cable,update,signal,dispose(){for(const mat of screen)mat.dispose();geometry.dispose();cable.material.dispose();}};
 }

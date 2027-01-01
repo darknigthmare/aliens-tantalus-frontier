@@ -2136,6 +2136,11 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-sight-v226.mjs",
+  "src/spee/game/helmet-sight.mjs",
+  "tools/spee-preview/sight-overlay.mjs",
+  "tools/spee-preview/sight.css",
+  "tools/spee-preview/verify-sight-browser.mjs",
   "scripts/verify-spee-medpod-v226.mjs",
   "src/spee/game/medpod.mjs",
   "src/spee/rendering/medpod-screen.mjs",

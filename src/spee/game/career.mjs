@@ -1,3 +1,4 @@
+import {sightRepairCost} from './helmet-sight.mjs';
 import {createShipboard} from './shipboard.mjs';
 import {createDutyBook} from './patrol-log.mjs';
 import {createDropshipCargo,cargoCompatible} from './dropship-cargo.mjs';
@@ -78,6 +79,11 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const tellFront=l=>{for(const e of l)if(['war','truce','pact','broken','fell','retaken','revolt','charter','seized'].includes(e.k)||e.k==='closed'&&e.b==='uscm')note(...headline(e));};
  const park=readPark(s?.park),apcCargo=createDropshipCargo(s?.apcCargo??null);
  let shelved=s?.shelved??null;const orbits={};for(const w in s?.orbits??{})if(WORLDS[w]&&Array.isArray(s.orbits[w]))orbits[w]=orbitContacts(w).filter(c=>s.orbits[w].includes(c.id)).map(c=>c.id);
+ let sightIntegrity=s?.sightIntegrity??100;
+ if(!Number.isFinite(sightIntegrity)||sightIntegrity<0||sightIntegrity>100)throw Error('Invalid HMS condition');
+ const recoverSight=result=>{
+  if(Number.isFinite(result.sightIntegrity))sightIntegrity=Math.min(sightIntegrity,Math.max(0,result.sightIntegrity));
+ };
  let wardrobe=readWardrobe(s?.wardrobe),unloaded=[...(s?.rack??[])].filter(id=>weaponSpec(id));
  let sol=s?.sol?{site:s.sol.site?placeAt(s.sol.site.lat,s.sol.site.lon):null}:null;
  let serial=s?.serial??RECRUIT_PLACES,nextRecruit=s?.nextRecruit??null,ship=readShip(s?.ship),standing=readStanding(s?.standing),job=s?.job??null,meeting=s?.meeting??null,conduct=Number.isFinite(s?.conduct)?s.conduct:80;
@@ -200,12 +206,12 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const duty=createDutyBook(s?.patrolLog??null,{
   trial:exercise,reactor:()=>ship.reactor,pay,kernel:apcCargo,pilot:()=>profile.specialty==='pilot',blocked:()=>!!op||!!sol||!!meeting?.accepted||!!(pods?pods.active:s?.pods?.visit),
   options:()=>({world:location,seed:profile.seed,difficulty:profile.difficulty,crew:squad.filter(id=>!injured[id]).map(id=>career.mate(id)),
-   perks:{...kitPerks(wardrobe,perksOf(profile.specialty)),startHealth:care.health},arsenal:career.arsenal.checkpoint(),medical:career.medical.checkpoint(),turret:turretKit}),
+   perks:{...kitPerks(wardrobe,perksOf(profile.specialty)),startHealth:care.health,sightIntegrity},arsenal:career.arsenal.checkpoint(),medical:career.medical.checkpoint(),turret:turretKit}),
   tow(){advance(2);note('M577 rapatrié par une équipe de dépannage','M577 recovered by a salvage crew');},
   settle(report,outcome){
    if(report.field){
     career.arsenal=createUscmArsenalLoadout(report.field.arsenal);
-    career.medical=createMedicalSurvivalSession(report.field.medical);shipPatient(career,report.field);
+    career.medical=createMedicalSurvivalSession(report.field.medical);shipPatient(career,report.field);recoverSight(report.field);
     stats.shots+=report.field.shots;stats.hits+=report.field.hits;
    }
    if(report.id==='hull-vesta-6'){
@@ -323,6 +329,15 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(finish!==null&&(item.id!==finish||!isUnlocked(item,career.unlockContext())))return {ok:false,reason:'locked'};
    return {ok:career.arsenal.paint(id,finish)};
   },
+  get sight(){return {integrity:sightIntegrity,cost:sightRepairCost(sightIntegrity),equipped:kitPerks(wardrobe).hms};},
+  serviceSight(){
+   if(op||duty.active)return {ok:false,reason:'deployed'};
+   const cost=sightRepairCost(sightIntegrity);
+   if(cost<=0)return {ok:false,reason:'full'};
+   if(!pay(cost))return {ok:false,reason:'funds'};
+   sightIntegrity=100;
+   return {ok:true,cost};
+  },
   serviceWeapon(id){
    if(op||!career.owns(id))return {ok:false,reason:op?'deployed':'unknown'};
    const cost=Math.ceil(career.arsenal.service(id).wear*.4);
@@ -417,7 +432,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   fieldOptions(){
    if(duty.active)throw Error('Pilot already on patrol');
    const m=find(active);if(!m)throw Error('No active mission');
-   const perks=m.archiveIsolated?{}:{...kitPerks(wardrobe,perksOf(profile.specialty)),technician:profile.specialty==='technician',startHealth:['training','archive'].includes(m.kind)||m.avp?100:care.health};
+   const isolated=['training','archive'].includes(m.kind)||m.avp;
+   const perks=m.archiveIsolated?{hms:kitPerks(wardrobe).hms}:{...kitPerks(wardrobe,perksOf(profile.specialty)),
+    technician:profile.specialty==='technician',startHealth:isolated?100:care.health,sightIntegrity:isolated?100:sightIntegrity};
    if(op&&op.missionId===m.id)return {mission:m,resume:op,squad:Object.keys(op.squad),difficulty:profile.difficulty,turret:false,perks,roster:Object.fromEntries(Object.keys(op.squad).map(id=>[id,career.mate(id)])),...rideFor(m)};
    const team=m.squad&&!squad.includes(m.squad)?[m.squad,...squad].slice(0,3):squad,kit=career.arsenal.checkpoint();kit.grenades30mm=(kit.grenades30mm??4)+(perksOf(profile.specialty).grenades??0);
    return {mission:m,seed:(profile.seed+stats.missions*17)%100000,arsenal:kit,perks,roster:Object.fromEntries(team.map(id=>[id,career.mate(id)])),medical:career.medical.checkpoint(),squad:team,turret:turretKit,difficulty:profile.difficulty,...rideFor(m)};
@@ -437,7 +454,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(result.ride&&park.units[result.ride.id]){park.units[result.ride.id]=readUnit(result.ride.id,result.ride);if(result.ride.lost)note(`${RIDES[result.ride.id].fr} remonté sur câble : à remettre en état`,`${RIDES[result.ride.id].en} winched back aboard: needs work`);if(result.ok&&result.ride.salvage){report.salvage=result.ride.salvage*PALLET_PAY;spent.req-=report.salvage;note(`${result.ride.salvage} châssis de fret ramenés`,`${result.ride.salvage} freight frames brought back`);}}
    if(!isolated){stats.civiliansSaved+=result.civiliansSaved;stats.civiliansLost+=result.civiliansLost;
     // Era records run on their own sealed kit: nothing they do reaches the ship's armoury or infirmary.
-    if(!m.weapons&&!m.unarmed)career.arsenal=createUscmArsenalLoadout(result.arsenal);career.medical=createMedicalSurvivalSession(result.medical);shipPatient(career,result);armor=Math.min(armor,60);settleContact(career,Boolean(result.contact));
+    if(!m.weapons&&!m.unarmed)career.arsenal=createUscmArsenalLoadout(result.arsenal);career.medical=createMedicalSurvivalSession(result.medical);shipPatient(career,result);recoverSight(result);armor=Math.min(armor,60);settleContact(career,Boolean(result.contact));
     const fate=rng('fate'+profile.seed+Math.floor(day)+m.id);
     for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<(result.evacuated?.includes(id)?.08:.45)){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6)-(result.evacuated?.includes(id)?2:0);}
     for(const id of squad){const c=condition[id]??=freshCondition();if(report.lost.length)c.stress=Math.min(100,c.stress+25);c.fatigue=Math.min(100,c.fatigue+24);c.stress=Math.min(100,c.stress+Math.min(30,6+result.kills*.7));if(result.ok)c.xp=Math.min(12,c.xp+1);const q=recruit(id);if(q)q.missions++;}
@@ -497,7 +514,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   sightIntegrity,pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  career.pods=pods=createMedPods(career,s?.pods,{power:()=>ship.reactor});
  return career;
