@@ -51,6 +51,7 @@ import {createWarMode} from './war-mode.mjs';
 import {createGameAudio} from '../../src/spee/rendering/game-audio.mjs';
 import './armory.css';
 import './patrol.css';
+import {createMedPodMode} from './medpod-mode.mjs';
 import {createAccessMode} from './access-mode.mjs';
 import {createPatrolMode} from './patrol-mode.mjs';
 import {makeYardSet,buildMotor} from '../../src/spee/rendering/motor-forms.mjs';
@@ -96,7 +97,7 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){tactile.close();G.walker?.systems?.leave();flight.dispose();cargo.clear();endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){medic.close();tactile.close();G.walker?.systems?.leave();flight.dispose();cargo.clear();endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
 async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
@@ -133,7 +134,7 @@ function createScreen(slot){
   h('label',{cls:'field'},h('span',{},L('difficulty')),h('select',{on:{change:e=>p.difficulty=+e.target.value}},[.7,1,1.4].map((v,i)=>h('option',{value:v,selected:v===1},L('diff'+i))))),h('label',{cls:'field'},h('span',{},L('sv_perma')),h('select',{on:{change:e=>{p.permadeath=e.target.selectedIndex===1;once.textContent=p.permadeath?L('sv_permaD'):'';}}},['sv_permaOff','sv_permaOn'].map(k=>h('option',{},L(k))))),once],
   [btn(L('enlist'),()=>{G.career=createCareer({...p,seed:(Date.now()%90000)+1000});G.slot=slot;persist();prologue();},{cls:'main'})],560,title);
 }
-async function openCareer(slot){G.career=loadCareer(store,slot);G.slot=slot;if(G.career.duty.active){await cut(()=>flight.enter(G.career.duty.resume()));return;}if(G.career.care.ended){endedScreen();return;}if(G.career.decks.airlock.s.phase==='exterior'){await cut(()=>startEva(true));return;}if(G.career.sol)await earthMaps();const passage=G.career.decks.passage;await cut(()=>passage?enterHub(passage.deck,passage):enterHub(sealed(G.career)?'D':G.career.state.completed?'A':'B'));}
+async function openCareer(slot){G.career=loadCareer(store,slot);G.slot=slot;if(G.career.duty.active){await cut(()=>flight.enter(G.career.duty.resume()));return;}if(G.career.care.ended){endedScreen();return;}if(G.career.decks.airlock.s.phase==='exterior'){await cut(()=>startEva(true));return;}if(G.career.sol)await earthMaps();if(G.career.pods.active){await cut(()=>enterHub('B'));return;}const passage=G.career.decks.passage;await cut(()=>passage?enterHub(passage.deck,passage):enterHub(sealed(G.career)?'D':G.career.state.completed?'A':'B'));}
 async function cards(list,{seconds=4.6}={}){const c=$('card');release();hud.classList.remove('on');let skip=false;c.classList.add('on');for(const text of list){if(skip)break;await new Promise(res=>{const end=()=>{clearTimeout(id);res();},id=setTimeout(end,seconds*1000);c.replaceChildren(h('p',{on:{click:end}},text),btn(L('skip'),()=>{skip=true;end();}));});}c.classList.remove('on');c.replaceChildren();}
 async function prologue(){ui.className='';G.mode='cards';await cards(PROLOGUE.map(pair));await cut(()=>enterHub('B'));}
 function creditsScreen(){sheet(L('credits'),[h('p',{},'USCM : The Perpetual Conquest'),h('p',{},opt.lang==='en'?'A fan-made, non-commercial homage. Alien, Aliens and Predator belong to their rights holders. The March of Ophir, VESTA-6 and its crew are original creations.':'Hommage de fans, non commercial. Alien, Aliens et Predator appartiennent à leurs ayants droit. La Marche d\'Ophir, le VESTA-6 et son équipage sont des créations originales.'),h('p',{},opt.lang==='en'?'3D engine: Three.js (MIT licence). All sound is synthesised while you play.':'Moteur 3D : Three.js (licence MIT). Tous les sons sont synthétisés pendant la partie.'),h('p',{},L('eg_credit'))],[],560,title);}
@@ -158,16 +159,16 @@ const clearKeys=()=>{keys.clear();pressed.clear();touch.held.clear();touch.mx=to
 addEventListener('keydown',e=>{
  if(G.rebind){e.preventDefault();const {code,back}=G.rebind;G.rebind=null;if(e.code!=='Escape'&&!/^Digit|^Arrow|^Meta|^Tab/.test(e.code)){const was=meaning(e.code);if(was&&was!==code)opt.binds[was]=actual(code);if(e.code===code)delete opt.binds[code];else opt.binds[code]=e.code;applyOptions();}back();return;}
  if(e.target.matches?.('input,select')&&e.code!=='Escape')return;
- if(tactile.key(e))return;
+ if(medic.key(e)||tactile.key(e))return;
  if(e.code==='Escape'&&!e.repeat){if(!G.panel&&['hub','field','colony','approach','orbit','eva','entry','patrol'].includes(G.mode))pauseScreen();else if(['panel','dock'].includes(G.panel))ui.querySelector('header button')?.click();return;}
  if(G.panel)return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code)||G.mode==='patrol'&&['Enter','NumpadEnter'].includes(e.code))e.preventDefault();const c=meaning(e.code);if(!c)return;if(!e.repeat)pressed.add(c);keys.add(c);});
 addEventListener('keyup',e=>{const c=meaning(e.code);if(c)keys.delete(c);});addEventListener('blur',clearKeys);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const turnLook=(dx,dy,k=.0022)=>{look.yaw-=dx*k*opt.sens;look.pitch=Math.max(-1.4,Math.min(1.4,look.pitch-dy*k*opt.sens*(opt.invert?-1:1)));};
-canvas.addEventListener('mousedown',e=>{audio.unlock();if(G.panel||tactile.live)return;if(!document.pointerLockElement&&!touchDevice){capture();if(canvas.requestPointerLock&&!query.has('qa'))return;}pressed.add('Mouse'+e.button);keys.add('Mouse'+e.button);});
+canvas.addEventListener('mousedown',e=>{audio.unlock();if(G.panel||medic.live||tactile.live)return;if(!document.pointerLockElement&&!touchDevice){capture();if(canvas.requestPointerLock&&!query.has('qa'))return;}pressed.add('Mouse'+e.button);keys.add('Mouse'+e.button);});
 addEventListener('mouseup',e=>keys.delete('Mouse'+e.button));
-addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!tactile.live)turnLook(e.movementX,e.movementY);});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!tactile.live&&!G.panel&&!G.fadeBusy&&['hub','field','colony','orbit','eva'].includes(G.mode)&&!touchDevice)pauseScreen();});
+addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!medic.live&&!tactile.live)turnLook(e.movementX,e.movementY);});
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!medic.live&&!tactile.live&&!G.panel&&!G.fadeBusy&&['hub','field','colony','orbit','eva'].includes(G.mode)&&!touchDevice)pauseScreen();});
 { // Touch: left half walks, right half looks, thumbs keep their own buttons.
  const st=$('stick'),fingers=new Map();
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||G.panel)return;audio.unlock();const left=e.clientX<innerWidth*.42;fingers.set(e.pointerId,{left,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY});if(left){st.style.display='block';st.style.left=e.clientX-58+'px';st.style.top=e.clientY-58+'px';}});
@@ -179,6 +180,7 @@ document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockEleme
  const mk=labels.map(([k,c,css])=>[k,B(L(k),c,css)]);G.relabelTouch=()=>mk.forEach(([k,b])=>b.textContent=L(k));
 }
 const sticky={crouch:false,sprint:false,aim:false};let padPrev=[];
+const medic=createMedPodMode({G,canvas,hud,look,opt,release,clearKeys,audio,persist,hide,say,L});
 const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say});
 const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch});
 const cargo=createCargoMode({T,G,FIG,scene,L,persist,audio,say});
@@ -187,8 +189,8 @@ function readInput(dt){
  const down=c=>keys.has(c)||touch.held.has(c),hit=c=>pressed.has(c),i={forward:0,side:0};
  i.forward=(down('KeyW')||down('ArrowUp')?1:0)-(down('KeyS')||down('ArrowDown')?1:0)+touch.my;i.side=(down('KeyD')||down('ArrowRight')?1:0)-(down('KeyA')||down('ArrowLeft')?1:0)+touch.mx;
  const gp=navigator.getGamepads?.().find?.(g=>g?.connected&&g.mapping==='standard');let P=()=>false,H=()=>false;
- if(gp){const z=v=>Math.abs(v)<.16?0:v;i.side+=z(gp.axes[0]);i.forward-=z(gp.axes[1]);const rx=z(gp.axes[2]),ry=z(gp.axes[3]);if(!tactile.live)turnLook(rx*Math.abs(rx)*dt*1300,ry*Math.abs(ry)*dt*900);const now=gp.buttons.map(b=>b.pressed);P=n=>now[n];const prev=padPrev;H=n=>now[n]&&!prev[n];padPrev=now;}
- if(tactile.controller(H)){pressed.clear();return {forward:0,side:0};}
+ if(gp){const z=v=>Math.abs(v)<.16?0:v;i.side+=z(gp.axes[0]);i.forward-=z(gp.axes[1]);const rx=z(gp.axes[2]),ry=z(gp.axes[3]);if(!medic.live&&!tactile.live)turnLook(rx*Math.abs(rx)*dt*1300,ry*Math.abs(ry)*dt*900);const now=gp.buttons.map(b=>b.pressed);P=n=>now[n];const prev=padPrev;H=n=>now[n]&&!prev[n];padPrev=now;}
+ if(medic.controller(H)||tactile.controller(H)){pressed.clear();return {forward:0,side:0};}
  if(hit('KeyCt'))sticky.crouch=!sticky.crouch;if(hit('ShiftT'))sticky.sprint=!sticky.sprint;if(hit('Mouse2t'))sticky.aim=!sticky.aim;if(H(11)&&G.mode!=='patrol')sticky.crouch=!sticky.crouch;
  i.forward=Math.max(-1,Math.min(1,i.forward));i.side=Math.max(-1,Math.min(1,i.side));i.yaw=look.yaw;i.pitch=look.pitch;
  i.sprint=down('ShiftLeft')||sticky.sprint||P(10);i.crouch=down('KeyC')||down('ControlLeft')||sticky.crouch;i.jump=down('Space')||P(0);i.fire=down('Mouse0')||P(7);i.aim=down('Mouse2')||sticky.aim||P(6);
@@ -241,12 +243,12 @@ function enterHub(deck,passage=null){
  if(deck==='P')(G.desk=createDesk()).show('contract');
  known.clear();const things=(G.transit?watchFixture(deck,G.transit.watch):fixtures(deck,G.career,deck==='P'?G.desk:G.desk=createDesk(),G.docked)).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));things.push(...cargo.fixtures(site));G.token=G.offer=null;
  const systems=deck==='P'?null:G.transit?(G.transit.decks??=createShipboard()):G.career.decks;
- G.walker=createWalker(site,{absent,people:extra,fixtures:things,access:systems?.mount(site,things),lift:systems?.lift,systems,watch:!!G.transit});
+ G.walker=createWalker(site,{absent,people:extra,fixtures:things,access:systems?.mount(site,things),lift:systems?.lift,systems,watch:!!G.transit,pods:deck==='B'&&!G.transit?G.career.pods:null});
  systems?.board(G.walker.player,passage);
  G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{worldId:s.location,fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});cargo.enterHub(site,G.walker,G.view);
  look.yaw=G.walker.player.yaw;look.pitch=G.walker.player.pitch;
  if(!passage||passage.lock||G.panel||G.fadeBusy){audio.setMuffle(false);audio.ambience('ship');hide();}
- persist();if(!passage)say(null,L(deck==='P'&&G.career.sol?'c_haven':'deck'+deck),3); if(deck==='C')rides.enterHub(G.view,G.career,things,plateOf,site);
+ persist();if(G.walker.pods?.active){medic.sync();return;}if(!passage)say(null,L(deck==='P'&&G.career.sol?'c_haven':'deck'+deck),3); if(deck==='C')rides.enterHub(G.view,G.career,things,plateOf,site);
 }
 // The words of each plate, from the facts of the thing.
 const WHY={vh_down:'vh_whydown',vh_sound:'vh_soundT',busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',s_busy:'s_busy',s_sound:'s_sound',c_none:'m_none',c_funds:'m_funds',c_far:'m_far',c_clash:'m_clash',c_rock:'cb_y_rock',c_slope:'cb_y_slope',c_rank:'m_rank',s_flare:'s_flare',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
@@ -323,7 +325,7 @@ function verbOf(fx){
   case'scan':return L('sv_scan');case'salve':return `${L('sv_salve')} ${L(q.wounds[0].zone).toLowerCase()} (${L('sv_'+id).toLowerCase()})`;case'tend':return `${L('sv_tend')} ${mateOf(id)}`;case'wash':return L('sv_washV');case'assay':return L('sv_assayV');case'salute':return L('sv_salute');
   case'crew':{const m=G.career.mate(id),n=m.recruit?m.name:CREW[id].name;return q.state==='hurt'?`${n} — ${L('injured')}`:`${L(q.state==='on'?'v_off':'v_on')} ${n}`;}
   case'repair':return q.state==='sound'?`${pair(SHIP_SYSTEMS[id])} — 100 %`:`${L('v_fix')} ${pair(SHIP_SYSTEMS[id])}`;case'fuel':return q.state==='full'?`${L('fuel')} — 100`:L('v_fuel');
-  case'sleep':return q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep');case'lie':return L(G.deck==='B'?'v_lie':'v_decon');
+  case'sleep':return q.state==='first'?L('enterCryo'):L(id===5?'sleep5':'sleep');case'lie':return G.deck==='B'?L('v_lie')+'  ·  '+(id==='podLuxe'?opt.lang==='en'?'LUXURY':'LUXE':'USCM'):L('v_decon');
   case'ship':{const n=tr(FLEET[id]);return q.state==='idle'?`${L(G.token===id?'f_back':'f_take')} ${n}`:q.state==='planned'?q.can?`${L('f_build')} ${n}`:L('f_yard'):q.state==='building'?`${n} — ${L('f_building')}, ${q.days} ${L('days')}`:`${n} — ${q.state==='dock'?L('f_dock'):L('f_transit')+' '+tr(WORLDS[q.ship.to]).split(',')[0]}, ${q.ship.daysLeft} ${L('days')}`;}
   case'landing':{const p=q.place;if(!p?.land)return L('so_sea');const n=tr(pointName(p));return `${q.here?L('so_here'):L('so_land')} ${n} — ${tr(BLOCS[p.bloc])}`;}case'leave':return L('so_leave');
   case'course':if(id===SOL)return `${tr(worldOf(id)).split(',')[0]} — ${q.days} ${L('days')}${q.can?'':`. ${L('so_busy')}`}`;if(G.token){const n=tr(FLEET[G.token]),k=G.career.fleetQuote(G.token,id),w=tr(WORLDS[id]).split(',')[0];return k.ok?`${L('f_send')} ${n} — ${w}, ${k.days} ${L('days')}`:`${w} — ${k.reason==='hull'?L('f_low'):L('here')}`;}return `${tr(WORLDS[id]).split(',')[0]} — ${q.state==='here'?L('here'):`${q.light.toFixed(1)} ${opt.lang==='en'?'ly':'al'}, ${q.days} ${L('days')}, ${L('fuel').toLowerCase()} ${q.fuel}`}`;
@@ -351,7 +353,7 @@ function handOn(fx){
  const p=G.walker.player,busy=()=>G.fadeBusy||p.still>0;if(busy())return;
  if(what==='bed'){audio.play('pod',fx);p.lying=true;p.x=fx.x-.78;p.z=fx.z;p.still=1.4;look.yaw=Math.PI/2;look.pitch=.95;G.after=()=>cut(endWatch);return;}
  if(what==='ship'){G.token=G.token===id?null:id;audio.play('plate',fx);if(G.token)say(null,L('f_hold'),3);return;}
- if(what==='lie'){audio.play('pod',fx);const back={x:p.x,z:p.z,yaw:look.yaw},bed=G.deck==='B';p.still=bed?4.2:.01;if(bed){p.lying=true;p.x=fx.x-.78;p.z=fx.z;look.yaw=Math.PI/2;look.pitch=.95;}G.after=()=>{if(bed){p.lying=false;p.x=back.x;p.z=back.z;look.yaw=back.yaw;look.pitch=0;}G.career.heal();persist();audio.play('ok');say('Marceau',L('healed'),4);};return;}
+ if(what==='lie'){medic.begin(fx);return;}
  if(what==='sleep'){audio.play('pod',fx);p.still=1.6;const first=facts(fx).state==='first';G.after=()=>{if(first)hubTask('ftl_hypersleep_jump');else G.career.rest(id);persist();cut(()=>wakeInPod(first?opt.lang==='en'?'VESTA-6 holds its guard orbit.':'Le VESTA-6 tient son orbite de garde.':''));};return;}
  if(what==='leave'){audio.play('done_lever',fx);leaveEarth();return;}
  if(what==='course'){audio.play('done_lever',fx);travelTo(id);return;}
@@ -826,7 +828,11 @@ function frame(now){
     audio.tension(Math.min(1,op.enemies.reduce((a,e)=>a+(e.hp>0&&e.visible?.35:e.hp>0&&e.awake&&!e.hidden?.08:0),p.health<35?.3:.08)));
     G.view?.update(dt,{aim:i.aim,third:opt.third,goreOn:opt.gore,calmOn:opt.calm,shakeOn:opt.shake,fov:opt.fov,time:G.time,marker:op.objective&&['use','take','scan','weld','choice','hold','seize'].includes(op.objective.type)?op.waypoint:!op.objective?op.site.exit:null});}
   }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);else if(G.mode==='entry')stepEntry(dt,i);
-  else{
+  else if(medic.live){
+   const w=G.walker;w.step(dt,{});medic.sync(dt);tactile.aboard();audio.tension(.02);
+   audio.listener(w.player.x,w.player.z,w.player.yaw);
+   G.view.update(dt,{third:false,shakeOn:false,calmOn:opt.calm,fov:opt.fov,time:G.time});
+  }else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
    let w=G.walker;const lie=w.player.still>0,vy=w.op?.rig.ride.yaw,seat0=w.player.seat;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);if(w.op&&w.player.vehicle&&G.mode==='earth')rides.look(w.op,look,vy,seat0);
    if(w.airlock&&!w.access?.active){

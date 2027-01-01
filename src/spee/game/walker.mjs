@@ -7,7 +7,7 @@ import {createNav,rng} from './site.mjs';
 import {aimedPanel,workPanel,doorShut,doorWanted,aimedDeck} from './devices.mjs';
 import {aimedFixture,createHold,REPLACED} from './aboard.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export function createWalker(site,{people=[],absent=[],fixtures=null,access=null,lift=null,systems=null,watch=false}={}){
+export function createWalker(site,{people=[],absent=[],fixtures=null,access=null,lift=null,systems=null,watch=false,pods=null}={}){
  const airlock=site.deck==='D'&&!watch?systems?.airlock:null;
  if(airlock&&!site.boxes.some(b=>b.id==='sas:spine1'))site.boxes.push(...lockWalls());
  if(lift&&!site.boxes.some(b=>b.id==='lift:rear'))site.boxes.push(...cabinWalls());
@@ -34,8 +34,21 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
   o.x=q.position[0];o.z=q.position[2];
  };
  const hold=createHold();
- return {site,nav,player,npcs,fixtures,access,lift,systems,airlock,get time(){return time;},
+ return {site,nav,player,npcs,fixtures,access,lift,systems,airlock,pods,get time(){return time;},
   step(dt,input={}){
+   const visit=pods?.active;
+   if(visit){
+    const unit=pods.unit,finished=pods.step(dt);
+    player.vx=player.vz=player.moving=player.use=player.reach=0;player.device=null;
+    if(finished)Object.assign(player,finished.back);
+    else{
+     const k=visit.body*visit.body*(3-2*visit.body);
+     player.x=visit.back.x+(unit.x-.78-visit.back.x)*k;
+     player.z=visit.back.z+(unit.z-visit.back.z)*k;
+     player.yaw=Math.PI/2;player.pitch=.48;
+    }
+    input={};
+   }
    access?.step(player,dt);
    const grip=access?.grip.step(player,dt,access.active?{}:input,[player,...npcs],slide);
    if(access?.active||grip){player.vx=player.vz=0;input=grip?{yaw:input.yaw,pitch:input.pitch}:{};}
@@ -44,7 +57,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
    player.vx+=(wx-player.vx)*k;player.vz+=(wz-player.vz)*k;
    if(!wx&&Math.abs(player.vx)<1e-4)player.vx=0;
    if(!wz&&Math.abs(player.vz)<1e-4)player.vz=0;
-   const bx=player.x,bz=player.z;slide(player,player.vx*dt,player.vz*dt);player.moving=Math.hypot(player.x-bx,player.z-bz)/dt;
+   const bx=player.x,bz=player.z;if(!visit)slide(player,player.vx*dt,player.vz*dt);player.moving=Math.hypot(player.x-bx,player.z-bz)/dt;
    for(const p of npcs){
     if(p.bed){p.moving=0;continue;}
     p.talking=Math.max(0,p.talking-dt);const d=Math.hypot(player.x-p.x,player.z-p.z);
@@ -65,6 +78,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
   },
   // A switch by a sealed door: true when the hand found one.
   press(){
+   if(pods?.active)return null;
    const h=aimedPanel(site.doors,player);if(!h||access?.active)return null;
    const action=workPanel(h,{pressed:true});
    if(action==='keypad'&&!access?.start(h.door,h.panel,player).ok)return null;
@@ -72,6 +86,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
   },
   // The hand on whatever the eyes hold: returns the object once it has given.
   work(dt,input={}){
+   if(pods?.active)return null;
    const permit=access?.take();if(permit)return permit;
    if(access?.active||player.grip){player.use=0;return null;}
    const fx=fixtures&&!(player.still>0)?aimedFixture(fixtures,player):null;
@@ -81,6 +96,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
    return done;
   },
   focus(){
+   if(pods?.active)return null;
    if(airlock&&nearLock(player)){const q=lockFocus(player);if(q||player.x<LOCK.inner)return q;}
    if(lift){const key=liftAim(player,lift,site.deck);if(key)return key;if(lift.inside(site.deck,player))return null;}
    if(fixtures){const fx=aimedFixture(fixtures,player);if(fx)return {type:'fixture',fx,panel:fx};}

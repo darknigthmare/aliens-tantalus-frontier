@@ -95,7 +95,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  const grid=devices.some(d=>d.circuit)?createDiegeticTerminalSession({siteId:mission.id,powerBudget:GRID_BUDGET},resume?.grid??{version:1,siteId:mission.id,powerBudget:GRID_BUDGET,circuits:{lights:true,cameras:false,door_locks:false,air_purification:false}}):null;let fed=grid?.state.circuits??{lights:true};site.dark=grid?!fed.lights:false;
  const events=[],emit=(type,data={})=>{events.push({type,...data});if(events.length>200)events.shift();};
  const at=resume&&resume.objective>0?site.points[resume.objective-1]:site.spawn;
- const player={seat:'turret',x:at.x,z:at.z,y:0,vy:0,vx:0,vz:0,yaw:0,pitch:0,health:resume?.health??100,armor:resume?.armor??perks.armorLimit??100,crouch:false,grounded:true,moving:0,medkits:resume?.medkits??perks.medkits??3,down:0,revives:0,
+ const player={seat:'turret',x:at.x,z:at.z,y:0,vy:0,vx:0,vz:0,yaw:0,pitch:0,health:resume?.health??(Number.isFinite(perks.startHealth)?Math.max(1,Math.min(100,perks.startHealth)):100),armor:resume?.armor??perks.armorLimit??100,crouch:false,grounded:true,moving:0,medkits:resume?.medkits??perks.medkits??3,down:0,revives:0,
   torch:true,tracker:false,welding:null,suit:100,oxygen:100,cooldown:0,reloading:0,latched:null,recoil:0,vehicle:false,loader:false,use:0,turrets:resume?.sentryKits??Math.max(mission.sentryKit??0,(turret?1:0)+(perks.turrets??0)),kills:resume?.kills??0,shots:0,hits:0};
  if(resume?.smartgunMode!==undefined&&!['auto','manual'].includes(resume.smartgunMode))throw Error('Invalid smartgun mode');
  const smart={mode:resume?.smartgunMode??'auto',targetId:null,elapsed:0};
@@ -130,7 +130,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(!Array.isArray(sentryInventory)||sentryInventory.length!==player.turrets||sentryInventory.some(n=>!Number.isSafeInteger(n)||n<0||n>SENTRY_HANDLING.capacity))throw Error('Invalid sentry inventory');
  let sentryWork=null;
  const choices={...(resume?.choices??{})},enemies=[],pools=[],flares=[],turrets=savedSentries.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled=true,issue})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled,firing:0,...(issue?{issue}:{})})),civilians=[],eggs=[],cocoons=[],loot=[],seen={...(resume?.seen??{})};
- let contact=Boolean(resume?.contact),lowest=resume?.lowest??100,intel=resume?.intel??0,infectedSaved=0,partial=null;const work=perks.work??1;
+ let contact=Boolean(resume?.contact),lowest=resume?.lowest??player.health,intel=resume?.intel??0,infectedSaved=0,partial=null;const work=perks.work??1;
  if(resume&&Object.hasOwn(resume,'supply')&&![0,1].includes(resume.supply))throw Error('Invalid field supply');
  let civiliansSaved=resume?.civiliansSaved??0,civiliansLost=resume?.civiliansLost??0,fail=null,supply=resume?.supply??1,joined=false;
  const mates=squad.filter(id=>(SQUAD_NAMES[id]||roster[id])&&!mission.solo&&!mission.unarmed).slice(0,3).map((id,i)=>({id,name:roster[id]?.name??SQUAD_NAMES[id],aim:roster[id]?.aim??(id==='alden3'?.72:.56),work:roster[id]?.work??(id==='mensah'?1.7:1),medic:roster[id]?.medic??id==='marceau',face:roster[id]?.recruit??null,x:site.spawn.x+(i-1)*1.3,z:site.spawn.z-1.2,y:0,yaw:0,hp:resume?.squad?.[id]??roster[id]?.hp??130,max:roster[id]?.hp??130,cool:0,down:0,moving:0,firing:0,synthetic:id==='alden3'}));

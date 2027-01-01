@@ -56,7 +56,7 @@ export function fixtures(deck,career,desk=null,craft=null){
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('stall','P',i>>1),(i%2-.5)*1.12+s*.23,.8,.45),.12,.45,[way,k],{quay:true});});
   for(let i=0;i<FOLDERS;i++)put('order:'+i,'folder',front(on('orders','P'),(i%2-.5)*.94,1.66-Math.floor(i/2)*.3,.2),.2,.6,['order',i],{desk});put('desk:page','button',front(on('orders','P'),.47,.74,.2),.14,0,['desk','page'],{desk});
  }
- if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
+ if(deck==='B'){for(const q of FITTED.B.filter(q=>['pod','podLuxe'].includes(q.kind)))put(q.kind,'pod',{x:q.x,y:.8,z:q.z,yaw:q.yaw},.55,1.05,['lie',q.kind]);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
   put('flightDeck','keypad',front(on('ridepost','C'),0,.79,.14),.21,0,['flightDeck']);

@@ -2136,6 +2136,13 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-medpod-v226.mjs",
+  "src/spee/game/medpod.mjs",
+  "src/spee/rendering/medpod-screen.mjs",
+  "src/spee/rendering/medpod-view.mjs",
+  "tools/spee-preview/medpod-mode.mjs",
+  "tools/spee-preview/verify-medpod-browser.mjs",
+  "tools/spee-preview/verify-medpod-view.mjs",
   "scripts/verify-spee-airlock-v226.mjs",
   "src/spee/game/airlock.mjs",
   "src/spee/rendering/airlock-view.mjs",

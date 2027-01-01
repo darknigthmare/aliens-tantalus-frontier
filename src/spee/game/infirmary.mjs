@@ -3,7 +3,19 @@ import {ANATOMICAL_ZONES_6,createMedicalSurvivalSession} from '../core/medical-s
 import {CARE_OF} from './survival.mjs';
 const f=Object.freeze;
 export const DRAWERS=f(['bandage','splint','gel','injector']),HEAL_STEP=35,TEND_DAYS=1.5,WALL_PLATES=12;
-export const readCare=v=>({scan:-1,done:{},tended:{},salute:-1,ended:null,...(v&&typeof v==='object'?structuredClone(v):{})});
+export const readCare=v=>({scan:-1,done:{},tended:{},salute:-1,ended:null,...(v&&typeof v==='object'?structuredClone(v):{}),
+ health:Number.isFinite(v?.health)&&v.health>0&&v.health<=100?v.health:100});
+// Casualties ship out of the bay stabilised, the same health as a field revive.
+export function shipPatient(c,r){
+ if(Number.isFinite(r?.health))c.care.health=r.health>0?Math.min(100,r.health):40;
+}
+export function triage(c){
+ if(sealed(c))return {ok:false,reason:'sv_sealed'};
+ const r=c.medical.runMedPodTriage();
+ c.care.health=Math.min(100,c.care.health+55);
+ c.advance(.25);
+ return r;
+}
 // Which drawer a zone calls for; nothing once it is sound or already seen to since the last mission.
 export function woundsFor(career,kind=null){
  const c=career.care,n=career.state.stats.missions,z=career.medical.state.zones;
