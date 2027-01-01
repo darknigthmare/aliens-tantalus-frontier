@@ -38,6 +38,200 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "tools/spee-assets/build_derelict.py": {
+    "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+    "variants": [
+      {
+        "currentSha256": "5f53809fcf93536e562758e8266cea9347bbba3dfee443f1aa419d9ca4ab463f",
+        "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            5025
+          ],
+          "    parts=[]\n    for x in [-1.05,-.7,-.35,0,.35,.7,1.05]:\n        parts.append(tube('vertebral-column',[(x+.10*math.sin(y*1.4),y,.14+.08*math.sin(y*2+x)) for y in [i/12*5.3 for i in range(13)]],.085,SLOT,n=8,smooth=1))\n        for i in range(24):\n            y=.12+i*.218\n            parts.append(tube('stacked-rib',[(x-.16,y,.08),(x,y+.09,.24),(x+.16,y,.08)],.045,SLOT,n=6,smooth=0))\n",
+          [
+            18370,
+            18425
+          ],
+          "    # Giger concept reference, not a claimed film prop measurement:\n    # https://www.avpcentral.com/space-jockey-lore — large reclined chest fused to seat and rising telescope.\n",
+          [
+            18655,
+            18668
+          ],
+          "    parts.append(lathe('dais',[(0,0),(1.65,0),(1.7,.34),(1.1,.55),(.8,.9),(.7,1.15),(0,1.2)],SLOT,n=40))\n    parts.append(loft('seat-spine', [[(math.cos(a)*w,y,z+math.sin(a)*d) for a in [i/24*math.tau for i in range(24)]] for y,z,w,d in [(.7,-.4,1.1,.65),(1.4,-.65,1.15,.65),(2.5,-1,.85,.38),(3.5,-.9,.6,.32),(3.85,-.55,.28,.22)]], SLOT))\n",
+          [
+            22171,
+            22195
+          ],
+          "        parts.append(tube('seat-crown',[(side*.9,1.1,-.7),(side*.95,2,-1.05),(side*.75,3.3,-1.3),(side*.45,3.95,-.7),(side*.2,3.85,-.25)],.13,'carbon',n=10,smooth=1))\n        for i in range(3):\n            parts.append(tube('seat-conduit',[(side*(1+i*.12),.4,-.5),(side*(1+i*.12),1.0,.3),(side*.85,1.4,1),(side*.65,1.5,1.55)],.055+i*.014,'carbon',n=8,smooth=1))\n    torso=loft('fossil-torso',[[(math.cos(a)*w,y+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,y,w,h in [(-1.05,2.55,.38,.5),(-.8,2.55,.68,.62),(-.25,2.23,.82,.68),(.25,1.93,.75,.62),(.7,1.6,.46,.42)]],SLOT)\n    cut(torso,cyl('chest-breach',.22,.9,SLOT,(0,2.65,-.1),n=24));parts.append(torso)\n    parts.append(loft('fossilised-cranium',[[(math.cos(a)*w,3.15+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,w,h in [(-1.2,.24,.28),(-1.02,.4,.43),(-.6,.42,.45),(-.28,.24,.33)]],SLOT))\n    for i in range(16):\n        z=-.9+i*.1;y=2.55-(z+.8)*.65\n        bands=[[-1+j/7*.64 for j in range(8)],[.36+j/7*.64 for j in range(8)]] if -.3<z<.2 else [[-1+j/16*2 for j in range(17)]]\n        for band in bands:parts.append(tube('fossil-rib',[(q*.79,y+math.sqrt(max(0,1-(q*.95)**2))*.64,z) for q in band],.055,SLOT,n=8,smooth=0))\n    for side in [-1,1]:\n        path=[(side*.7,2.65,-.5),(side*1.02,2,.15),(side*.8,1.68,.85),(side*.45,1.82,1.5)]\n        parts.append(tube('fused-arm',path,.17,SLOT,n=12,smooth=1))\n        parts.append(tube('arm-conduit',[(x+side*.1,y+.07,z) for x,y,z in path],.06,'carbon',n=8,smooth=1))\n        for i in range(5):parts.append(tube('hand-bridge',[(side*.45+i*.035,1.83,1.5),(side*.28+i*.03,1.92,1.7),(side*.2+i*.035,1.87,1.88)],.032,SLOT,n=7,smooth=1))\n    parts.append(tube('proboscis',[(0,3.18,-.22),(0,3.05,.12),(0,2.7,.38),(0,2.28,.25),(0,2.02,.5)],.14,SLOT,n=14,smooth=1))\n",
+          [
+            24166,
+            24179
+          ],
+          "    centres=[(1.1,.8,.3),(1.6,1.15,.38),(2.25,1.7,.5),(3.1,2.3,.63),(3.9,2.9,.76),(4.5,3.35,.88)]\n    for y,z,r in centres:\n        rings.append([(math.cos(a)*r,y+math.sin(a)*r*.78,z-math.sin(a)*r*.62) for a in [i/32*math.tau for i in range(32)]])\n    parts.append(loft('rising-telescope',rings,'carbon'))\n    for i in range(19):\n        k=i/18;y=1.1+k*3.4;z=.8+k*2.55;r=.3+k*.58\n        band=[(math.cos(a)*(r+.025),y+math.sin(a)*(r+.025)*.78,z-math.sin(a)*(r+.025)*.62) for a in [j/24*math.tau for j in range(24)]]\n        parts.append(tube('telescope-collar',band+[band[0]],.045,SLOT,n=7,smooth=0))\n    for side in [-1,1]:parts.append(tube('telescope-feed',[(side*.5,.45,-.6),(side*1.1,.45,.7),(side*1.2,1.2,1.6),(side*.7,2.2,2)],.13,'carbon',n=12,smooth=1))\n    return [finish(parts,'fossilised-pilot')]\n",
+          [
+            51123,
+            51360
+          ],
+          "    reset(); objects=build();export(objects,name,export_extras=name=='derelict_hull')\n",
+          [
+            51467,
+            52077
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-spee-derelict-hull-envelope.mjs": {
+    "fixtureSha256": "1c87fb2b8723e8ecc32bc42a16619daeee14f834257e2d602fc91439073ce614",
+    "variants": [
+      {
+        "currentSha256": "8423cb0b78c044096a48a8850ef0f6c580d4d424fbbe10125a39dc1f80660f3e",
+        "fixtureSha256": "1c87fb2b8723e8ecc32bc42a16619daeee14f834257e2d602fc91439073ce614",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            6056
+          ],
+          "test('the untouched arch, wall and pilot binaries retain their exact baseline bytes',()=>{\n const expected={derelict_arch:'f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1',derelict_wall:'d7f98085ffef50f3fd647d1aef27c2db761fcfeeebdfae41d3e3a2eb825789df',derelict_pilot:'2c742907e82494a4d8d5d82e9b6785c5a9b206408accb2bb0e4fdf96248a9e0a'};\n",
+          [
+            6248,
+            6443
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/game/hadley-rpg-site.mjs": {
+    "fixtureSha256": "31a67e1109ebc67dabf41568624f2df373f914d6a128d1ca07d62b2f9b2b8aa2",
+    "variants": [
+      {
+        "currentSha256": "173f065865c4f60681b307ce34df69312c8a7975d2a0e8e3b17925ddadd971c2",
+        "fixtureSha256": "31a67e1109ebc67dabf41568624f2df373f914d6a128d1ca07d62b2f9b2b8aa2",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            602
+          ],
+          [
+            750,
+            8917
+          ],
+          [
+            8955,
+            9640
+          ],
+          [
+            9693,
+            9709
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/rendering/site-view.mjs": {
+    "fixtureSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
+    "variants": [
+      {
+        "currentSha256": "e10542e107e7a9360ab45075fef33fa15a8c21021e650de8ef9e690126ae0651",
+        "fixtureSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            951
+          ],
+          [
+            1077,
+            26865
+          ],
+          " for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}\n",
+          [
+            27167,
+            51393
+          ],
+          [
+            51631,
+            52857
+          ],
+          "  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));\n",
+          [
+            53093,
+            54148
+          ],
+          "  for(const r of site.rooms){if(site.authored||site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}\n",
+          [
+            54624,
+            58134
+          ],
+          [
+            58222,
+            58843
+          ],
+          " if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}\n",
+          [
+            59189,
+            59209
+          ],
+          "  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};\n",
+          [
+            59269,
+            74762
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/rendering/machine-models.mjs": {
+    "fixtureSha256": "2fc1c51cbe3a5b17dbb5f0123d8be8ab2cb7f02af924df9c243bb6c7d380cd4d",
+    "variants": [
+      {
+        "currentSha256": "065214c9ee1f76070e896f26a199dbec96c9ad5a87e52555f932b662ccfc9d0c",
+        "fixtureSha256": "2fc1c51cbe3a5b17dbb5f0123d8be8ab2cb7f02af924df9c243bb6c7d380cd4d",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            514
+          ],
+          " for(const n of scene.children){const pos=n.position.clone(),meta=structuredClone(n.userData);n.position.set(0,0,0);n.updateMatrixWorld(true);const meshes=[];n.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);if(o.material.name.startsWith('screen')){g.computeBoundingBox();const {min:a,max:b}=g.boundingBox,q=g.attributes.position,uv=[];for(let i=0;i<q.count;i++)uv.push((q.getX(i)-a.x)/(b.x-a.x||1)*2,(q.getY(i)-a.y)/(b.y-a.y||1));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));}meshes.push({geo:g,slot:o.material.name.replace(/\\.\\d+$/,'')});});parts.push({name:n.name.replace(/\\.\\d+$/,''),pos,meta,meshes});}\n",
+          [
+            1213,
+            8130
+          ]
+        ]
+      }
+    ]
+  },
+  "tools/spee-assets/build_interiors.py": {
+    "fixtureSha256": "92c22a6506f667014b40be9287e443db015b026cdfd578d0dc6e12a64eaedcf2",
+    "variants": [
+      {
+        "currentSha256": "f2ff29161839d4fc14b1865634e275fe52bcdb29eac71e76beff1d3bbe6aac0b",
+        "fixtureSha256": "92c22a6506f667014b40be9287e443db015b026cdfd578d0dc6e12a64eaedcf2",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            279
+          ],
+          [
+            321,
+            8653
+          ],
+          "    P.append(cyl('k', .05, .02, 'dark', (.98, h - .035, .735), (math.radians(40), 0, 0), n=16)); return [finish(P, 'ops_table', floor=0, dist=.35)]\n",
+          [
+            9633,
+            35698
+          ]
+        ]
+      }
+    ]
+  },
   "scripts/qa-xeno-trials-capture-reception-v158.py": {
     "fixtureSha256": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
     "variants": [
@@ -71,6 +265,100 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/verify-reload-ci-parallel-pass5.mjs": {
     "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
     "variants": [
+    {
+      "currentSha256": "dc0168504448fb606147e031803d337aedc4daa019c9aa62739d31969e4c0486",
+      "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          9207
+        ],
+        "// Release orchestration doubles below execute the real shell with actual child\n// process groups. They replace only npm/browser drivers and HTTP requests;\n// no success here is a native gameplay observation.\n",
+        [
+          9441,
+          9535
+        ],
+        "const fullRun=fullWorkflow.split('      - name: Complete Node suite and native journeys in parallel\\n')[1]?.split('      - name: Retain results without distributing private documents\\n')[0]?.split('        run: |\\n')[1]?.split('\\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\\n');\nassert.ok(fullRun,'Missing actual release supervisor');\n",
+        [
+          10252,
+          10398
+        ],
+        "function releaseHarness(temp,fail='',hold=''){\n",
+        [
+          10460,
+          10974
+        ],
+        "const mark=(name)=>writeFileSync(join(dir,name),String(process.pid));\nconst barrier=async(other,budget=3000)=>{const end=Date.now()+budget;while(!existsSync(join(dir,other))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));if(!existsSync(join(dir,other)))throw Error('Sibling did not start concurrently');};\n",
+        [
+          11099,
+          11156
+        ],
+        [
+          11265,
+          11283
+        ],
+        " mark('node.started');await barrier('native.started');\n if(process.env.QA_HOLD==='cancel')await hold();\n if(process.env.QA_HOLD==='node-last'){\n  await barrier('native-last',15000);\n  const end=Date.now()+15000;while(!existsSync(join(dir,'server.exited'))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));\n  if(!existsSync(join(dir,'server.exited')))throw Error('Native server survived lane completion while Node waited');\n }\n",
+        [
+          11362,
+          11764
+        ],
+        " const script=args[0];appendFileSync(events,JSON.stringify({kind,script,args:args.slice(1)})+'\\n');\n if(script==='scripts/qa-service-worker-v143.py'){mark('native.started');await barrier('node.started');}\n",
+        [
+          11860,
+          11988
+        ],
+        " if(script==='scripts/qa-xeno-trials-capture-reception-v158.py')mark('native-last');\n",
+        [
+          12084,
+          12411
+        ],
+        "  writeFileSync(join(temp,'bin','git'),`#!/bin/bash\\nprintf '%s\\\\n' '${fixtureSource}'\\n`,{mode:0o755});\n",
+        [
+          12597,
+          12795
+        ],
+        "  const prefix=`export PATH=\"${join(temp,'bin')}:$PATH\"\\n`;\n  return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};\n",
+        [
+          13047,
+          13049
+        ],
+        "test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{\n",
+        [
+          14488,
+          14574
+        ],
+        "  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);\n  assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);\n  assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));\n  assert.match(fullWorkflow,/if: always\\(\\)[\\s\\S]*name: full-release-evidence/);\n",
+        [
+          16245,
+          16249
+        ],
+        "for(const fail of ['', 'node','native','both'])test('release parallel supervisor retains both lane results when '+(fail||'neither')+' fails',()=>{\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-lanes-'));\n",
+        [
+          16520,
+          16527
+        ],
+        "    const h=releaseHarness(temp,fail,'node-last');\n    const run=spawnSync('bash',['-c',h.script],{...h.options,timeout:20000});\n    assert.equal(run.status,fail?1:0,run.stderr+'\\n'+run.stdout);\n    const summary=JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json')));\n    assert.equal(summary.node,['node','both'].includes(fail)?7:0);\n    assert.equal(summary.native,['native','both'].includes(fail)?1:0);assert.equal(summary.identity,0);\n    assert.deepEqual(readFileSync(h.events,'utf8').trim().split('\\n').map(JSON.parse).map(x=>x.script),nativeScripts);\n    assert.ok(readFileSync(join(temp,'server.exited'),'utf8'));\n",
+        [
+          20126,
+          20184
+        ],
+        "test('release parallel cancellation stops both groups and their real server child',async()=>{\n  const {spawn}=await import('node:child_process');const {existsSync}=await import('node:fs');\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-cancel-'));\n  try{\n    const h=releaseHarness(temp,'','cancel'),child=spawn('bash',['-c',h.script],{...h.options,stdio:'ignore'});\n    const end=Date.now()+5000;while(!existsSync(join(temp,'native.held'))&&Date.now()<end)await new Promise(r=>setTimeout(r,10));\n    assert.ok(existsSync(join(temp,'native.held')),'Both lanes and server must start before cancellation');\n    const done=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));child.kill('SIGTERM');\n    const result=await done;assert.equal(result.code,143);\n    for(const name of ['node.started','server.started','native.held']){\n      const pid=Number(readFileSync(join(temp,name)));let alive=true;\n      for(let i=0;i<100;i++){try{process.kill(pid,0);if(readFileSync('/proc/'+pid+'/stat','utf8').split(' ')[2]==='Z'){alive=false;break;}}catch{alive=false;break;}await new Promise(r=>setTimeout(r,10));}\n      assert.equal(alive,false,'Child survived cancellation: '+name);\n    }\n    assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');\n  }finally{rmSync(temp,{recursive:true,force:true});}\n",
+        [
+          20583,
+          20587
+        ],
+        [
+          20588,
+          20708
+        ],
+        "  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');\n",
+        [
+          20829,
+          21409
+        ]
+      ]
+    },
       {
         "currentSha256": "39582258002abfb276ff80a4a2a09b278a83be184e04450b2f1cee73ffbb45e4",
         "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
@@ -1524,6 +1812,90 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   ".github/workflows/full-release-v143.yml": {
     "fixtureSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
     "variants": [
+    {
+      "currentSha256": "c618a1b10cbeed3d5b68558301e0a83c0ec1b249db1417b01be3a9dc42618c76",
+      "fixtureSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          252
+        ],
+        "  release:\n",
+        [
+          388,
+          482
+        ],
+        [
+          521,
+          839
+        ],
+        "        run: npm ci --ignore-scripts --no-audit --no-fund\n",
+        [
+          992,
+          1744
+        ],
+        "          python -m pip install playwright==1.57.0\n",
+        [
+          1810,
+          1973
+        ],
+        "      - name: Complete Node suite and native journeys in parallel\n",
+        [
+          2013,
+          8116
+        ],
+        "              python scripts/qa-xeno-trials-sequences-v155.py --output \"$RUNNER_TEMP/atf-release-qa/sequences\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/sequences.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }\n              python scripts/qa-xeno-trials-presentations-v156.py --output \"$RUNNER_TEMP/atf-release-qa/presentations-v156\" 2>&1 | tee \"$RUNNER_TEMP/atf-release-qa/presentations-v156.log\" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }\n",
+        [
+          8776,
+          12152
+        ],
+        [
+          12310,
+          12361
+        ],
+        "          # Each lane owns its own process group. Node opens no fixed browser port;\n          # only the serial native lane owns4173. Internal synthetic servers use port0.\n          setsid bash -c 'run_lane node' &\n          node_pid=$!\n          setsid bash -c 'run_lane native' &\n          native_pid=$!\n          cleanup_lanes() {\n            kill -TERM -- \"-$node_pid\" \"-$native_pid\" 2>/dev/null || true\n            kill -KILL -- \"-$node_pid\" \"-$native_pid\" 2>/dev/null || true\n            wait \"$node_pid\" 2>/dev/null || true\n            wait \"$native_pid\" 2>/dev/null || true\n",
+        [
+          12716,
+          12780
+        ],
+        "            cleanup_lanes\n            printf '{\"status\":\"cancelled\"}\\n' > \"$QA_DIR/orchestration.json\"\n",
+        [
+          12910,
+          12943
+        ],
+        "          trap cleanup_lanes EXIT\n",
+        [
+          12976,
+          13010
+        ],
+        "          # Waiting for both is deliberate: one failure never discards sibling evidence.\n",
+        [
+          13010,
+          13027
+        ],
+        "          wait \"$node_pid\"; node_status=$?\n          wait \"$native_pid\"; native_status=$?\n",
+        [
+          13070,
+          13269
+        ],
+        "          for lane in node native; do\n            if [[ ! -s \"$QA_DIR/${lane}-exit.txt\" ]]; then\n              echo \"::error title=Release QA::Missing ${lane} exit receipt.\"\n              identity_status=1\n            fi\n          done\n          printf '{\"node\":%s,\"native\":%s,\"identity\":%s}\\n' \"$node_status\" \"$native_status\" \"$identity_status\" > \"$QA_DIR/orchestration.json\"\n          [[ \"$node_status\" == 0 ]] || echo '::error title=Node QA::Full Node suite failed; inspect node-tests.log.'\n          [[ \"$native_status\" == 0 ]] || echo '::error title=Browser QA::Native journeys failed; inspect retained reports.'\n",
+        [
+          13727,
+          13839
+        ],
+        "          [[ \"$node_status\" == 0 && \"$native_status\" == 0 && \"$identity_status\" == 0 ]]\n",
+        [
+          13902,
+          14084
+        ],
+        "          name: full-release-evidence\n",
+        [
+          14141,
+          14254
+        ]
+      ]
+    },
     {
       "currentSha256": "33642cd285facdaec82993eb921b71e3befa29a26a17c10d405606d799eb6db9",
       "fixtureSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",

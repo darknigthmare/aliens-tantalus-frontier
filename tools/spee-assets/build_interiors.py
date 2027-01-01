@@ -1,5 +1,7 @@
 """Rooms of Hadley's Hope and of the Sulaco: doors, corridor bay, furniture. Footprints follow PROP_SIZE of src/spee/game/site.mjs.
 Shapes from film stills and from Ron Cobb's airlock, med lab and operating room drawings; each function says what is seen and what is supplied."""
+import sys
+sys.dont_write_bytecode = True
 from colony_parts import *
 from build_colony import beam3
 
@@ -70,7 +72,22 @@ def ops_table():
         g = Wall((0, h - .16, s * .8), (s, 0, 0), (0, 1, 0), P); [g.box(x, -.0, .3, .075, 0, .012, 'dark', .004) for x in (-.8, -.4, .4, .8)]; [g.box(-.08 + i * .032, 0, .02, .03, 0, .01, 'white' if i % 3 else 'red', 0) for i in range(6)]
         g = Wall((0, .36, s * .5), (s, 0, 0), (0, 1, s * .22), P); [g.box(x, .0, .5, .38, 0, .02, 'clad', .008, .015) for x in (-.55, 0, .55)]; [g.slats(x, .04, .38, .2, 5, 'dark', .02, .015) for x in (-.55, .55)]
         g = Wall((s * .86, .4, 0), (0, 0, -s), (s * .2, 1, 0), P); g.box(0, 0, .8, .4, -.005, .02, 'clad', .008, .015); g.slats(0, 0, .6, .26, 6, 'dark', .02, .015); rod(P, 'steel', .016, (s * 1.0, h - .2, .8), (s * 1.0, h - .2, .85), (s * .2, h - .2, .85), (s * .2, h - .2, .8))
-    P.append(cyl('k', .05, .02, 'dark', (.98, h - .035, .735), (math.radians(40), 0, 0), n=16)); return [finish(P, 'ops_table', floor=0, dist=.35)]
+    P.append(cyl('k', .05, .02, 'dark', (.98, h - .035, .735), (math.radians(40), 0, 0), n=16))
+    objects = [finish(P, 'ops_table', floor=0, dist=.35)]
+    # Normalized UVs belong only to the horizontal screen; every physical vertex stays unchanged.
+    for o in objects:
+        me = o.data
+        faces = [f for f in me.polygons if me.materials[f.material_index].name.split('.')[0] == 'screen']
+        vertices = [me.vertices[me.loops[i].vertex_index].co for f in faces for i in f.loop_indices]
+        if not vertices: continue
+        x0, x1 = min(v.x for v in vertices), max(v.x for v in vertices)
+        z0, z1 = min(v.z for v in vertices), max(v.z for v in vertices)
+        uv = me.uv_layers.get('UVMap') or me.uv_layers.new(name='UVMap')
+        for face in faces:
+            for i in face.loop_indices:
+                v = me.vertices[me.loops[i].vertex_index].co
+                uv.data[i].uv = ((x1 - v.x) / (x1 - x0), (v.z - z0) / (z1 - z0))
+    return objects
 
 def keys(f, u, v, nx, ny, w, h, slot='white', alt='dark', n=0):
     for i in range(nx):

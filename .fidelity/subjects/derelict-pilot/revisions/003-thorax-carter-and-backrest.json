@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "globalOneToOneCertified": false,
+  "fidelityToolCommit": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+  "subject": "derelict-pilot",
+  "revision": 3,
+  "previousRevision": "002-organic-structure.json",
+  "previousRevisionSha256": "815e69e5607327b975a306a758508920c25a6220afd4bb4b8178e265f1cf88df",
+  "variant": "Films; same sculpture in the distinct RPG extrapolation",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "5f53809fcf93536e562758e8266cea9347bbba3dfee443f1aa419d9ca4ab463f",
+      "bytes": 52077
+    },
+    {
+      "path": "src/spee/rendering/site-view.mjs",
+      "sha256": "e10542e107e7a9360ab45075fef33fa15a8c21021e650de8ef9e690126ae0651",
+      "bytes": 74762
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "e179d428dbb3874eb9756871791ea50fc34b79d9dff58cb7c6a93bb04fdf3601",
+      "bytes": 4227668
+    }
+  ],
+  "model": {
+    "pilotBytes": 4227668,
+    "pilotLimit": 4500000,
+    "allGLBBytes": 58716960,
+    "allLimit": 64000000,
+    "triangles": 589274,
+    "v7Target": 592817,
+    "metadata": {
+      "spee_pilot_profile_version": 2,
+      "spee_visual_revision": 9,
+      "spee_metric_status": "EXISTING_GAME_SCALE_UNMEASURED",
+      "spee_reference_sha256": "14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b",
+      "spee_reference_scope": "VISIBLE_WHOLE_PILOT_STRUCTURE_FILM_A",
+      "spee_visual_status": "CANDIDATE_FILM_COMPARISON_REQUIRED",
+      "spee_hidden_surfaces": "SPEE_AUTHORED_UNMEASURED",
+      "spee_unreferenced_termination": "SPEE_TECHNICAL_CLOSURE_OUTSIDE_FILM_A"
+    }
+  },
+  "combinedAllGLBBytes": 59107856,
+  "functionSourceSha256": "dd0359fed569ab669889e804c123b29b9eeb48d930f8fb422a37d0512e843a58",
+  "changes": [
+    "Flatter branched thoracic roots replace the repeated rounded perforated nodes.",
+    "Instrument housing channels and backrest folds revised from the visible reference.",
+    "Earlier curved support returns, unequal-lipped couplings and base channels retained.",
+    "Only the pilot function is merged with the independently revised wall function.",
+    "Existing low physical envelope and both observation approaches retained."
+  ],
+  "review": {
+    "binding": "c0ff04da3120d740fd58d4874d85815e42ff2f78a369d62a822f0031c8b88c09",
+    "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+    "artifact": "after-v9-final/film-estimated.png",
+    "references": [
+      "references/film-a.webp"
+    ],
+    "reviewer": "Codex — relecture visuelle indépendante des images",
+    "checks": {
+      "anatomie": {
+        "status": "fail",
+        "note": "Le thorax comporte maintenant des racines aplaties et des branches imbriquées ; les nœuds ronds percés répétitifs ont disparu. Les grands vides entre côtes et la mandibule en U à section régulière restent plus simples que les contours ossifiés et fragmentés visibles dans la source, notamment au bassin et sous le crâne."
+      },
+      "equipements": {
+        "status": "fail",
+        "note": "Supports à retours courbes, gaines à lèvres inégales et socle canalisé sont présents. Le dossier visible à gauche du torse reste dominé par une large bordure lisse ; le petit champ de plis près de la tête ne restitue pas encore le réseau rayonnant continu de la source. Les rangées perlées et les supports de l’instrument sont conservés."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Rendus gris de géométrie, sans éclairage ou matériaux communs avec la photo. Couleurs, rugosité, réflexion, vieillissement et surfaces cachées restent inconnus."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Instrument montant à droite et pilote incliné reconnaissables. Caméras estimées, sans calibration de la photo : angles absolus, azimut et pose métrique restent inconnus."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote de plateau ou focale établie. Échelle globale, profondeur, longueur complète du tube et rapports métriques restent inconnus. Les écarts de dessin certains sont traités séparément."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Le carter est bombé et ses canaux deviennent coudés. Les deux grands vides ouverts et leurs lèvres arrondies dessinent encore des contours larges et réguliers ; la source montre des retraits plus étroits et des coques épaisses superposées, notamment à gauche et sous le moyeu. La base et les retours tubulaires ont progressé ; cet écart du carter demeure visible."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Quatre rendus du même candidat confrontés au seul photogramme A, puis lecture inverse pour les ajouts sans support. Caméras estimées ; ces vues ne valident pas les faces masquées. La terminaison hors cadre reste une fermeture technique, sans attribution au film. Aucun verdict global 1:1."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "c0ff04da3120d740fd58d4874d85815e42ff2f78a369d62a822f0031c8b88c09"
+  },
+  "technicalValidation": {
+    "candidateTests": 20,
+    "integratedPilotSiteAndMaterialTests": 13,
+    "scope": "real GLTF envelope, native sites and mission routes; no claim to film camera or surface measurements"
+  },
+  "unknown": [
+    "absolute film-set scale",
+    "film camera calibration",
+    "comparable materials and lighting",
+    "hidden geometry",
+    "cropped instrument termination is an authored technical closure"
+  ]
+}

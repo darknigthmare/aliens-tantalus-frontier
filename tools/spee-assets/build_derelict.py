@@ -76,12 +76,182 @@ def arch():
     return [finish(parts,'ribbed-portal')]
 
 def wall():
-    parts=[]
-    for x in [-1.05,-.7,-.35,0,.35,.7,1.05]:
-        parts.append(tube('vertebral-column',[(x+.10*math.sin(y*1.4),y,.14+.08*math.sin(y*2+x)) for y in [i/12*5.3 for i in range(13)]],.085,SLOT,n=8,smooth=1))
-        for i in range(24):
-            y=.12+i*.218
-            parts.append(tube('stacked-rib',[(x-.16,y,.08),(x,y+.09,.24),(x+.16,y,.08)],.045,SLOT,n=6,smooth=0))
+    # Visible wall fields in film A: fluted shafts, a few broad collars,
+    # unequal osseous ribs and a dense branched core. Depths remain authored.
+    from mathutils import Vector
+    from lib import apply
+    import bpy
+    parts=[];core_parts=[]
+    def spline_point(nodes,t):
+        # Clamped cubic B-spline, C2 between knot spans and C1 at joins.
+        n=len(nodes)-1;p=min(3,n)
+        if t>=1:return tuple(nodes[-1])
+        knots=[0]*(p+1)+[k/(n-p+1)for k in range(1,n-p+1)]+[1]*(p+1)
+        span=next(k for k in range(p,n+1)if knots[k]<=t<knots[k+1])
+        d=[list(nodes[span-p+k])for k in range(p+1)]
+        for r in range(1,p+1):
+            for k in range(p,r-1,-1):
+                left=knots[k+span-p];right=knots[k+1+span-r];q=(t-left)/(right-left)if right>left else 0
+                d[k]=[(1-q)*x+q*y for x,y in zip(d[k-1],d[k])]
+        return tuple(d[p])
+    def interpolate(nodes,steps=3):
+        count=max(12,(len(nodes)-1)*steps+7)
+        return [spline_point(nodes,k/(count-1))for k in range(count)]
+    # Flattened, lobed bone section with a re-entrant upper fold. It swells
+    # and turns through each branch instead of remaining a circular tube.
+    section=[(-.90,-.35),(-1,.03),(-.70,.52),(-.25,.78),(.20,.64),(.65,.68),(1,.05),(.68,-.35)]
+    # Hand-authored contour routes: (along curve, across section, strength).
+    # Convergences, forks and disappearing ends follow the visible topology;
+    # no route claims a measured hidden connection or a brightness-derived depth.
+    ridge_sets={
+        'A':[[(0,-.70,.7),(.30,-.55,.9),(.62,-.15,.85),(1,.05,.6)],[(0,.45,.65),(.30,.20,.9),(.62,-.15,.85),(.84,-.10,0),(1,.05,0)]],
+        'B':[[(0,-.15,.5),(.35,-.18,.75),(.72,.10,.8),(1,.20,.4)],[(0,-.15,0),(.35,-.18,0),(.62,-.62,.75),(.87,-.48,.65),(1,-.30,.15)],[(0,.58,.35),(.34,.48,.65),(.62,.22,.55),(.78,.15,0),(1,.15,0)]],
+        'C':[[(0,-.48,.6),(.30,-.34,.9),(.58,.14,.8),(.88,.45,.6),(1,.50,.3)],[(0,.57,.45),(.20,.36,.6),(.52,.14,0),(1,.14,0)]],
+        'D':[[(0,-.62,.8),(.25,-.52,.9),(.58,-.12,.8),(1,-.05,.35)],[(0,.48,0),(.28,.42,.55),(.54,.18,.7),(.78,-.12,.7),(1,-.05,0)]],
+        'E':[[(0,.52,.7),(.28,.35,.85),(.55,-.15,.7),(.80,-.48,.55),(1,-.38,.2)],[(0,-.48,.65),(.25,-.35,.8),(.55,-.15,.75),(.72,-.06,0),(1,-.06,0)],[(0,.1,0),(.56,.05,0),(.78,.38,.55),(1,.55,.5)]],
+        'F':[[(0,-.18,.75),(.25,.03,.8),(.48,.35,.8),(.70,.20,.6),(1,-.15,.3)]],
+        'G':[[(0,-.62,.55),(.30,-.38,.85),(.64,.02,.65),(.90,.20,0),(1,.20,0)],[(0,.55,.4),(.28,.30,.8),(.64,.02,.65),(1,-.30,.4)],[(0,-.05,0),(.48,-.10,0),(.68,-.46,.65),(.90,-.55,.5),(1,-.52,.2)]]
+    }
+    def route_at(route,u):
+        if u<=route[0][0]:return route[0][1:]
+        if u>=route[-1][0]:return route[-1][1:]
+        for p,q in zip(route,route[1:]):
+            if p[0]<=u<=q[0]:
+                t=(u-p[0])/(q[0]-p[0]);t=t*t*(3-2*t)
+                return (p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t)
+    def contour_union(routes,u,n,width=.23,field=False):
+        remaining=1;active=1
+        for route in routes:
+            x,h=route_at(route,u);x=(x+1)*.5 if field else x
+            remaining*=1-h*math.exp(-((n-x)/width)**2);active*=1-h
+        return 1-remaining,1-active
+    core_section=[(-.70,-.58),(-1,0),(-.72,.68),(0,.88),(.72,.68),(1,0),(.62,-.62),(0,-.82)]
+    def bone(name,nodes,steps=3,stations=None,routes=None,start=0,end=1,taper=False):
+        count=max(12,(len(nodes)-1)*steps+7)if stations is None else stations
+        samples=[spline_point(nodes,start+(end-start)*k/(count-1))for k in range(count)];rings=[]
+        for k,p in enumerate(samples):
+            tangent=Vector(samples[min(k+1,len(samples)-1)][:3])-Vector(samples[max(0,k-1)][:3]);n=Vector((-tangent.y,tangent.x,0)).normalized();v=Vector((0,0,1));c=Vector(p[:3]);along=start+(end-start)*k/(count-1)
+            if routes is None:
+                t=min(1,k/(count-1)/.82);scale=.84+.22*t*t*(3-2*t)if taper else 1
+                profile=[(u*scale,d*scale)for u,d in core_section]
+            else:
+                profile=[(-.90,-.35)]
+                for across in [-1,-.82,-.60,-.40,-.25,-.05,.20,.45,.70,1]:
+                    for p0,p1 in zip(section[1:-1],section[2:-1]):
+                        if p0[0]<=across<=p1[0]:base=p0[1]+(p1[1]-p0[1])*(across-p0[0])/(p1[0]-p0[0]);break
+                    h,active=contour_union(routes,along,across)
+                    profile.append((across,base-.28*(active-h)*(1-across*across)))
+                profile.append((.68,-.35))
+            rings.append([c+n*(p[3]*u)+v*(p[4]*d)for u,d in profile])
+        sides=len(rings[0]);verts=[v for ring in rings for v in ring];faces=[]
+        for k in range(len(rings)-1):
+            for b in range(sides):faces.append((k*sides+b,k*sides+(b+1)%sides,(k+1)*sides+(b+1)%sides,(k+1)*sides+b))
+        faces.extend([tuple(range(sides)),tuple(range(len(verts)-1,len(verts)-sides-1,-1))])
+        return mesh(name,verts,faces,SLOT,True)
+    # Continuous longitudinal flutes run between integrated broad collars.
+    # Collar levels and shaft stations are an interpretation of the visible
+    # segmentation, not measured metres or a count for the whole film room.
+    shaft_stations=[(0,.077,.098),(1.05,.086,.102),(2.02,.079,.095),(2.95,.088,.106),(4.03,.076,.099),(5.3,.083,.101)]
+    for side in [-1,1]:
+        collars=[(.36,.085,.020),(1.63,.105,.024),(2.77,.135,.021),(4.14,.095,.026),(4.96,.10,.018)]if side<0 else[(.55,.105,.019),(1.82,.095,.026),(3.10,.12,.021),(4.45,.12,.023)]
+        lip_profile=[(-1,.10),(-.78,.65),(-.55,1),(-.32,.68),(-.10,.20),(.10,.18),(.32,.68),(.55,.90),(.77,.60),(1,.10)]
+        ys=sorted(set([k/25*5.3 for k in range(26)]+[max(0,min(5.3,y+d*w))for y,w,h in collars for d,f in lip_profile]));rings=[]
+        for y in ys:
+            for a,b in zip(shaft_stations,shaft_stations[1:]):
+                if a[0]<=y<=b[0]:
+                    t=(y-a[0])/(b[0]-a[0]);rx=a[1]+(b[1]-a[1])*t;rz=a[2]+(b[2]-a[2])*t;break
+            bulge=0
+            for c,w,h in collars:
+                q=(y-c)/w
+                for (u,ru),(v,rv)in zip(lip_profile,lip_profile[1:]):
+                    if u<=q<=v:
+                        t=(q-u)/(v-u);t=t*t*(3-2*t)
+                        bulge+=h*(ru+(rv-ru)*t);break
+            x=side*(1.105+.009*math.sin(y*.95));z=.132+.004*math.sin(y*1.6)
+            ring=[]
+            for k in range(24):
+                a=k/24*math.tau;flute=1+(.17*math.cos(6*a+.10*y)+.035*math.cos(12*a+.20*y))*(1-.55*min(1,bulge/.026))
+                ring.append((x+(rx+bulge)*flute*math.cos(a),y,z+(rz+bulge*1.16)*flute*math.sin(a)))
+            rings.append(ring)
+        parts.append(mesh('segmented-fluted-bay-shaft',[p for ring in rings for p in ring],[(k*24+a,k*24+(a+1)%24,(k+1)*24+(a+1)%24,(k+1)*24+a)for k in range(len(rings)-1)for a in range(24)]+[tuple(range(24)),tuple(range(len(rings)*24-1,(len(rings)-1)*24-1,-1))],SLOT,True))
+    # The core is off-centre in the visible bay. The two sides enter it at
+    # staggered heights, with broad shoulders and finer forked continuations.
+    outer_y=[.18,.43,.70,.96,1.22,1.48,1.75,2.04,2.31,2.64,2.92,3.21,3.55,3.88,4.19,4.48,4.83,5.16]
+    core_y=[.18,.39,.61,.90,1.13,1.38,1.69,1.97,2.25,2.52,2.83,3.12,3.44,3.72,4.00,4.33,4.65,5.03]
+    def centre(y):return .31+.033*math.sin(y*1.3)
+    # Manual connection graph interpreted from the clear central region.
+    # Only topology/visible overlap is guided by A: all metric positions and
+    # occluded continuations below remain SPEE-authored, not traced 3D facts.
+    joint_y=[.18,.48,.76,1.02,1.36,1.67,1.94,2.18,2.47,2.72,3.01,3.34,3.60,3.86,4.12,4.43,4.72,5.08]
+    joint_x=[.28,.23,.36,.19,.33,.41,.25,.38,.21,.34,.44,.28,.37,.22,.40,.31,.20,.35]
+    joint_z=[.124,.143,.131,.156,.129,.160,.137,.151,.126,.159,.143,.128,.154,.134,.161,.140,.127,.148]
+    joint_w=[.041,.033,.052,.038,.045,.032,.050,.037,.046,.034,.049,.036,.042,.032,.048,.035,.045,.037]
+    joints=list(zip(joint_x,joint_y,joint_z))
+    axial=[(.28,0,.12,.034,.043)]+[(*p,w,.050)for p,w in zip(joints,joint_w)]+[(.35,5.3,.12,.031,.039)]
+    core_parts.append(bone('continuous-irregular-core',axial,steps=2))
+    left_targets=[0,0,1,3,3,4,6,6,8,9,10,10,13,13,14,16,16,17]
+    right_targets=[0,2,2,3,5,5,6,8,8,10,11,11,12,14,14,15,17,17]
+    left_patterns=['A','C','F','B','E','A','D','G','C','B','F','E','G','D','B','A','E','C']
+    right_patterns=['F','D','A','G','C','E','B','C','D','A','E','G','F','B','C','D','G','A']
+    left_ends=[.85,.88,.82,.86,.84,.89,.83,.87,.82,.85,.89,.84,.88,.83,.86,.82,.88,.85]
+    right_ends=[.82,.86,.84,.88,.81,.85,.87,.83,.89,.84,.82,.86,.83,.88,.84,.87,.81,.85]
+    for i,(oy,cy)in enumerate(zip(outer_y,core_y)):
+        c=centre(cy);thickness=[.95,1.06,.92,1.03,1.0][i%5];bow=min(.12,max(.035,(5.22-oy)*.6))
+        left=[(-1.105,oy,.132,.034,.039),(-.92,oy+.04,.145,.052,.059),(-.62,oy+bow,.164,.060,.053),(-.21,cy+.075,.175,.074,.060),(c-.14,cy+.026,.173,.084,.060),(c+.055,cy-.005,.145,.071,.052)]
+        ry=cy+.108 if i%3 else cy+.135
+        right=[(1.105,oy+.015,.132,.035,.041),(.94,oy+.003,.148,.055,.061),(.76,oy-.012,.166,.058,.053),(.60,ry+.025,.177,.070,.056),(c+.13,ry,.165,.081,.060),(c-.055,ry-.026,.142,.068,.051)]
+        for side,nodes,pattern,target,end in [('L',left,left_patterns[i],left_targets[i],left_ends[i]),('R',right,right_patterns[i],right_targets[i],right_ends[i])]:
+            nodes=[(x,y,z,w*thickness,d*thickness)for x,y,z,w,d in nodes]
+            parts.append(bone('branching-longitudinal-bay-fold',nodes,stations=14,routes=ridge_sets[pattern],end=end))
+            # The central overlap samples the same spline, so the primary cut
+            # sits inside a fused return rather than forming an exposed sleeve.
+            core_parts.append(bone('continuous-spline-root-overlap',nodes,stations=10,start=end-.22,end=min(.96,end+.05),taper=True))
+            p0=spline_point(nodes,end);p1=spline_point(nodes,min(.98,end+.08));dest=joints[target]
+            bend=((p1[0]+dest[0])*.5,(p1[1]+dest[1])*.5,.158)
+            root=[(*p0[:3],p0[3]*1.06,p0[4]*1.06),(*p1[:3],p1[3]*1.04,p1[4]*1.04),(*bend,.046,.052),(*dest,joint_w[target],.050)]
+            core_parts.append(bone('fused-irregular-rib-return',root,steps=3))
+    return_edges=[(0,2,-.12),(1,3,.14),(2,5,-.13),(4,6,.11),(5,7,.16),(6,9,-.10),(8,10,-.15),(9,12,.13),(11,13,-.11),(12,15,.15),(14,16,-.13),(15,17,.10)]
+    for start,end_index,reach in return_edges:
+        p0=joints[start];p1=joints[end_index]
+        fork=[(*p0,joint_w[start]*.9,.047),((p0[0]+p1[0])*.5+reach,(p0[1]+p1[1])*.5,.174,.039,.049),(*p1,joint_w[end_index]*.9,.047)]
+        core_parts.append(bone('interlocking-central-arc',fork,steps=4))
+    # The clear wall in A has a connected, shallow folded field between the
+    # larger ribs. This is a sculpted front surface, not a brightness-derived
+    # depth map or a texture. Flow is tied to those visible long counter-curves;
+    # millimetres of relief and all unseen backing remain project adaptations.
+    flow=[]
+    for oy,cy in zip(outer_y,core_y):
+        c=centre(cy);bow=min(.12,max(.035,(5.22-oy)*.6))
+        flow.append([(-1.105,oy),(-.65,oy+bow*.8),(-.15,cy+.08),(c,cy+.06),(.70,oy-.015),(1.105,oy+.015)])
+    columns=20;verts=[]
+    field_patterns=['D','A','G','C','F','B','E','G','B','D','F','A','E','C','G','B','D']
+    for row in range(len(flow)-1):
+        y=(outer_y[row]+outer_y[row+1])*.5
+        if y<1.7:folds=[(0,.055),(.15,.148),(.35,.070),(.51,.162),(.71,.078),(.88,.143),(1,.055)]
+        elif y<3.6:folds=[(0,.055),(.11,.167),(.29,.075),(.46,.149),(.69,.070),(.84,.157),(1,.055)]
+        else:folds=[(0,.055),(.18,.137),(.36,.070),(.55,.148),(.75,.075),(.90,.130),(1,.055)]
+        for k,(fraction,depth)in enumerate(folds[:-1]):
+            for col in range(columns):
+                u=col/(columns-1);p=spline_point(flow[row],u);q=spline_point(flow[row+1],u)
+                x=p[0]+(q[0]-p[0])*fraction;y=p[1]+(q[1]-p[1])*fraction
+                strength=.55+.45*math.exp(-((u-.62)/.28)**2)
+                h,active=contour_union(ridge_sets[field_patterns[row]],u,fraction,width=.12,field=True)
+                verts.append((x,y,.055+.112*h*math.sin(math.pi*fraction)**2*strength))
+    for col in range(columns):
+        x,y=spline_point(flow[-1],col/(columns-1));verts.append((x,y,.055))
+    rows=(len(flow)-1)*6+1
+    faces=[(row*columns+col,row*columns+col+1,(row+1)*columns+col+1,(row+1)*columns+col)for row in range(rows-1)for col in range(columns-1)]
+    parts.append(mesh('continuous-shallow-longitudinal-relief-field',verts,faces,SLOT,True))
+    # Fuse only the central branching mass; the large fluted shafts and rib
+    # sections keep their authored outlines and their realtime tessellation.
+    core=join(core_parts,'fused-branched-wall-core',weighted=False)
+    mod=core.modifiers.new('join-core-bones','REMESH');mod.mode='VOXEL';mod.voxel_size=.015;mod.use_smooth_shade=True;apply(core)
+    mod=core.modifiers.new('settle-core-junctions','SMOOTH');mod.factor=.17;mod.iterations=2;apply(core)
+    mod=core.modifiers.new('realtime-core','DECIMATE');mod.ratio=.08;mod.use_collapse_triangulate=True;apply(core)
+    mod=core.modifiers.new('round-core-returns','SMOOTH');mod.factor=.22;mod.iterations=3;apply(core)
+    core.data.shade_smooth()
+    for edge in core.data.edges:edge.use_edge_sharp=False
+    parts.append(core)
     return [finish(parts,'ribbed-wall')]
 
 def pilot():
@@ -110,13 +280,13 @@ def pilot():
     def egg(name,c,r,slot=SLOT):
         x,y,z=c;rx,ry,rz=r
         return loft(name,[[(x+rx*math.sin(a)*math.cos(b),y+ry*math.cos(a),z+rz*math.sin(a)*math.sin(b)) for b in [j/24*math.tau for j in range(24)]] for a in [.015]+[i/12*math.pi for i in range(1,12)]+[math.pi-.015]],slot)
-    def blend(objects,name,voxel=.025):
+    def blend(objects,name,voxel=.025,ratio=.30):
         q=join(objects,name,weighted=False)
         mod=q.modifiers.new('blend-local-junctions','REMESH');mod.mode='VOXEL';mod.voxel_size=voxel;mod.use_smooth_shade=True;apply(q)
         mod=q.modifiers.new('soften-local-junctions','SMOOTH');mod.factor=.25;mod.iterations=2;apply(q)
         # Dense voxel topology is authoring geometry. Reduce only those local
         # fused pieces before baking colour and exporting the realtime prop.
-        mod=q.modifiers.new('realtime-local-sculpt','DECIMATE');mod.ratio=.35;mod.use_collapse_triangulate=True;apply(q)
+        mod=q.modifiers.new('realtime-local-sculpt','DECIMATE');mod.ratio=ratio;mod.use_collapse_triangulate=True;apply(q)
         return q
     # The visible chair is a thick concave carapace with a rolled perimeter,
     # broad lower roots and layered ribs, not a vertical board and hoop.
@@ -139,18 +309,21 @@ def pilot():
         q=t*(len(points)-1);i=min(len(points)-2,int(q));u=q-i
         a,b,c,d=[points[max(0,min(len(points)-1,j))]for j in [i-1,i,i+1,i+2]]
         return tuple(.5*(2*b[k]+(-a[k]+c[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(-a[k]+3*b[k]-3*c[k]+d[k])*u*u*u)for k in range(2))
-    fan_panels=[];nt=96;nu=20
+    fan_panels=[];nt=160;nu=24
     for side in [-1,1]:
         verts=[]
         for back in [False,True]:
             for i in range(nt+1):
-                t=i/nt;a=source_curve(outer,t);b=source_curve(inner,t**.35)
+                t=i/nt;a=source_curve(outer,t);b=source_curve(inner,t)
                 for j in range(nu+1):
                     u=j/nu;px=a[0]+(b[0]-a[0])*u+u*(1-u)*5*math.sin(t*math.pi);py=a[1]+(b[1]-a[1])*u-u*(1-u)*7*math.cos(t*math.pi)
                     dx=px-410;dy=py-300;along=(dx*.878-dy*.479)/130;across=(-dx*.479-dy*.878)/130
                     y=3.10+.35*along+.93675*across;z=.72+.93675*along-.35*across
-                    angle=math.atan2(py-403,px-272)
-                    ridge=.115*(.5+.5*math.cos(angle*34+1.1))**1.25*math.sin(math.pi*u)**.45
+                    # The visible ribs converge towards the lower inner root
+                    # of the panel. Angle, rather than panel height, defines
+                    # the ridges: they diverge up towards the outer crown.
+                    spoke=math.atan2(py-559,px-326)
+                    ridge=.140*(.5+.5*math.cos(spoke*68+.35))**1.25*math.sin(math.pi*u)**.30
                     x=fan_width(y)+(-.12 if back else .09)+(0 if back else ridge)
                     verts.append((side*x,y,z))
         layer=(nt+1)*(nu+1);faces=[]
@@ -170,7 +343,7 @@ def pilot():
              (1.18,.76),(1.10,.83),(.97,.88),(.85,.92),(.70,.96),(.55,1.01),(.10,1.04)]
     rings=[]
     for rr,y in profile:
-        fold=(.035+.045*math.sin(min(1,(y-.30)/.45)*math.pi)) if y>.30 else 0
+        fold=0
         ring=[]
         for i in range(144):
             a=i/144*math.tau;co=math.cos(a);si=math.sin(a)
@@ -188,68 +361,103 @@ def pilot():
     for side in [-1,1]:
         parts.append(chain('rolled-chair-shoulder',[(side*.17,3.28,-1.15,.10,.12),(side*.49,3.17,-1.22,.11,.14),(side*.76,2.86,-1.02,.11,.16),(side*1.03,1.9,-.79,.10,.17),(side*1.08,1.18,-.21,.16,.17),(side*.88,.72,.56,.18,.18)],n=20))
         parts.append(chain('chair-side-sweep',[(side*.92,2.58,-.83,.09,.13),(side*1.08,1.9,-.57,.10,.14),(side*1.03,1.25,.25,.13,.19),(side*.74,1.17,1.17,.13,.17),(side*.52,.66,1.42,.12,.19)],n=20))
-        # Broad roots with true spaces between them and nested finer tendons.
-        for i in range(4):
-            q=i/3
-            parts.append(chain('chair-root',[(side*(.56+.12*q),1.2,.05+.53*q,.14,.19),(side*(.78+.22*q),.85,.07+.78*q,.19,.24),(side*(.97+.19*q),.44,.05+1.00*q,.16,.22),(side*(1.12+.14*q),.20,.04+1.13*q,.045,.10)],n=14))
-            parts.append(tube('chair-root-tendon',[(side*(.68+.12*q),1.2,.04+.53*q),(side*(.93+.18*q),.78,.09+.8*q),(side*(1.15+.16*q),.29,.05+1.08*q)],.035,'carbon',n=8,smooth=1))
+        # Narrow rooted bridges leave the folded channels readable below.
+        for i in range(3):
+            q=i/2
+            parts.append(chain('curved-seat-root',[(side*(.55+.10*q),1.18,.08+.52*q,.10,.13),(side*(.77+.20*q),.90,.12+.73*q,.12,.15),(side*(.96+.16*q),.60,.14+.91*q,.095,.13),(side*(1.08+.11*q),.38,.13+1.00*q,.055,.075)],n=14,steps=6))
     chair=blend(parts,'integrated-carved-chair',.022);parts=base+[chair]
-    # The skirt rises in folded flutes with curved rooted terminations.
-    for i in range(23):
-        angle=i/23*math.tau+.025*math.sin(i*1.7);c=math.cos(angle);q=math.sin(angle)
-        w=.022+.012*(.5+.5*math.sin(i*2.3))
-        parts.append(chain('irregular-dais-fold',[(c*1.40,.31,.10+q*1.40*.87,w,.025),(c*1.36,.46,.10+q*1.36*.87,w*1.3,.040),(c*1.25,.64,.10+q*1.25*.87,w*1.5,.045),(c*1.15,.79,.10+q*1.15*.87,w,.030),(c*.84,.93,.10+q*.84*.87,.009,.018)],n=10,steps=4))
+    # Each skirt fold is a curved recessed channel with two rolled returns.
+    # The entire bottom profile through Y=.30 remains the old measured lip.
+    for i in range(11):
+        angle=i/11*math.tau+.035*math.sin(i*1.4)
+        path=[(1.43,.335,.0,.028),(1.39,.43,-.035,.050),(1.28,.61,-.090,.070),(1.13,.77,.015,.075),(.94,.89,.220,.055),(.72,.97,.380,.022)]
+        lips=[];cutter=[]
+        for radius,y,bend,width in path:
+            a=angle+bend
+            cutter.append((math.cos(a)*(radius+.035),y,.10+math.sin(a)*(radius+.035)*.87,width*.78,.065))
+        cut(foundation,chain('curved-skirt-recess',cutter,'carbon',n=12,steps=5))
+        for side in [-1,1]:
+            nodes=[]
+            for k,(radius,y,bend,width)in enumerate(path):
+                a=angle+bend+side*(.020+.040*math.sin(k/(len(path)-1)*math.pi))
+                nodes.append((math.cos(a)*(radius+.012),y+.008,.10+math.sin(a)*(radius+.012)*.87,.025+.018*math.sin(k/(len(path)-1)*math.pi),.030+.035*math.sin(k/(len(path)-1)*math.pi)))
+            lips.append(chain('rolled-dais-channel-lip',nodes,SLOT,n=14,steps=6))
+        parts.append(blend(lips,'paired-curved-skirt-return',.014,ratio=.28))
     # Reclined fossil: differentiated shoulder/chest/pelvis, breached ribcage,
     # rounded cranium and descending proboscis, all held within the old envelope.
     fossil_start=len(parts)
     torso_parts=[]
     L=Vector((0,-.55,.835));L.normalize();N=Vector((0,L.z,-L.y));B=Vector((0,2.50,-.92));W=Vector((1,0,0))
     def thorax(x,n,t):return B+W*x+N*n+L*t
-    def ribbon(name,nodes,width=.046,depth=.027):
+    def ribbon(name,nodes,radii):
         samples=[]
-        for k in range(len(nodes)-1):
-            v0,v1,v2,v3=[Vector(nodes[max(0,min(len(nodes)-1,j))])for j in [k-1,k,k+1,k+2]]
+        values=[tuple(p)+tuple(r)for p,r in zip(nodes,radii)]
+        for k in range(len(values)-1):
+            a,b,c,d=[values[max(0,min(len(values)-1,j))]for j in [k-1,k,k+1,k+2]]
             for j in range(6):
-                t=j/6;samples.append(.5*(2*v1+(-v0+v2)*t+(2*v0-5*v1+4*v2-v3)*t*t+(-v0+3*v1-3*v2+v3)*t*t*t))
-        samples.append(Vector(nodes[-1]));rings=[]
-        for k,p in enumerate(samples):
-            tangent=(samples[min(len(samples)-1,k+1)]-samples[max(0,k-1)]).normalized()
+                t=j/6;samples.append(tuple(.5*(2*b[q]+(-a[q]+c[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(-a[q]+3*b[q]-3*c[q]+d[q])*t*t*t)for q in range(5)))
+        samples.append(values[-1]);rings=[]
+        for k,sample in enumerate(samples):
+            p=Vector(sample[:3]);tangent=(Vector(samples[min(len(samples)-1,k+1)][:3])-Vector(samples[max(0,k-1)][:3])).normalized()
             u=(L-tangent*L.dot(tangent)).normalized();v=tangent.cross(u).normalized()
-            swell=.84+.16*math.sin(k/(len(samples)-1)*math.pi)
-            rings.append([p+u*(width*swell*math.cos(j/12*math.tau))+v*(depth*math.sin(j/12*math.tau)) for j in range(12)])
+            rings.append([p+u*(max(.012,sample[3])*math.cos(j/16*math.tau))+v*(max(.010,sample[4])*math.sin(j/16*math.tau)*(.65+.35*abs(math.cos(j/16*math.tau))))for j in range(16)])
         return loft(name,rings,SLOT)
-    # Narrow swept bones curve round the thorax; their axial width and radial
-    # depth are independent, avoiding the earlier row of thick rib plates.
-    rib_levels=[.04,.17,.31,.44,.60,.74,.91,1.08,1.22,1.39,1.53]
+    def fossil_plate(name,sections):
+        # Thin folded bone with an unequal outline, not repeated spherical
+        # bosses drilled after fusion. Sections carry the broken edge shape.
+        samples=[]
+        for k in range(len(sections)-1):
+            a,b,c,d=[sections[max(0,min(len(sections)-1,j))]for j in [k-1,k,k+1,k+2]]
+            for j in range(6):
+                t=j/6;samples.append(tuple(.5*(2*b[q]+(-a[q]+c[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(-a[q]+3*b[q]-3*c[q]+d[q])*t*t*t)for q in range(5)))
+        samples.append(sections[-1]);rings=[]
+        for t,left,right,n,depth in samples:
+            ring=[]
+            for back in [False,True]:
+                columns=range(13)if not back else range(12,-1,-1)
+                for j in columns:
+                    u=j/12;x=left+(right-left)*u
+                    h=max(.010,depth)*(.55+.45*math.sin(math.pi*u))
+                    ring.append(thorax(x,n+(-h if back else h+.012*math.sin(math.pi*u)),t))
+            rings.append(ring)
+        return loft(name,rings,SLOT)
+    # Flattened, unequal ribs widen into shared ossified roots. Branches join
+    # adjacent ribs and the sternum as actual fused volume, not surface noise.
+    rib_levels=[.02,.16,.29,.45,.62,.80,.98,1.15,1.32,1.48]
     for i,t in enumerate(rib_levels):
-        breadth=.58+.065*math.sin(i*.87)-.16*max(0,t-.65);crest=.43+.075*math.cos(i*1.17)
+        breadth=.57+.045*math.sin(i*.87)-.12*max(0,t-.65);crest=.39+.060*math.cos(i*1.17)
         for side in [-1,1]:
-            end=.045+.025*math.sin(i*1.3+side)
-            if i in [3,4,7] and side<0:end=.18+.035*math.cos(i)
-            coords=[(.04,-.16,t-.055),(breadth*.68,-.10,t-.04),(breadth,.12,t+.015),(breadth*.84,crest*.79,t+.07),(breadth*.47,crest,t+.15),(end,crest*.86,t+.19+.05*math.sin(i*1.9))]
+            end=.055+.018*math.sin(i*1.3+side)
+            if i in [3,4,6] and side<0:end=.19+.02*math.cos(i)
+            coords=[(.05,-.13,t-.045),(breadth*.69,-.08,t-.035),(breadth,.12,t+.025),(breadth*.84,crest*.82,t+.09),(breadth*.43,crest,t+.145),(end,crest*.88,t+.18+.035*math.sin(i*1.9))]
             nodes=[thorax(side*x,n,z)for x,n,z in coords]
-            torso_parts.append(ribbon('curved-thoracic-bone',nodes,.048+.012*math.sin(i*.81),.050+.014*math.cos(i*1.1)))
-            if i in [1,3,5,8,9]:
-                fork=[thorax(side*breadth*.79,crest*.85,t+.095),thorax(side*breadth*.55,crest*.99,t+.19),thorax(side*(end+.045),crest*.94,t+.25)]
-                torso_parts.append(ribbon('bifurcated-thoracic-junction',fork,.037,.036))
+            wide=[.062,.083,.057,.071,.050,.076,.059,.087,.069,.081][i]
+            radii=[(.082,.032),(.062,.025),(.040,.027),(wide*.66,.024),(wide,.028),(.070 if i in [0,1,7,8,9] else .038,.027)]
+            torso_parts.append(ribbon('variable-flat-thoracic-bone',nodes,radii))
+            if i in ([0,1,3,6,8]if side<0 else[0,2,5,7]):
+                fork=[nodes[3],thorax(side*breadth*.52,crest*.99,t+.20),thorax(side*(end+.025),crest*.90,t+.29)]
+                torso_parts.append(ribbon('fused-forked-thoracic-junction',fork,[(.030,.022),(.056,.026),(.070,.030)]))
             if i<len(rib_levels)-1:
-                for f in [.48,.79]:
-                    torso_parts.append(chain('ossified-intercostal-link',[(*thorax(side*breadth*f,crest*(.65 if f>.6 else .98),t+.12),.016,.018),(*thorax(side*breadth*(f-.05),crest*(.78 if f>.6 else .95),t+.23),.019,.022)],n=8,steps=3))
+                f=.50 if i%2 else .77
+                torso_parts.append(ribbon('flattened-intercostal-bridge',[thorax(side*breadth*f,crest*(.70 if f>.6 else .97),t+.11),thorax(side*breadth*(f-.08),crest*.92,t+.21),thorax(side*breadth*(f-.13),crest*.90,t+.29)],[(.036,.022),(.052,.026),(.041,.022)]))
     # The dorsal bed is recessed beneath the ribs; its irregular breaks keep
     # the sternum and pelvis connected without filling every intercostal gap.
     torso_parts.append(chain('dorsal-spinal-bed',[(*thorax(0,-.16,t),w,h)for t,w,h in [(-.03,.22,.11),(.18,.37,.11),(.52,.39,.09),(.9,.35,.08),(1.2,.30,.09),(1.55,.29,.12)]],n=24,steps=4))
+    torso_parts.append(fossil_plate('upper-fragmented-sternal-plate',[(.0,-.17,.16,.34,.026),(.12,-.205,.145,.37,.036),(.25,-.13,.185,.38,.025),(.38,-.085,.11,.35,.018)]))
+    torso_parts.append(fossil_plate('lower-interlocked-sternal-plate',[(.96,-.10,.09,.35,.022),(1.10,-.18,.15,.37,.030),(1.29,-.23,.20,.34,.035),(1.48,-.17,.28,.31,.028),(1.60,-.20,.20,.25,.040)]))
     for side in [-1,1]:
-        torso_parts.append(chain('broken-sternal-bridge',[(*thorax(side*(.045+.018*math.sin(i)),.39-.055*math.sin(i*2),i*.155),.040,.054)for i in [0,1,2,6,7,8,9,10]],n=10,steps=3))
+        for rows in [[(.04,.44,.070),(.17,.43,.095),(.30,.40,.056),(.46,.38,.025)],[(.87,.39,.030),(1.07,.37,.065),(1.28,.34,.080),(1.49,.31,.105)]]:
+            torso_parts.append(fossil_plate('laminar-lateral-rib-root',[(t,min(side*(x-width),side*(x+width)),max(side*(x-width),side*(x+width)),.32+.025*math.sin(t*3),.023+.008*(t>1))for t,x,width in rows]))
     pelvis=loft('irregular-pelvic-mass',[[(math.cos(a)*w*(1+.11*math.sin(3*a)),y+math.sin(a)*h,z)for a in [j/32*math.tau for j in range(32)]]for z,y,w,h in [(.48,1.54,.34,.21),(.68,1.46,.48,.29),(.87,1.38,.46,.25),(1.04,1.30,.26,.18)]],SLOT)
     for side in [-1,1]:cut(pelvis,egg('pelvic-foramen',(side*.38,1.51,.76),(.16,.14,.24)))
     torso_parts.append(pelvis)
-    # Broad connected fossil bosses blend sternum into the remaining ribs; the
-    # irregular broken cavity stays open rather than receiving a smooth plate.
+    # Unequal thin iliac crests branch into the lower ribs without punched
+    # circular units. The central broken cavity remains open.
     for side in [-1,1]:
-        for k,t in enumerate([.03,.22,.85,1.10,1.39]):
-            c=thorax(side*(.10+.025*math.sin(k)),.38-.04*math.cos(k),t)
-            torso_parts.append(egg('sternal-ossified-junction',c,(.10,.08,.105)))
-    parts.append(blend(torso_parts,'interlocked-fossilised-thorax',.014))
+        torso_parts.append(ribbon('fused-laminar-iliac-root',[(side*.34,1.36,.96),(side*.43,1.47,.72),thorax(side*.30,.27,1.47)],[(.13,.038),(.16,.046),(.12,.035)]))
+        torso_parts.append(ribbon('branched-iliac-to-rib-crest',[thorax(side*.44,.21,1.20),thorax(side*.34,.31,1.38),thorax(side*.17,.32,1.52)],[(.050,.024),(.085,.028),(.10,.030)]))
+    torso=blend(torso_parts,'interlocked-fossilised-thorax',.012,ratio=.31)
+    parts.append(torso)
     for side in [-1,1]:
         parts.append(chain('shoulder-blade',[(side*.25,2.84,-.83,.04,.06),(side*.59,2.64,-.67,.12,.12),(side*.80,2.33,-.40,.11,.09),(side*.82,2.08,-.13,.06,.08)],n=16))
         parts.append(chain('upper-arm',[(side*.68,2.48,-.50,.11,.12),(side*.93,2.16,-.19,.08,.10),(side*.91,1.89,.23,.10,.11),(side*.77,1.68,.66,.08,.09)],n=16))
@@ -268,7 +476,10 @@ def pilot():
         cut(skull,prism('orbital-and-cheek-opening',outline,.32,SLOT,axis='x',pos=(side*.25,0,0),bev=.025))
     cut(skull,egg('open-maxilla',(0,2.94,-.44),(.24,.145,.27)));head.append(skull)
     for side in [-1,1]:
-        head.append(chain('mandibular-arch',[(side*.17,3.04,-1.05,.052,.055),(side*.22,2.97,-.83,.043,.049),(side*.19,2.93,-.61,.045,.049),(side*.10,2.98,-.29,.047,.052)],n=14,steps=5))
+        # Unequal contiguous bony plates leave broken edge notches. They share
+        # mass with the cheek instead of drawing one constant-section U.
+        head.append(chain('ossified-mandibular-root',[(side*.17,3.06,-1.06,.075,.085),(side*.235,2.99,-.90,.082,.062),(side*.245,2.92,-.77,.048,.045),(side*.215,2.90,-.66,.067,.058)],n=18,steps=6,power=.72))
+        head.append(chain('fragmented-mandibular-body',[(side*.215,2.90,-.69,.060,.055),(side*.19,2.89,-.58,.075,.060),(side*.135,2.94,-.44,.040,.035),(side*.09,2.98,-.29,.069,.056)],n=18,steps=6,power=.74))
         head.append(chain('malar-process',[(side*.22,3.20,-.63,.045,.055),(side*.29,3.09,-.50,.06,.065),(side*.23,2.97,-.38,.045,.05),(side*.12,3.00,-.20,.025,.03)],n=12))
         head.append(chain('nasal-root-ridge',[(side*.15,3.28,-.45,.025,.03),(side*.13,3.13,-.25,.04,.045),(side*.09,3.03,-.12,.03,.035)],n=12))
     for side in [-1,1]:
@@ -279,13 +490,13 @@ def pilot():
             head.append(chain('overlapping-vault-fold',[(side*.04,3.39,zz,.016,.026),(side*.15,3.40,zz+.035,.027,.035),(side*.245,3.31,zz+.05,.028,.034),(side*.27,3.20,zz+.10,.018,.024)],n=10,steps=4))
         for y,z in [(3.14,-.94),(3.10,-.83),(2.93,-.62)]:
             head.append(chain('interlocked-facial-fold',[(side*.17,y+.065,z-.075,.020,.030),(side*.25,y+.02,z,.032,.036),(side*.22,y-.06,z+.095,.019,.027)],n=10,steps=4))
-    cranial=blend(head,'sculpted-cranial-bones',.010)
+    cranial=blend(head,'sculpted-cranial-bones',.009,ratio=.33)
     for side in [-1,1]:
         for y,z,radius in [(3.27,-.82,.065),(3.13,-.54,.06),(2.96,-.70,.05),(3.34,-1.01,.035),(3.35,-.67,.042),(3.06,-.88,.045)]:cut(cranial,egg('cranial-fossil-cleft',(side*.25,y,z),(radius*.8,radius,radius*1.5)))
+        for y,z,rx,ry,rz in [(2.87,-.86,.042,.032,.055),(2.87,-.64,.045,.029,.045),(2.95,-.41,.039,.033,.038)]:
+            cut(cranial,egg('mandibular-edge-cleft',(side*.21,y,z),(rx,ry,rz)))
     for vert in cranial.data.vertices:
-        p=vert.co;wave=.004*math.sin(p.z*31+p.y*17)+.003*math.cos(p.x*39-p.z*23)
-        p+=vert.normal*wave
-        p.z=-.12+(p.z+.12)*.72
+        p=vert.co;p.z=-.12+(p.z+.12)*.72
     parts.append(cranial)
     parts.append(chain('proboscis',[(0,3.12,-.17,.13,.13),(0,3.01,.07,.11,.13),(0,2.75,.23,.105,.12),(0,2.38,.20,.09,.10),(0,2.19,.43,.09,.10)],n=20))
     for i in range(7):
@@ -336,8 +547,8 @@ def pilot():
     # Side-plane traces from film A (pixels, not metric orthographs). Only
     # the visible silhouette and pockets are traced; depth is authored support.
     film_outer=[(350,204),(379,190),(406,185),(438,189),(469,204),(477,235),(475,276),(466,320),(452,364),(425,396),(397,405),(371,396),(349,378),(340,343),(333,303),(332,268),(337,233)]
-    film_mouth=[(374,299),(388,279),(410,272),(435,281),(446,304),(438,335),(422,358),(399,365),(378,349),(367,325)]
-    film_upper=[(350,266),(367,235),(388,221),(403,225),(405,245),(391,263),(372,281),(356,292),(347,285)]
+    film_mouth=[(365,301),(380,281),(401,281),(424,292),(475,302),(490,318),(469,339),(435,339),(408,352),(383,343),(371,326)]
+    film_upper=[(350,266),(367,237),(387,224),(399,228),(399,242),(386,258),(369,276),(355,285),(348,280)]
     def film_uv(p):
         dx=p[0]-410;dy=p[1]-300
         return ((dx*.878-dy*.479)/130,(-dx*.479-dy*.878)/130)
@@ -364,8 +575,24 @@ def pilot():
         housing=traced_volume('asymmetric-vaulted-rear-cheek',film_outer,side,[(.22,.38),(.39,.76),(.61,1.00),(.78,1.035),(.94,.96),(1.05,.74),(1.11,.42),(1.125,.03)])
         from mathutils.bvhtree import BVHTree
         cheek_surface=BVHTree.FromPolygons([v.co.copy()for v in housing.data.vertices],[tuple(f.vertices)for f in housing.data.polygons])
-        cut(housing,traced_volume('irregular-main-cheek-recess',film_mouth,side,[(.42,.60),(.58,.71),(.75,.85),(.90,.98),(1.10,1.04),(1.40,1.04)]))
-        cut(housing,traced_volume('long-upper-cheek-cavity',film_upper,side,[(.39,.53),(.55,.65),(.75,.83),(.92,.97),(1.10,1.06),(1.40,1.06)]))
+        cut(housing,traced_volume('irregular-main-cheek-recess',film_mouth,side,[(.47,.56),(.61,.67),(.77,.79),(.91,.93),(1.10,1.04),(1.40,1.04)]))
+        cut(housing,traced_volume('long-upper-cheek-cavity',film_upper,side,[(.45,.50),(.59,.62),(.76,.80),(.93,.97),(1.10,1.06),(1.40,1.06)]))
+        # A documents narrow bent channels immediately to the right of the
+        # upper opening, not another broad arch or a lower crescent. These
+        # local recesses retain the V8 main openings and outer silhouette.
+        def stepped_channel(trace,width):
+            left=[];right=[]
+            for k,p in enumerate(trace):
+                a=trace[max(0,k-1)];b=trace[min(len(trace)-1,k+1)]
+                dx=b[0]-a[0];dy=b[1]-a[1];length=max(.001,math.hypot(dx,dy))
+                left.append((p[0]-dy/length*width,p[1]+dx/length*width))
+                right.append((p[0]+dy/length*width,p[1]-dx/length*width))
+            return left+right[::-1]
+        for trace,width in [
+            ([(406,237),(414,243),(422,258),(424,277),(418,291)],2.2),
+            ([(415,245),(426,253),(432,271),(431,289)],2.0),
+            ([(400,261),(408,257),(416,265),(417,281),(409,291)],1.9)]:
+            cut(housing,traced_volume('local-stepped-cheek-channel',stepped_channel(trace,width),side,[(.73,.90),(.88,1),(1.18,1)]))
         cheek_parts=[housing]
         def cheek_depth(pixel):
             # Mouldings enter the same convex envelope as the cavities. Their
@@ -374,63 +601,82 @@ def pilot():
             hit,normal,index,distance=cheek_surface.ray_cast(axial(t,side*2,v),Vector((-side,0,0)),3)
             return abs(hit.x)if hit is not None else .78
         for label,trace,width,depth in [
-            ('main-cheek-recess-fold',film_mouth,.065,.037),
-            ('upper-cheek-recess-fold',film_upper,.050,.028),
-            ('outer-cheek-crown',[(343,264),(352,231),(376,209),(407,199),(437,207),(455,226),(461,256)],.045,.027),
-            ('lower-cheek-fold',[(352,333),(365,373),(394,390),(423,379),(442,354)],.052,.032),
-            ('nested-main-cheek-moulding',[(381,301),(396,286),(416,286),(431,298),(432,319),(417,343),(400,349)],.031,.027)]:
-            points=smooth_loop(trace,5) if trace in [film_mouth,film_upper] else [q for i in range(len(trace)-1)for q in [tuple(trace[i][k]+(trace[i+1][k]-trace[i][k])*j/4 for k in range(2))for j in range(4)]]+[trace[-1]]
-            nodes=[]
+            ('upper-recess-moulded-shell',film_upper,7.0,.068),
+            ('main-recess-upper-return',[(369,301),(380,283),(401,276),(429,289),(460,302)],10.0,.104),
+            ('main-recess-lower-return',[(452,334),(434,333),(410,347),(384,350),(372,329)],9.0,.090),
+            ('outer-cheek-crown',[(343,264),(350,237),(366,217),(391,207),(409,212),(421,223),(424,239),(435,246),(439,263)],6.5,.050),
+            ('lower-cheek-moulded-step',[(350,330),(360,362),(380,384),(404,391),(430,371),(442,351)],10.0,.083),
+            ('nested-main-cheek-shelf',[(383,306),(396,291),(415,299),(443,314)],5.0,.050),
+            ('stepped-upper-cheek-return',[(398,235),(407,241),(415,255),(417,273),(411,285)],3.5,.038),
+            ('nested-elbow-cheek-moulding',[(412,249),(422,256),(426,272),(423,289),(412,301)],3.0,.043),
+            ('lower-elbow-cheek-return',[(398,267),(405,263),(411,271),(410,288),(401,300)],3.2,.035)]:
+            closed=trace is film_upper
+            points=smooth_loop(trace,6) if closed else [source_curve(trace,k/((len(trace)-1)*6))for k in range((len(trace)-1)*6+1)]
+            rings=[]
             for k,pixel in enumerate(points):
-                t,v=film_uv(pixel);mass=1+.22*math.sin(k*.17+.7)
-                nodes.append((*axial(t,side*(cheek_depth(pixel)-.010),v),depth*mass*1.35,width*mass))
-            if trace in [film_mouth,film_upper]:nodes.append(nodes[0])
-            cheek_parts.append(chain(label,nodes,n=12,steps=2))
+                previous=points[(k-1)%len(points)]if closed else points[max(0,k-1)]
+                following=points[(k+1)%len(points)]if closed else points[min(len(points)-1,k+1)]
+                dx=following[0]-previous[0];dy=following[1]-previous[1];length=math.hypot(dx,dy)
+                nx,ny=-dy/max(.001,length),dx/max(.001,length)
+                q=k/max(1,len(points)-1);swell=(.58+.42*math.sin(math.pi*q))if not closed else .83+.17*math.sin(q*math.tau+.7)
+                ring=[]
+                for j in range(20):
+                    a=j/20*math.tau;offset=width*swell*math.cos(a)
+                    p=(pixel[0]+nx*offset,pixel[1]+ny*offset);t,v=film_uv(p)
+                    # The broad section is rooted inside the convex shell;
+                    # its uneven overhang makes a real shelf above the recess.
+                    x=cheek_depth(p)-.022+depth*swell*math.sin(a)
+                    ring.append(axial(t,side*x,v))
+                rings.append(ring)
+            if closed:rings.append(rings[0])
+            cheek_parts.append(loft(label,rings,SLOT))
         # Three straight internal webs rise from the recess floor into the
         # surrounding cheek. Their depth joins the floor; they are not rods
         # hung in front of an opening or three dots on a flat plate.
-        for x in [407,423,438]:
-            pixels=[(x-2,257),(x+3,257),(x+3,291),(x-2,291)]
-            cheek_parts.append(traced_volume('middle-cheek-web',pixels,side,[(.46,1),(1.05,1)]))
+        for pixels in [[(404,264),(407,262),(412,268),(413,281),(409,285),(406,277)],[(417,271),(420,269),(424,277),(424,291),(420,294),(418,284)],[(430,279),(433,277),(436,285),(434,297),(431,298)]]:
+            cheek_parts.append(traced_volume('irregular-nested-cheek-web',pixels,side,[(.64,.85),(.83,1),(1.01,.90)]))
         for trace in [[(347,275),(355,257),(371,239),(389,230)],[(376,350),(394,359),(419,349)]]:
             cheek_parts.append(chain('broken-cheek-edge',[(*axial(*((lambda q:(q[0],side*.91,q[1]))(film_uv(p)))),.027,.03)for p in trace],n=10))
-        parts.append(blend(cheek_parts,'layered-carved-rear-cheek',.011))
+        parts.append(blend(cheek_parts,'layered-carved-rear-cheek',.011,ratio=.265))
     for side in [-1,1]:
         parts.append(chain('rear-housing-fused-lower-lobe',[(side*.38,2.45,.31,.12,.16),(side*.61,2.62,.45,.13,.16),(side*.64,2.99,.70,.12,.14),(side*.60,3.27,.88,.08,.11)],n=18))
         for j in range(3):
             z=.45+j*.54;x=side*(.72+j*.11);t=.50+j*.72
             top=axial(t,side*.44,-.51);near=axial(t-.13,side*.55,-.81)
-            nodes=[(x*.91,.25,z-.15,.095,.15),(x*1.03,.36,z-.07,.13,.20),(x*1.12,.62,z+.10,.115,.15),(x*1.13,1.12,z+.30,.080,.105),(x*1.02,1.90,z+.38,.072,.088),(*near,.10,.12),(*top,.15,.13)]
+            root_x=x*(.88-.035*j);root_z=z-.25-.11*j
+            nodes=[(root_x,.25,root_z,.040,.048),(x*.98,.43,root_z+.18,.043,.052),(x*1.10,.66,z+.14,.077,.085),(x*1.13,1.12,z+.30,.080,.095),(x*1.02,1.90,z+.38,.075,.088),(*near,.10,.12),(*top,.14,.12)]
             assembly=[chain('curved-instrument-branch',nodes,'carbon',n=20,steps=5)]
             # Returning tubular sheath: the two moulded edges share the lower
             # bend and enclose a deep curved channel rather than a straight slit.
-            for k,off in enumerate([-.048,.050]):
-                sheath=[(x*.91+off,.27,z-.14,.052,.065),(x*1.02+off,.38,z-.03,.068,.074),(x*1.13+off,.64,z+.13,.066,.071),(x*1.13+off*.9,.94,z+.25,.047,.062),(x*1.09+off*.7,1.20,z+.33,.038,.053)]
+            for k,off in enumerate([-.065,.066]):
+                sheath=[(root_x+off*.12,.25,root_z,.045,.055),(root_x+off*.75,.30,root_z+.055,.048,.057),(x*1.02+off,.46,root_z+.20,.052,.062),(x*1.13+off,.69,z+.13,.053,.064),(x*1.12+off*.90,.96,z+.26,.045,.055),(x*1.06+off*.65,1.25,z+.34,.034,.045)]
                 assembly.append(chain('rounded-returning-lower-sheath',sheath,SLOT,n=18,steps=6))
             for off in [-.065,.055]:
-                assembly.append(chain('integrated-branch-conduit',[(q[0]+off,q[1],q[2]-.073,.025,.030)for q in nodes[:-1]],SLOT,n=10,steps=4))
-            for k in range(4):
-                yy=.82+k*.25;zz=z+.17+k*.065;xx=x*(1.12-.025*k)
-                assembly.append(chain('short-branch-ridge',[(xx-side*.055,yy-.045,zz-.025,.013,.018),(xx+side*.065,yy,zz-.09,.020,.025),(xx+side*.077,yy+.055,zz+.014,.013,.018)],SLOT,n=8,steps=3))
+                assembly.append(chain('integrated-branch-conduit',[(q[0]+off,q[1],q[2]-.065,.021+.010*(i==0),.026)for i,q in enumerate(nodes[:-1])],SLOT,n=10,steps=4))
             # A small oblique collar wraps the upper elbow. Its axis follows
             # the curved branch into the instrument, with most of it embedded.
             tangent=(top-near).normalized();u=Vector((1,0,0));u-=tangent*u.dot(tangent);u.normalize();v=tangent.cross(u).normalized()
             rings=[]
-            for along,rx,ry in [(-.23,.103,.119),(-.19,.120,.137),(-.165,.187,.190),(-.125,.192,.197),(-.090,.135,.145),(-.065,.131,.140),(-.030,.173,.181),(.012,.178,.184),(.045,.120,.130),(.10,.108,.115)]:
-                center=top+tangent*along
-                rings.append([center+u*(rx*math.cos(k/40*math.tau))+v*(ry*math.sin(k/40*math.tau))for k in range(40)])
-            socket=loft('double-lipped-oblique-elbow-socket',rings,SLOT)
+            for index,(along,rx,ry)in enumerate([(-.27,.101,.112),(-.22,.119,.130),(-.177,.158,.171),(-.133,.170,.176),(-.091,.131,.143),(-.058,.123,.135),(-.018,.151,.168),(.023,.163,.170),(.065,.120,.128),(.13,.104,.110)]):
+                ring=[]
+                for k in range(48):
+                    a=k/48*math.tau;phase=.55*j+.3
+                    # Lobes are unequal and staggered in depth: the collars
+                    # grow out of the sheath rather than reading as washers.
+                    crown=1+.12*math.cos(2*a+phase)+.055*math.sin(3*a-phase)
+                    offset=.035*math.sin(a+phase)+.018*math.cos(2*a-index*.18)
+                    center=top+tangent*(along+offset)
+                    ring.append(center+u*(rx*crown*math.cos(a))+v*(ry*(1+.07*math.sin(a+phase))*math.sin(a)))
+                rings.append(ring)
+            socket=loft('unequal-interlocked-elbow-socket',rings,SLOT)
             # Preserve the two lips as topology; remeshing them together would
             # round away the intervening deep recess into one smooth swelling.
-            branch=blend(assembly,'integrated-rounded-support-branch',.013)
-            for offset in [-.033,.033]:
-                groove=[(nodes[k][0]+side*.105,nodes[k][1]+.025,nodes[k][2]+offset,.016,.018)for k in range(1,4)]
-                cut(branch,chain('rounded-lower-sheath-channel',groove,SLOT,n=10,steps=5))
+            branch=blend(assembly,'integrated-rounded-support-branch',.011,ratio=.29)
             parts.append(socket)
             parts.append(branch)
     out=finish(parts,'fossilised-pilot')
     out['spee_pilot_profile_version']=2
-    out['spee_visual_revision']=7
+    out['spee_visual_revision']=9
     out['spee_metric_status']='EXISTING_GAME_SCALE_UNMEASURED'
     out['spee_reference_sha256']='14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b'
     out['spee_reference_scope']='VISIBLE_WHOLE_PILOT_STRUCTURE_FILM_A'

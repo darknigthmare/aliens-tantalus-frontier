@@ -12,6 +12,7 @@ import {createSentryCommandView} from './sentry-command-view.mjs';
 import {cutShaftSlabs,shaftCollarGeometry} from './rpg-floor-view.mjs';
 import {createDeckClipView} from './deck-clip-view.mjs';
 import {createHadleyOpsView} from './hadley-ops-view.mjs';
+import {createHadleyTableScreen} from './hadley-table-screen.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -144,7 +145,7 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
  if(['colony','station','ship'].includes(site.env)&&site.indoor&&machineReady('intercom')){const put=(id,x,y,z,yaw)=>{if(!machineReady(id))return;if(!by.has(id))by.set(id,[]);by.get(id).push({x,y,z,yaw,s:1});};
   site.doors.forEach((d,i)=>{if(d.mode&&d.mode!=='auto')return;const X=d.axis==='x';for(const s of [-1,1]){const o=(d.width??2.4)/2+.42,n=s*.21,id=(i+(s>0))%3?'intercom':'extinguisher',y=0;put(id,X?d.x+n:d.x+o*s,y,X?d.z-o*s:d.z+n,X?s*Math.PI/2:s>0?0:Math.PI);}});
   for(const m of site.rooms){if(m.open||m.kind==='corridor'||m.kind==='nest')continue;const H=m.tall??site.height;for(const s of [-1,1]){put('cable_tray',m.x+s*3.4,H-.42,m.z-1.25,Math.PI/2);put('cable_tray',m.x+s*3.4,H-.42,m.z+1.25,Math.PI/2);}}}
- for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
+ for(const [id,list] of by){let slots=id==='ops_table'?createHadleyTableScreen(T,site,ctx.own):null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
   if(id==='medlab_tank'){const glass=new T.MeshPhysicalMaterial({color:0xc5d5d4,roughness:.22,metalness:.05,transparent:true,opacity:.18,depthWrite:false,side:T.FrontSide,clearcoat:.65,vertexColors:true}),light=new T.MeshStandardMaterial({color:0x92b9c9,emissive:0xb8deef,emissiveIntensity:1.5,roughness:.3});ctx.own.push(glass,light);slots={glass,lamp:light};}
   if(id==='medlab_tank'){for(const p of site.props.filter(p=>p.kind==='tank'&&!p.live)){const g=buildMany(id,[{x:0,y:0,z:0}],{slots});g.name=p.id??`medlab_tank:${p.x},${p.z}`;g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;g.scale.setScalar(p.scale??1);g.userData.cavity={center:{x:0,y:1.324,z:0},radius:.137,minY:1.067,maxY:1.581,safeRadius:.128,safeMinY:1.082,safeMaxY:1.566};let n=0;for(const part of machineParts(id))for(const surface of part.meshes){const m=g.children[n++];m.name=`stasis:${part.name}:${surface.slot}`;if(surface.slot==='glass'){m.renderOrder=10;m.receiveShadow=false;}}out.add(g);}}
   else out.add(buildMany(id,list,{slots}));}
@@ -253,6 +254,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
  const outsideAt=eye=>site.outdoorAt?site.outdoorAt(eye.x,eye.z):!site.indoor||Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
+ // Sculpted fossils carry their own relief; wall tiles would paint false ribs across it.
+ const sculpture=(slot,color)=>keep(new T.MeshStandardMaterial({name:'derelict-sculpture:'+slot,color,roughness:1,metalness:0,vertexColors:true}));
  const height=site.height,grown=['resin','bio','derelict'].includes(pal.style),wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
  ctx.rock=keep(enhance(new T.MeshStandardMaterial({...groundTex(T),color:new T.Color(S.ground).multiplyScalar(.95)}),'ground'));ctx.rock.normalScale.setScalar(1.5);
@@ -287,9 +290,9 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));
  else if(site.passages&&machineReady('colony_corridor'))root.add(buildMany('colony_corridor',site.passages.flatMap(p=>[-2.4,2.4].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?Math.PI/2:0,sz:1.2})))));
- if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
+ if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:sculpture('fossil',0x48463f),carbon:sculpture('carbon',0x242622)}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
  if(site.derelict){
-  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};
+  const fossil=sculpture('fossil',0x48463f),slots={fossil};
   if(machineReady('derelict_arch')){const at=site.derelictRibs.flatMap(q=>[-3,0,3].map(z=>({x:q.x,z:q.z+z,s:q.height/5.3,sx:1,sz:1})));root.add(buildMany('derelict_arch',at,{slots}));}
   if(machineReady('derelict_wall')){const at=[];for(const q of site.rooms.filter(q=>!q.open))for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]]){const linked=site.links.some(l=>[l.a,l.b].includes(q.id)&&site.rooms.some(r=>r.id!==q.id&&[l.a,l.b].includes(r.id)&&r.gx===q.gx+dx&&r.gz===q.gz+dz));for(const o of [-3.75,-1.25,1.25,3.75]){if(linked&&Math.abs(o)<2)continue;at.push({x:q.x+dx*4.65+(dz?o:0),z:q.z+dz*4.65+(dx?o:0),yaw:dx?-dx*Math.PI/2:dz>0?Math.PI:0,s:(q.tall??site.height)/5.3,sx:1,sz:1});}}root.add(buildMany('derelict_wall',at,{slots}));}
  }

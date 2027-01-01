@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "subject": "hadley-rpg",
+  "revision": 4,
+  "previousRevision": "003-native-routing-and-roof.json",
+  "previousRevisionSha256": "a7cc7ffc7e277ee3a9cbb46a91a75caad419925beb083782a07625a3943a2a8d",
+  "status": "SOURCE_ICON_PRESENT_WITH_DECLARED_CABINET_ADAPTATION",
+  "promotesReference": false,
+  "variant": "RPG only; both existing Hadley RPG mission IDs",
+  "reference": {
+    "sourceSha256": "c21dc4995422e4f5dd6babcd64c9d646598c82dbff4bdee65c9987adafe76d92",
+    "page": 2,
+    "feature": "Mainframe icon at north of Command Centre in block E2",
+    "pointPdf": [
+      337,
+      396.4
+    ],
+    "coordinateReadUncertaintyPdfPoints": 1,
+    "scale": "printed 5x5 metres square; existing conversion retained"
+  },
+  "files": [
+    {
+      "path": "src/spee/game/hadley-rpg-mainframe.mjs",
+      "sha256": "fc26b791351b23ae03820d11f685ddfbbbe72cb9f683d7b32751847e85c94916",
+      "bytes": 1235
+    },
+    {
+      "path": "src/spee/game/hadley-rpg-site.mjs",
+      "sha256": "173f065865c4f60681b307ce34df69312c8a7975d2a0e8e3b17925ddadd971c2",
+      "bytes": 9709
+    },
+    {
+      "path": "scripts/verify-spee-hadley-mainframe.mjs",
+      "sha256": "448eeb43c65525f89e17796fe2dd9e43969f3b0aa28f4097817c94214174fa17",
+      "bytes": 2964
+    },
+    {
+      "path": "tools/spee-assets/models/server_rack.glb",
+      "sha256": "d35ee27d45d108cef677b090bf718fc6190b7976bd6248940a779257b7f69cc8",
+      "bytes": 136320
+    }
+  ],
+  "implementation": {
+    "model": "existing server_rack, no new model or PDF claim about its appearance",
+    "physicalEnvelope": {
+      "min": [
+        -0.375,
+        0,
+        -0.45
+      ],
+      "max": [
+        0.375,
+        2.3,
+        0.45
+      ]
+    },
+    "markerId": "hh-rpg:mainframe",
+    "shapeStatus": "EXISTING_SERVER_RACK_ADAPTATION",
+    "gameplayStatus": "SCENERY_NO_DOCUMENTED_RPG_RULE",
+    "saveSchemaChanged": false
+  },
+  "validation": {
+    "runner": "node --test scripts/verify-spee-hadley-mainframe.mjs",
+    "passed": 3,
+    "checks": [
+      "all decoded model vertices fit the physical body",
+      "standing ray and body movement stop on cabinet",
+      "entrance, objective and exit routes reach the approach in both RPG missions",
+      "absent from Films and Derelict"
+    ]
+  },
+  "unknown": [
+    "cabinet shape, dimensions and materials in the RPG source",
+    "operating rules or campaign effects",
+    "geometry hidden by the plan icon"
+  ],
+  "globalOneToOneCertified": false
+}

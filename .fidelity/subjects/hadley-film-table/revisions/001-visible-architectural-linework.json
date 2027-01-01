@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "promotesReference": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "globalOneToOneCertified": false,
+  "fidelityToolCommit": "961450460e078d30fe437e630c90e63ebbb3cc3a",
+  "subject": "hadley-film-table",
+  "revision": 1,
+  "variant": "both Films Hadley IDs only; no RPG map substitution",
+  "reference": {
+    "sha256": "639aa17a1fb5d1648ba88f20d2bb61bced8e7e2ca6c375d6d79741be759d0fb4",
+    "url": "https://www.avpcentral.com/images/hadleys-hope/hadleys-hope-operations.webp",
+    "scope": "all visible architectural linework on Operations light table"
+  },
+  "files": [
+    {
+      "path": "tools/spee-assets/build_interiors.py",
+      "sha256": "f2ff29161839d4fc14b1865634e275fe52bcdb29eac71e76beff1d3bbe6aac0b",
+      "bytes": 35698
+    },
+    {
+      "path": "tools/spee-assets/models/ops_table.glb",
+      "sha256": "ae1e00cebc1b5bf7660c0fee59550c20c7c2914d9eba6b186a533cc589c68dcf",
+      "bytes": 90560
+    },
+    {
+      "path": "src/spee/rendering/machine-models.mjs",
+      "sha256": "065214c9ee1f76070e896f26a199dbec96c9ad5a87e52555f932b662ccfc9d0c",
+      "bytes": 8130
+    },
+    {
+      "path": "src/spee/rendering/site-view.mjs",
+      "sha256": "e10542e107e7a9360ab45075fef33fa15a8c21021e650de8ef9e690126ae0651",
+      "bytes": 74762
+    },
+    {
+      "path": "src/spee/rendering/hadley-table-screen.mjs",
+      "sha256": "5e5a69d6cf46b1d55fff6a7f1bb837cffdd4d07a57c83d404cff7ce4d69323e0",
+      "bytes": 2229
+    },
+    {
+      "path": "src/spee/rendering/hadley-table-plan-data.mjs",
+      "sha256": "752906f9814d1920d9b55cdfb225dd0089a09c9f1ffa57ad891b8a33a5c6152d",
+      "bytes": 81946
+    }
+  ],
+  "baseline": {
+    "modelSha256": "0cc9cd38062e94cdef8247ddd291456f9bf2a8e3f0db2b3df2d7efd8cdb73431",
+    "screen": "uniform cyan; no exported screen UV"
+  },
+  "changes": [
+    "Normalized UVs exported for the horizontal screen without moving the physical mesh.",
+    "Only ops_table preserves exported UVs; existing CRT screens retain their double-width projection.",
+    "Local Films screen material displays a partial source-anchored architectural line study.",
+    "Actual occulted regions are uncompleted; no RPG plan fills the film source."
+  ],
+  "review": {
+    "binding": "d4bf5884236ccc0a2df71a10e0202b6da7aff0f57cd3d85949e1a2b16c7a4be1",
+    "scope": "Graphisme de TOUTE la table dégagée dans la photographie Films, centre et bord avant compris. Toute omission visible est un écart. Seules les vraies occultations cup/main/bras ne sont pas complétées. Registration projective estimée non calibrée ; caméra, cotes, couleurs et matières restent inconnues.",
+    "artifact": "after/table-close.jpg",
+    "references": [
+      "references/operations.webp"
+    ],
+    "reviewer": "independent-pilot_final_geometry-table-v4",
+    "checks": {
+      "couleurs": {
+        "status": "unknown",
+        "note": "La photographie et les poses du jeu ne partagent ni exposition ni calibration colorimétrique. La dominante cyan existe, sans mesure de fidélité."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Le plateau lumineux, son cadre et un dessin architectural sont présents dans les deux poses. Cette présence ne valide pas les détails du dessin."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Une photographie ne permet pas de déduire le matériau ou son comportement optique. Le reflet de la lampe dans le jeu ne constitue pas une comparaison de matière."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "La registration à quatre coins et la caméra sont estimées. Aucune orientation métrique exacte du plan source ne peut être certifiée avec ces vues."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "La perspective de la photo, ses occultations et les cotes inconnues empêchent une validation métrique. Les omissions et ruptures visibles sont évaluées en silhouette et textures."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Le dessin ajouté reste dominé par des faisceaux de segments disjoints. Dans les zones dégagées de la photo, les contours doubles, angles et jonctions forment des ensembles architecturaux plus continus. Le centre et le bord avant du résultat présentent de grandes coupures entre groupes de traits, absentes du dessin visible."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Sur screen-full et la pose proche, beaucoup de traits courts restent isolés ou se terminent avant leurs raccords. Les ensembles rectilignes de droite sont reconnaissables, mais leurs liaisons au centre et les contours denses du bord avant sont simplifiés ou interrompus. Le résultat ne restitue pas tout le graphe architectural dégagé de la photo."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Le canvas complet et les deux paires avant/après permettent de contrôler toute la surface produite et confirment l’ajout en jeu. Ils ne constituent pas une caméra film calibrée ni une preuve de traversabilité."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "d4bf5884236ccc0a2df71a10e0202b6da7aff0f57cd3d85949e1a2b16c7a4be1"
+  },
+  "technicalValidation": {
+    "passed": 3,
+    "runner": "node --test scripts/verify-spee-hadley-table.mjs",
+    "scope": "actual decoded UV, production loader paths and local Films-only material without site mutation"
+  },
+  "unknown": [
+    "exact projective registration",
+    "dimensions, camera, colours and materials",
+    "linework hidden by cup, hands and arms"
+  ],
+  "openVisibleDifferences": [
+    "disconnected segments and simplified joins",
+    "incomplete continuous central and foreground contours"
+  ]
+}
