@@ -157,7 +157,9 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     loaderPilot.root.visible=Boolean(p.loader);const eye=animateLoaderPilot(loaderPilot,loader,dt,{pitch:p.pitch});loader.userData.operatorEye=eye;if(p.loader)return eye;
    }else if(loader)loader.visible=false;return null;
  }
- const visibleWeapon=()=>held.visible?gun:actors.get('me'+heldId)?.weapon;
+ // The hidden first-person barrel stays active behind the aligned scope.
+ let tubeAligned=false;
+ const visibleWeapon=()=>held.visible||tubeAligned?gun:actors.get('me'+heldId)?.weapon;
  const weaponFX=op?createWeaponFX(T,{op,site,camera,quality,weapon:visibleWeapon,plate:id=>actors.get(id)?.face,actor,keep,flash,burst,bloodOf}):null;
  if(weaponFX)root.add(weaponFX.mesh);
  const blastClouds=op?createBlastClouds(T,{site,keep,later,geometry:ballG}):null;
@@ -182,6 +184,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
   if(u.led){const [x,y,z,w,h,side]=u.led;if(!ledPlane){const c=document.createElement('canvas');c.width=128;c.height=64;ledCtx=c.getContext('2d');ledTex=new T.CanvasTexture(c);ledTex.colorSpace=T.SRGBColorSpace;ledPlane=new T.Mesh(keep(new T.PlaneGeometry(1,1)),keep(new T.MeshBasicMaterial({map:ledTex,toneMapped:false})));ledPlane.material.color.setScalar(2.2);}ledPlane.position.set(x,y,z);ledPlane.scale.set(w,h,1);ledPlane.rotation.y=typeof side==='number'?side:Math.PI;ledPlane.name='player-rounds';gun.add(ledPlane);
    if(u.ledMirror){const [x,y,z,w,h,angle]=u.ledMirror,repeat=ledPlane.clone();repeat.name='rail-rounds';repeat.position.set(x,y,z);repeat.rotation.y=angle;repeat.scale.set(w,h,1);gun.add(repeat);}const led=gun.getObjectByName('led');if(led)led.visible=false;}
  }
+
  function led(text){if(!ledTex||text===ledText)return;ledText=text;ledCtx.fillStyle='#140202';ledCtx.fillRect(0,0,128,64);ledCtx.fillStyle='#ff3a20';ledCtx.font='bold 58px monospace';ledCtx.textAlign='center';ledCtx.fillText(text,64,51);ledTex.needsUpdate=true;}
  const cloakMat=keep(new T.MeshStandardMaterial({color:0xbfd8d8,transparent:true,opacity:.1,roughness:.05,metalness:.6}));
  function actor(key,make){let a=actors.get(key);if(!a){a=make();actors.set(key,a);root.add(a.root);a.seen=true;}a.seen=true;return a;}
@@ -297,7 +300,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    const zoom=magnifiedFov(fov,optical?.zoom??1),eye=optical?.tube?Math.min(1,aimK*1.35):0;
    const f=fov+(zoom-fov)*aimK;if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
    // Over the shoulder: the camera backs off until something solid stops it, and still looks exactly where the shot will land.
-   const out=third&&eye<.64&&!walker?.pods?.active&&!walker?.airlock?.s.suited&&!walker?.lift?.inside(site.deck,p)&&!access?.active&&!p.vehicle&&!op?.rig?.climb&&!(p.down>0)&&!p.latched;held.visible=!out&&eye<.83;camera.layers.mask=(camera.layers.mask&~4)|(p.loader?(out?4:0):initialHeadLayer);
+   const out=third&&eye<.64&&!walker?.pods?.active&&!walker?.airlock?.s.suited&&!walker?.lift?.inside(site.deck,p)&&!access?.active&&!p.vehicle&&!op?.rig?.climb&&!(p.down>0)&&!p.latched;tubeAligned=eye>=.83;held.visible=!out&&!tubeAligned;camera.layers.mask=(camera.layers.mask&~4)|(p.loader?(out?4:0):initialHeadLayer);
    if(out){const cp=Math.cos(p.pitch),d=[Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp],e=[p.x,camera.position.y,p.z],side=p.loader?-.85:-.48*(1-aimK*.25),back=p.loader?4.6:1.95-aimK*.75,to=[-d[0]*back+Math.cos(p.yaw)*side,-d[1]*back+.16,-d[2]*back-Math.sin(p.yaw)*side],L=Math.hypot(...to),u=to.map(q=>q/L),free=Math.max(.35,Math.min(L,rayDistance(site,e,u,L+.35)-.3))*(1-eye),far=Math.max(3.5,rayDistance(site,e,d,40));
     camera.position.set(e[0]+u[0]*free,Math.max((p.y??0)+.25,e[1]+u[1]*free),e[2]+u[2]*free);camera.lookAt(e[0]+d[0]*far,e[1]+d[1]*far,e[2]+d[2]*far);camera.rotation.z+=0;}
    // Weapon
@@ -328,7 +331,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
      held.position.y+=job.close?.058*job.stroke:.036*job.power;
      if(job.close){held.rotateX(-.48*job.stroke);held.rotateZ(.21*job.stroke);}
     }
-    if(!out&&!gun.userData.mount)opticView?.align(held,gun,optical,aimK);
+    if(!out&&!tubeAligned&&!gun.userData.mount)opticView?.align(held,gun,optical,aimK);
    }
    if(gun?.userData.tracker){held.position.set(-.09+Math.cos(bob)*.003*step,-.015+Math.sin(bob*2)*.003*step,-.26);held.rotation.set(0,Math.PI,0);}
    if(gun&&presentation?.down){
@@ -449,6 +452,6 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    panels?.update(dt,p,{third:out,calm});
    if(cryo?.update(dt,watch,calm)||podView?.update(dt,time,calm)||p.grip||access?.active)held.visible=reachArm.visible=false;
   },
-  dispose(){castes?.dispose();enemyAction?.dispose();weatherFX?.dispose();leftTracker?.dispose();squadView?.dispose();equipmentView?.dispose();opticView?.dispose();bounce?.dispose();slings?.dispose();loadKit?.drop();camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;cryo?.dispose();podView?.dispose();lockView?.dispose();liftView?.dispose();panels?.dispose();cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;weaponFX?.dispose();spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
+  dispose(){castes?.dispose();enemyAction?.dispose();weatherFX?.dispose();leftTracker?.dispose();squadView?.dispose();equipmentView?.dispose();opticView?.dispose();bounce?.dispose();slings?.dispose();loadKit?.drop();camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;cryo?.dispose();podView?.dispose();lockView?.dispose();liftView?.dispose();panels?.dispose();cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;weaponFX?.dispose();spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();if(a.root.name==='ua571c'&&a.root.userData.shapeStatus==='APPROXIMATE_FALLBACK')root.remove(a.root);}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
  };
 }

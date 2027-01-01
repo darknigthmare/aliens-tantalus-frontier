@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "subject": "uscm-hive",
+  "revision": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "FUNCTIONAL_MESH_CONTACTS_AND_PERSISTED_LIFE_WITH_OPEN_VISUAL_DIFFERENCES",
+  "files": [
+    {
+      "path": "src/spee/game/hive-layout.mjs",
+      "sha256": "09cf5f91f2e5e3f8f6268d1a6c848749fc79c2fd9ea4baec5dfb33e46948175c",
+      "bytes": 1336
+    },
+    {
+      "path": "src/spee/game/hive-arch-solids.mjs",
+      "sha256": "5a85420180d7252e0f7c9310c2012d412b9b90cbdd0e42158ce1d9536c1c1641",
+      "bytes": 3963
+    },
+    {
+      "path": "src/spee/game/hive-arch-collision-data.mjs",
+      "sha256": "2c90debd73aadc0740dc049316d55b4c43d683c1803a3b75b43bae96b506451b",
+      "bytes": 1070249
+    },
+    {
+      "path": "src/spee/game/hive-life-state.mjs",
+      "sha256": "7f0bac7a680cfeed13af2a2f4064c2eb6332188a9d2a7052ff8a7caefebfbb00",
+      "bytes": 5907
+    },
+    {
+      "path": "src/spee/rendering/hive-arches-view.mjs",
+      "sha256": "4564ffe12b2b554fa9a91cc63ab54e4b86f911a0ec82fbde6478912ba0cf0f91",
+      "bytes": 1637
+    },
+    {
+      "path": "tools/spee-assets/build_hive_arch_collision.mjs",
+      "sha256": "e97e3c4ca75afbec017a884a72b1f795e18c039c2905bf1d3c6f2e1f3263b94b",
+      "bytes": 4569
+    },
+    {
+      "path": "scripts/verify-spee-hive-real-scale.mjs",
+      "sha256": "81c7130360bb7ffb9caf73344d51eb774cad807f6f1d44b1e4d5a2e63c199dc5",
+      "bytes": 8928
+    },
+    {
+      "path": "scripts/verify-spee-hive-life.mjs",
+      "sha256": "cae278c149a13d740dbe03c8efbc4f367a4407b57c5344e4d6b3e867ab952ae6",
+      "bytes": 9676
+    }
+  ],
+  "sourceModel": {
+    "path": "tools/spee-assets/models/hive_arch.glb",
+    "sha256": "08284e774ae5f53a85162b760ede3ed650575a76e3036d5451139c70095ea1e3",
+    "triangles": 34518,
+    "unchanged": true
+  },
+  "contacts": {
+    "source": "actual decoded mesh",
+    "ray": "two-sided triangles in shared BVH, composed with fossil arches",
+    "body": "64 conservative left/right height-band boxes per instance",
+    "bodyBoxesDoNotOccludeRays": true,
+    "mouthMinimumMetres": 2.499572,
+    "mouthUnscaledBelowMetres": 3.2
+  },
+  "life": {
+    "version": 1,
+    "globalSaveSchema": 52,
+    "saved": [
+      "eggs",
+      "cocoons",
+      "rescued hosts",
+      "brood",
+      "royals",
+      "timer",
+      "parasite latch",
+      "infected rescued state"
+    ],
+    "legacyMissingField": "historical resume path; no reconstructed past",
+    "validation": "bounded counts, finite values, types and prototype checks"
+  },
+  "queen": {
+    "standingBodyMetres": 4.4,
+    "encounterRoomMinimumMetres": 5.7,
+    "filmDimensionClaim": false
+  },
+  "validation": {
+    "nativeFunctionalCases": 15,
+    "fixtureRoomHeightsMetres": [
+      3.4,
+      5.2,
+      5.3,
+      7
+    ],
+    "compiledBeforeAfterCaptures": 8,
+    "actualConsumedGlbAndDecodedGeometryMatched": true,
+    "browserCareerStorageResumeChecked": true,
+    "finalIntegratedBuildQualified": false
+  },
+  "review": {
+    "binding": "8bbfb05c6f3529ff50001baea19e4e5d974189e6e7db0fb7a38a98426e5f7292",
+    "scope": "Habillages de ruche et leurs passages, espace de la reine, hôte après stockage/reprise : examiner les quatre paires liées par render-binding.json SHA256 137a585d0637e08548b2d9c18a9ba31bedf5e661406cfb9bec9eb411977cce6b. Les photos A/B guident les seuls traits visibles ; caméra, cotes du décor et matières inconnues. Dimensions de jeu vérifiées séparément. Ni plan film complet ni certification globale1:1.",
+    "artifact": "captures-after/low-gate.jpg",
+    "references": [
+      "references/hive-a.jpg",
+      "references/hive-b.jpg"
+    ],
+    "reviewer": "root-independent-hive-functional-lot",
+    "checks": {
+      "silhouette": {
+        "status": "fail",
+        "note": "La source A montre des nappes obliques ramifiées et perforées ; B, de longues côtes arrondies raccordées aux membranes. Dans les deux portes produites, des bandes rectangulaires parallèles se répètent avec des pieds droits et des angles réguliers. Le plafond garde des feuillets pointus répétés. Ces formes visibles diffèrent encore des raccords organiques des sources."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Les sources montrent de fines membranes et filaments entre les côtes, avec une texture irrégulière sur les replis. Les vues produites gardent de larges surfaces lisses, des tubes uniformes et des motifs répétés sans ce tissu intermédiaire. Ce manque visible reste un écart ; les différences de lumière ne suffisent pas à l’expliquer."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Les vues produites contiennent portes côtelées, parois résinées, œufs et un hôte retenu après reprise. Le passage bas est visiblement rehaussé et le volume de la reine est dégagé. Ce contrôle de présence ne certifie pas la morphologie de la reine, absente des références A/B."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Les photos ne fournissent pas de cotes ou de caméra calibrée. Les hauteurs de bouche et de reine sont des contrats de jeu vérifiés séparément ; aucune échelle de plateau ne peut être déduite de ces deux vues."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "La disposition des racines et les caméras des sources ne sont pas recalées sur un même lieu mesuré. Les huit captures ont des caméras comparables avant/après, mais ne permettent pas une orientation film absolue."
+      },
+      "couleurs": {
+        "status": "unknown",
+        "note": "Les références bleues et les vues de jeu sous lumière neutre n’ont ni exposition ni calibration commune. La couleur film exacte reste indéterminée."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Les sources et les captures utilisent des éclairages différents. La rugosité, la transparence et les réflexions exactes de la résine ne sont pas établies par ces prises."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Les huit captures et les deux sources ont été ouvertes. browser-verification relie les caméras identiques, les GLB reçus, les positions visibles et les soumissions WebGL. L’hôte après reprise est visible. Ces fixtures déclarées ne prouvent ni parcours complet ni FPS."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "8bbfb05c6f3529ff50001baea19e4e5d974189e6e7db0fb7a38a98426e5f7292"
+  },
+  "limits": [
+    "Visible arches and canopy remain too regular and smooth relative to film references.",
+    "Game metres are not measured film-set dimensions.",
+    "Conservative body boxes are not an exact triangle contact solver.",
+    "Some existing Derelict rooms share hive rendering; this cross-reference remains an open art limitation.",
+    "An early static queen art fixture overlapped geometry; the later V2/V3 comparative fixture moves both snapshots 0.5 m west and records that correction."
+  ]
+}

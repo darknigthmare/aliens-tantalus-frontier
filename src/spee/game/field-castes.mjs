@@ -52,7 +52,12 @@ export function createCasteCombat({mission,site,enemies,player,perks,profiles,fl
   if(type==='queen')e.roars=0;
   if(core&&e.kind==='queen'&&e.tag==='obj0'){
    const point=site.points[0];
-   Object.assign(e,{anchored:true,x:core.x,z:core.z,y:floor(core.x,core.z),yaw:Math.atan2(point.x-core.x,point.z-core.z)});
+   // Keep the seeded nest pose only inside the protected central part of
+   // the royal chamber. A remote patrol spawn must never put her under a lintel.
+   e.anchored=true;
+   if(Math.max(Math.abs(e.x-core.x),Math.abs(e.z-core.z))>2||
+    site.boxes.some(b=>b.min[0]<e.x+1.12&&b.max[0]>e.x-1.12&&b.min[2]<e.z+1.12&&b.max[2]>e.z-1.12&&b.min[1]<e.y+profiles.queen.height&&b.max[1]>e.y))
+    Object.assign(e,{x:core.x,z:core.z,y:floor(core.x,core.z),yaw:Math.atan2(point.x-core.x,point.z-core.z)});
   }
   if(e.spec?.ability==='shed')e.shell=e.shellMax=Math.round(e.max*.09);
  }
@@ -136,7 +141,7 @@ export function createCasteCombat({mission,site,enemies,player,perks,profiles,fl
   }
  }
  function contact(e,q,a,multiplier=1,force=0){
-  if(!q||!sees(e,q)||q===player&&player.down)return false;
+  if(!q||!sees(e,q,false)||q===player&&player.down)return false;
   const p=profiles[e.kind];
   if(p.latch){
    if(!eligibleHost(q,player,perks))return false;
@@ -241,8 +246,12 @@ export function createCasteCombat({mission,site,enemies,player,perks,profiles,fl
  }
 
  function choose(e,t,td,dt){
-  if(!applies(e)||!t||e.climb>.02||e.fear>now()||e.hidden)return false;
+  if(!applies(e)||!t||e.climb>.02||e.hidden)return false;
   const type=style(e),p=profiles[e.kind],clock=now();
+  // A frightened, wounded queen can cry for help while disengaging.
+  // Never trade a direct hit on a vehicle or a break in sight for this cue.
+  const call=type==='queen'&&e.cool<=0&&td<16&&e.roars<(e.hp<=.32*e.max?2:e.hp<=.67*e.max?1:0);
+  if(e.fear>clock&&!call)return false;
   // At point blank an existing grip against an occupied vehicle is already
   // resolved by the plate simulation. It must not be delayed by a charge.
   if(t===player&&(player.vehicle||player.loader)&&td<=p.reach)return false;
@@ -259,8 +268,7 @@ export function createCasteCombat({mission,site,enemies,player,perks,profiles,fl
   if(!seen||!sees(e,t))return false;
   if(e.spec&&tools?.choose(e,t,td,dt,{begin,stop,cue,pulse}))return true;
   if(type==='queen'&&e.cool<=0){
-   const threshold=e.hp<=.32*e.max?2:e.hp<=.67*e.max?1:0;
-   if(e.roars<threshold&&td<16)return begin(e,t,'call',.73);
+   if(call)return begin(e,t,'call',.73);
    if(td<=p.reach+.18)return begin(e,t,'sweep',e.roars===2?.55:.72);
   }
   const watched=t===player&&facing(t,e)>.94&&player.torch;

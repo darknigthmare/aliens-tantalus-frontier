@@ -6,7 +6,8 @@ export function carriage(E,g,p){
  const u=g.userData;
  if(!p.smart||u.mount)return;
  const {add,cylG,plateG,steel,dark,group}=E;
- const z=Math.min(.48,u.muzzle[2]*.49),y=u.muzzle[1]-.146;
+ const z=Math.min(.48,u.muzzle[2]*.49);
+ const y=u.platform==='m56_smartgun'?Math.max(-.187,u.muzzle[1]-.146):u.muzzle[1]-.146;
  const lug=group(g,0,y,z);lug.name='support-clevis';
  add(lug,plateG(.061,.108,.107),steel(),0,.054);
  add(lug,cylG(.036,.036,.034,14),dark(),0,0,0);

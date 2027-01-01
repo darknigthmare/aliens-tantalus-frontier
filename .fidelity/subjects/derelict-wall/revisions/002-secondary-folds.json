@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "subject": "derelict-wall",
+  "revision": 2,
+  "previousRevision": "001-curved-costal-bay.json",
+  "previousRevisionSha256": "c89a67137ccd5e013cbbe2a788ed2e1ddaa6a30173835bcfc12eefe98a4905ec",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "b3e6d8807cfa68fc11ca84f8356126e4225a4f1a719523fcad421aa408f40586",
+      "bytes": 54273
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_wall.glb",
+      "sha256": "e69a973844a565adfa1361d59463603f3acabc4447391596148c730520fc64c5",
+      "bytes": 1150612
+    }
+  ],
+  "functionSha256": "8610921c7eac5c339a4fe986f7276194a2f1cab03a72cdcfef25b7fb9442351a",
+  "triangles": 29850,
+  "allGLBBytes": 58923132,
+  "changes": [
+    "Secondary longitudinal folds are denser and less uniform.",
+    "The original six-plane module envelope, primary curves and collars remain unchanged."
+  ],
+  "review": {
+    "binding": "d5c114ef3a1a810a70985c26503668545e367358db9537764077dc2f8f2952cd",
+    "scope": "Une travée visible de A : côtes courbes, plis secondaires, cœur et montants à colliers. Examiner toutes les surfaces dégagées dans les quatre vues neutres liées par render-binding-v7.json SHA256 2c0896fff867c51e5587f8d766d81188220c2b8d447129e14daf07f7334cdf0d. Caméras estimées, dimensions du jeu conservées ; métrique du décor et matières inconnues. L’extrait vient du même photogramme, pas d’une seconde vue indépendante.",
+    "artifact": "candidate-v7/renders/bay-front.png",
+    "references": [
+      "references/film-a.webp",
+      "references/film-derelict-wall-detail.png"
+    ],
+    "reviewer": "Codex — relecture visuelle indépendante des images",
+    "checks": {
+      "equipements": {
+        "status": "pass",
+        "note": "Montants cannelés à colliers, côtes longues courbes, faisceaux de plis secondaires et cœur relié sont présents. Les lignes secondaires ont gagné en densité et en variations, sans revenir aux anciennes petites grilles en V. Ce constat porte sur ces familles visibles, sans validation du plan de salle."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Géométrie grise sans lumière ou matériaux communs avec la photo. Couleur, rugosité, grain et réflexion ne sont pas établis. Les zones sombres ou cachées restent inconnues."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Montants latéraux et côtes transversales observables ; caméras estimées, sans calibration. Orientation absolue et courbure réelle de la paroi non établies."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune métrique du décor ni caméra commune. Échelle globale, largeur de travée et espacement réel ne sont pas établis. Aucun contrôle du plan complet de la salle."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Les longs sillons sont désormais plus nombreux et irréguliers. Au centre, les racines gardent de grandes surfaces bombées lisses ; les plis ajoutés s’arrêtent souvent sur une épaule nette avant ce cœur. Le photogramme montre des reliefs secondaires imbriqués dans les mêmes raccords. Le détail central confirme cet écart visible plutôt qu’une simple absence de matière comparable."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Quatre rendus du même module examinés avec le photogramme et son extrait ; les trois premières caméras conservent V6, la quatrième précise le cœur. Leurs SHA sont liés au reçu de rendu. Ces vues ne calibrent pas la caméra du film, les faces cachées ou une conformité globale 1:1."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "d5c114ef3a1a810a70985c26503668545e367358db9537764077dc2f8f2952cd"
+  },
+  "openVisibleDifferences": [
+    "Large smooth surfaces remain near central roots; fine folds terminate on distinct shoulders."
+  ],
+  "unknown": [
+    "film camera calibration",
+    "absolute dimensions",
+    "comparable materials and hidden surfaces"
+  ]
+}

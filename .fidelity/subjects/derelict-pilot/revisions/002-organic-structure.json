@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "subject": "derelict-pilot",
+  "revision": 2,
+  "previousRevision": "001-film-reference.json",
+  "previousRevisionSha256": "16e6e78a2723aa777b83b7b97215b98060bc381ed6f218abfc461edce9b2f099",
+  "status": "REVISED_CANDIDATE_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "promotesReference": false,
+  "variant": "Films; shared sculpture used within the distinct RPG extrapolation",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "acc7507e147d3514fba1606b450748d114032f19fefa5c7f047d9c9750f33bee",
+      "bytes": 33387
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "d5aa09ebe91190d037229eaec09d98dbc9317bfd5bb04c2bf7b9aba68b70fc19",
+      "bytes": 4286372
+    },
+    {
+      "path": "src/spee/game/derelict-pilot-envelope.mjs",
+      "sha256": "08281321a494b00ecf07dff80fc5ccb129996c6f2f53aecba33b5fe0cb186a91",
+      "bytes": 731
+    }
+  ],
+  "model": {
+    "pilotBytes": 4286372,
+    "pilotLimitBytes": 4500000,
+    "allGLBBytes": 58775664,
+    "allGLBLimitBytes": 64000000,
+    "triangles": 592817,
+    "metadata": {
+      "spee_pilot_profile_version": 2,
+      "spee_visual_revision": 7,
+      "spee_metric_status": "EXISTING_GAME_SCALE_UNMEASURED",
+      "spee_reference_sha256": "14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b",
+      "spee_reference_scope": "VISIBLE_WHOLE_PILOT_STRUCTURE_FILM_A",
+      "spee_visual_status": "CANDIDATE_FILM_COMPARISON_REQUIRED",
+      "spee_hidden_surfaces": "SPEE_AUTHORED_UNMEASURED",
+      "spee_unreferenced_termination": "SPEE_TECHNICAL_CLOSURE_OUTSIDE_FILM_A"
+    }
+  },
+  "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+  "changes": [
+    "Convex instrument housing, raised mouldings, volumetric thorax and multi-lipped attachments replace earlier flat or regular primitives.",
+    "Only the pilot generator and pilot GLB are rebuilt; the other generators and hull/arch/wall GLBs remain unchanged in this pass.",
+    "Two small low lips are measured and covered by dedicated physical proxies in both existing sites; room and observation anchors remain unchanged."
+  ],
+  "review": {
+    "binding": "a2b2363f780ac5bbced31db72e9ff1f805a9dbaf79bccfab291e6cbbfc7cc7b9",
+    "artifact": "after-v7-final/film-estimated.png",
+    "references": [
+      "references/film-a.webp"
+    ],
+    "reviewer": "Codex — relecture visuelle indépendante des images",
+    "checks": {
+      "anatomie": {
+        "status": "fail",
+        "note": "La cage est bombée et le crâne perforé. Les côtes restent de grands arceaux lisses séparés, sans les petites branches, ponts et masses ossifiées imbriquées au sternum/bassin visibles dans la source. La mandibule forme un U simple à section presque constante, contre les contours fragmentés de l'os source. Le volume est présent, son articulation anatomique reste différente."
+      },
+      "equipements": {
+        "status": "fail",
+        "note": "Les 3 raccords portent plusieurs lèvres, mais en rondelles parallèles régulières ; la source montre des collerettes inégales fondues aux gaines. En bas, les palettes fendues à bords droits remplacent les retours courbes tubulaires. Le dossier porte de longs plis ondulants plutôt que les nervures rayonnant transversalement à gauche du torse source. Rangées perlées et supports sont présents."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Rendus gris de géométrie sans matière du film comparable. Couleur, rugosité, reflets, vieillissement et matières des zones sombres ou cachées restent inconnus."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "L'instrument monte vers la droite et le pilote est incliné dans les deux ensembles. Les caméras sont estimées, non calibrées : inclinaison réelle, azimut et pose exacte des pièces restent inconnus. Aucun angle ni pixel-match validé."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote absolue, focale ni transformation caméra n'est connue. Longueurs du tube, dimensions du siège, rapports métriques du corps et espacement réel des supports ne sont pas validés. Les écarts certains de formes sont décrits séparément en anatomie, équipements et silhouette."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "L'enveloppe bombée est présente, mais ses deux vides réguliers et minces cordons de contour ne reproduisent pas les épaisseurs, retraits étroits et coques emboîtées de la source. Sur la base, de grands contreforts presque rectilignes remplacent les doubles lèvres courbes qui se replient et délimitent des canaux dans la jupe source visible. Ces différences de profil restent lisibles sans métrologie."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Avis sur after-v7-final/film-estimated.png, SHA-256 0a56b0d3ad2c6c1faacc5f20c9550f28d13e608b01879cad946fcdc0fb78e204. film-angle.png, side.png et film-whole.png confirment les constructions, sans nouvelle référence film. Une source, aucune caméra calibrée : faces cachées et métrologie inconnues. Fermeture hors champ déclarée technique, sans attribution au film. Aucun verdict global 1:1."
+      }
+    },
+    "quality": {
+      "status": "fail",
+      "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+      "binding": "a2b2363f780ac5bbced31db72e9ff1f805a9dbaf79bccfab291e6cbbfc7cc7b9",
+      "reviewer": "Codex — relecture visuelle indépendante des images",
+      "reminders": [],
+      "summary": {
+        "anatomie": {
+          "fail": 0,
+          "unknown": 2,
+          "pass": 0
+        },
+        "equipements": {
+          "fail": 0,
+          "unknown": 5,
+          "pass": 0
+        },
+        "matieres": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "orientation": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "proportions": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "revue": {
+          "fail": 3,
+          "unknown": 4,
+          "pass": 0
+        },
+        "silhouette": {
+          "fail": 0,
+          "unknown": 2,
+          "pass": 0
+        },
+        "vues": {
+          "fail": 0,
+          "unknown": 4,
+          "pass": 0
+        }
+      },
+      "checks": [
+        {
+          "category": "vues",
+          "label": "Trait · absolute_dimensions",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "A": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "absolute_dimensions",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · axial_reliefs",
+          "status": "unknown",
+          "expected": "deux bordures de petites perles séparées",
+          "actual": null,
+          "sources": {
+            "A": "deux bordures de petites perles séparées"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "axial_reliefs",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · chair_ribs",
+          "status": "unknown",
+          "expected": "éventail de nervures dans le dossier",
+          "actual": null,
+          "sources": {
+            "A": "éventail de nervures dans le dossier"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "chair_ribs",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "anatomie",
+          "label": "Trait · cranial_structure",
+          "status": "unknown",
+          "expected": "contours fossiles bosselés et creusés",
+          "actual": null,
+          "sources": {
+            "A": "contours fossiles bosselés et creusés"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "cranial_structure",
+          "action": "Vérifier les repères et rétablir les positions mesurées."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · hidden_back",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "A": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "hidden_back",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · hidden_muzzle",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "A": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "hidden_muzzle",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · instrument_supports",
+          "status": "unknown",
+          "expected": "tubulures emboîtées autour d’ajours",
+          "actual": null,
+          "sources": {
+            "A": "tubulures emboîtées autour d’ajours"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "instrument_supports",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · lower_sheaths",
+          "status": "unknown",
+          "expected": "coudes et gaines emboîtés",
+          "actual": null,
+          "sources": {
+            "A": "coudes et gaines emboîtés"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "lower_sheaths",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "silhouette",
+          "label": "Trait · rear_envelope",
+          "status": "unknown",
+          "expected": "moulures courbes emboîtées et creux irréguliers",
+          "actual": null,
+          "sources": {
+            "A": "moulures courbes emboîtées et creux irréguliers"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "rear_envelope",
+          "action": "Revoir le contour et les espaces entre les formes."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · surface_calibration",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "A": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "surface_calibration",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "anatomie",
+          "label": "Trait · thoracic_structure",
+          "status": "unknown",
+          "expected": "côtes aplaties, variables, ramifiées et fondues au torse et au bassin",
+          "actual": null,
+          "sources": {
+            "A": "côtes aplaties, variables, ramifiées et fondues au torse et au bassin"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "thoracic_structure",
+          "action": "Vérifier les repères et rétablir les positions mesurées."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · upper_socket",
+          "status": "unknown",
+          "expected": "douilles annelées aux trois attaches",
+          "actual": null,
+          "sources": {
+            "A": "douilles annelées aux trois attaches"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "upper_socket",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "silhouette",
+          "label": "Trait · visible_base",
+          "status": "unknown",
+          "expected": "enveloppe épaisse à lèvres courbes et évidements localisés",
+          "actual": null,
+          "sources": {
+            "A": "enveloppe épaisse à lèvres courbes et évidements localisés"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "visible_base",
+          "action": "Revoir le contour et les espaces entre les formes."
+        },
+        {
+          "category": "matieres",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Contrôler la matière et l’éclairage avec le profil de référence."
+        },
+        {
+          "category": "orientation",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Vérifier le côté anatomique et le sens des deux vues avant correction."
+        },
+        {
+          "category": "proportions",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Reprendre le rapport de longueurs par rapport à l’axe."
+        },
+        {
+          "category": "revue",
+          "label": "Anatomie",
+          "expected": "examen indépendant",
+          "actual": "La cage est bombée et le crâne perforé. Les côtes restent de grands arceaux lisses séparés, sans les petites branches, ponts et masses ossifiées imbriquées au sternum/bassin visibles dans la source. La mandibule forme un U simple à section presque constante, contre les contours fragmentés de l'os source. Le volume est présent, son articulation anatomique reste différente.",
+          "status": "fail",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Équipements",
+          "expected": "examen indépendant",
+          "actual": "Les 3 raccords portent plusieurs lèvres, mais en rondelles parallèles régulières ; la source montre des collerettes inégales fondues aux gaines. En bas, les palettes fendues à bords droits remplacent les retours courbes tubulaires. Le dossier porte de longs plis ondulants plutôt que les nervures rayonnant transversalement à gauche du torse source. Rangées perlées et supports sont présents.",
+          "status": "fail",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Matières",
+          "expected": "examen indépendant",
+          "actual": "Rendus gris de géométrie sans matière du film comparable. Couleur, rugosité, reflets, vieillissement et matières des zones sombres ou cachées restent inconnus.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Orientation",
+          "expected": "examen indépendant",
+          "actual": "L'instrument monte vers la droite et le pilote est incliné dans les deux ensembles. Les caméras sont estimées, non calibrées : inclinaison réelle, azimut et pose exacte des pièces restent inconnus. Aucun angle ni pixel-match validé.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Proportions",
+          "expected": "examen indépendant",
+          "actual": "Aucune cote absolue, focale ni transformation caméra n'est connue. Longueurs du tube, dimensions du siège, rapports métriques du corps et espacement réel des supports ne sont pas validés. Les écarts certains de formes sont décrits séparément en anatomie, équipements et silhouette.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Silhouette",
+          "expected": "examen indépendant",
+          "actual": "L'enveloppe bombée est présente, mais ses deux vides réguliers et minces cordons de contour ne reproduisent pas les épaisseurs, retraits étroits et coques emboîtées de la source. Sur la base, de grands contreforts presque rectilignes remplacent les doubles lèvres courbes qui se replient et délimitent des canaux dans la jupe source visible. Ces différences de profil restent lisibles sans métrologie.",
+          "status": "fail",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Vues croisées",
+          "expected": "examen indépendant",
+          "actual": "Avis sur after-v7-final/film-estimated.png, SHA-256 0a56b0d3ad2c6c1faacc5f20c9550f28d13e608b01879cad946fcdc0fb78e204. film-angle.png, side.png et film-whole.png confirment les constructions, sans nouvelle référence film. Une source, aucune caméra calibrée : faces cachées et métrologie inconnues. Fermeture hors champ déclarée technique, sans attribution au film. Aucun verdict global 1:1.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        }
+      ],
+      "priorities": [
+        17,
+        18,
+        22,
+        15,
+        9,
+        13,
+        4,
+        11,
+        16,
+        1,
+        5,
+        6,
+        10,
+        2,
+        3,
+        7,
+        8,
+        12,
+        14,
+        19,
+        20,
+        21,
+        23
+      ],
+      "protocol": "4d031c2f787818684796407ed92e88e73409c49b14920311a68954ef10728478"
+    }
+  },
+  "verification": {
+    "focusedTests": {
+      "passed": 20,
+      "failed": 0,
+      "scope": "Pilot/model decoding, physical low envelope, room fit and existing Derelict/RPG invariants; does not certify visual fidelity."
+    },
+    "invariants": {
+      "protected": {
+        "prefix_sha256": "8043ba51fa6fc56cba29ce60ab91bd2022bdf872c98eae0d0e4e3a7c06e6c79b",
+        "suffix_sha256": "54e15fcc3a48e2ce0114a17002dc35ee9c2a75a893dff01748287f73b840400b",
+        "other_glbs": {
+          "derelict_wall.glb": "d7f98085ffef50f3fd647d1aef27c2db761fcfeeebdfae41d3e3a2eb825789df",
+          "derelict_arch.glb": "f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1",
+          "derelict_hull.glb": "3718182a93d6d7526d9e19bbc47e362f07e1171902c5fdc7ae74f52f555066b1"
+        },
+        "other_functions": {
+          "finish": "fd226134e9756532f9097da55571b97ab2cd5db449e2c136f17bd0566b033efe",
+          "hull": "ef1960697db327a56074b7482f0bfa7a17ff0cdfa5dc83c21e9ecc50ace6884d",
+          "write_envelope": "2d4ac2c93c94df8cd17a5be61b3aaad582490ed53e5fbb842ed38d925f45c626",
+          "arch": "235d366e90e4b0aa57eb5872572cce3a521d1272b6b2c8217e1a26e36d975d2c",
+          "wall": "9612958c5a653bdb7cc8d0f8c960d6f07af752b8965aaac8730ccad8318634a6"
+        }
+      },
+      "baselineFilesVerified": 26,
+      "v6ImagesAndReceiptsVerified": [
+        "low-envelope-v6-final.json",
+        "files-v6.json",
+        "images-v6.json",
+        "independent-review-whole-pilot-v6.json",
+        "budgets-v6.json",
+        "render-v6.log",
+        "quality-whole-pilot-v6.json",
+        "review-brief-whole-pilot-v6.json",
+        "author-v6.py",
+        "finalize-v6.py",
+        "tests-v6.log",
+        "REPORT-v6.md",
+        "low-envelope-v6-raw.json",
+        "control-whole-pilot-v6.json",
+        "measure-low-envelope-v6.log",
+        "pack-v6.log",
+        "render-v6.py",
+        "invariants-v6.json",
+        "measure-low-envelope-v6-raw.log",
+        "after-v6/film-whole.png",
+        "after-v6/film-estimated.png",
+        "after-v6/film-angle.png",
+        "after-v6/side.png",
+        "after-v6/raw/derelict_pilot.glb"
+      ]
+    },
+    "lowEnvelope": {
+      "file": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "d5aa09ebe91190d037229eaec09d98dbc9317bfd5bb04c2bf7b9aba68b70fc19",
+      "method": "Actual decoded triangle polygons clipped to 0<=Y<=2 and to each old dais box plane; no convex volume fills the open support gaps.",
+      "existingBox": {
+        "min": [
+          -1.65,
+          0,
+          -1.8
+        ],
+        "max": [
+          1.65,
+          4.6,
+          2.6
+        ]
+      },
+      "envelopes": {
+        "below2": {
+          "min": [
+            -1.7,
+            0,
+            -1.3790001
+          ],
+          "max": [
+            1.7,
+            2,
+            2.0737424
+          ],
+          "triangles": 149696
+        },
+        "below03": {
+          "min": [
+            -1.7,
+            0,
+            -1.3790001
+          ],
+          "max": [
+            1.7,
+            0.3,
+            1.6533866
+          ],
+          "triangles": 13867
+        },
+        "from03to2": {
+          "min": [
+            -1.4646519,
+            0.3,
+            -1.3467717
+          ],
+          "max": [
+            1.4770876,
+            2,
+            2.0737424
+          ],
+          "triangles": 137695
+        },
+        "left-below03": {
+          "min": [
+            -1.7,
+            0.061875,
+            -0.2516887
+          ],
+          "max": [
+            -1.65,
+            0.1955555,
+            0.4516888
+          ],
+          "triangles": 57
+        },
+        "right-below03": {
+          "min": [
+            1.65,
+            0.061875,
+            -0.2516887
+          ],
+          "max": [
+            1.7,
+            0.1955555,
+            0.4516888
+          ],
+          "triangles": 57
+        }
+      }
+    }
+  },
+  "limits": [
+    "Visible anatomical junctions, support terminals, chair ribs and mouldings still differ from the film; the independent review retains these failures.",
+    "The unseen muzzle closure is a technical game closure outside film-a, with no canonical attribution.",
+    "Game-scale dimensions, hidden geometry, calibrated camera and material response remain unverified.",
+    "No complete 1:1 reconstruction is claimed."
+  ]
+}

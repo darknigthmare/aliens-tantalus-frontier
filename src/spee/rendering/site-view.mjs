@@ -1,4 +1,5 @@
 import {paintIssued} from './fleet-paint.mjs';
+import {buildHiveArches} from './hive-arches-view.mjs';
 import {approachLandingPoint} from '../game/approach.mjs';
 // V192 — Draws any play space from src/spee/game/site.mjs: walls, floors, doors, props, lamps, terrain, sky, weather and buildings.
 import {buildLandmark} from './landmarks-view.mjs';
@@ -14,6 +15,8 @@ import {createSentryCommandView} from './sentry-command-view.mjs';
 import {cutShaftSlabs,shaftCollarGeometry} from './rpg-floor-view.mjs';
 import {createDeckClipView} from './deck-clip-view.mjs';
 import {createInteriorVisibility} from './interior-visibility.mjs';
+import {createHadleyOpsView} from './hadley-ops-view.mjs';
+import {createHadleyTableScreen} from './hadley-table-screen.mjs';
 
 export const PALETTES=Object.freeze({
  vesta6:{wall:'#7d8686',floor:'#4b5152',ceil:'#4a5051',trim:'#c8a13a',lamp:0xe8f1f4,fog:0x11161a,ambient:.62,style:'ship'},
@@ -137,7 +140,8 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
   for(const id of ['hive_roof','hive_floor']){if(!machineReady(id))continue;if(!by.has(id))by.set(id,[]);for(const x of [-2.5,2.5])for(const z of [-2.5,2.5])by.get(id).push({x:m.x+x,y:id==='hive_roof'?m.tall??site.height:.005,z:m.z+z,yaw:0,s:1});}
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const yaw=dx?-dx*Math.PI/2:dz>0?Math.PI:0,way=site.links.some(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));
    const put=(id,o,sz=1)=>{if(!by.has(id))by.set(id,[]);by.get(id).push({x:m.x+dx*4.78+(dz?o:0),y:0,z:m.z+dz*4.78+(dx?o:0),yaw,s:H,sx:1,sz});};
-   if(way){put('hive_arch',0);put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+   if(way){put('hive_wall_a',-3.75);put('hive_wall_b',3.75);}else [-3.75,-1.25,1.25,3.75].forEach((o,i)=>put((i+m.gx+m.gz+(dx?1:0))%2?'hive_wall_b':'hive_wall_a',o,.8+((i*7+dz*3)&3)*.12));}}
+ out.add(buildHiveArches(T,site,ctx.own));
  // Rooms lined with the panels of their own ship.
  for(const m of site.rooms)if(m.lining&&machineReady(m.lining)){const five=m.lining==='sulaco_hangar_wall',at=five?[-2.5,2.5]:[-3.75,-1.25,1.25,3.75];
   for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){const l=site.links.find(l=>[l.a,l.b].includes(m.id)&&site.rooms.some(r=>r.id!==m.id&&[l.a,l.b].includes(r.id)&&r.gx===m.gx+dx&&r.gz===m.gz+dz));if(l&&(l.wide||five))continue;
@@ -146,11 +150,11 @@ function buildFurniture(T,site,ctx){const by=new Map(),out=new T.Group();
  if(['colony','station','ship'].includes(site.env)&&site.indoor&&machineReady('intercom')){const put=(id,x,y,z,yaw)=>{if(!machineReady(id))return;if(!by.has(id))by.set(id,[]);by.get(id).push({x,y,z,yaw,s:1});};
   site.doors.forEach((d,i)=>{if(d.mode&&d.mode!=='auto')return;const X=d.axis==='x';for(const s of [-1,1]){const o=(d.width??2.4)/2+.42,n=s*.21,id=(i+(s>0))%3?'intercom':'extinguisher',y=0;put(id,X?d.x+n:d.x+o*s,y,X?d.z-o*s:d.z+n,X?s*Math.PI/2:s>0?0:Math.PI);}});
   for(const m of site.rooms){if(m.open||m.kind==='corridor'||m.kind==='nest')continue;const H=m.tall??site.height;for(const s of [-1,1]){put('cable_tray',m.x+s*3.4,H-.42,m.z-1.25,Math.PI/2);put('cable_tray',m.x+s*3.4,H-.42,m.z+1.25,Math.PI/2);}}}
- for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
+ for(const [id,list] of by){let slots=id==='ops_table'?createHadleyTableScreen(T,site,ctx.own):null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}
   if(id==='medlab_tank'){const glass=new T.MeshPhysicalMaterial({color:0xc5d5d4,roughness:.22,metalness:.05,transparent:true,opacity:.18,depthWrite:false,side:T.FrontSide,clearcoat:.65,vertexColors:true}),light=new T.MeshStandardMaterial({color:0x92b9c9,emissive:0xb8deef,emissiveIntensity:1.5,roughness:.3});ctx.own.push(glass,light);slots={glass,lamp:light};}
   if(id==='medlab_tank'){for(const p of site.props.filter(p=>p.kind==='tank'&&!p.live)){const g=buildMany(id,[{x:0,y:0,z:0}],{slots});g.name=p.id??`medlab_tank:${p.x},${p.z}`;g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;g.scale.setScalar(p.scale??1);g.userData.cavity={center:{x:0,y:1.324,z:0},radius:.137,minY:1.067,maxY:1.581,safeRadius:.128,safeMinY:1.082,safeMaxY:1.566};let n=0;for(const part of machineParts(id))for(const surface of part.meshes){const m=g.children[n++];m.name=`stasis:${part.name}:${surface.slot}`;if(surface.slot==='glass'){m.renderOrder=10;m.receiveShadow=false;}}out.add(g);}}
   else out.add(buildMany(id,list,{slots}));}
- for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}
+ for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);if(w.userData.dispose)ctx.own.push(w.userData);out.add(g);}
   if(p.kind==='tank'&&(site.passages||site.specimens?.some(q=>q.propId===p.id))){const record=site.specimens?.find(q=>q.propId===p.id),h=buildFacehugger(Math.round(p.x+p.z));h.root.name=record?.id??p.specimenId??`specimen:${p.id??`${p.x},${p.z}`}`;h.root.scale.setScalar(p.scale??1);h.root.rotation.y=record?.yaw??p.yaw;h.root.position.set(record?.x??p.x,record?.y??p.y+1.324,record?.z??p.z);h.root.userData={...h.root.userData,contained:true,specimenId:record?.id??p.specimenId,propId:p.id,recorded:Boolean(record?.recorded)};animateFacehugger(h,0,{contained:true});ctx.specimens.push({h,record});out.add(h.root);}}
  return out;}
 let flakeMap=null;export const flake=T=>{if(!flakeMap){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);flakeMap=new T.CanvasTexture(c);}return flakeMap;};
@@ -255,6 +259,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
  const outsideAt=eye=>site.outdoorAt?site.outdoorAt(eye.x,eye.z):!site.indoor||Boolean(site.rooms.find(r=>r.open&&Math.abs(r.x-eye.x)<5.2&&Math.abs(r.z-eye.z)<5.2));
+ // Sculpted fossils carry their own relief; wall tiles would paint false ribs across it.
+ const sculpture=(slot,color)=>keep(new T.MeshStandardMaterial({name:'derelict-sculpture:'+slot,color,roughness:1,metalness:0,vertexColors:true}));
  const height=site.height,grown=['resin','bio','derelict'].includes(pal.style),wallM=keep(enhance(new T.MeshStandardMaterial(wallTex(T,pal)),grown?'resin':'world')),floorM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal)),'floor'));wallM.normalScale.setScalar(grown?1.5:.9);floorM.normalScale.setScalar(grown?1.4:.6);
  const mesh=(g,m,cast=true)=>{const o=new T.Mesh(keep(g),m);o.castShadow=cast;o.receiveShadow=true;root.add(o);return o;};
  ctx.rock=keep(enhance(new T.MeshStandardMaterial({...groundTex(T),color:new T.Color(S.ground).multiplyScalar(.95)}),'ground'));ctx.rock.normalScale.setScalar(1.5);
@@ -264,7 +270,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  if(site.indoor){
   const half=CELL/2,adapted=Boolean(site.authored||site.deckBounds);
   const floorRects=site.floorRects??site.rooms.filter(r=>!r.pit&&(!site.derelict||!r.open)&&(!site.passages||!r.open&&r.kind!=='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:0,deck:r.deck}));
-  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));
+  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')&&r.id!==site.opsArchitecture?.room).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));
   const slabs=(rects,ceiling,m)=>{const {pieces,openings}=adapted?cutShaftSlabs(site,rects,{ceiling}):{pieces:rects,openings:[]},g=new T.Group();
    if(pieces.length){const o=mesh(mergeBoxes(T,pieces.map(r=>({min:[r.minX,ceiling?r.y:(r.y??0)-.3,r.minZ],max:[r.maxX,ceiling?r.y+.3:r.y??0,r.maxZ]})),5),m,false);g.add(o);}
    for(const w of openings){const r=rects.find(r=>(r.deck===undefined||r.deck===w.deck)&&w.x>=r.minX-.8&&w.x<=r.maxX+.8&&w.z>=r.minZ-.8&&w.z<=r.maxZ+.8);if(r){const o=mesh(shaftCollarGeometry(T,w,(r.y??0)+.01),m,false);g.add(o);}}
@@ -273,7 +279,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   const ceilM=keep(enhance(new T.MeshStandardMaterial(floorTex(T,pal,pal.ceil)),'world'));root.userData.roof=slabs(roofRects,true,ceilM);
   // Structure breaks the flat walls: ribs, ceiling beams, ducts and cable runs.
   const ribs=[],pipes=[];const free=(r,dx,dz)=>{const n=site.rooms.find(q=>q.gx===r.gx+dx&&q.gz===r.gz+dz);return !n||!site.links.some(l=>l.wide&&((l.a===r.id&&l.b===n.id)||(l.b===r.id&&l.a===n.id)));};
-  for(const r of site.rooms){if(site.authored||site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
+  for(const r of site.rooms){if(site.authored||site.derelict||r.open||r.id===site.opsArchitecture?.room||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}
     ribs.push({min:[r.x-4.8,height-.22,r.z+s*1.75-.13],max:[r.x+4.8,height,r.z+s*1.75+.13]});pipes.push({min:[r.x-5,height-.46,r.z+s*3.4-.17],max:[r.x+5,height-.12,r.z+s*3.4+.17]});}}
   if(ribs.length)mesh(mergeBoxes(T,ribs,2.6),keep(enhance(new T.MeshStandardMaterial({color:grown?0x8a8578:0xa9b2b4,map:wallM.map,normalMap:wallM.normalMap,roughnessMap:wallM.roughnessMap,metalnessMap:wallM.metalnessMap,roughness:1,metalness:1}),grown?'resin':'world')));if(pipes.length)mesh(mergeBoxes(T,pipes,1.4),mat('duct',pal.style==='resin'?0x1f1c19:0x4a5052,{rough:.5,metal:.45}));
   const pressed=(pal.style==='colony'||pal.style==='ship')&&machineReady('colony_door')&&site.doors.length;
@@ -284,13 +290,14 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  }
  for(const p of site.props)if(p.kind!=='tree'&&!p.live){const g=buildProp(T,p,ctx);if(p.kind==='loader'&&site.airlock){parkedLoader=g;g.name='parked-loader';}root.add(g);if(site.indoor&&g!==parkedLoader&&g.children.length)props.push(g);}
  const furniture=buildFurniture(T,site,ctx);root.add(furniture);
+ const hadleyOps=createHadleyOpsView(T,site,own);if(hadleyOps)root.add(hadleyOps.root);
  const sentryCommand=site.sentryConsole?createSentryCommandView(T,site.sentryConsole,own):null;if(sentryCommand)root.add(sentryCommand.root);
  const street=[];
  if(site.corridor&&machineReady(site.corridor.id))root.add(buildMany(site.corridor.id,site.passages.flatMap(p=>[-3.75,-1.25,1.25,3.75].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?0:Math.PI/2})))));
  else if(site.passages&&machineReady('colony_corridor'))root.add(buildMany('colony_corridor',site.passages.flatMap(p=>[-2.4,2.4].map(o=>({x:p.x+(p.axis==='x'?o:0),z:p.z+(p.axis==='z'?o:0),yaw:p.axis==='x'?Math.PI/2:0,sz:1.2})))));
- if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
+ if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:sculpture('fossil',0x48463f),carbon:sculpture('carbon',0x242622)}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}
  if(site.derelict){
-  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};
+  const fossil=sculpture('fossil',0x48463f),slots={fossil};
   if(machineReady('derelict_arch')){const at=site.derelictRibs.flatMap(q=>[-3,0,3].map(z=>({x:q.x,z:q.z+z,s:q.height/5.3,sx:1,sz:1})));root.add(buildMany('derelict_arch',at,{slots}));}
   if(machineReady('derelict_wall')){const at=[];for(const q of site.rooms.filter(q=>!q.open))for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]]){const linked=site.links.some(l=>[l.a,l.b].includes(q.id)&&site.rooms.some(r=>r.id!==q.id&&[l.a,l.b].includes(r.id)&&r.gx===q.gx+dx&&r.gz===q.gz+dz));for(const o of [-3.75,-1.25,1.25,3.75]){if(linked&&Math.abs(o)<2)continue;at.push({x:q.x+dx*4.65+(dz?o:0),z:q.z+dz*4.65+(dx?o:0),yaw:dx?-dx*Math.PI/2:dz>0?Math.PI:0,s:(q.tall??site.height)/5.3,sx:1,sz:1});}}root.add(buildMany('derelict_wall',at,{slots}));}
  }

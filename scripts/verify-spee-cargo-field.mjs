@@ -38,6 +38,27 @@ test('deployed cargo follows four terrain wheel probes and keeps the exact chass
  assert.ok(Math.abs(v.pitch+Math.atan(.08))<1e-10);assert.ok(Math.abs(v.roll-Math.atan(.12))<1e-10);assert.ok(Math.abs(v.y-(op.site.ground(v.x,v.z)+.671925-.66*Math.cos(v.pitch)*Math.cos(v.roll)+.003))<1e-10);assert.equal(op.player.y,v.y);
  const cp=JSON.parse(JSON.stringify(op.checkpoint())),again=createFieldOperation({mission,resume:cp});assert.deepEqual(again.checkpoint().m577Cargo,cp.m577Cargo);const old=createFieldOperation({mission,seed:2179});assert.equal(old.vehicle.y,undefined);assert.equal(old.vehicle.pitch,undefined);assert.equal(old.vehicle.roll,undefined);
 });
+test('ordinary cover still blocks a strike against the occupied cargo chassis',()=>{
+ for(const mat of ['wall','glass']){
+  const op=createFieldOperation({mission:{...mission,threat:{queen:1}},m577Cargo:{...plainCargo,yaw:Math.PI/4},seed:2179});
+  Object.assign(op.player,{x:5,y:0,z:-49});op.step(.05,{usePressed:true});assert.equal(op.player.vehicle,true);op.vehicle.hp=1;
+  const e=op.enemies[0];Object.assign(e,{x:op.vehicle.x+2.2,z:op.vehicle.z,y:0,awake:true,visible:true,think:10,cool:0,hidden:false});
+  op.site.boxes.push({id:'cargo-attack-cover',mat,min:[op.vehicle.x+1.85,0,op.vehicle.z-1],max:[op.vehicle.x+1.95,4,op.vehicle.z+1]});
+  op.step(.05,{});assert.equal(op.vehicle.hp,1,mat);assert.equal(op.player.vehicle,true,mat);
+ }
+});
+test('native cargo turret fire leaves its own chassis but stops at an external wall or glass',()=>{
+ for(const [angle,distance]of [[0,8],[Math.PI/2,3],[Math.PI,15]])for(const mat of [null,'wall','glass']){
+  const op=createFieldOperation({mission:{...mission,threat:{merc:1}},m577Cargo:plainCargo,seed:2179});
+  Object.assign(op.player,{x:3,y:0,z:-49});op.step(.01,{usePressed:true});assert.equal(op.player.vehicle,true);assert.equal(op.player.seat,'turret');
+  const e=op.enemies[0],x=op.vehicle.x+Math.sin(angle)*distance,z=op.vehicle.z+Math.cos(angle)*distance;
+  Object.assign(e,{x,y:0,z,hp:10000,max:10000,mid:.99,hidden:false,surrendered:false,cloak:0,awake:false,visible:false,think:999,cool:999,goal:{x,z},goalAt:999,climb:0});
+  if(mat){const x0=(op.vehicle.x+x)/2,z0=(op.vehicle.z+z)/2;op.site.boxes.push({id:'cargo-outgoing-cover',mat,min:[x0-.4,0,z0-.4],max:[x0+.4,4,z0+.4]});}
+  op.drain();op.step(.01,{fire:true,yaw:angle,pitch:0});const shots=op.drain().filter(e=>e.type==='allyShot');
+  assert.equal(op.player.firing,true);assert.equal(shots.length,mat?0:1,JSON.stringify({angle,distance,mat}));
+  if(!mat)assert.ok(Math.hypot(...shots[0].to.map((v,k)=>v-[e.x,e.mid,e.z][k]))<1e-9);
+ }
+});
 test('a real enemy strike destroys the boarded cargo APC and ejects a mobile operator outside the wreck',()=>{
  const op=createFieldOperation({mission:{...mission,threat:{queen:1}},m577Cargo:{...plainCargo,yaw:Math.PI/4},seed:2179});Object.assign(op.player,{x:5,y:0,z:-49});op.step(.05,{usePressed:true});assert.equal(op.player.vehicle,true);op.vehicle.hp=1;op.vehicle.speed=2;op.vehicle.steer=.2;
  const e=op.enemies[0];Object.assign(e,{x:op.vehicle.x+2.2,z:op.vehicle.z,y:0,awake:true,visible:true,think:10,cool:0,hidden:false});op.step(.05,{});

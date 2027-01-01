@@ -336,6 +336,16 @@ export function createUscmArsenalLoadout(checkpoint=null){
    }
    throw Error('Unknown battery/consumable kind: '+kind);
   },
+  needsArmoryAmmunition(){
+   if(carriedWeapons.includes('m41a_pulse_rifle')&&grenades30mm<4)return true;
+   return carriedWeapons.some(id=>{
+    if(!armProfile(id).ranged||ground.has(id))return false;
+    const standard=id==='m37a2_shotgun'||Object.hasOwn(USCM_ALTERNATE_ARMS,id);
+    const spare=id==='m41a_pulse_rifle'?285:id==='m56_smartgun'?500:id==='m240_incinerator'?100:
+     id==='m4a3_service_pistol'?0:ARSENAL[id].magCapacity*(standard?1:3);
+    return loaded[id]<capacity(id)||(reserve[id]??0)<spare;
+   });
+  },
   resupplyFromArmory({source='vesta6_deck_c',requisitionsAvailable=200}={}){
    const cost=Math.min(requisitionsAvailable,45);
    if(requisitionsAvailable<15)return {ok:false,reason:'insufficient_requisitions',requisitionsRemaining:requisitionsAvailable};
@@ -345,7 +355,7 @@ export function createUscmArsenalLoadout(checkpoint=null){
    reserve.m240_incinerator=Math.max(reserve.m240_incinerator,100);
    if(!ground.has('m4a3_service_pistol'))loaded.m4a3_service_pistol=capacity('m4a3_service_pistol');
    for(const id of ['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol'])if(!ground.has(id))feeds.fill(id);
-   if(carriedWeapons.includes('m56_smartgun')){loaded.m56_smartgun=500;reserve.m56_smartgun=Math.max(reserve.m56_smartgun,500);}
+   if(carriedWeapons.includes('m56_smartgun'))this.fill('m56_smartgun',1);
    grenades30mm=Math.max(grenades30mm,4);
    burnerFuel=AUX_BURNER_CAPACITY;
    flares=Math.max(flares,4);
@@ -353,7 +363,10 @@ export function createUscmArsenalLoadout(checkpoint=null){
    m314BatteryPct=100;
    welderCartridges=Math.max(welderCartridges,2);
    welderFuelPct=100;
-   for(const id of carriedWeapons)if(!USCM_ARSENAL_1TO1[id]||id==='m37a2_shotgun')this.fill(id,3);else feeds.fill(id);
+   for(const id of carriedWeapons){
+    if(id==='m37a2_shotgun'||Object.hasOwn(USCM_ALTERNATE_ARMS,id))this.fill(id,1);
+    else if(!USCM_ARSENAL_1TO1[id])this.fill(id,3);
+   }
    armoryResupplyCount+=1;
    return {
     ok:true,source,cost,requisitionsRemaining:requisitionsAvailable-cost,

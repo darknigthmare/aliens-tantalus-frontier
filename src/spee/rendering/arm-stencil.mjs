@@ -87,6 +87,10 @@ export const MOUNT_STAMPS={
 function pad(g,p){
  const u=g.userData;
  if(u.sculpted&&RECEIVER[u.platform])return RECEIVER[u.platform];
+ // The approximations are baked to the corresponding GLB envelope. Their
+ // side panels do not share the old procedural muzzle's vertical offset.
+ if(u.envelopeSourceSha256&&u.platform==='m4a3_service_pistol')return [.029,.067,.036];
+ if(u.envelopeSourceSha256&&u.platform==='m56_smartgun')return [-.057,.19,.074];
  if(u.single)return p.kind==='shield'?[.04,.135,.043]:p.kind==='melee'?[.027,0,.026]:[-.035,0,.027];
  if(p.kind==='sentry')return [.085,.218,.088];
  if(u.pistol)return [.043,.052,.04];

@@ -1,8 +1,12 @@
+import {hiveRoomHeight} from './hive-layout.mjs';
+import {installHiveArchSolids} from './hive-arch-solids.mjs';
+import {installDerelictArchSolids} from './derelict-arch-solids.mjs';
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
 import {distanceField} from './distance-field.mjs';
 import {doorSolids} from './bulkheads.mjs';
 import {dispatchComplex} from './dispatch-complex.mjs';
+import {installSentryTerminalEnvelope} from './sentry-terminal-envelope.mjs';
 import {setDoorModes} from './devices.mjs';
 import {landmarkOf,landmarkSpot} from './landmarks.mjs';
 import {fittedBoxes,HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes,parkedVehicleBoxes} from './aboard-plan.mjs';
@@ -13,6 +17,8 @@ import {DERELICT_HULL_ENVELOPE,derelictHullBoxes} from './derelict-hull-envelope
 import {createPalaSite} from './pala-station.mjs';
 import {createHadleyRpgSite} from './hadley-rpg-site.mjs';
 import {createDerelictRpgSite} from './derelict-rpg-site.mjs';
+import {installHadleyOpsArchitecture} from './hadley-ops-architecture.mjs';
+import {pilotBaseLipBoxes} from './derelict-pilot-envelope.mjs';
 
 export const CELL=10;
 export const SURFACE_LANDING=Object.freeze({x:0,z:-58});
@@ -74,7 +80,7 @@ export function indoorSite({id,env,rooms,links,start,height=3.4,openRooms=[],see
    }
   }
   // A tall room rises above the common ceiling: four more walls, from one height to the other.
-  if(m.tall)for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=m.x+dx*half,z=m.z+dz*half,a=dx?T:half+T,b=dx?half+T:T;wall(x-a,z-b,x+a,z+b,height,m.tall);}
+  if(m.tall>height)for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=m.x+dx*half,z=m.z+dz*half,a=dx?T:half+T,b=dx?half+T:T;wall(x-a,z-b,x+a,z+b,height,m.tall);}
   const kit=m.props??ROOM_PROPS[m.kind]??['crate'];
   [[-1,-1],[1,1],[1,-1],[-1,1]].forEach(([sx,sz],i)=>{const k=kit[i];if(!k)return;const [w,h,d]=propSize(k);
    const px=m.x+sx*(half-T-w/2-.25),pz=m.z+sz*(half-T-d/2-.25);
@@ -117,10 +123,11 @@ function missionInterior(m,seed){
  const outside=['colony','hive','ruin','forge'].includes(m.env);
  const depth=roomDepths(rooms,links,'pad'),order=rooms.slice(1).sort((a,b)=>depth.get(a.id)-depth.get(b.id)||a.gx-b.gx);
  const objectiveRoom=i=>order[Math.min(order.length-1,Math.round((i+1)*(order.length-1)/m.objectives.length))];
- // The supplied rig stands 4.10 m tall. Raise the core alone, retaining all original weldable doorways.
+ // Keep the 4.10 m guard under the common hive clearance and preserve the original weldable doorways.
  const brood=m.id==='ch08-solstice-hive'&&m.boss==='queen'&&objectiveRoom(0);
- if(brood)brood.tall=5.2;
- const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height:m.big?5.2:3.4,seed:m.id+seed});
+ const height=hiveRoomHeight(m,m.big?5.2:3.4);
+ if(brood)brood.tall=height;
+ const site=indoorSite({id:m.id,env:m.env,rooms,links,start:'pad',openRooms:outside?['pad']:[],height,seed:m.id+seed});
  if(brood)site.broodRoom=brood.id;
  site.points=m.objectives.map((o,i)=>{const rm=objectiveRoom(i);
   return {x:rm.x+(i%2?1.4:-1.4),z:rm.z+(i%3-1)*1.2,room:rm.id};});
@@ -214,6 +221,7 @@ function missionHadley(m,seed){
  const command=site.props.find(p=>p.room==='ops'&&p.kind==='crt'&&p.yaw===0&&p.x<ops.x),body=site.boxes.find(b=>b.mat==='prop'&&Math.abs((b.min[0]+b.max[0])/2-command.x)<.001&&Math.abs((b.min[2]+b.max[2])/2-command.z)<.001);
  command.id='hh_sentry_command';command.live=true;
  site.sentryConsole={id:command.id,x:command.x,y:1.28,z:command.z+.24,yaw:command.yaw,range:2.6,colliderId:body.id,prop:{...command}};
+ installSentryTerminalEnvelope(site);
  site.decor=[['hh_operations',0,30.9,Math.PI,1],['hh_garage',-11.7,14.8,Math.PI/2],['hh_module',10.2,15.9,-Math.PI/2],['hh_windbreak',-9.6,1.9,Math.PI/2],['hh_windbreak',9.6,4.5,-Math.PI/2],['hh_windbreak',9.6,-5.5,-Math.PI/2],['hh_tower',15.5,-13,Math.PI],['daihotai_tractor',2.7,9.2,2.95],['hh_sign',4.1,-4.4,2.75],['hh_trike',.45,33.9,.5],['hh_trike',-18.2,41.3,2.2]].map(([id,x,z,yaw,front])=>({id,x,z,yaw,front:Boolean(front)}));
  site.horizon={id:'atmosphere_processor',x:-190,z:-240,yaw:.67,scale:.42};
  site.boxes.push({id:'tractor',min:[.7,0,5.7],max:[4.7,4.1,12.7],mat:'prop'});solid('barrel',-4.3,4.2);solid('crate',-4,21.6);solid('crate',4,19.8);solid('barrel',4.3,21.4);
@@ -221,6 +229,7 @@ function missionHadley(m,seed){
  const depth=roomDepths(rooms,links,'pad'),goal={hh_ops:['ops',0,-2],hh_barricade:['ops',0,-3.65],hh_medlab:['medlab',-1.9,-1.4],hh_processor:['nest',0,1.6],hh_sentry_setup:['tunnel-a',0,1.9],hh_sentry_hold:['tunnel-a',0,1.9],hh_sentry_relay:['power',0,0]},barricade=site.doors.find(d=>d.a==='hub'&&d.b==='ops'||d.a==='ops'&&d.b==='hub');
  site.points=m.objectives.map(o=>{const [id,dx,dz]=goal[o.stage],q=at(id);return {x:q.x+dx,z:q.z+dz,room:id,...(o.stage==='hh_barricade'?{doorId:barricade.id}:{})};});
  if(defence){site.specimens=[];site.sentryPositions=[{x:-30,z:41,yaw:0},{x:-30,z:43,yaw:0}];}
+ installHadleyOpsArchitecture(site);
  site.spots=rooms.filter(q=>!street.includes(q.id)&&q.kind!==C&&q.id!=='ops').sort((a,b)=>depth.get(a.id)-depth.get(b.id)).map(q=>({x:q.x,z:q.z,room:q.id,depth:depth.get(q.id)}));
  return site;
 }
@@ -248,6 +257,7 @@ function missionDerelict(m,seed){
  site.doors.length=0;site.decor=[{id:'derelict_hull',x:0,z:15,yaw:0},{id:'derelict_pilot',x:-30,z:10,yaw:0}];
  // Keep the pilot's dais solid and the observation aisle clear on all four sides.
  site.boxes.push({id:'pilot-dais',min:[-31.65,0,8.2],max:[-28.35,4.6,12.6],mat:'prop'});
+ site.boxes.push(...pilotBaseLipBoxes(-30,10));
  site.derelictRibs=rooms.filter(q=>['entry','passage','vestibule','throat','bypass'].includes(q.id)).map(q=>({x:q.x,z:q.z,height:q.tall??site.height}));
  for(const id of ['eggs','hold']){const q=at(id);for(const [dx,dz] of [[-3,-3],[3,-3],[-3,3],[3,3],[-1.5,3],[1.5,-3]]){const x=q.x+dx,z=q.z+dz;site.props.push({kind:'egg',x,y:0,z,yaw:(dx+dz)*.2,room:id});site.boxes.push({id:'egg'+site.boxes.length,min:[x-.4,0,z-.4],max:[x+.4,.9,z+.4],mat:'prop'});}}
  const goals={de_signal:['ridge',0,-1],de_entrance:['entry',0,-2],de_pilot:['pilot',3.1,2.7],de_eggs:['eggs',0,0],de_return:['pad',0,-1]};
@@ -326,6 +336,8 @@ export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
  const site=mission.id==='record-katanga'?createPalaSite(mission,seed,indoorSite,roomDepths):
   mission.dispatch?dispatchComplex(mission,seed,indoorSite,rng):mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ installDerelictArchSolids(site);
+ installHiveArchSolids(site);
  setDoorModes(site,mission);
  if(mission.id==='training-arsenal'&&mission.course)prepareLane(site,mission.course);
  site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
@@ -476,7 +488,7 @@ export function createNav(site,radius=.42){
  return nav;
 }
 // Straight segment against solid boxes and shut doors.
-export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){
+export function clearLine(site,a,b,{y0=1.4,y1=1.4,vision=false}={}){
  const dx=b.x-a.x,dz=b.z-a.z,dy=y1-y0;
  // Check the three slabs with no temporary arrays in the obstacle loop.
  // Direction components almost parallel to the slab use the original origin.
@@ -498,15 +510,16 @@ export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){
   }
   return true;
  }
- for(const k of site.boxes)if(hit(k.min,k.max))return false;
+ if(site.solidRayDistance){const length=Math.hypot(dx,dy,dz);if(length>1e-9&&site.solidRayDistance([a.x,y0,a.z],[dx/length,dy/length,dz/length],length)<length)return false;}
+ for(const k of site.boxes)if(k.queryRole!=='body'&&!(vision&&k.mat==='glass')&&hit(k.min,k.max))return false;
  for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))if(hit(b.min,b.max))return false;}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
  return true;
 }
 // First solid along a ray, for shots and the view model.
 export function rayDistance(site,o,dir,max){
  if(site.ray)return site.ray(o,dir,max);
- let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
- for(const k of site.boxes)test(k.min,k.max);
+ let best=site.solidRayDistance?site.solidRayDistance(o,dir,max):max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
+ for(const k of site.boxes)if(k.queryRole!=='body')test(k.min,k.max);
  for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))test(b.min,b.max);}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
  return best;
 }

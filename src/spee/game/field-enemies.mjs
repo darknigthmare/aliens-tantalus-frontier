@@ -289,7 +289,7 @@ export function createFieldEnemies({mission,player,site,enemies,mates,civilians,
   if(wrestle){
    const e=wrestle.e;
    if(!active(e)||player.health<=0||player.latched||player.down||e.net>0||e.stun>0||
-      disrupted(e)||e.blinded>now()||dist(e,player)>1.9||player.vehicle||!sees(e,player))release(false);
+      disrupted(e)||e.blinded>now()||dist(e,player)>1.9||player.vehicle||!sees(e,player,false))release(false);
    else if(now()>=wrestle.until){hurtAny(player,19,e);release(false);}
   }
  }

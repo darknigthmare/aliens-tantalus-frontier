@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "subject": "derelict-pilot",
+  "revision": 5,
+  "previousRevision": "004-recessed-instrument-housing.json",
+  "previousRevisionSha256": "f1681fc0a147f43997076ee5795338b2c51a94c8a9cca991a46b1b64f7f201fd",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "c5501b5d021b958433b285459e16eb3f4f2db472e90675f52a4886e7a118b8e1",
+      "bytes": 57729
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "a49a68d258dbad0a36b4103178c31d4bea4fb52ee36d0a1b6187a073f6e567ca",
+      "bytes": 3773520
+    }
+  ],
+  "triangles": 527285,
+  "previousTriangles": 554946,
+  "modelBytes": 3773520,
+  "modelByteDelta": -157352,
+  "sourceChanges": "Only pilot(); all bytes outside the function match the current wallV9 builder.",
+  "preserved": {
+    "decodedPositionFamilies": 18,
+    "decodedPositionTriangles": 323397,
+    "exactTriangleMultisetsAndCounts": true,
+    "ambiguities": 0,
+    "physicalBaseLipsAndObservation": true,
+    "normalsAndAO": "Rebaked by unchanged finish(); not byte-exact claims."
+  },
+  "bounds": {
+    "fiveNativeExtremaExact": true,
+    "upperChairMinimumZDeltaMetres": -0.0011600257524784219,
+    "originalContactGuardsUnchanged": true
+  },
+  "changes": [
+    "Denser jaw and thorax connections.",
+    "Thinner seat-border volume and radial relief.",
+    "Rounded instrument housing and reduced lower return."
+  ],
+  "review": {
+    "binding": "61bf1f1587a1c09c913b892020b6ca7a4428f9becf34c4410e8e8bcc177bb78f",
+    "scope": "Pilote, siège, base, carter et supports visibles de A : quatre vues du GLB réellement décodé. Avant/après liés par render-binding-v11.json SHA256 467d1a31a24b548896cfdcc8233b25dccad51b41cb387b2fe5761d298b34f9b6. Source unique ; caméras estimées, matières d’export, métrique/dos/terminaison hors cadre inconnus. Aucun ancien verdict transféré ; pas de recette de release compilée.",
+    "artifact": "decoded-renders-attempt-04/candidate-film-estimated.png",
+    "references": [
+      "references/film-a.webp"
+    ],
+    "reviewer": "root-independent-20270101",
+    "checks": {
+      "anatomie": {
+        "status": "fail",
+        "note": "La mâchoire et le thorax gagnent des raccords et des creux face à V10. Les côtes restent un rythme régulier de barres, avec des arêtes nettes ; le thorax rompu, les replis et les raccords du crâne visibles dans A restent plus imbriqués et irréguliers."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Siège, base, carter à creux, instrument à trous longitudinaux, colliers et supports sont présents. Les familles générales restent reconnaissables ; cela ne valide pas leur sculpture exacte ou les zones hors cadre."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Rendus avec matières d’export et lumière studio ; pas de PBR ni patine de plateau calibrés. Aucun faux détail peint ne vaut relief mesuré."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Quatre caméras estimées, sans calibration de la source ; perspective et orientation absolue restent inconnues."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote de tournage ni caméra calibrée. La base complète et l’extrémité de l’instrument sortent du cadre de A ; leur métrique et les surfaces arrière ne sont pas établies."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Le bord du dossier est moins massif et le retour inférieur du carter moins saillant. Le champ dorsal demeure une bande presque droite bordée de grandes surfaces lisses, au lieu de l’éventail courbe et côtelé visible à gauche dans A. Carter et supports gardent des volumes lisses simplifiés."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "A puis les quatre nouvelles vues et quatre baselines ouvertes. Lecture de tout le sujet dégagé, source vers rendu puis inverse, sans transfert du verdict V10. Images et export sont liés au rendu décodé ; pas de recette de jeu compilé."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "61bf1f1587a1c09c913b892020b6ca7a4428f9becf34c4410e8e8bcc177bb78f"
+  },
+  "qualification": {
+    "authorExistingNativeCasesPassed": 20,
+    "rootPilotAndMaterialCasesPassed": 6,
+    "countsOverlapDoNotSum": true,
+    "actualGlbDecodedViews": 4,
+    "beforeViewsReusedByteExactly": 4,
+    "decodedRenderAttributesIndicesMaterialsTransformsVerified": true,
+    "finalIntegratedBuildQualified": false
+  },
+  "openVisibleDifferences": [
+    "regular thoracic rib rhythm",
+    "dorsal field remains near-straight and bordered by smooth surfaces",
+    "housing and supports remain simplified"
+  ],
+  "unknown": [
+    "absolute film dimensions",
+    "calibrated film camera and PBR",
+    "hidden backs and instrument termination outside source frame"
+  ]
+}

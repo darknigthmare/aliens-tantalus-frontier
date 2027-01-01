@@ -26,7 +26,10 @@ function dial(E,g,part,type){
  const {T,boxG,add,group,steel,dark,mat,cylG}=E;
  const bb=new T.Box3().setFromObject(part),at=bb.getCenter(new T.Vector3()),span=bb.getSize(new T.Vector3());
  const k=steel(),d=dark(),lit=mat('level',0xe8c82c,{emissive:0xd9a627,glow:.55});
- if(type==='tank')at.x=bb.max.x;
+ if(type==='tank'){
+  // Fit the gauge in the lower arc of the cylinder, facing the left hand.
+  at.x=bb.max.x-.0066;at.y-=Math.min(span.y*.235,.022);
+ }
  else if(type==='belt'||type==='drum')at.x=bb.max.x-.001;
  else{
   // The window clears the well when the magazine is pulled down slightly.
@@ -40,6 +43,7 @@ function dial(E,g,part,type){
  const bezel=label(group(g),'supply-window');
  bezel.position.copy(at);
  bezel.rotation.y=Math.PI/2;
+ if(type==='box'&&g.userData.pistol)bezel.scale.z=.28;
  const strip=type==='box';
  const h=Math.min(.071,span.y*.51);
  if(strip){

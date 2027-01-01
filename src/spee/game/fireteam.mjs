@@ -50,7 +50,7 @@ export function createFireteam(world,saved){
   const doors=[];
   for(const d of site.doors){
    if(dist(d,player)>18||d.welded)continue;
-   const near=doorSide(d,face(d,player),.25);if(!sees(player,near))continue;
+   const near=doorSide(d,face(d,player),.25);if(!sees(player,near,false))continue;
    const at=site.points.findIndex((q,i)=>q.doorId===d.id&&mission.objectives[i]?.type==='weld');
    const required=at>=0&&at===objectiveIndex(),blocked=d.sealed||d.pad||hasPressure(d)||d.motion?.hand||d.motion?.jammed||
     at>objectiveIndex()||!required&&(mission.archiveNoWeld||mission.archiveIsolated);
@@ -146,7 +146,7 @@ export function createFireteam(world,saved){
  function rearm(id,transfer=true){
   const m=member(id);
   if(!m||!onFoot(m)||!active()||player.down||player.vehicle||player.loader||player.carry||player.reloading>0||player.latched)return fail('busy');
-  if(dist(m,player)>2.8||!sees(player,m))return fail('reach');
+  if(dist(m,player)>2.8||!sees(player,m,false))return fail('reach');
   const want=Math.min(MAG,2*MAG-m.reserve,gun.stock(RIFLE));
   if(!want)return fail(m.reserve===MAG*2?'full':'ammo');
   if(!transfer)return {ok:true,rounds:want};
@@ -219,7 +219,7 @@ export function createFireteam(world,saved){
   const sign=face(d,m),edge=doorSide(d,sign,.95),contact=doorSide(d,sign,.19);
   const lateral=d.axis==='x'?'z':'x',offset=Math.min(.64,d.width*.26);
   if(nav.free(nav.cell(edge.x-(lateral==='x'?offset:0),edge.z-(lateral==='z'?offset:0))))edge[lateral]-=offset;
-  if(dist(m,edge)>.44||chamber(d,m)||!sees(m,contact)){
+  if(dist(m,edge)>.44||chamber(d,m)||!sees(m,contact,false)){
    task.phase='move';m.roleNow='move';
    if(!manual){approach(m,edge,dt);fire(m,9);}
    return;
@@ -241,7 +241,7 @@ export function createFireteam(world,saved){
   if(!sentryStock().count){cancel('kits');return;}
   if(!sentryStock().rounds){cancel('empty');return;}
   const p=destOf(task),d=dist(m,p),post=ahead(p,d>.02?azimuth(p,m):task.yaw+PI,d<.76?1.09:.83);
-  if(d>1.1||d<.76||!sees(m,p)){
+  if(d>1.1||d<.76||!sees(m,p,false)){
    task.phase='move';m.roleNow='move';
    if(!manual){approach(m,post,dt);fire(m,9);}return;
   }
@@ -266,7 +266,7 @@ export function createFireteam(world,saved){
   }
   m.roleNow='escort';
   if(!c.follow){
-   if(dist(m,c)>1.7||!sees(m,c)){
+   if(dist(m,c)>1.7||!sees(m,c,false)){
     if(!manual){approach(m,c,dt,4.7);fire(m,18);}
     return;
    }
@@ -275,7 +275,7 @@ export function createFireteam(world,saved){
   task.phase='escort';
   if(!manual){
    const d=dist(m,c);
-   if(d>2.3||!sees(m,c))walk(m,'ward'+c.id,c.x,c.z,5.1,dt);
+   if(d>2.3||!sees(m,c,false))walk(m,'ward'+c.id,c.x,c.z,5.1,dt);
    else if(dist(m,site.exit)>2.3)walk(m,'exit',site.exit.x,site.exit.z,c.child?2.45:3.4,dt);
    else m.moving=0;
    fire(m,21);
@@ -293,7 +293,7 @@ export function createFireteam(world,saved){
  function intercept(c){
   if(task?.type!=='escort_civilian'||task.phase!=='escort'||!group().includes(c))return null;
   const m=assigned();
-  return m&&onFoot(m)&&dist(m,c)<=2.35&&sees(m,c)?m:null;
+  return m&&onFoot(m)&&dist(m,c)<=2.35&&sees(m,c,false)?m:null;
  }
 
  function zone(dt){
@@ -315,7 +315,7 @@ export function createFireteam(world,saved){
   const board=task.phase==='board',guard=mates.filter(onFoot),at=site.exit;
   const yaw=task.yaw+PI*2*guard.indexOf(m)/guard.length;
   if(!manual&&wounded()&&carry(m,dt,true)){m.roleNow='rescue';return;}
-  if(board&&dist(m,at)<1.95&&sees(m,at)&&!task.next&&(!wounded()||guard.length>1)){
+  if(board&&dist(m,at)<1.95&&sees(m,at,false)&&!task.next&&(!wounded()||guard.length>1)){
    task.next=BOARD_SECONDS;m.extracted=true;m.moving=0;m.firing=0;drivers.delete(m.id);
    emit('squadBoard',{id:m.id});
    if(!mates.some(onFoot)){progressEvent('done');clear();}

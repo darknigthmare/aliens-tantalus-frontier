@@ -106,7 +106,8 @@ for(const sex of ['male','female'])test('The actual LED is readable at the ammun
   actionPose(w,arms,root,'check',t);
   const normal=face.getWorldDirection(new T.Vector3());
   for(const x of [-.018,0,.018])for(const y of [-.008,0,.008]){
-   const point=face.localToWorld(new T.Vector3(x,y,.0111));
+   // Sample the surface of the live display, just outside the red insert.
+   const point=face.localToWorld(new T.Vector3(x,y,.0046));
    assert.ok(normal.dot(point.clone().normalize())<-.66);
    const screen=point.clone().project(new T.PerspectiveCamera(60,1,.01,2));
    assert.ok(Math.max(Math.abs(screen.x),Math.abs(screen.y))<.8);

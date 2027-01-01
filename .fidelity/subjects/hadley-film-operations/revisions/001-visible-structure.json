@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 1,
+  "status": "VISIBLE_STRUCTURE_IMPLEMENTED_METRIC_AND_CAMERA_MATCH_UNRESOLVED",
+  "sourceCommitAtCreation": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+  "missionIds": ["homage-hadley", "homage-hadley-sentries"],
+  "references": [
+    {"url": "https://www.avpcentral.com/images/hadleys-hope/hadleys-hope-operations.webp", "sha256": "639aa17a1fb5d1648ba88f20d2bb61bced8e7e2ca6c375d6d79741be759d0fb4", "use": "Interior bays, uprights and visible upper structure; actors obscure the complete plan."},
+    {"url": "https://www.avpcentral.com/images/dwayne-hicks/hicks-operations-battle.webp", "sha256": "89decd2da5d1f0b37b3b41f88a4e8bc23b04e7c6bb134ef69f79faf9d38c5ed9", "use": "Rectangular overhead grid, bordered wall panels and two round covers in one vertical column."},
+    {"url": "https://roncobb.net/img/filmography/21-AlienS/KA-215-on-Acheron_Colony_Operations_Centre-alienS.jpg", "sha256": "313c44b1cf02b7fc4be459defdc4fa6483f27637506992522a1cf96724e04e38", "use": "Exterior concept only; ambiguous small dimension is not a metric authority for the filmed set."}
+  ],
+  "implementedTraits": ["Interior glazed bays with upright mullions", "Rectangular technical ceiling lattice", "Rectangular wall panels with an inner border", "Two round covers aligned vertically"],
+  "adaptations": ["Existing 10 m SPEE room and 3.4 m roof preserved", "Four panes on the south wall overlook the existing hub beside the unchanged central door", "Bay dimensions, grid pitch, complete panel count and placement fit the current gameplay space", "Opaque roof with a shallow finish; no added usable plenum", "Glazing is visible to actors but blocks bodies, projectiles, claws and damage; non-destructible", "Materials and colours are project choices without calibrated film samples"],
+  "unknown": ["Complete metric film set plan", "Full bay count and compass orientation", "Exact pressed-panel profile", "Source-camera match", "Measured materials and lighting", "Functional plenum route and vertical access", "Film glass breakage", "Exterior Operations depth and original ramp integration"],
+  "preserved": ["Existing room, door, objective, prop and vent identifiers and anchors", "Native barricade door d3 and the alternative return loop", "Separate measured Hadley RPG variants"],
+  "verificationCommands": ["node --test scripts/verify-spee-hadley-architecture.mjs scripts/verify-spee-hadley-ops-view.mjs", "node --test scripts/verify-spee-hadley-v198.mjs scripts/verify-spee-lv426-sites.mjs scripts/verify-spee-scenario-variants.mjs"],
+  "review": {"localFolder": "/workspace/tantalus-uscm-review/resume-hadley", "configuration": "Three fixed runtime camera poses, FOV 76, drawing buffer 720x480, quality 0, pixel ratio 0.75, shadows false; declared neutralized actors", "qualityStatus": "unknown", "independentReview": "pending"},
+  "approval": {"global1to1": false, "filmCameraMatch": false, "fpsBenchmark": false}
+}

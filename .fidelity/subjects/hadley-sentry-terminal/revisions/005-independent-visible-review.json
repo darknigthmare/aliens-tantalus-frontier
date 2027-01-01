@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "subject": "hadley-sentry-terminal",
+  "revision": 5,
+  "previousRevision": "004-lower-bezel.json",
+  "previousRevisionSha256": "352a10db1036e3786e68822ad01935ddb0ca5b73b609ca2ad28ba5bb93ddf163",
+  "status": "INDEPENDENT_VISIBLE_REVIEW_RECORDED",
+  "promotesReference": false,
+  "scope": "UA-571-C terminal: enclosure, lower bezel, keyboard, liaison and live native raster; camera and dimensions uncalibrated.",
+  "review": {
+    "binding": "5af7134d168b9d0edc63d2e6b8decf155ef3a8f3421160928d6cb52618816323",
+    "method": "Independent comparison of the exact bound artifact and references; visible construction is assessed separately from unknown calibration.",
+    "checks": {
+      "anatomie": {
+        "status": "unknown",
+        "note": "Hors périmètre : aucun élément anatomique du terminal à comparer."
+      },
+      "couleurs": {
+        "status": "unknown",
+        "note": "Le raster est jaune-vert sur fond sombre dans les deux ensembles. La teinte exacte de l'écran et celle du boîtier ne sont pas validables sans éclairage, exposition et étalonnage communs."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Un écran unique, un clavier, un carter de liaison transversal et des joues latérales sont visibles comme dans la source oblique. Aucun second écran ni équipement supplémentaire n'apparaît dans cette zone. Pas d'omission certaine d'un composant majeur visible ; faces cachées et petits détails de bord non résolus ne sont pas validés."
+      },
+      "fiche": {
+        "status": "pass",
+        "note": "Les quatre colonnes hautes, trois basses, libellés et options lisibles de la source frontale se retrouvent, sans rubrique ajoutée. SEARCH et TEST ROUTINE sont inversés. Le principal montre ARMED ; le complément standby montre SAFE comme la source frontale. Les sources portent B puis A, le rendu A : badges et sélection ne constituent pas un état unique commun aux trois images."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Métal, peinture, rugosité, traitement de la vitre et parties non visibles ne peuvent pas être isolés des éclairages différents. Aucune matière n'est certifiée."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Le portable est ouvert, écran au-dessus du clavier, dans les deux ensembles. La caméra film n'est pas calibrée : angle d'ouverture, axes réels et projection restent inconnus. Les obliques ne sont pas des cadrages film équivalents."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote ni focale commune n'est connue. Largeur, profondeur, inclinaison, dimensions hors cadre et rapport métrique écran/boîtier ne sont pas validés. Les correspondances de silhouette ne constituent pas une mesure ni une superposition calibrée."
+      },
+      "silhouette": {
+        "status": "pass",
+        "note": "La source montre un encadrement rentrant, une large bande sous l'image puis une face pleine inclinée avant le carter transversal. Ces niveaux sont visibles dans les rendus, avec un couvercle épais et des joues latérales. Aucun ajout ou retrait certain de grand contour dans les portions comparables. Ce pass se limite à ces traits lisibles ; petits décrochements de bord et profil exact restent non validés."
+      },
+      "textures": {
+        "status": "unknown",
+        "note": "Le rendu de grille et les libellés sont lisibles. Police exacte, dessin pixel des glyphes, grain, usure et marquages des touches ne sont pas validés : aucune échelle de raster ni condition de capture commune n'est établie."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Avis sur after-v3-terminal/after-reference-wide.jpg, SHA-256 265f606886459c3e58b66ccb90787a6ee3f4f5478dff2cd3594e749540d8b20d. Les obliques confirment les faces construites ; les deux vues screen servent à lire le raster. Elles n'ajoutent pas de référence film ni de calibration. Dos, dessous et métrologie restent inconnus. Aucun verdict global 1:1."
+      }
+    },
+    "workspaceReview": "resume-props/attempt-02-lower-bezel/independent-review.json",
+    "workspaceReviewSha256": "113b1d8cff13bd766c69ee7d679bb8d91eb13a0dd9e45df96e3347ebe4d5c703",
+    "qualitySummary": {
+      "status": "unknown",
+      "scope": "Terminal UA 571-C : couvercle, encadrement inférieur, liaison transversale, clavier et raster. Référence oblique pour le boîtier, référence frontale pour les grilles et libellés. Rendu principal et vues de consultation de la même version.",
+      "binding": "5af7134d168b9d0edc63d2e6b8decf155ef3a8f3421160928d6cb52618816323",
+      "reviewer": "Codex — relecture visuelle indépendante des images",
+      "reminders": [],
+      "summary": {
+        "anatomie": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "couleurs": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "equipements": {
+          "fail": 0,
+          "unknown": 4,
+          "pass": 0
+        },
+        "fiche": {
+          "fail": 0,
+          "unknown": 9,
+          "pass": 0
+        },
+        "matieres": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "orientation": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "proportions": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "revue": {
+          "fail": 0,
+          "unknown": 7,
+          "pass": 3
+        },
+        "silhouette": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "textures": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "vues": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        }
+      },
+      "checks": [
+        {
+          "category": "anatomie",
+          "label": "portable-oblique-uncalibrated · vues non comparables",
+          "status": "unknown",
+          "expected": "pose et projection comparables",
+          "actual": null,
+          "action": "Vérifier les repères et rétablir les positions mesurées."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · cable_side",
+          "status": "unknown",
+          "expected": "câble visible à gauche",
+          "actual": null,
+          "sources": {
+            "A": "câble visible à gauche"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "cable_side",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "silhouette",
+          "label": "Trait · construction",
+          "status": "unknown",
+          "expected": "écran supérieur articulé et clavier inférieur",
+          "actual": null,
+          "sources": {
+            "A": "écran supérieur articulé et clavier inférieur"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "construction",
+          "action": "Revoir le contour et les espaces entre les formes."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · hidden_back",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "A": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "hidden_back",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · lower_columns",
+          "status": "unknown",
+          "expected": "TARGET PROFILE / SPECTRAL PROFILE / TARGET SELECT",
+          "actual": null,
+          "sources": {
+            "B": "TARGET PROFILE / SPECTRAL PROFILE / TARGET SELECT"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "lower_columns",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · screen_count",
+          "status": "unknown",
+          "expected": "un seul écran",
+          "actual": null,
+          "sources": {
+            "A": "un seul écran"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "screen_count",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · upper_columns",
+          "status": "unknown",
+          "expected": "SYSTEM MODE / WEAPON STATUS / IFF STATUS / TEST ROUTINE",
+          "actual": null,
+          "sources": {
+            "B": "SYSTEM MODE / WEAPON STATUS / IFF STATUS / TEST ROUTINE"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "upper_columns",
+          "action": "Contrôler le nombre, le côté et le porteur de chaque accessoire."
+        },
+        {
+          "category": "fiche",
+          "label": "absolute_dimensions",
+          "expected": null,
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "cable_side",
+          "expected": "câble visible à gauche",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "calibrated_color",
+          "expected": null,
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "construction",
+          "expected": "écran supérieur articulé et clavier inférieur",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "hidden_back",
+          "expected": null,
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "lower_columns",
+          "expected": "TARGET PROFILE / SPECTRAL PROFILE / TARGET SELECT",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "original_font",
+          "expected": null,
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "screen_count",
+          "expected": "un seul écran",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "fiche",
+          "label": "upper_columns",
+          "expected": "SYSTEM MODE / WEAPON STATUS / IFF STATUS / TEST ROUTINE",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer au dernier état accepté du sujet."
+        },
+        {
+          "category": "couleurs",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Vérifier la teinte dans des conditions de rendu comparables."
+        },
+        {
+          "category": "matieres",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Contrôler la matière et l’éclairage avec le profil de référence."
+        },
+        {
+          "category": "orientation",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Vérifier le côté anatomique et le sens des deux vues avant correction."
+        },
+        {
+          "category": "proportions",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Reprendre le rapport de longueurs par rapport à l’axe."
+        },
+        {
+          "category": "textures",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer le grain et son orientation à échelle égale."
+        },
+        {
+          "category": "revue",
+          "label": "Anatomie",
+          "expected": "examen indépendant",
+          "actual": "Hors périmètre : aucun élément anatomique du terminal à comparer.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Couleurs",
+          "expected": "examen indépendant",
+          "actual": "Le raster est jaune-vert sur fond sombre dans les deux ensembles. La teinte exacte de l'écran et celle du boîtier ne sont pas validables sans éclairage, exposition et étalonnage communs.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Équipements",
+          "expected": "examen indépendant",
+          "actual": "Un écran unique, un clavier, un carter de liaison transversal et des joues latérales sont visibles comme dans la source oblique. Aucun second écran ni équipement supplémentaire n'apparaît dans cette zone. Pas d'omission certaine d'un composant majeur visible ; faces cachées et petits détails de bord non résolus ne sont pas validés.",
+          "status": "pass"
+        },
+        {
+          "category": "revue",
+          "label": "Fiche du sujet",
+          "expected": "examen indépendant",
+          "actual": "Les quatre colonnes hautes, trois basses, libellés et options lisibles de la source frontale se retrouvent, sans rubrique ajoutée. SEARCH et TEST ROUTINE sont inversés. Le principal montre ARMED ; le complément standby montre SAFE comme la source frontale. Les sources portent B puis A, le rendu A : badges et sélection ne constituent pas un état unique commun aux trois images.",
+          "status": "pass"
+        },
+        {
+          "category": "revue",
+          "label": "Matières",
+          "expected": "examen indépendant",
+          "actual": "Métal, peinture, rugosité, traitement de la vitre et parties non visibles ne peuvent pas être isolés des éclairages différents. Aucune matière n'est certifiée.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Orientation",
+          "expected": "examen indépendant",
+          "actual": "Le portable est ouvert, écran au-dessus du clavier, dans les deux ensembles. La caméra film n'est pas calibrée : angle d'ouverture, axes réels et projection restent inconnus. Les obliques ne sont pas des cadrages film équivalents.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Proportions",
+          "expected": "examen indépendant",
+          "actual": "Aucune cote ni focale commune n'est connue. Largeur, profondeur, inclinaison, dimensions hors cadre et rapport métrique écran/boîtier ne sont pas validés. Les correspondances de silhouette ne constituent pas une mesure ni une superposition calibrée.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Silhouette",
+          "expected": "examen indépendant",
+          "actual": "La source montre un encadrement rentrant, une large bande sous l'image puis une face pleine inclinée avant le carter transversal. Ces niveaux sont visibles dans les rendus, avec un couvercle épais et des joues latérales. Aucun ajout ou retrait certain de grand contour dans les portions comparables. Ce pass se limite à ces traits lisibles ; petits décrochements de bord et profil exact restent non validés.",
+          "status": "pass"
+        },
+        {
+          "category": "revue",
+          "label": "Textures",
+          "expected": "examen indépendant",
+          "actual": "Le rendu de grille et les libellés sont lisibles. Police exacte, dessin pixel des glyphes, grain, usure et marquages des touches ne sont pas validés : aucune échelle de raster ni condition de capture commune n'est établie.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Vues croisées",
+          "expected": "examen indépendant",
+          "actual": "Avis sur after-v3-terminal/after-reference-wide.jpg, SHA-256 265f606886459c3e58b66ccb90787a6ee3f4f5478dff2cd3594e749540d8b20d. Les obliques confirment les faces construites ; les deux vues screen servent à lire le raster. Elles n'ajoutent pas de référence film ni de calibration. Dos, dessous et métrologie restent inconnus. Aucun verdict global 1:1.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        }
+      ],
+      "priorities": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        3,
+        1,
+        20,
+        4,
+        2,
+        5,
+        6,
+        7,
+        18,
+        21,
+        17,
+        22,
+        23,
+        26,
+        27,
+        28,
+        30,
+        31
+      ],
+      "protocol": "7d3060edfb8d08f0c3041ccf1eff1bb8e7aa0f2d670df4eff2d1a70698394ade"
+    },
+    "workspaceQualitySha256": "aaf78509a36fc1c2a17d9a1d46c2d41d06a87d5ada14e8ff456eebf3972da3d8"
+  },
+  "limitations": [
+    "Local visible construction review only; no global 1:1 certification.",
+    "Absolute metric dimensions, calibrated camera and material response remain unknown.",
+    "Earlier numbered revision records remain unchanged."
+  ]
+}

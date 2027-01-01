@@ -70,7 +70,7 @@ test('the query transforms local proxies by the same yaw as a Three instance',()
  assert.throws(()=>derelictHullBoxes({yaw:NaN}),/Invalid/);assert.throws(()=>derelictHullBoxes({z:Infinity}),/Invalid/);
 });
 
-test('the untouched arch, wall and pilot binaries retain their exact baseline bytes',()=>{
- const expected={derelict_arch:'f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1',derelict_wall:'d7f98085ffef50f3fd647d1aef27c2db761fcfeeebdfae41d3e3a2eb825789df',derelict_pilot:'2c742907e82494a4d8d5d82e9b6785c5a9b206408accb2bb0e4fdf96248a9e0a'};
+test('the arch outside the pilot and wall revisions retains its exact baseline bytes',()=>{
+ const expected={derelict_arch:'f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1'};
  for(const [id,sha]of Object.entries(expected))assert.equal(createHash('sha256').update(readFileSync(new URL(`../tools/spee-assets/models/${id}.glb`,import.meta.url))).digest('hex'),sha,id);
 });

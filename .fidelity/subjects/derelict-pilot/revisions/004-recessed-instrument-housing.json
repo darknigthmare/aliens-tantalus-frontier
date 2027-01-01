@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "subject": "derelict-pilot",
+  "revision": 4,
+  "previousRevision": "003-thorax-carter-and-backrest.json",
+  "previousRevisionSha256": "90fa7ad01905cebe254a021ec0152e0a7d76560a6e10ad249117cc7539a8d384",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "tools/spee-assets/build_derelict.py",
+      "sha256": "b3e6d8807cfa68fc11ca84f8356126e4225a4f1a719523fcad421aa408f40586",
+      "bytes": 54273
+    },
+    {
+      "path": "tools/spee-assets/models/derelict_pilot.glb",
+      "sha256": "091940419a87672295d53cb1e29293d6981940f89aa95bbdab3dce47a7af3ccb",
+      "bytes": 3930872
+    }
+  ],
+  "functionSha256": "ac06392a51ca20cd750f7b6ccc2c822f810d372dd1d3f1135fbb5d6f1b388e16",
+  "model": {
+    "bytes": 3930872,
+    "triangles": 554946,
+    "allGLBBytes": 58923132,
+    "visualRevision": 10
+  },
+  "changes": [
+    "Broad regular perforations replaced with recessed niches and integrated stepped housing.",
+    "Dark photographic regions are not automatically treated as through-holes.",
+    "21 other geometry families remain byte-exact after independent decoding; normal/AO channels are not claimed byte-exact.",
+    "Low physical envelope and measured lips remain unchanged."
+  ],
+  "technical": {
+    "candidateTestsPassed": 20,
+    "protectedGeometryFamilies": 21,
+    "protectedDecodedTriangles": 488714,
+    "prejoinCacheTriangles": 488722,
+    "prejoinDifference": "Eight coincident prejoin triangle records; actual decoded triangle comparison retains every real face."
+  },
+  "review": {
+    "binding": "45a41571d242e958daa60769aab254e6566477e191e66996b57e40e074c201b1",
+    "scope": "Derelict : pilote fossilisé, siège, base, enveloppe arrière et supports de l’instrument. Comparaison des surfaces visibles au photogramme A, à partir de quatre vues de la même version. Caméras estimées, non calibrées ; extrémité de l’instrument hors du cadre A.",
+    "artifact": "after-v10-final/film-estimated.png",
+    "references": [
+      "references/film-a.webp"
+    ],
+    "reviewer": "Codex — relecture visuelle indépendante des images",
+    "checks": {
+      "anatomie": {
+        "status": "fail",
+        "note": "Les racines thoraciques aplaties et les branches imbriquées sont conservées. Les grands vides entre les côtes et la mandibule en U restent plus simples que les contours ossifiés et fragmentés visibles dans la source, surtout au bassin et sous le crâne. La reprise du carter ne corrige pas ces différences."
+      },
+      "equipements": {
+        "status": "fail",
+        "note": "Supports courbes, lèvres inégales des gaines et canaux du socle sont présents et conservés. Le dossier à gauche du torse reste dominé par une large bordure lisse ; le petit champ de plis près de la tête ne restitue pas tout le réseau rayonnant du photogramme. Les rangées perlées et les supports de l’instrument sont présents."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Géométrie grise sans matériau et éclairage communs avec la photo. Couleurs, rugosité, réflexion, vieillissement et surfaces cachées restent inconnus. La noirceur d’une zone photographique ne prouve pas une perforation traversante."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Instrument montant à droite et pilote incliné reconnaissables. Caméras estimées, sans calibration de la photo : angles absolus, azimut et pose métrique restent inconnus."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Aucune cote de plateau ou focale établie. Échelle globale, profondeurs ambiguës, longueur complète du tube et rapports métriques restent inconnus. Les écarts certains de dessin sont traités séparément."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Les grandes perforations du carter sont remplacées par des niches et retraits intégrés, sans assimiler toute ombre à un trou. La coque garde cependant de larges surfaces lisses et un retour inférieur en saillie ; la source montre des superpositions de coques plus resserrées et des épaules épaisses autour du moyeu et à gauche. Les fragments sont reconnaissables, leur raccord volumétrique reste différent."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Quatre rendus du même candidat confrontés au seul photogramme A, puis lecture inverse des ajouts. Caméras estimées, faces masquées non validées. La terminaison hors cadre reste une fermeture technique, sans attribution au film. Aucun verdict global 1:1."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "45a41571d242e958daa60769aab254e6566477e191e66996b57e40e074c201b1"
+  },
+  "openVisibleDifferences": [
+    "Thorax/jaw articulation remains simplified.",
+    "Backrest fan and housing superpositions remain different from the visible reference."
+  ],
+  "unknown": [
+    "absolute film-set scale",
+    "calibrated film camera",
+    "ambiguous depths and hidden surfaces",
+    "comparable materials",
+    "technical instrument closure outside the film frame"
+  ]
+}

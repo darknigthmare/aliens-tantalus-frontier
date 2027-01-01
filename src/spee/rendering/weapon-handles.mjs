@@ -35,6 +35,11 @@ export function fitHandles(u,p){
   if(dz)u.right={...u.right,grip:u.grip,id:u.right.id+'-raised'};
  }
  if(u.pistol||u.single)return;
+ // Four issue rifles are built around measured fore-end contacts. A
+ // different wrist orientation must not move those sockets off their guard.
+ if(u.boundedGrip&&!u.parts.grip&&!u.parts.underbarrel){
+  u.left=platform==='m41ae2_heavy_rifle'?'cradle':stock;return;
+ }
  const [x,y,z]=u.fore,vertical=u.left==='vertical';
  let off;
  if(u.parts.grip&&vertical){

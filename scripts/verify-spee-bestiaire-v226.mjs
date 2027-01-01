@@ -272,7 +272,7 @@ test('FID-06 · X-ray material classification and a placed jammer use the ground
  }
 });
 
-test('FID-06 · Silene raises only the core and never reattaches a released queen, including mid-windup saves',()=>{
+test('FID-06 · Silene preserves royal clearance and never reattaches a released queen, including mid-windup saves',()=>{
  const opts={mission:m08,seed:7};
  const o=createFieldOperation(opts),e=o.enemies.find(q=>q.kind==='queen');
  const core=o.site.rooms.find(q=>q.id===o.site.broodRoom);
@@ -280,7 +280,8 @@ test('FID-06 · Silene raises only the core and never reattaches a released quee
  assert.equal(core.id,o.site.points[0].room);
  assert.deepEqual(o.site.rooms.filter(r=>r.tall).map(r=>r.id),[core.id]);
  assert.ok(core.tall>ENEMIES.queen.height);
- assert.equal(o.site.height,3.4);
+ assert.equal(o.site.height,5.7);assert.equal(core.tall,o.site.height);
+ assert.equal(basic.site.height,3.4);
  assert.deepEqual(o.site.points,basic.site.points);
  assert.deepEqual(o.site.doors,basic.site.doors);
  assert.ok(o.site.lamps.some(l=>l.room===core.id&&l.y>ENEMIES.queen.height));

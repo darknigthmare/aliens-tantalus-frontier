@@ -31,7 +31,7 @@ export function createAutopilot(op,{immortal=false}={}){
    if(v){const yaw=v.x||v.z?Math.atan2(v.x,v.z):Math.atan2(t.x-p.x,t.z-p.z);
     if(fight){const a=yaw-Math.atan2(foe.x-p.x,foe.z-p.z);input.forward=Math.cos(a);input.side=Math.sin(a);}else{input.yaw=yaw;input.forward=1;input.sprint=true;}}
   }
-  if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((foe.climb>.05?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
+  if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((Number.isFinite(foe.mid)?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
   // Eyes on the thing the hand works.
   if(work&&!fight){const dev=op.scanTarget??op.devices.find(q=>q.index===op.objectiveIndex&&(!o.correct||o.correct===q.value));if(dev){if(dev.pad)input.usePressed=true;input.yaw=Math.atan2(dev.x-p.x,dev.z-p.z);if(op.scanTarget)input.pitch=Math.atan2(dev.y-(p.y+(p.crouch?1:1.5)),Math.hypot(dev.x-p.x,dev.z-p.z));}input.use=true;}
   const door=!fight&&!work&&op.site.doors.find(q=>doorShut(q)&&!q.welded&&!(q.held>0)&&!q.jacked&&Math.hypot(q.x-p.x,q.z-p.z)<1.7);

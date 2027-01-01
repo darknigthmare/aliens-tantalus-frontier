@@ -72,6 +72,7 @@ const SPEED_LY_PER_DAY=.7,FUEL_PER_LY=4;
 export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman',permadeath=false}={},saved=null,{exercise=false}={}){
  if(saved!==null&&(saved?.version!==1||!saved.profile||!Number.isFinite(saved.day)||!WORLDS[saved.location]))throw Error('Invalid career save');
  const s=saved?structuredClone(saved):null;
+ let legacy=null;
  const profile=s?.profile??{name:String(name).slice(0,24)||'Petrel',callsign:String(callsign).slice(0,16),body:body==='f'?'f':'m',tone,hair,difficulty,seed,specialty};
  if(!SPECIALTIES[profile.specialty])profile.specialty='rifleman';
  const campaign=createOphirCompleteCampaignSession(s?.campaign??null),board=createExpeditionBoardSession(s?.board??null),war=createFrontierWarSession(s?.war??null),
@@ -639,11 +640,30 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   workFacility(id){return op||duty.active||pods?.active?{ok:false,reason:'deployed'}:workFacility(career,city,id);},
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];delete yard.state.shifts[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
-  save(){const manifest=fleetWatch.checkpoint();return {version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),...(manifest?{fleetWatch:manifest}:{}),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+  save(){const manifest=fleetWatch.checkpoint();const state={version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
+   presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),...(manifest?{fleetWatch:manifest}:{}),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};
+   // Opening an older slot is a read. Publish the new dispatch ledger and
+   // hardware defaults only with the first actual change to that career.
+   if(legacy){
+    if(legacy.signature===JSON.stringify(state)){
+     for(const key of legacy.added)delete state[key];
+     if(legacy.health)delete state.care.health;
+     const log=state.campaign.ledger;
+     delete log.radio;
+     log.incidents=log.incidents.filter(q=>legacy.incidents.has(q.id));
+    }else legacy=null;
+   }
+   return state;
+  }
  };
  career.pods=pods=createMedPods(career,s?.pods,{power:()=>ship.reactor});
  radio.load();readFieldGear(op);
+ const prior=saved?.campaign?.ledger;
+ if(prior&&!Object.hasOwn(prior,'radio')&&Array.isArray(prior.incidents)){
+  const added=['plateLedger','presets','sightIntegrity','watch','pods','decks','patrolLog'].filter(k=>!Object.hasOwn(saved,k));
+  legacy={signature:JSON.stringify(career.save()),added,health:!!saved.care&&!Object.hasOwn(saved.care,'health'),
+   incidents:new Set(prior.incidents.map(q=>q.id))};
+ }
  return career;
 }
 // Storage: three slots under the game's own prefix; the 2D game's keys are never opened.

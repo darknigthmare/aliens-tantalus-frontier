@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 6,
+  "previousRevision": "005-overhead-classification.json",
+  "previousRevisionSha256": "d4594e7ef4ec216373c40fe2b453e8b50c83fd3a72685f7118a92b9c71ec9bf3",
+  "status": "INDEPENDENT_VISIBLE_REVIEW_RECORDED",
+  "promotesReference": false,
+  "scope": "Films Operations: bay frames, wall crown, crossbar, recessed module and ceiling. The 005 role-only classification preserves the independently reviewed 004 visible geometry.",
+  "review": {
+    "binding": "2ac6ed6be70da2a01b97351d5d131bc66f390798c5cb26e61a8110fc386b97db",
+    "method": "Independent comparison of the exact bound artifact and references; visible construction is assessed separately from unknown calibration.",
+    "checks": {
+      "anatomie": {
+        "status": "unknown",
+        "note": "Hors périmètre : aucun élément anatomique ne valide l'architecture Ops."
+      },
+      "couleurs": {
+        "status": "unknown",
+        "note": "Les éclairages du film et du rendu sont différents. Teintes propres des panneaux, caches et baies non isolables de la lumière et de l'étalonnage ; les zones brillantes des caches ne prouvent pas un relief supplémentaire."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Dans le module comparable : deux caches, une traverse cylindrique, une grille basse à lèvre, des panneaux encadrés et leurs couronnements sont visibles. Aucun troisième cache ni grille parasite n'y apparaît. Pas d'omission certaine supplémentaire dans ces portions. Baies et nombre total de travées hors cadrage source restent non vérifiés."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Métal, peinture, rugosité, reflets des caches et nature des baies restent inconnus faute de conditions lumineuses comparables."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "La paire et la grille sont verticales, la traverse horizontale. Les axes absolus des murs, baies et plafond ainsi que l'orientation du plateau restent inconnus sans caméra ou plan calibrés."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "La succession des parties est lisible, mais aucune cote ni projection commune n'est établie. Distances du plateau, dimensions des baies, maille du plafond et rapports métriques des cadres/caches restent inconnus. Aucun pixel-match validé."
+      },
+      "silhouette": {
+        "status": "pass",
+        "note": "La succession traverse ronde, couronnement à épaules obliques avec trait horizontal, cadre biseauté et champ rentrant se retrouve dans le détail. Paire de caches ronds et grille verticale à lèvre également présentes. Aucun contour ajouté ou omis certain dans ces portions comparables. Ce pass porte sur les traits lisibles, sans certifier le profil métrique ni les parties cachées."
+      },
+      "textures": {
+        "status": "unknown",
+        "note": "Les détails fins d'usure, grain et densité de texture ne sont pas assez lisibles dans les références. Aucun motif de surface n'est certifié."
+      },
+      "vues": {
+        "status": "unknown",
+        "note": "Avis sur after-v5/ops-wall.jpg, SHA-256 22cae4c01f525c937c2876ea33b53204e7004eee3e31991aea3ec51b3b07f940. ops-panel-module.jpg confirme les reliefs construits ; les trois extraits sont des portions du même photogramme source. Pas de nouvelle face film ni de caméra calibrée. Baies, plafond métrique et plateau entier non validés. Aucun verdict global 1:1."
+      }
+    },
+    "workspaceReview": "resume-hadley/independent-review-v5.json",
+    "workspaceReviewSha256": "6c3d48e2f3bbafb9db7a237e8ce2d44515be2da546dc5d4c6224733ee68764c5",
+    "qualitySummary": {
+      "status": "unknown",
+      "scope": "Hadley Ops FILMS : baies, trame du plafond, panneaux et paire de caches ronds. Captures de la variante SPEE sur son volume existant, pas de certification du plateau complet. Plan métrique, orientation absolue, projection et matières du film non calibrés.",
+      "binding": "2ac6ed6be70da2a01b97351d5d131bc66f390798c5cb26e61a8110fc386b97db",
+      "reviewer": "Codex — relecture visuelle indépendante des images",
+      "reminders": [],
+      "summary": {
+        "anatomie": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "couleurs": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "equipements": {
+          "fail": 0,
+          "unknown": 0,
+          "pass": 2
+        },
+        "matieres": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "orientation": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "proportions": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "revue": {
+          "fail": 0,
+          "unknown": 7,
+          "pass": 2
+        },
+        "silhouette": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "textures": {
+          "fail": 0,
+          "unknown": 1,
+          "pass": 0
+        },
+        "vues": {
+          "fail": 0,
+          "unknown": 5,
+          "pass": 2
+        }
+      },
+      "checks": [
+        {
+          "category": "anatomie",
+          "label": "round-cover-source-versus-runtime-camera · vues non comparables",
+          "status": "unknown",
+          "expected": "pose et projection comparables",
+          "actual": null,
+          "action": "Vérifier les repères et rétablir les positions mesurées."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · bay_total_count",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "OPERATIONS": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "bay_total_count",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · ceiling_structure",
+          "status": "pass",
+          "expected": "trame rectangulaire technique",
+          "actual": "trame rectangulaire technique",
+          "sources": {
+            "OPERATIONS": "trame rectangulaire technique",
+            "BATTLE": "trame rectangulaire technique"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "ceiling_structure"
+        },
+        {
+          "category": "vues",
+          "label": "Trait · compass_orientation",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "OPERATIONS": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "compass_orientation",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · full_room_dimensions",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "OPERATIONS": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "full_room_dimensions",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "vues",
+          "label": "Trait · glass_breakage",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": "vitres solides non destructibles : adaptation SPEE",
+          "sources": {
+            "BATTLE": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "glass_breakage",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · glazed_bays",
+          "status": "pass",
+          "expected": "baies intérieures vitrées à montants verticaux",
+          "actual": "baies intérieures vitrées à montants verticaux",
+          "sources": {
+            "OPERATIONS": "baies intérieures vitrées à montants verticaux"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "glazed_bays"
+        },
+        {
+          "category": "vues",
+          "label": "Trait · lower_wall_panels",
+          "status": "pass",
+          "expected": "panneaux rectangulaires avec bordure intérieure",
+          "actual": "panneaux rectangulaires avec bordure intérieure",
+          "sources": {
+            "BATTLE": "panneaux rectangulaires avec bordure intérieure"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "lower_wall_panels"
+        },
+        {
+          "category": "vues",
+          "label": "Trait · plenum_connection",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": null,
+          "sources": {
+            "OPERATIONS": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "plenum_connection",
+          "action": "Résoudre les contradictions ou compléter la vue manquante."
+        },
+        {
+          "category": "silhouette",
+          "label": "Trait · pressed_panel_profile",
+          "status": "unknown",
+          "expected": "trait de référence inconnu",
+          "actual": "cadre épais biseauté et champ central en retrait",
+          "sources": {
+            "BATTLE": null
+          },
+          "priority": null,
+          "reason": "trait de référence inconnu",
+          "trait": "pressed_panel_profile",
+          "action": "Revoir le contour et les espaces entre les formes."
+        },
+        {
+          "category": "equipements",
+          "label": "Trait · round_cover_pair",
+          "status": "pass",
+          "expected": "deux caches ronds alignés verticalement",
+          "actual": "deux caches ronds alignés verticalement",
+          "sources": {
+            "BATTLE": "deux caches ronds alignés verticalement"
+          },
+          "priority": null,
+          "reason": "référence documentée",
+          "trait": "round_cover_pair"
+        },
+        {
+          "category": "couleurs",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Vérifier la teinte dans des conditions de rendu comparables."
+        },
+        {
+          "category": "matieres",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Contrôler la matière et l’éclairage avec le profil de référence."
+        },
+        {
+          "category": "orientation",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Vérifier le côté anatomique et le sens des deux vues avant correction."
+        },
+        {
+          "category": "proportions",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Reprendre le rapport de longueurs par rapport à l’axe."
+        },
+        {
+          "category": "textures",
+          "label": "Contrôle requis absent",
+          "expected": "relevé",
+          "actual": null,
+          "status": "unknown",
+          "action": "Comparer le grain et son orientation à échelle égale."
+        },
+        {
+          "category": "revue",
+          "label": "Anatomie",
+          "expected": "examen indépendant",
+          "actual": "Hors périmètre : aucun élément anatomique ne valide l'architecture Ops.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Couleurs",
+          "expected": "examen indépendant",
+          "actual": "Les éclairages du film et du rendu sont différents. Teintes propres des panneaux, caches et baies non isolables de la lumière et de l'étalonnage ; les zones brillantes des caches ne prouvent pas un relief supplémentaire.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Équipements",
+          "expected": "examen indépendant",
+          "actual": "Dans le module comparable : deux caches, une traverse cylindrique, une grille basse à lèvre, des panneaux encadrés et leurs couronnements sont visibles. Aucun troisième cache ni grille parasite n'y apparaît. Pas d'omission certaine supplémentaire dans ces portions. Baies et nombre total de travées hors cadrage source restent non vérifiés.",
+          "status": "pass"
+        },
+        {
+          "category": "revue",
+          "label": "Matières",
+          "expected": "examen indépendant",
+          "actual": "Métal, peinture, rugosité, reflets des caches et nature des baies restent inconnus faute de conditions lumineuses comparables.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Orientation",
+          "expected": "examen indépendant",
+          "actual": "La paire et la grille sont verticales, la traverse horizontale. Les axes absolus des murs, baies et plafond ainsi que l'orientation du plateau restent inconnus sans caméra ou plan calibrés.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Proportions",
+          "expected": "examen indépendant",
+          "actual": "La succession des parties est lisible, mais aucune cote ni projection commune n'est établie. Distances du plateau, dimensions des baies, maille du plafond et rapports métriques des cadres/caches restent inconnus. Aucun pixel-match validé.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Silhouette",
+          "expected": "examen indépendant",
+          "actual": "La succession traverse ronde, couronnement à épaules obliques avec trait horizontal, cadre biseauté et champ rentrant se retrouve dans le détail. Paire de caches ronds et grille verticale à lèvre également présentes. Aucun contour ajouté ou omis certain dans ces portions comparables. Ce pass porte sur les traits lisibles, sans certifier le profil métrique ni les parties cachées.",
+          "status": "pass"
+        },
+        {
+          "category": "revue",
+          "label": "Textures",
+          "expected": "examen indépendant",
+          "actual": "Les détails fins d'usure, grain et densité de texture ne sont pas assez lisibles dans les références. Aucun motif de surface n'est certifié.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        },
+        {
+          "category": "revue",
+          "label": "Vues croisées",
+          "expected": "examen indépendant",
+          "actual": "Avis sur after-v5/ops-wall.jpg, SHA-256 22cae4c01f525c937c2876ea33b53204e7004eee3e31991aea3ec51b3b07f940. ops-panel-module.jpg confirme les reliefs construits ; les trois extraits sont des portions du même photogramme source. Pas de nouvelle face film ni de caméra calibrée. Baies, plafond métrique et plateau entier non validés. Aucun verdict global 1:1.",
+          "status": "unknown",
+          "action": "Obtenir une seconde lecture de cette version et traiter les réserves."
+        }
+      ],
+      "priorities": [
+        14,
+        10,
+        1,
+        15,
+        2,
+        4,
+        5,
+        6,
+        9,
+        13,
+        16,
+        12,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25
+      ],
+      "protocol": "f093ce64dedde5482898e86182a8b04f7e3ff04522b13b632ddc7441054bcd02"
+    },
+    "workspaceQualitySha256": "60d88d0e526c5fa3d68c9a44b72d2aec00df7630eaa75fbaa10c258c05a11103"
+  },
+  "limitations": [
+    "Local visible construction review only; no global 1:1 certification.",
+    "Absolute metric dimensions, calibrated camera and material response remain unknown.",
+    "Earlier numbered revision records remain unchanged."
+  ]
+}

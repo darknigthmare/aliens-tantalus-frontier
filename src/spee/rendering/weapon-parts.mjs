@@ -188,7 +188,11 @@ export function finishArm(E,g,p,parts={}){
  const role=p.feed==='tank'?'tank':p.feed==='belt'?'drum':'magazine';
  let m=g.getObjectByName(role);
  if(!m&&DETACHABLE.has(p.feed)){
-  m=feedMesh(E,p);m.position.set(0,short?-.114:0,short?-.021:.146);g.add(m);
+  m=feedMesh(E,p);m.position.set(0,short?-.114:0,short?-.021:.146);
+  if(u.shapeStatus==='APPROXIMATE_FALLBACK'&&short){
+   m.scale.set(.79,.695,.91);m.position.y=-.07;
+  }
+  g.add(m);
  }
  if(m){
   u.container=role;
@@ -212,13 +216,15 @@ export function finishArm(E,g,p,parts={}){
   u.fore=[0,y-r-.024,Math.min(z-.139,fore)];
  }
  if(p.hasLedCounter){
-  const frame=tag(group(g,.041,-.006,.125),'left-counter');
-  frame.rotation.y=Math.PI*.629;
-  add(frame,plateG(.064,.035,.018,.19),k);
-  add(frame,boxG(.058,.029,.004),d,0,0,.008);
-  add(frame,boxG(.048,.021,.002),mat('led',0x390400,{emissive:0x9a1807,glow:.6}),0,0,.01);
-  const pos=new T.Vector3(0,0,.0111).applyQuaternion(frame.quaternion).add(frame.position);
-  u.led=[...pos.toArray(),.049,.023,frame.rotation.y];
+  // Inside the carry handle gap, on the operator-facing edge of the
+  // receiver. Both digits clear the lower housing and the gloved palm.
+  const frame=tag(group(g,.021,.065,.114),'left-counter');
+  frame.rotation.y=Math.PI*.594;
+  add(frame,plateG(.046,.032,.006,.19),k);
+  add(frame,boxG(.043,.027,.0018),d,0,0,.0029);
+  add(frame,boxG(.039,.021,.001),mat('led',0x390400,{emissive:0x9a1807,glow:.6}),0,0,.004);
+  const pos=new T.Vector3(0,0,.0046).applyQuaternion(frame.quaternion).add(frame.position);
+  u.led=[...pos.toArray(),.0385,.021,frame.rotation.y];
  }else if(u.led)delete u.led;
  attachParts(E,g,p,parts,m);
  if(parts.underbarrel==='ub-m240-tape'||p.base===266){

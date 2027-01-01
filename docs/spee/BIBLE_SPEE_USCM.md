@@ -405,3 +405,7 @@ La fidélité globale 1:1 reste à établir. Sont encore à traiter : faux plafo
 ## Deux références sélectionnables pour LV-426
 
 Hadley, sa défense UA-571-C et le Derelict ont des choix **Films / RPG** dans le tableau des hommages, en français et en anglais. Les anciens identifiants restent ceux des parcours films. Hadley RPG suit le plan Free League de 5 m ; Derelict RPG associe repères filmés et extrapolation cohérente autorisée. Les sauvegardes sont séparées par mission. Voir [références, parcours et limites](SPEE_USCM_VARIANTES_FILMS_RPG.md).
+
+## Reprise visuelle des opérations et accessoires LV-426
+
+La [continuation visuelle LV-426](SPEE_USCM_V196_FIDELITE_LV426.md) suit séparément les opérations Films, le terminal monoécran UA-571-C et le pilote du Derelict, avec références, contrôles et écarts restants. Les commandes, collisions, sauvegardes et choix Films / RPG sont conservés. Les références manquantes ne deviennent pas une certification globale 1:1.

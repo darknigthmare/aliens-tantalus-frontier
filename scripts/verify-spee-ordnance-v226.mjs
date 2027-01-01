@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {writeHosts} from '../src/spee/game/field-tools.mjs';
 import {loanGun} from '../src/spee/game/firing-range.mjs';
 import {ARMORY,armProfile} from '../src/spee/core/armory.mjs';
 import {createUscmArsenalLoadout} from '../src/spee/core/arsenal-1to1.mjs';
@@ -295,8 +296,13 @@ test('V226 A freed hive host stays free and keeps their exposure timer and locat
  o.step(.04);assert.equal(o.tool.kind,'free');run(o,1.3,{fire:true});
  assert.equal(k.state,'free');assert.equal(o.civilians.length,1);
  const cp=json(o.checkpoint()),again=createFieldOperation({...opt,resume:cp});
- assert.equal(again.cocoons[0].state,'free');assert.deepEqual(again.checkpoint().hosts,cp.hosts);assert.equal(again.civilians.length,1);
- delete cp.hosts[0].civilian;assert.throws(()=>createFieldOperation({...opt,resume:cp}),/Invalid field host/);
+ assert.equal(again.cocoons[0].state,'free');assert.deepEqual(again.checkpoint().hiveLife,cp.hiveLife);assert.equal(again.civilians.length,1);
+ // The earlier V226 tool-only export remains readable and rejects an orphan, too.
+ const old={...cp,hosts:writeHosts(o.cocoons,o.civilians)};delete old.hiveLife;
+ const legacy=createFieldOperation({...opt,resume:old});
+ assert.deepEqual(writeHosts(legacy.cocoons,legacy.civilians),old.hosts);
+ delete old.hosts[0].civilian;assert.throws(()=>createFieldOperation({...opt,resume:old}),/Invalid field host/);
+ cp.hiveLife.rescued.length=0;assert.throws(()=>createFieldOperation({...opt,resume:cp}),/Invalid hive life checkpoint/);
  for(const n of [39,40]){
   const o=lane(n),egg={id:'g0',state:'closed',x:0,y:0,z:1.55,hp:20};o.eggs.push(egg);o.player.pitch=-.66;
   const stock=o.arsenal.rounds();run(o,1.55,{fire:true});

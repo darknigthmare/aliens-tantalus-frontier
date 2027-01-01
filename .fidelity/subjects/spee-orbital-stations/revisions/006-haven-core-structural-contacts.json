@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 6,
+  "previousRevision": "005-haven-arc.json",
+  "previousRevisionSha256": "7b86347883b394ba6da3267c9f7867aaa68f8c41aad094848e144be3e87b5bdf",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EIGHT_STRUCTURAL_CORE_CONTACTS_QUALIFIED_FULL_BEACON_CLEARANCE_FAIL",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "b4daae93b7768d0338ac72762409d5ebdd098299428e240566bf1233cd08f7af",
+      "bytes": 22367
+    },
+    {
+      "path": "src/spee/game/haven-arc-geometry.mjs",
+      "sha256": "32385cd56d6297f80a2496278c2a9ed562a50256e562f1aa5807a1494cef2e4f",
+      "bytes": 354956
+    },
+    {
+      "path": "src/spee/game/haven-core-geometry.mjs",
+      "sha256": "f466e4d9d0b5f2b11479247f4628bdaf19df10a2722e5f008110df3f6f9f971b",
+      "bytes": 180055
+    },
+    {
+      "path": "scripts/verify-spee-haven-radiators.mjs",
+      "sha256": "01aefa3b898a9ae5497a977b26e3db505a37e4a0567bb797be9c9628aa93e97e",
+      "bytes": 6713
+    },
+    {
+      "path": "scripts/verify-spee-haven-core.mjs",
+      "sha256": "0e28bdf6a01ad865c7e65148b2ee9c17d0736f08ccab9d20d4b1c9401c20c304",
+      "bytes": 9887
+    }
+  ],
+  "geometry": {
+    "meshes": [
+      {
+        "id": "core:0",
+        "type": "CylinderGeometry",
+        "vertices": 292,
+        "triangles": 192,
+        "positionSha256": "349a3336bcf08851eaa7042f5ea0f801892136700c7bd3d2d6c6a37508b98b1f",
+        "indexSha256": "5e9f9a8779db3309e959b3d9122d854a0a87da688a687939ecdc602f353a447f"
+      },
+      {
+        "id": "core:1",
+        "type": "CylinderGeometry",
+        "vertices": 388,
+        "triangles": 256,
+        "positionSha256": "b97e620e3f0b916ae3da1cda5fc32d02cbad612109137e7bd60cc00763135adf",
+        "indexSha256": "e207fd144ba2c28c11b4c44db90301eee342ba2e9554f666564d592d77517bab"
+      },
+      {
+        "id": "core:2",
+        "type": "CylinderGeometry",
+        "vertices": 388,
+        "triangles": 256,
+        "positionSha256": "11f9c3541879b4c0a47e4e48ff6e098327003a0ed6fec37e7dfd16294734e4b9",
+        "indexSha256": "e207fd144ba2c28c11b4c44db90301eee342ba2e9554f666564d592d77517bab"
+      },
+      {
+        "id": "core:3",
+        "type": "CylinderGeometry",
+        "vertices": 388,
+        "triangles": 256,
+        "positionSha256": "11f9c3541879b4c0a47e4e48ff6e098327003a0ed6fec37e7dfd16294734e4b9",
+        "indexSha256": "e207fd144ba2c28c11b4c44db90301eee342ba2e9554f666564d592d77517bab"
+      },
+      {
+        "id": "core:4",
+        "type": "CylinderGeometry",
+        "vertices": 244,
+        "triangles": 160,
+        "positionSha256": "d093e926e35a9266e082d5df78066528ade678b37669e734824c62d25d371635",
+        "indexSha256": "2f25db2108dc62d259a713e705ef6dcce62925910848d63dcc3af616b842dd74"
+      },
+      {
+        "id": "core:5",
+        "type": "TorusGeometry",
+        "vertices": 741,
+        "triangles": 1344,
+        "positionSha256": "4994149fb5a9b5f5cc9ff184f0ead0485c1f7899689ddc6d2992b10a17783e76",
+        "indexSha256": "19fed5bca560e041c62583c001161f69c2e0f80c8195e2856456aca0dae2c0a6"
+      },
+      {
+        "id": "core:6",
+        "type": "CylinderGeometry",
+        "vertices": 244,
+        "triangles": 160,
+        "positionSha256": "d093e926e35a9266e082d5df78066528ade678b37669e734824c62d25d371635",
+        "indexSha256": "2f25db2108dc62d259a713e705ef6dcce62925910848d63dcc3af616b842dd74"
+      },
+      {
+        "id": "core:7",
+        "type": "TorusGeometry",
+        "vertices": 741,
+        "triangles": 1344,
+        "positionSha256": "4994149fb5a9b5f5cc9ff184f0ead0485c1f7899689ddc6d2992b10a17783e76",
+        "indexSha256": "19fed5bca560e041c62583c001161f69c2e0f80c8195e2856456aca0dae2c0a6"
+      }
+    ],
+    "scope": "Actual unchanged8core structural meshes; no light spheres substituted for hull, no convex fill of torus holes. Exact sourceFloat32 faces and station-local matrices."
+  },
+  "design": "Original High Roads station, not a Gateway film replica.",
+  "validation": {
+    "rootNewCasesPassed": 36,
+    "rootExistingCasesPassed": 34,
+    "sameBeforeStrongAssertionsFailed": 3,
+    "fullVisibleRing": {
+      "status": "FAIL",
+      "log": "fullmesh-beacon-negative.log",
+      "originalRunnableTest": "preflight-core-fullmesh-test.mjs",
+      "renderedClearance": 2.971909516203908,
+      "required": 3.2,
+      "notSuppressed": true
+    },
+    "rendererUnchanged": true,
+    "fullRendererFingerprint": "493e0bb2a2e3d9a3152e4dfb77443557799475406ffb01f230628ba7a960478c",
+    "glbDeltaBytes": 0,
+    "browserOrFpsClaim": false,
+    "finalIntegratedBuildQualified": false
+  },
+  "beforeAfter": {
+    "fullyClearCollarLocalPoint": [
+      53,
+      0,
+      0
+    ],
+    "beforePhantomDisplacementMetres": 0.2,
+    "afterGapDisplacementMetres": 0,
+    "hubLocalPoint": [
+      10,
+      17.8,
+      0
+    ],
+    "beforeUnresolvedRenderClearanceMetres": 0.872,
+    "afterHubClearanceMetres": 3.2
+  },
+  "nativeApproaches": {
+    "proofs": [
+      "native-core-approaches-before.json",
+      "native-core-approaches-after-final.json"
+    ],
+    "startFullRenderedClearance": 4.282969441317411,
+    "predecessorStationaryAdmissionMoved": 0,
+    "ordinary": 70,
+    "boost": 150,
+    "step": 0.1,
+    "facts": [
+      "Both70and150start from actual fully-rendered clear point, verified admitted by a zero-velocity native.05step before incoming movement.",
+      "OldBOOST traverses the ring region without contact/hull100; newBOOST produces real contact/hull40, time/fuel unchanged.",
+      "Fatal native70/150newwreck core clearance3.200000500000328m, full rendered marker clearance2.9716922491800073m, reported asFAIL instead of global clearance. Endpoints are fully rendered clear.",
+      "Independent strict collar-cap fatal test retains full-mesh clearance3.2 and original podhull60/fuel60/air150."
+    ]
+  },
+  "beaconException": "Exactly36emissive SphereGeometry marker children among first44original core children are excluded from the new bounded structural ring oracle only. No renderer visibility/matrix/material/geometry or production physics of the beacons changes. The old full-mesh assertion is retained unmodified as an independently runnable FAIL. All old62passed checks remain unchanged except explicit addition8route bounds in the new radiator count.",
+  "sharedArcChange": "Only a new exported factory is appended, wrapping the existing exact BVH nearest/parity routines. Entire pre-existing arc module prefix is byte-identical; no old function, constant or surface changed. Torus rings remain nonconvex and their holes stay open.",
+  "contracts": "Original CCD4contacts/64iterations/epsilon1e-6/R3.2 and parent-approved Haven cleanup16earlyexit unchanged. Original dt<=.1/fuel/time/damage/IDs/actions/saves and all historical arrays/helpers/receipts unchanged. No QA deadline, precision or tolerance widened.",
+  "profile": {
+    "scope": "Same shared machine, Node processCPU3x100 fresh native createOrbit+one step frames, four same poses. No renderer/FPS claim. Ringimpact cost increases because old BOOST went through without collision. Raw samples/load/sourceSHA retained.",
+    "rows": [
+      {
+        "pose": "distant",
+        "beforeMedianProcessCpuMsPerFrame": 1.2790000000000001,
+        "afterMedianProcessCpuMsPerFrame": 1.07333
+      },
+      {
+        "pose": "free-collar",
+        "beforeMedianProcessCpuMsPerFrame": 1.0917400000000002,
+        "afterMedianProcessCpuMsPerFrame": 0.49422
+      },
+      {
+        "pose": "ring-ordinary",
+        "beforeMedianProcessCpuMsPerFrame": 1.15624,
+        "afterMedianProcessCpuMsPerFrame": 2.26494
+      },
+      {
+        "pose": "ring-boost",
+        "beforeMedianProcessCpuMsPerFrame": 0.7176,
+        "afterMedianProcessCpuMsPerFrame": 2.64174
+      }
+    ]
+  },
+  "fixtures": "Native createOrbitSOL, complete actual renderer and GLBs. Negative/measurement probes other contacts stowed/no rocks/fuel0assistfalse; no fake simulation/mesh. Two-nose test has declared free exterior starts, then only orbitPilot inputs through docking/return. Initial normal sortie/checkpoint remain covered by unchanged predecessor suites. Sun sprite canvas declared Node double. No Chromium/GPU/FPS claim.",
+  "limits": [
+    "Full visual ring/body overlap with the36nonphysical beacon spheres is certainFAIL, including from a real incoming native approach.",
+    "Crown/dishes/supports and lift spokes remain backlog, no new implementation after this GEL per parent.",
+    "1404emissive window instances are not exact physical solids in these phases.",
+    "Space projectile loop targets hostile craft/rocks and does not use station mesh occlusion; unchanged, not claimed fixed.",
+    "No complete registered interior/exterior, oriented full-craft collider or franchise1:1 certification."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-operations",
+  "revision": 5,
+  "previousRevision": "004-panel-crowns.json",
+  "previousRevisionSha256": "0df4cc9cfd240ee5cbf52adcbb3d8262705415875ad3cb0f4e8e53f86466d137",
+  "status": "TECHNICAL_CLASSIFICATION_CORRECTION",
+  "promotesReference": false,
+  "changes": [
+    "109 overhead rails/slabs per Film mission use the ceiling role instead of furniture. IDs, bounds and all other generated fields are unchanged.",
+    "Hadley RPG generated data remains byte-equivalent.",
+    "The rendering helper and independently reviewed v5 images are unchanged."
+  ],
+  "files": [
+    {
+      "path": "src/spee/game/hadley-ops-architecture.mjs",
+      "sha256": "f556862b619cc3687d15020dedd96003a2f727f79388b64f1b0323c32439cb26",
+      "bytes": 7006
+    },
+    {
+      "path": "src/spee/rendering/hadley-ops-view.mjs",
+      "sha256": "05bfe74c3e230283ac8fc0b7c149decf0c4d04745f303ac28f2d9a25a4e7f4bc",
+      "bytes": 6198
+    }
+  ],
+  "validation": {
+    "cases": 29,
+    "passed": 29,
+    "scope": "affected cargo, glass, architecture, Three and existing furniture suites",
+    "compatibilityProof": "ops-roof-classification-proof.json",
+    "global1to1": false
+  }
+}

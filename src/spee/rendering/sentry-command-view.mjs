@@ -1,35 +1,37 @@
-// A physical SPEE operations console, with counters read from the accepted command context.
-// Enclosure dimensions and placement are project adaptations, not measurements of the film prop.
+// Single hinged film terminal. Its support and metre dimensions remain SPEE
+// adaptations; all four live counters stay in the native command panel.
 import {machineReady,buildMany} from './machine-models.mjs';
+import {drawSentryConfiguration} from './sentry-terminal-screen.mjs';
 
 export function createSentryCommandView(T,console,own){
- const canvas=document.createElement('canvas');canvas.width=512;canvas.height=320;
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512;
  const ctx=canvas.getContext('2d'),texture=new T.CanvasTexture(canvas);
- texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.RepeatWrapping;
- const screen=new T.MeshBasicMaterial({map:texture,toneMapped:false});
- own.push(texture,screen);
+ texture.colorSpace=T.SRGBColorSpace;
+ // The existing loader gives its screen surfaces a double-width CRT UV.
+ texture.repeat.x=.5;
+ const screen=new T.MeshBasicMaterial({map:texture,toneMapped:false});screen.name='sentry-film-configuration';
+ const casing=new T.MeshStandardMaterial({vertexColors:true,color:0x252a2c,roughness:.72,metalness:.26}),rubber=new T.MeshStandardMaterial({vertexColors:true,color:0x0b0e0e,roughness:.9}),keys=new T.MeshStandardMaterial({vertexColors:true,color:0x171b1c,roughness:.7}),adapter=new T.MeshStandardMaterial({vertexColors:true,color:0x474d4d,roughness:.7,metalness:.2});
+ own.push(texture,screen,casing,rubber,keys,adapter);
  const p=console.prop,root=new T.Group();root.name=console.id;
- if(machineReady('ops_console'))root.add(buildMany('ops_console',[p],{slots:{screen}}));
+ if(machineReady('hh_sentry_terminal'))root.add(buildMany('hh_sentry_terminal',[p],{slots:{screen,casing,rubber,keycap:keys,adapter}}));
  else{
-  const body=new T.MeshStandardMaterial({color:0x474d4d,roughness:.7,metalness:.2});own.push(body);
   const g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;root.add(g);
-  const box=new T.Mesh(new T.BoxGeometry(1,1.5,.8),body);box.position.y=.75;g.add(box);
-  const face=new T.Mesh(new T.PlaneGeometry(.84,.46),screen);face.position.set(0,1.2,.405);g.add(face);
+  const box=(w,h,d,x,y,z,material)=>{const geo=new T.BoxGeometry(w,h,d);own.push(geo);const m=new T.Mesh(geo,material);m.position.set(x,y,z);g.add(m);return m;};
+  box(.94,.88,.64,0,.44,0,adapter);box(.78,.08,.52,0,.96,.065,casing);
+  const lid=box(.84,.645,.132,0,1.312,-.266,casing);lid.rotation.x=-Math.atan(.28);
+  box(.84,.10,.18,0,1.055,-.125,casing);
+  const geo=new T.PlaneGeometry(.60,.30);own.push(geo);const face=new T.Mesh(geo,screen);face.position.set(0,1.386,-.190);face.rotation.x=-Math.atan(.28);g.add(face);
+  // The fallback quad has ordinary UVs rather than the loader's double CRT UV.
+  const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*2);
  }
+ root.userData.model=machineReady('hh_sentry_terminal')?'hh_sentry_terminal':'fallback';
  let last='';
  function update(context){
   const readable=Boolean(context?.readable??context?.available),units=readable?context.units:[],key=JSON.stringify(units.map(q=>[q.id,q.rounds,q.enabled,q.state]));
   const signature=String(readable)+key;if(signature===last)return;last=signature;
-  ctx.fillStyle='#04110c';ctx.fillRect(0,0,512,320);ctx.fillStyle='#9bfac0';ctx.font='bold 30px monospace';ctx.fillText('UA 571-C',28,42);
-  ctx.font='23px monospace';
-  if(!readable)ctx.fillText('LOCAL CONTROL',28,112);
-  else if(!units.length)ctx.fillText('NO UNITS',28,112);
-  else for(const [i,q] of units.slice(0,4).entries()){
-   const y=88+i*53;ctx.fillStyle=q.enabled?'#9bfac0':'#d7ba68';ctx.fillText(`${q.id} ${String(q.rounds).padStart(3,'0')} / ${q.capacity}`,28,y);
-   ctx.font='18px monospace';ctx.fillText(q.enabled?(q.rounds?'ARMED':'EMPTY'):'STANDBY',28,y+23);ctx.font='23px monospace';
-  }
-  ctx.fillStyle='rgba(0,0,0,.2)';for(let y=0;y<320;y+=4)ctx.fillRect(0,y,512,1);
-  texture.needsUpdate=true;root.userData.units=units.map(q=>({id:q.id,rounds:q.rounds,enabled:q.enabled}));
+  drawSentryConfiguration(ctx,units[0]??null);
+  texture.needsUpdate=true;root.userData.units=units.map(q=>({id:q.id,rounds:q.rounds,enabled:q.enabled,state:q.state}));
+  root.userData.readable=readable;root.userData.displayedUnitId=units[0]?.id??null;
  }
  update(null);return {root,update};
 }

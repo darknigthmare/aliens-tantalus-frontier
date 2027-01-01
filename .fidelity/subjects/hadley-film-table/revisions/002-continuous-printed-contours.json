@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-table",
+  "revision": 2,
+  "previousRevision": "001-visible-architectural-linework.json",
+  "previousRevisionSha256": "8631840e6957d69e851a677c66225d358547993bab5287a7fbce0be4315de25d",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "PARTIAL_REVISION_WITH_OPEN_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "src/spee/rendering/hadley-table-screen.mjs",
+      "sha256": "bc686ce4e47177d03d290a40b48f4197513945d99d730cb11f9221a8a6b5893f",
+      "bytes": 2129
+    },
+    {
+      "path": "src/spee/rendering/hadley-table-plan-data.mjs",
+      "sha256": "229bea29624df46cceb0874129d2313883c045a4985f031d9e19565676128671",
+      "bytes": 359482
+    },
+    {
+      "path": "tools/spee-assets/models/ops_table.glb",
+      "sha256": "ae1e00cebc1b5bf7660c0fee59550c20c7c2914d9eba6b186a533cc589c68dcf",
+      "bytes": 90560
+    }
+  ],
+  "changes": [
+    "Continuous source-guided exposed contours replace disconnected line fragments.",
+    "The fill-only renderer retains inner gaps without an additional 1px contour expansion.",
+    "The four estimated source corners, actual occultations and Films-only material scope remain unchanged."
+  ],
+  "review": {
+    "binding": "8d3542df76244fa0f9b152e0c051b2064435dd064faba676d33a230880d3fd7a",
+    "scope": "Graphisme de TOUTE la table dégagée dans la photographie Films, centre et bord avant compris. Toute omission visible est un écart. Seules les vraies occultations cup/main/bras ne sont pas complétées. Registration projective estimée non calibrée ; caméra, cotes, couleurs et matières restent inconnues.",
+    "artifact": "after/table-close.jpg",
+    "references": [
+      "references/reference-a.webp"
+    ],
+    "reviewer": "independent-pilot_final_geometry-table-v6",
+    "checks": {
+      "couleurs": {
+        "status": "unknown",
+        "note": "La photographie et les vues du jeu n’ont pas de calibration colorimétrique ni d’exposition commune. La dominante lumineuse est visible ; sa conformité exacte n’est pas établie."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Le cadre lumineux, le plateau et les familles de lignes architecturales sont présents sur toute la surface produite. Les compartiments de droite, bandes centrales et détails du bord avant sont reconnaissables ; aucune absence globale du graphe n’est retenue."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Les matériaux et leur réponse optique ne peuvent pas être comparés sous une lumière commune. La photographie et ces poses ne déterminent ni rugosité ni réflexion fidèle."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Les caméras et la registration projective sont estimées. L’orientation absolue du plan et les prolongements sous les occultations ne sont pas établis."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Les cotes absolues et la caméra film restent inconnues. L’évaluation métrique n’est pas possible ; cela ne retire pas les écarts visibles de tracé, d’angles et de petits vides."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Dans le résultat V6, des jonctions du centre/droite et les retours du bord avant restent épaissis : des doubles contours se rapprochent en blocs et certains petits vides se pincent. Les grandes bandes sont identifiables, mais leurs limites et angles dégagés restent moins distincts que dans la photographie. Les plages correspondant aux bras et à la tasse ne sont pas pénalisées comme omissions."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Le canvas V6 garde des bords crénelés, des amas clairs irréguliers et des fragments mouchetés autour des lignes, notamment au centre/droite et près du bord avant. Plusieurs angles et liaisons prennent un aspect arrondi ou aggloméré au lieu de contours fins séparés. Le rendu proche conserve cet empâtement. Cet écart est observé sur V6, sans reconduire automatiquement le verdict de V5."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Le canvas complet et les deux poses après montrent tout le résultat produit. Les images avant sont les sorties V5 gelées, recopiées, pas de nouvelles captures ni une preuve indépendante. Ce dossier permet la comparaison visuelle déclarée ; il ne valide ni caméra film, ni mission, ni performance."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "8d3542df76244fa0f9b152e0c051b2064435dd064faba676d33a230880d3fd7a"
+  },
+  "intermediateV5Review": {
+    "binding": "09d16d4d1e07875fb17f8f433674bc17758a4d5454dbc9f74dc96997abdddc87",
+    "status": "fail",
+    "note": "Kept separately; no automatic transfer of its verdict to V6."
+  },
+  "validation": {
+    "candidateUVTestsPassed": 4,
+    "integratedTableTestsPassed": 3,
+    "browserErrors": 0,
+    "pairedPoses": 2,
+    "beforeImages": "Copied byte-exact from sealed V5 after; not recaptured."
+  },
+  "openVisibleDifferences": [
+    "Some joins remain thick or aggregated; small holes and double contours are pinched.",
+    "Jagged and speckled boundaries remain, especially centre-right and foreground."
+  ],
+  "unknown": [
+    "exact projective registration",
+    "film dimensions/camera/materials",
+    "lines physically hidden by people and cup"
+  ]
+}

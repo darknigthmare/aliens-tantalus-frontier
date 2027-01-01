@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "subject": "derelict-arch",
+  "revision": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "RENDER_MESH_RAY_COLLISION_WITH_CONSERVATIVE_BODY_PROXIES",
+  "variants": [
+    "homage-derelict",
+    "homage-derelict-rpg"
+  ],
+  "sourceModel": {
+    "path": "tools/spee-assets/models/derelict_arch.glb",
+    "sha256": "f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1",
+    "unchanged": true
+  },
+  "files": [
+    {
+      "path": "src/spee/game/site.mjs",
+      "sha256": "ef9d017c8f958f3fe06d3649989e191ecf97db099de684a8b05f9bdf1cac3a7c",
+      "bytes": 53111
+    },
+    {
+      "path": "src/spee/game/derelict-arch-solids.mjs",
+      "sha256": "c156c98458e8e8a599c20d1273718d3faa6851ecbefc4a9892dbefc05a2aca6f",
+      "bytes": 3772
+    },
+    {
+      "path": "src/spee/game/derelict-arch-collision-data.mjs",
+      "sha256": "afb39354647bb642f7513409f196bf9e0a498ed2049d03ab85d19dbbfd943428",
+      "bytes": 209255
+    },
+    {
+      "path": "tools/spee-assets/build_derelict_arch_collision.mjs",
+      "sha256": "857cb03ce1c528508b47c6e8f2c208947a9ffd029825e9b26d8adedcb576fe0b",
+      "bytes": 3986
+    },
+    {
+      "path": "scripts/verify-spee-derelict-arch-solids.mjs",
+      "sha256": "0b30395c4f0ac68fbe420c2ada9d3b91c0448497afaa8fe26b0f7ca155f765f6",
+      "bytes": 9375
+    }
+  ],
+  "geometry": {
+    "triangles": 3148,
+    "bvhNodes": 1023,
+    "proxies": 44,
+    "bounds": [
+      -3.71978759765625,
+      0.13203617930412292,
+      -0.8900001049041748,
+      3.71978759765625,
+      5.27000093460083,
+      0.8900008797645569
+    ],
+    "sourceSha256": "f2c8201468a8d547de650d64b20df38cf0503fae69339101270e22f8db82f9e1"
+  },
+  "rayPolicy": "Exact decoded mesh triangles in shared BVH; world Y scale and three instance offsets retained.",
+  "bodyPolicy": "Conservative 0.25 m horizontal-band AABBs; body-only proxies do not replace exact shooting/vision queries.",
+  "beforeAfter": {
+    "standingRayMetres": {
+      "before": 4.8,
+      "visibleMesh": 3.2654404722900523,
+      "after": 3.2654404752445596
+    },
+    "lineThroughJamb": {
+      "before": true,
+      "after": false
+    },
+    "fourMetreBodySweep": {
+      "beforeLocalX": 4,
+      "afterLocalX": 2.80387
+    }
+  },
+  "validation": {
+    "newTestsPassed": 10,
+    "realBeforeAssertionsFailed": 6,
+    "existingAutopilotCasesPassed": 2,
+    "autopilotRuns": 1,
+    "independentRayComparisons": 540,
+    "rayToleranceMetres": 0.0001,
+    "conservativeStandingContactMetres": 0.0518,
+    "independentReview": {
+      "actionableFindings": 0,
+      "targetsFreeAndReachable": 44,
+      "seeds": [
+        7,
+        2179
+      ],
+      "includesAllWellFeet": true,
+      "trianglesByteExact": 3148,
+      "bvhNodes": 1023,
+      "generationReproducible": true
+    }
+  },
+  "navigation": {
+    "filmStepMetres": 1,
+    "rpgStepBeforeMetres": 1,
+    "rpgStepAfterMetres": 0.25,
+    "reason": "The previous raster misses a physically open lateral zigzag around the unchanged arch.",
+    "rpgCells": 294336,
+    "distanceFieldBytes": 1177344,
+    "maximum24FieldBytes": 28256256,
+    "localSingleFieldMs": 13.610630999999984,
+    "timingScope": "Local Node observation; no hardware FPS or CI/browser performance claim."
+  },
+  "unknown": [
+    "absolute film-set scale",
+    "continuous exact body/triangle contact",
+    "surfaces outside the supplied model"
+  ]
+}
