@@ -219,8 +219,8 @@ export const SHARED_SKILLS_FILES_20261130 = Object.freeze([
   },
   {
     "path": ".gitmodules",
-    "bytes": 1065,
-    "gitBlobSha": "c5940aa8e8ea51f5f9257e8b2a52d991fe632ebe"
+    "bytes": 1204,
+    "gitBlobSha": "06789f1c79c44e4a008957bf0703a41019477bc2"
   },
   {
     "path": ".external-sources/README.md",
@@ -646,6 +646,16 @@ export const SHARED_SKILLS_FILES_20261130 = Object.freeze([
     "path": ".claude/skills/video2dsprite/SKILL.md",
     "bytes": 1938,
     "gitBlobSha": "387b6f2c8ee6aedb8025bc76b663ffda2f565467"
+  },
+  {
+    "path": ".agents/skills/img2threejs/SKILL.md",
+    "bytes": 1577,
+    "gitBlobSha": "9fecdd415b39f79ef3efba4a393578506e46a5e8"
+  },
+  {
+    "path": ".claude/skills/img2threejs/SKILL.md",
+    "bytes": 1577,
+    "gitBlobSha": "9fecdd415b39f79ef3efba4a393578506e46a5e8"
   }
 ].map(row => Object.freeze(row)));
 export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
@@ -676,6 +686,10 @@ export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
   {
     "path": ".ai-tools/agent-sprite-forge/upstream",
     "commit": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8"
+  },
+  {
+    "path": ".ai-tools/img2threejs/upstream",
+    "commit": "16a211aee2b0466888be6700e42deb4794ce770b"
   }
 ].map(row => Object.freeze(row)));
 const modulePath='scripts/public-shared-skills-admission-20261130.mjs';
@@ -687,7 +701,7 @@ for(const path of [...files.keys(),...gitlinks]){
   for(let i=1;i<segments.length;i++) directories.add(segments.slice(0,i).join('/'));
 }
 const ownedRoots=[...new Set([...files.keys()].filter(path=>/^\.(agents|claude)\/skills\//.test(path)).map(path=>path.slice(0,path.lastIndexOf('/')))),
-  '.ai-tools/agent-sprite-forge','.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];
+  '.ai-tools/agent-sprite-forge','.ai-tools/img2threejs','.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];
 export function sharedSkillsPathAdmission20261130(path,{directory=false,built=false}={}){
   if(typeof path!=='string'||!path||path.startsWith('/')||path.includes('\\')||path.includes('\0')||path.split('/').some(part=>!part||part==='.'||part==='..'))return false;
   if(path===modulePath||files.has(path))return !built&&!directory;
@@ -715,7 +729,7 @@ export async function verifySharedSkills20261130(root,{built=false}={}){
   for(const path of directories){
     // Gitlink directories need not exist in checkouts with submodules disabled.
     const info=await stat(path);
-    if(!info&&path==='.ai-tools/upstream')continue;
+    if(!info&&(path==='.ai-tools/upstream'||path==='.ai-tools/img2threejs'))continue;
     assert.ok(info?.isDirectory()&&!info.isSymbolicLink(),'Invalid shared skill parent: '+path);
   }
   for(const path of files.keys()){
