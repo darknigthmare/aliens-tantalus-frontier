@@ -317,3 +317,25 @@ test('V226 leaving an active mission preserves plate wear, and detached checkpoi
  const second=createFieldOperation(b.fieldOptions());hit(second,2);
  b.abandon(second.checkpoint());assert.equal(b.state.armor,second.player.armor);
 });
+
+test('V226 the environmental insert shares one slot, checks face clearance and enters the mission checkpoint',()=>{
+ const c=graduate({seed:2103}),base=c.armor.load.weightKg;
+ for(const [id,d] of Object.entries({filter:.32,thermal:.51,shield:.46,shutters:.21})){
+  assert.ok(c.wearPart('environment',id).ok);
+  const a=reload(c).armor;
+  near(a.load.weightKg,base+d);
+  assert.equal(a.parts.environment,id);
+  const fitted=a.gear.filter(q=>q.slot==='environment');
+  assert.equal(fitted.length,1);assert.match(fitted[0].fr,/−/);assert.match(fitted[0].en,/−/);
+ }
+ assert.ok(c.wearPart('eyes','irsight').ok);
+ assert.equal(c.armor.parts.environment,undefined);
+ assert.equal(c.wearPart('environment','shutters').reason,'clash');
+ assert.ok(c.wearPart('environment','filter').ok);
+ assert.ok(c.accept('E01').ok);
+ const op=createFieldOperation(c.fieldOptions()),saved=op.checkpoint();
+ assert.equal(saved.equipment.parts.environment,'filter');
+ assert.equal(createFieldOperation({...c.fieldOptions(),resume:saved}).protection.parts.environment,'filter');
+ c.recordCheckpoint(saved);
+ assert.equal(c.wearPart('environment','shield').reason,'deployed');
+});

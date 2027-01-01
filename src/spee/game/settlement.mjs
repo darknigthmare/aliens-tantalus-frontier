@@ -2,6 +2,7 @@
 // Pure rules over one record, `city.yard`. The table aboard and the ground read the same one.
 import {produce,createEconomy} from '../core/economy.mjs';
 import {getStructureProfile,GRID_UNIT_M as U} from '../core/citybuilder-catalog.mjs';
+import {FACILITIES} from './facility-catalog.mjs';
 import {rng} from './site.mjs';
 const f=Object.freeze;
 export const LINES=f({power:'energy',water:'water',air:'oxygen'}),STOCK=f(['ore','metal','panel','food']);
@@ -37,7 +38,8 @@ const whole=(v,d)=>Number.isSafeInteger(v)&&v>=0?v:d,INT=/^-?\d+:-?\d+$/;
 export function readYard(s){
  const y=s&&typeof s==='object'?s:{},rooms=[],seen=new Set();for(const q of Array.isArray(y.rooms)?y.rooms:[])if(ROOMS[q?.k]&&Number.isSafeInteger(q.x)&&Number.isSafeInteger(q.z)&&!seen.has(cellKey(q.x,q.z))){seen.add(cellKey(q.x,q.z));rooms.push({x:q.x,z:q.z,k:q.k});}
  const first={ore:10,metal:12,panel:16,food:10},strings=l=>Array.isArray(l)?[...new Set(l.filter(v=>typeof v==='string'))]:[];
- return {version:1,stock:Object.fromEntries(STOCK.map(k=>[k,whole(y.stock?.[k],first[k])])),rooms,graded:strings(y.graded).filter(k=>INT.test(k)),shut:strings(y.shut),off:strings(y.off),
+ const shifts=Object.fromEntries(Object.entries(y.shifts??{}).filter(([k,id])=>/^s\d+$/.test(k)&&typeof id==='string'&&Object.hasOwn(FACILITIES,id)));
+ return {version:1,shifts,stock:Object.fromEntries(STOCK.map(k=>[k,whole(y.stock?.[k],first[k])])),rooms,graded:strings(y.graded).filter(k=>INT.test(k)),shut:strings(y.shut),off:strings(y.off),
   faults:Object.fromEntries(Object.entries(y.faults??{}).filter(([,v])=>Number.isFinite(v))),tended:Object.fromEntries(Object.entries(y.tended??{}).filter(([k,v])=>INT.test(k)&&Number.isFinite(v))),
   helpers:(Array.isArray(y.helpers)?y.helpers:[]).filter(h=>HELPERS[h?.kind]&&typeof h.id==='string').map(h=>({id:h.id,kind:h.kind,wear:Math.max(0,Math.min(100,Number(h.wear)||0))})),terra:Math.max(0,Math.min(TERRA_MAX,Number(y.terra)||0)),serial:whole(y.serial,0)};
 }
@@ -57,7 +59,7 @@ export function cutOff(structures,yard){
  const lines=linesOf(structures),out=new Map();
  for(const [kind,flow] of Object.entries(LINES)){const mine=lines.filter(l=>l.kind===kind);if(!mine.length)continue;const up=new Map(),root=k=>{while(up.get(k)!==k)k=up.get(k);return k;},v=id=>getStructureProfile(structures.find(b=>b.instanceId===id).profileId).flows[flow];
   for(const l of mine)for(const k of [l.a,l.b])if(!up.has(k))up.set(k,k);for(const l of mine)if(!yard.shut.includes(l.id)&&yard.faults[l.id]===undefined)up.set(root(l.a),root(l.b));
-  const fed=new Set([...up.keys()].filter(k=>v(k)>0&&!yard.off.includes(k)).map(root));for(const k of up.keys())if(v(k)<0&&!fed.has(root(k)))out.set(k,kind);}
+  const fed=new Set([...up.keys()].filter(k=>v(k)>0&&!yard.off.includes(k)&&structures.find(b=>b.instanceId===k)?.enabled!==false).map(root));for(const k of up.keys())if(v(k)<0&&!fed.has(root(k)))out.set(k,kind);}
  return out;
 }
 const SIDES=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -114,10 +116,14 @@ export function createSettlement(host){
    const fit=h=>h.wear<100,work=h=>{h.wear=Math.min(100,h.wear+WEAR_DAY);};
    for(const h of y.helpers.filter(h=>h.kind==='synth'&&fit(h))){const id=Object.keys(v.progress).find(k=>(pallets(k)?.left??0)+(pallets(k)?.loose??0)>0);if(id){if(!pallets(id).loose)api.drop(id);api.bolt(id);work(h);}else if(y.stock.metal>=2){form++;work(h);}}
    run(y,PRESS,form,space);if(v.food>v.settlers)fill(y,'food',Math.floor((v.food-v.settlers)/4),space);
+   y.shifts={};
    const known=new Set(v.yard.lines.map(l=>l.id));for(const k of Object.keys(y.faults))if(!known.has(k))delete y.faults[k];y.shut=y.shut.filter(k=>known.has(k));y.off=y.off.filter(k=>v.progress[k]!==undefined);
    for(const h of y.helpers.filter(h=>h.kind==='drone'&&fit(h))){const k=Object.keys(y.faults).sort((a,b)=>y.faults[a]-y.faults[b]).find(k=>d-y.faults[k]>=1);if(k){delete y.faults[k];y.shut=y.shut.filter(q=>q!==k);work(h);}}
    for(const k of Object.keys(y.faults))if(d-y.faults[k]>=CREW_REPAIR_DAYS){delete y.faults[k];y.shut=y.shut.filter(q=>q!==k);}
-   const lines=v.yard.lines.filter(l=>y.faults[l.id]===undefined);if(lines.length>2&&Object.keys(y.faults).length<2&&r()<Math.min(.16,.04+lines.length*.003)){const l=lines[Math.floor(r()*lines.length)];y.faults[l.id]=d;host.note(...({power:['Ligne électrique rompue à Solstice','Power line down on Solstice'],water:['Fuite d\'eau à Solstice','Water leak on Solstice'],air:['Fuite d\'air à Solstice','Air leak on Solstice']}[l.kind]));}
+   // Extra telemetry and heat tracing prevent some new faults on this shift.
+   // Keep the untreated settlement's seed and failure curve intact.
+   const extra=v.yard.services,prevention=Math.min(.5,(extra?.network??0)*.025+(extra?.thermal??0)*.015);
+   const lines=v.yard.lines.filter(l=>y.faults[l.id]===undefined);if(lines.length>2&&Object.keys(y.faults).length<2&&r()<Math.min(.16,.04+lines.length*.003)*(1-prevention)){const l=lines[Math.floor(r()*lines.length)];y.faults[l.id]=d;host.note(...({power:['Ligne électrique rompue à Solstice','Power line down on Solstice'],water:['Fuite d\'eau à Solstice','Water leak on Solstice'],air:['Fuite d\'air à Solstice','Air leak on Solstice']}[l.kind]));}
    const green=up.reduce((a,b)=>a+(b.profileId==='CB-SUP-06'?.15:getStructureProfile(b.profileId).category==='agriculture'?.02:0),0);y.terra=Math.min(TERRA_MAX,Math.round((y.terra+green)*100)/100);
   }
  };

@@ -19,7 +19,7 @@ export function createGroundArmView(T,{actor,op,finishFor,wear}){
   data.weapon=serial;data.serial=q.id;data.rounds=gun.rounds(serial);data.finish=record.finish;
   data.magazine=gun.feeds.inspect(serial)?.mounted??null;
   animateWeapon(w,Infinity,Infinity,{absent:gun.feeds.absent(serial),pairedOff:true,
-   fraction:gun.rounds(serial)/gun.capacity(serial)});
+   count:data.rounds,capacity:gun.capacity(serial),fraction:gun.rounds(serial)/gun.capacity(serial)});
   // Hidden magazines and the unpaired M240 have no contact with the floor.
   // Compute one precise support envelope on spawn, then reuse it at rest.
   const box=new T.Box3(),vertex=new T.Vector3();

@@ -1,4 +1,5 @@
 import {buildFeed,mat} from './figures.mjs';
+import {setContainerLevel} from './weapon-feeds.mjs';
 import {chargeBars} from './weapon-parts.mjs';
 import {armProfile} from '../core/armory.mjs';
 import {rayDistance} from '../game/site.mjs';
@@ -105,7 +106,9 @@ export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
     const root=buildFeed(q.weapon,finish(q.weapon),service?.(q.weapon)?.parts);root.rotation.z=-Math.PI*.5;
     root.userData.number=q.id;root.userData.rounds=q.rounds;
     const profile=armProfile(q.weapon);
-    if(profile.feed==='cell')chargeBars(root,q.rounds/(q.capacity??profile.magCapacity));
+    const level=q.rounds/(q.capacity??profile.magCapacity);
+    setContainerLevel(root,level);
+    if(profile.feed==='cell')chargeBars(root,level);
     const floor=-new T.Box3().setFromObject(root).min.y;
     return {root,floor};
    });

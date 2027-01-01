@@ -9,7 +9,8 @@ const empty={boxes:[],doors:[]};
 export function soundField(op,{sealed=false,listener=op.player,cabin=false}={}){
  const site=op.site??empty,p=listener,eye=[p.x,(p.y??0)+(p.crouch?1.05:1.6),p.z];
  const submerged=!!site.underwater,vacuum=!!site.airless;
- return {site,eye,yaw:p.yaw??0,cabin:!!(cabin||p.vehicle),vacuum,submerged,
+ const mask=op.environment?.kind==='emp_storm'?0:clamp((op.environment?.ambientNoise??0)-.05,0,1);
+ return {site,eye,mask,yaw:p.yaw??0,cabin:!!(cabin||p.vehicle),vacuum,submerged,
   helmet:sealed||vacuum||submerged,speed:submerged?1480:343};
 }
 const ray=(site,o,dir,d)=>site.ray||site.boxes&&site.doors?rayDistance(site,o,dir,d):d;
@@ -35,9 +36,11 @@ export function soundPath(field,at){
  const shell=cabin&&!local,occluded=blocked||shell;
  const range=1/(1+Math.max(0,d-.8)*(submerged?.084:.147));
  const attenuation=vacuum?.092:submerged?.4:helmet?.68:1;
- const gain=range*attenuation*(blocked?.19:1)*(shell?.36:1);
+ // Local work stays audible. Wind and rain bury distant impacts first.
+ const weather=(field.mask??0)*clamp((d-2)/18,0,1);
+ const gain=range*attenuation*(blocked?.19:1)*(shell?.36:1)*(1-weather*.53);
  const cap=vacuum?246:submerged?717:occluded?836:helmet?2120:15600;
- const cutoff=Math.min(cap,16500*shade/(1+d*.046));
+ const cutoff=Math.min(cap,16500*shade*(1-weather*.6)/(1+d*.046));
  return {d,pan:pan*(helmet?.72:1)*(occluded?.68:1),blocked,cutoff,gain,delay:d/speed};
 }
 

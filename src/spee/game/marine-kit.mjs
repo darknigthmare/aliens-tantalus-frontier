@@ -12,6 +12,7 @@ const none=(fr='Aucun',en='None',look={})=>o('none',fr,en,look);
 export const KIT_SLOTS=f([
  ['head','Tête','Head',[o('m10','Casque M10','M10 helmet',{helmet:'m10'}),o('flight','Casque de vol','Aircrew helmet',{helmet:'flight',kit:['flight']}),o('cap','Casquette de campagne','Field cap',{helmet:'cap'}),o('boonie','Chapeau de brousse','Boonie hat',{helmet:'boonie'}),o('bandana','Bandana et bloc radio M56','Bandana and M56 headset',{helmet:'bandana',kit:['headset']}),o('headset','Bloc radio seul','Headset only',{helmet:false,kit:['headset']}),none('Tête nue','Bare head',{helmet:false}),...ARMOR_OPTIONS.head.map(q=>o(...q)),...HEAD_GEAR.map(q=>o(...q))]],
  ['eyes','Yeux','Eyes',[none(),o('irsight','Visée infrarouge du M10','M10 infrared sight',{kit:['irsight']}),o('eyepiece','Oculaire du M56','M56 eyepiece',{kit:['eyepiece']}),o('aviators','Lunettes d\'aviateur','Aviator glasses',{kit:['aviators']}),o('goggles','Lunettes de protection','Goggles',{goggles:true}),o('cigar','Cigare','Cigar',{kit:['cigar']},{rank:4}),...EYE_GEAR.map(q=>o(...q))]],
+ ['environment','Environnement','Environment',[none(),o('filter','Filtre respiratoire','Breathing filter',{environment:'filter'}),o('thermal','Col isolant','Insulating collar',{environment:'thermal'}),o('shield','Blindage EMP','EMP shielding',{environment:'shield'}),o('shutters','Volets anti-tempête WY','WY storm shutters',{environment:'shutters'})]],
  ['body','Armure','Armour',[o('m3','M3 complète','Full M3',{armor:0x5b6049}),o('m3_open','M3 sans épaulières','M3 without shoulder bells',{armor:0x5b6049,noBells:true}),...ARMOR_OPTIONS.body.map(q=>o(...q)),none('Sans armure','No armour',{armor:null,plates:null})]],
  ['lamp','Lampe d\'épaule','Shoulder lamp',[o('tnr','Lampe TNR','TNR lamp',{lamp:true}),none('Sans lampe','No lamp',{lamp:false})]],
  ['sleeves','Manches','Sleeves',[o('rolled','Relevées','Rolled up',{rolled:true,bare:false}),o('long','Longues','Long',{rolled:false,bare:false}),o('bare','Débardeur','Sleeveless',{bare:true,rolled:false})]],
@@ -54,6 +55,10 @@ export function readParts(raw){const p={};if(raw&&typeof raw==='object')for(cons
 // Two pieces cannot sit in the same place: what the head carries decides the optics, the armour decides what can hang from it.
 export function usable(slot,id,parts){
  const head=parts.head,helmet=kitOption('head',head)?.look.helmet,body=parts.body;
+ if(slot==='environment'){
+  if(id==='filter')return parts.eyes!=='cigar'&&!['mask','sealed','skull','surgical'].includes(helmet);
+  if(id==='shutters')return !kitOption('eyes',parts.eyes)?.look.kit?.some(k=>['irsight','eyepiece','aviators'].includes(k))&&!['sealed','mask','skull','flight'].includes(helmet);
+ }
  if(slot==='eyes'){if(id!=='none'&&['sealed','mask','skull'].includes(helmet))return false;if(id==='irsight')return head===undefined||helmet==='m10';if(id==='eyepiece')return ['bandana','headset'].includes(head);if(id==='aviators')return true;}
  if(slot==='lamp'&&id==='tnr'||slot==='markChest'||slot==='markBack'||slot==='paint')return id==='none'||body!=='none';
  if(slot==='markHelm')return id==='none'||head===undefined||helmet==='m10'||helmet==='dark';

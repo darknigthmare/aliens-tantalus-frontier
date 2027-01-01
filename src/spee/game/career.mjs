@@ -26,6 +26,7 @@ import {kitPerks,readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe
 import {createVesta6HubSession} from '../core/hub-vesta6.mjs';
 import {createAvpOptInSession} from '../core/avp-optin.mjs';
 import {createAtlas,planRoute,beginTransit,advanceTransit} from '../core/atlas.mjs';
+import {workFacility,shiftEffects} from './facility-use.mjs';
 import {createSettlement,yardView,cutOff,readYard} from './settlement.mjs';
 import {createColonyGrid,placeColonyStructure,colonyResourceBudget,getStructureProfile} from '../core/citybuilder-catalog.mjs';
 import {MISSIONS,WORLDS,ROUTES,missionById,crisisMission,incidentMission,AVP_MISSION,TRAINING} from './catalog.mjs';
@@ -92,7 +93,8 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  let sol=s?.sol?{site:s.sol.site?placeAt(s.sol.site.lat,s.sol.site.lon):null}:null;
  let serial=s?.serial??RECRUIT_PLACES,nextRecruit=s?.nextRecruit??null,ship=readShip(s?.ship),standing=readStanding(s?.standing),job=s?.job??null,meeting=s?.meeting??null,conduct=Number.isFinite(s?.conduct)?s.conduct:80;
  const roster=Array.isArray(s?.roster)?structuredClone(s.roster):Array.from({length:RECRUIT_PLACES},(_,i)=>makeRecruit(profile.seed,i)),fallen=structuredClone(s?.fallen??[]),condition=structuredClone(s?.condition??{}),medals=structuredClone(s?.medals??[]),cargo=Object.fromEntries(Object.keys(GOODS).map(k=>[k,Math.max(0,Math.floor(s?.cargo?.[k]??0))])),seen={...s?.seen},read=[...(s?.read??[])];
- const recruit=id=>roster.find(q=>q.id===id),known=id=>SQUAD_NAMES[id]||recruit(id);
+ const recruit=id=>roster.find(q=>q.id===id),known=id=>Object.hasOwn(SQUAD_NAMES,id)||recruit(id);
+ if(condition.alden3)condition.alden3.stress=0;
  let squad=(s?.squad??['lindholm','zielinski']).filter(known);
  let city=s?.city??null;
  if(!s)medical.triggerCryoWake({durationYears:.8});
@@ -174,12 +176,13 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   const land={...yardView(grid.structures,yard.state),lone:Object.fromEntries(lone)};
   const budget=colonyResourceBudget(grid),count=c=>grid.structures.filter(b=>b.enabled&&getStructureProfile(b.profileId).category===c).length;
   budget.housing+=land.housing;
-  return {yard:land,grid,progress,budget,settlers:city.settlers,food:count('agriculture')*18+12+land.food,morale:city.morale,crisis:city.crisis,damaged:[...city.damaged],defense:count('defense')+land.defense,industry:count('industry'),care:count('science_medical'),income:Math.round(city.settlers*2.2+count('industry')*26+count('space_transport')*18-budget.maintenanceIndex*5)};
+  const shifts=shiftEffects(grid.structures,land.shifts,budget);land.services=shifts;
+  return {yard:land,grid,progress,budget,settlers:city.settlers,food:count('agriculture')*18+12+land.food+shifts.food,morale:city.morale,crisis:city.crisis,damaged:[...city.damaged],defense:count('defense')+land.defense+shifts.defense,industry:count('industry'),care:count('science_medical')+shifts.care,income:shifts.income+Math.round(city.settlers*2.2+count('industry')*26+count('space_transport')*18-budget.maintenanceIndex*5)};
  }
  function cityDay(){
   if(!city)return;const v=cityView(),r=rng('city'+profile.seed+Math.floor(day));
   const broken=Object.keys(yard.state.faults).length>0,good=v.budget.viable&&yard.feed(v.settlers-v.food);yard.dayPassed(Math.floor(day),profile.seed);
-  city.morale=Math.max(0,Math.min(100,city.morale+(good?1:-4)+(v.care?.3:0)+Math.min(1,v.yard.linked*.15)-(v.crisis?3:0)+(v.settlers>v.budget.housing?-1:0)));
+  city.morale=Math.max(0,Math.min(100,city.morale+(good?1:-4)+(v.care?.3:0)+v.yard.services.care*.3+Math.min(1,v.yard.linked*.15)-(v.crisis?3:0)+(v.settlers>v.budget.housing?-1:0)));
   if(good&&v.budget.housing>city.settlers&&city.morale>35)city.settlers=Math.min(v.budget.housing,city.settlers+1+Math.floor(r()*3));
   else if(!good&&!broken)city.settlers=Math.max(0,city.settlers-(v.budget.viable?1:2));
   if(v.income>0){if(!population.state.strikeActive)spent.credits-=v.income;}else pay(Math.min(wallet().credits,-v.income),'credits');
@@ -522,7 +525,14 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
     if(!m.weapons&&!m.unarmed)receiveKit(result,true);career.medical=createMedicalSurvivalSession(result.medical);shipPatient(career,result);recoverSight(result);returnPlates(plateLedger,result.equipment);settleContact(career,Boolean(result.contact));
     const fate=rng('fate'+profile.seed+Math.floor(day)+m.id);
     for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<(result.evacuated?.includes(id)?.08:.45)){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6)-(result.evacuated?.includes(id)?2:0);}
-    for(const id of squad){const c=condition[id]??=freshCondition();if(report.lost.length)c.stress=Math.min(100,c.stress+25);c.fatigue=Math.min(100,c.fatigue+24);c.stress=Math.min(100,c.stress+Math.min(30,6+result.kills*.7));if(result.ok)c.xp=Math.min(12,c.xp+1);const q=recruit(id);if(q)q.missions++;}
+    // Mission-mandated companions can replace a shipboard selection. Only actual participants earned a tour.
+    const deployed=result.fireteam?Object.keys(result.fireteam).filter(known).slice(0,3):squad;
+    for(const id of deployed){
+     const c=condition[id]??=freshCondition(),field=result.fireteam?.[id]?.stress,q=recruit(id);
+     const stress=Number.isFinite(field)?Math.max(0,Math.min(100,field)):c.stress;
+     c.stress=id==='alden3'||q?.cls==='synthetic'?0:Math.min(100,stress+(report.lost.length?25:0)+Math.min(30,6+result.kills*.7));
+     c.fatigue=Math.min(100,c.fatigue+24);if(result.ok)c.xp=Math.min(12,c.xp+1);if(q)q.missions++;
+    }
     for(const id of Object.keys(condition))if(!known(id))delete condition[id];
     squad=squad.filter(id=>!injured[id]&&known(id));
     for(const [k,n] of Object.entries(result.seen??{}))seen[k]=(seen[k]??0)+n;
@@ -576,7 +586,8 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
    catch(e){const t=e.message;return {ok:false,reason:/tier/.test(t)?'tier':/credits/.test(t)?'funds':/occupied/.test(t)?'occupied':'invalid'};}
   },
   get yard(){return city?yard:null;},
-  demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
+  workFacility(id){return op||duty.active||pods?.active?{ok:false,reason:'deployed'}:workFacility(career,city,id);},
+  demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];delete yard.state.shifts[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
    presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}

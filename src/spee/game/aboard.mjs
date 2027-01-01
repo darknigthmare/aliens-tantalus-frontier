@@ -177,7 +177,7 @@ export function aimedFixture(list,p,eye=1.66){
   if(q.kind==='plot'){if(d[1]>=-.05)continue;const t=(PLOT.y-y0)/d[1],x=p.x+d[0]*t-q.ox,z=p.z+d[2]*t-q.oz,cx=Math.floor(x/PLOT.cell),cz=Math.floor(z/PLOT.cell);if(t>q.reach||cx<-PLOT.x||cx>=PLOT.x||cz<-PLOT.z||cz>=PLOT.z)continue;q.at={x:cx,z:cz};q.x=q.ox+(cx+.5)*PLOT.cell;q.z=q.oz+(cz+.5)*PLOT.cell;q.id=`plot:${cx}:${cz}`;if(.9<bs){bs=.9;best=q;}continue;}
   const v=[q.x-p.x,q.y-y0,q.z-p.z],L=Math.hypot(...v);if(L>(q.reach??2.7)||L<.05)continue;const k=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/L;if(k<.6)continue;
   if(q.yaw!==undefined&&!['star','pod','ammo','kitcase'].includes(q.kind)&&Math.abs(wrap(Math.atan2(-v[0],-v[2])-q.yaw))>1.45)continue;
-  const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs){bs=s;best=q;}}return best;
+  const s=Math.tan(Math.acos(Math.min(1,k)))*L/q.r;if(s<bs&&(!q.visibleFrom||q.visibleFrom(p,y0))){bs=s;best=q;}}return best;
 }
 // A hand kept on one object until it gives; it must let go before it works again.
 export function createHold(){let on=null,key=null,time=0,spent=false;return {get use(){return on?.hold?Math.min(1,time/on.hold):0;},

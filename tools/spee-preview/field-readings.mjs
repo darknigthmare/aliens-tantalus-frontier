@@ -9,7 +9,7 @@ export function readArms(op,lang,key){
   ' '+q.count+(q.kind==='detonate'?'/'+q.capacity:''))+(q.active?'  ◆':''):'';
  const focus=op.weaponFocus,charge=focus==null?null:Math.round(focus*100);
  const feed=op.ammoReading;
- const tool=t?{...t,label:(en?'Hold fire':'Maintenir le tir')+' · '+t[lang]+(t.cost?'   −'+t.cost:'')}:null;
+ const tool=t?{...t,label:(en?'Hold trigger':'Maintenir le tir')+' · '+t[lang]+(t.cost?'   −'+t.cost:'')}:null;
  const locked=op.assistedTarget!=null;
  return {extra,charge,locked,tool,feed,hint:q?.[en?'hintEn':'hintFr']??'',
   signature:[extra,charge,locked,feed.absent,feed.chamber,t?.kind].join('|')};

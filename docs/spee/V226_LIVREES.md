@@ -19,7 +19,7 @@ Dans le menu principal, ouvrir l’exercice d’armurerie pour tout essayer sur 
 | Accessoires | 43 pièces du projet et 105 modèles nommés dans les notes AFE. 7 154 couples arme–pièce admis individuellement. 450 augmentent la capacité. |
 | Finitions | 102 teintes et 70 signes. Avec l’option sans signe, 7 242 associations possibles par support avant restrictions de progression. |
 | Tenues | 25 dotations, 31 fiches de costumes V119, 392 combinaisons historiques, 10 métiers V188, 20 silhouettes adaptées à 7 spécialités et 4 tenues d’expédition. Total de 602 tenues disponibles sur les deux gabarits. |
-| Équipement | 18 emplacements, 2 270 choix cumulés. Chaque coupe de buste, de manches et de pantalon existe pour les 602 tenues. 46 coiffes, 11 options oculaires, 10 camouflages, 108 peintures de plaques et 84 choix par zone de marquage. |
+| Équipement | 19 emplacements, 2 275 choix cumulés. Chaque coupe de buste, de manches et de pantalon existe pour les 602 tenues. 46 coiffes, 11 options oculaires, 10 camouflages, 108 peintures de plaques et 84 choix par zone de marquage. |
 | Parc et flotte | 304 fiches d’engins et 53 coques. Aux modèles de série s’ajoutent les finitions de variante Recon, Assault, Rescue, Colonial, Frontier, Prototype, Apex et Study. |
 
 Les 392 lignes de tenue reprennent les huit coupes M3, combinaison pressurisée, mine, vol, compagnie, matières dangereuses, APE et enveloppe synthétique. Leurs sept palettes sont olive Hadley, ivoire Nostromo, orange Sevastopol, rouge UPP, vert Tantalus, blanc Renaissance et suie Fury. Les séries reprennent aussi les états d’usage et la référence de gabarit d’origine. Les vêtements de métier gardent les identifiants de pièces et couleurs du catalogue 2D.

@@ -64,6 +64,33 @@ Le menu des manipulations et les commandes tactiles donnent accès aux gestes. U
 
 **Deux mains** · Un pistolet léger de 1,2 kg ou moins peut rester en main droite pendant la consultation du M314. Les pistolets de poignet jumelés et les revolvers plus lourds ne permettent pas cette prise. Les 36 profils admissibles conservent le tir à une main, avec une dispersion accrue et sans visée de précision. Recharger requiert les deux mains. Les armes longues doivent revenir en position avant qu’un tir soit accepté.
 
+## Lire l’arme en main
+
+**I** fait pivoter l’arme pour examiner les deux faces. **U** sert à lire la quantité disponible. Le contrôle laisse les munitions dans leur contenant. Un sprint, une nouvelle visée ou un tir met fin à l’examen. Après quelques secondes de repos, le Marine change légèrement de prise et baisse le canon. Un tir proche ou une détonation le ramène en alerte. Ces mouvements restent visuels.
+
+| Alimentation | Ce que montre le contrôle |
+| --- | --- |
+| M41A | Compteur côté gauche, avec le nombre de coups utilisables |
+| Chargeur à boîte | Fenêtre graduée par quarts après dégagement partiel |
+| Réservoir, tambour et bande | Aiguille solidaire du contenant. Le tambour du Smartgun reste verrouillé |
+| Cellule | Quatre témoins de charge |
+| Barillet | Rotation et ouverture du barillet, une amorce visible par cartouche restante |
+| Tube, projectile unique | Contrôle du mécanisme. Pendant le rechargement, la main accompagne la munition vers son logement |
+
+Les armes utilisent 21 familles de gestes modulées par la masse en service, la longueur, les prises et le matériel installé. Deux finitions du même modèle avec les mêmes pièces partagent leurs gestes. Une recharge unitaire du barillet peut être interrompue entre deux cartouches. Le chargeur rapide transfère en une étape ce que la réserve permet.
+
+### Refaire les mesures
+
+Avec les dépendances de `tools/spee-preview` en place, lancer à la racine du dépôt
+
+```sh
+SPEE_DRILL_REPORT=/tmp/spee-drills.json node --test tools/spee-preview/verify-arm-drills.mjs
+```
+
+Le rapport enregistre pour chaque arme et gabarit les gestes échantillonnés et l’écart maximal en millimètres entre chaque poignée active et son point de prise. La passe V226 couvre 342 × 2 entrées et 20 024 poses, évaluées en première et troisième personne. L’épreuve de visibilité distincte lance des rayons vers les graduations de 17 modèles, puis vers les munitions en cours de chargement sur cinq modèles. Le contrôle du compteur M41A figure dans `verify-carry-view.mjs`. La passe en navigateur se trouve dans `verify-arm-drills-browser.mjs`. Elle utilise de vrais chargements du pas de tir et avance la simulation par étapes pour photographier les gestes.
+
+Ces distances mesurent les ancrages. Un doigt peut encore traverser localement une forme provisoire. Les jauges ajoutées sont des repères de jeu et leur géométrie reste à comparer au matériel de chaque œuvre.
+
 ## Origine et limites
 
 Les consignes viennent des sections 10 à 17 de la demande de suivi 99, des points sur les armes et le casque de la demande 100, et de [V170](SPEE_USCM_V170_AUDIO_TRACKER_LUMIERE_UI_DIEGETIQUE.md). Les mesures et poses antérieures se trouvent dans [V195](SPEE_USCM_V195_MODELES_REFERENCES.md). Les butées de 0,32 et 0,385 seconde, l’hystérésis d’obstacle, les 20 m de portée derrière une cloison, les charges et les coûts sont des réglages de gameplay originaux. Les dimensions sont celles des maquettes du projet. Les armes sans modèle dédié utilisent des volumes temporaires. Des familles partagent des clips procéduraux, ajustés au calibre visuel, à la masse, aux points de prise, à l’état du contenant et à la posture.

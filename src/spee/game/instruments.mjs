@@ -55,7 +55,7 @@ const FAILURES={
  launched:['Appareil en service','Unit deployed'],recovered:['Appareil récupéré','Unit collected'],stalled:['Retour bloqué · récupérez le drone','Return blocked · collect the drone']
 };
 export function createInstruments({mission,site,nav,player,enemies,mates,civilians,gun,emit,makeNoise,
- eggs=[],cocoons=[],turrets=[],loot=[],pools=[],pulse=null,emp=()=>false,roof=()=>Infinity,
+ eggs=[],cocoons=[],turrets=[],loot=[],pools=[],pulse=null,emp=()=>false,radioBlocked=null,roof=()=>Infinity,
  clearance=(o,d,k)=>rayDistance(site,o,d,k)},saved){
  if(saved!==undefined&&(!Array.isArray(saved)||saved.length>equipment.length||
   saved.some(q=>!equipment.some(s=>s.id===q?.id))||new Set(saved.map(q=>q.id)).size!==saved.length))throw Error('Invalid instruments');
@@ -70,7 +70,7 @@ export function createInstruments({mission,site,nav,player,enemies,mates,civilia
  const disrupted=p=>Boolean(emp(p)||pulseNear(p));
  const radio=q=>!!q.point&&(distance(at(q.point),at(player))>54||
   (q.id!=='jammer'&&(disrupted(q.point)||disrupted(player)))||
-  (q.id==='jammer'&&emp(q.point))||q.id==='pups'&&staticStorm&&!site.indoor);
+  (q.id==='jammer'&&emp(q.point))||(radioBlocked?radioBlocked():q.id==='pups'&&staticStorm&&!site.indoor));
  const humanPoint=()=>({x:player.x,y:player.y+(player.crouch?.84:1.26),z:player.z});
  function notify(q,why){
   const [fr,en]=FAILURES[why];note={id:q.id,why,fr,en,left:2.7};

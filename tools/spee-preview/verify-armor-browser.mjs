@@ -57,6 +57,13 @@ try{
  await choose('piece','m3_guard');await slot('head');await choose('piece','m10_guard');
  await slot('shins');await choose('piece','greaves_guard');await slot('chest');await choose('piece','bandolier');
  await slot('back');await choose('piece','tanks');
+ await slot('environment');
+ const without=await current();
+ for(const id of ['shield','thermal','shutters','filter']){
+  await choose('piece',id);await frame();await shot('05-'+id);
+  const currentKit=await current();
+  assert.equal(currentKit.parts.environment,id);assert.ok(currentKit.load.weightKg>without.load.weightKg);
+ }
  await tab('armor');await choose('view-plate','front');
  results.heavy=await current();
  assert.ok(results.heavy.load.weightKg>results.before.load.weightKg);assert.ok(results.heavy.load.mobility<results.before.load.mobility);
@@ -82,7 +89,18 @@ try{
   for(let n=0;n<6;n++)op.step(.03,{});
  });
  await page.keyboard.press('Tab');await page.waitForSelector('[data-live-armor]');
- await page.locator('[data-live-armor] summary').click();await page.locator('[data-live-armor] .plate-remark').scrollIntoViewIfNeeded();
+ const summary=page.locator('[data-live-armor] summary');
+ await summary.scrollIntoViewIfNeeded();
+ await shot('09-diagnostic');
+ results.summary=await summary.evaluate(s=>{
+  const r=s.getBoundingClientRect();
+  const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+  return {hit:top===s,top:top?.nodeName,box:[r.x,r.y,r.width,r.height]};
+ });
+ console.log('summary',results.summary);
+ await summary.press('Enter');
+ await page.waitForSelector('[data-live-armor][open]');
+ await page.locator('[data-live-armor] .plate-remark').scrollIntoViewIfNeeded();
  await shot('09-terrain');results.hit=await page.evaluate(()=>window.__SPEE_QA.G.op.protection.last);
  assert.ok(results.hit.channel.endsWith('_leg')&&results.hit.absorb>0);
  assert.ok(results.layouts.every(r=>!r.overflow&&!r.overlap));

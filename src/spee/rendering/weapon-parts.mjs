@@ -1,6 +1,8 @@
 // Primitive replacements for missing meshes. Coordinates in the grip frame (+X left, +Z forward).
 // A feed, pump, bolt or attachment can be addressed independently of the furniture.
-import {magazineCapacity} from '../core/arsenal-1to1.mjs';
+import {buildReadout,revolver} from './weapon-feeds.mjs';
+import {describeArm,inspectPose,posturalOffset} from './weapon-drills.mjs';
+import {magazineCapacity,weaponSpec} from '../core/arsenal-1to1.mjs';
 import {modifiers} from '../core/armory.mjs';
 import {attachParts} from './arm-sockets.mjs';
 import {stowAmount} from '../game/offhand.mjs';
@@ -24,7 +26,7 @@ export function feedMesh(E,p){
  }else if(p.feed==='cell'){
   add(g,plateG(.047,.132,.068),k,0,-.044);
   const c=mat('led',0x398986,{emissive:0x5cffff,glow:1.5});
-  for(let i=0;i<4;i++)tag(add(g,boxG(.049,.009,.034),c,0,-.01-i*.017),'charge-'+(3-i));
+  for(let i=0;i<4;i++)tag(add(g,boxG(.053,.009,.034),c,0,-.01-i*.017),'charge-'+(3-i));
   add(g,boxG(.051,.012,.072),b,0,-.104);
  }else{
   const sidearm=p.role==='Pistol',len=sidearm?.099:p.role==='SMG'?.2:p.sniper?.117:.158;
@@ -97,18 +99,35 @@ export function primitiveArm(E,g,p){
   tube(g,d,r-.007,muzzle,muzzle+.002,y);tube(g,d,r-.01,-.302,-.298,y);
   add(g,plateG(.05,.14,.059),d,0,-.025,.282,.1);u.fore=[0,-.041,.277];u.left='vertical';
   add(g,plateG(.064,.061,.092),k,.055,.126,.069);tube(g,cold,.013,.114,.121,.129,.054);
+ }else if(pistol&&p.feed==='cylinder'){
+  // Open frame. The ejector and all six chambers swing clear of the bridge.
+  add(g,plateG(.035,.063,.045,.15),b,0,.026,-.021);
+  add(g,boxG(.026,.011,.094),k,0,.065,.037);
+  add(g,boxG(.026,.009,.083),k,0,-.013,.037);
+  add(g,plateG(.032,.039,muzzle-.083,.15),b,0,.037,(muzzle+.066)*.5);
+  tube(g,k,.013,.072,muzzle,y);tube(g,d,.008,muzzle,muzzle+.002,y);
+  tube(g,k,.006,.071,muzzle-.018,.015);
+  add(g,boxG(.008,.01,.014),hi,0,.064,muzzle-.018);
+  revolver(E,g,y);mark(.016,muzzle-.062);
  }else if(pistol){
   const slide=tag(group(g,0,.042,.016),'slide');
   add(slide,plateG(.038,.046,muzzle+.039,.17),b,0,0,muzzle*.5-.041);
   add(g,boxG(.035,.031,.135),k,0,.012,.021);tube(g,k,.012,.073,muzzle,y);tube(g,d,.007,muzzle,muzzle+.002,y);
-  if(p.role==='Revolver')tube(g,k,.033,.004,.076,.031,0,8);
-  else for(let j=0;j<5;j++)add(slide,boxG(.04,.023,.003),d,0,.006,-.057+j*.008,-.25);
+  for(let j=0;j<5;j++)add(slide,boxG(.04,.023,.003),d,0,.006,-.057+j*.008,-.25);
   add(slide,boxG(.007,.009,.012),hi,0,.025,muzzle-.056);mark(.019,.065);
  }else{
   const w=big?.085:industrial?.08:.056,len=short?.213:compact?.108:big?.39:.304+extra;
   const rear=compact?-.058:short?-.08:-.121;
-  add(g,plateG(w,big?.142:.104,len-rear,.21),industrial?hi:b,0,y-.012,(len+rear)*.5);
-  add(g,boxG(w+.002,.019,len*.84),k,0,y-.04,len*.44);
+  if(p.feed==='cylinder'){
+   add(g,plateG(w,.1,-rear,.14),b,0,y-.012,rear*.5);
+   add(g,plateG(w,.1,len-.074,.1),b,0,y-.012,(len+.074)*.5);
+   add(g,boxG(.039,.015,.096),k,0,y+.024,.037);
+   add(g,boxG(.038,.012,.097),d,0,y-.063,.037);
+   revolver(E,g,y);
+  }else{
+   add(g,plateG(w,big?.142:.104,len-rear,.21),industrial?hi:b,0,y-.012,(len+rear)*.5);
+   add(g,boxG(w+.002,.019,len*.84),k,0,y-.04,len*.44);
+  }
   const boltNode=tag(group(g,w*.5,y+.022,.083),'bolt');add(boltNode,boxG(.017,.017,.043),d);
   if(!compact){
    const stock=tag(group(g,0,.033,rear),'stock');
@@ -165,7 +184,7 @@ export function finishArm(E,g,p,parts={}){
  const k=steel(),d=dark(),b=body(),u=g.userData,id=p.id;
  const amber=mat('imark',0xe1a334);
  const fore=u.fore[2],short=u.pistol;
- u.parts={...parts};u.kind=p.kind;u.feed=p.feed;u.role=p.role;u.feedCapacity=magazineCapacity(id,modifiers(parts));
+ u.parts={...parts};u.kind=p.kind;u.feed=p.feed;u.role=p.role;const mods=modifiers(parts);u.feedCapacity=magazineCapacity(id,mods);
  const role=p.feed==='tank'?'tank':p.feed==='belt'?'drum':'magazine';
  let m=g.getObjectByName(role);
  if(!m&&DETACHABLE.has(p.feed)){
@@ -210,6 +229,8 @@ export function finishArm(E,g,p,parts={}){
   const t=tag(group(a,-.051,-.071,.153),'paired-tank');
   add(t,cylG(.043,.043,.147,16),b,0,-.042);add(t,cylG(.048,.048,.019,16),k,0,-.112);
  }
+ u.drill=describeArm(p,u,weaponSpec(id).weightKg+(mods.weight??0));
+ buildReadout(E,g,p,m);
  return g;
 }
 
@@ -251,7 +272,8 @@ export function serviceArm(g,age,{action,absent=false,pairedAbsent=false,pairedO
  if(!loading&&!check||check&&u.led&&!missing)return;
  const start=secondary?[-.051,-.157,.153]:u.feedAt??[0,-.052,.128];
  const inspect=check?windowAt(t,.06,.36,.63,.94):0;
- let pull=check?.27*inspect:windowAt(t,.17,.42,.49,.71);
+ const slideOut=u.pistol&&u.feed==='box'?.82:u.feed==='cell'?.46:.27;
+ let pull=check?slideOut*inspect:windowAt(t,.17,.42,.49,.71);
  const drop=action.drop&&!check;
  if(missing&&check)pull=0;
  // An exchange passes below the belt line. The departing and incoming
@@ -278,8 +300,8 @@ export function serviceArm(g,age,{action,absent=false,pairedAbsent=false,pairedO
  u.serviceGrip=u.fore.map((v,i)=>v+normal*((loc[i]-v)*hand+([.026,weaponTop,(bolt?.position.z??.09)][i]-v)*charge));
 }
 
-export function viewHandling(group,pose,{mass=4,pistol=false,hip=false,profile=null,calm=false,aim=0,speed=0,clock=0,delta=0,yaw=0,pitch=0,grounded=true,crouch=false,vy=0,tired=0,strafe=0,constrained=false,swing=Infinity}={}){
- const cache=group.userData;
+export function viewHandling(group,pose,{mass=4,pistol=false,hip=false,profile=null,drill=null,posture=null,calm=false,aim=0,speed=0,clock=0,delta=0,yaw=0,pitch=0,grounded=true,crouch=false,vy=0,tired=0,strafe=0,constrained=false,swing=Infinity}={}){
+ const cache=group.userData,q=drill??(profile?describeArm(profile,{hip,pistol},mass):null);
  const k=Math.max(.6,Math.min(1.7,Math.sqrt(mass/4))),t=pose?.progress??0,a=pose?.action;
  const yawSpeed=Math.sin(yaw-(cache.yaw??yaw)),pitchSpeed=pitch-(cache.pitch??pitch);
  cache.yaw=yaw;cache.pitch=pitch;
@@ -301,6 +323,7 @@ export function viewHandling(group,pose,{mass=4,pistol=false,hip=false,profile=n
   group.position.y-=cache.land*sway;
   group.rotateZ((cache.side*.052-cache.lag)*sway);
   group.rotateY(cache.dx*sway*.75);group.rotateX(cache.dy*sway*.75);
+  posturalOffset(group,posture);
  }
  // Positive local yaw turns the physical left face toward the eye.
  // Work from an absolute hand position to avoid accumulating sprint,
@@ -310,30 +333,50 @@ export function viewHandling(group,pose,{mass=4,pistol=false,hip=false,profile=n
   group.position.y+=(y-group.position.y)*amount;
   group.position.z+=(z-group.position.z)*amount;
  };
- if(a==='inspect'||a==='check'){
-  const full=a==='inspect',rise=windowAt(t,0,.225,.788,1);
+ if(a==='inspect'){
+  const frame=inspectPose(q??describeArm({kind:'',weightKg:mass},{hip,pistol}),t);
+  const {rise}=frame;
+  position(frame.x,frame.y,frame.z,rise);
+  group.rotateY(frame.yaw*rise);group.rotateX(frame.pitch*rise);group.rotateZ(frame.roll*rise);
+ }else if(a==='check'){
+  const rise=windowAt(t,0,.225,.788,1);
   const led=profile?.hasLedCounter,tank=profile?.feed==='tank';
-  const pan=full?windowAt(t,.372,.58,.687,.84):0;
-  const tilt=full?windowAt(t,.2,.39,.57,.72):0;
-  const side=full?.953-pan*1.684:led?1.073:tank?.81:pistol?.79:hip?.54:.827;
-  const x=pistol?.032:hip?.217:tank?.146:.111;
-  const y=full?-.031:led?-.066:tank?.061:hip?-.055:.015;
-  const z=full?pistol?-.34:hip?-.49:-.45:led?-.304:hip?-.522:tank?-.475:-.372;
-  position(x-(pistol?.094:hip?.24:.194)*pan,y-.032*tilt,z-.029*tilt,rise);
+  const pivot=windowAt(t,.24,.43,.63,.89);
+  const look=q?.reading,belt=look==='links';
+  const under=look==='gate'||look==='channel'||look==='breech'||look==='valve';
+  const side=belt?1.227:led?1.073:look==='cylinder'?.337:tank?1.134:pistol?.79:hip?.882:under?.63:1.04;
+  const x=belt?.334:pistol?.075:hip?.251:tank?.146:.111;
+  const y=belt?.015:led?-.066:tank?.109:hip?-.038:pistol&&look!=='cylinder'?.131:.028;
+  const z=belt?-.488:led?-.304:look==='cylinder'?pistol?-.315:-.389:hip?-.518:tank?-.466:-.372;
+  position(x,y,z-(q?.turn??0)*.32*pivot,rise);
   group.rotateY(side*rise);
-  group.rotateX((full?-.043-.106*pan:led?-.053:.041)*rise);
-  group.rotateZ((full?.16-.64*tilt+.094*pan:led?.17:tank?.53:.46)*rise);
+  group.rotateX((belt?-.062:led?-.053:look==='charge'?-.19:.041)*rise);
+  group.rotateZ((belt?.204:led?.17:under?.72:look==='cylinder'?-.18:tank?.53:.46)*rise);
  }else if(a==='switch'||a==='holster'){
   const v=stowAmount(pose);
-  group.position.y-=v*(hip?.92:.74);group.position.z+=v*.168;group.rotateX(v*1.12);group.rotateZ(-.35*v);
+  group.position.y-=v*(hip?.92:q?.stow??.74);
+  group.position.z+=v*(pistol?.14:.168);
+  group.rotateX(v*(pistol?.97:hip?.72:1.12));
+  group.rotateZ((pistol?.29:-.35)*v);
  }else if(a==='reload'){
   const lift=windowAt(t,0,.18,.81,1);
   const tank=profile?.feed==='tank'||pose.weapon==='m240_incinerator',tube=pose.single,wide=hip&&!tank;
-  position(pistol?.089:wide?.182:.133,tank?.096:wide?-.031:pistol?.014:.055,
-   tank?-.522:wide?-.483:pistol?-.377:-.409,lift);
-  group.rotateY(lift*(tube?.596:wide?.61:tank?.83:.874));
-  group.rotateX(lift*(tank?.124:wide?.04:.07));
-  group.rotateZ(lift*(tube?.91:wide?.23:tank?.41:.502));
+  const breech=profile?.feed==='single'&&q?.form==='ordnance';
+  const arrow=profile?.feed==='single'&&!breech&&['dart','string'].includes(q?.form);
+  const wheel=profile?.feed==='cylinder';
+  if(breech||arrow||wheel){
+   position(breech?-.12:arrow?.068:.061,breech?-.087:arrow?-.076:-.026,
+    breech?-.523:arrow?-.467:pistol?-.369:-.455,lift);
+   group.rotateY(lift*(breech?.86:arrow?.49:.407));
+   group.rotateX(lift*(arrow?.157:.069));
+   group.rotateZ(lift*(breech?.31:arrow?.184:-.128));
+  }else{
+   position(pistol?.089:wide?.182:.133,tank?.096:wide?-.031:pistol?.014:.055,
+    tank?-.522:wide?-.483:pistol?-.377:-.409,lift);
+   group.rotateY(lift*(tube?.596:wide?.61:tank?.83:.874));
+   group.rotateX(lift*(tank?.124:wide?.04:.07));
+   group.rotateZ(lift*(tube?.91:wide?.23:tank?.41:.502));
+  }
  }
  if(swing>=0&&swing<.365){
   const arc=Math.sin(swing/.365*Math.PI);

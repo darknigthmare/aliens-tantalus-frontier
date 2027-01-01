@@ -119,6 +119,27 @@ test('V226 removing or switching M3 parts updates physical meshes independently'
  }
 });
 
+test('V226 environmental inserts and independent transparent M10 pressure seal follow the head and chest',()=>{
+ for(const sex of ['male','female'])for(const environment of ['filter','thermal','shield','shutters']){
+  const {look}=create({head:'m10_shell',environment},sex);
+  const h=buildHuman({sex,look:{...look,bioSeal:true},weapon:m41});
+  const piece=h.root.getObjectByName(environment);
+  assert.ok(piece?.children.length>=4,environment);
+  assert.ok(h.bioSeal&&h.bioSeal.children.some(m=>m.material?.transparent&&!m.material.depthWrite));
+  for(const a of [{},{speed:4.7},{aim:1,pitch:-.5},{crouch:true},{dead:true}]){
+   frame(h,a);
+   for(const g of [piece,h.bioSeal]){
+    const box=new T.Box3().setFromObject(g);
+    const center=box.getCenter(new T.Vector3()),d=box.getSize(new T.Vector3()).length();
+    assert.ok(center.distanceTo(h.head.getWorldPosition(new T.Vector3()))<.33,environment);
+    assert.ok(d>.1&&d<.6,environment);
+   }
+  }
+  h.bioSeal.visible=false;assert.equal(piece.visible,true);
+  assert.equal(buildHuman({sex,look:{...look,bioSeal:true,helmet:false}}).bioSeal,null);
+ }
+});
+
 test('V226 4 historical cuts × 2 rigs × 2 headings × 3 stances × 12 motions keep the fitted parts attached',()=>{
  // This is a transform and attachment check on the supplied 3D bodies.
  // It does not certify the individual 2D V190 atlas animations.

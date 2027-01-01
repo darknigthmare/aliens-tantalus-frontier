@@ -1,6 +1,7 @@
 // Atmospheric banks, vapour on the exterior of the canopy. No copied images.
 import {treadAt} from '../game/apc-ground.mjs';
 import {rng} from '../game/site.mjs';
+import {visorWet} from './visor-wet.mjs';
 import {sat} from './patrol-signals.mjs';
 
 const cloudVertex=`
@@ -117,24 +118,7 @@ void main(){
 const canopyFragment=`
 varying vec2 view;
 uniform float moisture,time,rate,heat,aspect;
-float noise(vec2 p){
- vec3 h=fract(p.xyx*vec3(.111,.097,.113));h+=dot(h,h.yzx+31.75);
- return fract((h.x+h.y)*h.z);
-}
-vec2 drops(vec2 p){
- vec2 cell=floor(p);
- float seed=noise(cell),size=.054+.113*seed*seed;
- vec2 xy=fract(p)-.5;
- xy.x+=.43*(noise(cell-2.)-.5);
- xy.y+=.19*sin(seed*15.+time*(.21+seed*.65))-.13;
- xy.x+=xy.y*view.x*.17;
- xy.y*=1.-.47*rate*seed;
- float d=length(xy)/size;
- float bead=(1.-smoothstep(.55,1.12,d))*smoothstep(.12,.77,seed);
- float sparkle=1.-smoothstep(.08,.47,length(xy/size+vec2(.32,-.34)));
- float tail=(1.-smoothstep(.0,.42,abs(xy.x)/size))*smoothstep(.0,.26,xy.y);
- return vec2(bead+tail*seed*rate*.35,sparkle*bead);
-}
+${visorWet}
 void main(){
  float edge=smoothstep(.31,1.16,length(view*vec2(1.,.92)));
  float mask=edge*smoothstep(-.48,.46,view.y+.61*abs(view.x));

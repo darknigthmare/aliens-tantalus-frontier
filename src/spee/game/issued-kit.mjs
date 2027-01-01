@@ -28,7 +28,7 @@ const materials={
 export function protectionType(slot,id,helmet){
  return materials[slot]?.[id]??(slot==='head'&&id?.startsWith('cover-')&&['m10','dark'].includes(helmet)?'m10':null);
 }
-export const kitSlots=f(['head','eyes','body','lamp','chest','strap','back','thigh','shins']);
+export const kitSlots=f(['head','eyes','body','lamp','chest','strap','back','thigh','shins','environment']);
 const item=(g,fr,en)=>f({g,fr,en});
 const stock={
  head:{
@@ -39,6 +39,12 @@ const stock={
   irsight:item(120,'Visée M10 · dispersion −6 %','M10 sight · spread −6%'),
   eyepiece:item(160,'Affichage HMS du M56','M56 HMS display'),
   goggles:item(90,'Projection acide au visage −18 %','Acid splash to face −18%')
+ },
+ environment:{
+  filter:item(320,'Dose de spores inhalée −75 %','Inhaled spore dose −75%'),
+  thermal:item(510,'Froid du blizzard −65 %','Blizzard exposure −65%'),
+  shield:item(460,'Interférences météo personnelles −70 %','Personal weather interference −70%'),
+  shutters:item(210,'Pluie acide −60 %','Acid rain exposure −60%')
  },
  lamp:{tnr:item(180,'Faisceau d’épaule TNR','TNR shoulder beam')},
  chest:{

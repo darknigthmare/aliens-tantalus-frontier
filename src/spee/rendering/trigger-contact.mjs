@@ -36,7 +36,7 @@ export function firingAxes(y,z,q,euler,pose){
 // together and the relaxed hand remains unchanged. Called only on cache miss.
 export function fitTriggerGlove(T,rig,source,geo,pose){
  const sections=SECTIONS[pose.id];
- if(!sections)return;
+ if(!sections&&!pose.fitted)return;
  const key=pose.left?'handL':'handR',hand=source.names.indexOf(key);
  const {position,skinWeight,skinIndex}=geo.attributes,targets=geo.morphAttributes.position;
  const closed=targets[source.morph.grip],trig=targets[source.morph.trig];
@@ -66,6 +66,7 @@ export function fitTriggerGlove(T,rig,source,geo,pose){
    }
    weight+=(1-weight)*blend;
   }
+  if(!sections)continue;
   v.add(d.fromBufferAttribute(closed,i)).add(d.fromBufferAttribute(trig,i));
   v.applyMatrix4(matrix).multiplyScalar(1000);
   const h=-v.y;

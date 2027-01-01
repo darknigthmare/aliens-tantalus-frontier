@@ -66,7 +66,7 @@ export function readGlass(site,p,enemies,intercept,scope){
  return {range:range<limit?Math.round(range*10)/10:null,tracks:tracks.sort((a,b)=>a.distance-b.distance).slice(0,8)};
 }
 
-export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,mission,emp},saved){
+export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,mission,emp,weather},saved){
  const offset=new Set(saved?.offsets);
  let used=saved?.used??0;
  if(!Number.isFinite(used)||used<0||used>=1)throw Error('Invalid lamp consumption');
@@ -76,6 +76,7 @@ export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,
   throw Error('Invalid optical setup');
  player.torch=(saved?.light??player.torch)&&balance()>0;
  const storm=/emp[-_ ]?(?:outage|storm)|silica|silice|\bemp\b/i.test([mission.id,mission.crisis,mission.hazard].join(' '));
+ const interferenceAt=weather??(t=>stormStrength(site,t,storm));
  let selected,reference,spec=null,probe=null,next=0,interference=false,blink=1;
  function optic(){
   if(!gun.equipped)return null;
@@ -102,7 +103,8 @@ export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,
   const powered=sight&&(scope.illuminated||scope.ranging);
   const beam=player.torch&&!player.vehicle&&!player.loader;
   const drain=(beam?(rail()?.137:perks.lamp?.096:.074):0)+(powered?(scope.ir?.158:.044):0);
-  interference=!!(emp(player)||stormStrength(site,time,storm));
+  const pulse=interferenceAt(time);
+  interference=!!(emp(player)||pulse>(weather?.45:0));
   // The pack meters in whole percentage points. Keep the fractional
   // consumption across checkpoints and settle it on the mission report.
   if(gun.torchCharge>0){
@@ -118,6 +120,9 @@ export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,
   const weak=balance()<15;
   blink=weak||interference?.72+.28*Math.sin(time*5.2)*Math.cos(time*2.7):1;
   if(interference)blink*=.65;
+  // A single short dropout near the crest, with tapered edges. Reduced
+  // motion keeps the game-view's steady light floor.
+  if(weather&&pulse>.923)blink*=Math.max(0,1-(pulse-.923)*48);
   if(sight&&scope.ranging&&gun.torchCharge>0&&!interference){
    if(time>=next){probe=readGlass(site,player,enemies,intercept,scope);next=time+.095;}
   }else{probe=null;next=0;}
@@ -128,6 +133,6 @@ export function createFieldOptics({gun,site,player,enemies,intercept,emit,perks,
    cone:mounted?.31:tnr?.46:.39,lumens:lit?(mounted?1.38:tnr?1:.69):0,
    brightness:blink*(charge<15?.26+.74*charge/15:1)};
  }
- return {step,optic,light,balance,storm:t=>stormStrength(site,t,storm),resupply(){used=0;},get read(){return probe;},
+ return {step,optic,light,balance,storm:interferenceAt,resupply(){used=0;},get read(){return probe;},
   checkpoint:()=>({offsets:[...offset],light:player.torch,used})};
 }

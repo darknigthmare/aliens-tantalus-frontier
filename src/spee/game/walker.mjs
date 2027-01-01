@@ -28,7 +28,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
   for(const d of site.doors){
    if(Math.abs(d.x-o.x)>4||Math.abs(d.z-o.z)>4)continue;
    if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand))leaves.push(...doorSolids(d));
-   else if(o===player&&doorShut(d))leaves.push(...doorSolids(d,0));
+   else if((o===player||site.yard)&&doorShut(d))leaves.push(...doorSolids(d,0));
   }
   const q=moveBody([o.x,.05,o.z],[dx,0,dz],[...near(o.x,o.z),...leaves],{radius:.34,height:1.75});
   o.x=q.position[0];o.z=q.position[2];
@@ -62,7 +62,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
     if(p.bed){p.moving=0;continue;}
     p.talking=Math.max(0,p.talking-dt);const d=Math.hypot(player.x-p.x,player.z-p.z);
     if(p.talking>0||(d<2.1&&!p.goal)){p.moving=0;p.yaw+=wrap(Math.atan2(player.x-p.x,player.z-p.z)-p.yaw)*Math.min(1,dt*4);continue;}
-    if(!p.goal){p.moving=0;p.wait-=dt;if(p.wait<=0){const away=Math.hypot(p.x-p.home.x,p.z-p.home.z)>1.5,g=away?p.home:spots[Math.floor(r()*spots.length)]??p.home,c=nav.center(nav.snap(g.x+(r()-.5)*1.6,g.z+(r()-.5)*1.6));p.goal=c;p.field=nav.field(c.x,c.z);p.limit=40;}continue;}
+    if(!p.goal){p.moving=0;p.wait-=dt;if(p.wait<=0){const away=Math.hypot(p.x-p.home.x,p.z-p.home.z)>1.5,g=away?p.home:p.shift??spots[Math.floor(r()*spots.length)]??p.home,j=p.shift?0:1.6,c=nav.center(nav.snap(g.x+(r()-.5)*j,g.z+(r()-.5)*j));p.goal=c;p.field=nav.field(c.x,c.z);p.limit=p.shift?150:40;}continue;}
     p.limit-=dt;const v=nav.toward(p.field,p.x,p.z);if(!v||(!v.x&&!v.z)||p.limit<=0){p.goal=null;p.wait=9+r()*22;p.moving=0;continue;}
     const block=d<1.1&&(v.x*(player.x-p.x)+v.z*(player.z-p.z))>0;if(block){p.moving=0;continue;}slide(p,v.x*1.35*dt,v.z*1.35*dt);p.moving=1.35;p.yaw+=wrap(Math.atan2(v.x,v.z)-p.yaw)*Math.min(1,dt*7);
    }
@@ -74,7 +74,7 @@ export function createWalker(site,{people=[],absent=[],fixtures=null,access=null
     lift.step(dt,{site:site.deck,player,actors:npcs});
     player.liftY=lift.inside(site.deck,player)?lift.s.y:null;
    }
-   for(const d of site.doors){const want=doorWanted(d,player,npcs,dt)??(Math.hypot(d.x-player.x,d.z-player.z)<2.8||npcs.some(p=>Math.hypot(d.x-p.x,d.z-p.z)<1.9));stepDoor(d,want,dt,[player,...npcs],3,1.8);}
+   for(const d of site.doors){const want=d.interlocked?false:doorWanted(d,player,npcs,dt)??(Math.hypot(d.x-player.x,d.z-player.z)<2.8||npcs.some(p=>Math.hypot(d.x-p.x,d.z-p.z)<1.9));stepDoor(d,want,dt,[player,...npcs],3,1.8);}
   },
   // A switch by a sealed door: true when the hand found one.
   press(){

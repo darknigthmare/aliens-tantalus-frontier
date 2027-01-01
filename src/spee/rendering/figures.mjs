@@ -170,7 +170,10 @@ export function buildWeapon(id,finish='issue',parts={}){
   g.userData.sculpted=!!(HELD[platform]&&machineReady(platform));
   g.name=id;g.userData.platform=platform;
   if(p?.smart)carriage(primitives(),g,p);
-  return p?armPaint(T,finishArm(primitives(),g,p,parts),p,paint,parts):g;
+  if(!p)return g;
+  finishArm(primitives(),g,p,parts);
+  fitHandles(g.userData,p);
+  return armPaint(T,g,p,paint,parts);
  }finally{paintJob=previous;}
 }
 export function buildFeed(id,finish='issue',parts={}){
@@ -210,9 +213,10 @@ export function animateWeapon(g,shotAge=Infinity,grenadeAge=Infinity,handling={}
   g.userData.serviceGrip=read>0&&drum?
    g.userData.fore.map((v,i)=>v+(drum.position.getComponent(i)+[.069,.043+.044*Math.sin(t*Math.PI),.026-.052*t][i]-v)*read):
    weight>0&&part?g.userData.fore.map((v,i)=>v+(part.position.getComponent(i)+(progress>.72?[0,-.029,-.001]:[0,.072,-.005])[i]-v)*weight):null;
+  serviceReadout(g,handling);
   return 0;
  }
- if(g)serviceArm(g,shotAge,handling);
+ if(g){serviceArm(g,shotAge,handling);serviceReadout(g,handling);}
  if(platform!=='m37a2_shotgun'&&platform!=='m41a_pulse_rifle')return 0;
  const underbarrel=platform==='m41a_pulse_rifle',age=underbarrel?grenadeAge:shotAge;
  const pump=g.getObjectByName('pump');if(!pump)return 0;
@@ -284,6 +288,69 @@ const braceG=side=>G('brace'+side,()=>{const at=(y,x)=>{let i=0;while(i<TRUNK.le
  path.forEach(([y,f],i)=>{const cx=.098-.02*Math.max(0,.15-y);for(let q=0;q<4;q++){const off=q<2?.0065:.0015,xx=cx+(q===0||q===3?-.017:.017),[z,r]=at(y,xx);P.push(side*xx,y+(f===0?off+.004:0),z+f*(r+off));U.push(q/3,i/6);}});
  const n=path.length;for(let i=0;i<n-1;i++)for(let q=0;q<4;q++){const a=i*4+q,b=i*4+(q+1)%4,c=a+4,d=b+4;side>0?I.push(a,b,c,b,d,c):I.push(a,c,b,b,c,d);}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g;});
+// One personal countermeasure on the same head/neck anchors as the M10.
+// The transparent pressure screen is a separate mission seal.
+function countermeasure(chest,skull,o,helmet){
+ const id=o.environment;
+ if((!id||id==='none')&&!o.bioSeal)return null;
+ const rubber=mat('rub',0x1b201d,{rough:.85}),metal=mat('gun',0x49514d,{rough:.34,metal:.64});
+ const copper=mat('brass',0xb7713f,{rough:.42,metal:.72});
+ const status=mat('filterLed',0x67d2af,{emissive:0x42c8a9,glow:.68});
+ const label=(g,n)=>{g.name=n;return g;};
+ const radius=.133;
+ function arc(g,r0,r1,h,y,m,z=.009){
+  const k=[r0,r1,h].join('-');
+  const geo=G('face-screen'+k,()=>new T.CylinderGeometry(r0,r1,h,32,1,true,-1.24,2.48));
+  return add(g,geo,m,0,y,z);
+ }
+ if(id==='filter'){
+  const g=label(group(skull,0,-.055,.084),id);
+  add(g,plateG(.102,.078,.05,.79),rubber,0,0,0,-.18);
+  for(const s of [-1,1]){
+   const c=group(g,s*.046,.002,.001);c.rotation.y=s*.54;
+   add(c,cylG(.023,.026,.032,20),metal,0,0,.011,Math.PI/2);
+   add(c,cylG(.024,.024,.007,20),copper,0,0,.021,Math.PI/2);
+   add(c,cylG(.019,.019,.004,20),rubber,0,0,.027,Math.PI/2);
+   for(let j=-1;j<2;j++)add(c,boxG(.025,.002,.002),metal,0,.007*j,.03);
+   add(g,boxG(.009,.014,.078),rubber,s*.067,.011,-.038,.37,s*-.34);
+  }
+  add(g,plateG(.022,.016,.009),metal,0,-.004,.026);add(g,boxG(.014,.003,.003),status,0,0,.031);
+ }else if(id==='thermal'||id==='shield'){
+  const g=label(group(chest),id),warm=id==='thermal';
+  const inner=warm?mat('cloth',0xada58a,{rough:.98}):mat('web',0x374846);
+  add(g,loft('insulated-col',[[.392,.137,.119],[.402,.145,.131],[.432,.113,.108],[.462,.092,.084],[.475,.081,.073]],32),inner);
+  const outer=warm?mat('cloth',0x594a35,{rough:.96}):copper;
+  for(let i=0;i<3;i++){
+   const h=.412+i*.017,r=.101-i*.012;
+   const band=add(g,cylG(r+.021,r+.025,.007,30),outer,0,h,-.001);
+   band.scale.x=1.09;
+  }
+  add(g,plateG(.05,.049,.025),rubber,0,.427,.112,-.56);
+  add(g,plateG(.039,.036,.009),outer,0,.433,.122,-.56);
+  if(!warm)for(const s of [-1,1]){
+   add(g,plateG(.052,.031,.027),metal,s*.097,.421,.084,-.32,s*.71);
+   add(g,boxG(.026,.005,.009),status,s*.102,.424,.095,-.32,s*.71);
+  }
+ }else if(id==='shutters'){
+  const g=label(group(skull),id),olive=mat('armor',0x726842,{rough:.61,metal:.24});
+  arc(g,.147,.147,.06,.008,mat('stormLens',0xa16f21,{rough:.14,metal:.51,opacity:.37})).castShadow=false;
+  for(let j=0;j<4;j++)arc(g,.159,.149,.007,.039-j*.011,olive);
+  arc(g,.15,.147,.009,-.022,rubber);
+  for(const s of [-1,1])add(g,plateG(.025,.072,.054),rubber,s*.133,.01,.042,0,s*.14);
+ }
+ if(!o.bioSeal||helmet!=='m10')return null;
+ const visor=label(group(skull),'bio-seal');
+ const lens=mat('sealLens',0x83aeb3,{rough:.08,metal:.46,opacity:.24});
+ lens.depthWrite=false;
+ arc(visor,radius,.119,.133,-.021,lens).castShadow=false;
+ arc(visor,radius+.001,radius,.011,.044,rubber);
+ arc(visor,.12,.118,.009,-.087,rubber);
+ for(const s of [-1,1]){
+  add(visor,plateG(.014,.143,.024),rubber,s*.119,-.02,.049,0,s*.1,-s*.098);
+  add(visor,boxG(.012,.006,.007),status,s*.111,-.062,.062);
+ }
+ return visor;
+}
 // Pieces that tell where the marine has been. c: chest group, f: head group (origin at the centre of the skull).
 function keepsakes(chest,f,o,wearsHelmet,web){
  if(o.scarf){const c=mat('jk',o.scarf,{rough:.97});add(chest,loft('scarf',[[.39,.12,.09,-.01],[.4,.13,.1,-.004],[.44,.112,.1,.006],[.475,.092,.09,.008],[.482,.08,.078,.004]],24),c);add(chest,plateG(.09,.2,.03,.4),c,.05,.33,.135,-.12,0,.12);}
@@ -301,9 +368,11 @@ export function buildHuman({outfit='marine',skin=1,hair=1,scale=1,weapon,receive
  const o=look?{boots:0x1b1a18,...look,weapon:OUTFITS.marine.weapon,lamp:look.lamp??Boolean(look.armor)}:OUTFITS[outfit]??OUTFITS.civil;bald||=Boolean(o.shaved);
  if(humansReady()&&!o.yautja){const male=o.joe||(sex?sex==='male':seed%2===0||outfit==='marine'&&seed%3!==1),hat=helmet??o.helmet,wid=weapon===undefined?o.weapon:weapon;
   const rigged=hmsEnabled&&armProfile(wid)?.smart&&machineReady('m56_hms');
-  const h=buildModelHuman(rigged&&o.kit?.includes('eyepiece')?{...o,kit:o.kit.filter(id=>id!=='eyepiece')}:o,{offPose:receiver?TRACKER_LEFT:null,supportCurl:parts.grip?0:supportCurl(HELD[modelWeapon(wid)]?.left),triggerPose:machineReady(modelWeapon(wid))?FIRING_HAND[modelWeapon(wid)]:null,sex:male?'male':'female',skin:SKIN[skin%5],hairHex:HAIR[o.joe?0:skin%5>2&&[2,3,5].includes(hair%6)?0:hair%6],seed,scale,child,outfit,wearsHelmet:hat===true?'m10':hat,bald,age:child?-.6:age??((seed*37)%10)/11,headgear:(f,sculpted)=>headgear(f,sculpted?'visor':hat,o,()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),mat('web',0x3b3a2c,{rough:.95}),null),
-   extras:h=>{const c=group(h.chest,0,h.fit.sh.y-.372,h.fit.sh.z+.006),web=mat('web',0x3b3a2c,{rough:.95});keepsakes(c,h.f,o,hat,web);if(o.vest)add(c,loft('vest',[[-.07,.176,.132,0],[.1,.186,.14,.006],[.28,.212,.156,.002],[.37,.19,.136,-.008],[.41,.15,.11,-.01]]),mat('vest',o.vest,{rough:.95}));if(o.tabs)for(const q of [-1,1])add(c,boxG(.03,.012,.004),mat('tab',0xc9b26a,{metal:.7,rough:.35}),q*.05,.405,.085,-.9);}});
-  const w=wid?buildWeapon(wid,finish,parts):null;if(w){h.body.add(w);h.weapon=w;if(w.userData.mount&&machineReady('m56_harness')&&!o.coat)rigSmartgun(h,Boolean(o.armor));if(rigged)h.hms=createSmartgunHms(T,h,buildMachine('m56_hms'));}return h;}
+  const w=wid?buildWeapon(wid,finish,parts):null;
+  const {left,right}=w?.userData??{};
+  const h=buildModelHuman(rigged&&o.kit?.includes('eyepiece')?{...o,kit:o.kit.filter(id=>id!=='eyepiece')}:o,{offPose:receiver?TRACKER_LEFT:left?.angles?left:null,supportCurl:supportCurl(left),triggerPose:right?.angles?right:null,sex:male?'male':'female',skin:SKIN[skin%5],hairHex:HAIR[o.joe?0:skin%5>2&&[2,3,5].includes(hair%6)?0:hair%6],seed,scale,child,outfit,wearsHelmet:hat===true?'m10':hat,bald,age:child?-.6:age??((seed*37)%10)/11,headgear:(f,sculpted)=>headgear(f,sculpted?'visor':hat,o,()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),mat('web',0x3b3a2c,{rough:.95}),null),
+   extras:h=>{const c=group(h.chest,0,h.fit.sh.y-.372,h.fit.sh.z+.006),web=mat('web',0x3b3a2c,{rough:.95});keepsakes(c,h.f,o,hat,web);h.bioSeal=countermeasure(c,h.f,o,hat);if(o.vest)add(c,loft('vest',[[-.07,.176,.132,0],[.1,.186,.14,.006],[.28,.212,.156,.002],[.37,.19,.136,-.008],[.41,.15,.11,-.01]]),mat('vest',o.vest,{rough:.95}));if(o.tabs)for(const q of [-1,1])add(c,boxG(.03,.012,.004),mat('tab',0xc9b26a,{metal:.7,rough:.35}),q*.05,.405,.085,-.9);}});
+  if(w){h.body.add(w);h.weapon=w;if(w.userData.mount&&machineReady('m56_harness')&&!o.coat)rigSmartgun(h,Boolean(o.armor));if(rigged)h.hms=createSmartgunHms(T,h,buildMachine('m56_hms'));}return h;}
  const camoCloth=()=>mat('camo',0xffffff,{map:camoMap(o.camo),rough:.92}),root=new T.Group(),cloth=c=>c==='camo'?camoCloth():mat(o.sealed?'suit':'cloth',c,{rough:.92,metal:0});
  const top=cloth(o.top),legs=cloth(o.legs),boot=mat('boot',o.boots,{rough:.6}),sk=o.joe?mat('joe',0xd9cfc0,{rough:.38}):o.yautja?mat('yt',0x8a7d4c,{rough:.55}):mat('skin',SKIN[skin%5],{rough:.62}),armor=o.armor?mat('armor',o.armor,{rough:.6,metal:.2}):null,web=mat('web',0x3b3a2c,{rough:.95});
  const body=group(root),pelvis=group(body,0,.95,0),chest=group(body,0,1.08,0),head=group(body,0,1.52,0);
@@ -328,6 +397,7 @@ export function buildHuman({outfit='marine',skin=1,hair=1,scale=1,weapon,receive
    const line=z>0?.42+.16*z-.5*Math.max(0,Math.abs(x)-.62):-.05-.5*Math.max(0,-z)*(seed%3===2?1.6:1),k=Math.max(0,Math.min(1,(y-line)*7)),lock=.0035*Math.sin(x*21+w[0]+Math.sin(z*9)*2)+.003*Math.sin(z*26+x*7+w[1]);const e=k*(.0115+(seed%3===1?.006:0)+.007*Math.max(0,z)*Math.max(0,y)+lock)-(1-k)*.034;const L=Math.hypot(x*.0765,y*.113,z*.0985)||1;p.setXYZ(i,x*.0765*(1+e/L),y*.113*(1+e/L)+.001,z*.0985*(1+e/L)-.002);}g.computeVertexNormals();return g;}),h);if(seed%3===1&&!male)add(f,ballG(.036,16,12),h,0,.045,-.118);}
  if(wearsHelmet)headgear(f,wearsHelmet===true?'m10':wearsHelmet,o,camoCloth,web,sk);
  keepsakes(chest,f,o,wearsHelmet,web);
+ const bioSeal=countermeasure(chest,f,o,wearsHelmet);
  if(o.yautja){const mk=mat('mask',0x8d8f8c,{rough:.35,metal:.8});add(f,plateG(.19,.24,.16,.5),mk,0,.01,.05);for(const s of [-1,1])add(f,boxG(.045,.014,.02),mat('mv',0x1a0a02,{emissive:0xffb347,glow:.8}),s*.045,.03,.132,0,0,s*.2);const dr=mat('dr',0x17120e,{rough:.7});for(let i=0;i<11;i++){const a=(i/10-.5)*3.6;add(f,capG(.013,.28),dr,Math.sin(a)*.115,-.09,-.02-Math.cos(a)*.1,.25,0,Math.sin(a)*.25);}add(chest,plateG(.16,.1,.24,.3),mk,.22,.45,-.02);}
  const limb=(r0,r1,r2,la,lb,m1,m2,end)=>{const a=group(body),b=group(body),arm=r0<.07;
   const u=add(a,limbGeo(`u${r0}`,la,arm?[[-.115,.014],[-.085,r0*.6],[-.01,r0*.96],[.12,r0*1.02,r0*1.06],[.38,r0*.94,r0,.003],[.7,r1*1.02],[.94,r1*.98],[1.06,r1*.86],[1.1,.01]]:[[-.13,.03],[-.09,r0*.9],[.06,r0*1.08],[.35,r0,r0*1.04,.006],[.72,r1*1.1,r1*1.12,.006],[.95,r1*1.0,r1*1.04,.006],[1.06,r1*.8],[1.09,.01]]),m1);
@@ -339,7 +409,7 @@ export function buildHuman({outfit='marine',skin=1,hair=1,scale=1,weapon,receive
  }
  const wid=weapon===undefined?o.weapon:weapon,w=wid?buildWeapon(wid,finish,parts):null;if(w)body.add(w);
  root.scale.setScalar(scale);
- return {root,body,pelvis,chest,head,arms,legs:leg,weapon:w,kind:'human',phase:seed*1.7,seed,t:0,blend:0,fall:0,outfit};
+ return {root,body,pelvis,chest,head,bioSeal,arms,legs:leg,weapon:w,kind:'human',phase:seed*1.7,seed,t:0,blend:0,fall:0,outfit};
 }
 // The marine's own forearm as seen from the eyes: elbow off screen, wrist at the grip, fingers closed on it.
 export function buildForearm(from,to,{look=null,skin=1,left=false}={}){
@@ -379,6 +449,7 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   else{wx=-.135-.02*low+ix;wy=(u.top&&h.model?hy+.092-u.top:hy-.045)-.27*low;wz=(u.stockless?.18:carbine?.13*(F.k??1):.27)-.03*low+.445*sy*.6;}
   W.position.set(wx+sway,wy+bob*.4+breath,wz);W.rotation.set(-pitch*a+low*(u.hip?.12:.52),low*(u.pistol?.2:u.hip?.12:.62)+.03*a,0);
   if(u.mount&&weaponPitch!==null||grenadeBusy&&grenadeAge<.12||flameBusy)W.rotation.set(-(weaponPitch??pitch),weaponYaw,0,'YXZ');const action=weaponHandling.action;
+  if(!weaponPitch&&!action&&!cast&&!weaponHandling.job&&shotAge>.18)posturalOffset(W,weaponHandling.posture,true);
   if(u.mount)supportedBody(W,weaponHandling.arm);
   const job=weaponHandling.job;
   if(job&&W.name===job.id){
@@ -395,7 +466,12 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   }
   if(action){
    const t=action.progress,rise=Math.sin(Math.PI*t);
-   if(action.action==='inspect'||action.action==='check'){W.position.y+=rise*.105;W.rotateZ(-rise*.53);W.rotateY(.38*rise);}
+   if(action.action==='inspect'&&u.drill){
+    const frame=inspectPose(u.drill,t);
+    W.position.y+=(.127+frame.y*.39)*frame.rise;
+    W.position.x-=frame.x*frame.rise*.38;
+    W.rotateZ(frame.roll*frame.rise*.52);W.rotateY(frame.yaw*frame.rise*.55);
+   }else if(action.action==='check'){W.position.y+=rise*.105;W.rotateZ(-rise*.53);W.rotateY(.38*rise);}
    if(action.action==='holster'||action.action==='switch'){const down=action.action==='switch'?rise:action.fromBelt?1-t:t;W.position.y-=down*.22;W.rotateX(.72*down);}
    if(action.action==='reload'&&!u.hip)W.rotateZ(-rise*.49);
   }
@@ -405,8 +481,8 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   if(h.model){
    // Alternate wrist reach and the rigid support envelope; neither limb nor arm linkage may stretch.
    if(h.rig)for(let pass=0;pass<12;pass++){let error=0;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right,i?u.serviceWeight:0),correction=v(20,0,0,0).copy(wrist).sub(h.arms[i].end);error=Math.max(error,correction.lengthSq());if(correction.lengthSq()>1e-14){W.position.sub(correction);W.updateMatrix();carry(h,W);grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore)).applyMatrix4(W.matrix);}}if(error<1e-14)break;}
-   // Keep the rigid carbine inside both wrists' reach; keep both arm segments and the weapon at their shipped scale.
-   if(carbine||!h.rig&&u.kind&&!u.single)for(let pass=0;pass<6;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right,i?u.serviceWeight:0),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore));fore.z+=pump;fore.applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
+   // Bring the rigid arm within reach. A one-handed tool only follows the right wrist.
+   if(carbine||!h.rig&&u.kind)for(let pass=0;pass<6;pass++){let moved=false;for(let i=u.single?0:1;i>=0;i--){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right,i?u.serviceWeight:0),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(...(u.serviceGrip??u.fore));fore.z+=pump;fore.applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}
    hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null),u.serviceWeight);}
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
   if(u.single){const L=h.arms[1];reach(L,sl,v(7,sl.x+.035,sl.y-.5,sl.z+.03+Math.cos(ph)*.1*m),v(9,.45,-.2,-1));if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}}
@@ -447,6 +523,9 @@ function settle(h,cheek,talk,dead,open=0){
  const t=h.t+h.seed*1.3,c=t%4.1,b=dead?1:c<.16?1-Math.abs(c-.08)/.08:0,m=talk?Math.max(0,Math.sin(t*13)*.5+Math.sin(t*7.3)*.35+.15):0;h.pose({grip:h.weapon?1-open:0,trigger:h.weapon?1-open:0,blink:b,talk:dead?.25:m*.8});}
 // Close a hand on a point of the weapon: palm frame first, then the wrist, then the arm that carries it.
 import {FIRING_HAND,TRACKER_LEFT,firingAxes} from './trigger-contact.mjs';
+import {inspectPose,posturalOffset} from './weapon-drills.mjs';
+import {serviceReadout} from './weapon-feeds.mjs';
+import {fitHandles} from './weapon-handles.mjs';
 let _hm,_hb,_firingAngle;function hold(h,i,at,wq,from,pole,palm,service=0){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;
  // Right: fingers forward around the pistol grip, thumb up. Left: palm up under the fore-end, fingers across.
  if(palm==='vertical'){Y.set(i?.10:-.10,.30,-1);Z.set(0,1,.22);}else if(palm==='under'){Y.set(-.86,-.5,-.12);Z.set(-.1,0,1);}else if(palm==='across'){Y.set(.15,.35,-1);Z.set(-1,0,0);}else if(palm==='cup'){Y.set(.55,.25,-.8);Z.set(-.25,1,.1);}else if(!i){Y.set(-.10,.30,-1);Z.set(0,1,.22);}else{Y.set(.86,-.62,-.12);Z.set(.1,0,1);}
@@ -503,7 +582,8 @@ export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){
    const shape=i?u.left??(u.pistol?'cup':null):u.right;
    const aim=target.fromArray(at[i]);if(i)aim.z+=lastShift;
    const wrist=hold(h,i,aim,q,shoulder,pole,shape,reachWeight);
-   if(group&&weight>0){
+   if(group&&weight>0||shape?.fitted){
+    // A folded sentry is held by its high crossbar, even at rest.
     correction.copy(wrist).sub(h.arms[i].end);
     if(correction.lengthSq()>1e-11){
      // Lean the shoulder into a long reach while preserving both lengths.

@@ -108,7 +108,7 @@ export function lockerScreen({c,tab,part,group,back,h,btn,show,studio:st,tr,L,la
    const picker=h('select',{cls:'issue-cut','data-kit-slot':'','aria-label':L('kitTab')},choices.map(([k,t])=>h('option',{value:k,selected:k===part},t)));
    picker.onchange=()=>{
     state.part=picker.value;
-    state.focus=['head','eyes','markHelm'].includes(state.part)?'head':['body','chest','markChest','markBack','strap','paint','jacketCut','armCut'].includes(state.part)?'chest':'full';
+    state.focus=['head','eyes','markHelm','environment'].includes(state.part)?'head':['body','chest','markChest','markBack','strap','paint','jacketCut','armCut'].includes(state.part)?'chest':'full';
     render();body.scrollTop=0;
    };
    body.append(picker);

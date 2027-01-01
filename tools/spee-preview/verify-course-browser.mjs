@@ -136,7 +136,14 @@ try{
  for(const [i,step] of [[1,0,3.54,0,5,1.52],[2,0,13.54,0,15,1.52],[3,-1.7,17.4,-1.72,18.65,.10],
   [4,0,23.4,0,25,1.52],[5,2.38,21.6,3.98,21.6,1.27]].entries()){
   const snap=await act('tool',step);results.jobs.push(snap);
-  assert.equal(snap.job,jobs[i]);await shot(13+i+'-'+snap.job);
+  assert.equal(snap.job,jobs[i]);
+  const prompt=await page.locator('#pr').evaluate(el=>{
+   const r=el.getBoundingClientRect();
+   return {text:el.innerText,key:el.querySelector('b,kbd')?.innerText,inView:r.right<=innerWidth&&r.left>=0};
+  });
+  assert.equal(prompt.key,'◉');assert.ok(prompt.inView);
+  assert.match(prompt.text,/Maintenir le tir/);
+  await shot(13+i+'-'+snap.job);
   const done=await act('finish');assert.equal(done.done,i+1);
  }
  results.recovery=await act('tool',[0]);assert.equal(results.recovery.done,6);

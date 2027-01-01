@@ -1,4 +1,5 @@
 import {armProfile} from '../core/armory.mjs';
+import {createFieldWeatherAudio} from './field-weather-audio.mjs';
 import {createWeaponAudio} from './weapon-audio.mjs';
 // V192 — Sound of the 3D game, synthesised at run time. No sample, no recording.
 export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globalThis.webkitAudioContext;return C?new C():null;}){
@@ -11,7 +12,7 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
  const once=(id,gap,fn)=>{if(!ready())return;const n=c.currentTime;if(n-(last[id]??-9)<gap)return;last[id]=n;fn();};
  const bench=()=>ready()?{c,out,fx:busF,amb:busA,noise,get pos(){return pos;}}:null;
  return {
-  unlock,weapons:createWeaponAudio(bench),get running(){return ready();},
+  unlock,weapons:createWeaponAudio(bench),weather:createFieldWeatherAudio(bench),get running(){return ready();},
   // For a place that makes its own sounds: the context, the two volumes of the player and the head.
   bench,setVolume(v){volume=v;if(out)out.gain.value=v;},setMix(m){mix={...mix,...m};if(busF){busF.gain.value=mix.fx;busA.gain.value=mix.amb;busM.gain.value=mix.music;}},
   // Score: a low bed that tightens with danger, and rare notes a semitone apart. Nothing is recorded; it is played as you play.
