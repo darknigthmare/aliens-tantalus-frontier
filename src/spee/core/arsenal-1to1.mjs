@@ -156,6 +156,7 @@ export function createUscmArsenalLoadout(checkpoint=null){
   feeds,capacity,
   get equipped(){return !ground.has(activeWeapon);},
   get locationRevision(){return ground.generation;},
+  projectGround:ground.project,
   get dropped(){return ground.list;},
   get droppedIds(){return ground.ids;},
   get dropCount(){return ground.size;},

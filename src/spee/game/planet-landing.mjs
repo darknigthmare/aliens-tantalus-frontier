@@ -1,8 +1,7 @@
-// Fixed local coordinates for walkable entities while the flight renderer
-// keeps its floating origin under the observer. All coordinates are metres.
-import {terrainProfile,terrainHeight,terrainFrame,terrainPoint,terrainCoordinates,terrainRelative} from './planet-terrain.mjs';
-import {mapWater} from './planet-maps.mjs';
-import {dot} from '../core/spatial.mjs';
+// The ramp remains in the landing datum. Walking and driving can carry a
+// second local frame anywhere on the same planet.
+import {createDatum,TRAVERSE} from './planet-datum.mjs';
+import {terrainHeight} from './planet-terrain.mjs';
 import {at,clamp,STAGE,wrap} from './patrol-chart.mjs';
 import {cargoLocalPose} from './dropship-cargo.mjs';
 
@@ -23,31 +22,12 @@ export function evaluateLanding(body,lat,lon,yaw=0){
  const land=createLandingGround(body,{lat,lon:wrap(lon),yaw:wrap(yaw),hasAPC:true});
  const result=landingReport(land);land.dispose();return result;
 }
-const xyz=(b,x,y,z)=>[0,1,2].map(i=>b.west[i]*x+b.up[i]*y+b.north[i]*z);
 export function createLandingGround(body,{lat,lon,yaw,hasAPC}){
- const profile=terrainProfile(body),basis=terrainFrame(lat,lon);
- const floorM=terrainHeight(body,lat,lon),origin=terrainPoint(body,lat,lon,floorM),radius=body.radiusM+floorM;
+ const home=createDatum(body,{lat,lon}),{profile,basis,floorM,origin}=home;
  const deck={x:0,y:0,z:0,yaw,halfWidth:2.46,start:4.65,end:STAGE+3.1,fade:3.5,active:false};
- const cache=new Map();
- let pads=null,works=null;
- function sample(x,z){
-  const key=x+':'+z,hit=cache.get(key);
-  if(hit)return hit;
-  const lateral=x*x+z*z;
-  const radial=h=>Math.sqrt(Math.max(0,(body.radiusM+h)**2-lateral));
-  let y=radial(floorM),coord,h;
-  // Iterate the radial DEM intersection for this vertical line. This
-  // retains curvature on small satellites as well as local slope.
-  for(let i=0;i<5;i++){
-   coord=terrainCoordinates(body,xyz(basis,x,y,z));h=terrainHeight(body,coord.lat,coord.lon);
-   const v=radial(h),dy=Math.abs(v-y);y=v;
-   if(dy<.00005)break;
-  }
-  const sea=profile.water&&(mapWater(body,coord.lat,coord.lon)??h<=0);
-  const a={y:y-radius,lat:coord.lat,lon:coord.lon,h,sea};
-  if(cache.size>=1536)cache.clear();
-  cache.set(key,a);return a;
- }
+ let active=home,pads=null,works=null;
+ const frame=x=>active!==home&&x>TRAVERSE.offset*.5?active:home;
+ const sample=(x,z)=>frame(x).sample(x,z);
  const local=(x,z)=>cargoLocalPose({x,y:0,z,yaw:0},deck);
  const elevations=[];let wetPad=false;
  for(const a of [-2,0,2])for(const b of [-7,-2,2,6,9,13,16]){
@@ -75,25 +55,22 @@ export function createLandingGround(body,{lat,lon,yaw,hasAPC}){
   const level=pads?pads.floor(x,z,y):y;
   return works?works.floor(x,z,level):level;
  }
- function point(x,y,z){return xyz(basis,x,y+radius,z);}
+ const point=(x,y,z)=>frame(x).point(x,y,z);
  function observe(p){
-  const c=terrainCoordinates(body,point(p.x,p.y,p.z));
-  const frame=terrainFrame(c.lat,c.lon),cos=Math.cos(p.pitch);
-  const aim=xyz(basis,Math.sin(p.yaw)*cos,Math.sin(p.pitch),Math.cos(p.yaw)*cos);
+  const c=frame(p.x).lift(p);
   // Preserve the radial altitude while reporting clearance to the real
   // floor in a gallery or excavation, not the untouched planet above it.
   const floor=works?.floor(p.x,p.z,null);
-  return {...c,heightM:floor==null?c.altitudeM-terrainHeight(body,c.lat,c.lon):p.y-floor,
-   yaw:Math.atan2(dot(aim,frame.west),dot(aim,frame.north)),pitch:Math.asin(clamp(dot(aim,frame.up),-1,1))};
+  return {...c,heightM:floor==null?c.altitudeM-terrainHeight(body,c.lat,c.lon):p.y-floor};
  }
- function relative(f){
-  const frame=terrainFrame(f.lat,f.lon),p=terrainRelative(body,frame,origin);
-  const row=(axis,t)=>[dot(axis,basis.west),dot(axis,basis.up),dot(axis,basis.north),t];
-  return [...row(frame.west,p.x),...row(frame.up,p.y),...row(frame.north,p.z),0,0,0,1];
- }
+ const relative=f=>active.relative(f);
  return {body,profile,basis,floorM,origin,deck,sample,ground,approach:(x,z)=>deckHeight(x,z,sample(x,z).y),local,observe,relative,point,
+  get track(){return pads?.track;},
+  home,frame,get current(){return active;},get away(){return active!==home;},
+  useFrame(next){if(active!==home&&active!==next)active.dispose();active=next;},
   wet:(x,z)=>sample(x,z).sea&&!pads?.dry(x,z),
   setFoundations(plan){pads=plan;},setGeology(plan){works=plan;},
   reserved:(x,z,r)=>!!pads?.reserved(x,z,r)||!!works?.reserved(x,z,r),
-  dispose(){pads=works=null;cache.clear();}};
+  homeReserved:(x,z,r)=>!!pads?.homeReserved?.(x,z,r)||!!works?.reserved(x,z,r),
+  dispose(){pads=works=null;active.dispose();home.dispose();}};
 }

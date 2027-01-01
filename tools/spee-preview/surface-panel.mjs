@@ -1,3 +1,4 @@
+import {surveyed,localCourse,surfaceEntries,waypoint} from './ground-bearing.mjs';
 import {createSurfaceChart} from './surface-chart.mjs';
 import {outposts} from '../../src/spee/game/planet-outposts.mjs';
 import {measureSurface} from '../../src/spee/game/flight-corridor.mjs';
@@ -9,16 +10,22 @@ export function surfacePanel(m){
  const mutable=!here&&body.landable&&!s.plan&&s.mode!=='distress';
  const map=h('canvas',{'data-surface-chart':''}),side=h('aside',{cls:'nav-detail'});
  const progress=h('p',{cls:'nav-ink',role:'status'}),lookup=h('div',{cls:'nav-lookup'});
- const history=sim.history();
+ const history=sim.history(),marks=surveyed(sim.site),route=sim.site?.destination;
+ const guiding=here&&!!sim.site.navigate;
+ const landmarks=surfaceEntries(marks,body,f,fr);
  const safeAltitude=mutable&&['station','berth'].includes(s.mode);
  const locations=outposts(body),title=asName(body,fr);
  let marker=null,closed=false,epoch=0,waiting=false,cursor=null,entry=null;
- const picked=()=>cursor??s.target??f;
- const chart=createSurfaceChart(map,{fr,onSelect:p=>pick(p)});
- const sync=()=>chart.update({body,lat:f.lat,lon:f.lon,yaw:f.yaw,quality:opt.quality,history,sun:f.subsolar,target:picked()});
+ const picked=()=>cursor??(here?route??f:s.target??f);
+ const chart=createSurfaceChart(map,{fr,onSelect:pick});
+ const sync=()=>chart.update({body,lat:f.lat,lon:f.lon,yaw:f.yaw,quality:opt.quality,history,marks,sun:f.subsolar,target:here?cursor??route:picked()});
  const centre=(p,zoom=false)=>{
   chart.center(p.lat,p.lon);
   if(zoom)chart.zoom(7);
+ };
+ const overview=()=>{
+  const area=localCourse(body,f,picked());
+  chart.center(area.lat,area.lon);chart.zoom(area.zoom/chart.status().zoom);
  };
  const coord=(axis,min,max)=>h('input',{type:'text',inputMode:'decimal',maxLength:14,
   autocomplete:'off','data-angle':axis,'aria-label':axis,min,max});
@@ -93,12 +100,15 @@ export function surfacePanel(m){
   yaw.value=decimal((-(q.yaw??s.yaw)*DEG+360)%360,2,fr);
   side.replaceChildren(...[badge(here?l('Site actuel','On the ground'):!mutable?l('Lecture seule','Read only'):
    ready?l('Pose autorisée','Cleared to land'):l('Pose interdite','No landing'),mutable&&!ready?'warning':''),
-   h('h3',{},name),ink(coordinate(q,fr,5),'code'),marker&&ref?ink(l('Distance au poste','Offset from site')+' · '+distance(ref.distanceM,fr)):null,
+   h('h3',{},name),ink(coordinate(q,fr,5),'code'),!here&&marker&&ref?ink(l('Distance au poste','Offset from site')+' · '+distance(ref.distanceM,fr)):null,
    pairs([l('Arc au sol','Ground arc'),distance(d.distanceM,fr)],[l('Relèvement','Bearing'),heading(d.bearing)],
     Number.isFinite(q.groundM)&&[l('Altitude terrain','Terrain height'),distance(q.groundM,fr)],
     Number.isFinite(q.clearanceM)&&[l('Dénivelé','Unevenness'),decimal(q.clearanceM,2,fr)+' m'],
     ready&&s.hasAPC&&['M577',q.apcReady?l('Accès libre','Ramp clear'):l('Reste à bord','Stays aboard'),q.apcReady?'':'hot']),
    mutable&&!ready?ink(why(reason??'target',fr),'warning'):null,!body.landable?ink(why('noSurface',fr),'warning'):null,
+   guiding?row(key(l('Guider vers ce point','Guide to this point'),()=>go('navigate',waypoint(q,marker)),'waypoint',{cls:'main',disabled:d.distanceM<.5}),
+    route?key(l('Retirer le repère','Clear bearing'),()=>go('navigate',null),'cancelWaypoint'):null):null,
+   guiding?ink(l('Le cap est direct. Contournez les obstacles sur le terrain.','Direct bearing. Steer around obstacles on the ground.')):null,
    mutable?key(l('Autre site proche','Find alternate'),alternate,'safe',{disabled:waiting,cls:'nav-fill'}):null,
    earth&&h('div',{cls:'nav-dem'},badge(dataset.active&&relief.used(q)?l('Relief fin','Fine terrain'):l('Atlas terrestre','Earth atlas')),
     safeAltitude?key(waiting?l('Interrompre','Cancel'):l('Charger le relief local','Load local terrain'),request,'terrain',{cls:'nav-fill'}):
@@ -107,24 +117,28 @@ export function surfacePanel(m){
     safeAltitude?ink(l('Tuiles publiques selon disponibilité. Le dernier relevé est sauvegardé.','Public tiles where available. The latest patch travels with the save.')):null),
    mutable?key(l('Lancer la descente','Begin descent'),()=>go('approach'),'descend',{disabled:!ready||waiting,cls:'main nav-fill'}):null].filter(Boolean));
  }
- const rows=[...history.map((p,i)=>({name:l('Site visité ','Visited site ')+(history.length-i),id:'old/'+i,point:p,detail:coordinate(p,fr,2)})),
+ const rows=[...landmarks,...history.map((p,i)=>({name:l('Site visité ','Visited site ')+(history.length-i),id:'old/'+i,point:p,detail:coordinate(p,fr,2)})),
   ...locations.map(item=>({name:asName(item,fr),id:item.id,search:item.fr+' '+item.en,detail:coordinate(item,fr,1),item}))];
  if(rows.length){
-  entry=search({source:rows,hint:l('Chercher un lieu','Search sites'),selected:()=>marker?.id,
-   onSelect:q=>{if(q.item)location(q.item);else{pick(q.point);centre(q.point);}}});
+  entry=search({source:rows,hint:l('Chercher un lieu','Search sites'),selected:()=>landmarks.find(r=>r.item===marker)?.id??marker?.id,
+   onSelect:q=>{if(q.item)location(q.item);else{pick(q.point);centre(q.point);}if(here)overview();}});
   lookup.append(entry.root);
  }else lookup.append(badge(l('Reconnaissance','Survey')),ink(l('Aucun repère local. Choisissez un site sur la carte.',
   'No local landmarks. Select a point on the chart.')));
  const main=h('figure',{},map,
   controls(chart,()=>centre(picked(),true),()=>{chart.zoom(.0000005);centre({lat:0,lon:0});},[
-   key(l('Position','Position'),()=>centre(f),'position'),key(l('Sous le vaisseau','Below ship'),()=>{pick(f);centre(f);},'subcraft')]),
-  ink(l('Glisser pour explorer · molette ou pincement pour zoomer · cliquer pour viser. L’orange signale une zone interdite.',
+   key(l('Position','Position'),()=>centre(f),'position'),here?key(l('Trajet','Course'),overview,'groundFit'):
+    key(l('Sous le vaisseau','Below ship'),()=>{pick(f);centre(f);},'subcraft')]),
+  here?ink(l('Sélectionnez un symbole ou son nom. La liste donne aussi accès aux points superposés.','Pick a symbol or its name. The list also includes overlapping points.')):ink(l('Glisser pour explorer · molette ou pincement pour zoomer · cliquer pour viser. L’orange signale une zone interdite.',
      'Drag to explore · scroll or pinch to zoom · click to aim. Orange marks unsafe terrain.')),
-  form,ink(l('Latitude nord et longitude est positives. Le cap règle l’axe de sortie du M577.',
+  form,here?ink(l('Nord et est positifs. Le cap de la navette est conservé.','North and east positive. The shuttle keeps its heading.')):ink(l('Latitude nord et longitude est positives. Le cap règle l’axe de sortie du M577.',
     'North latitude and east longitude are positive. Heading sets the M577 deployment axis.')),progress);
  const root=h('div',{cls:'nav-three'},main,side,lookup);
- const selected=locations.find(q=>q.id===state.marker);
+ if(here){yaw.disabled=true;yaw.title=l('Axe de la navette','Shuttle heading');}
+ const pin=state.surfacePin;state.surfacePin=null;
+ if(here&&pin)cursor=pin;
+ const selected=here?pin??route:locations.find(q=>q.id===state.marker);
  if(selected)marker=selected;
- sync();paint();entry?.highlight();
+ sync();if(here)overview();paint();entry?.highlight();
  return {root,chart,dispose(){closed=true;cancel();chart.dispose();}};
 }

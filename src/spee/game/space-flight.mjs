@@ -10,6 +10,7 @@ import {mapWater} from './planet-maps.mjs';
 import {terrainHeight,terrainProfile} from './planet-terrain.mjs';
 import {airState} from './air-layers.mjs';
 import {createPlanetSite,evaluateLanding} from './planet-site.mjs';
+import {packedInstruments} from './instruments.mjs';
 import {createCraft,validateUnit,unitCondition,fieldPatch,strikeCraft,tickEquipment} from './patrol-motion.mjs';
 import {EPOCH_2183,bound,wrap,finiteVector,V,norm,dot,sub,add,localDirection,globalDirection,
  attitude,overBody,orbitTrace,objectsAt} from './orbital-mechanics.mjs';
@@ -115,7 +116,8 @@ function startState(atlas,system,body,options,spec){
  return {version:SPATIAL_VERSION,seed:atlas.seed,systemId:system.id,bodyId:body.id,origin:{systemId:system.id,bodyId:body.id},
   stamp,time:0,carrier,r,v,mode:'berth',plan:null,yaw:face.yaw,pitch:face.pitch,roll:0,warp:0,rate:1,camera:0,
   main,apcId:options.apcId??M577.id,apc:options.apc??null,cargo:options.cargo??null,hasAPC:options.hasAPC??true,
-  kit:{arsenal:options.arsenal??null,medical:options.medical??null,perks:{...options.perks}},
+  kit:{arsenal:options.arsenal??null,medical:options.medical??null,perks:{...options.perks},
+   instruments:packedInstruments(options.instrumentCase)},
   crew:options.crew??[],crewSeats:options.crewSeats??[],rackReturns:[],
   target:null,stellar:null,landings:0,jumps:0,losses:0,odometer:0,distanceLy:0,shots:0,hits:0,serial:0,
   rescues:0,thermal:0,brake:false,lostAPC:false,distress:null,localOnly:!!options.localOnly};
@@ -132,6 +134,8 @@ export function createSpaceFlight(options={},saved=null){
  const log=createSurveyLog(source?.journal??options.journal);
  if(source){
   validate(s,source,system,body,spec,atlas);
+  if(source.site){check(s.kit.instruments==null);s.kit.instruments=null;}
+  else s.kit.instruments=packedInstruments(s.kit.instruments);
   s.crew??=[];s.crewSeats??=[];s.rackReturns??=[];
   check(Array.isArray(s.crew)&&s.crew.length<=4&&Array.isArray(s.crewSeats)&&Array.isArray(s.rackReturns));
   check(atlas.get(s.origin.systemId).has(s.origin.bodyId));
@@ -168,12 +172,12 @@ export function createSpaceFlight(options={},saved=null){
   const postHistory=log.postHistory(s);
   const scene=createPlanetSite({body,...o,postHistory,checkpoint:memo,id:spec.id,ship:s.main,apc:s.apc,
    crew:s.crew,crewSeats:s.crewSeats,apcId:s.apcId,hasAPC:s.hasAPC,cargo:s.cargo,paint:options.paint,apcPaint:options.apcPaint,
-   arsenal:s.kit.arsenal,medical:s.kit.medical,perks:s.kit.perks,profile:options.profile,
+   arsenal:s.kit.arsenal,medical:s.kit.medical,perks:s.kit.perks,profile:options.profile,instrumentCase:s.kit.instruments,
    wardrobe:options.wardrobe,difficulty:options.difficulty,avp:options.avp,seed:options.seed??2179});
   site=scene;
   site.state.main.lights=s.main.lights;
   if(site.state.apc&&typeof s.apc?.lights==='boolean')site.state.apc.lights=s.apc.lights;
-  s.kit.arsenal=s.kit.medical=null;s.apc=null;s.cargo=null;
+  s.kit.arsenal=s.kit.medical=s.kit.instruments=null;s.apc=null;s.cargo=null;
  }
  const flightDeck=createOrbitalConsole({s,spec,getSite:()=>site,observe:()=>observer({sky:false}),
   signal,command:takeControl,places:()=>log.history(s),from:options.cockpit});
@@ -221,6 +225,7 @@ export function createSpaceFlight(options={},saved=null){
   }
   s.shots+=field.shots;s.hits+=field.hits;
   s.rescues+=site.state.recoveries;
+  s.kit.instruments=packedInstruments(site.field.instrumentRig.checkpoint());
   s.kit.arsenal=arsenal;s.kit.medical=medical;
   const perks=s.kit.perks;
   Object.assign(perks,{sightIntegrity:field.sightIntegrity,startHealth:field.health,
@@ -339,6 +344,11 @@ export function createSpaceFlight(options={},saved=null){
    const k=value??WARP_STEPS[(WARP_STEPS.indexOf(s.warp)+1)%WARP_STEPS.length];
    if(!WARP_STEPS.includes(k))return fail('rate');
    s.warp=k;return OK;
+  }
+  if(name==='navigate'){
+   if(!site?.navigate)return fail('busy');
+   if(value!==null&&(!value||![value.lat,value.lon].every(finite)||Math.abs(value.lat)>Math.PI*.5))return fail('coordinates');
+   return site.navigate(value);
   }
   if(name==='target'){
    if(site||s.plan)return fail('busy');
@@ -610,6 +620,7 @@ export function createSpaceFlight(options={},saved=null){
    crew:copy(site?.state.crew??s.crew),returnedToRack:[...new Set([...s.rackReturns,...(p?.returnedToRack??[])])],
    lostAPC:s.lostAPC,landings:s.landings,distanceLy:s.distanceLy,odometer:s.odometer,rescues:s.rescues,
    seconds:s.time,shots:s.shots+(p?.shots??0),hits:s.hits+(p?.hits??0),cargo:s.cargo?copy(s.cargo):null,
+   instruments:site?.field.instrumentRig.checkpoint()??copy(kit.instruments),
    arsenal:p?.arsenal??kit.arsenal,medical:p?.medical??kit.medical,health:p?.health??kit.perks.startHealth??100,
    sightIntegrity:p?.sightIntegrity??kit.perks.sightIntegrity??100,equipment:p?.equipment??kit.perks.equipment,
    medkits:site?.field.player.medkits??kit.perks.medkits,armor:site?.field.player.armor??kit.perks.armorLimit,

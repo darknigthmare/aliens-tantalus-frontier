@@ -10,7 +10,12 @@ import {createDropshipCargo} from './dropship-cargo.mjs';
 import {createLandingGround,landingFailure,landingReport} from './planet-landing.mjs';
 import {evaluateLanding as testSurface} from './planet-landing.mjs';
 import {nearbyOutposts} from './planet-outposts.mjs';
-import {createFoundations,FACILITY_CLEARANCE} from './planet-foundations.mjs';
+import {FACILITY_CLEARANCE} from './planet-foundations.mjs';
+import {TRAVERSE} from './planet-datum.mjs';
+import {createTraverseDomain} from './planet-domain.mjs';
+import {surfaceRegistry} from './planet-registry.mjs';
+import {createSurfaceTraverse} from './planet-traverse.mjs';
+import {surfaceRecovery} from './planet-recovery.mjs';
 import {createPlanetFacilities} from './planet-facilities.mjs';
 import {createPlanetScatter} from './planet-scatter.mjs';
 import {createPlanetSurvey,createSurveyState,SURVEY_RULES} from './planet-survey.mjs';
@@ -76,7 +81,7 @@ export function createPlanetSite(options={}){
  if(!source&&!clearPad(body,origin.lat,origin.lon))throw Error('Unsafe landing: facility');
  const gravity=Math.max(.00001,body.gravity??9.81);
  if(!finite(gravity))throw Error('Invalid local gravity');
- const R=Math.max(96,Math.min(6000,Math.floor(body.radiusM*.075)));
+ const R=TRAVERSE.extent;
  const s=restore?copy(restore.state):initialState(ship,land,options);
  if(source?.journal)s.survey=copy(source.survey);
  if(source?.journal&&source.facilities)s.facilities=copy(source.facilities);
@@ -92,8 +97,8 @@ export function createPlanetSite(options={}){
   s.rescue&&(!(s.rescue.left>0)||s.rescue.left>60||!finite(s.rescue.left))||
   restore&&(!restore.field||!!restore.cargo!==hasAPC||!!s.apc!==hasAPC))
   throw Error('Invalid planetary checkpoint');
- const plan=createFoundations(land,origin,R);
- if(plan.sites.length)land.setFoundations(plan);
+ const domain=createTraverseDomain(s,land,source),plan=surfaceRegistry(s,domain);
+ land.setFoundations(plan);
  const blueprint=geologyPlan({s,source,land,plan,siteId:id,R});
  const spawn=at(s.main,-3.51,0,4.7);spawn.y=land.ground(spawn.x,spawn.z);
  const sample=at(s.main,-6.35,0,8.9),scatter=createPlanetScatter(land,id,blueprint);
@@ -108,8 +113,8 @@ export function createPlanetSite(options={}){
   lanes:[],points:[sample],spawn,exit:{...spawn},lamps:[],vents:[],links:[]
  };
  const staticBoxes=()=>[...scatter.boxes,...plan.boxes,...blueprint.solids];
- const chart={R,site:localSite,boxes:staticBoxes(),ground:land.ground,wet:land.wet,isHome:()=>false};
- const field=createFieldOperation({mission:GROUND_SORTIE,patrolSite:localSite,seed:options.seed??2179,
+ const chart={R,domain,site:localSite,boxes:staticBoxes(),ground:land.ground,wet:land.wet,isHome:()=>false};
+ const field=createFieldOperation({mission:GROUND_SORTIE,patrolSite:localSite,seed:options.seed??2179,instrumentCase:options.instrumentCase,
   arsenal:options.arsenal,medical:options.medical,perks:options.perks??{},difficulty:options.difficulty??1,
   resume:restore?.field??null});
  const p=field.player;
@@ -117,7 +122,9 @@ export function createPlanetSite(options={}){
  else Object.assign(p,{...spawn,yaw:origin.yaw,torch:false});
  Object.defineProperty(s,'player',{value:p,enumerable:false});
  let disposed=false,queued={},pressed=false,events=[],visual=[];
+ let travel=null;
  const emit=e=>{
+  travel?.route.notice(e);
   const value={t:s.time,...e};events.push(value);visual.push(value);
   if(events.length>160)events.shift();if(visual.length>160)visual.shift();
  };
@@ -129,15 +136,20 @@ export function createPlanetSite(options={}){
  }
  const motors=createLandingMotors({s,land,chart,field,ship,apc,options,resume:restore,emit,selectRole});
  if(s.role==='apc'&&!motors.present())throw Error('Missing landed APC');
- const facilities=createPlanetFacilities({s,land,field,plan,chart,emit});
+ let facilities=createPlanetFacilities({s,land,field,plan,chart,emit});
  const survey=createPlanetSurvey({s,land,chart,field,scatter,emit,atAccess:motors.access});
  const {cargo,turret}=motors;
- const lostVehicle=()=>!!s.apc&&motors.present()&&(s.apc.lost||!s.apc.fuel||s.apc.engine<=6&&!s.apc.kits);
+ const recovery=surfaceRecovery(s,domain,motors,field),lostVehicle=recovery.reportable;
  if(s.abandoned&&!lostVehicle()||s.abandoned&&s.role==='apc'||
    s.apc&&(!bounded(s.apc.x,R+12)||!bounded(s.apc.z,R+12)||s.apc.airborne||s.apc.lost!==!s.apc.hp)||
    s.survey.samples.some(q=>q.place==='apc'&&(!s.apc||s.abandoned||cargo.state.locked)))throw Error('Invalid landed manifest');
  const team=createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,restore,emit,airless:!breathing});
- const operations=createPostOperations({s,chart,field,team,motors,facilities,ship,apc,emit,postHistory:options.postHistory});
+ const startPosts=()=>createPostOperations({s,chart,field,team,motors,facilities,ship,apc,emit,postHistory:options.postHistory});
+ let operations=startPosts();
+ function renew(){
+  facilities=createPlanetFacilities({s,land,field,plan,chart,emit});
+  operations=startPosts();
+ }
  function refresh(){chart.boxes=staticBoxes();motors.refresh();}
  const geology=createGeology({s,land,chart,field,plan,siteId:id,scatter,survey,blueprint,emit,refresh});
  cabin=createPlanetCabin({s,ship,apc,field,chart,land,motors,body,team,emit,command});
@@ -145,8 +157,9 @@ export function createPlanetSite(options={}){
  const busy=()=>!!s.survey.work||facilities.busy||!!team?.busy||!!operations?.busy||geology.busy;
  const stranded=()=>p.health<=0||s.role==='apc'&&s.apc.lost||
   suits&&s.survey.oxygen<=0&&(s.role==='marine'||s.role==='apc'&&s.survey.reserve<=0);
- if(s.rescue&&!stranded())throw Error('Invalid landed rescue');
+ if(s.rescue&&!stranded()&&!recovery.isolated())throw Error('Invalid landed rescue');
  const staging=()=>s.role==='apc'?s.apc:s.role==='marine'?p:s.main;
+ travel=createSurfaceTraverse({s,domain,field,motors,team,actor:staging,plan,scatter,blueprint,refresh,renew});
  const access=()=>s.role==='marine'?motors.access():null;
  function nearAction(){
   if(stranded())return 'rescue';
@@ -168,11 +181,10 @@ export function createPlanetSite(options={}){
  function nearby(){
   const q=staging(),home=motors.door('ship'),unit=motors.present()?motors.door('apc'):null;
   const probe=survey.pups();
-  const probeContact=probe.point?{...probe.point,offline:probe.offline,distance:planar(q,probe.point),
-   yaw:Math.atan2(probe.point.x-q.x,probe.point.z-q.z)}:null;
-  const beacons=s.survey.beacons.filter(b=>b.charge>0).map(b=>({...b,distance:planar(b,q),yaw:Math.atan2(b.x-q.x,b.z-q.z)}));
-  return {action:nearAction(),geology:geology.read(q),post:operations?.read(q)??null,...(s.crew.length?{team:team.read()}:{}),facility:facilities.read(q),access:access()?.kind??null,home:{...home,distance:planar(q,home),yaw:Math.atan2(home.x-q.x,home.z-q.z)},
-   vehicle:unit?{...unit,distance:planar(q,unit),yaw:Math.atan2(unit.x-q.x,unit.z-q.z)}:null,beacons,
+  const probeContact=probe.point?{...travel.relative(q,probe.point),offline:probe.offline}:null;
+  const beacons=s.survey.beacons.filter(b=>b.charge>0).map(b=>travel.relative(q,b));
+  return {action:nearAction(),route:{...travel.route.read(),sectors:travel.regions.count},geology:geology.read(q),post:operations?.read(q)??null,...(s.crew.length?{team:team.read()}:{}),facility:facilities.read(q),access:access()?.kind??null,home:travel.relative(q,home),
+   vehicle:unit?travel.relative(q,domain.parked(s.apc)?s.apc:unit):null,beacons,
    deposits:s.role==='marine'?survey.reports():[],probe:probe.phase,probeContact};
  }
  function canDepart(){
@@ -184,6 +196,7 @@ export function createPlanetSite(options={}){
   if(s.main.doorOpen||s.main.door>.04)return deny('door');
   if(survey.pack().length)return deny('deposit');
   if(survey.pups().point)return deny('returnProbe');
+  if(field.instrumentRig.items.some(q=>q.point))return deny('returnDevice');
   if(motors.moving())return deny('busy');
   if(!motors.canDepart)return deny('returnApc');
   return ok;
@@ -197,11 +210,13 @@ export function createPlanetSite(options={}){
   if(s.rescue)return deny('busy');
   if(id==='use')id=nearAction();
   if(id==='rescue'){
-   if(!stranded())return deny('idle');
+   if(!stranded()&&!recovery.isolated())return deny('idle');
+   if(s.transfer&&!stranded())return deny('busy');
+   if(!stranded()&&team&&!team.medicalLift())return deny('crewFull');
    if(!confirmed(id))return deny('confirmRescue');
    s.survey.work=null;facilities.cancel();geology.cancel();team?.emergency();operations?.emergency();cabin?.rescue();queued={};
    if(s.role==='apc'){stopCraft(s.apc);s.apc.on=false;}
-   s.rescue={left:Math.min(60,12+planar(p,s.main)/15)};
+   s.rescue={left:recovery.duration()};
    emit({key:'rescue',phase:'called',duration:s.rescue.left});return ok;
   }
   if(stranded())return deny('rescue');
@@ -217,6 +232,7 @@ export function createPlanetSite(options={}){
   }
   if(id==='cancel'&&busy()){s.survey.work=null;facilities.cancel();geology.cancel();team?.cancel();operations?.cancel();return ok;}
   if(busy())return deny('busy');
+  if(typeof id==='string'&&id.startsWith('route'))return travel.route.command(id);
   if(typeof id==='string'&&id.startsWith('crew'))return team?.command(id)??deny('crew');
   if(team?.carrying)return deny('crewCarry');
   if(typeof id==='string'&&id.startsWith('post'))return operations?.command(id)??deny('postDesk');
@@ -262,7 +278,7 @@ export function createPlanetSite(options={}){
   }else if(suits)r.oxygen=Math.max(0,r.oxygen-dt*(i.sprint&&p.moving>.3?1.52:1));
   if(suits)p.oxygen=100*r.oxygen/SURVEY_RULES.tank;
   s.lowAir=suits&&r.oxygen<90;
-  s.warning=suits&&r.oxygen<=0?'emptyAir':s.lowAir?'lowAir':Math.max(Math.abs(p.x),Math.abs(p.z))>R-20?'perimeter':null;
+  s.warning=suits&&r.oxygen<=0?'emptyAir':s.lowAir?'lowAir':null;
  }
  function tick(dt,input){
   s.time+=dt;
@@ -271,6 +287,7 @@ export function createPlanetSite(options={}){
    s.rescue.left-=dt;
    if(s.rescue.left<=0){
     survey.lose('pack');s.recoveries++;s.rescue=null;selectRole('ship');
+    recovery.retrieve();team?.medicalLift(true);
     if(p.health<=0)field.recoverMarine();
     Object.assign(p,{...spawn,vx:0,vy:0,vz:0,grounded:true,crouch:false,torch:false});
     emit({key:'rescue',phase:'complete'});
@@ -310,7 +327,7 @@ export function createPlanetSite(options={}){
   oxygen(dt,i);
   team?.step(dt,interrupt,before);
   for(const e of field.drain()){team?.onField(e);operations?.onField(e);emit(e);}
-  operations?.step(dt,interrupt);geology.step(dt,interrupt);
+  operations?.step(dt,interrupt);geology.step(dt,interrupt);travel.step(dt);
  }
  function step(dt,input={}){
   if(disposed)return;
@@ -338,7 +355,7 @@ export function createPlanetSite(options={}){
   if(journal){
    if(!canDepart().ok)throw Error('Not ready for launch');
    const wreck=s.abandoned?{id:s.apc.id,x:s.apc.x,y:s.apc.y,z:s.apc.z,yaw:s.apc.yaw}:s.wreck;
-   return {...base,journal:true,survey:copy(s.survey),geology:geology.journal(),...(plan.sites.length?{facilities:copy(s.facilities)}:{}),...(wreck?{wreck:copy(wreck)}:{})};
+   return {...base,journal:true,survey:copy(s.survey),geology:geology.journal(),traverse:domain.journal(),...(plan.registry.length?{facilities:copy(s.facilities)}:{}),...(wreck?{wreck:copy(wreck)}:{})};
   }
   const cargoState=cargo?.checkpoint()??null;
   return {...base,id:ship.id,hasAPC,apcId:apc?.id??null,cargo:cargoState,state:copy(s),
@@ -353,8 +370,9 @@ export function createPlanetSite(options={}){
    cargo:k?.checkpoint()??null,apc:k?copy(s.apc):null,lostAPC:s.abandoned};
  }
  function dispose(){disposed=true;events=[];visual=[];scatter.dispose();land.dispose();}
- return {body,origin,state:s,siteId:id,chart,land,field,scatter,ship,apc,cargo,motors,survey,turret,cabin,suits,facilities,team,operations,geology,
+ return {body,origin,state:s,siteId:id,chart,land,field,scatter,ship,apc,cargo,motors,survey,turret,cabin,suits,get facilities(){return facilities;},team,get operations(){return operations;},geology,
+  navigate:travel.route.navigate,landmarks:travel.route.landmarks,get destination(){return travel.route.destination();},
   paint:options.paint,apcPaint:options.apcPaint,profile:options.profile??{},wardrobe:options.wardrobe??null,
-  step,command,nearby,observer,canDepart,checkpoint,departure,stranded,lostVehicle,dispose,
+  step,command,nearby,observer,canDepart,checkpoint,departure,stranded,isolated:recovery.isolated,lostVehicle,dispose,
   drain:()=>events.splice(0),visuals:()=>visual.splice(0)};
 }

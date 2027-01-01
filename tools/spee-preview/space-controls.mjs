@@ -70,8 +70,10 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
    i.use=false;
    if(!foot&&(hit('KeyF')||P(6)&&H(15)))send('lights');
    if(hit('KeyK')||H(15)&&!P(6)&&!foot)send(site.cargo?.state.controlled?'pause':site.cargo?.state.phase==='deployed'?'load':'deploy');
-   if(hit('KeyT')||H(14)&&!foot)send('turret');
-   if(hit('KeyM')||H(13)&&!foot)send('scan');
+   if(!foot&&(hit('KeyT')||H(14)))send('turret');
+   if(foot&&['pups','omni'].includes(i.instrument)){
+    send(i.instrument==='pups'?'probe':'scan');delete i.instrument;
+   }else if(!foot&&(hit('KeyM')||H(13))||foot&&hit('KeyO'))send('scan');
    if(foot){
     if(i.weapon!==undefined&&!i.dropWeapon){
      const id=site.field.availableWeapons[i.weapon];if(id)site.field.switchWeapon(id);

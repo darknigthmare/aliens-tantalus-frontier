@@ -98,6 +98,10 @@ function logPanel(m){
  const commit=()=>{if(!entry.value.trim())return;send('note',entry.value.trim());save();open('log');};
  entry.addEventListener('keydown',e=>{if(e.key==='Enter'){commit();e.preventDefault();}});
  const locate=q=>{
+  if(q.bodyId===s.bodyId&&q.systemId===s.systemId&&sim.site&&!q.contact){
+   const name=fr=>q.post?postTitle(q.post,fr):q.geology?geoTitle(q.geology,fr):q.note||word(q.event,fr);
+   open('surface',{surfacePin:{lat:q.lat,lon:q.lon,id:'journal-'+q.stamp,fr:name(true),en:name(false)}});return;
+  }
   if(q.bodyId===s.bodyId&&q.systemId===s.systemId&&sim.body.landable&&!s.plan&&!sim.site){
    state.marker=null;send('target',q.landing??q,{quiet:true});open('surface');
   }else{state.star=q.systemId;state.body=q.bodyId;open('system');}
@@ -151,7 +155,8 @@ function helpPanel(m){
   section(l('Au sol','Surface'),l('Au sol, déposez les tubes au sas puis rappelez la sonde, les Marines et le blindé avant de décoller. En manuel, tenez le palier, train sorti, sous 3 m/s de chute et 4 m/s de dérive.',
    'Stow samples at a hatch. Recall the probe, squad and APC before launch. Land level, gear down, below 3 m/s vertical and 4 m/s horizontal.'),
    [l('Interagir','Use'),b('KeyE')],[l('Soute M577','APC bay'),b('KeyK')],[l('Tourelle','Turret'),b('KeyT')],
-   [l('Analyse','Scan'),b('KeyM')],[l('Balise','Beacon'),b('KeyV')],['PUPS',b('KeyP')],
+   [l('Analyse à pied','Scan on foot'),b('KeyO')],[l('Balise','Beacon'),b('KeyV')],['PUPS',b('KeyP')],
+   [l('Matériel personnel','Personal kit'),b('KeyY')+' / LT + ↑'],['M314',b('KeyM')+' / LT + →'],
    [l('Manette · panneau','Gamepad · menu'),'Select'],[l('Monter / descendre','Up / down'),'A / B'],
    [l('Action','Use'),'X'],[l('Appareil photo','Camera'),'R3'],[l('Poussée','Boost'),'L3']))};
 }
@@ -163,12 +168,12 @@ export function createSpacePanel(deps){
  function dispose(){page?.dispose?.();page=null;opened=false;}
  function close(){dispose();hide();deps.resume();}
  function reset(){
-  state.star=sim.s.systemId;state.body=sim.s.bodyId;state.marker=null;
+  state.star=sim.s.systemId;state.body=sim.s.bodyId;state.marker=null;state.surfacePin=null;
  }
  function go(k,arg){
   if(k==='recenter'){deps.recenter();close();return;}
   const r=send(k,arg);
-  if(r.ok&&['cabNext','cabPrevious','cabOrder','cabMember','cabPage','geologyMenu','geologyNext','geologyBack','crewMenu','crewNext','postDefend','postRecover','postSeal','postEvacuate','postAbort','postBack'].includes(k)){open('flight');return;}
+  if(r.ok&&['cabNext','cabPrevious','cabOrder','cabMember','cabPage','routeMenu','routeNext','geologyMenu','geologyNext','geologyBack','crewMenu','crewNext','postDefend','postRecover','postSeal','postEvacuate','postAbort','postBack'].includes(k)){open('flight');return;}
   if(r.ok){close();return;}
   if(deps.ui.querySelector('[data-nav-status]'))deps.ui.querySelector('[data-nav-status]').textContent=why(r.reason,opt.lang!=='en');
  }

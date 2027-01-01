@@ -30,6 +30,12 @@ export function horizonAngle(cameraRadius,inner,outer){
 
 export function createSurfacePlanner(T){
  const frustum=new T.Frustum(),matrix=new T.Matrix4(),center=new T.Vector3(),radial=new T.Vector3();
+ const inside=(frustum,radius,thickness)=>{
+  for(const plane of frustum.planes){
+   if(plane.distanceToPoint(center)<-radius-Math.abs(plane.normal.dot(radial))*thickness-.03)return false;
+  }
+  return true;
+ };
  let prior=new Set();
  function plan(f,limits){
   const {body,lat,lon,camera}=f,r=body.radiusM,{quality:q,leaves,n}=limits,p=terrainProfile(body),a=f.altitudeM,alt=Math.max(0,f.heightM);
@@ -51,7 +57,7 @@ export function createSurfacePlanner(T){
    matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
    frustum.setFromProjectionMatrix(matrix);
   }
-  const counts={horizon:0,frustum:0,visited:0,split:0,hot:0,maxLevel:0};
+  const counts={horizon:0,frustum:0,visited:0,split:0,hot:0,maxLevel:0,relayed:0};
   const candidates=[],split=new Set(),tiles=new Set(),bounds=new Map();
   for(const root of ROOTS){
    const [w,x,y]=cubeCoordinates(root.face,basis.up);
@@ -70,18 +76,29 @@ export function createSurfacePlanner(T){
    const hot=!!b&&alt<30000&&b[0]*m>=x-guard&&b[0]*m<=x+1+guard&&b[1]*m>=y-guard&&b[1]*m<=y+1+guard;
    const nx=dot(d,basis.west),nz=dot(d,basis.north);
    const radius=(r+p.maxM)*2*Math.sin(cone*.5);
+   let primary=true,lensError=0;
    if(camera&&!hot){
     const mid=r+(p.maxM+p.minM)*.5,thickness=(p.maxM-p.minM)*.5;
     radial.set(nx,ny,nz);center.set(mid*nx,mid*ny-r,mid*nz);
-    for(const plane of frustum.planes){
-     if(plane.distanceToPoint(center)<-radius-Math.abs(plane.normal.dot(radial))*thickness-.03){counts.frustum++;return null;}
+    primary=inside(frustum,radius,thickness);
+    if(f.relayViews?.length)for(const lens of f.relayViews){
+     const eye=lens.camera.position;
+     const near=Math.hypot(nx*r-eye.x,nz*r-eye.z);
+     if(near>radius+lens.camera.far+2||!inside(lens.frustum,radius,thickness))continue;
+     // Resolve the ground by the eye on this particular helmet or reversing
+     // camera, at the resolution of its display, inside the existing quota.
+     lensError=Math.max(lensError,projectedError(2*radius/n,Math.max(1.4,near),lens.height,lens.camera.fov*Math.PI/180));
+    }
+    if(!primary){
+     if(!lensError){counts.frustum++;return null;}
+     counts.relayed++;
     }
    }
    const span=2*r/(m*Math.sqrt(1+u*u+v*v)),cx=nx*r,cz=nz*r;
    const lateral=Math.sqrt(cx*cx+cz*cz),near=Math.hypot(lateral,alt+(1-ny)*r);
    // A screen-space threshold plus two unequal split/merge thresholds keep
    // stable LODs around the boundary during minor attitude corrections.
-   const error=projectedError(span/n,Math.max(.05,near),budget,fov);
+   const error=Math.max(lensError,primary?projectedError(span/n,Math.max(.05,near),budget,fov):0);
    const ratio=error/threshold*(prior.has(t.id)?1.16:1);
    const along=Math.max(0,1-Math.hypot(cx-dx*travel,cz-dz*travel)/Math.max(span,travel));
    const score=hot?10000-level:ratio*(1+.34*along);

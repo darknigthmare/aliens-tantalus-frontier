@@ -21,8 +21,9 @@ function movePanels(q){
 export function createPlanetFacilities({s,land,field,plan,chart,emit}){
  const {sites}=plan,p=field.player;
  const r=s.facilities??={records:[],target:null,work:null};
- const known=new Map(sites.map(q=>[q.marker.id,q]));
- if(!Array.isArray(r.records)||r.records.length>sites.length||r.records.some(q=>!q?.id)||new Set(r.records.map(q=>q.id)).size!==r.records.length||
+ const registry=plan.registry??sites;
+ const known=new Map(registry.map(q=>[q.marker.id,q]));
+ if(!Array.isArray(r.records)||r.records.length>registry.length||r.records.some(q=>!q?.id)||new Set(r.records.map(q=>q.id)).size!==r.records.length||
    r.target!==null&&!known.has(r.target)||r.work&&(s.role!=='marine'||!known.has(r.work.id)||
    !Object.hasOwn(times,r.work.action)||!between(r.work.left,0,times[r.work.action])||s.survey.work))
    throw Error('Invalid planetary facilities');
@@ -33,8 +34,11 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
     !item.powered&&(item.gate||item.opened||item.recorded))throw Error('Invalid outpost state');
   q.control=item;
  }
- for(const q of sites){
+ for(const q of registry){
   q.signal=hallSignal(q.marker.kind);
+  if(q.inactive)continue;
+  delete q.control;
+  const prior=r.records.find(a=>a.id===q.marker.id);if(prior)q.control=prior;
   q.channel=Math.floor(rng('station/'+q.marker.id)()*8);
   if(!q.control){
    q.control={id:q.marker.id,powered:!q.hall,opened:false,gate:0,recorded:false,channel:(q.channel+6)%8};
@@ -43,7 +47,9 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   if(q.signal&&q.control.recorded&&q.channel!==q.control.channel)throw Error('Invalid antenna alignment');
   if(q.hall)movePanels(q);
  }
- if(r.target===null&&sites.length)r.target=sites[0].marker.id;
+ const routeId=s.traverse?.target?.id;
+ if(routeId&&!r.work&&sites.some(a=>a.marker.id===routeId))r.target=routeId;
+ if(r.target===null||known.get(r.target)?.inactive)r.target=sites[0]?.marker.id??null;
  let notice=null;
  function point(q,part,eye){
   const all=q.contacts.filter(a=>a.part===part);
@@ -166,6 +172,6 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   if(!point(q,w.part,p)||w.part!==task(q).part||w.action!==task(q).action&&
     !(w.action==='siteBack'&&task(q).action==='siteChannel'))throw Error('Invalid facility task');
  }
- return {sites,read,contact,command,step,cancel,contain,get busy(){return !!r.work;},
+ return {sites,registry,read,contact,command,step,cancel,contain,get busy(){return !!r.work;},
   get sheltered(){return s.role==='marine'&&sites.some(q=>within(p,q)&&p.y<q.y+3.52);}};
 }

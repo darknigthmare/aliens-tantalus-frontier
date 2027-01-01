@@ -92,7 +92,7 @@ const FLAME_HALF_ANGLE=.12,FLAME_LINGER=.12;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
-export function createFieldOperation({mission,seed=2179,arsenal=null,medical=null,squad=[],resume=null,turret=false,difficulty=1,perks={},roster={},ride=null,landingPose=null,m577Cargo=null,patrolSite=null}){
+export function createFieldOperation({mission,seed=2179,arsenal=null,medical=null,squad=[],resume=null,turret=false,difficulty=1,perks={},roster={},ride=null,landingPose=null,m577Cargo=null,patrolSite=null,instrumentCase}){
  if(!mission?.objectives?.length)throw Error('Invalid mission');
  if(resume&&(resume.version!==1||resume.missionId!==mission.id||!Number.isSafeInteger(resume.objective)||resume.objective<0||resume.objective>mission.objectives.length))throw Error('Invalid field resume');
  if(resume)seed=resume.seed;
@@ -790,7 +790,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   air:()=>!grid||fed.air_purification,emi:()=>instruments.disrupted(player)?1:optics.storm(time)});
  const instruments=createInstruments({mission,site,nav,player,enemies,mates,civilians,gun,emit,makeNoise,roof:roofAt,
   pulse:sweep.read,emp:p=>ordnance.emp(p)||weather.disrupted(p),radioBlocked:()=>weather.state.radioBlocked,
-  clearance:flameDistance,eggs,cocoons,turrets,pools,loot},resume?.instruments);
+  clearance:flameDistance,eggs,cocoons,turrets,pools,loot},resume?resume.instruments:instrumentCase);
  const fields=new Map();
  function setDoorWeld(door,welded){door.welded=welded;door.welding=false;door.open=0;player.weldLatch=true;nav.setDoor(door,welded);fields.clear();welds.set(door.id,welded);if(welded)pursuit.weld(door);emit('door',{id:door.id,welded});}
  // The archive uses the unmodified issue machine. A finished grapple can

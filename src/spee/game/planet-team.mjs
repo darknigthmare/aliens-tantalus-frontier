@@ -7,6 +7,7 @@ import {canPatch,fieldPatch,nearStop} from './patrol-motion.mjs';
 import {aperture,compartments} from './patrol-surface.mjs';
 import {attachLandingTeam,allocateSeats,returnLandingTeam,guestPlaces,CREW_ROUNDS} from './planet-team-state.mjs';
 import {createSurfaceRoutes} from './planet-team-route.mjs';
+import {createOverlandTrail} from './planet-trails.mjs';
 import {SURVEY_RULES} from './planet-survey.mjs';
 const ok={ok:true},deny=reason=>({ok:false,reason});
 const orders={crewFollow:'follow',crewSweep:'sweep',crewCover:'cover',crewHold:'hold',
@@ -20,11 +21,12 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
  attachLandingTeam(s,spec,options,restore,chart.R);
  if(!s.team)return null;
  const t=s.team,p=field.player,crew=s.crew,nav=createSurfaceRoutes(chart);
+ const {domain}=chart,trail=createOverlandTrail(chart,nav);
  const signal=(action,m,extra={})=>emit({key:'surfaceCrew',action,...(m?{id:m.id}:{}),...extra});
  const byId=id=>crew.find(m=>m.id===id);
  const anchor=()=>s.role==='marine'?p:s.role==='apc'?s.apc:s.main;
  const present=u=>u==='main'||u==='apc'&&motors.present()&&!s.abandoned;
- const available=u=>present(u)&&!s[u].lost;
+ const available=u=>present(u)&&!s[u].lost&&!domain.parked(s[u]);
  const atDoor=u=>{
   const q=motors.door(roles[u]);
   return {...q,y:chart.ground(q.x,q.z)};
@@ -43,7 +45,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   if(m.down||amount<=0)return;
   m.hp=Math.max(0,m.hp-amount);m.down=m.hp===0;
   if(m.down){
-   m.order='hold';m.dest=null;m.travel=m.aboard?'aboard':'down';m.moving=0;m.crossing=null;
+   domain.release(m.dest);m.order='hold';m.dest=null;m.travel=m.aboard?'aboard':'down';m.moving=0;m.crossing=null;
    nav.clear(m);
   }
   signal(m.down?'down':'hurt',m,{source,hp:m.hp});
@@ -73,6 +75,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   return null;
  }
  function stop(m){
+  domain.release(m.dest);
   m.travel=m.down?'down':m.aboard?'aboard':'hold';m.order='hold';m.dest=null;m.aid=0;m.moving=0;nav.clear(m);
  }
  function nearWound(){
@@ -175,6 +178,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   // materialise on the apron through the closed cargo platform.
   chosen=chosen.filter(m=>!m.down&&(!m.mount||present(m.mount.unit)));
   if(!chosen.length)return deny(group().some(m=>m.down)?'crewDown':'crewDock');
+  if(chosen.some(m=>m.aboard&&domain.parked(agent(m))))return deny('crewDock');
   if(chosen.some(m=>m.aboard&&!nearStop(agent(m))))return deny('halt');
   const indices=rally?allocateSeats(s,spec,u,chosen):null;
   if(rally&&!indices)return deny('crewFull');
@@ -220,13 +224,14 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   return give(id);
  }
  function place(m,seat){
+  if(!m.aboard)domain.release(m);
   m.crossing=null;m.mount={unit:seat.unit,index:seat.index};m.aboard=true;
   Object.assign(m,pose(s[seat.unit]));stop(m);
  }
  function crossing(m,u,out){
   if(s.transfer?.unit===u&&s.transfer.kind!=='seat'||crew.some(q=>q.crossing?.unit===u)||!present(u)||t.work?.seat?.unit===u||s.post?.active?.work?.unit===u||u==='apc'&&t.work?.action==='crewExtract')return;
   const carrier=s[u],specimen=spec(u);
-  if(!nearStop(carrier)||carrier.door<.87)return;
+  if(domain.parked(carrier)||!nearStop(carrier)||carrier.door<.87)return;
   const door=aperture(specimen),inside=at(carrier,door.x*.36,compartments(specimen).deck,door.z,Math.PI*.5);
   const a=atDoor(u),edge=nav.slot(a,2.1);
   if(!edge||crew.some(q=>q!==m&&!q.aboard&&planar(q,edge)<.55))return;
@@ -276,14 +281,14 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   const d=m.dest;
   if(m.order==='follow'){
    const point=nav.slot(formation(m,'follow'));
-   if(point)Object.assign(d,point);
+   if(point)trail.retarget(d,point);
    else return false;
   }
   if(m.order==='rally'||d.repair){
    if(!available(d.unit))return false;
    const q=atDoor(d.unit),point=nav.slot(q,1.18);
    if(!point)return false;
-   Object.assign(d,point);
+   trail.retarget(d,point);
   }
   return true;
  }
@@ -303,7 +308,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
   if(!follow(m))m.travel='blocked';
   else if(m.order==='rally'&&planar(m,dest)<.81&&nearStop(s[dest.unit])){
    crossing(m,dest.unit,false);return;
-  }else m.travel=nav.advance(m,dest,dt,s.time,speed);
+  }else m.travel=trail.advance(m,dest,dt,s.time,speed);
   if(m.travel==='arrived'){
    const a=anchor();m.yaw=Math.atan2(m.x-a.x,m.z-a.z);
    if(dest.repair){
@@ -314,6 +319,7 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
    }
   }else m.aid=0;
   if(was!==m.travel&&['arrived','blocked'].includes(m.travel))signal(m.travel,m);
+  if(domain.parked(m))return;
   if(m.order!=='rally'&&m.travel!=='blocked')nav.separate(m,crew,dt);
   if(m.order==='sweep'&&m.cool<=0){
    const count=survey.scout(m,m.cls==='scout'||m.cls==='leader'?14:9);
@@ -353,16 +359,34 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
     }
    }
    m.cool=Math.max(0,m.cool-dt);breathe(m,dt);
-   move(m,dt);
+   if(!s.rescue)move(m,dt);
   }
+ }
+ // The rescue crew uses the existing manifest, including passenger
+ // reservations. Occupants of a locked APC are already aboard the ship.
+ function medicalLift(apply=false){
+  const people=crew.filter(m=>!m.aboard||m.crossing||riding(m)&&motors.present());
+  if(!people.length)return true;
+  const cabin={...s,seat:{unit:'main',index:0},transfer:null};
+  const seats=allocateSeats(cabin,spec,'main',people);
+  if(!seats)return false;
+  if(apply)for(const m of people){
+   const seat={unit:'main',index:seats.get(m)};
+   if(m.crossing){
+    domain.release(m.crossing.from);domain.release(m.crossing.to);
+   }
+   place(m,seat);signal('stowed',m,seat);
+  }
+  return true;
  }
  function read(){
   const wound=nearWound(),a=anchor();
   const members=crew.map(m=>{
    const b=agent(m);
+   const delta=domain.shared(a,b)?{distance:planar(b,a),yaw:Math.atan2(b.x-a.x,b.z-a.z)}:domain.route(a,domain.where(b));
    return {id:m.id,name:m.name,cls:m.cls,down:m.down,hp:m.hp,air:airless&&breathing(m)?m.air:null,
     order:m.order,unit:reported(m),seat:m.mount?.index,travel:m.travel,selected:m.id===t.selected,rifle:{...m.rifle},
-    distance:planar(b,a),yaw:Math.atan2(b.x-a.x,b.z-a.z)};
+    distance:delta.distance,yaw:delta.localYaw??delta.yaw};
   });
   return {members,selected:t.selected,open:t.open,work:t.work,carry:t.carry,near:wound?.id??null,
    canAid:wound&&wound.air>0&&gotMedicine(),canCarry:!!wound?.down,extract:rider()?.id??null,
@@ -370,6 +394,8 @@ export function createSurfaceTeam({s,chart,field,motors,ship,apc,survey,options,
    down:crew.filter(m=>m.down).length,unsecured:hasCrewInWay()};
  }
  return {step,onField,controls,prepare,command,read,context,cancel,locked,hurt,
+  medicalLift,
+  terrainChanged(){for(const m of crew)nav.clear(m);},
   emergency(){cancel();lower();},
   status(id){return orderPlan(id).reason;},
   get departure(){return crew.length?{crew:returnLandingTeam(s)}:{};},

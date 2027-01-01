@@ -4,6 +4,7 @@ import {rng,clearLine} from './site.mjs';
 import {planar,at} from './patrol-chart.mjs';
 import {localBiome,mineralAt} from './planet-biomes.mjs';
 import {SURFACE_VERSION} from './planet-terrain.mjs';
+import {cellKey,createSurfaceCells} from './planet-cells.mjs';
 
 export const SCATTER_CELL=24;
 export const SCATTER_RADIUS=4;
@@ -35,14 +36,15 @@ export function createPlanetScatter(land,siteId,geology=null){
  const palette=ice?['frost','silicate','basalt']:body.id==='mars'?['oxide','basalt','silicate']:
   ['venus','io'].includes(body.id)?['sulfur','basalt','oxide']:earth?['silicate','carbon','basalt']:['basalt','silicate','oxide'];
  const cells=new Map(),resources=new Map(),queue=[];
- let objects=[],boxes=[],centre='',revision=0,loads=0,retired=0;
+ const atlas=createSurfaceCells(land,SCATTER_CELL,SCATTER_RADIUS);
+ let objects=[],boxes=[],centre='',revision=0,loads=0,retired=0,basis=land.current;
  const start=at(deck,-6.35,0,8.9);
- function cell(i,j,publish=true){
-  const key=i+','+j,r=rng(source+'|'+key),items=[];
+ function cell({i,j,face='',ring=0},publish=true){
+  const key=cellKey(i,j,face),r=rng(source+'|'+key),items=[],metric=[];
   const eco=geology?.live?rng(source+'|ecology|'+key):null;
-  const region=eco?land.sample((i+.5)*SCATTER_CELL,(j+.5)*SCATTER_CELL):null;
+  const region=!eco?null:face?atlas.world(i,j,face,.5,.5):land.home.sample((i+.5)*SCATTER_CELL,(j+.5)*SCATTER_CELL);
   const biota=region?localBiome(body,region.lat,region.lon):null;
-  function append(x,z,index,lode=false){
+  function append(x,z,index,lode=false,geodetic=null){
    const radius=lode?.47:.06+Math.pow(r(),3.4)*1.12;
    const height=radius*(.54+r()*.97),orientation=r()*Math.PI*2;
    let mineral=palette[lode?0:Math.floor(r()*palette.length)];
@@ -54,53 +56,84 @@ export function createPlanetScatter(land,siteId,geology=null){
     vegetation=!lode&&eco()<biota.growth*.64;
     ore=ore&&!vegetation;
    }
-   const at=land.sample(x,z);
-   if(at.sea)return;
-   if(!lode){
-    if(land.reserved?.(x,z,radius))return;
+   const at=geodetic??land.home.sample(x,z);
+   if(at.sea||geodetic&&atlas.legacy(at))return;
+   const projected=geodetic||land.away;
+   const live=!projected||land.current.contains(at,1400);
+   if(geodetic){
+    if(metric.some(a=>Math.hypot(a.x-x,a.z-z)<radius+a.radius+.2))return;
+    metric.push({x,z,radius});
+    if(live){
+     const p=land.current.project(at);
+     if(land.reserved?.(p.x,p.z,radius))return;
+    }
+   }else if(!lode){
+    if(land.homeReserved?.(x,z,radius)??land.reserved?.(x,z,radius))return;
     const c=land.local(x,z);
     if(Math.abs(c.x)<6.6+radius&&c.z>-12-radius&&c.z<21+radius||Math.hypot(x-start.x,z-start.z)<2.5)return;
    }
-   if(items.some(a=>Math.hypot(a.x-x,a.z-z)<radius+a.radius+.2))return;
+   if(!geodetic&&items.some(a=>Math.hypot(a.x-x,a.z-z)<radius+a.radius+.2))return;
    const q={id:key+'/'+index,x,y:at.y,z,radius,orientation,variant,
     height:vegetation?height*2.7:height,kind:vegetation?'shrub':'rock',mineral,ore};
+   if(projected){q.geo=at;q.offWindow=!live;}
    items.push(q);
-   if(ore&&publish)resources.set(q.id,q);
+
   }
-  if(Math.floor(start.x/SCATTER_CELL)===i&&Math.floor(start.z/SCATTER_CELL)===j)append(start.x,start.z,'s',true);
-  for(let k=0;k<15;k++)append((i+r())*SCATTER_CELL,(j+r())*SCATTER_CELL,k);
-  if(publish){cells.set(key,{i,j,items});loads++;revision++;}
+  if(face){
+   const count=atlas.count(i,j,face);
+   for(let k=0;k<count;k++){
+    const u=r(),v=r();append(u*SCATTER_CELL,v*SCATTER_CELL,k,false,atlas.world(i,j,face,u,v));
+   }
+  }else{
+   if(Math.floor(start.x/SCATTER_CELL)===i&&Math.floor(start.z/SCATTER_CELL)===j)append(start.x,start.z,'s',true);
+   for(let k=0;k<15;k++)append((i+r())*SCATTER_CELL,(j+r())*SCATTER_CELL,k);
+  }
+  // Filter after seeding every neighbouring stone. A service approach
+  // never rerolls the resources along its margins.
+  const path=land.track;
+  if(path)for(let k=items.length-1;k>=0;k--){
+   const a=items[k];
+   if(!a.id.endsWith('/s')&&path.clear(a.geo??land.home.sample(a.x,a.z),a.radius))items.splice(k,1);
+  }
+  for(const a of items){
+   if(a.ore&&publish)resources.set(a.id,a);
+   if(!a.geo)continue;
+   if(a.offWindow){a.y=-24000;continue;}
+   Object.assign(a,land.current.project(a.geo));
+  }
+  if(publish){cells.set(key,{i,j,face,items,ring});loads++;revision++;}
   return items;
  }
  function resolve(id){
   const q=resources.get(id);if(q)return q;
-  const key=/^(-?\d{1,4}),(-?\d{1,4})\/(?:s|\d{1,2})$/.exec(id);
+  const key=atlas.decode(id);
   if(!key)return null;
-  return cell(Number(key[1]),Number(key[2]),false).find(a=>a.ore&&a.id===id)??null;
+  return cell(key,false).find(a=>a.ore&&a.id===id)??null;
  }
- function rebuild(i,j){
-  if(i===undefined)[i,j]=centre.split(',').map(Number);
-  boxes=Array.from(cells.values()).filter(c=>Math.max(Math.abs(c.i-i),Math.abs(c.j-j))<=ACTIVE)
-   .flatMap(c=>c.items.filter(a=>a.radius>.30&&a.kind==='rock'&&!geology?.removed(a.id)).map(obstacleBox));
+ function rebuild(){
+  boxes=Array.from(cells.values()).filter(c=>c.ring<=ACTIVE)
+   .flatMap(c=>c.items.filter(a=>a.radius>.30&&a.kind==='rock'&&!a.offWindow&&!geology?.removed(a.id)).map(obstacleBox));
   revision++;
  }
  function update(p){
-  const i=Math.floor(p.x/SCATTER_CELL),j=Math.floor(p.z/SCATTER_CELL),key=i+','+j;
-  if(centre!==key){
+  const region=atlas.address(p),key=region.id;
+  if(centre!==key||basis!==land.current){
+   const rows=atlas.window(region),retain=new Map(rows.map(a=>[a.key,a]));
    centre=key;queue.length=0;
-   for(const [id,c] of cells)if(Math.max(Math.abs(c.i-i),Math.abs(c.j-j))>SCATTER_RADIUS){
+   for(const [id,c] of cells){
+    const row=retain.get(id);
+    if(row&&basis===land.current){c.ring=row.ring;continue;}
     for(const a of c.items)resources.delete(a.id);
     cells.delete(id);retired++;
    }
-   for(let z=j-SCATTER_RADIUS;z<=j+SCATTER_RADIUS;z++)for(let x=i-SCATTER_RADIUS;x<=i+SCATTER_RADIUS;x++){
-    if(cells.has(x+','+z))continue;
-    const ring=Math.max(Math.abs(x-i),Math.abs(z-j));
-    if(ring<=ACTIVE)cell(x,z);else queue.push({x,z,ring});
+   basis=land.current;
+   for(const row of rows){
+    if(cells.has(row.key))continue;
+    if(row.ring<=ACTIVE)cell(row);else queue.push(row);
    }
-   queue.sort((a,b)=>a.ring-b.ring||a.z-b.z||a.x-b.x);
-   rebuild(i,j);
+   rebuild();
   }else if(!queue.length)return;
-  for(let k=0;k<2&&queue.length;k++){const a=queue.shift();cell(a.x,a.z);}
+  for(let k=0;k<2&&queue.length;k++)cell(queue.shift());
   objects=Array.from(cells.values()).flatMap(c=>c.items);
  }
  function visibleDeposits(p,chart,used,range=16){

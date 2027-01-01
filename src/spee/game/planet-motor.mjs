@@ -158,6 +158,9 @@ export function createLandingMotors({s,land,field,chart,ship,apc,options,resume,
      turret.tick(dt,{lookX:clamp(change,-3.3*dt,3.3*dt),lookY:clamp(elevation,-2.4*dt,2.4*dt),fire:i.fire});
     }else turret.tick(dt,{});
    }else if(!nearStop(v))stepMotion(v,apc,chart,{brake:true},dt,null,ctx);
+   // Passenger and freight manifests store a signed turn, including
+   // just after the driver crosses due south between two rebasings.
+   v.yaw=wrap(v.yaw);
    cargo.update();
   }
   if(prior!==cargo.state.phase||drive.aboard||moving())refresh();

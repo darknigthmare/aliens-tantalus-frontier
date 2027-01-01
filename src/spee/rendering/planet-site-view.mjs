@@ -8,8 +8,7 @@ import {createGameView} from './game-view.mjs';
 import {createPlanetCabinView} from './planet-cabin-view.mjs';
 import {createSurfaceTeamView} from './planet-team-view.mjs';
 import {createGeologyView} from './planet-geology-view.mjs';
-import {createOperationView} from './planet-operation-view.mjs';
-import {createFacilityView} from './planet-facilities-view.mjs';
+import {createRouteView,movingPlaces} from './planet-route-view.mjs';
 import {createPlanetScatterView} from './planet-scatter-view.mjs';
 import {createEffectBatch,SHAPE as S} from './effect-batch.mjs';
 import {shared} from './surface-maps.mjs';
@@ -104,7 +103,7 @@ function pads(K,root,site){
   box(o,shoe,i===2?.99:.83,.126,i===2?3.81:1.75,0,.048,0);
   if(h>.06)cyl(o,leg,.143,h,.0,h*.5,0);
  }
- return ()=>{base.visible=site.ship.shape==='drop';};
+ return ()=>{base.visible=site.ship.shape==='drop'&&!site.land.away;};
 }
 function activeView(T,scene,site,frame,options){
  shared.planarMatrix.value??=new T.Matrix4();
@@ -122,12 +121,12 @@ function activeView(T,scene,site,frame,options){
  const stage={ambient,sun,air:{lights:[]},update(){},reflect(){},dispose(){}};
  const quality=frame.quality===0?.34:frame.quality===1?.64:1;
  const lang=typeof options.lang==='function'?options.lang:()=>options.lang??'fr';
- const offices=createFacilityView(K,root,site,lang);
+ const route=createRouteView(K,root,site);
  const light=new T.Vector3(),basis=new T.Matrix3(),toFrame=new T.Matrix4();
  const cast=(...args)=>contact(...args,light);
  const cabin=createPlanetCabinView(K,scene,root,site,{renderer:options.renderer,quality,lang,main,apc,stores});
  const marines=createSurfaceTeamView(K,root,site,cast,eye);
- const incidents=createOperationView(T,root,site,cast,eye);
+ const places=movingPlaces(T,root,site,lang,cast,eye);
  const geology=createGeologyView(K,root,site,cast);
  let oldTime=s.time,foot=null;
  function update(f){
@@ -146,11 +145,11 @@ function activeView(T,scene,site,frame,options){
    if(loose)apc.update(s.apc,dt,s.time);
    suspension(apc.root,s.apc,site.chart,loose);
    turretRig.update(loose);
-   apc.root.visible=!site.turret.active;
-   under(s.apc,!c.locked&&!site.turret.active);
+   apc.root.visible=!site.turret.active&&site.chart.domain.active(s.apc);
+   under(s.apc,!c.locked&&apc.root.visible);
   }
   const bridge=cabin?.begin();
-  feet();shadow(s.main);
+  feet();shadow(s.main,!site.land.away);main.root.visible=!site.land.away;
   if(walking&&!foot)foot=createGameView(T,root,eye,site.field.site,{stage,quality,renderer:options.renderer,
    op:site.field,profile:site.profile,wardrobe:site.wardrobe,lang});
   for(const e of site.visuals()){
@@ -163,7 +162,8 @@ function activeView(T,scene,site,frame,options){
    eye.aspect=camera.aspect;eye.near=camera.near;eye.far=camera.far;
    foot.update(dt,{aim:s.aim,fov:64,third:false,time:s.time,calmOn:!!f.calm,shakeOn:!f.calm,goreOn:options.gore!==false});
   }
-  scatter.update(s.time,eye);offices?.update();marines?.update(dt,bridge);incidents?.update(dt,!!f.calm);geology?.update(f);effects.update(f.calm);
+  scatter.update(s.time,eye);places.update(dt,!!f.calm);marines?.update(dt,bridge);
+  geology?.update(f);route(!!f.calm);effects.update(f.calm);
   root.matrix.copy(toFrame);
   if(walking){
    // f.camera remains owned by the flight controller, including its FOV,
@@ -178,7 +178,7 @@ function activeView(T,scene,site,frame,options){
  }
  function dispose(){
   cabin?.dispose();
-  stores?.dispose();offices?.dispose();marines?.dispose();incidents?.dispose();geology?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
+  stores?.dispose();places.dispose();marines?.dispose();geology?.dispose();foot?.dispose();effects.dispose();root.removeFromParent();K.drop();
  }
  return {site,root,update,dispose,cabin,get foot(){return foot;},main,apc};
 }

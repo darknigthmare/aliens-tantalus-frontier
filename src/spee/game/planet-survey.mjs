@@ -2,6 +2,7 @@
 // receiving vehicle until physically returned to the dropship.
 import {at,distance,planar,obstruction} from './patrol-chart.mjs';
 import {lineOfSight} from './planet-scatter.mjs';
+import {depositId} from './planet-cells.mjs';
 
 export const SURVEY_RULES=Object.freeze({caseSlots:3,hold:96,beacons:3,tank:480,apcAir:720,beaconLife:1800});
 const L=SURVEY_RULES,ok={ok:true},deny=reason=>({ok:false,reason});
@@ -15,7 +16,7 @@ export function createSurveyState(){
 }
 export function createPlanetSurvey({s,land,chart,field,scatter,emit,atAccess}){
  const r=s.survey,p=field.player;
- const validId=v=>typeof v==='string'&&/^-?\d{1,5},-?\d{1,5}\/(?:s|\d{1,2})$/.test(v);
+ const validId=depositId;
  const inRange=(x,min,max)=>finite(x)&&x>=min&&x<=max;
  if(!r||!Array.isArray(r.samples)||!Array.isArray(r.beacons)||!Array.isArray(r.mapped)||
   !Array.isArray(r.stock)||r.stock.length+r.beacons.length!==L.beacons||!r.stock.every(n=>inRange(n,0,L.beaconLife))||
@@ -124,7 +125,7 @@ export function createPlanetSurvey({s,land,chart,field,scatter,emit,atAccess}){
   r.work=null;
   if(obj){
    if(pack().length>=L.caseSlots||r.samples.length>=L.hold)return;
-   const {lat,lon,h}=land.sample(obj.x,obj.z);reveal(obj);used.add(obj.id);revision++;
+   const {lat,lon,h}=obj.geo??land.sample(obj.x,obj.z);reveal(obj);used.add(obj.id);revision++;
    r.samples.push({id:obj.id,mineral:obj.mineral,lat,lon,heightM:h,place:'pack'});
   }else for(const item of pack())item.place=task.id;
   emit({key:'survey',action:task.kind,id:task.id,mineral:obj?.mineral});

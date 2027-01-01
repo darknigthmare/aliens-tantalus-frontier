@@ -71,7 +71,7 @@ export function createPostDefence({s,t,chart,field,team,motors,emit}){
   }
   // Shared references keep the real projectile, sentry, tracker and save
   // paths in agreement, including a burn or restraint already in progress.
-  field.enemies.push(...a.foes);
+  for(const e of a.foes)if(!field.enemies.includes(e))field.enemies.push(e);
  }
  function unbind(){
   for(let i=field.enemies.length-1;i>=0;i--)if(field.enemies[i].post)field.enemies.splice(i,1);
@@ -99,6 +99,7 @@ export function createPostDefence({s,t,chart,field,team,motors,emit}){
  }
  chart.site.trackWildlife=(e,dt,noise)=>{
   const a=t.active,profile=POST_WILDLIFE[e.kind];
+  if(chart.domain.parked(e)||chart.domain.parked(a.subject))return;
   e.stride=((e.stride??0)+e.moving*dt*3.54)%(Math.PI*2);e.moving=0;
   if(e.hidden){
    if(a.elapsed<e.wake)return;

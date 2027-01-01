@@ -109,3 +109,12 @@ body:has(#ui.on) #space-ui,#space-ui [hidden],#space-ui[hidden]{display:none!imp
 #orbital-pilot{position:fixed;inset:0;pointer-events:none}
 #orbital-pilot .fc-alert{color:#ff9978}
 body.using-orbital-pilot #space-ui,body.using-orbital-pilot #touch,body:has(#ui.on) #orbital-pilot{display:none!important}
+
+#space-ui .space-cursor.bearing{
+ top:calc(50% - 87px);color:#ccffec;border-bottom:1px solid #87ddb3a6;
+ width:max-content;max-width:min(76vw,38rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+@media (max-height:490px){
+ #space-ui .space-cursor.bearing{top:calc(50% - 57px);max-width:49vw}
+}
+#space-ui:has(.space-event:not([hidden])) .space-cursor.bearing{visibility:hidden}

@@ -34,13 +34,16 @@ function profile(land,a,stage){
 }
 function root(id,deltas,lookup,land){
  let base=createBase(id,createEconomy({frame:0,backfill:0}));
- const work=[],removed=new Set(),boxes=[];
+ const work=[],removed=new Set(),boxes=[];let pending=0;
  for(const a of deltas){
   const q=lookup(a.id);
   check(q);
   base.economy=produce(base.economy,{outputs:{frame:1,backfill:1}});
   if(a.stage!=='open'){
-   base=placeBuilding(base,station,{id:a.id,x:Math.round(10*q.x)-11,y:Math.round(10*q.z)-11});
+   // Inactive plots still pay their full construction cost. Reserve a
+   // disjoint inventory slot without inventing a terrain mesh for them.
+   const where=q.offWindow?{x:100000+100*pending,y:0}:{x:Math.round(10*q.x)-11,y:Math.round(10*q.z)-11};
+   base=placeBuilding(base,station,{id:a.id,...where});
    if(a.stage!=='built'){
     base=removeBuilding(base,a.id);
     base.economy=produce(base.economy,{outputs:{frame:1}});
@@ -50,13 +53,15 @@ function root(id,deltas,lookup,land){
    base.economy=produce(base.economy,{inputs:{frame:1,backfill:1}});
    continue;
   }
+  pending++;
+  if(q.offWindow)continue;
   check(work.every(k=>!k.patch.inside(q.x,q.z,limit.footprint*.5+.02)));
   const item=profile(land,q,a.stage);
   if(item.collider)boxes.push(item.collider);
   work.push(item);removed.add(a.id);
  }
- check(work.length<=limit.pits&&powerBudget(base).adequate);
- return {work,removed,boxes,base};
+ check(pending<=limit.pits&&powerBudget(base).adequate);
+ return {work,removed,boxes,base,pending};
 }
 function initial(s,source){
  if(s.geology)return s.geology;
@@ -93,16 +98,19 @@ export function geologyPlan({s,source,land,plan,siteId,R}){
   return copy({version,legacy,powered,gate,records,deltas});
  }
  function checkSample(q,restored=false){
-  if(!q||Math.max(Math.abs(q.x),Math.abs(q.z))>R-2||land.wet(q.x,q.z)||chambers.reserved(q.x,q.z,1.48)&&q.id.split('/')[1]!=='s')return false;
-  const v=land.local(q.x,q.z);
-  if(Math.abs(v.x)<4.87&&v.z>-12&&v.z<20)return false;
+  if(!q||q.offWindow&&!restored)return false;
+  if(!q.offWindow){
+   if(Math.max(Math.abs(q.x),Math.abs(q.z))>R-2||land.wet(q.x,q.z)||chambers.reserved(q.x,q.z,1.48)&&q.id.split('/')[1]!=='s')return false;
+   const v=land.local(q.x,q.z);
+   if(Math.abs(v.x)<4.87&&v.z>-12&&v.z<20)return false;
+  }
   const a=s.survey.samples.find(k=>k.id===q.id);
   if(!a||a.mineral!==q.mineral||a.place==='lost'&&!restored)return false;
-  const b=land.sample(q.x,q.z);
+  const b=q.geo??land.sample(q.x,q.z);
   return Math.abs(a.lat-b.lat)<1e-7&&Math.abs(a.lon-b.lon)<1e-7&&Math.abs(a.heightM-b.h)<.001;
  }
  function resolve(scatter){
-  check(Array.isArray(s.survey.samples));
+  check(Array.isArray(s.survey.samples));ore.clear();
   for(const a of t.deltas){
    check(a&&typeof a.id==='string'&&!ore.has(a.id)&&stage.includes(a.stage)&&fin(a.air)&&a.air>=0&&a.air<=limit.air);
    check(a.stage==='built'||a.air===0);
@@ -110,7 +118,7 @@ export function geologyPlan({s,source,land,plan,siteId,R}){
    check(checkSample(sample,true));ore.set(a.id,sample);
   }
   layout=root(siteId,t.deltas,id=>ore.get(id),land);
-  chambers.doors(t.gate);
+  chambers.doors(t.gate);revision++;
  }
  // Rebuild an immutable candidate before touching visible state. Closing a
  // pit spends its own backfill and never issues a second specimen ticket.
@@ -134,11 +142,12 @@ export function geologyPlan({s,source,land,plan,siteId,R}){
    if(planar(p,actor)<212)patches.push([p.x,p.z,p.w*.5-.006,p.d*.5-.006]);
   }
   if(!patches.length)return null;
-  return {x:actor.x,z:actor.z,west:land.basis.west,north:land.basis.north,patches};
+  const {basis}=land.frame(actor.x);
+  return {x:actor.x,z:actor.z,west:basis.west,north:basis.north,patches};
  }
  const object={...chambers,resolve,checkSample,t,commit,physical,row,journal,floor,cutouts,
   removed:id=>layout.removed.has(id),get revision(){return revision;},
-  get changes(){return layout.work;},get inventory(){return layout.base;},
+  get pending(){return layout.pending;},get changes(){return layout.work;},get inventory(){return layout.base;},
   get solids(){return [...chambers.boxes,...layout.boxes];}};
  land.setGeology(object);
  return object;

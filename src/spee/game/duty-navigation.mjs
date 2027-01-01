@@ -27,12 +27,12 @@ export function flightPermit(p){
  const interlock=p.flightDeck?.ready(true);
  if(interlock)return deny(interlock);
  // A handover is never allowed to clone an object left in the practice area.
- if(p.field.arsenal.dropCount||p.field.arsenal.feeds.ground.length)return deny('pickup');
+ if(p.field.arsenal.dropCount||p.field.arsenal.feeds.ground.length||p.field.instrumentRig.items.some(d=>d.point))return deny('pickup');
  return {ok:true,hasAPC:!s.detached};
 }
 function kit(p,options){
  const a=p.field.result(),actor=p.field.player;
- return {medical:a.medical,arsenal:a.arsenal,perks:{...options.perks,medkits:actor.medkits,
+ return {medical:a.medical,arsenal:a.arsenal,instrumentCase:p.field.instrumentRig.checkpoint(),perks:{...options.perks,medkits:actor.medkits,
    armorLimit:actor.armor,startHealth:actor.health,sightIntegrity:a.sightIntegrity,
    ...(a.equipment?{equipment:a.equipment}:{})}};
 }
@@ -80,6 +80,7 @@ function settlement(p,flight){
  delete s.surveying;
  const f=cp.field.checkpoint;
  if(f.optics)f.optics.used=0;
+ if(r.instruments.length)f.instruments=copy(r.instruments);else delete f.instruments;
  Object.assign(f,{arsenal:r.arsenal,medical:r.medical,health:r.health,medkits:r.medkits,
   armor:r.armor,lowest:Math.min(f.lowest,r.health),sight:{...f.sight,integrity:r.sightIntegrity,blackout:0}});
  delete f.handPose;delete f.smartMount;delete f.weaponHandling;

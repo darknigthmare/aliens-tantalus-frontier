@@ -8,13 +8,13 @@ export const FACILITY_CLEARANCE=28;
 const regions={fort:14,city:14,habitat:12,relay:10,survey:10,observatory:11,wreck:8,heritage:6};
 const clamp=x=>Math.max(0,Math.min(1,x));
 
-function shoreMarker(land,site){
+function shoreMarker(land,site,frame){
  if(!land.sample(site.x,site.z).sea)return site;
  // A coarse shore mask can submerge an exact Natural Earth reference.
  // Keep it unchanged and install only an explicitly named shore contact.
  if(site.marker.kind!=='city')return null;
  const pad=site.marker.landing;if(!pad)return null;
- const q=terrainRelative(land.body,land.basis,terrainPoint(land.body,pad.lat,pad.lon,pad.groundM));
+ const q=terrainRelative(land.body,frame.basis,terrainPoint(land.body,pad.lat,pad.lon,pad.groundM));q.x+=frame.offset;
  for(let i=0;i<12;i++){
   const a=pad.yaw+(i%2?1:-1)*Math.ceil(i*.5)*Math.PI/6,x=q.x+44*Math.sin(a),z=q.z+44*Math.cos(a);
   if(land.sample(x,z).sea||Math.hypot(x,z)<FACILITY_CLEARANCE)continue;
@@ -86,17 +86,17 @@ function layout(q){
  }
  return {...q,hall,boxes,contacts,leaves};
 }
-export function createFoundations(land,origin,R){
+export function createFoundations(land,origin,R,frame=land.home){
  const rows=nearbyOutposts(land.body,origin.lat,origin.lon,R-28);
  const sites=[];
  for(const a of rows){
-  if(a.distance<FACILITY_CLEARANCE)continue;
-  const q=shoreMarker(land,a);
-  if(!q||Math.hypot(q.x,q.z)>R-28||sites.some(b=>Math.hypot(q.x-b.x,q.z-b.z)<49))continue;
+  if(!frame.offset&&a.distance<FACILITY_CLEARANCE)continue;
+  const q=shoreMarker(land,{...a,x:a.x+frame.offset},frame);
+  if(!q||Math.hypot(q.x-frame.offset,q.z)>R-28||sites.some(b=>Math.hypot(q.x-b.x,q.z-b.z)<49))continue;
   sites.push(layout(pad(land,q)));
  }
  // Keep the landing lane clear and exclude static obstacles from foundations.
- const lanes=sites.filter(q=>Math.hypot(q.x,q.z)<154);
+ const lanes=frame.offset?[]:sites.filter(q=>Math.hypot(q.x,q.z)<154);
  function reserved(x,z,radius=0){
   for(const a of sites)if(Math.max(Math.abs(x-a.x),Math.abs(z-a.z))<a.extent+radius+.2)return true;
   for(const a of lanes){

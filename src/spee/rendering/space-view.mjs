@@ -1,3 +1,4 @@
+import {createRelayViews} from './planet-relay-views.mjs';
 import {createFlightDeck} from './flight-deck.mjs';
 import {createPlanetStage} from './planet-stage.mjs';
 import {createPlanetTiles} from './planet-tiles.mjs';
@@ -18,7 +19,7 @@ export function createSpaceView(T,scene,camera,sim,options={}){
  shared.planarMatrix.value??=new T.Matrix4();shared.planarOn.value=shared.wet.value=shared.caustic.value=0;
  const stage=createPlanetStage(T,scene,{createPlanetTiles,createSkyShells,skyLighting,terrainLighting,getSite:()=>sim.site,worker:options.worker??true});
  const solar=createSolarSky(T,scene),stars=createStellarVault(T,scene,sim.atlas),deck=createFlightDeck(T,sim,options);
- const surface=createPlanetSiteView(T,scene,options);
+ const surface=createPlanetSiteView(T,scene,options),relays=createRelayViews(T);
  let last=null,closed=false,fg=null,clock=0,pressure=0,volume=true;
  function update(dt=0,{quality=1,calm=false,lookYaw=0,lookPitch=0,zoom=1,fov=74,time,atmosphere=true}={}){
   if(closed)return;
@@ -46,9 +47,10 @@ export function createSpaceView(T,scene,camera,sim,options={}){
    camera.fov=f.fov??fov;
   }
   camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  f.relayViews=relays(f,sim.site);
   solar.update(f);stage.update(f);stars.update(f);
   surface.update(f,sim.site);
-  if(surface.main)surface.main.root.visible=!parked;
+  if(surface.main)surface.main.root.visible=!parked&&!sim.site?.land.away;
   if(fg)deck.light(f,stage.lamp);
   if(options.renderer)options.renderer.toneMappingExposure=options.exposure??1.19;
   last=f;return last;

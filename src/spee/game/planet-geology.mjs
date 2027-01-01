@@ -128,7 +128,7 @@ export function createGeology({s,land,chart,field,plan,siteId,scatter,survey,blu
    return stored?.air>0?null:'geoSpent';
   }
   if(id==='geologyExtract'){
-   if(g.changes.length>=GEO_LIMITS.pits)return 'geoLimit';
+   if(g.pending>=GEO_LIMITS.pits)return 'geoLimit';
    return terrainIssue(a.deposit);
   }
   return null;
@@ -209,12 +209,13 @@ export function createGeology({s,land,chart,field,plan,siteId,scatter,survey,blu
   const visible=q&&(survey.known.has(q.id)||survey.used.has(q.id));
   const inside=!!g.contains(p.x,p.z);
   const target=next?{...distance(next,actor),part:next.part}:null;
+  if(target&&land.away&&(a.patch||a.kind==='fauna'))Object.assign(target,chart.domain.vector(actor,next));
   return {open:t.open,target:t.target,choices:goals.length,region:region(actor),active:g.live,
    protected:!g.live&&!t.legacy,legacy:t.legacy,kind:a?.kind,fr:a?.fr,en:a?.en,step:target,
    working:t.work,actions,stage:a?.stage,inside,known:visible? q.mineral:null,alert:a?.alert,count:a?.count,
    done:a?.done,gate:t.gate,powered:t.powered,depth:inside?Math.max(0,land.sample(p.x,p.z).y-p.y):0,
    notice:s.time<notice?.until?notice:null,records:t.records.length,
-   air:q?g.row(q.id)?.air??0:0,inventory:g.inventory.economy.stocks,changes:g.changes.length};
+   air:q?g.row(q.id)?.air??0:0,inventory:g.inventory.economy.stocks,changes:g.pending};
  }
  if(t.work!==null){
   const w=t.work;

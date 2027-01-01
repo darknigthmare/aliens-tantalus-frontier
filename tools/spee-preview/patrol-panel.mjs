@@ -125,6 +125,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
     else{touchKey('ld-'+k,true);touchKey('ld-'+k,false);}
    }
   }
+  else if(a.action==='fieldKit'){touchKey('KeyY',true);touchKey('KeyY',false);}
   else if(a.action==='finish')finish(false);
   else if(a.action==='menu')menu();
   else if(a.action==='deckPlan')deckPanel?.open();
@@ -232,6 +233,7 @@ export function patrolPanel({sim,h,btn,sheet,enterOrbit,hide,keyName,ui,opt,send
    }else table.splice(1,0,hot(l('Circuler','Walk decks'),'cabin',null,'KeyI'));
   }
   const entry=nearbyCabin(sim);
+  if(sim.deck.exposed())table.splice(1,0,hot('Kit','fieldKit',null,'KeyY'));
   if(entry)table.splice(1,0,hot(l('À pied','On foot'),'walkIn',entry,'KeyI'));
   else if(sim.boarding&&s.seat?.index>=0&&!s.transfer)table.splice(1,0,hot(l('Circuler','Walk cabin'),'cabin',null,'KeyX'));
   if(enterOrbit&&chart.nested&&sim.atHome()&&sim.pilot())table.push(hot(l('Vol planétaire','Planetary flight'),'horizon',null,'KeyN'));

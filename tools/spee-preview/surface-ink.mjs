@@ -108,6 +108,57 @@ function points(g,body,view,w,h,fr,avoid){
   if(sent.length>=max)return;
  }
 }
+// Ground party assets have precedence over distant settlement names.
+// Keep their symbol at the surveyed coordinate and suppress colliding text.
+function waypoints(g,state,view,w,h,fr,avoid,hits){
+ const marks=state.marks;
+ if(!marks?.length)return;
+ const placements=[];
+ g.save();g.font=font(w<420?10:11);
+ for(const p of marks){
+  if(!valid(p)||p.kind==='route'&&valid(state.target)&&p.lat===state.target.lat&&p.lon===state.target.lon)continue;
+  const {x,y}=project(view,p,w,h);
+  if(!visible({x,y},w,h,9))continue;
+  const width=7,color=p.kind==='ship'?ice:p.kind==='apc'?'#ffcd76':p.kind==='survey'?'#d7adff':
+   p.kind==='weapon'?'#ffc498':p.kind==='crew'?'#8accff':p.kind==='tool'?'#ebd990':mint;
+  if(placements.some(o=>Math.abs(o.x-x)<12&&Math.abs(o.y-y)<14))continue;
+  placements.push({x,y});
+  if(avoid.every(o=>Math.abs(o.x-x)>10||Math.abs(o.y-y)>10)){
+   g.beginPath();
+   if(p.kind==='ship'){
+    g.moveTo(x,y-width);g.lineTo(x-width,y+5);g.lineTo(x+width,y+5);g.closePath();
+    segment(g,x,y-width,x,y+5);
+   }else if(p.kind==='apc'){
+    g.rect(x-7,y-4,14,8);segment(g,x-4,y+6,x-2,y+6);segment(g,x+2,y+6,x+4,y+6);
+   }else if(p.kind==='crew'){
+    g.arc(x,y-4,2.4,0,TAU);g.moveTo(x-5,y+5);g.lineTo(x-3,y);g.lineTo(x+3,y);g.lineTo(x+5,y+5);
+   }else if(p.kind==='weapon'){
+    g.rect(x-7,y-2,9,4);segment(g,x+1,y,x+7,y);segment(g,x-4,y+2,x-6,y+5);
+   }else if(p.kind==='tool'){
+    g.rect(x-5,y-5,10,10);segment(g,x-2,y,x+2,y);segment(g,x,y-2,x,y+2);
+   }else if(p.kind==='beacon'){
+    segment(g,x,y-4,x,y+7);segment(g,x-4,y+7,x+4,y+7);g.moveTo(x+3,y-5);g.arc(x,y-5,3,0,TAU);
+   }else{
+    g.moveTo(x,y-6);g.lineTo(x+6,y);g.lineTo(x,y+6);g.lineTo(x-6,y);g.closePath();
+   }
+   outlined(g,1.8,color);hits.push({p,left:x-8,right:x+8,top:y-8,bottom:y+8});
+  }
+  const value=fr?p.fr:p.en,name=value?.length>26?value.slice(0,25)+'…':value;
+  if(!name)continue;
+  const wide=g.measureText(name).width;
+  for(const [a,b] of [[13,0],[-13-wide,0],[10,25],[10,-25],[-10-wide,25],[-10-wide,-25]]){
+   const left=a+x,right=left+wide,row=y+b;
+   if(left<29||right>w-12||row<24||row>h-33)continue;
+   if(avoid.some(o=>Math.abs(row-o.y)<20&&o.x>=left-12&&o.x<=right+12))continue;
+   text(g,name,left,row,'left',color);hits.push({p,left,right,top:row-7,bottom:row+7});
+   for(let dx=0;dx<wide+10;dx+=10)avoid.push({x:left+dx,y:row});
+   break;
+  }
+  avoid.push({x,y});
+  if(placements.length>=20)break;
+ }
+ g.restore();
+}
 function detailFrame(g,body,view,w,h){
  const box=flightFootprint(body);
  if(!box)return;
@@ -222,7 +273,9 @@ export function chartInk(g,state,view,w,h,fr,cursor){
   g.save();g.setLineDash([4,5]);route(g,course(state,target),view,w,h);
   outlined(g,1.2,target.ok===false?orange:yellow);g.restore();
  }
- points(g,body,view,w,h,fr,[ship,goal,day,focus].filter(Boolean));
+ const occupied=[ship,goal,day,focus].filter(Boolean),hits=[];
+ waypoints(g,state,view,w,h,fr,occupied,hits);
+ points(g,body,view,w,h,fr,occupied);
  if(visible(ship,w,h,15))craft(g,ship,state.yaw||0);
  if(goal&&visible(goal,w,h,15))targetMark(g,goal,target.ok===false);
  if(focus&&visible(focus,w,h))crosshair(g,focus);
@@ -245,4 +298,15 @@ export function chartInk(g,state,view,w,h,fr,cursor){
  g.fillStyle=cursor?'#fff':goal?(target.ok===false?orange:yellow):mint;
  g.textAlign='left';g.fillText(line,x+7,y,maxWidth);
  g.restore();
+ return hits;
+}
+// Use the rectangles actually drawn. A hidden label must never steal a tap
+// from a visible crew member, vehicle or piece of equipment.
+export function surfaceHit(hits,x,y,pad=0){
+ let best=Infinity,mark=null;
+ for(const {left,right,top,bottom,p} of hits){
+  const d=Math.hypot(Math.max(0,left-x,x-right),Math.max(0,top-y,y-bottom));
+  if(d<=pad&&d<best){best=d;mark=p;}
+ }
+ return mark;
 }

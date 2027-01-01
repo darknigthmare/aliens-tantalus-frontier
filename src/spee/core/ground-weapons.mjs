@@ -25,8 +25,22 @@ export function createGroundWeapons(saved,spec,carried,loaded){
   items.delete(weapon);carried.push(weapon);generation++;
   return {...q};
  }
+ // A landing may replace its tangent plane. Project copies, then publish
+ // all new poses at once. The projector cannot change serials or payload.
+ function project(projector){
+  if(typeof projector!=='function')throw Error('Invalid weapon projection');
+  const staged=[];
+  for(const a of items.values()){
+   const q=projector({...a});
+   const pose={x:q?.x,y:q?.y,z:q?.z,yaw:q?.yaw};
+   if(!valid({...pose,time:a.time}))throw Error('Invalid weapon projection');
+   staged.push([a,pose]);
+  }
+  for(const [a,pose] of staged)Object.assign(a,pose);
+  if(staged.length)generation++;
+ }
  return {
-  place,pick,has:id=>items.has(id),
+  place,pick,project,has:id=>items.has(id),
   get generation(){return generation;},get size(){return items.size;},
   get ids(){return [...items.keys()];},
   get list(){return [...items.values()].map(q=>({...q}));},

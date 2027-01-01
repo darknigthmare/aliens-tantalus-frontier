@@ -2,11 +2,12 @@
 import {MINERALS,SURVEY_RULES as rules} from '../../src/spee/game/planet-survey.mjs';
 import {crewNames,crewReasons,crewButtons,crewReport} from './planet-team-panel.mjs';
 import {postNames,postReasons,postButtons,postReport} from './planet-operation-panel.mjs';
+import {routeLabels,routeButtons,routeReport} from './planet-route-panel.mjs';
 import {geologyNames,geologyReasons,geologyButtons,geologyReport} from './planet-geology-panel.mjs';
 import {CABIN_TEXT} from '../../src/spee/game/planet-cabin-labels.mjs';
 import {cabinButtons,cabinReadout} from './planet-cabin-panel.mjs';
 const names={
- ...crewNames,...postNames,...geologyNames,
+ ...crewNames,...postNames,...geologyNames,...routeLabels,
  siteNext:['Lieu suivant','Next site'],sitePower:['Rétablir le courant','Restore power'],siteHatch:['Ouvrir le sas','Open hatch'],
  siteShut:['Fermer le sas','Close hatch'],siteChannel:['Orienter +45°','Turn +45°'],siteBack:['Orienter −45°','Turn −45°'],
  siteLog:['Consigner','Record'],siteReview:['Relire','Review'],ship:['Pilote','Pilot'],apc:['Conduite M577','M577 driver'],marine:['À pied','On foot'],gunner:['Tireur M577','M577 gunner'],
@@ -27,6 +28,7 @@ const names={
 const messages={
  ...CABIN_TEXT,
  ...crewReasons,...postReasons,...geologyReasons,
+ routeInvalid:['Destination indisponible','Destination unavailable'],
  threshold:['Dégagez le passage du sas','Clear the doorway'],
  facility:['Structure au sol · utilisez la zone de poser','Structure below · use landing area'],
  power:['Réenclenchez le disjoncteur','Reset the breaker'],siteRange:['Approchez du panneau','Approach the panel'],
@@ -35,12 +37,15 @@ const messages={
  halt:['Immobilisez le M577','Stop the M577'],seat:['Changez de poste','Change station'],idle:['Treuil à l’arrêt','Winch idle'],
  deployed:['M577 déjà sorti','M577 already deployed'],noApc:['Aucun blindé embarqué','No APC aboard'],
  lost:['Véhicule indisponible','Vehicle unavailable'],busy:['Opération en cours','Operation in progress'],
- water:['Aucune surface praticable','No solid ground'],perimeter:['Limite de la zone de sortie','Away mission boundary'],
+ water:['Aucune surface praticable','No solid ground'],
+ turnAir:['O₂ · regagnez un sas maintenant','O₂ · return to a hatch now'],
+ farAir:['O₂ · destination trop lointaine à pied','O₂ · destination beyond walking range'],
  emptyAir:['O₂ épuisé · secours requis','O₂ depleted · rescue required'],lowAir:['O₂ faible · retour au sas','Low O₂ · return to airlock'],
  hatch:['Approchez du sas','Approach the hatch'],foot:['Débarquez d’abord','Disembark first'],
  blocked:['Zone encombrée','Area obstructed'],ramp:['Axe de la rampe occupé','Clear the ramp'],
  repair:['Aucune réparation possible','Repair unavailable'],ground:['Posez les pieds au sol','Stand on the ground'],
  returnApc:['Ramenez le M577 à bord','Return M577 to bay'],returnProbe:['Récupérez la sonde PUPS','Recover PUPS'],
+ returnDevice:['Reprenez les appareils au sol avec Kit. Utilisez la carte pour les localiser.','Use Kit to recover your devices. Locate them on the chart.'],
  limit:['Toutes les balises sont posées','All beacons deployed'],empty:['Réserve épuisée','No stock remaining'],
  emptyCase:['Mallette vide','Case empty'],full:['Mallette pleine','Case full'],far:['Approchez du gisement','Approach a deposit'],
  out:['Hors de portée','Out of range'],link:['Signal perdu','Signal lost'],restricted:['Matériel non attribué','Equipment not issued'],
@@ -81,10 +86,16 @@ export function siteActions(site,fr=true){
  if(s.rescue)return a;
  if(site.stranded()){add('rescue');return a;}
  if(s.survey.work||site.facilities.busy||site.team?.busy||site.operations?.busy||site.geology?.busy){add('cancel');return a;}
+ if(routeButtons(n.route,add))return a;
  if(!n.team?.open&&!n.team?.carry&&!n.post?.preview&&!n.post?.abort&&geologyButtons(n.geology,add))return a;
  if(postButtons(n.post,add))return a;
  if(crewButtons(site,n,fr,a))return a;
- if(cabinButtons(site,fr,a))return a;
+ if(site.isolated?.())add('rescue');
+ if(cabinButtons(site,fr,a)){
+  if(site.cabin.station==='driver')add('routeMenu');
+  return a;
+ }
+ if(!gun)add('routeMenu');
  if(!gun&&n.geology)add('geologyMenu');
  if(walking){
   if(n.action==='pickup')add('pickup');
@@ -121,10 +132,17 @@ export function siteActions(site,fr=true){
  return a;
 }
 export function siteReadout(site,fr=true){
- if(site.cabin?.active&&!site.stranded()&&!site.state.rescue&&!site.state.team?.open)return cabinReadout(site,fr,siteReason);
+ if(site.cabin?.active&&!site.stranded()&&!site.state.rescue&&!site.state.team?.open){
+  const report=cabinReadout(site,fr,siteReason),route=site.nearby().route;
+  const target=routeReport(route,report.lines,fr);
+  if(route?.open)report.objective=target;
+  return report;
+ }
  const s=site.state,n=site.nearby(),r=s.survey,gun=!!site.turret?.active,apc=s.role==='apc',walking=s.role==='marine';
  const l=id=>text(names,id,fr),cargo=site.motors.liftState,v=s.apc,probe=site.survey.pups();
  const role=l(gun?'gunner':s.role),status=[],lines=[],quiet=[];
+ const routeLines=[],routeTask=routeReport(n.route,routeLines,fr);
+ if(n.route.open)lines.push(...routeLines);
  const geoTask=geologyReport(n.geology,lines,fr,direction,siteReason);
  const postTask=postReport(n.post,lines,fr,direction);
  const crewTask=crewReport(n.team,lines,fr,direction,quiet);
@@ -160,18 +178,25 @@ export function siteReadout(site,fr=true){
  if(cargo&&!s.abandoned&&(!walking||cargo.controlled)){
   const a=site.motors.alignment(),offset=Math.round(a.x*100);
   if(cargo.controlled)lines.push('M577 · '+l(cargo.phase)+' '+Math.floor(100*cargo.progress)+' %'+(!s.cargoAuto?' · STOP':''));
-  else if(apc&&!gun&&Math.abs(a.z)<35)lines.push((fr?'Rampe ':'Ramp ')+(offset>0?'+':'')+offset+' cm · '+a.z.toFixed(1)+' m · '+Math.round(a.yaw*180/Math.PI)+'°');
+  else if(apc&&!gun&&!site.land.away&&Math.abs(a.z)<35)lines.push((fr?'Rampe ':'Ramp ')+(offset>0?'+':'')+offset+' cm · '+a.z.toFixed(1)+' m · '+Math.round(a.yaw*180/Math.PI)+'°');
   else if(!gun&&!apc)lines.push('M577 · '+l(cargo.phase));
  }
  lines.push(...quiet);
+ if(!n.route.open)lines.push(...routeLines);
+ // Reserve 30 s at the hatch. Use a conservative 3 m per second of
+ // oxygen on foot, allowing for the mass of issued armour and detours.
+ const closest=Math.min(n.home.distance,n.vehicle&&!s.abandoned&&!v?.lost&&r.reserve>0?n.vehicle.distance:Infinity);
+ const range=site.suits&&walking?Math.max(0,r.oxygen-30)*3:Infinity;
+ const airAdvice=closest>range?'turnAir':n.route.target?.distance>range?'farAir':null;
  const reason=s.confirm?s.confirm.id==='rescue'?'confirmRescue':'confirmAbandon':s.rescue?null:
-  site.stranded()?'rescue':s.warning??(s.role==='ship'&&site.canDepart().reason);
+  site.stranded()?'rescue':s.warning??airAdvice??(s.role==='ship'&&site.canDepart().reason);
  const objective=s.rescue?l('rescue')+' '+Math.ceil(s.rescue.left)+' s':(r.work?l(r.work.kind)+' '+r.work.time.toFixed(1)+' s':
   place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':n.team?.work||n.team?.carry?crewTask:
-  n.geology?.open&&!n.team?.open&&!n.post?.preview&&!n.post?.abort?geoTask:postTask?postTask:crewTask?crewTask:geoTask?geoTask:
-  place?.note?(fr?place.note.fr:place.note.en):
+  n.route?.open?routeTask:n.geology?.open&&!n.team?.open&&!n.post?.preview&&!n.post?.abort?geoTask:postTask?postTask:crewTask?crewTask:geoTask?geoTask:
+  place?.note?(fr?place.note.fr:place.note.en):routeTask&&!n.route.target.arrived?
+   (fr?'Trajet au sol · ':'Ground distance · ')+Math.round(n.route.metres)+' m':
   place&&walking&&!place.recorded&&!site.survey.pack().length?l(place.objective)+' · '+direction(place):
   walking?(site.survey.pack().length?fr?'Déposez les tubes au sas':'Stow samples at a hatch':fr?'Analysez le terrain':'Survey the ground'):
   apc?(fr?'Retour rampe · 8,5 à 14 m':'Return to ramp · 8.5 to 14 m'):fr?'Reconnaissance de surface':'Surface survey');
- return {role,action:label(site,n.action,fr),status:status.join(' · '),objective,warning:siteReason(reason,fr),lines};
+ return {role,actionKey:n.action,action:label(site,n.action,fr),status:status.join(' · '),objective,warning:siteReason(reason,fr),lines};
 }

@@ -175,3 +175,51 @@ test('real scale · every rifle channel and both sets of lamps return to their o
   assert.equal(t.rounds,8+i);assert.equal(t.reserve,70+i);
  }
 });
+
+test('real scale · personal instruments remain issued across the patrol, two landings and return to deck',()=>{
+ let c=createCareer(),p=bridge(c);
+ const packed=[{id:'pups',charge:38.2,uses:3,phase:'ready'},{id:'jammer',charge:76.5,uses:1,phase:'ready'}];
+ const f=p.field.instrumentRig;
+ for(const device of packed)Object.assign(f.items.find(i=>i.id===device.id),device);
+ const sensor=f.items[0];
+ Object.assign(sensor,{point:{x:1,y:0,z:0},phase:'active'});
+ assert.equal(flightPermit(p).reason,'pickup');
+ Object.assign(sensor,{point:null,phase:'ready'});
+ let o=board(c);
+ assert.deepEqual(o.summary().instruments,packed);
+ for(let n=0;n<2;n++){
+  go(o,'approach');end(o);
+  assert.deepEqual(o.site.field.instrumentRig.checkpoint(),packed);
+  assert.equal(o.s.kit.instruments,null);
+  if(!n){
+   go(o,'leave');run(o,.42);const rig=o.site.field.instrumentRig;
+   rig.command('detector',false);
+   assert.ok(rig.items[0].point);
+   run(o,2);go(o,'use');run(o,.1);
+   assert.equal(o.site.state.role,'ship');
+   assert.equal(o.command('return').reason,'returnDevice');
+   go(o,'leave');run(o,.3);rig.command('detector',false);
+   assert.ok(rig.items[0].charge<100&&!rig.items[0].point);
+   packed.unshift(rig.checkpoint()[0]);go(o,'use');run(o,.1);
+   // PUPS alone uses the existing 2 %/s berth charger for two 0.1 s stops.
+   const cell=rig.items.find(i=>i.id==='pups');
+   assert.ok(Math.abs(cell.charge-(packed[1].charge+.4))<1e-8);
+   packed[1].charge=cell.charge;
+  }
+  go(o,'return');end(o);
+  assert.equal(o.s.mode,'berth');
+  c=restore(c);o=c.duty.navigation.restore();
+  assert.deepEqual(o.summary().instruments,packed);
+ }
+ const result=c.duty.navigation.recover();assert.ok(result.ok);
+ c=restore(c);p=c.duty.resume();
+ assert.deepEqual(p.field.instrumentRig.checkpoint(),packed);
+});
+test('real scale · malformed, duplicated or still deployed gear cannot enter a sealed case',async()=>{
+ const {packedInstruments}=await import('../src/spee/game/instruments.mjs');
+ const item={id:'detector',charge:23,uses:3,phase:'ready'};
+ for(const data of [[item,item],[{...item,id:'__proto__'}],[{...item,charge:101}],[{...item,point:{x:0,y:0,z:0}}],[{...item,phase:'active'}]]){
+  assert.throws(()=>packedInstruments(data),/nstrument/);
+ }
+ assert.deepEqual(packedInstruments([item]),[item]);
+});

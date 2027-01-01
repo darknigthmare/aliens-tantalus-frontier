@@ -54,6 +54,17 @@ const FAILURES={
  empty:['Batterie vide','Battery depleted'],link:['Liaison interrompue','Signal lost'],returning:['Rappel en cours','Returning'],
  launched:['Appareil en service','Unit deployed'],recovered:['Appareil récupéré','Unit collected'],stalled:['Retour bloqué · récupérez le drone','Return blocked · collect the drone']
 };
+// Transit is stricter than a site checkpoint. A deployed item always stays
+// in the local frame until its owner or the rescue party recovers it.
+export function packedInstruments(saved=[]){
+ if(!Array.isArray(saved)||saved.length>equipment.length||new Set(saved.map(a=>a?.id)).size!==saved.length)
+  throw Error('Invalid instrument case');
+ return saved.map(q=>{
+  const spec=equipment.find(a=>a.id===q?.id);
+  if(!spec||q.phase!=='ready'||q.point||q.goal)throw Error('Invalid instrument case');
+  return frame(fillItem(spec,q,{}));
+ });
+}
 export function createInstruments({mission,site,nav,player,enemies,mates,civilians,gun,emit,makeNoise,
  eggs=[],cocoons=[],turrets=[],loot=[],pools=[],pulse=null,emp=()=>false,radioBlocked=null,roof=()=>Infinity,
  clearance=(o,d,k)=>rayDistance(site,o,d,k)},saved){
@@ -270,6 +281,9 @@ export function createInstruments({mission,site,nav,player,enemies,mates,civilia
   return {items:items.map(readItem),probes:handheld(),contacts,signal:!disrupted(player),note:note?{...note}:null};
  }
  return {items,step,command,read,disrupted,
+  ...(site?.planetary?{extractDevices(){
+   for(const q of items)if(q.point)collect(q);
+  }}:{}),
   get scan(){return note?.at&&note.left>=2.7?note:null;},
   get visible(){return !!note||items.some(q=>q.point);},
   marked:e=>!!scout.point&&!scout.offline&&scout.detected.includes(e)&&!e.hidden&&e.hp>0,

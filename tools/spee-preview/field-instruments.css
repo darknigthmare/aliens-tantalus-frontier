@@ -12,20 +12,20 @@
 .gear-hint{font:400 .85em/1.26 var(--body);color:var(--dim);text-transform:none}
 .gear-action{color:var(--amber);font-size:.91em;text-align:right}
 .gear-panel button:is(:hover,:focus-visible):not(:disabled) :is(.gear-meta,.gear-code,.gear-hint,.gear-action){color:inherit!important}
-#hud #gear-overlay{left:max(20px,env(safe-area-inset-left));bottom:calc(145px + env(safe-area-inset-bottom));display:grid;gap:2px;align-items:center;justify-items:start;pointer-events:none;color:#bce1cc;font:700 12px/1.2 monospace}
-#gear-overlay canvas{width:min(114px,16vw,20vh);height:auto}
+:is(#hud,#space-ui,#patrol-ui) #gear-overlay{left:max(20px,env(safe-area-inset-left));bottom:calc(145px + env(safe-area-inset-bottom));display:grid;gap:2px;align-items:center;justify-items:start;pointer-events:none;color:#bce1cc;font:700 12px/1.2 monospace}
+:is(#hud,#space-ui,#patrol-ui) #gear-overlay canvas{width:min(114px,16vw,20vh);height:auto}
 #gear-overlay span{max-width:min(23vw,185px);padding:3px 6px;background:#07170fe3}
 #gear-overlay span[role]{color:var(--amber);font:500 13px/1.26 var(--body)}
-#hud #gear-overlay[hidden],#gear-overlay [hidden]{display:none}
+:is(#hud,#space-ui,#patrol-ui) #gear-overlay[hidden],#gear-overlay [hidden]{display:none}
 @media(max-width:760px),(pointer:coarse){
- #hud #gear-overlay{left:max(10px,env(safe-area-inset-left));top:43%;bottom:auto;transform:translateY(-13%);font-size:10px}
- #gear-overlay canvas{width:min(86px,20vw,17vh)}
+ :is(#hud,#space-ui,#patrol-ui) #gear-overlay{left:max(10px,env(safe-area-inset-left));top:43%;bottom:auto;transform:translateY(-13%);font-size:10px}
+ :is(#hud,#space-ui,#patrol-ui) #gear-overlay canvas{width:min(86px,20vw,17vh)}
  #gear-overlay span[role]{font-size:11px;max-width:28vw}
  .gear-panel .gear-units button{grid-template-columns:1fr auto;gap:.45em;padding:10px}
  .gear-units .gear-code{display:none}
 }
 @media(max-height:460px){
- #hud #gear-overlay{top:48%;max-width:29vw;grid-template-columns:max-content auto}
+ :is(#hud,#space-ui,#patrol-ui) #gear-overlay{top:48%;max-width:29vw;grid-template-columns:max-content auto}
  #gear-overlay span[role]{grid-column:1/-1}
  .gear-panel .gear-summary{font-size:.84em}
  .gear-summary canvas{width:92px}
@@ -38,4 +38,12 @@
 @media(max-width:450px){
  .gear-panel .gear-probes button{padding:9px .48em}
  .gear-probes button b{font-size:.92em}
+}
+
+:is(#patrol-ui,#space-ui) #gear-overlay{position:absolute;left:var(--hpad,14px);top:34%;bottom:auto;z-index:2}
+:is(#patrol-ui,#space-ui) #gear-overlay canvas{position:static;inset:auto;display:block}
+:is(#patrol-ui,#space-ui) #gear-overlay [hidden]{display:none}
+@media(max-height:500px){
+ :is(#patrol-ui,#space-ui) #gear-overlay{top:35%;max-width:29vw;font-size:10px}
+ :is(#patrol-ui,#space-ui) #gear-overlay canvas{width:min(68px,17vh)}
 }

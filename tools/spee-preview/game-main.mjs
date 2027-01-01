@@ -326,15 +326,15 @@ function readInput(dt){
  i.grasp=down('KeyZ')||P(10)&&P(2);if(i.grasp&&!['patrol','space'].includes(G.mode))i.sprint=i.use=i.usePressed=false;
  i.smartgunMode=H(3)&&P(10)&&G.mode==='field'&&armProfile(G.op?.arsenal.active)?.smart;if(i.smartgunMode){i.reload=false;i.sprint=false;}
  if(G.mode==='field'&&!G.op.player.vehicle&&!G.op.player.loader||G.mode==='patrol'&&G.patrol?.deck.exposed()||G.mode==='space'&&G.space?.site?.state.role==='marine'){
-  if(hit('hands')&&G.mode==='field')queueMicrotask(handlingPanel);
-  if(hasInstruments()){
-   if(queuedInstrument){
-    if(queuedInstrument.op===G.op)i.instrument=queuedInstrument.id;
-    queuedInstrument=null;
-   }
-   if(hit('Tab')||P(6)&&H(12)){
-    i.order=false;queueMicrotask(reconScreen);
-   }
+  const op=fieldOperator(),foot=G.mode!=='field';
+  if(hit('hands')&&op)queueMicrotask(()=>handlingPanel(op));
+  if(queuedInstrument){
+   if(queuedInstrument.op===op)i.instrument=queuedInstrument.id;
+   queuedInstrument=null;
+  }
+  if(op&&(hit(foot?'KeyY':'Tab')||P(6)&&H(12))){
+   i.order=false;queueMicrotask(reconScreen);
+   if(foot){pressed.clear();return {forward:0,side:0};}
   }
   releaseChord=P(5)&&(P(10)||releaseChord);
   i.dropWeapon=hit('Backspace')||H(5)&&P(10);
@@ -382,7 +382,7 @@ function pauseScreen(){
   G.mode==='hub'&&G.deck==='C'&&!G.transit?btn(opt.lang==='en'?'Combat drill':'Exercice de combat',()=>startTraining('training-drill')):null,
   G.mode==='hub'&&G.deck==='C'&&!G.transit?btn(opt.lang==='en'?'Flight deck · free patrol':'Parc de bord · patrouille libre',()=>flight.pool(),{'data-aboard-pool':''}):null,
   G.mode==='hub'&&['C','D'].includes(G.deck)&&!G.transit?btn(L('storesStation'),()=>openBench()):null,
-  G.mode==='field'&&G.op.armed?btn(L('storesHands'),handlingPanel):null,
+  G.mode==='field'&&G.op.armed?btn(L('storesHands'),()=>handlingPanel()):null,
   G.mode==='field'&&G.op.dispatch?.phase==='complex_exploration'?btn(L('ds_withdraw'),radioPanel.withdraw,{'data-dispatch-emergency':''}):null,
   hasInstruments()?btn(L('gearTitle'),reconScreen,{'data-gear':''}):null,
   G.exercise?btn(L('storesBack'),leaveRange,{cls:'main'}):null,
@@ -729,32 +729,36 @@ function leaveRange(){
  },undefined,entry.state.practice?'locker':'decks');
 }
 let queuedInstrument=null;
-function hasInstruments(){
- const op=G.op;
- return G.mode==='field'&&op?.armed&&op.instrumentRig&&!op.player.vehicle&&!op.player.loader;
+function fieldOperator(){
+ const op=G.mode==='field'?G.op:G.mode==='space'&&G.space?.site?.state.role==='marine'?G.space.site.field:
+  G.mode==='patrol'&&G.patrol?.deck.exposed()?G.patrol.field:null;
+ return op?.armed&&op.instrumentRig&&!op.player.vehicle&&!op.player.loader?op:null;
 }
+function hasInstruments(){return G.mode==='field'&&!!fieldOperator();}
 function reconScreen(){
- if(!hasInstruments())return;
- const op=G.op;
+ const op=fieldOperator();if(!op||G.fadeBusy)return;
  const body=instrumentPanel(op,{h,btn,lang:opt.lang,select(id){
-  if(op!==G.op||!hasInstruments())return;
+  if(op!==fieldOperator())return;
   hide();queuedInstrument={op,id};
  }});
  const data=op.armor;
  if(data)body.append(h('details',{cls:'plate-live','data-live-armor':'',open:op.protection.last?.after<45&&op.protection.last?.after!=null},
   h('summary',{},loadLine(data,opt.lang==='en')),armorPanel({data,lang:opt.lang,h,btn,last:op.protection.last})));
- sheet(L('gearTitle'),body,[],630,hide);
+ const foot=G.mode!=='field';
+ const hands=btn(L('storesHands'),()=>handlingPanel(op),{'data-personal-hands':''});
+ sheet(L('gearTitle'),body,foot?[hands]:[],630,hide);
 }
-function handlingPanel(){
- const go=key=>{hide();pressed.add(key);};
- const detail=readArms(G.op,opt.lang,keyName);
+function handlingPanel(op=G.op){
+ if(!op||op!==(G.mode==='field'?G.op:fieldOperator()))return;
+ const go=key=>{if(op===(G.mode==='field'?G.op:fieldOperator())){hide();pressed.add(key);}};
+ const detail=readArms(op,opt.lang,keyName);
  sheet(L('storesHands'),h('div',{cls:'list'},h('p',{},[
-   L('kTorch')+' '+Math.ceil(G.op.light.charge)+' %',
-   'M314 '+Math.ceil(G.op.arsenal.state.m314BatteryPct)+' %',
-   G.op.optic?.zoom>1?'×'+G.op.optic.zoom:''
+   L('kTorch')+' '+Math.ceil(op.light.charge)+' %',
+   'M314 '+Math.ceil(op.arsenal.state.m314BatteryPct)+' %',
+   op.optic?.zoom>1?'×'+op.optic.zoom:''
   ].filter(Boolean).join(' · ')),
   detail.extra?h('p',{},detail.extra+' · '+detail.hint):null,
-  G.op.optic?.switchable?btn(keyName('Mouse1')+' · '+L('kOptic'),()=>go('KeyDigi')):null,[['KeyI','kInspect'],['KeyU','kAmmoCheck'],['KeyL','kHolster'],['KeyM','kTracker'],['KeyN','kDropMag'],['Backspace','kDropWeapon'],...(G.op.smartMount?[['AltLeft','kBrace']]:[])].map(([key,l])=>btn(keyName(key)+' · '+L(l),()=>go(key)))),[],430);
+  op.optic?.switchable?btn(keyName('Mouse1')+' · '+L('kOptic'),()=>go('KeyDigi')):null,[['KeyI','kInspect'],['KeyU','kAmmoCheck'],['KeyL','kHolster'],['KeyM','kTracker'],['KeyN','kDropMag'],['Backspace','kDropWeapon'],...(op.smartMount?[['AltLeft','kBrace']]:[])].map(([key,l])=>btn(keyName(key)+' · '+L(l),()=>go(key)))),G.mode==='field'?[]:[btn(L('gearTitle'),reconScreen)],430);
 }
 function closeStudio(){G.studio?.close();G.studio=null;}
 function openStudio(){
@@ -1128,6 +1132,10 @@ function frame(now){
   return;
  }
  if(!live&&ui.classList.contains('on'))menuPad(dt);
+ if(live&&(G.mode==='space'||G.mode==='patrol')){
+  const host=$(G.mode==='space'?'space-ui':'patrol-ui');
+  if(host)updateInstruments(host,fieldOperator(),opt.lang);
+ }
  if(live&&G.mode==='space'){const i=readInput(dt);horizon.step(Math.max(.001,Math.min(.1,raw)),i);}
  else if(live&&G.mode==='patrol'){const i=readInput(dt);flight.step(Math.max(.001,Math.min(.1,raw)),i);}
  else if(live&&['hub','colony','earth','field','approach','orbit','eva','voyage','entry'].includes(G.mode)){

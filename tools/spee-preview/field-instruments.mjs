@@ -92,7 +92,8 @@ export function updateInstruments(hud,op,lang){
   if(screen)screen.hidden=true;
   previous=null;return;
  }
- if(!screen||screen.parentElement!==hud)mount(hud);
+ if(!screen)mount(hud);
+ else if(screen.parentElement!==hud){hud.append(screen);previous=null;}
  if(previous===op&&op.time>=drawTime&&op.time-drawTime<.08)return;
  drawTime=op.time;previous=op;
  const s=op.instruments,active=s.items.filter(i=>i.distance!==null);

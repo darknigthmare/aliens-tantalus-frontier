@@ -2,7 +2,7 @@ import {terrainKey} from '../../src/spee/game/planet-terrain.mjs';
 import {mapRevision} from '../../src/spee/game/planet-maps.mjs';
 import {longitudeRad as wrap} from '../../src/spee/game/solar-geodesy.mjs';
 import {chartRaster,rasterLayer,paintRaster,dayNight} from './surface-raster.mjs';
-import {coordinates,project,chartInk,siteLabel} from './surface-ink.mjs';
+import {coordinates,project,chartInk,siteLabel,surfaceHit} from './surface-ink.mjs';
 
 const PI=Math.PI,TAU=2*PI;
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
@@ -27,7 +27,7 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
  canvas.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space Home + -');
  canvas.style.touchAction='none';canvas.style.cursor='crosshair';
 
- let state=null,view=worldView(),anchor=null,cursor=null,gesture=null;
+ let state=null,view=worldView(),anchor=null,cursor=null,gesture=null,hits=[];
  let quality=1,w=0,h=0,ratio=1,world=null,detail=null,work=null;
  let request=0,changed=false,closed=false,key='',last='',due=0;
  const listen=(name,fn,opts=false)=>{
@@ -89,7 +89,7 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
    if(view.zoom!==1)paintRaster(g,detail,view,w,h);
    layers.draw(g,view,w,h,state.body.kind==='star'?null:state.sun,world,view.zoom!==1?detail:null);
   }
-  chartInk(g,state,view,w,h,fr,cursor);
+  hits=chartInk(g,state,view,w,h,fr,cursor);
  }
  function frame(){
   request=0;
@@ -105,26 +105,31 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
    if(data.body.id!==state?.body.id){
     view=worldView();anchor=cursor=null;releaseCaptures();
    }
-   release();key=next;last='';due=0;
+   hits=[];release();key=next;last='';due=0;
   }
   if(q!==quality){quality=q;work=null;last='';}
   if(!w||!observer||ratio!==Math.max(1,Math.min(window.devicePixelRatio||1,[1,1.5,2][quality],2048/w)))resize();
   const target=point(data.target),sun=point(data.sun);
   if(target)target.ok=data.target.ok!==false;
   const history=Array.isArray(data.history)?data.history:[];
-  state={body:data.body,...point(data),yaw:Number.isFinite(data.yaw)?data.yaw:0,target,sun,history};
+  const marks=Array.isArray(data.marks)?data.marks.filter(point).slice(0,128):[];
+  state={body:data.body,...point(data),yaw:Number.isFinite(data.yaw)?data.yaw:0,target,sun,history,marks};
   const end=history.at(-1),first=history[0],middle=history[Math.floor(history.length/2)];
   const signature=[state.lat,state.lon,state.yaw,target?.lat,target?.lon,target?.ok,sun?.lat,sun?.lon,
-   history.length,first?.lat,first?.lon,middle?.lat,middle?.lon,end?.lat,end?.lon].join('/');
+   marks.map(k=>[k.kind,k.id,k.fr,k.en,k.lat,k.lon].join(':')).join('|'),history.length,first?.lat,first?.lon,middle?.lat,middle?.lon,end?.lat,end?.lon].join('/');
   if(signature!==last){last=signature;wake();}
+ }
+ function zoomLimit(){
+  const local=state.marks.length>0;
+  return clamp(TAU*state.body.radiusM/(Math.max(1,w)*(local?.12:1.25)),64,local?1048576:131072);
  }
  function setView(lat,lon,level){
   if(closed||!state||![lat,lon,level].every(Number.isFinite))return;
-  const max=clamp(TAU*state.body.radiusM/(Math.max(1,w)*1.25),64,131072);
+  const max=zoomLimit();
   const zoom=clamp(level,1,max),limit=PI/2*(1-1/zoom);
   const next={zoom,lat:clamp(lat,-limit,limit),lon:wrap(lon)};
   if(sameView(next,view))return;
-  view=next;
+  view=next;hits=[];
   // The world preview remains useful even if a gesture begins before
   // its first frame. Supersede detailed work as soon as the view changes.
   if(work&&work.view.zoom!==1)work=null;
@@ -142,7 +147,7 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
   setView(c.lat,c.lon,view.zoom*factor);
  }
  function reframe(a,u,v,z){
-  const max=clamp(TAU*state.body.radiusM/(Math.max(1,w)*1.25),64,131072);
+  const max=zoomLimit();
   z=clamp(z,1,max);
   anchor=null;
   setView(a.lat+(v-.5)*PI/z,a.lon+(.5-u)*TAU/z,z);
@@ -162,12 +167,12 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
  function announce(p){
   if(p&&state)canvas.setAttribute('aria-label',instruction+' '+siteLabel(state.body,p,fr,view.zoom));
  }
- function choose(p){
+ function choose(p,mark=null){
   if(!p||closed||!state)return;
   cursor=null;
   const value=point(p);
   state.target={...value,ok:true};last='';announce(value);wake();
-  onSelect(value);
+  onSelect(value,mark);
  }
  function start(e){
   if(!state||!w||!h||e.button!==0||pointers.has(e.pointerId)||pointers.size>1)return;
@@ -203,7 +208,10 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
   if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId);
   if(pointers.size)begin(true);
   else{gesture=null;canvas.style.cursor='crosshair';wake();}
-  if(tap)choose(coordinates(view,p.u,p.v));
+  if(tap){
+   const mark=surfaceHit(hits,p.u*w,p.v*h,e.pointerType==='touch'?7:2);
+   choose(mark??coordinates(view,p.u,p.v),mark);
+  }
  }
  function wheel(e){
   if(!state||!w||!h||pointers.size)return;
@@ -256,7 +264,7 @@ export function createSurfaceChart(canvas,{onSelect=()=>{},fr=true}={}){
   state=null;gesture=cursor=anchor=null;
  }
  function status(){
-  return {...view,width:w,height:h,measured:!!world?.measured,ready:!!world&&!work&&!desired(),closed};
+  return {...view,width:w,height:h,marks:state?.marks.length??0,measured:!!world?.measured,ready:!!world&&!work&&!desired(),closed};
  }
  return {update,center,zoom,dispose,status};
 }

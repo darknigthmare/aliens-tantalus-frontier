@@ -1,3 +1,4 @@
+import {groundCue} from './ground-bearing.mjs';
 import {createFlightLadder} from './flight-ladder.mjs';
 import {siteReadout} from './planet-site-panel.mjs';
 import {asName,clockUTC,coordinate,word,why,heading,duration,speed,distance,lightYears,cruiseSpeed,defaultAction,rateLabel} from './navigation-labels.mjs';
@@ -29,9 +30,10 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   if(!text)return;
   set(signal,text);signal.classList.toggle('alert',hot);until=t+(hot?4.3:2.55);signal.hidden=false;
  }
- function buttons(f,fr){
+ function buttons(f,fr,caption){
   const [id,label]=defaultAction(sim,fr),role=f.role,cabin=sim.site?.cabin,inside=cabin?.active&&!sim.site.stranded();
-  const config=[role,f.station,s.mode,sim.site?.cargo?.state.phase,id,label,opt.lang,opt.layout,s.camera].join('|');
+  const scanning=role==='marine'&&id==='use'&&caption?.actionKey==='scan';
+  const config=[role,f.station,s.mode,sim.site?.cargo?.state.phase,id,label,scanning,opt.lang,opt.layout,s.camera].join('|');
   if(config===oldKeys)return;
   oldKeys=config;
   const tap=(cmd,code,text,cls='')=>btn([code?h('kbd',{},code==='Enter'?'↵':keyName(code)):null,h('span',{},text)],()=>handle(cmd),
@@ -42,8 +44,9 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const bay=tap(sim.site?.cargo?.state.phase==='deployed'?'load':'deploy','KeyK',l('Soute','Bay'));
   const surface=tap('surface','KeyM',l('Carte','Chart'));
   const walk=f.station==='cabin'?tap('cabLeave','KeyX',l('Sortir','Exit')):tap('cabWalk','KeyX',l('Cabine','Cabin'));
+  const utility=scanning?tap('surface',null,l('Carte','Chart')):tap('scan','KeyO',l('Analyse','Scan'));
   input.replaceChildren(...(inside?f.station==='transfer'?[menu]:[walk,go,menu]:sim.site?
-   [role==='marine'?tap('scan','KeyM',l('Analyse','Scan')):role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
+   [role==='marine'?utility:role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
     [camera,go,...(touchDevice||s.plan?[]:[surface]),menu]));
   hands.replaceChildren();
   if(!touchDevice)return;
@@ -64,7 +67,8 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    else if(f.station!=='transfer')hands.append(tap(cabin.unit()==='apc'?'cabDriver':'cabPilot',null,l('Piloter','Pilot')));
   }else if(role==='marine'||f.station==='turret'){
    hands.append(hold('Mouse0',l('Tir','Fire')),hold('Mouse2',l('Viser','Aim')),tap('reload',null,'R'));
-   if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'));
+   if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'),
+    btn('Kit',()=>{touchKey('KeyY',true);touchKey('KeyY',false);},{'data-helm':'kit',tabIndex:-1}));
   }else if(role==='apc')hands.append(hold('Mouse2',l('Frein','Brake')),...(cabin?[tap('cabCamera',null,l('Intérieur','Cab'))]:[]));
   else hands.append(tap('return',null,l('Retour','Return')),tap('flightDeck',null,'CRT'));
  }
@@ -135,9 +139,11 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   set(objective,cue??'');
   const pick=aimed?.();
   const sight=pick?.star?nameOf(pick.star)+'  ·  '+lightYears(pick.distanceLy,fr):pick?.body&&!pick.here?nameOf(pick.body)+'  ·  '+distance(pick.distanceM,fr):null;
-  target.hidden=!sight;
-  if(sight)set(target,'T  /  '+sight);
-  buttons(f,fr);
+  const bearing=surface&&!r.cabin?.active?groundCue(r.destination,f.viewYaw??f.yaw,fr):'';
+  target.classList.toggle('bearing',!!bearing);
+  target.hidden=!sight&&!bearing;
+  if(bearing||sight)set(target,bearing||'T  /  '+sight);
+  buttons(f,fr,caption);
  }
  signal.hidden=true;
  return {root,update,notify,toggle(){hidden=!hidden;root.hidden=hidden;},dispose(){root.remove();}};

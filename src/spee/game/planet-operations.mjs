@@ -8,11 +8,17 @@ import {createPostDefence} from './planet-defence.mjs';
 import {createPostTransfer} from './planet-transfer.mjs';
 
 const ok={ok:true},deny=reason=>({ok:false,reason});
-const relative=(p,q)=>({x:q.x,y:q.y,z:q.z,distance:planar(p,q),yaw:Math.atan2(q.x-p.x,q.z-p.z)});
 const breachActions=new Set(['cycle','pickup','dropWeapon','fire','grenade','reload','deploy','load','board']);
 export function createPostOperations({s,chart,field,team,motors,facilities,ship,apc,emit,postHistory}){
  const spec=u=>u==='main'?ship:apc;
- const data=readDispatch(s,facilities.sites,spec,chart.R,postHistory);
+ const {domain}=chart;
+ function relative(p,q){
+  const at={x:q.x,y:q.y,z:q.z};
+  if(domain.shared(p,q))return {...at,distance:planar(p,q),yaw:Math.atan2(q.x-p.x,q.z-p.z)};
+  const r=domain.route(p,domain.where(q));
+  return {...at,distance:r.distance,yaw:r.localYaw};
+ }
+ const data=readDispatch(s,facilities.registry??facilities.sites,spec,chart.R,postHistory);
  if(!data)return null;
  const {known,allowed,past,book,state:t}=data,p=field.player,nav=createSurfaceRoutes(chart);
  const defence=createPostDefence({s,t,chart,field,team,motors,emit});
@@ -55,7 +61,11 @@ export function createPostOperations({s,chart,field,team,motors,facilities,ship,
  function finish(action,reason){
   const a=t.active;if(!a)return;
   const q=known.get(a.id),event=eventAt(q,a,action,reason);
-  if(a.task==='defend')defence.unbind();
+  if(a.stage!=='transit')domain.release(a.subject);
+  if(a.task==='defend'){
+   for(const e of a.foes)domain.release(e);
+   defence.unbind();
+  }
   if(action==='success'&&a.berth)t.guests.push(a.berth);
   transfer.unload(a);
   (q.control.operations??=[]).push({...event});
@@ -101,6 +111,7 @@ export function createPostOperations({s,chart,field,team,motors,facilities,ship,
   const a=t.active;if(!a)return;
   if(s.rescue||p.health<=0)return finish('failed','postInjured');
   const q=known.get(a.id);
+  if(a.task==='defend'&&(q.inactive||domain.parked(a.subject)))return finish('failed','postRelay');
   if(a.stage!=='transit')a.elapsed=Math.min(POST_TASKS[a.task].limit,a.elapsed+dt);
   transfer.step(a,q,dt,interrupt);
   if(t.active!==a)return;
@@ -120,12 +131,12 @@ export function createPostOperations({s,chart,field,team,motors,facilities,ship,
    case 'held':case 'escort':{
     const origin=motors.door('ship');
     if(!motors.present()||s.apc.lost||s.abandoned)return origin;
-    const target=motors.door('apc');
-    return planar(target,p)<planar(origin,p)?target:origin;
+    const target=domain.parked(s.apc)?s.apc:motors.door('apc');
+    return relative(p,target).distance<relative(p,origin).distance?target:origin;
    }
    case 'seal':{
     const part=q.control.opened||q.control.gate?'gate':'terminal';
-    return q.contacts.find(c=>c.part===part);
+    return q.contacts.find(c=>c.part===part)??a.subject;
    }
    default:return a.subject;
   }

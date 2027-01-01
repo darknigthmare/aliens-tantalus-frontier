@@ -108,7 +108,7 @@ function ramp(K,root,site){
   for(const z of [deck.start+.65,9.3,13,deck.end-.3])B(base,lamp,.082,.041,.31,side*2.23,y,z);
   for(const z of [8.55,14.01])B(base,line,.56,.014,.08,side*1.19,y+.013,z);
  }
- return ()=>{base.visible=deck.active;};
+ return ()=>{base.visible=deck.active&&!site.land.away;};
 }
 function beacons(K,root,site){
  const {node,metal,cyl,ball,rod,box:B}=K;
@@ -127,7 +127,7 @@ function beacons(K,root,site){
  });
  return time=>{
   pods.forEach(({o,led},i)=>{
-   const b=site.state.survey.beacons[i];o.visible=!!b;if(!b)return;
+   const b=site.state.survey.beacons[i];o.visible=!!b&&site.chart.domain.active(b);if(!o.visible)return;
    o.position.set(b.x,b.y,b.z);o.userData.serial=b.id;
    led.visible=b.charge>0&&((time+b.id*.3)%1.3)<.66;
   });
