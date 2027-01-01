@@ -303,9 +303,18 @@ const missionSulaco=(m,seed)=>{const W='sulaco_hangar_wall',H={lining:W,pit:true
 export function createPostSite(mission,seed=2179){
  const site=createMissionSite(mission,seed);site.id=mission.base+':visit';site.stations=[{id:'leave-post',x:site.spawn.x,z:site.spawn.z-2.5},{id:'post-desk',x:0,z:30}];return site;
 }
+function firingLane(m,seed){
+ const rooms=Array.from({length:5},(_,i)=>({id:'lane'+i,kind:i?'corridor':'workshop',gx:0,gz:i,props:i?[]:['locker',null,'crate'],bare:true,vent:false}));
+ const links=rooms.slice(1).map((q,i)=>({a:rooms[i].id,b:q.id,wide:true,gap:9}));
+ const site=indoorSite({id:m.id,env:'station',rooms,links,start:'lane0',height:4.5,seed});
+ site.exit={x:2.9,z:-2.7};site.points=[{x:0,z:13,room:'lane1'}];
+ site.spots=rooms.slice(1).map(({x,z,id},depth)=>({x,z,room:id,depth:depth+1}));
+ site.lanes=[[-2,3,0],[0,6,0],[2.5,10,.65],[-2,16,.85],[.7,27,1.8],[-1.2,38,2.1]];
+ return site;
+}
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  setDoorModes(site,mission);site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);
  return site;
 }

@@ -59,6 +59,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  if(deck==='B'){put('pod','pod',{x:11.5,y:.8,z:-2.7,yaw:Math.PI/2},.55,1.5,['lie']);[[1,-1],[5,1]].forEach(([d,k],i)=>{if(!career.nextTask()||!i)put('sleep'+d,'keypad',{...front(on('console','B',i),0,1.24,.02)},.24,1.3,['sleep',d]);});}
  if(deck==='C'){
   GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});
+  put('stores','keypad',front(on('gunrack','C',1),.98,1.08,.29),.3,0,['stores']);
   put('ammo','ammo',{x:-7.7,y:.75,z:-2.6,yaw:0},.36,1,['ammo']);put('turret','kitcase',{x:-7.7,y:.7,z:2.6,yaw:Math.PI},.34,.7,['turret']);
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('hold','C'),(i%3-1)*.78+s*.2,i<3?1.27:.52,.22),.12,.45,[way,k]);});
   career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
@@ -75,7 +76,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
+const KEPT=new Set(['stores','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -84,6 +85,7 @@ function solFixtures(deck,list,put){
 export function factsOf(career,fx){
  const s=career.state,[what,id]=fx.act,a=career.arsenal.state;{const q=careFacts(career,fx);if(q)return q;}
  switch(what){
+  case'stores':return {state:'counter',can:true};
   case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
   case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
   case'turret':return {state:s.turretKit?'owned':'offer',cost:TURRET_COST,can:!s.turretKit&&s.wallet.req>=TURRET_COST,why:s.turretKit?null:s.wallet.req<TURRET_COST?'funds':null};
@@ -126,6 +128,7 @@ export function factsOf(career,fx){
 export function workFixture(career,fx){
  const q=factsOf(career,fx),[what,id]=fx.act;if(!q.can)return {ok:false,reason:q.why??q.state};{const w=careWork(career,fx);if(w)return w;}
  switch(what){
+  case'stores':return {ok:true,journey:'stores'};
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
   case'ride':return {...career.pickRide(id),did:'taken',ride:id};case'ridefuel':return {...career.serviceRide('fuel'),did:'fuelled'};case'ridefix':return {...career.serviceRide('fix'),did:'repaired'};
   case'ammo':return {...career.resupply(),did:'supplied'};

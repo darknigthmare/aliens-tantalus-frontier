@@ -1,6 +1,9 @@
 // Complete 1:1 USCM Arsenal, Strict Ammo, Diegetic 2-Digit LED Counters, Encumbrance & Pont C Armory Resupply (V161/V170/V188).
 // Canon notes: M41A magazine holds 99 rounds physically, field-loaded to 95 by USCM to prevent spring jams (Aliens 1986).
 
+import {ARMORY,armProfile,canFit,mastery,modifiers,moduleById,normalizeParts} from './armory.mjs';
+import {createFeeds} from './feeds.mjs';
+
 export const USCM_ARSENAL_1TO1=Object.freeze({
  m41a_pulse_rifle:Object.freeze({
   id:'m41a_pulse_rifle',name:'M41A Pulse Rifle (10×24 mm Caseless)',caliber:'10x24mm_caseless',
@@ -42,13 +45,13 @@ export const USCM_ALTERNATE_ARMS=Object.freeze({
  dv303_bolt_gun:alternate('dv303_bolt_gun','DV-303 Bolt Gun','construction_bolt',1,5.4,170,'Alien: Isolation (2014)'),
  m83_sadar:alternate('m83_sadar','M83 SADAR','84mm_rocket',1,7.8,260,'Colonial Marines Technical Manual (1995)')
 });
-const ARSENAL=Object.freeze({...USCM_ARSENAL_1TO1,...USCM_ALTERNATE_ARMS});
-export const weaponSpec=id=>ARSENAL[id]??null;
+const ARSENAL=Object.freeze({...Object.fromEntries(ARMORY.map(p=>[p.id,p])),...USCM_ARSENAL_1TO1,...USCM_ALTERNATE_ARMS});
+export const weaponSpec=id=>typeof id==='string'&&Object.hasOwn(ARSENAL,id)?ARSENAL[id]:null;
 
 export const MAX_USCM_CARRY_KG=34.0;
 
 export function formatDiegeticLedCounter(weaponId,rounds){
- const spec=ARSENAL[weaponId];
+ const spec=weaponSpec(weaponId);
  if(!spec)throw Error('Unknown weapon id: '+weaponId);
  if(!spec.hasLedCounter)return '--';
  const clamped=Math.max(0,Math.min(99,Math.floor(Number(rounds)||0)));
@@ -69,9 +72,10 @@ export function createUscmArsenalLoadout(checkpoint=null){
  let armoryResupplyCount=0;
 
  if(checkpoint!==null){
-  if(checkpoint?.version!==1||!ARSENAL[checkpoint.activeWeapon]||!Array.isArray(checkpoint.carriedWeapons))throw Error('Invalid arsenal-1to1 checkpoint');
+  if(checkpoint?.version!==1||!weaponSpec(checkpoint.activeWeapon)||!Array.isArray(checkpoint.carriedWeapons))throw Error('Invalid arsenal-1to1 checkpoint');
   activeWeapon=checkpoint.activeWeapon;
-  carriedWeapons=checkpoint.carriedWeapons.filter(id=>Boolean(ARSENAL[id]));
+  carriedWeapons=[...new Set(checkpoint.carriedWeapons.filter(id=>weaponSpec(id)))];
+  if(!carriedWeapons.includes(activeWeapon))throw Error('Missing active weapon');
   loaded={...loaded,...(checkpoint.loaded??{})};
   reserve={...reserve,...(checkpoint.reserve??{})};
   grenades30mm=Math.max(0,Math.floor(checkpoint.grenades30mm??4));
@@ -83,9 +87,35 @@ export function createUscmArsenalLoadout(checkpoint=null){
   armoryResupplyCount=Math.max(0,Math.floor(checkpoint.armoryResupplyCount??0));
  }
 
+ for(const stock of [loaded,reserve])for(const [id,n] of Object.entries(stock)){
+  if(!weaponSpec(id)){delete stock[id];continue;}
+  if(!Number.isSafeInteger(n)||n<0||n>1e7||stock===loaded&&n>weaponSpec(id).magCapacity)throw Error('Invalid ammunition count');
+ }
+ for(const id of carriedWeapons)loaded[id]??=0;
+ const feeds=createFeeds(checkpoint?.feeds,armProfile,weaponSpec,loaded,reserve);
+ const configs=new Map(),tuning=new Map(),plain=modifiers();
+ const bounded=(n,cap)=>Number.isFinite(n)?Math.min(cap,Math.max(0,n)):0;
+ function settings(id){
+  if(!configs.has(id))configs.set(id,{parts:{},owned:[],xp:0,wear:0,heat:0,hot:false,finish:null});
+  return configs.get(id);
+ }
+ for(const [id,s] of Object.entries(checkpoint?.service??{})){
+  if(!armProfile(id)||!s)continue;
+  const c=settings(id);
+  c.owned=Array.isArray(s.owned)?[...new Set(s.owned.filter(k=>moduleById(k)?.when(armProfile(id))))]:[];
+  c.parts=normalizeParts(id,s.parts);
+  for(const [slot,k] of Object.entries(c.parts))if(moduleById(k).cost&&!c.owned.includes(k))delete c.parts[slot];
+  c.xp=bounded(s.xp,1e6);c.wear=bounded(s.wear,100);c.heat=bounded(s.heat,100);c.hot=Boolean(s.hot)&&c.heat>30;
+  c.finish=typeof s.finish==='string'&&/^[a-z0-9_]{1,32}$/.test(s.finish)?s.finish:null;
+  tuning.set(id,modifiers(c.parts));
+ }
+ let shotNo=Number.isSafeInteger(checkpoint?.shotNo)&&checkpoint.shotNo>=0?checkpoint.shotNo:0,uncredited=null;
  const computeWeightKg=()=>{
   let kg=4.2; // M3 armor + helmet + M314 tracker + maintenance welder base
-  for(const w of carriedWeapons)kg+=ARSENAL[w].weightKg;
+  for(const w of carriedWeapons){
+   kg+=ARSENAL[w].weightKg+(tuning.get(w)?.weight??0);
+   if(!armProfile(w).legacy)kg+=Math.ceil((reserve[w]??0)/ARSENAL[w].magCapacity)*Math.min(1.9,ARSENAL[w].weightKg*.11);
+  }
   kg+=Math.ceil((reserve.m41a_pulse_rifle??0)/95)*0.65;
   kg+=Math.ceil((reserve.m56_smartgun??0)/500)*3.8;
   kg+=Math.ceil((reserve.m240_incinerator??0)/100)*1.9;
@@ -102,6 +132,53 @@ export function createUscmArsenalLoadout(checkpoint=null){
 
  return {
   catalog:USCM_ARSENAL_1TO1,
+  feeds,
+  rounds(id=activeWeapon){return loaded[id]??0;},
+  get activeLed(){return formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon]);},
+  get active(){return activeWeapon;},
+  get mods(){return tuning.get(activeWeapon)??plain;},
+  modFor(id){return tuning.get(id)??plain;},
+  get wear(){return configs.get(activeWeapon)?.wear??0;},
+  get heat(){return configs.get(activeWeapon)?.heat??0;},
+  get hot(){return configs.get(activeWeapon)?.hot??false;},
+  service(id=activeWeapon){
+   if(!armProfile(id))return null;
+   const c=configs.get(id)??{parts:{},owned:[],xp:0,heat:0,hot:false,wear:0,finish:null};
+   return {...c,parts:{...c.parts},owned:[...c.owned],...mastery(c.xp)};
+  },
+  install(id,moduleId,{trial=false,pay=()=>false}={}){
+   if(!armProfile(id)||!Object.hasOwn(loaded,id))return {ok:false,reason:'unknown'};
+   const old=this.service(id),check=canFit(id,old.parts,moduleId);if(!check.ok)return check;
+   const m=moduleById(moduleId),remove=old.parts[m.slot]===moduleId,first=!old.owned.includes(moduleId);
+   if(!remove&&!trial&&old.level<m.level)return {ok:false,reason:'level'};
+   if(!remove&&first&&m.cost&&!trial&&!pay(m.cost))return {ok:false,reason:'funds'};
+   const c=settings(id);
+   if(remove)delete c.parts[m.slot];
+   else{if(first)c.owned.push(moduleId);c.parts[m.slot]=moduleId;}
+   tuning.set(id,modifiers(c.parts));return {ok:true,remove};
+  },
+  paint(id,finish){if(!armProfile(id)||!Object.hasOwn(loaded,id))return false;settings(id).finish=finish;return true;},
+  repair(id){if(!armProfile(id))return false;settings(id).wear=0;return true;},
+  cool(dt){
+   for(const [id,c] of configs)if(c.heat>0){
+    c.heat=Math.max(0,c.heat-dt*14*this.modFor(id).cooldown);
+    if(c.heat<=30)c.hot=false;
+   }
+  },
+  creditHit(receipt){
+   if(!uncredited||uncredited.serial!==receipt)return false;
+   this.confirmImpact(uncredited.id);uncredited=null;return true;
+  },
+  confirmImpact(id){
+   if(!armProfile(id)||!Object.hasOwn(loaded,id))return;
+   const c=settings(id);c.xp=Math.min(1e6,c.xp+12);
+  },
+  supply(id,n){if(!weaponSpec(id)||!Number.isSafeInteger(n)||n<0)throw Error('Invalid ammunition grant');reserve[id]=(reserve[id]??0)+n;},
+  fill(id,mags){
+   const spec=weaponSpec(id);if(!spec||!Number.isSafeInteger(mags)||mags<0)throw Error('Invalid resupply');
+   if(!armProfile(id).ranged)return;
+   loaded[id]=spec.magCapacity;reserve[id]=Math.max(reserve[id]??0,spec.magCapacity*mags);feeds.fill(id);
+  },
   get state(){
    const enc=encumbranceInfo();
    return {
@@ -124,50 +201,63 @@ export function createUscmArsenalLoadout(checkpoint=null){
     moveSpeedFactor:enc.moveSpeedFactor
    };
   },
-  equipWeapon(weaponId){
-   const spec=ARSENAL[weaponId];
+  equipWeapon(weaponId,{fromRack=false}={}){
+   const spec=weaponSpec(weaponId);
    if(!spec)throw Error('Unknown weapon id: '+weaponId);
    if(!carriedWeapons.includes(weaponId)){
     carriedWeapons.push(weaponId);
-    if(!loaded[weaponId])loaded[weaponId]=spec.magCapacity;
+    if(!fromRack&&!loaded[weaponId]&&!feeds.inspect(weaponId))loaded[weaponId]=spec.magCapacity;
+    loaded[weaponId]??=0;
    }
    activeWeapon=weaponId;
    return {ok:true,activeWeapon,led:formatDiegeticLedCounter(weaponId,loaded[weaponId]),...encumbranceInfo()};
   },
-  fireActiveWeapon(rounds=1){
+  takeMagazine(id){
+   if(!carriedWeapons.includes(id)||!loaded[id])return 0;
+   const n=loaded[id];loaded[id]=0;feeds.fired(id);return n;
+  },
+  returnMagazine(id,n){
+   if(!carriedWeapons.includes(id)||!Number.isSafeInteger(n)||n<0||n>weaponSpec(id).magCapacity)return false;
+   if(loaded[id])this.supply(id,n);else{loaded[id]=n;feeds.fill(id);}
+   return true;
+  },
+  fireActiveWeapon(rounds=1){return this.fireWeapon(activeWeapon,rounds);},
+  fireWeapon(id,rounds=1){
    if(!Number.isSafeInteger(rounds)||rounds<=0)throw Error('Invalid fire rounds');
-   const spec=ARSENAL[activeWeapon];
-   if(loaded[activeWeapon]<rounds)return {ok:false,reason:'empty_mag',led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
-   loaded[activeWeapon]-=rounds;
-   return {
-    ok:true,
-    weaponId:activeWeapon,
-    fired:rounds,
-    remaining:loaded[activeWeapon],
-    led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon]),
-    damage:spec.damagePerRound*rounds,
-    noiseLevel:activeWeapon==='m240_incinerator'?0.72:0.95
-   };
+   const spec=weaponSpec(id),p=armProfile(id);
+   if(!spec||!carriedWeapons.includes(id))return {ok:false,reason:'not_carried'};
+   if(this.modFor(id).selector==='fc-safe')return {ok:false,reason:'safe'};
+   if(configs.get(id)?.hot)return {ok:false,reason:'hot'};
+   if(p.ranged&&loaded[id]<rounds)return {ok:false,reason:'empty_mag',led:formatDiegeticLedCounter(id,loaded[id])};
+   if(p.ranged){loaded[id]-=rounds;feeds.fired(id);}
+   const c=settings(id);
+   c.wear=Math.min(100,c.wear+rounds*(p.heavy?.06:.035));
+   if(p.thermal){c.heat=Math.min(100,c.heat+rounds*(p.base===316?13:8));if(c.heat>=100)c.hot=true;}
+   uncredited={id,serial:++shotNo};
+   return {ok:true,weaponId:id,receipt:shotNo,fired:rounds,remaining:loaded[id],led:formatDiegeticLedCounter(id,loaded[id]),
+    damage:spec.damagePerRound*rounds,noiseLevel:p.kind==='stream'?.72:.95};
   },
   fireUnderbarrelGrenade(){
-   if(activeWeapon!=='m41a_pulse_rifle')return {ok:false,reason:'no_underbarrel'};
+   if(!ARSENAL[activeWeapon].underbarrelMax||this.mods.paired||this.mods.selector==='fc-safe')return {ok:false,reason:'no_underbarrel'};
    if(grenades30mm<=0)return {ok:false,reason:'empty_grenades'};
    grenades30mm-=1;
    return {ok:true,grenades30mm,blastDamage:110,noiseLevel:1.0};
   },
-  reloadActiveWeapon(){
+  reloadActiveWeapon(limit=Infinity){
    const spec=ARSENAL[activeWeapon];
    const need=spec.magCapacity-loaded[activeWeapon];
    if(need<=0||!(reserve[activeWeapon]>0))return {ok:false,reloaded:0,led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
-   const moved=Math.min(need,reserve[activeWeapon]);
+   const moved=Math.min(need,reserve[activeWeapon],limit);
+   if(!(moved>0)||!Number.isInteger(moved))throw Error('Invalid reload amount');
+   feeds.consume(activeWeapon,moved);
    loaded[activeWeapon]+=moved;
-   reserve[activeWeapon]-=moved;
+   reserve[activeWeapon]-=moved;feeds.fill(activeWeapon);
    return {ok:true,reloaded:moved,loaded:loaded[activeWeapon],reserve:reserve[activeWeapon],led:formatDiegeticLedCounter(activeWeapon,loaded[activeWeapon])};
   },
   takeReserve(weaponId,rounds){
-   if(!ARSENAL[weaponId]||!Number.isSafeInteger(rounds)||rounds<=0)throw Error('Invalid reserve transfer');
+   if(!weaponSpec(weaponId)||!Number.isSafeInteger(rounds)||rounds<=0)throw Error('Invalid reserve transfer');
    const available=reserve[weaponId]??0;if(!Number.isSafeInteger(available)||available<0)throw Error('Invalid reserve balance');
-   const moved=Math.min(rounds,available);reserve[weaponId]=available-moved;
+   const moved=Math.min(rounds,available);feeds.consume(weaponId,moved);reserve[weaponId]=available-moved;
    return moved;
   },
   throwFlare(){
@@ -207,14 +297,17 @@ export function createUscmArsenalLoadout(checkpoint=null){
    m314BatteryPct=100;
    welderCartridges=Math.max(welderCartridges,2);
    welderFuelPct=100;
+   for(const id of carriedWeapons)if(!USCM_ARSENAL_1TO1[id]||id==='m37a2_shotgun')this.fill(id,3);else feeds.fill(id);
    armoryResupplyCount+=1;
    return {
     ok:true,source,cost,requisitionsRemaining:requisitionsAvailable-cost,
     armoryResupplyCount,m41aLed:formatDiegeticLedCounter('m41a_pulse_rifle',loaded.m41a_pulse_rifle)
    };
   },
-  checkpoint(){
+  checkpoint({leaveGround=false}={}){
+   const records=feeds.checkpoint({leaveGround});
    return {
+    ...(records?{feeds:records}:{}),...(configs.size?{service:structuredClone(Object.fromEntries(configs))}:{}),...(shotNo?{shotNo}:{}),
     version:1,activeWeapon,carriedWeapons:[...carriedWeapons],
     loaded:{...loaded},reserve:{...reserve},grenades30mm,flares,
     torchBatteryPct,m314BatteryPct,welderCartridges,welderFuelPct,armoryResupplyCount

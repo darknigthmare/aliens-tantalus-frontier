@@ -1,6 +1,7 @@
 // V199 — Marine roles and interchangeable pieces. A look is an outfit, then one choice per slot. Pure data and rules.
 // Pieces seen in Aliens (1986) and in the Colonial Marines Technical Manual: M10 helmet with camera, boom and infrared sight, M56 headset and eyepiece,
 // aircrew helmet, printed bandana, binoculars, ME3 torch, M-94 flares, corpsman's bag, TNR shoulder lamp, individual pack. Sources and doubts: docs V199.
+import {GARMENT_SLOTS} from './garments.mjs';
 const f=Object.freeze;
 const o=(id,fr,en,look={},unlock=null)=>f({id,fr,en,look:f(look),unlock:f(unlock??{})});
 const none=(fr='Aucun',en='None',look={})=>o('none',fr,en,look);
@@ -19,7 +20,7 @@ export const KIT_SLOTS=f([
  ['camo','Treillis','Fatigues',[['olive','Olive','Olive'],['desert','Désert','Desert',{chapter:1}],['jungle','Jungle','Jungle',{chapter:2}],['snow','Neige','Snow',{chapter:3}],['urban','Urbain','Urban'],['night','Nuit','Night',{rank:4}],['ash','Cendre','Ash',{chapter:5}],['ophir','Ophir','Ophir',{rank:3}]].map(([id,fr,en,u])=>o(id,fr,en,{camo:id,top:'camo',legs:'camo'},u))],
  ['paint','Peinture des plaques','Plate paint',[['olive','Olive','Olive',0x5b6049],['dark','Vert sombre','Dark green',0x3d462d],['grey','Gris','Grey',0x565b5d],['tan','Sable','Tan',0x9a8558,{chapter:1}],['white','Blanc','White',0xb9c0c3,{chapter:3}],['black','Noir','Black',0x1c2023,{rank:4}]].map(([id,fr,en,c,u])=>o(id,fr,en,{paint:c},u))],
  ['markChest','Marquage de poitrine','Chest marking',null],['markHelm','Marquage du casque','Helmet marking',null],['markBack','Marquage du dos','Back marking',null]
-].map(([id,fr,en,options])=>f({id,fr,en,options:f(options??MARKS())})));
+].map(([id,fr,en,options])=>f({id,fr,en,options:f(options??MARKS())})).concat(GARMENT_SLOTS));
 // Hand-painted signs. The first ones copy what the film's marines wrote on their own gear; the last ones belong to VESTA-6.
 function MARKS(){return [none('Aucun','None',{}),['name','Mon nom','My name'],['heart','Cœur','Heart'],['skull','Crâne','Skull'],['eight','Boule 8','Eight ball'],['ace','As de pique','Ace of spades'],['tally','Décompte de fin de service','Short-timer\'s tally'],['caduceus','Caducée','Caduceus'],['riesgo','El riesgo siempre vive','El riesgo siempre vive'],['braindead','Brain dead','Brain dead'],['angel','Blue angel','Blue angel'],['wings','Ailes','Wings'],['petrel','Pétrel du VESTA-6','VESTA-6 petrel'],['stripes','Bandes de chantier','Work-site stripes']].map(q=>Array.isArray(q)?o(q[0],q[1],q[2],{mark:q[0]}):q);}
 const slots=new Map(KIT_SLOTS.map(s=>[s.id,new Map(s.options.map(q=>[q.id,q]))]));

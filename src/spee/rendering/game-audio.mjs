@@ -1,3 +1,4 @@
+import {armProfile} from '../core/armory.mjs';
 // V192 — Sound of the 3D game, synthesised at run time. No sample, no recording.
 export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globalThis.webkitAudioContext;return C?new C():null;}){
  let c=null,out=null,busF=null,busA=null,busM=null,mix={fx:1,amb:1,music:.6},score=null,muffle=null,noise=null,volume=.7,bed=null,pos={x:0,z:0,yaw:0},last={};
@@ -21,7 +22,20 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
   // V217 — One motor at a time, held as long as it turns: revolutions 0..1, load 0..1, `at` when it is heard from outside.
   motor(id,rev=0,load=0,at=null){if(!ready())return;const n=c.currentTime,m=score0;if(m.id!==id){if(m.g){m.g.gain.setTargetAtTime(0,n,.18);const old=m.o;setTimeout(()=>old.forEach(o=>{try{o.stop();}catch{/* already stopped */}}),900);}m.id=id;m.g=null;if(!id)return;m.g=c.createGain();m.g.gain.value=0;m.f=c.createBiquadFilter();m.f.type='lowpass';m.f.connect(m.g);m.g.connect(busF);const k=id==='skerry'?[['triangle',92],['sawtooth',184.6],['sine',553]]:id==='cairn'?[['sawtooth',36],['square',54.3],['sawtooth',72.4]]:[['sawtooth',26],['square',39.4],['sawtooth',51.7]];m.o=k.map(([t,f],i)=>{const o=c.createOscillator(),q=c.createGain();o.type=t;o.frequency.value=f;o.base=f;q.gain.value=[.5,.26,.12][i];o.connect(q);q.connect(m.f);o.start();return o;});const s=c.createBufferSource(),q=c.createGain();s.buffer=noise;s.loop=true;q.gain.value=.1;s.connect(q);q.connect(m.f);s.start();m.o.push(s);}
    if(!m.g)return;const d=at?1/(1+Math.hypot(at.x-pos.x,at.z-pos.z)*.16):.8;for(const o of m.o)if(o.base)o.frequency.setTargetAtTime(o.base*(1+rev*1.5),n,.12);m.f.frequency.setTargetAtTime((at?300:420)+rev*900+load*500,n,.12);m.g.gain.setTargetAtTime(d*(.1+rev*.09+load*.05),n,.1);},
-  play(e,arg){switch(e){
+  play(e,arg){
+   const profile=armProfile(e);
+   if(profile&&(!profile.legacy||arg?.noise<1)){
+    const k=arg?.noise??1;
+    if(profile.kind==='stream')return hiss(600,.19,.31*k,{to:350});
+    if(['melee','shield','disc','arrow'].includes(profile.kind))return hiss(860,.14,.22,{to:175});
+    if(profile.thermal||profile.family==='electric'||profile.base===318){
+     tone(2100,180,.14,.18,{type:'sawtooth'});hiss(3800,.07,.18);return;
+    }
+    const length=profile.sniper?.31:profile.heavy?.18:.095;
+    hiss(profile.short?1900:1200,length,.33*k,{to:350});tone(profile.short?310:174,52,length,.23*k,{type:'square'});return;
+   }
+   switch(e){
+   case'magIn':case'magSeated':case'cycle':case'handle':hiss(e==='magSeated'?2400:1300,.065,.09,{to:480});tone(170,80,.035,.075);break;
    case'ride_gun':hiss(820,.1,.42,{to:240});tone(170,58,.08,.32,{type:'square'});hiss(2600,.03,.12,{delay:.05});break;case'ride_door':hiss(520,.2,.26,{type:'lowpass',to:140,at:arg});tone(150,92,.12,.2,{type:'square',at:arg,delay:.16});hiss(1500,.05,.2,{at:arg,delay:.85});tone(110,60,.14,.26,{at:arg,delay:.86});break;case'ride_skid':once('skid',.2,()=>hiss(900,.26,.16,{to:500,q:2}));break;case'ride_pour':once('pour',.3,()=>{hiss(620,.34,.12,{q:3,to:900});tone(230,310,.2,.04);});break;case'ride_wrench':once('wrench',.34,()=>{for(let i=0;i<3;i++)hiss(2600,.018,.16,{delay:i*.06});tone(640,520,.04,.05,{type:'square',delay:.18});});break;case'ride_winch':once('winch',.22,()=>{tone(96,102,.24,.1,{type:'sawtooth'});hiss(1300,.2,.07,{q:3});});break;case'ride_can':hiss(1700,.04,.22,{at:arg});tone(240,170,.12,.16,{type:'triangle',at:arg});break;case'ride_crash':hiss(1400,.4,.4,{to:200});for(let i=0;i<4;i++)tone(900-i*130,500-i*60,.07,.1,{type:'square',delay:.05+i*.07});break;case'ride_hit':once('rhit',.08,()=>{hiss(1900,.06,.24,{to:700,at:arg});tone(520,210,.08,.14,{type:'square',at:arg});});break;
    case'm41a_pulse_rifle':hiss(1500,.09,.34,{to:420});tone(310,92,.07,.24,{type:'square'});tone(1180,520,.045,.1,{type:'sawtooth'});break;
    case'm56_smartgun':hiss(1100,.08,.36,{to:300});tone(220,70,.07,.28,{type:'square'});break;

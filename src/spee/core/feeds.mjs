@@ -1,0 +1,80 @@
+// The numeric v1 reserve includes partially filled containers on the belt. Loose rounds are
+// reserve minus those containers. An ejected magazine is either on the belt OR on the floor.
+const detachable=new Set(['box','drum','cell','tank']);
+const count=n=>Number.isSafeInteger(n)&&n>=0;
+const validPoint=p=>p&&[p.x,p.y,p.z,p.yaw].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6);
+export function createFeeds(raw,profile,spec,loaded,reserve){
+ const records=new Map(),world=new Map();
+ let serial=raw?.serial??0;
+ if(!count(serial)||serial>Number.MAX_SAFE_INTEGER-10000)throw Error('Invalid magazine sequence');
+ const used=new Set();
+ const read=(id,rounds,weapon)=>{
+  if(!id||!count(id)||id>serial||used.has(id)||!spec(weapon)||!count(rounds)||rounds>spec(weapon).magCapacity)throw Error('Invalid magazine');
+  used.add(id);
+ };
+ for(const [w,r] of Object.entries(raw?.weapons??{})){
+  if(!detachable.has(profile(w)?.feed)||!Array.isArray(r.belt)||!count(loaded[w])||!count(reserve[w]??0))throw Error('Invalid feed');
+  if(r.mounted!==null)read(r.mounted,loaded[w],w);
+  if(![0,1].includes(r.chamber)||r.chamber&&profile(w).feed!=='box'||r.chamber>loaded[w]||r.mounted===null&&loaded[w]!==r.chamber)throw Error('Invalid chamber');
+  let sum=0;for(const m of r.belt){read(m.id,m.rounds,w);sum+=m.rounds;}
+  if(sum>(reserve[w]??0))throw Error('Unbalanced reserve');
+  records.set(w,structuredClone(r));
+ }
+ for(const m of raw?.ground??[]){
+  read(m.id,m.rounds,m.weapon);
+  if(!validPoint(m)||!detachable.has(profile(m.weapon).feed))throw Error('Invalid pickup');
+  world.set(m.id,{...m});
+ }
+ const chambered=(w,n)=>profile(w).feed==='box'&&n>0?1:0;
+ const ensure=w=>{
+  if(!records.has(w))records.set(w,{mounted:++serial,chamber:chambered(w,loaded[w]),belt:[]});
+  return records.get(w);
+ };
+ const loose=(w,r)=>(reserve[w]??0)-r.belt.reduce((n,m)=>n+m.rounds,0);
+ const consume=(w,n)=>{
+  const r=records.get(w);if(!r)return;
+  let left=Math.max(0,n-loose(w,r));
+  while(left&&r.belt.length){const m=r.belt.at(-1),q=Math.min(m.rounds,left);m.rounds-=q;left-=q;if(!m.rounds)r.belt.pop();}
+ };
+ return {
+  detachable:w=>detachable.has(profile(w)?.feed),
+  absent(w){return records.get(w)?.mounted===null;},
+  inspect(w){const r=records.get(w);return r?structuredClone(r):null;},
+  get ground(){return [...world.values()].map(m=>({...m}));},
+  get size(){return world.size;},
+  fired(w){const r=records.get(w);if(r)r.chamber=chambered(w,loaded[w]);},
+  consume,
+  eject(w,drop,point){
+   if(!this.detachable(w)||!count(loaded[w])||drop&&!validPoint(point))return null;
+   const r=ensure(w);if(r.mounted===null)return null;
+   const m={id:r.mounted,rounds:loaded[w]-r.chamber};
+   r.mounted=null;loaded[w]=r.chamber;
+   if(drop)world.set(m.id,{...m,weapon:w,x:point.x,y:point.y,z:point.z,yaw:point.yaw});
+   else if(m.rounds){r.belt.push(m);reserve[w]=(reserve[w]??0)+m.rounds;}
+   return {...m,drop};
+  },
+  insert(w){
+   if(!this.detachable(w)||!count(loaded[w]))return false;
+   const r=ensure(w);
+   if(r.mounted!==null||!(reserve[w]>0))return false;
+   const cap=spec(w).magCapacity-r.chamber,spare=loose(w,r);
+   let best=null;for(const m of r.belt)if(!best||m.rounds>best.rounds)best=m;
+   // Legacy saves can include loose rounds, which top up a retained container.
+   if(best&&(spare<cap||best.rounds>=cap)){r.belt.splice(r.belt.indexOf(best),1);r.mounted=best.id;best.rounds+=spare;}
+   else best={id:r.mounted=++serial,rounds:spare};
+   const amount=Math.min(cap,best.rounds);reserve[w]-=amount;loaded[w]+=amount;
+   return true;
+  },
+  seat(w){const r=records.get(w);if(r)r.chamber=chambered(w,loaded[w]);},
+  recover(id){
+   const m=world.get(id);if(!m)return null;
+   const w=m.weapon;if(m.rounds){ensure(w).belt.push({id:m.id,rounds:m.rounds});reserve[w]=(reserve[w]??0)+m.rounds;}
+   world.delete(id);return {...m};
+  },
+  fill(w){const r=records.get(w);if(r){r.mounted??=++serial;r.chamber=chambered(w,loaded[w]);}},
+  checkpoint({leaveGround=false}={}){
+   if(!serial)return undefined;
+   return {serial,weapons:structuredClone(Object.fromEntries(records)),ground:leaveGround?[]:this.ground};
+  }
+ };
+}

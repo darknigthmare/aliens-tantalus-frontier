@@ -32,7 +32,11 @@ const SIGN={d_cross:()=>'cross',d_flares:()=>'flares',d_flag:()=>'flag',d_rank:(
 function material(slot,o,L){
  if(FIELD[slot])return FIELD[slot](o);if(slot.startsWith('d_')){const k=SIGN[slot]?.(o);return k&&k!=='none'?signMaterial(T,k,o):null;}
  if(slot==='armor')return plates(o.armor??0x5b6049,o);if(slot==='plates')return plates(o.plates??o.armor??0x5b6049,o.plates?{...o,solid:true}:o);
- if(slot==='cloth')return cloth(o.part==='legs'?o.legs:o.top,o);if(slot==='roll')return o.top==='camo'?std('roll'+o.camo,()=>phys('cloth',palette(o.camo)[3].clone().lerp(new T.Color(0xffffff),.15),.95)):cloth(o.top,o);if(slot==='tee')return std('tee'+(o.tee??''),()=>phys('cloth',o.tee??0x8b8a78,.95));
+ if(slot==='cloth'){
+  if(o.part==='legs')return cloth(o.legs,o.legCamo?{...o,camo:o.legCamo}:o);
+  if(o.sleeve!==undefined&&['long','longUnder','shirtUnder','shirt','rolls'].includes(o.part))return cloth(o.sleeve,o.sleeveCamo?{...o,camo:o.sleeveCamo}:o);
+  return cloth(o.top,o);
+ }if(slot==='roll')return o.top==='camo'?std('roll'+o.camo,()=>phys('cloth',palette(o.camo)[3].clone().lerp(new T.Color(0xffffff),.15),.95)):cloth(o.top,o);if(slot==='tee')return std('tee'+(o.tee??''),()=>phys('cloth',o.tee??0x8b8a78,.95));
  if(slot==='jk')return std('jk'+o.jk,()=>phys('cloth',o.jk,.92));if(slot==='camo')return o.top==='camo'?cloth('camo',o):cloth(o.legs==='camo'?0x4a4f38:o.legs,o);
  if(slot==='boot')return std('boot'+o.boots,()=>phys('suit',o.boots,.52));if(slot==='glove')return std('glove'+(o.glove??0),()=>phys('cloth',o.glove??0x23231e,.9));
  if(slot==='skin')return o.joe?std('joeskin',()=>phys('joe',0xd9cfc0,.36)):std('skin'+o.skin,()=>phys('skin',o.skin,.56));
@@ -70,7 +74,33 @@ function hairGeo(L,part,cut,seed,age){const key='hair'+L.sex+cut+seed+'|'+age;le
  const ix=s.index.array;for(let l=0;l<N;l++)for(let i=0;i<ix.length;i++)I.push(ix[i]+l*cnt);g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Q,3));g.setAttribute('aRoot',new T.BufferAttribute(R,3));g.setAttribute('aL',new T.BufferAttribute(E,2));g.setAttribute('skinIndex',new T.BufferAttribute(SI,4));g.setAttribute('skinWeight',new T.BufferAttribute(SW,4));g.setIndex(I);const tk=s.morphAttributes.position?.[part.morph.talk];if(tk){const M=new Float32Array(cnt*N*3);for(let l=0;l<N;l++)for(let i=0;i<cnt*3;i++)M[l*cnt*3+i]=tk.array[i];g.morphAttributes.position=[new T.BufferAttribute(M,3)];g.morphTargetsRelative=true;}{const T0=[],n=ix.length;for(let l=0;l<N;l+=Math.max(1,Math.floor(N/4)))for(let i=0;i<n;i++)T0.push(I[l*n+i]);g.userData.thin=new T.BufferAttribute(cnt*N<65536?new Uint16Array(T0):new Uint32Array(T0),1);}g.userData.gauge=c.gauge;g.userData.curl=c.curl??0;geos.set(key,g);return g;}
 
 const IRIS=[0x5a3a20,0x3d6a86,0x4e6b46,0x2f2018,0x7a8a90];
-export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null}={}){
+// Keep trigger flexion on the firing hand. The two shipped blend shapes affect both hands.
+// A cached grip variant changes only left-hand deltas. The armature, skin weights and scale stay intact.
+const grips=new WeakMap();
+function supportPose(q,curl){
+ if(!curl||q.morph.grip===undefined||q.morph.trig===undefined)return q.geo;
+ const src=q.geo,position=src.attributes.position;
+ const cache=grips.get(src)??new Map();grips.set(src,cache);
+ if(!cache.has(curl)){
+  const g=src.clone();
+  for(const [name,targets] of Object.entries(g.morphAttributes)){
+   const rest=src.attributes[name];
+   if(!rest)continue;
+   for(const [index,ratio] of [[q.morph.grip,curl],[q.morph.trig,0]]){
+    const target=targets[index];if(!target)continue;
+    for(let i=0;i<position.count;i++)if(position.getX(i)>0){
+     for(let c=0;c<target.itemSize;c++){
+      const v=g.morphTargetsRelative?0:rest.getComponent(i,c);
+      target.setComponent(i,c,v+(target.getComponent(i,c)-v)*ratio);
+     }
+    }
+   }
+  }
+  cache.set(curl,g);
+ }
+ return cache.get(curl);
+}
+export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,seed=0,scale=1,outfit,only=null,child=false,headgear=null,wearsHelmet=false,bald=false,age=.2,extras=null,supportCurl=0}={}){
  const L=lib[sex],R=L.rest,root=new T.Group(),body=new T.Group();root.add(body);const B={},P=n=>new T.Vector3().setFromMatrixPosition(R[n]),mk=(n,parent=body)=>{const g=new T.Bone();g.name=n;parent.add(g);B[n]=g;return g;};
  for(const n of ['pelvis','spine','chest','neck','head','bellL','bellR']){mk(n);B[n].position.copy(P(n));}
  const limb=(a,b)=>({a:mk(a),b:mk(b)}),len=(a,b)=>P(a).distanceTo(P(b)),arms=[],legs=[];
@@ -79,7 +109,7 @@ export function buildModelHuman(o,{sex='male',skin=0xc99773,hairHex=0x15110f,see
  for(const n of ['upR','foreR','upL','foreL','thighR','shinR','thighL','shinL']){R[n].decompose(B[n].position,B[n].quaternion,B[n].scale);}
  const pv=P('pelvis'),ch=P('chest'),sh=P('upL'),hd=P('head'),hip=P('thighL'),fit={k:L.rig.k,py:P('footL').y+(legs[0].la+legs[0].lb)*.985+pv.y-hip.y,chest:ch.y-pv.y,sh:sh.sub(ch),head:[hd.y-ch.y,hd.z],neck:[P('neck').y-ch.y,P('neck').z],hip:hip.sub(pv),ankle:P('footL').y,arm:arms[0].la+arms[0].lb,splay:Math.atan2(R.footL.elements[8],R.footL.elements[10]),grip:L.rig.grip};
  const opt={...o,skin,hairC:hairHex,iris:IRIS[(seed*7+3)%5],shaved:bald||!hairHex,jk:o.coat??(typeof o.jacket==='number'?o.jacket:[0x54606a,0x6e5b48,0x4e5a43,0x7a4e3b][seed%4])};const beardy=sex==='male'&&!o.joe&&!child?[0,.35,.15,.55,0,.8,.25][seed%7]:0;opt.beard=beardy;
- const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part='top',remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
+ const lid=.26+((seed*5)%7)*.018,faceMeshes=[],hands=[],lods=[];const wear=(name,{part=name,remap=null}={})=>{for(const q of L.parts[name]??[]){const slot=remap?.[q.slot]??q.slot,mt=material(slot,{...opt,part},L);if(!mt)continue;const g=name==='head'?faceGeo(L,q,seed%23,age):name==='arms'||name==='gloves'?supportPose(q,supportCurl):q.geo,m=new T.SkinnedMesh(g,mt);m.name=name;if(slot.startsWith('d_'))m.renderOrder=2;bind(m,q);if(q.far)lods.push([m,g,farGeo(g,q.far)]);if(name==='head'||name==='lashes')faceMeshes.push([m,name==='head'?{blink:0,talk:1}:q.morph]);if(name==='arms'||name==='gloves')hands.push([m,q.morph]);if(name==='lashes')m.castShadow=false;}};
  const skel=new Map(),bind=(m,q)=>{const k=q.names.join();let s=skel.get(k);if(!s){s=new T.Skeleton(q.names.map(n=>B[n]),q.names.map(n=>L.inv[n]));skel.set(k,s);}m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.bindMode='attached';body.add(m);m.bind(s,new T.Matrix4());if(m.morphTargetInfluences)m.morphTargetInfluences.fill(0);};
  if(only==='arms'){const long=!o.rolled&&!o.bare;if(o.jacket||o.coat)wear('jacket');else if(long)wear('long');else if(o.rolled){wear('shirt');wear('rolls');}wear('arms');if(o.armor||o.sealed)wear('gloves');const h={root,body,pelvis:B.pelvis,spine:B.spine,chest:B.chest,neck:B.neck,head:B.head,arms,legs,bells:[B.bellR,B.bellL],fit,pose({grip=0,trigger=0}){for(const [m,d] of hands){m.morphTargetInfluences[d.grip]=grip;m.morphTargetInfluences[d.trig]=trigger;}}};return h;}
  // V218: the legs alone, for the eyes that look down at them.

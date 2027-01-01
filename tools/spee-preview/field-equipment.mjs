@@ -1,4 +1,6 @@
 // Controls and readouts use the operation's accepted equipment state.
+import {armProfile} from '../../src/spee/core/armory.mjs';
+const sentryName=q=>armProfile(q.issue)?.name??'UA-571-C';
 export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,checkpoint=()=>{}}){
  let pending=null;
  const queue=(op,action)=>{pending={op,action};hide();};
@@ -23,13 +25,13 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,c
  function open(){
   const op=G.op,q=op?.sentryNear;
   if(G.mode!=='field'||!q||G.panel)return;
-  sheet('UA-571-C',[
-   h('p',{},`${q.rounds} / 500 · ${L(q.enabled?'ua_ready':'ua_standby')}`),
+  sheet(sentryName(q),[
+   h('p',{},`${q.rounds} / ${q.capacity??500} · ${L(q.enabled?'ua_ready':'ua_standby')}`),
    h('p',{},L('ua_sectorHint')),
    h('div',{cls:'list'},
     btn(L(q.enabled?'ua_disable':'ua_enable'),()=>queue(op,'toggle')),
     btn(L('ua_orient'),()=>queue(op,'orient')),
-    btn(`${L('ua_reload')} (${q.reserve??0})`,()=>queue(op,'reload'),{disabled:q.rounds>=500||!(q.reserve>0)}),
+    btn(`${L('ua_reload')} (${q.reserve??0})`,()=>queue(op,'reload'),{disabled:q.rounds>=(q.capacity??500)||!(q.reserve>0)}),
     btn(L('ua_recover'),()=>queue(op,'recover')))
   ],[],460,hide);
  }
@@ -54,7 +56,7 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,c
   },
   update(){
    const op=G.mode==='field'?G.op:null,s=op?.smartgun,q=op?.sentryNear,command=op?.sentryCommandContext?.();
-   const visible=s&&op.armed&&op.arsenal.state.activeWeapon==='m56_smartgun'&&!op.player.vehicle&&!op.player.loader&&!op.player.tracker&&!op.player.welding;
+   const visible=s&&op.armed&&op.hms!==false&&s.phase!=='unavailable'&&!op.player.holstered&&!op.player.vehicle&&!op.player.loader&&!op.player.tracker&&!op.player.welding;
    const sg=document.getElementById('smartgun'),lock=document.getElementById('smartgun-lock'),sentry=document.getElementById('sentry');
    sg.hidden=!visible;sentry.hidden=!q&&!command?.available;lock.hidden=true;
    const modeButton=document.querySelector('[data-control="KeyJ"]'),sentryButton=document.querySelector('[data-control="KeyT"]');
@@ -62,8 +64,8 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,c
    if(sentryButton)sentryButton.hidden=!op?.armed||(!q&&!command?.available&&!op?.player.turrets)||op.player.vehicle||op.player.loader;
    if(visible){
     sg.dataset.phase=s.phase;
-    put('smartgun',[s.mode,s.phase,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
-     h('b',{},`M56 · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
+    put('smartgun',[s.weapon,s.rounds,s.mode,s.phase,Math.round((s.progress??0)*20),L('sg_switch')].join(),()=>[
+     h('b',{},`${s.weapon&&s.weapon!=='m56_smartgun'?armProfile(s.weapon)?.name:'M56'} · ${s.rounds??'—'} · ${L(s.mode==='manual'?'sg_manual':'sg_auto')}`),
      h('div',{},L('sg_'+s.phase)),
      s.phase==='acquiring'?h('progress',{value:s.progress??0,max:1,'aria-label':L('sg_acquiring')}):null,
      h('small',{},`${keyName('KeyJ')} / L3 + Y (△) · ${L('sg_switch')}`)
@@ -82,7 +84,7 @@ export function createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put,project,c
    }else if(q){
     const state=stateName(q);
     put('sentry',[q.id,q.rounds,state,q.task?.kind,Math.round((q.task?.progress??0)*20),L('sg_switch')].join(),()=>[
-     h('b',{},`UA-571-C · ${q.rounds} / 500`),h('div',{},L('ua_'+state)),
+     h('b',{},`${sentryName(q)} · ${q.rounds} / ${q.capacity??500}`),h('div',{},L('ua_'+state)),
      q.task?h('progress',{value:q.task.progress??0,max:1,'aria-label':L('ua_'+q.task.kind)}):null,
      h('small',{},`${keyName('KeyT')} · ${L('ua_manage')} / ${keyName('KeyR')} · ${L('kReload')}`)
     ]);

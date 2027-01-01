@@ -1,6 +1,7 @@
 // V193 — Wardrobe and finishes: what the marine and the squad wear, how the weapons are painted, and how each piece is earned.
 // Pure data and rules. Sources: Aliens (1986) and Colonial Marines Technical Manual for the M3 armour, M10 helmet and BDU; Alien (1979)
 // for the compression suit; Aliens: Colonial Marines (2013) for the company contractors. The rest is original to the March of Ophir.
+import {GARMENTS} from './garments.mjs';
 import {readParts} from './marine-kit.mjs';
 const f=Object.freeze,P=(...c)=>f(c);
 // V207 — What everybody puts on where there is no air: hard torso, clear dome, orange fittings. Not a choice of the locker room.
@@ -32,8 +33,9 @@ export const OUTFIT_CATALOG=f([
  ['brotherhood','Vétéran des quatre','Veteran of the four',{loyal:4},{top:'camo',legs:'camo',camo:'olive',armor:0x5b6049,plates:0x8d3024,helmet:'bandana',bandana:0x3a4a34,bare:true,bandolier:true}],
  ['acid','Plaques rongées','Acid-scarred plates',{kills:150},{top:'camo',legs:'camo',camo:'blood',armor:0x3e3a2c,plates:0x9aa34a,helmet:'m10',scarred:true}],
  ['trophy','Prise de chasse','Hunter\'s due',{avp:true},{top:0x4c4632,legs:0x3f3a2a,armor:0x7a7a72,plates:0x8d8f8c,helmet:'bandana',bandana:0x2b2620,bare:true,trophy:true,cape:0x3b3324}],
- ['ophir','Garde d\'Ophir','Ophir guard',{chapter:12},{top:0x24282b,legs:0x24282b,armor:0xb08d3e,plates:0x2a2d30,helmet:'dark',cape:0x6b2a22,medals:true}]
-].map(([id,fr,en,unlock,look])=>f({id,fr,en,unlock:f(unlock),look:f(look)})));
+ ['ophir','Garde d\'Ophir','Ophir guard',{chapter:12},{top:0x24282b,legs:0x24282b,armor:0xb08d3e,plates:0x2a2d30,helmet:'dark',cape:0x6b2a22,medals:true}],
+ ...GARMENTS
+].map(([id,fr,en,unlock,look,work,cut,details])=>f({id,fr,en,unlock:f(unlock),look:f(look),work,cut,details})));
 export const FINISH_CATALOG=f([
  ['issue','Réglementaire','Standard issue',{},{body:0x4b5140,metal:0x15171a}],
  ['black','Noir mat','Matte black',{},{body:0x1d2022,metal:0x101214}],
@@ -52,6 +54,20 @@ const outfits=new Map(OUTFIT_CATALOG.map(o=>[o.id,o])),finishes=new Map(FINISH_C
 export const outfitById=id=>outfits.get(id)??OUTFIT_CATALOG[0],finishById=id=>finishes.get(id)??FINISH_CATALOG[0];
 // ctx: {rank,chapters,kills,saved,done:[ids],loyal,avp}
 export function isUnlocked(item,ctx){const u=item.unlock;return (u.rank===undefined||ctx.rank>=u.rank)&&(u.chapter===undefined||ctx.chapters>=u.chapter)&&(u.kills===undefined||ctx.kills>=u.kills)&&(u.saved===undefined||ctx.saved>=u.saved)&&(u.loyal===undefined||ctx.loyal>=u.loyal)&&(u.mission===undefined||ctx.done.includes(u.mission))&&(!u.avp||ctx.avp);}
+export function kitPerks(wardrobe,base={}){
+ const q=readParts(wardrobe?.parts),out={...base};
+ out.hms=['headset','bandana'].includes(q.head)&&q.eyes==='eyepiece';
+ if(q.body==='none')out.armorLimit=55;
+ if(q.body==='m3_open')out.armorLimit=85;
+ if(q.shins==='kneepads')out.fall=.72;
+ if(q.chest==='medbag'||q.back==='medpack')out.medkits=(out.medkits??3)+(q.chest==='medbag'?1:0)+(q.back==='medpack'?1:0);
+ if(q.strap==='welder')out.work=(out.work??1)*1.12;
+ if(q.back==='radio')out.tracker=(out.tracker??0)+6;
+ if(q.back==='pack')out.carry=(out.carry??0)+.06;
+ if(q.chest==='binos')out.scout=true;
+ if(q.lamp==='tnr')out.lamp=true;
+ return out;
+}
 export const DEFAULT_WARDROBE=f({outfit:'m3_standard',squad:'m3_standard',finish:'issue'});
 // Saved choices from any earlier version, or damaged ones, fall back to the standard issue.
 export function readWardrobe(raw){const w={...DEFAULT_WARDROBE};if(raw&&typeof raw==='object'){if(outfits.has(raw.outfit))w.outfit=raw.outfit;if(outfits.has(raw.squad))w.squad=raw.squad;if(finishes.has(raw.finish))w.finish=raw.finish;const parts=readParts(raw.parts);if(Object.keys(parts).length)w.parts=parts;}return w;}

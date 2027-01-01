@@ -6,6 +6,7 @@ export const SPRAYS=Object.freeze({
  weldspark:{n:4,v:1.6,cone:.7,up:.2,life:.16,size:.0015,drag:3.2,g:9.8,len:.003,c:0xffc678,glow:2.4},
  spark:{n:18,v:6.5,cone:.75,up:1.2,life:.42,size:.012,drag:2.2,g:9.8,len:.05,c:0xffc678,glow:5},
  grit:{n:10,v:2.6,cone:.9,up:1,life:.7,size:.016,drag:1.4,g:9.8,len:.006,c:0x6b655b,glow:0},
+ soot:{n:4,v:.45,cone:.49,up:.39,life:.84,size:.13,drag:1.75,g:-.48,len:0,c:0x36261d,glow:0,a:.38,grow:2.1},
  dust:{n:7,v:.9,cone:1,up:.5,life:1.1,size:.13,drag:2.4,g:-.12,len:0,c:0x8a8172,glow:0,a:.2,grow:2.4},
  blood:{n:22,v:3.4,cone:.8,up:1.4,life:.75,size:.022,drag:1.1,g:9.8,len:.03,c:0x9aa52e,glow:0},
  red:{n:22,v:3,cone:.8,up:1.3,life:.75,size:.02,drag:1.1,g:9.8,len:.03,c:0x5a0f0b,glow:0},

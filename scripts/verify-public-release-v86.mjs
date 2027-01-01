@@ -2136,6 +2136,21 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/build-spee-stores.mjs",
+  "scripts/verify-spee-stores-v226.mjs",
+  "src/spee/core/armory.mjs",
+  "src/spee/core/feeds.mjs",
+  "src/spee/core/stores-data.mjs",
+  "src/spee/game/firing-range.mjs",
+  "src/spee/game/garments.mjs",
+  "src/spee/game/handling.mjs",
+  "src/spee/rendering/fuel-jet.mjs",
+  "src/spee/rendering/stores-view.mjs",
+  "src/spee/rendering/weapon-parts.mjs",
+  "tools/spee-preview/armory-screen.mjs",
+  "tools/spee-preview/armory.css",
+  "tools/spee-preview/verify-stores-browser.mjs",
+  "tools/spee-preview/verify-stores-view.mjs",
   "src/spee/rendering/dropship-flight-view.mjs",
   "scripts/verify-spee-hangar-scale.mjs",
   "scripts/verify-spee-landing-handoff.mjs",

@@ -13,8 +13,9 @@ import {createColonyPopulationSession} from '../core/colony-population.mjs';
 import {createMedicalSurvivalSession} from '../core/medical-survival.mjs';
 import {readCare,TEND_DAYS,settleContact} from './infirmary.mjs';
 import {createUscmArsenalLoadout,weaponSpec} from '../core/arsenal-1to1.mjs';
+import {armProfile} from '../core/armory.mjs';
 import {KIT_SLOTS,kitOption,usable,archetypeById} from './marine-kit.mjs';
-import {readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
+import {kitPerks,readWardrobe,outfitById,finishById,isUnlocked} from './wardrobe.mjs';
 import {createVesta6HubSession} from '../core/hub-vesta6.mjs';
 import {createAvpOptInSession} from '../core/avp-optin.mjs';
 import {createAtlas,planRoute,beginTransit,advanceTransit} from '../core/atlas.mjs';
@@ -39,6 +40,13 @@ export const RANKS=Object.freeze([[0,'Soldat','Private'],[250,'Soldat de premiè
 // Arms beyond the standard issue: requisition cost and minimum rank index.
 export const ARMORY_OFFERS=Object.freeze({m37a2_shotgun:[180,1],m56_smartgun:[650,4],
  vp70_pistol:[60,0],m39_submachine_gun:[150,1],nsg23_assault_rifle:[260,2],m4ra_battle_rifle:[320,3],dv303_bolt_gun:[340,2],m42a_scope_rifle:[520,4],m41ae2_heavy_rifle:[600,5],m83_sadar:[800,6]});
+export function storeOffer(id){
+ const p=armProfile(id);
+ if(!p||p.trial||p.avp)return null;
+ const official=ARMORY_OFFERS[id];
+ if(official)return {cost:official[0],rank:official[1]};
+ return p.legacy?null:{cost:p.cost,rank:p.rank};
+}
 // Magazines handed over with the weapon, and kept in reserve at each resupply.
 export const RESERVE_MAGS=Object.freeze({m56_smartgun:2,m41ae2_heavy_rifle:2,dv303_bolt_gun:12,m83_sadar:3,m37a2_shotgun:4});
 export const TURRET_COST=90,FUEL_COST=2;
@@ -51,7 +59,7 @@ const dist=([a,b])=>Math.round(Math.hypot(WORLDS[a].x-WORLDS[b].x,WORLDS[a].y-WO
 export const OPHIR_ATLAS=createAtlas(Object.keys(WORLDS).map(id=>({id,provenance:'original'})),ROUTES.map(([a,b],i)=>({id:'r'+i,a,b,lightYears:dist([a,b])})));
 const SPEED_LY_PER_DAY=.7,FUEL_PER_LY=4;
 
-export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman',permadeath=false}={},saved=null){
+export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,hair=1,difficulty=1,seed=2179,specialty='rifleman',permadeath=false}={},saved=null,{exercise=false}={}){
  if(saved!==null&&(saved?.version!==1||!saved.profile||!Number.isFinite(saved.day)||!WORLDS[saved.location]))throw Error('Invalid career save');
  const s=saved?structuredClone(saved):null;
  const profile=s?.profile??{name:String(name).slice(0,24)||'Petrel',callsign:String(callsign).slice(0,16),body:body==='f'?'f':'m',tone,hair,difficulty,seed,specialty};
@@ -242,20 +250,50 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // Stranded without fuel or money: command tows the ship home, at the price of time.
   tow(){if(location==='OR-11')return {ok:false};advance(20);location='OR-11';fuel=Math.max(fuel,40);note('Remorquage jusqu\'à Kaldor-B','Towed back to Kaldor-B');return {ok:true};},
   setSquad(ids){const list=[...new Set(ids)].filter(id=>known(id)&&!injured[id]).slice(0,3);squad=list;return [...squad];},
-  buyWeapon(id){const o=ARMORY_OFFERS[id];if(!o||career.arsenal.state.carriedWeapons.includes(id)||unloaded.includes(id))return {ok:false,reason:'owned'};if(rankIndex()<o[1])return {ok:false,reason:'rank'};if(!pay(o[0]))return {ok:false,reason:'funds'};career.arsenal.equipWeapon(id);const cp=career.arsenal.checkpoint(),mag=weaponSpec(id).magCapacity;cp.reserve[id]=mag*(RESERVE_MAGS[id]??4);career.arsenal=createUscmArsenalLoadout(cp);return {ok:true};},
+  owns(id){return career.arsenal.state.carriedWeapons.includes(id)||unloaded.includes(id);},
+  buyWeapon(id){
+   const o=storeOffer(id),p=armProfile(id);
+   if(op)return {ok:false,reason:'deployed'};
+   if(career.owns(id))return {ok:false,reason:'owned'};
+   if(!o)return {ok:false,reason:'restricted'};
+   if(rankIndex()<o.rank)return {ok:false,reason:'rank'};
+   if(!pay(o.cost))return {ok:false,reason:'funds'};
+   career.arsenal.equipWeapon(id);career.arsenal.fill(id,RESERVE_MAGS[id]??4);
+   return {ok:true};
+  },
+  fitWeapon(id,mod){
+   if(op||!career.owns(id))return {ok:false,reason:op?'deployed':'unknown'};
+   return career.arsenal.install(id,mod,{pay});
+  },
+  paintWeapon(id,finish){
+   if(op||!career.owns(id))return {ok:false,reason:op?'deployed':'unknown'};
+   const item=finishById(finish);
+   if(finish!==null&&(item.id!==finish||!isUnlocked(item,career.unlockContext())))return {ok:false,reason:'locked'};
+   return {ok:career.arsenal.paint(id,finish)};
+  },
+  serviceWeapon(id){
+   if(op||!career.owns(id))return {ok:false,reason:op?'deployed':'unknown'};
+   const cost=Math.ceil(career.arsenal.service(id).wear*.4);
+   return pay(cost)?{ok:career.arsenal.repair(id),cost}:{ok:false,reason:'funds'};
+  },
+  selectWeapon(id){
+   if(op||!career.arsenal.state.carriedWeapons.includes(id))return {ok:false,reason:op?'deployed':'unknown'};
+   return career.arsenal.equipWeapon(id);
+  },
   // The rack keeps what the marine owns and leaves aboard: weight matters in the field.
   get rack(){return [...unloaded];},
-  stow(id){const a=career.arsenal,cp=a.checkpoint();if(!cp.carriedWeapons.includes(id)||cp.carriedWeapons.length<2)return {ok:false};cp.carriedWeapons=cp.carriedWeapons.filter(w=>w!==id);if(cp.activeWeapon===id)cp.activeWeapon=cp.carriedWeapons[0];career.arsenal=createUscmArsenalLoadout(cp);if(!unloaded.includes(id))unloaded.push(id);return {ok:true};},
-  take(id){if(!unloaded.includes(id))return {ok:false};unloaded=unloaded.filter(w=>w!==id);const a=career.arsenal,was=a.state.activeWeapon;a.equipWeapon(id);a.equipWeapon(was);return {ok:true};},
-  get wardrobe(){return {...wardrobe};},
-  unlockContext(){return {rank:rankIndex(),chapters:completed(),kills:stats.kills,saved:stats.civiliansSaved,done:[...done],loyal:campaign.state.loyalMembers.length,avp:avp.state.enabled&&done.includes(AVP_MISSION.id)};},
+  stow(id){if(op)return {ok:false,reason:'deployed'};const a=career.arsenal,cp=a.checkpoint();if(!cp.carriedWeapons.includes(id)||cp.carriedWeapons.length<2)return {ok:false};cp.carriedWeapons=cp.carriedWeapons.filter(w=>w!==id);if(cp.activeWeapon===id)cp.activeWeapon=cp.carriedWeapons[0];career.arsenal=createUscmArsenalLoadout(cp);if(!unloaded.includes(id))unloaded.push(id);return {ok:true};},
+  take(id){if(op||!unloaded.includes(id))return {ok:false};unloaded=unloaded.filter(w=>w!==id);const a=career.arsenal,was=a.state.activeWeapon;a.equipWeapon(id,{fromRack:true});a.equipWeapon(was);return {ok:true};},
+  get wardrobe(){return readWardrobe(wardrobe);},
+  unlockContext(){if(exercise)return {rank:RANKS.length-1,chapters:12,kills:1000,saved:500,done:['training-eva','homage-hadley','homage-fiorina'],loyal:5,avp:avp.state.enabled};
+   return {rank:rankIndex(),chapters:completed(),kills:stats.kills,saved:stats.civiliansSaved,done:[...done],loyal:campaign.state.loyalMembers.length,avp:avp.state.enabled&&done.includes(AVP_MISSION.id)};},
   wear(slot,id){const item=slot==='finish'?finishById(id):outfitById(id);if(!['outfit','squad','finish'].includes(slot)||item.id!==id)return {ok:false,reason:'unknown'};if(!isUnlocked(item,career.unlockContext()))return {ok:false,reason:'locked'};wardrobe={...wardrobe,[slot]:id};return {ok:true};},
   // Interchangeable pieces, over any outfit. Taking a role puts on its whole kit; pieces still locked are left on the shelf.
   wearPart(slot,id){const q=kitOption(slot,id),parts={...wardrobe.parts};if(id===null)delete parts[slot];else{if(!q)return {ok:false,reason:'unknown'};if(!isUnlocked(q,career.unlockContext()))return {ok:false,reason:'locked'};if(!usable(slot,id,parts))return {ok:false,reason:'clash'};parts[slot]=id;}for(const s of KIT_SLOTS)if(parts[s.id]&&!usable(s.id,parts[s.id],parts))delete parts[s.id];const {parts:_,...rest}=wardrobe;wardrobe=Object.keys(parts).length?{...rest,parts}:rest;return {ok:true};},
   wearRole(id){const a=archetypeById(id);if(id!==null&&!a)return {ok:false,reason:'unknown'};const {parts:_,...rest}=wardrobe,ctx=career.unlockContext();wardrobe=a?{...rest,parts:Object.fromEntries(Object.entries(a.parts).filter(([s,q])=>isUnlocked(kitOption(s,q),ctx)))}:rest;return {ok:true};},
   get dress(){return {...career.wardrobe,name:String(profile.name??'').trim().split(/\s+/).pop()??'',rank:rankIndex(),crew:Object.fromEntries(career.crewIds().map(id=>{const q=career.mate(id);return [id,{cls:q.cls,name:q.name.split(' ').pop()}];}))};},
   buyTurret(){if(turretKit)return {ok:false,reason:'owned'};if(!pay(TURRET_COST))return {ok:false,reason:'funds'};turretKit=true;return {ok:true};},
-  resupply(){const a=career.arsenal,r=a.resupplyFromArmory({requisitionsAvailable:Math.max(0,wallet().req)});if(r.ok){spent.req+=r.cost;const cp=a.checkpoint();for(const w of cp.carriedWeapons){const m=weaponSpec(w).magCapacity;cp.loaded[w]=m;cp.reserve[w]=Math.max(cp.reserve[w]??0,m*(RESERVE_MAGS[w]??3));}career.arsenal=createUscmArsenalLoadout(cp);armor=100;}return r;},
+  resupply(){if(op)return {ok:false,reason:'deployed'};const a=career.arsenal,r=a.resupplyFromArmory({requisitionsAvailable:Math.max(0,wallet().req)});if(r.ok){spent.req+=r.cost;for(const w of a.state.carriedWeapons)a.fill(w,RESERVE_MAGS[w]??3);armor=100;}return r;},
   // Orders to the fleet, one ship at a time, along the same lanes as VESTA-6.
   fleet(){return {ships:fleet.ships.map(q=>({...q,place:fleet.place(q.id)})),yard:fleet.yard};},
   fleetQuote(id,to){if(!FLEET[id]||!WORLDS[to])throw Error('Unknown ship or system');const c=fleet.canSend(id,to);if(!c.ok)return c;const p=planRoute(OPHIR_ATLAS,fleet.ships.find(q=>q.id===id).at,to),legs=p.systems.slice(1).map((w,i)=>[w,dist([p.systems[i],w])]);return {ok:true,legs,systems:p.systems,days:Math.max(1,Math.ceil(legs.reduce((n,l)=>n+l[1],0)/.9))};},
@@ -326,9 +364,10 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   // --- Field operations
   fieldOptions(){
    const m=find(active);if(!m)throw Error('No active mission');
-   if(op&&op.missionId===m.id)return {mission:m,resume:op,squad:Object.keys(op.squad),difficulty:profile.difficulty,turret:false,perks:perksOf(profile.specialty),roster:Object.fromEntries(Object.keys(op.squad).map(id=>[id,career.mate(id)])),...rideFor(m)};
+   const perks=m.archiveIsolated?{}:kitPerks(wardrobe,perksOf(profile.specialty));
+   if(op&&op.missionId===m.id)return {mission:m,resume:op,squad:Object.keys(op.squad),difficulty:profile.difficulty,turret:false,perks,roster:Object.fromEntries(Object.keys(op.squad).map(id=>[id,career.mate(id)])),...rideFor(m)};
    const team=m.squad&&!squad.includes(m.squad)?[m.squad,...squad].slice(0,3):squad,kit=career.arsenal.checkpoint();kit.grenades30mm=(kit.grenades30mm??4)+(perksOf(profile.specialty).grenades??0);
-   return {mission:m,seed:(profile.seed+stats.missions*17)%100000,arsenal:kit,perks:m.archiveIsolated?{}:perksOf(profile.specialty),roster:Object.fromEntries(team.map(id=>[id,career.mate(id)])),medical:career.medical.checkpoint(),squad:team,turret:turretKit,difficulty:profile.difficulty,...rideFor(m)};
+   return {mission:m,seed:(profile.seed+stats.missions*17)%100000,arsenal:kit,perks,roster:Object.fromEntries(team.map(id=>[id,career.mate(id)])),medical:career.medical.checkpoint(),squad:team,turret:turretKit,difficulty:profile.difficulty,...rideFor(m)};
   },
   // --- The motor pool: one machine goes down with the team, the two others stay on their chocks.
   motorPool(){return {pick:park.pick,units:Object.fromEntries(Object.entries(park.units).map(([id,u])=>[id,{...structuredClone(u),state:rideState(u),fit:fit(u),fix:rideState(u)>=99?0:Math.max(4,Math.ceil((100-rideState(u))*.9)),fill:Math.ceil((RIDES[id].tank-u.fuel)*.2)}]))};},

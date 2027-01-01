@@ -1,0 +1,123 @@
+import {buildFeed,mat} from './figures.mjs';
+import {rayDistance} from '../game/site.mjs';
+
+// The range, loose containers and pointer all use the same coordinates as the field simulation.
+export function createStoresView(T,{site,root,keep,actor,boxG,ballG}){
+ const falls=new Map(),paint=(name,c)=>mat(name,c,{rough:.58,metal:.38});
+ const black=paint('gund',0x181b1a),steel=paint('gun',0x5d6868),ivory=paint('range',0xdedbc3),gold=paint('range',0xcb8225);
+ const signal=c=>keep(new T.MeshBasicMaterial({color:c,toneMapped:false}));
+ const lit=signal(0xff9f43),dark=signal(0x301b14),hit=signal(0xb9ffd9),scarlet=signal(0xff3730);
+ function mesh(parent,geo,m,x,y,z,w=1,h=1,d=1){
+  const v=new T.Mesh(geo,m);v.position.set(x,y,z);v.scale.set(w,h,d);parent.add(v);return v;
+ }
+ let ring;
+ if(site.lanes){
+  ring=keep(new T.CircleGeometry(1,32));
+  const lane=new T.Group();lane.name='lane-C-02';root.add(lane);
+  for(const s of [-1,1]){
+   mesh(lane,boxG,gold,3.55*s,.009,18.5,.047,.012,44);
+   for(let j=0;j<20;j++)mesh(lane,boxG,j%5?ivory:gold,s*3.4,.011,j*2,j%5?.28:.65,.01,.048);
+  }
+  for(const [x,z,r] of site.lanes)mesh(lane,boxG,steel,x,.016,z,.68+2*r,.03,.179);
+  mesh(lane,boxG,gold,0,.012,.2,7.15,.016,.093);
+  for(let j=-9;j<=9;j++)mesh(lane,boxG,ivory,j*.375,.012,-.015,.145,.016,.26).rotation.y=-.57;
+ }
+ function target(e){
+  const root=new T.Group(),face=new T.Group();root.name='plate-'+e.range.index;
+  mesh(root,boxG,black,0,.105,0,.52,.163,.405);
+  mesh(root,boxG,steel,0,.284,0,.109,.42,.122);
+  root.add(face);face.position.y=.38;
+  mesh(face,boxG,steel,0,.514,0,.073,.954,.049);
+  mesh(face,boxG,black,0,.834,0,.59,.93,.055);
+  mesh(face,boxG,ivory,0,.834,.03,.543,.877,.005);
+  mesh(face,boxG,black,0,1.33,0,.359,.304,.062);
+  const bulbs=[];
+  for(const y of [.91,1.349]){
+   const radius=y===.91?.26:.141;
+   for(let i=0;i<5;i++){
+    const r=radius*(1-.19*i);mesh(face,ring,i===4?lit:i%2?ivory:black,0,y,.034+i*.001,r,r);
+   }
+  }
+  for(const x of [-.29,.29])bulbs.push(mesh(face,boxG,lit,x,1.17,.03,.022,.253,.03));
+  return {root,face,bulbs};
+ }
+ function plate(e,time){
+  const h=actor(e.id,()=>target(e));h.root.position.set(e.x,e.y,e.z);h.root.rotation.y=e.yaw;
+  const dead=e.hp<=0,age=time-(e.struck??-1),fall=Math.min(1,(time-e.diedAt)*3.2);
+  h.face.rotation.x=dead?-1.5*fall*fall:-.16*Math.sin(Math.PI*Math.min(1,age*5));
+  for(const b of h.bulbs)b.material=dead?dark:age<.12?hit:e.hp<e.max/2?scarlet:lit;
+ }
+ function drop(event,time,w){
+  if(!event.drop)return;
+  const at=w?.userData.feedAt;
+  const start=at?w.localToWorld(new T.Vector3(...at)):new T.Vector3(event.x,event.y+1.23,event.z);
+  falls.set(event.id,{start,time});
+ }
+ function ground(feeds,time,finish){
+  for(const q of feeds?.ground??[]){
+   const h=actor('dropped-feed-'+q.id,()=>{
+    const root=buildFeed(q.weapon,finish(q.weapon));root.rotation.z=-Math.PI*.5;
+    const floor=-new T.Box3().setFromObject(root).min.y;
+    return {root,floor};
+   });
+   const {root,floor}=h,end=new T.Vector3(q.x,q.y+.005+floor,q.z),f=falls.get(q.id);
+   let t=1;
+   if(f){
+    const age=time-f.time;
+    const duration=Math.sqrt(2*Math.max(.02,f.start.y-end.y)/9.81);
+    t=Math.min(1,age/duration);
+    root.position.copy(f.start).lerp(end,t);root.position.y=f.start.y+(end.y-f.start.y)*t*t;
+    const bounce=Math.max(0,age-duration);
+    if(bounce<.146)root.position.y+=.023*Math.sin(bounce/.146*Math.PI);
+    else falls.delete(q.id);
+   }else root.position.copy(end);
+   root.rotation.set((1-t)*.38,q.yaw+.48*t,-Math.PI*t*.5,'YXZ');
+  }
+  if(!feeds?.size)falls.clear();
+ }
+ const dot=mesh(root,ballG,scarlet,0,0,0);dot.visible=false;dot.name='laser-pointer';
+ function pointer(p,weapon,active){
+  dot.visible=false;if(!active||!weapon?.userData.accessory)return;
+  const at=weapon.localToWorld(new T.Vector3(...weapon.userData.accessory));
+  const cp=Math.cos(p.pitch),direction=new T.Vector3(Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp);
+  const start=new T.Vector3(p.x,p.y+(p.crouch?1.05:1.6),p.z);
+  const d=rayDistance(site,start.toArray(),direction.toArray(),60);
+  const to=start.addScaledVector(direction,d).sub(at),length=to.length();to.normalize();
+  const obstacle=rayDistance(site,at.toArray(),to.toArray(),length);
+  if(obstacle>=59.98)return;
+  dot.position.copy(at).addScaledVector(to,Math.max(0,obstacle-.014));
+  dot.scale.setScalar(.011+.0018*obstacle);dot.visible=true;
+ }
+ const shells=[],shellG=keep(new T.CylinderGeometry(.0055,.006,.028,8));
+ const brass=paint('brass',0xb68947),red=paint('spent',0x973623);
+ function eject(weapon,player,atTime,policy,number=1){
+  if(!weapon||!['per-shot','retained-until-reload','pump-cycle'].includes(policy))return;
+  const pump=policy==='pump-cycle';
+  for(let i=0;i<Math.min(8,number);i++){
+   const h=shells.find(q=>!q.live)??(shells.length>=28?shells.shift():{mesh:mesh(root,shellG,brass,0,0,0)});
+   if(!shells.includes(h))shells.push(h);
+   h.live=true;h.mesh.name='discarded-case';h.mesh.visible=false;h.mesh.material=pump?red:brass;
+   h.mesh.scale.setScalar(pump?1.55:1);
+   const start=weapon.localToWorld(new T.Vector3(-.044,.051,weapon.userData.pistol?.026:.115));
+   const v=1.35+.43*Math.cos(atTime*2+i*11),d=player.yaw+.1*i;
+   const dir=new T.Vector3(-Math.cos(d),0,Math.sin(d));
+   const max=rayDistance(site,start.toArray(),dir.toArray(),1.72);
+   Object.assign(h,{start,dir,d,v,when:atTime+(pump?.24:i*.013),max:Math.max(0,max-.026)});
+  }
+ }
+ function updateCases(time){
+  for(const s of shells)if(s.live){
+   const age=time-s.when;
+   if(age<0)continue;
+   if(age>1.92){s.live=s.mesh.visible=false;continue;}
+   const m=s.mesh;m.visible=true;
+   m.position.copy(s.start).addScaledVector(s.dir,Math.min(s.max,s.v*Math.min(age,.76)));
+   const floor=site.ground(m.position.x,m.position.z)+.007*s.mesh.scale.x;
+   const height=s.start.y+.95*age-4.905*age*age;
+   const bounce=Math.max(0,age-(.95+Math.sqrt(.9025+19.62*Math.max(0,s.start.y-floor)))/9.81);
+   m.position.y=Math.max(height,floor)+(bounce<.19?.04*Math.sin(bounce/.19*Math.PI):0);
+   m.rotation.set(height>floor?age*27:Math.PI*.5,s.d+Math.min(age,.76)*11,0,'YXZ');
+  }
+ }
+ return {ground,plate,drop,pointer,eject,updateCases};
+}

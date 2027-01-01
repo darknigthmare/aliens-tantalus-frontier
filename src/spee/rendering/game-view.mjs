@@ -1,4 +1,8 @@
 // V192 — Draws the living part of a play space: people, creatures, vehicles, shots, pools, flares and the weapon in hand.
+import {armProfile,editionFor} from '../core/armory.mjs';
+import {jetMaterials} from './fuel-jet.mjs';
+import {viewHandling} from './weapon-parts.mjs';
+import {createStoresView} from './stores-view.mjs';
 import {composeLook,crewLook} from '../game/marine-kit.mjs';
 import {initFigures,buildHuman,animateHuman,buildXeno,animateXeno,buildFacehugger,animateFacehugger,buildApc,animateApc,buildSentry,buildWeapon,animateWeapon,buildForearm,buildHeldArms,figuresReady,buildLoader,animateLoader,animateLoaderPilot,buildEgg,animateEgg,buildChestburster,animateChestburster,buildCocoon,animateCocoon,mat} from './figures.mjs';
 import {release,createSiteView} from './site-view.mjs';
@@ -29,7 +33,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const torch=new T.SpotLight(0xf3f6ff,0,38,.46,.55,1.25),torchTarget=new T.Object3D();torch.castShadow=quality>.5&&site.indoor;if(torch.castShadow){torch.shadow.mapSize.set(quality>.8?1024:512,quality>.8?1024:512);torch.shadow.bias=-.002;torch.shadow.normalBias=.04;torch.shadow.camera.near=.5;}root.add(torch,torchTarget);torch.target=torchTarget;
  const flash=new T.PointLight(0xffc98a,0,14,1.8),flareLights=[0,1].map(()=>{const l=new T.PointLight(0xff4a35,0,16,1.5);root.add(l);return l;});root.add(flash);
  const basic=(c,o=1,add=true)=>keep(new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:add?T.AdditiveBlending:T.NormalBlending,depthWrite:false,fog:false}));
- const tracerMat=basic(0xffd9a0,.85),enemyTracer=basic(0xff8f70,.8),fireMat=basic(0xff8a30,.5),fireCore=basic(0xffe0a0,.55),smokeMat=basic(0x6b6660,.35,false),beaconMat=basic(0x9fe8c8,.5);
+ const arcMat=basic(0x6fdcff,.95),laserMat=basic(0xff503e,.84),tracerMat=basic(0xffd9a0,.85),enemyTracer=basic(0xff8f70,.8),fireMat=basic(0xff8a30,.5),fireCore=basic(0xffe0a0,.55),smokeMat=basic(0x6b6660,.35,false),beaconMat=basic(0x9fe8c8,.5);
  const grenadeMat=keep(new T.MeshStandardMaterial({color:0x5d624b,roughness:.7,metalness:.3}));
  const boxG=keep(new T.BoxGeometry(1,1,1)),ballG=keep(new T.IcosahedronGeometry(1,1)),discG=keep(new T.CircleGeometry(1,24));discG.rotateX(-Math.PI/2);const beadG=keep(new T.SphereGeometry(1,24,18)),wet=(color,opacity,glow)=>keep(new T.MeshStandardMaterial({color,roughness:.06,metalness:0,transparent:true,opacity,depthWrite:false,emissive:0x5c6a10,emissiveIntensity:glow})),beadMat=wet(0x6f7a1c,.62,.35),acidMat=wet(0x59621a,.6,.22);
  // A splash has fingers and holes in its edge, and lies almost flat.
@@ -44,23 +48,35 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const burst=(p,kind,dir,k)=>spray.emit(kind,p,dir,k),back=(from,to)=>[from.x-to[0],from.y-to[1]+.4,from.z-to[2]];
  // A connected, freshly clipped fuel jet: no old particles continue through a closing door or a moved muzzle.
  const flameJet=new T.Group();flameJet.name='m240-flame-jet';flameJet.visible=false;root.add(flameJet);
- const flameOuter=basic(0xff7c20,.42),flameCore=basic(0xffe6a3,.7),flamePieces=Array.from({length:18},()=>[flameOuter,flameCore].map((m,i)=>{const q=new T.Mesh(ballG,m);q.name=i?'m240-flame-core':'m240-flame-outer';flameJet.add(q);return q;}));
- const flameLight=new T.PointLight(0xff8a36,0,14,1.8);flameLight.name='m240-flame-light';root.add(flameLight);let flamePacket=null,flameK=0;
+ const fuel=jetMaterials(T,keep),flamePieces=Array.from({length:quality>.8?23:quality>.4?18:13},()=>[fuel.shell,fuel.inner].map((m,i)=>{const q=new T.Mesh(ballG,m);q.name=i?'m240-flame-core':'m240-flame-outer';flameJet.add(q);return q;}));
+ const flameLight=new T.PointLight(0xff8a36,0,14,1.8);flameLight.name='m240-flame-light';root.add(flameLight);let flamePacket=null,flameK=0,lastEmber=-1;
+ const heated={a:new T.Vector3(),b:new T.Vector3(),amount:0};
  const flameRay=(from,direction,max)=>op?.flameDistance?.(from,direction,max)??rayDistance(site,from,direction,max);
  const flameClearance=(at,max,axis)=>{let d=max;const box=(min,b)=>{d=Math.min(d,Math.hypot(Math.max(min[0]-at.x,0,at.x-b[0]),Math.max(min[1]-at.y,0,at.y-b[1]),Math.max(min[2]-at.z,0,at.z-b[2])));};for(const b of site.boxes)box(b.min,b.max);for(const q of site.doors)if(q.open<.5||q.welded){const [x,z]=q.axis==='x'?[.1,q.width/2]:[q.width/2,.1];box([q.x-x,0,q.z-z],[q.x+x,2.5,q.z+z]);}
   // Probe the lobe's footprint as well as its centre before choosing a whole-sphere clearance.
   const radius=Math.max(0,d-.018);d=radius;for(const [x,z] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[.707,-.707],[-.707,.707],[-.707,-.707],[axis.x,axis.z],[-axis.x,-axis.z]]){const X=at.x+x*radius,Z=at.z+z*radius;d=Math.min(d,at.y-site.ground(X,Z)-.018,flameRay([X,at.y,Z],[0,1,0],max)-.018);}return Math.max(0,d);
  };
  function updateFlame(){
-  flameJet.visible=false;flameLight.intensity=0;if(!flamePacket||flameK<=0)return;
-  const w=held.visible&&gun?.name==='m240_incinerator'?gun:actors.get('mem240_incinerator')?.weapon;if(!w?.userData.muzzle)return;
-  w.updateWorldMatrix(true,false);const at=new T.Vector3(...w.userData.muzzle).applyMatrix4(w.matrixWorld),axis=new T.Vector3(...flamePacket.direction).normalize(),from=new T.Vector3(...flamePacket.from),offset=at.clone().sub(from),distance=offset.length();
+  flameJet.visible=false;flameLight.intensity=0;heated.amount=0;if(!flamePacket||flameK<=0)return;
+  const w=visibleWeapon();
+  const muzzle=w?.userData.flameMuzzle??(w?.name===flamePacket.weapon?w?.userData.muzzle:null);if(!muzzle)return;
+  w.updateWorldMatrix(true,false);const at=new T.Vector3(...muzzle).applyMatrix4(w.matrixWorld),axis=new T.Vector3(...flamePacket.direction).normalize(),from=new T.Vector3(...flamePacket.from),offset=at.clone().sub(from),distance=offset.length();
   if(distance>.001&&flameRay(from.toArray(),offset.multiplyScalar(1/distance).toArray(),distance)<distance-.001)return;
   const remaining=Math.max(0,new T.Vector3(...flamePacket.end).sub(at).dot(axis)),length=Math.max(0,flameRay(at.toArray(),axis.toArray(),remaining)-.025);if(length<.025)return;
   flameJet.position.copy(at);flameJet.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),axis);flameJet.userData.from=at.toArray();flameJet.userData.direction=axis.toArray();flameJet.userData.range=length;flameJet.visible=true;
   const step=length/flamePieces.length,spread=Math.tan(flamePacket.halfAngle??.12);
   flamePieces.forEach((pair,i)=>{const along=(i+.5)*step,center=at.clone().addScaledVector(axis,along),axial=Math.min(step*.72,along,length-along),radius=.025+along*spread,clear=flameClearance(center,Math.max(axial,radius),axis),flicker=.9+.1*Math.sin((op?.time??0)*47-i*2.7),r=Math.min(radius*flicker,clear),z=Math.min(axial,clear);for(const [j,q] of pair.entries()){q.visible=r>.003&&z>.003;q.position.set(0,0,along);q.scale.set(r*(j?.47:1),r*(j?.47:1),z*(j?.96:1));}});
-  flameOuter.opacity=.42*flameK;flameCore.opacity=.7*flameK;flameLight.position.copy(at).addScaledVector(axis,Math.min(.2,length/2));flameLight.intensity=flameK*(calm?7:28)*(.9+.1*Math.sin((op?.time??0)*57));
+  const clock=op.time??0;
+  fuel.update(at,axis,length,clock,flameK);
+  heated.amount=calm?0:flameK;heated.a.copy(at);heated.b.copy(at).addScaledVector(axis,length);
+  flameLight.position.copy(at).addScaledVector(axis,Math.min(1.45,length*.45));
+  flameLight.intensity=flameK*(calm?10:29)*(.84+.16*Math.sin(clock*49));
+  if(flamePacket.wall&&clock-lastEmber>(quality>.6?.08:.18)){
+   lastEmber=clock;const hit=heated.b.clone().addScaledVector(axis,-Math.min(.12,length*.2));
+   const normal=axis.clone().negate().toArray();
+   burst(hit.toArray(),'soot',normal);burst(hit.toArray(),'weldspark',normal);
+   if(hit.y-site.ground(hit.x,hit.z)<.29)stain(hit.x,hit.z,.18);
+  }
  }
 
  const bloodOf=k=>k==='joe'?'white':UNITS[k]?'red':'blood';let last='drone';
@@ -91,14 +107,20 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
     loaderPilot.root.visible=Boolean(p.loader);const eye=animateLoaderPilot(loaderPilot,loader,dt,{pitch:p.pitch});loader.userData.operatorEye=eye;if(p.loader)return eye;
    }else if(loader)loader.visible=false;return null;
  }
+ const visibleWeapon=()=>held.visible?gun:actors.get('me'+heldId)?.weapon;
+ const stores=createStoresView(T,{site,root,keep,actor,boxG,ballG});
+ const finishFor=id=>op?.arsenal.service?.(id)?.finish??(armProfile(id)?.finish?editionFor(armProfile(id)):wear.finish);
+ let loadout=null;
  function hold(id){
-  if(heldId===id)return;if(['m37a2_shotgun','m56_smartgun'].includes(heldId))pumpShotAt=-Infinity;if(heldId==='m41a_pulse_rifle')grenadeShotAt=-Infinity;gun?.userData.dispose?.();if(heldArms)release(heldArms);heldId=id;held.clear();gun=null;heldArms=null;offHand=null;ledPlane?.removeFromParent();if(trackerDisplay){trackerDisplay.plane.removeFromParent();trackerDisplay.plane.visible=false;}ledText='';if(!id)return;
-  gun=id==='loader'?null:buildWeapon(id,wear.finish);
+  if(heldId===id)return;pumpShotAt=-Infinity;if(heldId==='m41a_pulse_rifle')grenadeShotAt=-Infinity;gun?.userData.dispose?.();if(heldArms)release(heldArms);heldId=id;held.clear();gun=null;heldArms=null;offHand=null;ledPlane?.removeFromParent();if(trackerDisplay){trackerDisplay.plane.removeFromParent();trackerDisplay.plane.visible=false;}ledText='';if(!id)return;
+  loadout={parts:op?.arsenal.service?.(id)?.parts,finish:finishFor(id),hmsEnabled:op?.hms!==false};
+  gun=id==='loader'?null:buildWeapon(id,loadout.finish,loadout.parts);
   if(id==='loader')return;
   const k=gun.scale.x,u=gun.userData;gun.traverse(o=>{o.castShadow=false;});
   const tone=(profile.tone??1)%5,pi=u.pistol;held.add(gun);offHand=null;if(figuresReady()){const pair=buildHeldArms(u,{look:myLook,skin:tone,sex:mySex});offHand=pair.children[1];heldArms=pair;held.add(pair);}else{held.add(buildForearm([-.2,-.36,-.42],[-.008,-.07*k,-.045],{look:myLook,skin:tone}));held.add(offHand=buildForearm([.27,-.36,-.02],pi?[.03,-.075,-.02]:[u.fore[0]*k+.022,u.fore[1]*k-.045,u.fore[2]*k-.03],{look:myLook,skin:tone,left:true}));}
   if(u.single&&offHand)offHand.visible=false;
-  if(u.led){const [x,y,z,w,h,side]=u.led;if(!ledPlane){const c=document.createElement('canvas');c.width=128;c.height=64;ledCtx=c.getContext('2d');ledTex=new T.CanvasTexture(c);ledTex.colorSpace=T.SRGBColorSpace;ledPlane=new T.Mesh(keep(new T.PlaneGeometry(1,1)),keep(new T.MeshBasicMaterial({map:ledTex,toneMapped:false})));ledPlane.material.color.setScalar(2.2);}ledPlane.position.set(x,y,z);ledPlane.scale.set(w,h,1);ledPlane.rotation.y=side?-Math.PI/2:Math.PI;gun.add(ledPlane);const led=gun.getObjectByName('led');if(led)led.visible=false;}
+  if(u.led){const [x,y,z,w,h,side]=u.led;if(!ledPlane){const c=document.createElement('canvas');c.width=128;c.height=64;ledCtx=c.getContext('2d');ledTex=new T.CanvasTexture(c);ledTex.colorSpace=T.SRGBColorSpace;ledPlane=new T.Mesh(keep(new T.PlaneGeometry(1,1)),keep(new T.MeshBasicMaterial({map:ledTex,toneMapped:false})));ledPlane.material.color.setScalar(2.2);}ledPlane.position.set(x,y,z);ledPlane.scale.set(w,h,1);ledPlane.rotation.y=typeof side==='number'?side:Math.PI;ledPlane.name='player-rounds';gun.add(ledPlane);
+   if(u.ledMirror){const [x,y,z,w,h,angle]=u.ledMirror,repeat=ledPlane.clone();repeat.name='rail-rounds';repeat.position.set(x,y,z);repeat.rotation.y=angle;repeat.scale.set(w,h,1);gun.add(repeat);}const led=gun.getObjectByName('led');if(led)led.visible=false;}
  }
  function led(text){if(!ledTex||text===ledText)return;ledText=text;ledCtx.fillStyle='#140202';ledCtx.fillRect(0,0,128,64);ledCtx.fillStyle='#ff3a20';ledCtx.font='bold 58px monospace';ledCtx.textAlign='center';ledCtx.fillText(text,64,51);ledTex.needsUpdate=true;}
  const cloakMat=keep(new T.MeshStandardMaterial({color:0xbfd8d8,transparent:true,opacity:.1,roughness:.05,metalness:.6}));
@@ -125,14 +147,26 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const host=op??walker?.op??null,rideView=host?.rig?createRideView(T,{root,camera,rig:host.rig,site,quality,burst:(...a)=>burst(...a),wetGround:()=>view.rainy,person:()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:null,finish:wear.finish}),mate:m=>crewFigure(m.id,'marine',host.mates.indexOf(m),m.face,true)}):null;
  const cameras=op?.grid?createCameraMonitorView(T,{site,devices:op.devices,op,scene,renderer,quality,lang,withCameraLighting:cameraLighting,hide:id=>[camera,beacon,actors.get('m'+id)?.root]}):null;if(cameras)root.add(cameras.root);
  let shake=0,gore=true,calm=false;
- return {root,apc,cameras,shower:s=>deckView?.shower(s),site:view,air:{...view.air,lights:[flash,flameLight,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
+ return {root,apc,cameras,shower:s=>deckView?.shower(s),site:view,air:{...view.air,heated,lights:[flash,flameLight,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
   event(e){
    const p=op?.player;
    if(e.type==='hatch'){wells?.hatch(e.id);return;}
    if(rideView&&e.type.startsWith('ride')){rideView.event(e);if(e.type==='rideShot'){tracer(e.from,e.end,tracerMat);if(e.hit&&gore)burst(e.end,bloodOf(e.kind),[0,1,0]);else if(e.wall){burst(e.end,'grit',[0,1,0]);burst(e.end,'dust',[0,1,0],.6);}flash.color.set(0xffc98a);flash.position.set(...e.from);flash.intensity=calm?5:24;shake=Math.max(shake,.14);}else if(e.type==='rideCrash')shake=Math.min(1,e.speed*.09);else if(e.type==='rideHurt'||e.type==='rideHit')shake=Math.max(shake,.4);return p;}
-   if(e.type==='shot'){if(e.weapon==='m240_incinerator')return p;if(['m37a2_shotgun','m56_smartgun'].includes(e.weapon))pumpShotAt=op.time;const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);
-     {for(const impact of e.pellets??[e]){tracer([m.x,m.y,m.z],impact.end,tracerMat);if(impact.hit&&gore)burst(impact.end,bloodOf(impact.kind),back(m,impact.end));else if(!impact.hit&&impact.wall!==false){const n=back(m,impact.end);burst(impact.end,'spark',n);burst(impact.end,'grit',n);burst(impact.end,'dust',n);}}flash.color.set(0xffc98a);}
-     flash.position.copy(m);flash.intensity=calm?5:26;shake=Math.max(shake,e.weapon==='m37a2_shotgun'?.5:.16);}
+   if(e.type==='arc'){tracer(e.from,e.to,arcMat);flash.color.set(0x7de2ff);flash.position.set(...e.to);flash.intensity=calm?4:15;return p;}
+   if(e.type==='magOut'){stores.drop(e,op.time,visibleWeapon());return p;}
+   if(e.type==='reload'&&armProfile(e.weapon)?.eject==='retained-until-reload'){
+    const p0=armProfile(e.weapon);
+    stores.eject(visibleWeapon(),p,op.time,p0.eject,p0.magCapacity-op.arsenal.rounds(e.weapon));
+   }
+   if(e.type==='shot'){
+     const profile=armProfile(e.weapon),w=visibleWeapon();
+     pumpShotAt=op.time;
+     if(profile?.eject!=='retained-until-reload')stores.eject(w,p,op.time,profile?.eject);
+     if(profile?.kind==='stream')return p;
+     if(profile&&['melee','shield'].includes(profile.kind)){if(e.hit)burst(e.end,e.target?'spark':'dust',[0,.4,0]);return p;}
+     const m=w?.userData.muzzle?w.localToWorld(new T.Vector3(...w.userData.muzzle)):new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);
+     {for(const impact of e.pellets??[e]){tracer([m.x,m.y,m.z],impact.end,profile?.thermal||profile?.kind==='electric'?arcMat:profile?.kind==='laser'?laserMat:tracerMat);if(impact.target)burst(impact.end,'spark',back(m,impact.end));else if(impact.hit&&gore)burst(impact.end,bloodOf(impact.kind),back(m,impact.end));else if(!impact.hit&&impact.wall!==false){const n=back(m,impact.end);burst(impact.end,'spark',n);burst(impact.end,'grit',n);burst(impact.end,'dust',n);}}flash.color.set(profile?.thermal?0x84e7ff:0xffc98a);}
+     flash.position.copy(m);flash.intensity=(calm?5:26)*(op.arsenal.mods?.flash??1);shake=Math.max(shake,e.weapon==='m37a2_shotgun'?.5:.16);}
    else if(e.type==='grenadeLaunch'){grenadeShotAt=op.time;grenadeAim={yaw:Math.atan2(e.direction[0],e.direction[2]),pitch:Math.atan2(e.direction[1],Math.hypot(e.direction[0],e.direction[2]))};const o=new T.Mesh(ballG,fireCore);o.name='m40-launch-flash';
     const pose=k=>{const w=held.visible&&gun?.name==='m41a_pulse_rifle'?gun:actors.get('mem41a_pulse_rifle')?.weapon,at=new T.Vector3(...e.from),to=new T.Vector3(e.from[0]+e.direction[0],e.from[1]+e.direction[1],e.from[2]+e.direction[2]);if(w?.userData.glMuzzle){w.updateWorldMatrix(true,false);at.set(...w.userData.glMuzzle).applyMatrix4(w.matrixWorld);to.set(...w.userData.glMuzzle);to.z+=1;to.applyMatrix4(w.matrixWorld);}o.position.copy(at);o.lookAt(to);o.scale.set(.035*k,.035*k,.09*k);if(flash.color.getHex()===0xffc98a)flash.position.copy(at);};
     pose(1);flash.position.copy(o.position);later(o,.06,pose);flash.color.set(0xffc98a);flash.intensity=calm?3:12;shake=Math.max(shake,.3);}
@@ -140,7 +174,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    else if(e.type==='allyShot'){tracer(e.from,e.to,tracerMat);{const dx=e.to[0]-e.from[0],dz=e.to[2]-e.from[2],L=Math.hypot(dx,dz)||1;flash.position.set(e.from[0]+dx/L*1.1,e.from[1]+.12,e.from[2]+dz/L*1.1);}flash.intensity=calm?3:8;}
    else if(e.type==='enemyShot')tracer(e.from,e.to,enemyTracer);
    else if(e.type==='blast'){const y=e.y??site.ground(e.x,e.z)+.3;for(let i=0;i<7;i++){const o=new T.Mesh(ballG,i<3?fireCore:i<5?fireMat:smokeMat),a=i*2.4;o.name='blast-cloud';o.position.set(e.x,y,e.z);o.scale.setScalar(.3);later(o,i<5?.42:1.1,k=>{const q=1-k;o.position.set(e.x+Math.sin(a)*q*e.radius*.4,y+q*1.6,e.z+Math.cos(a)*q*e.radius*.4);o.scale.setScalar(.3+q*e.radius*.34);});}{const at=[e.x,y,e.z];burst(at,'ember',[0,1,0]);burst(at,'grit',[0,1,0],3);burst(at,'dust',[0,1,0],3);}flash.position.set(e.x,y,e.z);flash.color.set(0xffa050);flash.intensity=calm?22:140;shake=1;}
-   else if(e.type==='kill'){if(gore){burst([e.x,.9,e.z],bloodOf(e.kind),[0,1,0],1.6);if(!UNITS[e.kind]&&e.kind!=='neomorph')stain(e.x,e.z,.9);else if(e.kind!=='joe')stain(e.x,e.z,.55,redMat);}}
+   else if(e.type==='kill'){if(e.target)return p;if(gore){burst([e.x,.9,e.z],bloodOf(e.kind),[0,1,0],1.6);if(!UNITS[e.kind]&&e.kind!=='neomorph')stain(e.x,e.z,.9);else if(e.kind!=='joe')stain(e.x,e.z,.55,redMat);}}
    else if(e.type==='eggDead'){if(gore)burst([e.x,.5,e.z],'blood',[0,1,0],1.8);stain(e.x,e.z,.7);}
    else if(e.type==='birth'){if(gore){burst([e.x,1.2,e.z],'red',[0,1,0],1.6);stain(e.x,e.z,.7,redMat);}shake=.4;}
    else if(e.type==='drop')burst([e.x,site.ground(e.x,e.z)+.08,e.z],'dust',[0,.3,0],1.6);
@@ -154,9 +188,12 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    // Rain that reaches the ground breaks on it; wheels throw up what they roll over.
    if(view.rainy&&view.air.sky?.open){drops+=dt*(quality>.8?70:quality>.5?40:14);for(;drops>=1;drops--){const a=Math.random()*6.283,q=1.2+Math.sqrt(Math.random())*9,x=camera.position.x+Math.sin(a)*q,z=camera.position.z+Math.cos(a)*q;spray.emit('splash',[x,site.ground(x,z)+.02,z]);}}
    if(apc&&Math.abs(op.vehicle.speed)>2){wheel+=dt*Math.abs(op.vehicle.speed)*1.4;for(;wheel>=1;wheel--){const v=op.vehicle,k=Math.random()<.5?-1:1,x=v.x+Math.cos(v.yaw)*k*1.2-Math.sin(v.yaw)*2.4,z=v.z-Math.sin(v.yaw)*k*1.2-Math.cos(v.yaw)*2.4;spray.emit(view.rainy?'splash':'dust',[x,site.ground(x,z)+.15,z],[-Math.sin(v.yaw)*Math.sign(v.speed),.5,-Math.cos(v.yaw)*Math.sign(v.speed)],view.rainy?3:.5);}}
-   const p=op?op.player:walker.player,activeWeapon=op?.arsenal.state.activeWeapon,contact=op?.flameContact,welding=p.welding??null,handId=op?(p.vehicle||op.rig&&(op.rig.climb||p.carry||p.fixing)||p.down>0||p.latched?null:p.loader?'loader':welding?'uscm_hand_welder':p.tracker?'m314_motion_tracker':op.armed?activeWeapon:null):null;
+   const p=op?op.player:walker.player,activeWeapon=op?.arsenal.active??op?.arsenal.state.activeWeapon,action=op?.handling,
+    profileArm=armProfile(activeWeapon),mods=op?.arsenal.mods,
+    weaponHandling={action,absent:op?.arsenal.feeds?.absent(activeWeapon),pairedAbsent:op?.arsenal.feeds?.absent('m240_incinerator')},
+    contact=op?.flameContact,welding=p.welding??null,handId=op?(p.vehicle||op.rig&&(op.rig.climb||p.carry||p.fixing)||p.down>0||p.latched?null:p.loader?'loader':welding?'uscm_hand_welder':p.tracker?'m314_motion_tracker':op.armed&&(!p.holstered||action?.fromBelt)?activeWeapon:null):null;
    if(contact)flamePacket=contact;flameK=contact&&p.firing?1:Math.max(0,flameK-dt/.06);
-   const flameAim=handId==='m240_incinerator'&&flameK>0&&flamePacket?{yaw:Math.atan2(flamePacket.direction[0],flamePacket.direction[2]),pitch:Math.atan2(flamePacket.direction[1],Math.hypot(flamePacket.direction[0],flamePacket.direction[2]))}:null,autoAim=handId==='m56_smartgun'?op.smartgunAim():null,grenadeAge=op?op.time-grenadeShotAt:Infinity,launchAim=handId==='m41a_pulse_rifle'&&grenadeAge>=0&&grenadeAge<.12?grenadeAim:null,acceptedAim=launchAim??flameAim;
+   const flameAim=handId===activeWeapon&&flameK>0&&flamePacket?{yaw:Math.atan2(flamePacket.direction[0],flamePacket.direction[2]),pitch:Math.atan2(flamePacket.direction[1],Math.hypot(flamePacket.direction[0],flamePacket.direction[2]))}:null,autoAim=profileArm?.smart&&handId===activeWeapon?op.smartgunAim():null,grenadeAge=op?op.time-grenadeShotAt:Infinity,launchAim=handId==='m41a_pulse_rifle'&&grenadeAge>=0&&grenadeAge<.12?grenadeAim:null,acceptedAim=launchAim??flameAim;
    const loaderEye=updateLoader(dt,p,time);
    // Camera
    const moving=p.moving||0;bob+=dt*(op?3.5*moving:moving)*2.1;const eyeH=p.lying?.82:p.vehicle&&!rideView?2.95:p.loader?2.5:p.down>0?.35:p.crouch?1.05:1.66,step=p.vehicle||site.zeroG?0:Math.min(1,op?moving:moving/3.5);
@@ -168,16 +205,26 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    if(loaderEye)camera.position.copy(loaderEye);
    camera.rotation.set(p.pitch+Math.sin(time*61)*.008*sh+(p.recoil??0)*.012,p.yaw+Math.PI+Math.sin(time*47)*.007*sh,Math.sin(bob)*.003*step+(p.down>0?.5:0)+(site.zeroG?Math.sin(time*.5)*.03:0),'YXZ');
    if(rideView&&!op)rideView.update(dt,{op:host,time});if(rideView){rideView.eye(p,{calm,time});if(rideView.inside(p))shared.dry.value=3.4;}
-   if(handId==='m314_motion_tracker'||handId==='uscm_hand_welder')aimK=0;else aimK+=((aim&&handId&&handId!=='loader'?1:0)-aimK)*Math.min(1,dt*10);const f=fov*(1-.28*aimK);if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
+   if(handId==='m314_motion_tracker'||handId==='uscm_hand_welder')aimK=0;else aimK+=((aim&&handId&&handId!=='loader'&&!action?1:0)-aimK)*Math.min(1,dt*10);
+   const scoped=mods?.scope>1,zoom=scoped?2*Math.atan(Math.tan(fov*Math.PI/360)/mods.scope)*180/Math.PI:fov*.72;
+   const f=fov+(zoom-fov)*aimK;if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
    // Over the shoulder: the camera backs off until something solid stops it, and still looks exactly where the shot will land.
    const out=third&&!p.vehicle&&!op?.rig?.climb&&!(p.down>0)&&!p.latched;held.visible=!out;camera.layers.mask=(camera.layers.mask&~4)|(p.loader?(out?4:0):initialHeadLayer);
    if(out){const cp=Math.cos(p.pitch),d=[Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp],e=[p.x,camera.position.y,p.z],side=p.loader?-.85:-.48*(1-aimK*.25),back=p.loader?4.6:1.95-aimK*.75,to=[-d[0]*back+Math.cos(p.yaw)*side,-d[1]*back+.16,-d[2]*back-Math.sin(p.yaw)*side],L=Math.hypot(...to),u=to.map(q=>q/L),free=Math.max(.35,Math.min(L,rayDistance(site,e,u,L+.35)-.3)),far=Math.max(3.5,rayDistance(site,e,d,40));
     camera.position.set(e[0]+u[0]*free,Math.max((p.y??0)+.25,e[1]+u[1]*free),e[2]+u[2]*free);camera.lookAt(e[0]+d[0]*far,e[1]+d[1]*far,e[2]+d[2]*far);camera.rotation.z+=0;}
    // Weapon
-   if(op){hold(handId);led(op.arsenal.state.activeLed);}
+   if(op){hold(handId);led(op.arsenal.activeLed??op.arsenal.state.activeLed);}
    reload=op&&p.reloading>0?Math.min(1,reload+dt*5):Math.max(0,reload-dt*5);
-   if(gun){const shift=animateWeapon(gun,op.time-pumpShotAt,op.time-grenadeShotAt,{remaining:p.reloading,duration:4.2});if(heldArms){heldArms.userData.pump?.(shift);heldArms.userData.smartgunService?.(gun.userData.serviceGrip??null);}else if(offHand){offHand.userData.pumpRestZ??=offHand.position.z;offHand.position.z=offHand.userData.pumpRestZ+shift;}const sg=heldId==='m56_smartgun',pi=Boolean(gun.userData.pistol),rec=(p.recoil??0)*.022,sp=op.player.moving>1.35?1:0;held.userData.s=(held.userData.s??0)+(sp-(held.userData.s??0))*Math.min(1,dt*7);const s=held.userData.s*(1-aimK);
+   if(gun){const shift=animateWeapon(gun,op.time-pumpShotAt,op.time-grenadeShotAt,{remaining:p.reloading,duration:4.2,...weaponHandling});if(heldArms){heldArms.userData.pump?.(shift);heldArms.userData.smartgunService?.(gun.userData.serviceGrip??null);}else if(offHand){offHand.userData.pumpRestZ??=offHand.position.z;offHand.position.z=offHand.userData.pumpRestZ+shift;}const sg=!!gun.userData.hip,pi=Boolean(gun.userData.pistol),rec=(p.recoil??0)*.022,sp=op.player.moving>1.35?1:0;held.userData.s=(held.userData.s??0)+(sp-(held.userData.s??0))*Math.min(1,dt*7);const s=held.userData.s*(1-aimK);
     held.position.set((sg?.25:pi?.15:.17)*(1-aimK)+Math.cos(bob)*.008*step*(1-aimK),(sg?-.27:pi?-.17:-.2)*(1-aimK)+aimK*(sg?-.2:gun.userData.top?-gun.userData.top-.008:pi?-.115:-.137)+Math.sin(bob*2)*.007*step-reload*(sg?.03:.13)-s*.07,-(pi?.46:.4)+rec);held.rotation.set(rec*1.4+reload*(sg?.18:.55)+s*.32,Math.PI+(sg?.02:.035)*(1-aimK)+s*.62,reload*(sg?.08:.35));if(sg&&autoAim){held.quaternion.copy(camera.quaternion).invert().multiply(smartQ.setFromEuler(smartEuler.set(-autoAim.pitch,autoAim.yaw,0,'YXZ')));held.rotateX(rec*1.4+reload*(sg?.18:.55)+s*.32);held.rotateZ(reload*.08);}}
+   if(gun&&handId===activeWeapon&&profileArm){
+    viewHandling(held,action,{mass:profileArm.weightKg+(mods?.weight??0),hip:gun.userData.hip,pistol:gun.userData.pistol,
+     clock:op.time,delta:dt,yaw:p.yaw,pitch:p.pitch,aim:aimK,speed:moving,calm,
+     tired:Math.min(1,(op.body?.s.breath??0)*.28),grounded:p.grounded,crouch:p.crouch,vy:p.vy,
+     strafe:((p.vx??0)*Math.cos(p.yaw)-(p.vz??0)*Math.sin(p.yaw))*.18,constrained:!!(autoAim||acceptedAim),
+     swing:['melee','shield','disc'].includes(profileArm.kind)?op.time-pumpShotAt:Infinity});
+    if(scoped&&mods.scope>=4)held.position.y-=.17*aimK;
+   }
    if(gun?.userData.tracker){held.position.set(-.09+Math.cos(bob)*.003*step,-.015+Math.sin(bob*2)*.003*step,-.26);held.rotation.set(0,Math.PI,0);}
    // The hand that works: it leaves the weapon, goes to the thing, and moves with it.
    const separateHand=!(gun?.userData.single||gun?.userData.tracker),busy=!p.vehicle&&!p.loader&&separateHand&&(p.reach??0)>0?1:0;touch+=(busy-touch)*Math.min(1,dt*(busy?11:7));if(busy&&!armReady){armReady=true;const tone=(profile.tone??1)%5;if(figuresReady()){const pair=buildHeldArms({grip:[-.07,-.1,.05],fore:[.03,-.07,.5]},{look:myLook,skin:tone,sex:mySex});reachArm.add(pair.children[1]);}else reachArm.add(buildForearm([.2,-.3,-.1],[.03,-.03,.42],{look:myLook,skin:tone,left:true}));}
@@ -194,14 +241,20 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    if(welding){const glow=.8+.2*Math.sin(time*71);work+=dt*55;for(;work>=1;work--)burst(welding.at,'weldspark',[0,.2,1],1);weldArc.position.set(...welding.at);weldArc.scale.setScalar(.004*glow);weldLight.position.copy(weldArc.position);weldLight.intensity=(calm?.22:.5)*glow;}
    else if(op&&p.device?.kind==='wheel'&&p.use>0&&(p.reach??0)>0){work+=dt*9;for(;work>=1;work--){const q=handles.source(p.device);if(q)burst(q.at,'dust',q.dir,.6);}}
    // Lights
-   const on=op?(p.torch&&!(rideView&&p.vehicle)&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}torch.intensity=on?(site.indoor?38:44)*glare:0;flash.intensity*=Math.exp(-dt*22);
+   const on=op?(p.torch&&!(rideView&&p.vehicle)&&op.arsenal.state.torchBatteryPct>0):false,dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion);torch.position.copy(camera.position).addScaledVector(dir,.72);torch.position.y-=.05;torchTarget.position.copy(camera.position).addScaledVector(dir,8);if(out){torch.position.set(p.x+Math.sin(p.yaw)*.45,(p.y??0)+(p.crouch?1:1.5),p.z+Math.cos(p.yaw)*.45);torchTarget.position.copy(torch.position).addScaledVector(dir,8);}if(on){const near=Math.min(4,rayDistance(site,[camera.position.x,camera.position.y,camera.position.z],[dir.x,dir.y,dir.z],4),dir.y<-.05?(camera.position.y-(p.y??0))/-dir.y:4);glare+=((.12+.88*Math.pow(near/4,1.5))-glare)*Math.min(1,dt*6);}const rail=handId===activeWeapon&&mods?.light;
+   if(rail&&on&&gun?.userData.accessory&&!out)torch.position.copy(gun.localToWorld(new T.Vector3(...gun.userData.accessory)));
+   torch.angle=rail?.31:.46;torch.intensity=on?(site.indoor?38:44)*glare*(rail?1.38:1):0;flash.intensity*=Math.exp(-dt*22);
    view.update(dt,camera.position,{alarm:op&&(op.holdLeft>0&&op.player.holding)?1:0,dark:op?.mission.hazard==='emp_storm'||op?.mission.id?.includes('emp_outage'),off:Boolean(site.dark),sentryCommandContext:op?.sentryCommandContext?.(),chartPoint:site.deckBounds?p:null});
    for(const a of actors.values()){if(a.deckHidden){a.root.visible=true;a.deckHidden=false;}a.seen=false;}
-   if(out&&!p.loader){const id=handId,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish})),fw=Math.min(6,op?moving*3.5:moving);h.root.name='player-body';place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG,shotAge:op?op.time-pumpShotAt:Infinity,grenadeAge:op?op.time-grenadeShotAt:Infinity,weaponReload:p.reloading??0,weaponYaw:acceptedAim?Math.atan2(Math.sin(acceptedAim.yaw-h.root.rotation.y),Math.cos(acceptedAim.yaw-h.root.rotation.y)):autoAim?Math.atan2(Math.sin(autoAim.yaw-h.root.rotation.y),Math.cos(autoAim.yaw-h.root.rotation.y)):0,weaponPitch:acceptedAim?.pitch??autoAim?.pitch??null});if(op)wearDressings(T,bands,h,op.body.s.dressed);if(h.weapon?.userData.tracker)trackerScreen(h.weapon);}
+   if(out&&!p.loader){const id=handId,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish,...loadout})),fw=Math.min(6,op?moving*3.5:moving);h.root.name='player-body';place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG,shotAge:op?op.time-pumpShotAt:Infinity,grenadeAge:op?op.time-grenadeShotAt:Infinity,weaponReload:p.reloading??0,weaponHandling,weaponYaw:acceptedAim?Math.atan2(Math.sin(acceptedAim.yaw-h.root.rotation.y),Math.cos(acceptedAim.yaw-h.root.rotation.y)):autoAim?Math.atan2(Math.sin(autoAim.yaw-h.root.rotation.y),Math.cos(autoAim.yaw-h.root.rotation.y)):0,weaponPitch:acceptedAim?.pitch??autoAim?.pitch??null});if(op)wearDressings(T,bands,h,op.body.s.dressed);if(h.weapon?.userData.tracker)trackerScreen(h.weapon);}
    else if(gun?.userData.tracker)trackerScreen(gun);
    if(trackerDisplay){trackerDisplay.plane.visible=handId==='m314_motion_tracker';if(trackerDisplay.plane.visible){drawMotionTracker(trackerDisplay.canvas,op.tracker(30),p.yaw,op.time??time,30);trackerDisplay.texture.needsUpdate=true;}}
    if(op){
+    stores.updateCases(op.time);
+    stores.ground(op.arsenal.feeds,op.time,finishFor);
+    stores.pointer(p,visibleWeapon(),handId===activeWeapon&&mods?.pointer&&!action);
     for(const e of op.enemies){
+     if(e.range){stores.plate(e,op.time);continue;}
      if(e.hidden&&!(p.latched&&p.latched.id===e.id))continue;if(e.hp<=0&&op.time-e.diedAt>16)continue;
      const h=actor(e.id,()=>e.kind==='facehugger'?buildFacehugger(e.id.length):e.kind==='chestburster'?buildChestburster(e.id.length):UNITS[e.kind]?buildHuman({outfit:UNITS[e.kind],seed:Number(e.id.slice(1)),skin:Number(e.id.slice(1))%5,hair:Number(e.id.slice(1))%6,scale:e.kind==='yautja'?1.18:e.kind==='joe'?1.03:1}):buildXeno(e.kind,Number(e.id.slice(1))));
      place(h,e,dt*9);const dead=e.hp<=0,sp=dead?0:(e.moving>.05?e.pace??1:0);
