@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "subject": "uscm-dropship",
+  "revision": 1,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "MISSING_MODEL_COCKPIT_FRAME_AND_FORWARD_FITTINGS_COHERENCE",
+  "files": [
+    {
+      "path": "src/spee/rendering/figures.mjs",
+      "sha256": "9408814c133c341844e1d27bd811c17bd50a250e81fbc242c0372654fe3625f4",
+      "bytes": 108406
+    },
+    {
+      "path": "src/spee/rendering/dropship-flight-view.mjs",
+      "sha256": "e39fc5f82d928bf542398dbbe16a120b6732ea450a3b8c8e4a17b3ddd3b4b550",
+      "bytes": 3443
+    },
+    {
+      "path": "tools/spee-preview/verify-dropship-fallback-frame.mjs",
+      "sha256": "371a4f5d750ee39eea2618a9719866e2ca47d0f8643ac8273bbbd1d3636050c8",
+      "bytes": 7686
+    },
+    {
+      "path": "scripts/verify-spee-dropship-fallback-frame.mjs",
+      "sha256": "a17abb8b63fd0add74f2a009b26e014500614097f7846cfcc1e0cfca0090d74a",
+      "bytes": 147
+    }
+  ],
+  "reference": "Existing loaded UD4 game geometry and actual authored fallback marker, not a verified franchise dimension.",
+  "changes": [
+    "Fallback camera eye follows its real marker[0,4.66,7.85].",
+    "Six forward fittings retain their authored unit dimensions in the cockpit frame.",
+    "Native SPEE wrapper includes the unchanged delivered preview test once in the release collector."
+  ],
+  "beforeAfter": {
+    "nativeRouteSteps": [
+      346,
+      324
+    ],
+    "beforeBackWallPenetrationMetres": 2.607998703689411,
+    "afterBackWallPenetrationMetres": 0,
+    "afterBackMarginMetres": 0.9920013082315151,
+    "timeSecondsUnchanged": 36.500000000000064,
+    "fuelUnchanged": 99.47488951933688,
+    "hullUnchanged": 100
+  },
+  "validation": {
+    "authorNewCasesPassed": 5,
+    "sameBeforeStrongAssertionsFailed": 4,
+    "authorExistingCasesPassed": 48,
+    "rootCombinedHuskVestaAndFallbackCasesPassed": 42,
+    "fallbackMeshesWithExactBuffers": 119,
+    "onlyTransformsChanged": 6,
+    "loadedMeshesExactInThreeStates": 80,
+    "m577FallbackUnchanged": true,
+    "glbDeltaBytes": 0,
+    "compiledQualifiedAtRegistration": false
+  },
+  "limits": [
+    "Orbital physics remains the native R3.2 sphere.",
+    "The optional hold is not appended by the existing fallback.",
+    "Other fine fallback/proxy mismatches remain; no complete-airframe collision or 1:1 film claim.",
+    "Primary UD4/M577 book dimensions were not available to verify; historical specification tables were not forced onto the model."
+  ]
+}

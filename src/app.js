@@ -2831,9 +2831,16 @@ function renderCommandMissionsV110() {
   }
 }
 
+let strategyActionsView = { root: null, markup: null };
 function renderStrategy() {
   const locked = Boolean(saveSystem.data.strategy.currentOperation);
-  byId('strategy-actions').innerHTML = COMMAND_ACTIONS.map((action) => `<article class="strategy-card"><div><span class="eyebrow">${action.hours}H · RISQUE ${action.risk}%</span><h4>${escapeHtml(action.name)}</h4><p>${escapeHtml(action.description)}</p></div><footer><span>${formatCost(action.cost)}</span><button class="button compact" data-strategy-action="${action.id}" ${!locked && canAfford(saveSystem.data, action.cost) ? '' : 'disabled'}>EXÉCUTER</button></footer></article>`).join('');
+  const actionsRoot = byId('strategy-actions');
+  const actionsMarkup = COMMAND_ACTIONS.map((action) => `<article class="strategy-card"><div><span class="eyebrow">${action.hours}H · RISQUE ${action.risk}%</span><h4>${escapeHtml(action.name)}</h4><p>${escapeHtml(action.description)}</p></div><footer><span>${formatCost(action.cost)}</span><button class="button compact" data-strategy-action="${action.id}" ${!locked && canAfford(saveSystem.data, action.cost) ? '' : 'disabled'}>EXÉCUTER</button></footer></article>`).join('');
+  // Preserve focus and pointer gestures when an unrelated refresh changes no action.
+  if (strategyActionsView.root !== actionsRoot || strategyActionsView.markup !== actionsMarkup) {
+    actionsRoot.innerHTML = actionsMarkup;
+    strategyActionsView = { root: actionsRoot, markup: actionsMarkup };
+  }
   byId('research-projects').innerHTML = RESEARCH_PROJECTS.map((project) => {
     const complete = saveSystem.data.strategy.unlockedResearchIds.includes(project.id);
     return `<article class="strategy-card ${complete ? 'completed' : ''}"><div><span class="eyebrow">R&D · ${project.hours}H</span><h4>${escapeHtml(project.name)}</h4><p>${escapeHtml(project.description)}</p></div><footer><span>${complete ? 'ACTIF' : formatCost(project.cost)}</span><button class="button compact" data-research-id="${project.id}" ${!locked && !complete && canAfford(saveSystem.data, project.cost) ? '' : 'disabled'}>${complete ? 'TERMINÉ' : 'RECHERCHER'}</button></footer></article>`;

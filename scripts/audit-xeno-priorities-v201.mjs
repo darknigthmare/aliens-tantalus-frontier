@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 /** Reviewed source inputs for Xeno Trials V201, anchored to the public V200 commit. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -6,7 +7,7 @@ import { reviewedXenoPrioritiesDigestV202, verifyXenoPrioritiesV202,
   xenoPrioritiesRuntimeSourcesV202 } from './audit-xeno-priorities-v202.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const safePath = path => /^[a-zA-Z0-9._/-]+$/.test(path)
   && !path.split('/').some(segment => !segment || segment === '.' || segment === '..');

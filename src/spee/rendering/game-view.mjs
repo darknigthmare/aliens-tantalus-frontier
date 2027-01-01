@@ -418,7 +418,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
      squadView?.tool(m,h,dt,calm);
     });
     op.civilians.forEach(c=>{if(c.safe)return;const h=actor(c.id,()=>buildHuman({outfit:'civil',look:airless?VACUUM_LOOK:null,seed:c.look+3,skin:c.look%5,hair:(c.look*2)%6,weapon:null,scale:c.look%4===3?.93:1}));place(h,c,dt*8);animateHuman(h,dt,{speed:c.moving>.05?c.pace??1:0,dead:c.hp<=0,crouch:!c.follow});});
-    op.eggs.forEach(g=>{const h=actor(g.id,()=>buildEgg(g.seed));h.root.position.set(g.x,g.y,g.z);animateEgg(h,dt,g.state);});
+    op.eggs.forEach(g=>{const h=actor(g.id,()=>buildEgg(g.seed));h.root.position.set(g.x,g.y,g.z);animateEgg(h,dt,g.state,g.state==='dead'&&!g.loose?{now:op.time,diedAt:g.diedAt}:null);});
     op.cocoons.forEach(c=>{const h=actor(c.id,()=>buildCocoon(c.look));place(h,c,1);animateCocoon(h,dt,c.state);});
     op.traces.forEach(q=>{const h=actor('trace'+q.id,()=>({root:traceModel(q.shape)}));h.root.position.set(q.x,q.y,q.z);h.root.rotation.y=q.yaw;const l=h.root.userData.lamp;l.visible=!q.read;l.material.emissiveIntensity=1.2+Math.sin(time*3+q.index)*.7;});
     op.loot.forEach(q=>{if(q.taken)return;const h=actor(q.id,()=>({root:lootBox(q.kind)}));h.root.position.set(q.x,q.y,q.z);});

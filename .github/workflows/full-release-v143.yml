@@ -10,11 +10,17 @@ concurrency:
   group: full-release-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  release:
+  release_lanes:
+    name: release (${{ matrix.lane }})
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [node-a, node-b, native]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
+      RELEASE_LANE: ${{ matrix.lane }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,7 +52,7 @@ jobs:
           python -m pip install playwright==1.57.0 Pillow==11.3.0
           python -m playwright install --with-deps chromium
           npm install --prefix "$RUNNER_TEMP/atf-browser" --no-save --ignore-scripts playwright@1.57.0
-      - name: Complete Node suite and native journeys in parallel
+      - name: Run isolated release lane
         id: complete_regression
         shell: bash
         run: |
@@ -63,7 +69,8 @@ jobs:
           node_lane() {
             set +e
             set -o pipefail
-            npm run test:all 2>&1 | tee "$QA_DIR/node-tests.log"
+            local shard="$1"
+            ATF_RELEASE_TEST_SHARD="$shard" npm run test:all 2>&1 | tee "$QA_DIR/node-tests.log"
           }
           native_lane() {
             set +e
@@ -93,8 +100,8 @@ jobs:
               python scripts/qa-xeno-trials-controls-v150.py --root dist --output "$RUNNER_TEMP/atf-release-qa/controls" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/controls.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-controls-v150.py failed; inspect its retained report.'; }
               python scripts/qa-xeno-trials-grapple-v153.py --output "$RUNNER_TEMP/atf-release-qa/grapple" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/grapple.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-grapple-v153.py failed; inspect its retained report.'; }
               python scripts/qa-xeno-trials-rig-v154.py --output "$RUNNER_TEMP/atf-release-qa/rigs" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/rigs.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-rig-v154.py failed; inspect its retained report.'; }
-              python scripts/qa-xeno-trials-sequences-v155.py --output "$RUNNER_TEMP/atf-release-qa/sequences" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/sequences.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }
-              python scripts/qa-xeno-trials-presentations-v156.py --output "$RUNNER_TEMP/atf-release-qa/presentations-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/presentations-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-sequences-v155.py --native-profile current-v230 --output "$RUNNER_TEMP/atf-release-qa/sequences" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/sequences.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-presentations-v156.py --native-profile current-v224 --output "$RUNNER_TEMP/atf-release-qa/presentations-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/presentations-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }
               python scripts/qa-xeno-trials-restraint-v156.py --output "$RUNNER_TEMP/atf-release-qa/restraint-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/restraint-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-restraint-v156.py failed; inspect its retained report.'; }
               python scripts/qa-forge-narrative-v156.py --output "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156.log" || { status=1; echo '::error title=Browser QA::qa-forge-narrative-v156.py failed; inspect its retained report.'; }
               ATF_ANNEX_POPULATION_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/annexes-v156" node scripts/qa-hub-annex-population-v156.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/annexes-v156.log" || { status=1; echo '::error title=Browser QA::qa-hub-annex-population-v156.mjs failed; inspect its retained report.'; }
@@ -110,55 +117,70 @@ jobs:
           run_lane() {
             set +e
             local lane="$1" code
-            "${lane}_lane"
+            case "$lane" in
+              node-a) node_lane '1/2' ;;
+              node-b) node_lane '2/2' ;;
+              native) native_lane ;;
+              *) echo '::error title=Release QA::Unknown release lane.'; return 1 ;;
+            esac
             code=$?
             printf '%s\n' "$code" > "$QA_DIR/${lane}-exit.txt"
             return "$code"
           }
+          case "$RELEASE_LANE" in
+            node-a|node-b|native) ;;
+            *) echo '::error title=Release QA::Unknown release lane.'; exit 1 ;;
+          esac
           export -f node_lane native_lane run_lane
-          # Each lane owns its own process group. Node opens no fixed browser port;
-          # only the serial native lane owns4173. Internal synthetic servers use port0.
-          setsid bash -c 'run_lane node' &
-          node_pid=$!
-          setsid bash -c 'run_lane native' &
-          native_pid=$!
-          cleanup_lanes() {
-            kill -TERM -- "-$node_pid" "-$native_pid" 2>/dev/null || true
-            kill -KILL -- "-$node_pid" "-$native_pid" 2>/dev/null || true
-            wait "$node_pid" 2>/dev/null || true
-            wait "$native_pid" 2>/dev/null || true
+          # Matrix jobs have separate runners; each lane still owns its child group.
+          setsid bash -c 'run_lane "$RELEASE_LANE"' &
+          lane_pid=$!
+          cleanup_lane() {
+            kill -TERM -- "-$lane_pid" 2>/dev/null || true
+            kill -KILL -- "-$lane_pid" 2>/dev/null || true
+            wait "$lane_pid" 2>/dev/null || true
           }
           on_cancel() {
             trap - INT TERM
-            cleanup_lanes
-            printf '{"status":"cancelled"}\n' > "$QA_DIR/orchestration.json"
+            cleanup_lane
+            printf '{"lane":"%s","status":"cancelled"}\n' "$RELEASE_LANE" > "$QA_DIR/orchestration.json"
             exit 143
           }
-          trap cleanup_lanes EXIT
+          trap cleanup_lane EXIT
           trap on_cancel INT TERM
-          # Waiting for both is deliberate: one failure never discards sibling evidence.
           set +e
-          wait "$node_pid"; node_status=$?
-          wait "$native_pid"; native_status=$?
+          wait "$lane_pid"; lane_status=$?
           identity_status=0
           [[ "$(git rev-parse HEAD)" == "$RELEASE_SOURCE_HEAD" ]] || identity_status=1
           sha256sum --check "$QA_DIR/build-info-before.sha256" || identity_status=1
-          for lane in node native; do
-            if [[ ! -s "$QA_DIR/${lane}-exit.txt" ]]; then
-              echo "::error title=Release QA::Missing ${lane} exit receipt."
-              identity_status=1
-            fi
-          done
-          printf '{"node":%s,"native":%s,"identity":%s}\n' "$node_status" "$native_status" "$identity_status" > "$QA_DIR/orchestration.json"
-          [[ "$node_status" == 0 ]] || echo '::error title=Node QA::Full Node suite failed; inspect node-tests.log.'
-          [[ "$native_status" == 0 ]] || echo '::error title=Browser QA::Native journeys failed; inspect retained reports.'
+          if [[ ! -s "$QA_DIR/${RELEASE_LANE}-exit.txt" ]]; then
+            echo "::error title=Release QA::Missing ${RELEASE_LANE} exit receipt."
+            identity_status=1
+          fi
+          printf '{"lane":"%s","exit":%s,"identity":%s}\n' "$RELEASE_LANE" "$lane_status" "$identity_status" > "$QA_DIR/orchestration.json"
+          [[ "$lane_status" == 0 ]] || echo "::error title=Release QA::${RELEASE_LANE} lane failed; inspect retained reports."
           [[ "$identity_status" == 0 ]] || echo '::error title=Release QA::Checkout or built identity changed.'
-          [[ "$node_status" == 0 && "$native_status" == 0 && "$identity_status" == 0 ]]
+          [[ "$lane_status" == 0 && "$identity_status" == 0 ]]
       - name: Retain results without distributing private documents
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: full-release-evidence
+          name: full-release-evidence-${{ matrix.lane }}
           retention-days: 7
           path: ${{ runner.temp }}/atf-release-qa
           if-no-files-found: error
+  release:
+    if: always()
+    needs: [release_lanes]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Require all three isolated release lanes
+        env:
+          RELEASE_LANES_RESULT: ${{ needs.release_lanes.result }}
+        shell: bash
+        run: |
+          if [[ "$RELEASE_LANES_RESULT" != success ]]; then
+            echo "::error title=Release QA::All three isolated lanes must succeed; matrix result: ${RELEASE_LANES_RESULT}."
+            exit 1
+          fi

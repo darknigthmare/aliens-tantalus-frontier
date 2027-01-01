@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 /** Exact bf42bc7 completion -> V188 stage-operations continuation.
  * This V188 join preserves all 71 V186 receipt declarations. It admits
  * only named byte-pinned successors and new inputs; it neither records nor
@@ -11,7 +12,7 @@ import { reviewedAnimationAudioDigestV189, animationAudioRuntimeSourcesV189,
   verifyAnimationAudioV189 } from './audit-xeno-animation-audio-v189.mjs';
 const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const safe = path => typeof path === 'string' && /^[a-zA-Z0-9._/-]+$/.test(path) && !path.startsWith('/') && !path.split('/').some(part => part === '..' || !part);
 export const STAGE_OPERATIONS_BASELINE_V188 = 'bf42bc7aa5a674b4d204145670181a940d16a5aa';

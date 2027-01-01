@@ -5,7 +5,7 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { sharedSkillsPathAdmission20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
+import { currentSharedSkillsPathAdmissionNextGen103 as sharedSkillsPathAdmission20261130, verifyCurrentSharedSkillsNextGen103 as verifySharedSkills20261130 } from './public-nextgen103-review-admission.mjs';
 import { publicChatgptAtelier20261205Admission, verifyChatgptAtelier20261205 } from './public-chatgpt-atelier-admission-20261205.mjs';
 import { FORTIETH_RECOVERY_ROOT_20261126, FORTIETH_RECOVERY_FILES_20261126,
   fortiethRecoveryPathAdmission20261126, fortiethRecoveryFile20261126 } from './public-40th-source-recovery-20261126.mjs';

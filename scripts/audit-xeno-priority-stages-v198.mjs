@@ -1,3 +1,4 @@
+import { reviewedLauncherSourceBytes20261230 } from './audit-launcher-source-fixtures-20261230.mjs';
 /** Source admission for the priority Trials stages, anchored to the public V197 build. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -6,7 +7,7 @@ import { reviewedXenoPrioritiesDigestV199, verifyXenoPrioritiesV199,
   xenoPrioritiesRuntimeSourcesV199 } from './audit-xeno-priorities-v199.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
+const readRepository = path => reviewedLauncherSourceBytes20261230(path, readFileSync(new URL('../' + path, import.meta.url)));
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const safePath = path => /^[a-zA-Z0-9._/-]+$/.test(path)
   && !path.split('/').some(segment => !segment || segment === '.' || segment === '..');

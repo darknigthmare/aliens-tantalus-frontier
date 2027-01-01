@@ -144,6 +144,8 @@ body:has(>.game-launcher){margin:0;background:#06090b}
   .game-launcher .launcher-action{border:2px solid ButtonText}
   .game-launcher .launcher-game:focus-visible{outline:3px solid Highlight}
 }
-.launcher-tantalus-return{position:fixed;right:12px;bottom:12px;z-index:10000;padding:12px 14px;min-height:44px;background:#0a1714;color:#cce4d5;border:1px solid #799584;text-decoration:none;font:12px ui-monospace,monospace}
+.launcher-tantalus-return{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:12px 14px;min-height:44px;background:#0a1714;color:#cce4d5;border:1px solid #799584;text-decoration:none;font:12px ui-monospace,monospace}
 .launcher-tantalus-return:focus-visible{outline:3px solid #f5e2af;outline-offset:3px}
 html:is(.mission-mode,.hub-mode):not(.title-mode) .launcher-tantalus-return{display:none}
+
+.top-metrics>.launcher-tantalus-return{min-width:0;white-space:normal;overflow-wrap:anywhere}

@@ -1,4 +1,5 @@
-import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
+import { verifyHistoricalSharedSkillsReaderNextGen103 as verifySharedSkills20261130, readHistoricalSharedSkillBytesNextGen103 } from './public-nextgen103-review-admission.mjs';
+import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130 } from './public-shared-skills-admission-20261130.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
@@ -214,12 +215,12 @@ test('40th archive admission rejects missing, modified, extra and built source m
   assert.deepEqual(await verifyFortiethRecoveryArchive20261126(root,{built:true}),{files:0,bytes:0,built:true});
 });
 
-test('main shared skills and optional sources keep 127 exact files and seven uninitialized Gitlinks outside distribution',async()=>{
+test('main shared skills and optional sources keep 129 exact files and eight uninitialized Gitlinks outside distribution',async()=>{
   const root=fileURLToPath(new URL('../',import.meta.url));
-  assert.deepEqual(await verifySharedSkills20261130(root),{files:127,gitlinks:7,built:false});
-  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,119);
+  assert.deepEqual(await verifySharedSkills20261130(root),{files:129,gitlinks:8,built:false});
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,121);
   for(const row of SHARED_SKILLS_FILES_20261130){
-    const bytes=await readFile(join(root,row.path));
+    const bytes=await readHistoricalSharedSkillBytesNextGen103(root,row.path);
     assert.equal(isPublicDistributionPathV86(row.path),true,row.path);
     assert.equal(isPublicDistributionPathV86(row.path,{built:true}),false,row.path);
     assert.equal(sharedSkillsPathAdmission20261130(row.path,{directory:true}),false,row.path);
@@ -234,7 +235,7 @@ test('main shared skills and optional sources keep 127 exact files and seven uni
     assert.equal(isPublicDistributionPathV86(row.path,{directory:true,built:true}),false,row.path);
     assert.equal(isPublicDistributionPathV86(row.path+'/unreviewed.md'),false,row.path);
   }
-  for(const path of ['.ai-tools/agent-sprite-forge/extra.md','.agents/skills/nextgen-contextual-tech/scripts/extra.py','.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md','.external-sources/unknown','.external-sources/.env','.external-sources/recastnavigation/README.md']){
+  for(const path of ['.ai-tools/img2threejs/unlisted.md','.ai-tools/agent-sprite-forge/extra.md','.agents/skills/nextgen-contextual-tech/scripts/extra.py','.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md','.external-sources/unknown','.external-sources/.env','.external-sources/recastnavigation/README.md']){
     assert.equal(isPublicDistributionPathV86(path),false,path);
     assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
   }

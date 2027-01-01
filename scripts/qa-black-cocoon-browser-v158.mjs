@@ -68,6 +68,14 @@ async function ready() {
   const skip = page.locator(skipSelector);
   for (let i = 0; i < 30; i++) {
     if (await page.evaluate(() => !!globalThis.__ATF_GAME__?.running) || await skip.isVisible()) break;
+    const reminder = page.locator('dialog.content-scene-v188[open]');
+    if (await reminder.isVisible()) {
+      assert.equal(await reminder.locator('h2').innerText({ timeout: remaining() }), 'Sergent Velez · avant le départ');
+      assert.equal(await reminder.locator('[data-content-choice-v188="depart"]').innerText({ timeout: remaining() }), 'PARTIR AINSI');
+      await reminder.getByRole('button', { name: 'PARTIR AINSI', exact: true }).click({ timeout: remaining() });
+      await reminder.waitFor({ state: 'detached', timeout: remaining() });
+      check('Native first-departure Velez reminder is acknowledged through its visible departure choice', { choice: 'depart' });
+    }
     const advance = page.locator('[data-insertion-action="advance"]');
     if (await advance.isVisible()) await advance.click({ timeout: remaining() });
     await page.waitForTimeout(Math.min(200, remaining()));

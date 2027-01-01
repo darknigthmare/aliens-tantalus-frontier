@@ -388,8 +388,23 @@ with sync_playwright() as pw:
         page.locator('#save-import').set_input_files({'name': 'unplayed-qz18-plan.json', 'mimeType': 'application/json', 'buffer': raw})
         page.wait_for_function("()=>__ATF_V51__?.saveSystem.data.player.name==='QA QZ18 V160'")
         open_plan(page)
-        page.locator('#operation-launch').click()
-        page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible')
+        # The first native departure now owns Velez's loadout choice before insertion.
+        # Share the previous 30-second readiness budget across that handoff.
+        launch_deadline = time.monotonic() + 30
+        def launch_remaining():
+            milliseconds = int((launch_deadline - time.monotonic()) * 1000)
+            if milliseconds <= 0:
+                raise TimeoutError('QZ18 first departure exceeded its existing launch budget.')
+            return milliseconds
+        page.locator('#operation-launch').click(timeout=launch_remaining())
+        reminder = page.locator('dialog.content-scene-v188[open]')
+        reminder.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True).wait_for(state='visible', timeout=launch_remaining())
+        check('the first departure presents the native Velez loadout reminder',
+              reminder.locator('h2').inner_text() == 'Sergent Velez · avant le départ'
+              and reminder.locator('[data-content-choice-v188="depart"]').inner_text() == 'PARTIR AINSI')
+        reminder.get_by_role('button', name='PARTIR AINSI', exact=True).click(timeout=launch_remaining())
+        reminder.wait_for(state='detached', timeout=launch_remaining())
+        page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible', timeout=launch_remaining())
         check('a new solo QZ18 operation actually enters its authored insertion', 'Ramenez les relevés' in page.locator('#mission-insertion-v62').inner_text())
         actual_insertion = observed(page)['save']['strategy']['currentOperation']['insertionState']
         report['nativeInsertionPhaseKinds'] = [item['kind'] for item in actual_insertion['phases']]

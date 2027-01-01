@@ -4,7 +4,7 @@
   {
    "source": "dlc/aliens-1986/game.html",
    "derive": "aliens1986-raster-v116",
-   "sha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+   "sha256": "02bb23740fe4747fa63b7868a967f523177aec63f4036acd9d4754eeead73ab2",
    "kind": "html",
    "output": "dlc/expedition-english/aliens-1986/game.html",
    "registry": {

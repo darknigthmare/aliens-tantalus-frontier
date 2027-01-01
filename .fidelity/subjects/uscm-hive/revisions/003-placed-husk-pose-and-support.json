@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "subject": "uscm-hive",
+  "revision": 3,
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "DETERMINISTIC_PLACED_HUSK_POSE_VERTICAL_BODY_AND_JUMP_SUPPORT",
+  "files": [
+    {
+      "path": "src/spee/game/egg-husk.mjs",
+      "sha256": "6e666ab1d81302e35fd3b2fdcd7f698cf606726c7b7088e6c7e944df9967160b",
+      "bytes": 387
+    },
+    {
+      "path": "src/spee/game/field-sim.mjs",
+      "sha256": "9362250b3526f7a33a9413d33a9c5c88973aff297e86379bc091d69d435d385f",
+      "bytes": 111744
+    },
+    {
+      "path": "src/spee/rendering/figures.mjs",
+      "sha256": "9408814c133c341844e1d27bd811c17bd50a250e81fbc242c0372654fe3625f4",
+      "bytes": 108406
+    },
+    {
+      "path": "src/spee/rendering/game-view.mjs",
+      "sha256": "5a0f7eba2f77765694ac48af6828e743481c10e12d98f8ec0d23581a45b52481",
+      "bytes": 46672
+    },
+    {
+      "path": "scripts/verify-spee-placed-husks.mjs",
+      "sha256": "d397131e39b8168ca62626b4c21d71679b692043bafc2d820da6641c41b9649d",
+      "bytes": 8782
+    }
+  ],
+  "previousRevision": "002-live-loose-egg-bodies.json",
+  "previousRevisionSha256": "a47f7fbb5289350780be8aab534ab14e4588a0aa70980cacdcee5d7b201d650a",
+  "animation": "Existing seed scale and .42 target; deterministic exp(-4*age) from native time/diedAt, no save version or model change.",
+  "body": {
+    "baseHeightMetres": 0.9,
+    "settledProxyHeightMetres": 0.378,
+    "measuredMeshHeightMetres": 0.35725,
+    "horizontalFootprint": "existing conservative footprint retained",
+    "support": "Only descending feet already above a dead placed shell; no automatic step from the ground."
+  },
+  "beforeAfter": {
+    "ordinaryDeathFromSpawn": true,
+    "fullCareerStorageExportImport": true,
+    "beforeReconstructedMeshHeightMetres": 0.73308,
+    "beforeSettledMeshHeightMetres": 0.35771,
+    "afterSettledAndReconstructedVerticesEqual": true,
+    "nativeJumpPreviouslyBlocked": true,
+    "afterJumpMinimumCentreDistanceMetres": 0.1241,
+    "nativeLandingFootYMetres": 0.378000007
+  },
+  "validation": {
+    "sameNewCasesBeforeFailed": 7,
+    "authorTargetedAndV192CasesPassed": 87,
+    "rootCombinedHuskVestaAndFallbackCasesPassed": 42,
+    "freshAndResumeComparisons": 366,
+    "otherPlacementCheckpointDifferences": 0,
+    "liveAndLooseRenderingFixturesUnchanged": 160,
+    "realGlbVerticalCoverageCases": 120,
+    "compiledQualifiedAtRegistration": false
+  },
+  "limits": [
+    "Horizontal roots and decorative details remain outside the conservative body.",
+    "This is a game pose/body correction, not a measured film egg or complete hive certification.",
+    "Loose eggs retain their previously qualified path and animation."
+  ]
+}

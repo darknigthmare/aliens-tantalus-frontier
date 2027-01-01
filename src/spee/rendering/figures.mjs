@@ -1,3 +1,4 @@
+import {eggSeedScale,eggHuskYScale} from '../game/egg-husk.mjs';
 import {armProfile,modelWeapon} from '../core/armory.mjs';
 import {armPaint} from './paint-shop.mjs';
 export {setArmWear,tickPaint} from './paint-shop.mjs';
@@ -724,7 +725,7 @@ export function animateFacehugger(h,dt,{speed=0,attack=0,dead=false,contained=fa
 
 // The egg: a leathery flask on its roots; four lips peel back and something pale moves inside.
 export function buildEgg(seed=0){
- const root=new T.Group(),k=.92+(seed*37%10)/50;root.scale.setScalar(k);root.rotation.y=seed*1.7;
+ const root=new T.Group(),k=eggSeedScale(seed);root.scale.setScalar(k);root.rotation.y=seed*1.7;
  if(xenoReady('ovomorph')){const petals=buildBroodModel('ovomorph',root)('petal'),skin=group(root);petals.forEach((p,i)=>p.rotation.set(0,i*Math.PI/2+.4,0,'YXZ'));return {root,petals,skin,seed,t:seed,open:0,kind:'egg'};}
  const m=mat('egg',0x6f6650,{rough:.42}),lip=mat('egl',0x8f7458,{rough:.34});
  add(root,loft('eggb',[[0,.2,.19],[.08,.3,.29],[.26,.36,.35],[.46,.35,.34],[.62,.27,.26],[.7,.19,.18],[.69,.15,.15],[.6,.13,.13]],26,2),m);add(root,ballG(.15,14,10),mat('hole',0x120806,{rough:.3}),0,.6,0).scale.y=.35;
@@ -732,7 +733,12 @@ export function buildEgg(seed=0){
  for(let i=0;i<7;i++){const a=i*.9+seed;add(root,limbGeo('eggr',.34,[[0,.075],[.45,.045],[1,.01]]),m,Math.sin(a)*.2,.075,Math.cos(a)*.2,-Math.cos(a)*1.45,0,Math.sin(a)*1.45);}
  const skin=add(root,ballG(.09,12,8),mat('fh',0xb99a72,{rough:.5}),0,.52,0);return {root,petals,skin,seed,t:seed,open:0,kind:'egg'};
 }
-export function animateEgg(h,dt,state){h.t+=dt;const to=state==='closed'?0:state==='opening'?.62:state==='open'?1:.75;h.open+=(to-h.open)*Math.min(1,dt*(state==='opening'?2.2:5));h.petals.forEach((p,i)=>{p.rotation.x=h.open*(1.75+i%2*.2)+Math.sin(h.t*2.2+i)*.015;});h.skin.visible=state==='opening'||state==='closed';h.skin.position.y=.5+h.open*.12+Math.sin(h.t*7)*.012*h.open;if(state==='dead'){h.root.scale.y+=(.42-h.root.scale.y)*Math.min(1,dt*4);}}
+export function animateEgg(h,dt,state,deathClock=null){
+ const settled=state==='dead'&&deathClock;
+ if(settled){h.t=h.seed+(Number.isFinite(deathClock.diedAt)?deathClock.diedAt:0);h.open=.75;h.root.scale.y=eggHuskYScale(h.seed,deathClock.now,deathClock.diedAt);}
+ else{h.t+=dt;const to=state==='closed'?0:state==='opening'?.62:state==='open'?1:.75;h.open+=(to-h.open)*Math.min(1,dt*(state==='opening'?2.2:5));}
+ h.petals.forEach((p,i)=>{p.rotation.x=h.open*(1.75+i%2*.2)+Math.sin(h.t*2.2+i)*.015;});h.skin.visible=state==='opening'||state==='closed';h.skin.position.y=.5+h.open*.12+Math.sin(h.t*7)*.012*h.open;if(state==='dead'&&!settled){h.root.scale.y+=(.42-h.root.scale.y)*Math.min(1,dt*4);}
+}
 export function buildChestburster(seed=0){
  const root=new T.Group();if(xenoReady('chestburster')){const of=buildBroodModel('chestburster',root);return {root,seg:of('seg'),head:of('head')[0],seed,t:seed,kind:'newborn'};}
  const sk=mat('fh',0xc2a184,{rough:.36}),dk=mat('fh2',0x7d5b46,{rough:.4}),seg=[];for(let i=0;i<11;i++){const r=.052*(1-(i/12)**1.6)+.006;seg.push(add(root,ballG(+r.toFixed(3),10,8),i%2?dk:sk));}
@@ -781,12 +787,14 @@ export function buildDropship(){
   add(g,boxG(.025,.7,.62),white,s*.94,2.45,.12);
  }
  const aft=group(g,0,2.2,-3.4);aft.name='gear_rear';add(aft,cylG(.09,.09,1.9,12),st,0,-1.05,-.3,-.4);const aftPad=group(aft,0,-1.9,-.35);aftPad.name='pad_rear';add(aftPad,plateG(.56,.13,2.95,.1),d,0,-.2,-.07);
- add(nose,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(nose,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(nose,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);
+ // These fittings share the unscaled cockpit frame, as on the loaded UD4.
+ const cockpitFittings=[add(g,ballG(.13,16,10),d,0,2.27,6.95)];for(let i=0;i<4;i++)cockpitFittings.push(add(g,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2));cockpitFittings.push(add(g,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2));
  const ramp=group(g,0,.72,-1.15);ramp.name='ramp';add(ramp,boxG(1.62,.1,4.3),h,0,-.31,2.125,.14486);for(const s of [-1,1])add(ramp,boxG(.36,.025,4.1),d,s*.45,-.25,2.125,.14486);
  const pistons=[];for(const s of [-1,1])for(const [front,z,bottom] of [[true,2.25,.22],[false,-1.05,.72]]){add(g,cylG(.045,.045,.6,12),d,s*.76,1.95,z);const p=group(g,s*.76,1.7,z);p.name='ramp_piston_'+(front?'f':'r')+(s>0?'l':'r');add(p,cylG(.026,.026,1.7-bottom,10),st,0,-(1.7-bottom)/2,0);pistons.push(p);}
  const frame={width:3.8,length:9.2,centerZ:.15,openRear:.72,openFront:.10,closedDeck:2.10};
  const stretch=(group,scale)=>{const M=new T.Matrix4().makeScale(...scale);for(const q of group.children){if(q.isMesh){q.updateMatrix();q.geometry=q.geometry.clone().applyMatrix4(M.clone().multiply(q.matrix));q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.set(1,1,1);}else{q.position.multiply(new T.Vector3(...scale));stretch(q,scale);}}};
- for(const o of g.children){if(o===ramp||o===nose||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}
+ for(const o of g.children){if(o===ramp||o===nose||cockpitFittings.includes(o)||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}
+ for(const o of cockpitFittings)o.position.add(nose.position);
  const cockpitFrame=new T.Group();cockpitFrame.name='cockpit_frame';cockpitFrame.position.set(0,4.66,7.85);cockpitFrame.userData={cockpitScale:[1,1,1],cockpitSourceEye:[0,3.16,5.3]};g.add(cockpitFrame);
  ramp.clear();ramp.position.set(0,.41,.15);add(ramp,boxG(3.8,.10,9.2),h,0,-.05,0,Math.atan2(.62,9.2));
  for(const p of pistons){const front=p.name.includes('_f'),length=3.5-(front?.2:.65);p.position.x=Math.sign(p.position.x)*2.08;p.position.z=front?3.7:-3.4;p.position.y=3.5;p.clear();add(p,cylG(.038,.038,length,10),st,0,-length/2,0);p.userData.restLength=length;}

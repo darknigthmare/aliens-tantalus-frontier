@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -45,7 +46,8 @@ test('Runner retains its raised heel and quadrupedal run',()=>{
 });
 
 
-// Machine meshes are the shipped GLBs. Human tests use their shipped rest rig without meshes or face maps.
+// Machine meshes are the shipped GLBs. Kinematic human tests use the shipped rest rig;
+// the final HMS composition fixture additionally loads the real head/headgear meshes.
 const fallbackM41a=buildWeapon('m41a_pulse_rifle');
 const fallbackFacehugger=buildFacehugger(0);
 const machineLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -264,21 +266,60 @@ test('M56 rigid links keep the plate socket, elbow and offset spigot connected w
 });
 
 
-test('M56 HMS uses the shipped left-side film-reference assembly and its near-eye glass faces the operator',()=>{
- const parts=machineParts('m56_hms');assert.ok(parts.length);const glass=parts.flatMap(p=>p.meshes).find(m=>m.slot==='hms_display');assert.ok(glass);glass.geo.computeBoundingBox();const centre=glass.geo.boundingBox.getCenter(new T.Vector3()),normal=new T.Vector3(),N=glass.geo.attributes.normal;
- for(let i=0;i<N.count;i++)normal.add(new T.Vector3().fromBufferAttribute(N,i));normal.normalize();assert.ok(centre.x>.1,'operator left is +X, never mirror the photo');
- const eye=new T.Vector3(.0305,.0105,.0612);assert.ok(normal.dot(eye.sub(centre).normalize())>.9,'glass faces inward toward the eye');
+// A/B film stills distinguish the dark right head unit from the shoulder lamp.
+// This is an equipment/connection contract for the reviewed photo-fit model,
+// not a surveyed prop dimension or a substitute for the independent image review.
+function hmsMeshPart(part){
+ assert.ok(part, 'decoded HMS part missing');const g=new T.Group();g.position.copy(part.pos);
+ for(const m of part.meshes)g.add(new T.Mesh(m.geo,new T.MeshBasicMaterial({side:T.DoubleSide})));
+ g.updateMatrixWorld(true);return g;
+}
+function hmsSurfaceGap(a,b){
+ const points=g=>g.children.flatMap(m=>Array.from({length:m.geometry.attributes.position.count},(_,i)=>new T.Vector3().fromBufferAttribute(m.geometry.attributes.position,i).applyMatrix4(m.matrixWorld)));
+ const triangles=g=>g.children.flatMap(m=>{const P=m.geometry.attributes.position,I=m.geometry.index,out=[];for(let i=0;i<(I?.count??P.count);i+=3)out.push(new T.Triangle(...[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(P,I?I.getX(i+j):i+j).applyMatrix4(m.matrixWorld))));return out;});
+ let gap=Infinity;const p=new T.Vector3();for(const [x,y]of [[a,b],[b,a]])for(const v of points(x))for(const t of triangles(y))gap=Math.min(gap,v.distanceTo(t.closestPointToPoint(v,p)));return gap;
+}
+function assertHmsConnections(parts){
+ const owned=[];const part=p=>{const g=hmsMeshPart(p);owned.push(g);return g;};try{
+ const band=part(parts.find(p=>p.name==='head_mounted_sight')),
+  right=part(parts.find(p=>p.name==='optic_right')),
+  microphone=parts.find(p=>p.name==='microphone_left'),mic=part(microphone);
+ const bounds=g=>new T.Box3().setFromObject(g),rb=bounds(right),mb=bounds(mic);
+ assert.ok(rb.max.x<-.09,'decoded optic stays at anatomical right (-X)');assert.ok(mb.min.x>0,'decoded microphone stays at anatomical left (+X)');
+ assert.ok(hmsSurfaceGap(band,mic)<.004,'boom must meet the real left-radio surface within the 4mm fit tolerance');
+ const boom=part({...microphone,meshes:microphone.meshes.filter(m=>m.slot==='steel')}),capsule=part({...microphone,meshes:microphone.meshes.filter(m=>m.slot==='rubber')});
+ assert.ok(boom.children.length&&capsule.children.length,'actual boom and capsule surfaces');assert.ok(hmsSurfaceGap(boom,capsule)<.002,'boom must meet the actual capsule within 2mm');
+ assert.ok(new T.Raycaster(new T.Vector3(-.08,.027,.009),new T.Vector3(-1,0,0),0,.07).intersectObject(right,true).length,'right attachment has a real temple-contact surface');
+ assert.equal(new T.Raycaster(new T.Vector3(-.21,.016,.06),new T.Vector3(1,0,0),0,.12).intersectObject(right,true).length,0,'the exposed frame opening is not a filled display');
+ }finally{for(const g of owned)g.children.forEach(m=>m.material.dispose());}
+}
+test('M56 HMS decodes the reviewed right open frame and left-radio microphone, preserving the original band/radio',async()=>{
+ const parts=machineParts('m56_hms');assert.equal(parts.length,3,'decoded HMS must contain protected band/radio, right optic and left microphone');assertHmsConnections(parts);assert.ok(!parts.flatMap(p=>p.meshes).some(m=>m.slot==='hms_display'),'no shoulder-lamp rectangle on the head');
+ // The568-triangle subset was compared exactly to the original c50d1118 GLB.
+ // These current guards protect that geometry without editing any old receipt.
+ const bytes=readFileSync(new URL('../spee-assets/models/m56_hms.glb',import.meta.url)),{scene}=await machineLoader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');scene.updateMatrixWorld(true);
+ const expected={rubber:[380,'bba1f1c97c88a231a10d0bb80ad1bee93361ae3b61d5decf2bab1e4c6956f627'],gun:[188,'6be95799ea3911688911210f162d753667aeef9378ea1d466ba0df6536522660']};let total=0;
+ scene.traverse(m=>{if(!m.isMesh||m.parent.name!=='head_mounted_sight')return;const P=m.geometry.attributes.position,I=m.geometry.index,triangles=[];
+  for(let i=0;i<(I?.count??P.count);i+=3){const vertices=[0,1,2].map(j=>{const v=new T.Vector3().fromBufferAttribute(P,I?I.getX(i+j):i+j).applyMatrix4(m.matrixWorld),b=Buffer.alloc(24);v.toArray().forEach((n,k)=>b.writeDoubleLE(n,k*8));return b;});triangles.push(Buffer.concat(vertices.sort(Buffer.compare)).toString('hex'));}
+  total+=triangles.length;assert.equal(triangles.length,expected[m.material.name][0]);assert.equal(createHash('sha256').update(triangles.sort().join('')).digest('hex'),expected[m.material.name][1],'protected band/radio position bytes');
+ });
+ assert.equal(total,568);
+ const separated=parts.map(p=>({...p,pos:p.pos.clone()}));separated.find(p=>p.name==='microphone_left').pos.x+=.04;
+ assert.throws(()=>assertHmsConnections(separated),/boom must meet the real left-radio surface/,'a disconnected boom must fail on real decoded surfaces');
 });
-for(const sex of ['male','female'])test(`M56 HMS ${sex}: head, personalised helmet and flexible collar lead stay connected through pose changes`,()=>{
- for(const helmet of [false,'m10','cap']){
-  const h=buildHuman({look:bareLook,weapon:'m56_smartgun',seed:0,sex,helmet}),baseline=buildHuman({look:bareLook,weapon:'m41a_pulse_rifle',seed:0,sex,helmet});assert.ok(h.hms);assert.equal(h.hms.root.parent,h.f);assert.equal(h.hms.cable.parent,h.body);
-  assert.deepEqual(h.f.children.filter(c=>c!==h.hms.root).map(c=>c.name),baseline.f.children.map(c=>c.name),'HMS must not remove or replace chosen headgear');
-  const local=h.hms.root.matrix.clone(),count=h.hms.cable.geometry.attributes.position.count;
-  for(const speed of [0,2])for(const pitch of [-.8,0,.8])for(const crouch of [false,true]){
-   for(let n=0;n<12;n++)animateHuman(h,1/60,{speed,pitch,crouch,aim:.5,weaponPitch:pitch});h.root.updateMatrixWorld(true);assert.deepEqual(h.hms.root.matrix.elements,local.elements);
+for(const sex of ['male','female'])test(`M56 HMS ${sex}: head, personalised helmet, frame/microphone and flexible collar lead stay connected through pose changes`,()=>{
+ for(const look of [bareLook,{...bareLook,top:0x273c51,legs:0x4e4934,armor:0x666144}])for(const helmet of [false,'m10','cap']){
+  const h=buildHuman({look,weapon:'m56_smartgun',seed:5,skin:3,hair:2,sex,helmet}),baseline=buildHuman({look,weapon:'m41a_pulse_rifle',seed:5,skin:3,hair:2,sex,helmet});assert.ok(h.hms);assert.equal(h.hms.root.parent,h.f);assert.equal(h.hms.cable.parent,h.body);assert.deepEqual(h.root.scale.toArray(),[1,1,1]);assert.deepEqual(h.hms.root.scale.toArray(),[1,1,1]);
+  assert.deepEqual(h.f.children.filter(c=>c!==h.hms.root).map(c=>c.name),baseline.f.children.map(c=>c.name),'HMS must not remove or replace chosen headgear');assert.deepEqual(h.f.scale.toArray(),baseline.f.scale.toArray(),'existing sex-specific face fit is unchanged');
+  h.root.updateMatrixWorld(true);const local=h.hms.root.matrix.clone(),count=h.hms.cable.geometry.attributes.position.count,samples=[],inverseHms=h.hms.root.matrixWorld.clone().invert();
+  for(const name of ['optic_right','microphone_left']){const part=h.hms.root.getObjectByName(name);assert.ok(part,`real decoded ${name}`);part.traverse(m=>{if(!m.isMesh)return;for(const i of [0,Math.floor(m.geometry.attributes.position.count/2),m.geometry.attributes.position.count-1]){const v=new T.Vector3().fromBufferAttribute(m.geometry.attributes.position,i);samples.push({mesh:m,vertex:v,local:v.clone().applyMatrix4(m.matrixWorld).applyMatrix4(inverseHms)});}});}
+  for(const speed of [0,2])for(const aim of [0,.5,1])for(const pitch of [-.8,0,.8])for(const crouch of [false,true]){
+   for(let n=0;n<12;n++)animateHuman(h,1/60,{speed,pitch,crouch,aim,weaponPitch:pitch});h.root.updateMatrixWorld(true);assert.deepEqual(h.hms.root.matrix.elements,local.elements);
+   for(const s of samples)assert.ok(s.vertex.clone().applyMatrix4(s.mesh.matrixWorld).distanceTo(s.local.clone().applyMatrix4(h.hms.root.matrixWorld))<1e-8,'decoded frame/microphone surfaces must follow their head sockets');
+   assert.deepEqual(h.root.scale.toArray(),[1,1,1]);assert.deepEqual(h.hms.root.scale.toArray(),[1,1,1]);for(const A of h.arms){assert.ok(Math.abs(A.a.position.distanceTo(A.b.position)-A.la)<1e-6,'upper arm stays rigid');assert.ok(Math.abs(A.b.position.distanceTo(A.end)-A.lb)<1e-6,'forearm stays rigid');}
    const inverse=new T.Matrix4().copy(h.body.matrixWorld).invert(),start=new T.Vector3(.119,.004,-.006).applyMatrix4(h.f.matrixWorld).applyMatrix4(inverse),end=new T.Vector3(h.fit.sh.x*.72,h.fit.sh.y-.1,h.fit.sh.z-.04).applyMatrix4(h.chest.matrixWorld).applyMatrix4(inverse),P=h.hms.cable.geometry.attributes.position;
    const ring=i=>{const q=new T.Vector3();for(let j=0;j<6;j++)q.add(new T.Vector3().fromBufferAttribute(P,i+j));return q.divideScalar(6);};
-   assert.ok(ring(0).distanceTo(start)<1e-6);assert.ok(ring(count-6).distanceTo(end)<1e-6);assert.ok([...P.array].every(Number.isFinite));
+   assert.ok(ring(0).distanceTo(start)<1e-6);assert.ok(ring(count-6).distanceTo(end)<1e-6);assert.ok([...P.array].every(Number.isFinite));h.hms.root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
   }
  }
 });
@@ -329,4 +370,33 @@ for(const sex of ['male','female'])test(`P-5000 walks on articulated feet and pu
   assert.ok(eye.y>1.9&&eye.y<2.6);g.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
  }
  assert.ok(lifted,'the foot mesh must actually lift during the walk');
+});
+
+// Composition fixture uses the real two human skins and selected headgear. Eye/lash
+// material meshes are omitted only to avoid procedural Canvas construction in Node;
+// the head skin, morphs, skeleton and all headgear geometry remain the shipped GLBs.
+test('M56 HMS composes one visible microphone with real personalised headgear on both native rigs',async()=>{
+ const slots=new WeakMap();await loadHumans(T,{urls:{male:'male',female:'female'},parse:async sex=>{
+  const b=readFileSync(new URL(`../spee-assets/models/human-${sex}.glb`,import.meta.url)),g=await machineLoader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),''),omit=[];
+  g.scene.traverse(m=>{if(!m.isSkinnedMesh)return;slots.set(m.geometry,m.material.name);if(['eye','lash'].includes(m.material.name))omit.push(m);});omit.forEach(m=>m.removeFromParent());return g;
+ },image:async()=>new T.Texture()});
+ const meshList=(h,names)=>{const a=[];h.body.traverse(m=>{if(m.isSkinnedMesh&&names.includes(m.name))a.push(m);});return a;};
+ for(const sex of ['male','female'])for(const seed of [0,5,19])for(const helmet of [false,'m10','cap'])for(const look of [bareLook,{...bareLook,top:0x273c51,legs:0x4e4934,armor:0x666144,rolled:true}]){
+  const options={sex,seed,helmet,look,skin:3,hair:2},h=buildHuman({...options,weapon:'m56_smartgun'}),control=buildHuman({...options,weapon:'m41a_pulse_rifle'});h.root.updateMatrixWorld(true);control.root.updateMatrixWorld(true);
+  assert.ok(meshList(h,['head']).length,'real head skin loaded');const gear=meshList(h,['m10','cap']),reference=meshList(control,['m10','cap']);assert.equal(gear.length,reference.length);if(helmet)assert.ok(gear.length,'real selected headgear loaded');
+  gear.forEach((g,i)=>{assert.equal(g.geometry,reference[i].geometry,'selected headgear geometry is untouched');assert.equal(g.material,reference[i].material);assert.deepEqual(g.matrixWorld.elements,reference[i].matrixWorld.elements);});
+  const helmetCapsules=gear.filter(m=>m.name==='m10'&&slots.get(m.geometry)==='rubber'),mic=h.hms.root.getObjectByName('microphone_left'),frame=h.hms.root.getObjectByName('optic_right');assert.ok(mic&&frame);assert.equal(helmetCapsules.length,helmet==='m10'?1:0,'actual M10 capsule remains loaded');
+  assert.equal(Number(mic.visible)+Number(helmetCapsules.length>0),1,'exactly one appropriate microphone is visible');assert.equal(mic.visible,helmet!=='m10');assert.equal(frame.visible,true,'right frame is preserved for every headgear choice');
+  const selected=h.hms.root.matrix.clone(),faceScale=h.f.scale.toArray(),samples=[];h.hms.root.traverse(m=>{if(!m.isMesh)return;const i=Math.floor(m.geometry.attributes.position.count/2),v=new T.Vector3().fromBufferAttribute(m.geometry.attributes.position,i);samples.push({mesh:m,v,local:v.clone().applyMatrix4(m.matrixWorld).applyMatrix4(h.f.matrixWorld.clone().invert())});});
+  for(const speed of [0,2])for(const aim of [0,.5,1])for(const pitch of [-.8,0,.8])for(const crouch of [false,true]){
+   for(let n=0;n<12;n++)animateHuman(h,1/60,{speed,aim,pitch,crouch,weaponPitch:pitch});h.root.updateMatrixWorld(true);assert.deepEqual(h.hms.root.matrix.elements,selected.elements);assert.deepEqual(h.root.scale.toArray(),[1,1,1]);assert.deepEqual(h.hms.root.scale.toArray(),[1,1,1]);assert.deepEqual(h.f.scale.toArray(),faceScale);
+   for(const s of samples)assert.ok(s.v.clone().applyMatrix4(s.mesh.matrixWorld).distanceTo(s.local.clone().applyMatrix4(h.f.matrixWorld))<1e-8,'decoded frame/microphone follows the real head socket');
+   assert.equal(mic.visible,helmet!=='m10','composition remains correct through native poses');for(const A of h.arms){assert.ok(Math.abs(A.a.position.distanceTo(A.b.position)-A.la)<1e-6);assert.ok(Math.abs(A.b.position.distanceTo(A.end)-A.lb)<1e-6);}
+  }
+ }
+ // These source parts have their own booms in human_armor.py/human_field.py;
+ // dark selects the real M10, flight and explicit headset select their own meshes.
+ for(const sex of ['male','female'])for(const options of [{helmet:'dark'},{helmet:'flight'},{helmet:'cap',kit:['headset']}]){
+  const h=buildHuman({sex,seed:0,weapon:'m56_smartgun',helmet:options.helmet,look:{...bareLook,kit:options.kit}});assert.equal(h.headgearMicrophone,true);assert.equal(h.hms.root.getObjectByName('microphone_left').visible,false);
+ }
 });
