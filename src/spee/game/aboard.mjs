@@ -65,6 +65,8 @@ export function fixtures(deck,career,desk=null,craft=null){
   put('stores','keypad',front(on('gunrack','C',1),.98,1.08,.64),.3,0,['stores']);
   put('ammo','ammo',{x:-7.7,y:.75,z:-2.6,yaw:0},.36,1,['ammo']);put('turret','kitcase',{x:-7.7,y:.7,z:2.6,yaw:Math.PI},.34,.7,['turret']);
   Object.keys(GOODS).forEach((k,i)=>{for(const [way,s] of [['load',-1],['unload',1]])put(way+':'+k,'bin',front(on('hold','C'),(i%3-1)*.78+s*.2,i<3?1.27:.52,.22),.12,.45,[way,k]);});
+  // The illuminated heading above the names is the squad's duty terminal.
+  put('squad-program','heading',front(on('board','C'),0,2.05,.065),.24,0,['program','kits']);
   career.crewIds().forEach((id,i)=>put('crew:'+id,'plate',front(on('board','C'),(i%2-.5)*.96,1.78-Math.floor(i/2)*.27,.09),.17,0,['crew',id]));
   put('launch','lever',front(on('console','C',0),0,1.38,0),.3,1.2,['launch']);
   put('sortie','lever',front(on('console','C',2),0,1.38,0),.3,1.2,['sortie']);
@@ -74,6 +76,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  }
  if(deck==='D'){Object.keys(SHIP_SYSTEMS).forEach((k,i)=>put('system:'+k,'breaker',front(on('cabinet','D',i),0,1.32,0),.32,1.5,['repair',k]));put('fuel','wheel',front(on('valve','D',0),0,1.12,0),.3,1.8,['fuel']);put('decon','wheel',front(on('valve','D',1),0,1.12,0),.3,1.8,['wash']);}
  for(const [id,kind,n,dx,y,out,r,hold,act] of CARE_FIXTURES[deck]??[])put(id,kind==='carecart'?'drawer':kind,front(on(kind,deck,n),dx,y,out),r,hold,act);
+ if(deck==='B')put('squad-recovery','keypad',front(on('scanner','B'),-.49,1.05,.14),.2,0,['program','care']);
  if(deck==='B')for(const b of bedsOf(career))put('tend:'+b.id,'drip',{x:b.drip[0],y:1.35,z:b.drip[1],yaw:b.z>0?Math.PI:0},.3,1.6,['tend',b.id]);
  if(deck==='A'&&!career.sol&&!career.nextTask())put('star:'+SOL,'star',{...starAt(SOL),yaw:0},.08,1.4,['course',SOL],{reach:3.4});
  const n='ABCD'.indexOf(deck);
@@ -84,7 +87,7 @@ export function fixtures(deck,career,desk=null,craft=null){
  return career.sol?solFixtures(deck,list,put):list;
 }
 // In orbit of Earth the orders of the March are out of reach: the ship keeps its own work, the table shows the globe.
-const KEPT=new Set(['circuit','flightDeck','stores','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
+const KEPT=new Set(['circuit','flightDeck','stores','program','gun','ammo','turret','crew','repair','lie','sortie','undock','tank','patch','load','unload','front','piece','warnews','ride','ridefuel','ridefix','scan','salve','salute','wash','shower','assay','tend']);
 function solFixtures(deck,list,put){
  if(deck==='A'){const t=FITTED.A[0];put('globe','globe',{x:t.x,y:GLOBE.y,z:t.z,yaw:0},GLOBE.r,1,['landing'],{reach:3.4,at:null,ox:t.x,oz:t.z});put('leave','lever',front(on('hail','A'),0,1.38,.12),.3,1.4,['leave']);}
  return list.filter(q=>['landing','leave'].includes(q.act[0])||KEPT.has(q.act[0]));
@@ -94,11 +97,11 @@ export function factsOf(career,fx){
  const s=career.state,[what,id]=fx.act,a=career.arsenal.state;{const q=careFacts(career,fx);if(q)return q;}
  switch(what){
   case'circuit':return boardFacts(career.duty,id,fx.act[2]);
-  case'flightDeck':case'stores':return {state:'counter',can:true};
+  case'flightDeck':case'stores':case'program':return {state:'counter',can:true};
   case'gun':{if(a.carriedWeapons.includes(id))return {state:'carried',can:a.carriedWeapons.length>1,loaded:a.loaded[id],reserve:a.reserve[id]??0};if(career.rack.includes(id))return {state:'racked',can:true};const o=ARMORY_OFFERS[id];if(!o)return {state:'absent',can:false};return {state:'offer',cost:o[0],rank:o[1],can:s.rank>=o[1]&&s.wallet.req>=o[0],why:s.rank<o[1]?'rank':s.wallet.req<o[0]?'funds':null};}
   case'ammo':return {state:'ammo',can:true,grenades:a.grenades30mm,flares:a.flares};
   case'turret':return {state:s.turretKit?'owned':'offer',cost:TURRET_COST,can:!s.turretKit&&s.wallet.req>=TURRET_COST,why:s.turretKit?null:s.wallet.req<TURRET_COST?'funds':null};
-  case'crew':{const hurt=s.injured[id];return {state:hurt?'hurt':s.squad.includes(id)?'on':'off',can:!hurt,days:hurt?Math.ceil(hurt-s.day):0};}
+  case'crew':{const hurt=Math.max(s.injured[id]??0,career.program.careUntil(id));return {state:hurt?'hurt':s.squad.includes(id)?'on':'off',can:!hurt,days:hurt?Math.ceil(hurt-s.day):0};}
   case'repair':{const v=s.ship[id],cost=repairCost(v),parts=s.cargo.parts>=2;return {state:v>=100?'sound':'worn',value:Math.round(v),cost,can:v<100&&(parts||s.wallet.req>=cost),why:v<100&&!parts&&s.wallet.req<cost?'funds':null};}
   case'fuel':return {state:s.fuel>=100?'full':'open',value:Math.floor(s.fuel),can:s.fuel<100&&s.wallet.req>=FUEL_COST,why:s.fuel<100&&s.wallet.req<FUEL_COST?'funds':null};
   case'sleep':return {state:career.nextTask()==='ftl_hypersleep_jump'?'first':'sleep',days:id,can:!career.nextTask()||career.nextTask()==='ftl_hypersleep_jump'};
@@ -145,6 +148,7 @@ export function workFixture(career,fx){
   case'circuit':return {ok:true,journey:'circuit',deck:id,port:fx.act[2]};
   case'flightDeck':return {ok:true,journey:'flightDeck'};
   case'stores':return {ok:true,journey:'stores'};
+  case'program':return {ok:true,journey:'program',page:id};
   case'gun':return q.state==='carried'?{...career.stow(id),did:'stowed'}:q.state==='racked'?{...career.take(id),did:'taken'}:{...career.buyWeapon(id),did:'taken'};
   case'ride':return {...career.pickRide(id),did:'taken',ride:id};case'ridefuel':return {...career.serviceRide('fuel'),did:'fuelled'};case'ridefix':return {...career.serviceRide('fix'),did:'repaired'};
   case'ammo':return {...career.resupply(),did:'supplied'};

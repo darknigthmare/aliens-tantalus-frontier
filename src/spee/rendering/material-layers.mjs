@@ -3,6 +3,7 @@
 // and menus with their own shaders keep their separate level-of-detail policy.
 import {FINES,bakeMicrostructure} from './microstructure.mjs';
 import {insertMicroShader} from './micro-shader.mjs';
+import {ROOM_LIGHTS} from './clustered-material.mjs';
 
 const SLOT=Symbol('surface-layers');
 const secondary=Object.freeze({
@@ -64,7 +65,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
  const textures=new Map(),channels={value:new T.Vector4(1,1,1,1)},relief={value:1};
  let worker=null,dead=false,running=false,offline=!makeWorker,serial=0,stamp=-1,revision=null,lastLevel=-1,initial=0;
  let readyCount=0,misses=0,compiled=0,bytes=0,workerJobs=0,mainJobs=0,summary={};
- let queue=[],neutral=null,timer=null;
+ let queue=[],neutral=null,timer=null,activeGrid=null;
  // At most one transfer in flight. A tier change cancels pending builds.
  function fallback(){
   if(offline||dead)return;
@@ -111,6 +112,7 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   queue.push({profile,size});dispatch();return slot;
  }
  function clear(){
+  activeGrid?.enable(false);activeGrid=null;
   for(const entry of tracked){
    const m=weak?entry.deref():entry;
    if(m?.[SLOT]?.manager===textures)restore(m);
@@ -132,33 +134,41 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   if(renderer?.properties?.has?.(m)&&renderer.properties.get(m).programs)m.dispose();
  }
  function restore(m){
-  const before=m[SLOT];if(!before)return;
+  // Deck clipping can copy the source's hooks while leaving symbol properties
+  // on the source. Never retain a copied grid binding or cache key on a clone.
+  const before=m[SLOT]??m.onBeforeCompile?.[SLOT];if(!before)return;
   if(m.onBeforeCompile===before.patch)m.onBeforeCompile=before.compile;
   if(m.customProgramCacheKey===before.key)m.customProgramCacheKey=before.original;
   tracked.delete(before.entry);
   delete m[SLOT];delete m.userData.surfaceProfile;
   retireProgram(m);m.needsUpdate=true;
  }
- function decorate(m,o,level){
+ function decorate(m,o,level,grid){
   const previous=m[SLOT];
-  if(previous?.epoch===serial&&previous.manager===textures&&m.onBeforeCompile===previous.patch)return previous.profile;
-  if(previous)restore(m);
-  const profile=finishFor(m,o);if(!profile)return null;
-  const def=FINES[profile],slot=request(profile,level),{n,o:orm,live}=slot.unit;
+  if(previous?.epoch===serial&&previous.manager===textures&&previous.grid===grid&&m.onBeforeCompile===previous.patch)return previous.profile;
+  if(previous||m.onBeforeCompile?.[SLOT])restore(m);
+  const profile=level&&m.isMeshStandardMaterial?finishFor(m,o):null;
+  if(!profile&&!grid)return null;
+  let args=null;
+  if(profile){
+   const def=FINES[profile],slot=request(profile,level),{n,o:orm,live}=slot.unit;
+   const finish={value:new T.Vector4(1/def.size,def.slope*(m.normalMap?.35:1),
+    def.rough*(m.roughnessMap?.43:1),def.light*(m.map?.48:1))};
+   const coefficients={value:new T.Vector4(m.metalnessMap?0:1,m.specularIntensityMap?1:def.f0,
+    m.normalMap||m.displacementMap||m.bumpMap?0:def.height,m.aoMap?.29:.85)};
+   args={uSPEENormalHeightSpec:n,uSPEECavityRoughMetal:orm,uSPEEFinish:finish,uSPEEDetail:coefficients,
+    uSPEEActive:live,uSPEEChannels:channels,uSPEERelief:relief};
+  }
   const compile=m.onBeforeCompile,original=m.customProgramCacheKey;
   // Default Material.customProgramCacheKey calls this.onBeforeCompile, which
   // will be replaced below. Retain the original string in that case.
   const baseKey=original===T.Material.prototype.customProgramCacheKey?compile.toString():null;
-  const key=()=>(baseKey??original.call(m))+':spee-detail-1/'+level;
-  const finish={value:new T.Vector4(1/def.size,def.slope*(m.normalMap?.35:1),
-   def.rough*(m.roughnessMap?.43:1),def.light*(m.map?.48:1))};
-  const coefficients={value:new T.Vector4(m.metalnessMap?0:1,m.specularIntensityMap?1:def.f0,
-   m.normalMap||m.displacementMap||m.bumpMap?0:def.height,m.aoMap?.29:.85)};
+  const suffix=(profile?':spee-detail-1/'+level:'')+(grid?':spee-cells-v1':'');
+  const key=()=>(baseKey??original.call(m))+suffix;
   function patch(shader,r){
    compile.call(this,shader,r);
-   if(shader.fragmentShader.includes('uSPEENormalHeightSpec')&&shader.uniforms.uSPEEActive===live)return;
-   const args={uSPEENormalHeightSpec:n,uSPEECavityRoughMetal:orm,uSPEEFinish:finish,uSPEEDetail:coefficients,
-    uSPEEActive:live,uSPEEChannels:channels,uSPEERelief:relief};
+   grid?.patch(shader);
+   if(!args||shader.fragmentShader.includes('uSPEENormalHeightSpec')&&shader.uniforms.uSPEEActive===args.uSPEEActive)return;
    if(insertMicroShader(shader,args,level>1))compiled++;
    else if(shader.fragmentShader.includes('uSPEENormalHeightSpec'))Object.assign(shader.uniforms,args);
    else misses++;
@@ -166,30 +176,54 @@ export function createMaterialLayers(T,renderer,{makeWorker=threaded}={}){
   retireProgram(m);
   const entry=weak?new WeakRef(m):m;
   tracked.add(entry);
-  m[SLOT]={manager:textures,epoch:serial,profile,patch,compile,key,original,entry};
-  m.userData.surfaceProfile=profile;m.onBeforeCompile=patch;m.customProgramCacheKey=key;m.needsUpdate=true;
+  patch[SLOT]={patch,compile,key,original};
+  m[SLOT]={manager:textures,epoch:serial,profile,grid,patch,compile,key,original,entry};
+  if(profile)m.userData.surfaceProfile=profile;
+  m.onBeforeCompile=patch;m.customProgramCacheKey=key;m.needsUpdate=true;
   return profile;
  }
- function prepare(scene,{level=1,token=scene,time=0,force=false,foreground=null}={}){
+ function prepare(scene,{level=1,token=scene,time=0,force=false,foreground=null,extended=false}={}){
   if(dead)return;
   const l=max<14?0:Math.min(2,Math.max(0,level|0)),changed=lastLevel!==l;
   if(changed){clear();lastLevel=l;}
-  if(!force&&!changed&&token===revision&&time>=stamp&&time-stamp<.36)return;
+  const candidate=extended&&!foreground?scene[ROOM_LIGHTS]:null;
+  let grid=candidate?.available()?candidate:null;
+  // New actors, visor swaps and temporary door materials must all see the
+  // same set of lights on their very first draw. Keep the old scan interval
+  // when no room grid is active.
+  if(!grid&&!activeGrid&&!force&&!changed&&token===revision&&time>=stamp&&time-stamp<.36)return;
   if(token!==revision&&weak)for(const entry of tracked)if(!entry.deref())tracked.delete(entry);
   revision=token;stamp=time;
-  const mats=new Set(),counts={};let meshes=0,custom=0;
+  const mats=new Map(),counts={};let meshes=0,custom=0;
   const visit=o=>{
-   if(!o.isMesh||!o.geometry?.attributes?.normal||o.userData.noDetail)return;
+   if(!o.isMesh||!grid&&(!o.geometry?.attributes?.normal||o.userData.noDetail))return;
    meshes++;
    const take=m=>{
-    if(!m||mats.has(m)||!m.isMeshStandardMaterial)return;
-    mats.add(m);
-    if(l===0){restore(m);return;}
-    const name=decorate(m,o,l);if(name){counts[name]=(counts[name]??0)+1;custom++;}
+    if(!m||mats.has(m))return;
+    if(grid&&m.isShaderMaterial&&m.lights)grid=null;
+    if(!o.geometry?.attributes?.normal)return;
+    if(m.isMeshStandardMaterial||grid&&(m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial)){
+     if(grid&&!grid.fits(m))grid=null;
+     mats.set(m,o);
+    }
    };
    if(Array.isArray(o.material))o.material.forEach(take);else take(o.material);
   };
-  if(l>0||changed||initial>0){scene.traverseVisible(visit);foreground?.scene?.traverseVisible(visit);}
+  if(l>0||changed||initial>0||grid){scene.traverseVisible(visit);foreground?.scene?.traverseVisible(visit);}
+  if(activeGrid!==grid){
+   if(activeGrid){
+    activeGrid.enable(false);
+    for(const entry of tracked){
+     const m=weak?entry.deref():entry;
+     if(m?.[SLOT]?.grid===activeGrid)restore(m);
+    }
+   }
+   grid?.enable(true);activeGrid=grid;
+  }
+  for(const [m,o] of mats){
+   if(!grid&&l===0){restore(m);continue;}
+   const name=decorate(m,o,o.userData.noDetail?0:l,grid);if(name){counts[name]=(counts[name]??0)+1;custom++;}
+  }
   initial=l;
   summary={meshes,standard:mats.size,affected:custom,counts};
  }

@@ -47,7 +47,7 @@ function grouping(h,marks,en){
  }
  return canvas;
 }
-export function rangeReport({h,btn,sheet,lang,result,entry,back}){
+export function rangeReport({h,btn,sheet,lang,result,entry,back,review=null}){
  const {course:c,reason,ok,shots,hits}=result,en=lang==='en',l=(f,g)=>en?g:f;
  const title=reason==='timeout'?l('Temps écoulé','Time up'):reason==='casualty'?l('Civil perdu','Civilian lost'):
   !ok?l('Exercice interrompu','Exercise failed'):c.errors?l('Tir à reprendre','Retrain'):l('Exercice réussi','Exercise passed');
@@ -75,5 +75,5 @@ export function rangeReport({h,btn,sheet,lang,result,entry,back}){
    h('dl',{},rows.map(([a,b])=>[h('dt',{},a),h('dd',{},b)])),
    h('small',{},l('Prêt rendu. La carrière reste inchangée.','Loan returned. Career unchanged.'))));
  sheet('C-02  /  '+c.spec[lang],body,[btn(l('Rejouer','Retry'),entry.replay,{cls:'main','data-retry':''}),
-  btn(l('Armurerie','Armory'),back,{'data-range-back':''})],670,back);
+  review,btn(l('Armurerie','Armory'),back,{'data-range-back':''})],670,back);
 }

@@ -118,3 +118,56 @@ export function createEnvironment(T,renderer,{lamp=0xffffff,wall=0x6b7274,floor=
  else{add(wall,.11,20,7,20,0,1.5,0,T.BackSide);add(floor,.1,20,.1,20,0,-1.9,0);for(const [x,z] of [[-5,-5],[5,-5],[-5,5],[5,5],[0,0]])add(lamp,7,3,.1,.5,x,4.9,z);for(const x of [-9.8,9.8])add(lamp,1.4,.1,.4,9,x,1,0);}
  const p=new T.PMREMGenerator(renderer),rt=p.fromScene(s,.03);p.dispose();s.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});return rt;
 }
+
+// A PMREM is rendered into a target with no CPU-side pixels. Three recreates
+// texture handles after context loss, but not the lighting in those targets.
+// A hidden view can still own the environment (including its wardrobe), and
+// two renderers must never exchange GPU resources.
+const environments=new WeakMap();
+function environmentCache(T,renderer){
+ const entries=new Map(),canvas=renderer.domElement;
+ canvas?.addEventListener?.('webglcontextlost',()=>{
+  for(const [key,e]of entries){
+   // Detach old-context framebuffers while the old renderer still owns them.
+   if(renderer.properties?.has?.(e.target)!==false)e.target.dispose();
+   if(!e.owners.size)entries.delete(key);
+  }
+ });
+ canvas?.addEventListener?.('webglcontextrestored',()=>{
+  for(const [key,e]of entries){
+   if(!e.owners.size){entries.delete(key);continue;}
+   // fromScene always allocates a new target in r180. Repopulate the same
+   // texture referenced by the live scene and by any hidden scene copies.
+   const before=renderer.getRenderTarget(),face=renderer.getActiveCubeFace(),level=renderer.getActiveMipmapLevel();
+   const fresh=createEnvironment(T,renderer,e.options);
+   try{
+    renderer.initRenderTarget(e.target);
+    renderer.setRenderTarget(fresh);
+    renderer.copyFramebufferToTexture(e.target.texture);
+   }finally{
+    renderer.setRenderTarget(before,face,level);
+    fresh.dispose();
+   }
+  }
+ });
+ environments.set(renderer,entries);
+ return entries;
+}
+export function environmentFor(T,renderer,key,options,scene,own){
+ const entries=environments.get(renderer)??environmentCache(T,renderer);
+ let e=entries.get(key);
+ if(!e){
+  e={options:{...options},target:createEnvironment(T,renderer,options),owners:new Map()};
+  entries.set(key,e);
+ }
+ if(scene&&own){
+  e.owners.set(scene,(e.owners.get(scene)??0)+1);
+  let live=true;
+  own.push({dispose(){
+   if(!live)return;live=false;
+   const n=e.owners.get(scene);
+   if(n===1)e.owners.delete(scene);else e.owners.set(scene,n-1);
+  }});
+ }
+ return e.target.texture;
+}

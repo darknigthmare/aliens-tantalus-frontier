@@ -1,3 +1,6 @@
+import {createSquadProgram} from './squad-program.mjs';
+import {dutyKit} from './field-doctrine.mjs';
+import {readWounds,hasInjury,recoverInjuries} from './crew-injuries.mjs';
 import {createFirstWatch} from './first-watch.mjs';
 import {createDispatchBook,issueManifest} from './dispatch-ledger.mjs';
 import {sightRepairCost} from './helmet-sight.mjs';
@@ -143,6 +146,15 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  const wallet=()=>{const c=campaign.state,b=board.state,w=war.state;return{req:c.uscmRequisitions+b.uscmRequisitions+w.uscmRequisitions-spent.req,credits:c.civilCredits+b.civilCredits+w.civilCredits-spent.credits};};
  const rankIndex=()=>RANKS.filter(r=>xp>=r[0]).length-1;
  const pay=(cost,kind='req')=>{if(wallet()[kind]<cost)return false;spent[kind]+=cost;return true;};
+ const program=createSquadProgram({
+  known,condition,injured,wallet,pay,cargo,note,day:()=>day,
+  deployed:id=>!!op&&(id===undefined||Object.hasOwn(op.squad??{},id)),
+  busy:()=>exercise||!!(op||duty.active||pods?.active||care.ended||radio.signed),
+  assigned:id=>[active,shelved].some(key=>key&&find(key)?.squad===id),
+  bookOut:id=>{squad=squad.filter(k=>k!==id);},
+  name:id=>recruit(id)?.name??SQUAD_NAMES[id]
+ },s?.program);
+ if(squad.some(program.inCare))throw Error('Patient still assigned to the squad');
  const isDone=m=>m.kind==='main'?campaign.state.completedChapters.includes(m.chapter):m.kind==='loyalty'?campaign.state.loyalMembers.includes(m.member):m.kind==='faction'?campaign.state.completedFactionArcs.includes(m.id):m.kind==='expedition'?board.state.completedIds.includes(m.id):done.includes(m.id);
  const radio=createDispatchBook({journal:campaign.distress,seed:profile.seed,war,solstice:()=>city,
   context:()=>({day,location,active,op,sol,standing,chapters:completed(),busy:!!duty.active||!!pods?.active||!!meeting?.accepted}),
@@ -252,10 +264,11 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(benefits.healing)for(const id in injured)injured[id]-=benefits.healing*.036;
    if(benefits.repair&&ship.hull>0)ship={...ship,hull:Math.min(100,ship.hull+benefits.repair*.16)};
    for(const [id,u] of Object.entries(park.units)){for(const k of ['hull','engine','glass'])u[k]=Math.min(100,u[k]+5);u.wheels=u.wheels.map(w=>Math.min(100,w+8));u.fuel=Math.min(RIDES[id].tank,u.fuel+RIDES[id].tank*.06);}
-   for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-5-benefits.morale*.6);c.fatigue=Math.max(0,c.fatigue-16-benefits.healing*.4);}
+   for(const c of Object.values(condition)){recoverInjuries(c);c.stress=Math.max(0,c.stress-5-benefits.morale*.6);c.fatigue=Math.max(0,c.fatigue-16-benefits.healing*.4);}
    if(roster.length<RECRUIT_PLACES&&nextRecruit!==null&&d>=nextRecruit){const q=makeRecruit(profile.seed,serial++);roster.push(q);nextRecruit=roster.length<RECRUIT_PLACES?d+REPLACEMENT_DAYS:null;note(`${q.name} rejoint le bord`,`${q.name} reports aboard`);}
    if(ship.life<30&&r()<.3)for(const id of squad)(condition[id]??=freshCondition()).fatigue=Math.min(100,(condition[id].fatigue??0)+20);
   }
+  program.advance();
   for(const [id,until] of Object.entries(injured))if(until<=day)delete injured[id];
   radio.update();
   return n;
@@ -307,7 +320,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   owns:id=>career.owns(id),unlocks:()=>career.unlockContext(),blocked:()=>!!op||duty.active});
  if(!duty.navigation.active&&Object.keys(FLEET).some(fleetWatch.contains))throw Error('Missing signed fleet visit');
  const career={
-  presets,watch:createFirstWatch(s?.watch),decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
+  program,presets,watch:createFirstWatch(s?.watch),decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor:armorScore(wardrobe.parts,plateLedger),turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},
   missions:missionList,mission:find,routeTo,advance,cityView,dispatch:radio.ui,
   // Chapter 1 is lived aboard: each station closes its own stage.
@@ -318,16 +331,48 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   },
   nextTask(){return completed()>0?null:campaign.chapters[0].stages[tasks.length]??null;},
   accept(id){if(sol)return {ok:false,reason:'sol'};const e=missionList().find(q=>q.mission.id===id);if(!e||!e.available)return {ok:false,reason:'locked'};if(e.mission.hub)return {ok:false,reason:'aboard'};
+   if(e.mission.squad&&program.inCare(e.mission.squad))return {ok:false,reason:'busy'};
    if(op&&radio.signed?.id===op.missionId)return {ok:false,reason:'deployed'};
    if(e.mission.dispatch){const issued=radio.admit(id);if(!issued.ok)return issued;}
    if(e.mission.kind==='training'){if(active&&active!==id&&!op)shelved=active;}else shelved=null;active=id;if(e.mission.kind==='contract')job={...e.mission.spec};return {ok:true,mission:e.mission};},
   abandon(cp=op){
-   radio.abandon(cp);
-   if(cp&&cp.missionId===active&&!loaned(find(active))){
-    readFieldGear(cp);returnPlates(plateLedger,cp.equipment);
-    if(cp.sight)recoverSight({sightIntegrity:cp.sight.integrity});
+   // Resolve the mission before releasing a signed distress order. Loans
+   // never go through the ordinary weapon, medic or casualty ledgers.
+   const m=active&&cp?.missionId===active?find(active):null;
+   const returning=!loaned(m);
+   let pack=null,medical=null;const team=[];
+   if(returning){
+    readFieldGear(cp);
+    if(cp.arsenal&&!m.weapons&&!m.unarmed){
+     const kit=createUscmArsenalLoadout(cp.arsenal),used=cp.optics?.used??0;
+     if(!Number.isFinite(used)||used<0||used>=1)throw Error('Invalid lamp consumption');
+     pack={returnedToRack:kit.droppedIds,arsenal:{...kit.checkpoint({leaveGround:true}),torchBatteryPct:Math.max(0,kit.torchCharge-used)}};
+    }
+    if(cp.medical)medical=createMedicalSurvivalSession(cp.medical);
+    for(const v of cp.fireteam?.members??[]){
+     if(!known(v?.id)||team.some(q=>q.id===v.id)||!Number.isFinite(v.nerve)||v.nerve<0||v.nerve>100)throw Error('Invalid returning Marine');
+     team.push({...v,...(v.wounds?{wounds:readWounds(v.wounds)}:{})});
+    }
    }
-   if(active&&op&&!/^training-/.test(active))conduct=Math.max(0,conduct-6);if((/^training-/.test(active??'')||meeting?.orbit)&&shelved){if(meeting?.orbit)meeting=null;active=shelved;shelved=null;op=null;return;}active=null;op=null;job=null;if(meeting?.accepted)meeting=null;},
+   radio.abandon(cp);
+   if(returning){
+    returnPlates(plateLedger,cp.equipment);
+    if(cp.sight)recoverSight({sightIntegrity:cp.sight.integrity});
+    if(pack)receiveKit(pack,true);
+    if(medical){career.medical=medical;shipPatient(career,cp);settleContact(career,Boolean(cp.contact));}
+    if(turretKit&&cp.sentries?.some(q=>!q.issue))turretKit=false;
+    for(const v of team){
+     const c=condition[v.id]??=freshCondition();
+     if(v.id!=='alden3'){
+      c.stress=v.nerve;
+      if(v.wounds){if(hasInjury(v.wounds))c.wounds=v.wounds;else delete c.wounds;}
+      if(cp.time>0)c.fatigue=Math.min(100,c.fatigue+Math.min(24,Math.ceil(cp.time/30)));
+     }
+     if(v.down)injured[v.id]=Math.max(injured[v.id]??0,day+(recruit(v.id)?8:6)-(v.safe?2:0));
+    }
+    squad=squad.filter(id=>!injured[id]);
+   }
+   if(active&&op&&!/^training-/.test(active))conduct=Math.max(0,conduct-6);if((/^training-/.test(active??'')||meeting?.orbit)&&shelved){if(meeting?.orbit)meeting=null;active=shelved;shelved=null;op=null;program.dock();return;}active=null;op=null;program.dock();job=null;if(meeting?.accepted)meeting=null;},
   // V223 — The long way home: a line convoy tows VESTA-6 to Earth and back. The March stays where it was left.
   get sol(){return sol?{...sol}:null;},
   solWhy(){return duty.active?'busy':completed()<1||career.nextTask()?'locked':sol?'here':active||op||meeting?'busy':null;},
@@ -396,7 +441,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   refuel(){const need=100-fuel,buy=Math.min(need,Math.floor(wallet().req/FUEL_COST));if(buy<=0)return {ok:false,reason:need?'funds':'full'};pay(buy*FUEL_COST);fuel+=buy;return {ok:true,bought:buy};},
   // Stranded without fuel or money: command tows the ship home, at the price of time.
   tow(){if(location==='OR-11')return {ok:false};advance(20);location='OR-11';fuel=Math.max(fuel,40);note('Remorquage jusqu\'à Kaldor-B','Towed back to Kaldor-B');return {ok:true};},
-  setSquad(ids){const list=[...new Set(ids)].filter(id=>known(id)&&!injured[id]).slice(0,3);squad=list;return [...squad];},
+  setSquad(ids){const list=[...new Set(ids)].filter(id=>known(id)&&!injured[id]&&!program.inCare(id)).slice(0,3);squad=list;return [...squad];},
   owns(id){return career.arsenal.state.carriedWeapons.includes(id)||unloaded.includes(id);},
   buyWeapon(id){
    const o=storeOffer(id),p=armProfile(id);
@@ -478,16 +523,28 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   heal(){return career.pods.active?{ok:false,reason:'busy'}:triage(career);},
   care,
   // A visit at the bedside, once a day: the drip, the dressing, a word.
-  tend(id){if(injured[id]){injured[id]-=TEND_DAYS;care.tended[id]=Math.floor(day);if(injured[id]<=day)delete injured[id];}},
-  salute(){care.salute=Math.floor(day);for(const c of Object.values(condition))c.stress=Math.max(0,c.stress-10);},
+  tend(id){if(injured[id]&&care.tended[id]!==Math.floor(day)){injured[id]-=TEND_DAYS;care.tended[id]=Math.floor(day);if(injured[id]<=day)delete injured[id];}},
+  salute(){if(!fallen.length||care.salute===Math.floor(day))return;care.salute=Math.floor(day);for(const c of Object.values(condition))c.stress=Math.max(0,c.stress-10);},
   // Only a career that chose it ends with its marine. The file stays; nobody plays it again.
   // Only a death counts, and only a real one: a drill or an archive kills nobody.
   mortal(result){const m=find(result.missionId);return Boolean(profile.permadeath&&!care.ended&&!result.ok&&['killed','latched'].includes(result.reason)&&m&&m.kind!=='archive'&&m.kind!=='training'&&!m.avp);},
-  end(result){if(!this.mortal(result))return false;const m=find(result.missionId);care.ended={day:Math.floor(day),fr:m.fr,en:m.en,reason:result.reason};note(`${profile.name} est mort au combat`,`${profile.name} was killed in action`);op=null;active=null;return true;},
+  end(result){if(!this.mortal(result))return false;const m=find(result.missionId);care.ended={day:Math.floor(day),fr:m.fr,en:m.en,reason:result.reason};note(`${profile.name} est mort au combat`,`${profile.name} was killed in action`);op=null;active=null;program.dock();return true;},
   rest(days=1){advance(days);care.health=Math.min(100,care.health+Math.max(0,days)*20);for(const c of Object.values(condition)){c.stress=Math.max(0,c.stress-22*days);c.fatigue=Math.max(0,c.fatigue-30*days);}for(let i=0;i<20;i++)career.medical.stepVitals(5,{resting:true,bleedRate:0});return day;},
   // --- Service life
   setSpecialty(id){const p=SPECIALTIES[id];if(!p||p.fixed||SPECIALTIES[profile.specialty].fixed||id===profile.specialty)return {ok:false};profile.specialty=id;advance(1);return {ok:true};},
-  mate(id,isolated=false){const q=recruit(id),c=condition[id]??freshCondition(),cls=q?.cls??{lindholm:'leader',zielinski:'pilot',marceau:'medic',deshmukh:'rifleman',mensah:'technician',alden3:'synthetic'}[id];return {id,name:q?.name??SQUAD_NAMES[id],recruit:q??null,cls,...c,...mateStats(id==='alden3'?{...c,stress:0,fatigue:0}:c,cls,isolated?perksOf(profile.specialty):duty.support(kitPerks(wardrobe,perksOf(profile.specialty))))};},
+  mate(id,isolated=false){
+   const q=recruit(id),c=condition[id]??freshCondition();
+   const cls=q?.cls??{lindholm:'leader',zielinski:'pilot',marceau:'medic',deshmukh:'rifleman',mensah:'technician',alden3:'synthetic'}[id];
+   const stats=id==='alden3'?{...c,stress:0,fatigue:0}:c,p=perksOf(profile.specialty);
+   const aid=isolated?p:duty.support(kitPerks(wardrobe,p));
+   // Isolate only the player's local command bonus. Deck support and
+   // binoculars retain their own, independent effects on accuracy.
+   const unaided=profile.specialty==='leader'&&!isolated?mateStats(stats,cls,duty.support(kitPerks(wardrobe))).aim:null;
+   const {wounds,...status}=c;
+   return {id,name:q?.name??SQUAD_NAMES[id],recruit:q??null,cls,...status,...mateStats(stats,cls,aid),
+    ...(!isolated&&wounds?{wounds:readWounds(wounds)}:{}),...(!isolated&&program.role(id)?{qualification:program.role(id)}:{}),
+    ...(unaided===null?{}:{unaided})};
+  },
   crewIds(){return [...Object.keys(SQUAD_NAMES),...roster.map(q=>q.id)];},
   repairShip(k){const cost=repairCost(ship[k]??100);if(!(k in ship)||ship[k]>=100)return {ok:false,reason:'full'};if(cargo.parts>=2&&wallet().req<cost){cargo.parts-=2;}else if(!pay(cost))return {ok:false,reason:'funds'};ship={...ship,[k]:100};advance(1);return {ok:true,cost};},
   roughLanding(q){if(q!=='clean')ship=wearShip(ship,{hit:q==='hard'?8:3,system:'hull'},'land'+day);},
@@ -541,6 +598,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    const isolated=['training','archive'].includes(m.kind)||m.avp;
    const base=kitPerks(wardrobe,perksOf(profile.specialty));
    const perks=m.archiveIsolated?{hms:kitPerks(wardrobe).hms}:{...isolated?base:duty.support(base),
+    ...(!exercise&&dutyKit(m)?{program:program.issue(),localCommand:profile.specialty==='leader'}:{}),
     equipment:equipmentIssue(wardrobe,isolated?undefined:plateLedger),technician:profile.specialty==='technician',startHealth:isolated?100:care.health,sightIntegrity:isolated?100:sightIntegrity};
    if(op&&op.missionId===m.id)return {mission:m,resume:op,squad:Object.keys(op.squad),difficulty:profile.difficulty,turret:false,perks,roster:Object.fromEntries(Object.keys(op.squad).map(id=>[id,career.mate(id,isolated)])),...rideFor(m)};
    const team=m.squad&&!squad.includes(m.squad)?[m.squad,...squad].slice(0,3):squad,kit=missionLoad();
@@ -563,21 +621,26 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
     result={...result,partial:share};
    }
    if(result.m577Cargo)apcCargo.updateVehicle(result.m577Cargo,result.missionId);
-   op=null;active=null;const boarded=m.kind==='encounter'?meeting?.orbit??null:null;if((m.kind==='training'||boarded)&&shelved){if(find(shelved))active=shelved;shelved=null;}const report={lost:[],medals:[],...(response?{dispatch:response}:{})},isolated=m.kind==='archive'||m.kind==='training'||m.avp,first=!isDone(m);
+   op=null;active=null;program.dock();const boarded=m.kind==='encounter'?meeting?.orbit??null:null;if((m.kind==='training'||boarded)&&shelved){if(find(shelved))active=shelved;shelved=null;}const report={lost:[],medals:[],...(response?{dispatch:response}:{})},isolated=m.kind==='archive'||m.kind==='training'||m.avp,first=!isDone(m);
    stats.kills+=result.kills;stats.shots+=result.shots;stats.hits+=result.hits;stats.missions++;if(!result.ok)stats.failed++;
    if(result.ride&&park.units[result.ride.id]){park.units[result.ride.id]=readUnit(result.ride.id,result.ride);if(result.ride.lost)note(`${RIDES[result.ride.id].fr} remonté sur câble : à remettre en état`,`${RIDES[result.ride.id].en} winched back aboard: needs work`);if(result.ok&&result.ride.salvage){report.salvage=result.ride.salvage*PALLET_PAY;spent.req-=report.salvage;note(`${result.ride.salvage} châssis de fret ramenés`,`${result.ride.salvage} freight frames brought back`);}}
    if(!isolated){stats.civiliansSaved+=result.civiliansSaved;stats.civiliansLost+=result.civiliansLost;
     // Era records run on their own sealed kit: nothing they do reaches the ship's armoury or infirmary.
     if(!m.weapons&&!m.unarmed)receiveKit(result,true);career.medical=createMedicalSurvivalSession(result.medical);shipPatient(career,result);recoverSight(result);returnPlates(plateLedger,result.equipment);settleContact(career,Boolean(result.contact));
     const fate=rng('fate'+profile.seed+Math.floor(day)+m.id);
-    for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<(result.evacuated?.includes(id)?.08:.45)){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6)-(result.evacuated?.includes(id)?2:0);}
+    for(const id of result.squadHurt){const q=recruit(id);if(q&&fate()<(result.evacuated?.includes(id)?.08:.45)){roster.splice(roster.indexOf(q),1);fallen.push({name:q.name,day:Math.floor(day),fr:m.fr,en:m.en});report.lost.push(q.name);program.forget(id);delete condition[id];nextRecruit??=Math.floor(day)+REPLACEMENT_DAYS;note(`${q.name} est mort au combat`,`${q.name} was killed in action`);}else injured[id]=day+(q?8:6)-(result.evacuated?.includes(id)?2:0);}
     // Mission-mandated companions can replace a shipboard selection. Only actual participants earned a tour.
     const deployed=result.fireteam?Object.keys(result.fireteam).filter(known).slice(0,3):squad;
+    const respite=program.finish(result);
     for(const id of deployed){
      const c=condition[id]??=freshCondition(),field=result.fireteam?.[id]?.stress,q=recruit(id);
      const stress=Number.isFinite(field)?Math.max(0,Math.min(100,field)):c.stress;
      c.stress=id==='alden3'||q?.cls==='synthetic'?0:Math.min(100,stress+(report.lost.length?25:0)+Math.min(30,6+result.kills*.7));
-     c.fatigue=Math.min(100,c.fatigue+24);if(result.ok)c.xp=Math.min(12,c.xp+1);if(q)q.missions++;
+     const wounds=result.fireteam?.[id]?.wounds;
+     if(wounds!==undefined&&id!=='alden3'){
+      if(hasInjury(wounds))c.wounds=readWounds(wounds);else delete c.wounds;
+     }
+     c.fatigue=Math.min(100,c.fatigue+24-respite);if(result.ok)c.xp=Math.min(12,c.xp+1);if(q)q.missions++;
     }
     for(const id of Object.keys(condition))if(!known(id))delete condition[id];
     squad=squad.filter(id=>!injured[id]&&known(id));
@@ -641,7 +704,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];delete yard.state.shifts[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){const manifest=fleetWatch.checkpoint();const state={version:1,profile:{...profile},day,location,fuel,xp,armor:armorScore(wardrobe.parts,plateLedger),plateLedger:{...plateLedger},turretKit,op:op?structuredClone(op):null,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:readWardrobe(wardrobe),rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),...(manifest?{fleetWatch:manifest}:{}),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};
+   ...(program.recorded?{program:program.checkpoint()}:{}),presets:presets.checkpoint(),sightIntegrity,watch:career.watch.checkpoint(),pods:career.pods.checkpoint(),decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),...(manifest?{fleetWatch:manifest}:{}),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};
    // Opening an older slot is a read. Publish the new dispatch ledger and
    // hardware defaults only with the first actual change to that career.
    if(legacy){

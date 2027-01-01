@@ -48,6 +48,7 @@ const T={
  optAA:['Anticrénelage','Anti-aliasing'],optAAauto:['Automatique','Automatic'],optAAedge:['Lissage des contours','Edge filter'],
  optAAcoverage:['Contours sur deux images','Two-frame edges'],
  optAdaptive:['Fréquence visée','Target frame rate'],optRendering:['Rendu avancé','Advanced rendering'],
+ optExtendedLights:['Éclairage local étendu','Extended local lighting'],
  optMaterials:['Détails des matériaux','Material detail'],optContact:['Occlusion de contact','Contact occlusion'],
  optAtmosphere:['Couches du ciel et météo planétaire','Atmosphere and planetary weather'],
  optVolumes:['Brouillard volumétrique','Volumetric fog'],optTemporal:['Stabiliser le brouillard','Stabilise fog'],

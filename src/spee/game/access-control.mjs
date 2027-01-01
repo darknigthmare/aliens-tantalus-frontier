@@ -37,7 +37,7 @@ export function attachAccess(site,{devices=[],aboard=false,mission=null,enabled=
    if(secured)mount(d,'door/'+d.id,'door',ward?'QUARANTINE':rooms.includes('armory')?'C-02':d.id.toUpperCase(),!ward);
   }
   for(const dev of devices)if(dev.kind==='keypad'){
-   const label=aboard?({flightDeck:'C-03',stores:'C-02',sleep1:'CRYO 01',sleep5:'CRYO 05'}[dev.id]??dev.id):'OPS '+(1+dev.index);
+   const label=aboard?({flightDeck:'C-03',stores:'C-02','squad-recovery':'B · MED',sleep1:'CRYO 01',sleep5:'CRYO 05'}[dev.id]??dev.id):'OPS '+(1+dev.index);
    const name=mission?.objectives?.[dev.index]?.stage??'';
    mount(dev,'post/'+(aboard?dev.id:dev.index),aboard?'fixture':'objective',label,!aboard&&!/airlock|pressure|quarantine/i.test(name));
   }

@@ -24,13 +24,21 @@ export function issueTacticalOrder(s,{type,assigneeId=null,targetId=null,positio
  return {squad:{...s,tacticalOrder},accepted:true};
 }
 
+// V176 live values, shared with the V190 exercise. A rank alone has no effect
+// if its owner cannot reach this element.
+export const RALLY=Object.freeze({range:8,recovery:35,seconds:26,leaderRange:9});
+export const activeLeader=m=>m.status==='active'&&m.vitals.health>0&&!m.synthetic&&
+ (m.role==='leader'||m.rank==='sergeant');
+export const nearMember=(a,b,r)=>Array.isArray(a.position)&&Array.isArray(b.position)
+ ?Math.hypot(...a.position.map((v,i)=>v-b.position[i]))<=r:true;
 export function stepSquadStress(s,dt,{threatLevel=0,darkness=false,empJammed=false,safeZone=false,leaderPresent=false}={}){
  if(!Number.isFinite(dt)||dt<=0||dt>10||!Number.isFinite(threatLevel)||threatLevel<0||threatLevel>1)throw Error('Invalid stress step');
- const hasLeader=leaderPresent||s.members.some(m=>m.status==='active'&&m.vitals.health>0&&(m.role==='leader'||m.rank==='sergeant'));
+ const leaders=s.members.filter(q=>activeLeader(q)&&stressCategory(q.vitals.stress)==='steady');
  const members=s.members.map(m=>{
   if(m.status!=='active'||m.vitals.health<=0)return m;
   if(m.synthetic||m.role==='synthetic')return {...m,vitals:{...m.vitals,stress:0},stressState:'steady'};
   const rawGain=safeZone?-12:(threatLevel*18+(darkness?6:0)+(empJammed?8:0));
+  const hasLeader=leaderPresent||leaders.some(q=>nearMember(q,m,RALLY.leaderRange));
   const scaledGain=rawGain>0&&hasLeader?rawGain*0.65:rawGain;
   const stress=Math.max(0,Math.min(100,Math.round((m.vitals.stress+scaledGain*dt)*100)/100));
   return {...m,vitals:{...m.vitals,stress},stressState:stressCategory(stress)};

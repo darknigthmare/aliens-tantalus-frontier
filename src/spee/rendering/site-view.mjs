@@ -9,12 +9,13 @@ import {buildTrees,buildGrass} from './flora.mjs';
 import {propSize,rng,CELL} from '../game/site.mjs';
 import {mat,buildDropship,buildApc,buildLoader,buildSentry,buildEgg,buildFacehugger,animateFacehugger,buildWeapon} from './figures.mjs';
 import {machineReady,buildMany,buildMachine,machineParts} from './machine-models.mjs';
-import {mapSet,tileNoise,enhance,shared,createEnvironment} from './surface-maps.mjs';
+import {mapSet,tileNoise,enhance,shared,environmentFor} from './surface-maps.mjs';
 import {opticalDepth,SCATTER} from './atmosphere.mjs';
 import {createSentryCommandView} from './sentry-command-view.mjs';
 import {cutShaftSlabs,shaftCollarGeometry} from './rpg-floor-view.mjs';
 import {createDeckClipView} from './deck-clip-view.mjs';
 import {createInteriorVisibility} from './interior-visibility.mjs';
+import {createRoomLights} from './clustered-lamps.mjs';
 import {createHadleyOpsView} from './hadley-ops-view.mjs';
 import {createHadleyTableScreen} from './hadley-table-screen.mjs';
 
@@ -254,7 +255,7 @@ export function buildColonyBuilding(T,b){
  const out=fuse(T,g);out.position.set(b.x,0,b.z);out.rotation.y=b.yaw??0;return out;
 }
 
-const envs=new Map();export function environmentFor(T,renderer,key,o){if(!envs.has(key))envs.set(key,createEnvironment(T,renderer,o).texture);return envs.get(key);}
+export {environmentFor};
 export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,quality=1,renderer=null,motorPaint=null}={}){
  const root=new T.Group();scene.add(root);const pal=PALETTES[site.look??site.env]??PALETTES.colony,own=[],ctx={n:0,own,rock:null,specimens:[]},S={...(SKIES[skyName]??SKIES.night),...(site.underwater?DEEP:HAZARD_SKY[hazard]??{})};
  const keep=o=>{own.push(o);return o;},outdoor=!site.indoor||site.rooms.some(r=>r.open);
@@ -345,7 +346,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  scene.fog=new T.Fog(outdoor&&!site.indoor?new T.Color(S.low).multiplyScalar(.8):pal.fog,site.indoor?(quality>.5?26:14):site.colony?70:26,site.indoor?(quality>.5?95:52):site.colony?260:(S.rain||S.snow||S.dust?120:165));
  if(site.underwater)scene.fog=new T.Fog(0x0f3a41,2,46);
  // Image light and floor mirror.
- const env=renderer?environmentFor(T,renderer,site.indoor&&!site.rooms[0]?.open?'in'+pal.lamp:'out'+S.top,site.indoor&&!site.rooms[0]?.open?{lamp:pal.lamp}:{lamp:S.sun,top:S.top,low:S.low,floor:S.ground}):null;
+ const env=renderer?environmentFor(T,renderer,site.indoor&&!site.rooms[0]?.open?'in'+pal.lamp:'out'+S.top,site.indoor&&!site.rooms[0]?.open?{lamp:pal.lamp}:{lamp:S.sun,top:S.top,low:S.low,floor:S.ground},scene,own):null;
  scene.environment=env;scene.environmentIntensity=lived(site)?1.5:site.indoor?.55:.7;if(env)amb.intensity*=.75;
  shared.caustic.value=site.underwater?2.4:0;shared.wet.value=site.underwater?0:S.rain?1:S.snow?.35:0;shared.planarOn.value=0;
  const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mcam)mcam.layers.enable(2);if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
@@ -353,10 +354,7 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  const previousEye=new T.Vector3(),previousAim=new T.Vector3(),glass=shared.planarOn.value;
  let lastReflection=-1,previousFov=0,previousAspect=0,reflectionCount=0;
  let time=0,lighting={alarm:0,dark:false,off:false};const sm=new T.Matrix4(),sp=new T.Matrix4();
- function lightAt(eye){
-  const {alarm,dark,off}=lighting,near=site.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);
-  pool.forEach((p,i)=>{const q=near[i];if(!q){p.intensity=0;return;}p.position.set(q.l.x,q.l.y-.35,q.l.z);const f=q.l.flicker?(Math.sin(time*23+i)+Math.sin(time*7.3+q.l.x)>.35?1:.12):1,fade=Math.max(0,1-Math.sqrt(q.d)/34);p.intensity=(q.l.outdoor?26:lived(site)?34:21)*f*fade*(dark?.05:1)*(off&&!q.l.outdoor?i<1?.1:0:1)*(height>4?1.7:1);p.color.set(off||alarm>0&&i%2?0xff3b22:pal.lamp);});
- }
+ const illumination=createRoomLights(T,scene,renderer,site,pool,{tone:pal.lamp,lived:lived(site)});
 
  const deckClip=createDeckClipView(T,renderer,site,own),outdoorDeck=site.exterior?.deck??site.rooms.find(r=>r.open)?.deck;
  deckClip.apply(root,[skyMesh,ground]);deckClip.update(site.spawn);
@@ -367,13 +365,12 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
   props.push(...lampMeshes,...doors.map(q=>q.lm));
  }
  const visibility=site.indoor&&renderer?createInteriorVisibility(T,scene,root,{walls,structure,props}):null;
- return {root,visibility,precipitation:weather,specimens:ctx.specimens,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
+ return {root,visibility,illumination,precipitation:weather,specimens:ctx.specimens,palette:pal,sky:S,land:new T.Color(S.ground).multiplyScalar(1.15),ambient:amb,sun,
   // Air for the volumetric pass.
   air:{colour:site.underwater?new T.Color(0x0f3a41):new T.Color(site.indoor?pal.fog:S.low).multiplyScalar(site.indoor?.55:.32),density:site.underwater?.075:site.indoor?(lived(site)?.012:grown?.05:.034):S.dust||S.snow?.02:S.rain?.013:.006,maxD:site.indoor?34:60,lights:pool,sun:site.indoor?null:sun,sunPower:.55,floorY:0,sky:outdoor&&!site.underwater?{open:!site.indoor,dir:new T.Vector3(...SUN).normalize(),colour:new T.Color(S.sun),far:new T.Color(S.low).multiplyScalar(.8),tau:new T.Vector3(...opticalDepth(new T.Color(S.top).toArray(),new T.Color(S.low).toArray())),power:S.power*(S.rain||S.dust||S.snow?.55:1)}:null},
   rainy:Boolean(S.rain)&&!site.underwater,
   withCameraLighting(eye,draw){
-   const previous=pool.map(p=>({p,position:p.position.clone(),color:p.color.clone(),intensity:p.intensity}));
-   try{lightAt(eye);return draw();}finally{visibility?.restore();for(const {p,position,color,intensity} of previous){p.position.copy(position);p.color.copy(color);p.intensity=intensity;p.updateMatrixWorld(true);}}
+   try{return illumination.withCamera(eye,draw);}finally{visibility?.restore();}
   },
   get reflectionCount(){return reflectionCount;},
   reflect(camera,hidden=[],policy={}){
@@ -418,13 +415,12 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    if(slide)for(const q of doors){if(q.open===q.d.open)continue;q.open=q.d.open;const o=q.d.motion?.swing?1:q.open*q.open*(3-2*q.open);for(const {s,g} of slide){sm.makeRotationY(q.d.axis==='x'?Math.PI/2:0);sm.setPosition(q.d.x,0,q.d.z);if(site.authored){sp.makeScale(q.d.width/2.4,1,1);sm.multiply(sp);}sp.makeTranslation(s*(.6+o*1.14),0,0);sm.multiply(sp);for(const m of g.children){m.setMatrixAt(q.i,sm);m.instanceMatrix.needsUpdate=true;}}}
    for(const {d,leaves,lm} of doors){const o=d.open*d.open*(3-2*d.open);if(leaves&&d.motion?.swing)for(const leaf of leaves)leaf.visible=false;if(leaves)leaves[0].position.x=-o*(d.width/2-.04);if(leaves)leaves[1].position.x=o*(d.width/2-.04);lm.material=d.welded||d.mode==='crank'&&!d.jacked?mat('dl1',0x140200,{emissive:0xff3a1a,glow:2}):d.mode==='panel'&&d.open<.5?mat('dl2',0x140a00,{emissive:0xffa62a,glow:1.8}):mat('dl0',0x021007,{emissive:0x4dff9a,glow:1.8});}
    for(const {lm} of doors)deckClip.apply(lm);
-   // Only the closest lamps are real lights; the others stay emissive tubes.
-   lightAt(eye);
+   illumination.update(eye,lighting,time);
    if(skyMesh){skyMesh.position.set(eye.x,0,eye.z);skyMesh.material.uniforms.time.value=time;}
    if(sun&&sun.castShadow){sun.target.position.set(eye.x,0,eye.z);sun.position.set(eye.x+SUN[0],SUN[1],eye.z+SUN[2]);}
    if(this.air.sky&&site.indoor)this.air.sky.open=outsideAt(eye);
    if(weather){weather.visible=outsideAt(eye);const {fall,wind}=weather.userData;weather.position.set(eye.x+(time*wind%25)-12.5,-(time*fall%11),eye.z);}
   },
-  dispose(){visibility?.dispose();deckClip.dispose();release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
+  dispose(){visibility?.dispose();illumination.dispose();deckClip.dispose();release(root);scene.remove(root);for(const o of own)o.dispose?.();scene.fog=null;scene.environment=null;shared.planarOn.value=0;}
  };
 }

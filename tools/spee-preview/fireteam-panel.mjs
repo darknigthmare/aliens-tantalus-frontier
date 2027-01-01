@@ -1,3 +1,4 @@
+import {abilityBar,callDetail,abilityHud} from './tactical-panel.mjs';
 import './fireteam.css';
 
 const titles={
@@ -54,6 +55,7 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
   if(e.type==='squadCallout'){
    say(e.memberName,opt.lang==='en'?e.en:e.text,4.6);return;
   }
+  if(e.type==='squadSkill'){audio.play('ok');return;}
   if(e.type==='rearPing'){audio.play('trackerPing',e);return;}
   if(e.type==='squadBoard'){note(name(G.op.mates.find(m=>m.id===e.id))+' · '+word('aboard'));return;}
   if(e.type==='tactical'){
@@ -81,7 +83,7 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
     h('span',{cls:'ft-stock'},h('span',{},'M41A '+ammo),h('span',{},'M314 '+norm(q.trackerBattery)+' %')),
     h('span',{cls:'ft-stock'},h('span',{},pair(['Soudure ','Welder '])+norm(q.welderFuel)+' %'),
      h('span',{},q.medic?pair(['Soins ','Aid '])+q.dressings:pair(['Lampe ','Light '])+norm(q.torchBattery)+' %')),
-    comm?h('small',{cls:'ft-link'},comm):null
+    callDetail(q,{h,L,pair}),comm?h('small',{cls:'ft-link'},comm):null
    ],()=>choose('marine',q.id,'who-'+q.id),{cls:'ft-marine','data-ft':'who-'+q.id,'data-state':cond,
     'aria-pressed':String(m===q),disabled:!!(q.down||q.extracted||q.aboard)});
   });
@@ -117,6 +119,11 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
   const transfer=m?t.rearm(m.id,false):null;
   const pass=()=>{const r=t.rearm(m.id);if(r.ok){note('M41A · +'+r.rounds+' · '+name(m));close();}else{state.info=word(r.reason);refresh('share');}};
   const current=t.task;
+  const abilities=abilityBar({op,h,btn,pair,bar,act:id=>{
+   const used=t.skills.use(id);
+   if(used.ok)close();else{audio.play('refuse');refresh();}
+  }});
+  if(!team.length){body.replaceChildren(abilities);return;}
   body.replaceChildren(
    h('div',{cls:'ft-summary'},
     btn(pair(['Affectation auto','Auto assign']),()=>choose('marine',null,'auto'),{'data-ft':'auto','aria-pressed':String(!m)}),
@@ -127,7 +134,7 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
     h('small',{},state.info??(m?(transfer.ok?pair(['Ma réserve','My reserve'])+' · M41A '+stock.reserve:word(transfer.reason)):
      pair(['Choisissez un équipier pour lui donner des munitions.','Select a Marine to share ammunition.']))),
     m?btn(pair(['Donner ','Give '])+(transfer.ok?transfer.rounds+' ':'')+'M41A',pass,{'data-ft':'share',disabled:!transfer.ok}):null),
-   h('div',{cls:'ft-groups'},
+   ...(abilities?[abilities]:[]),h('div',{cls:'ft-groups'},
     h('section',{},h('h3',{},pair(['Ordres tactiques','Tactical orders'])),tactical),
     h('section',{},h('h3',{},pair(['Déplacement et appui','Movement and support'])),orders.map((order,i)=>
      btn([h('kbd',{},i+1),h('span',{},L(order))],()=>basic(i),{'data-ft':'basic-'+order,'aria-pressed':String(!current&&op.order===order)})))));
@@ -135,17 +142,18 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
   if(selection)body.querySelector('[data-ft="'+selection+'"]')?.focus({preventScroll:true});
  }
  function open(){
-  const op=G.op;if(!op?.fireteam||!op.mates.length||G.panel||op.status!=='active')return;
+  const op=G.op;if(!op?.fireteam||!op.mates.length&&!op.fireteam.skills?.present||G.panel||op.status!=='active')return;
   const body=h('div',{cls:'fireteam-panel'});
   state={op,body};refresh();
   sheet(L('kOrder'),body,[],896,close);
-  queueMicrotask(()=>body.querySelector('.ft-order button:not(:disabled),[data-ft="basic-follow"]')?.focus({preventScroll:true}));
+  queueMicrotask(()=>body.querySelector('.ft-ability:not(:disabled),.ft-order button:not(:disabled),[data-ft="basic-follow"]')?.focus({preventScroll:true}));
  }
  function key(e){
   if(!state||!state.body.isConnected||!G.panel)return false;
   const code=meaning(e.code),digit=/^(Digit|Numpad)[0-9]$/.test(e.code)?e.code.slice(-1):code==='KeyL'?'L':null;
   if(code!=='KeyX'&&digit===null)return false;
   e.preventDefault();if(e.repeat)return true;
+  if(!state.op.mates.length){if(code==='KeyX')close();return true;}
   if(code==='KeyX')basic((orders.indexOf(state.op.order)+1)%orders.length);
   else if(+digit>=1&&+digit<=6)basic(+digit-1);
   else{
@@ -156,12 +164,14 @@ export function createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pa
  }
  function hud(op){
   const t=op.fireteam,q=t.task,order=status(op,q),rows=op.mates.map(m=>[m,condition(m),t.connected(m)]);
-  const key=rows.map(([m,c,ok])=>[m.id,m.hp|0,c,m.roleNow,ok,m.rounds,!!m.reloading].join()).join('|')+order+opt.lang+keyName('KeyX');
-  put('sqd',key,()=>rows.length?h('div',{cls:'ft-hud'},
+  const skills=abilityHud(t,rows,pair);
+  const key=skills.join('|')+rows.map(([m,c,ok])=>[m.id,m.hp|0,c,m.roleNow,ok,m.rounds,!!m.reloading].join()).join('|')+order+opt.lang+keyName('KeyX');
+  put('sqd',key,()=>rows.length||t.skills?.present?h('div',{cls:'ft-hud'},
    rows.map(([m,c,ok])=>h('div',{cls:'ft-person','data-state':c},
     h('span',{},h('b',{},name(m)),h('i',{},!ok&&!m.extracted&&!m.down&&!m.aboard?'×':c==='steady'?m.reloading?'…':m.rounds:word(c))),
     bar(m.hp,m.max))),
-   h('small',{},h('b',{},touchDevice?pair(['Ordre','Order']):keyName('KeyX')),order)
+   skills.map(line=>h('small',{},line)),
+   h('small',{},h('b',{},touchDevice?pair(['Ordre','Order']):keyName('KeyX')),rows.length?order:pair(['Kit tactique','Tactical kit']))
   ):null);
  }
  return {open,key,hud,event};

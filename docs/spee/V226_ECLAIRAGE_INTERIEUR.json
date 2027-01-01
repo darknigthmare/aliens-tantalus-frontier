@@ -1,0 +1,1039 @@
+{
+  "project": "USCM SPEE V226 · Éclairage des grands intérieurs · WebGL 2, Three.js r180",
+  "candidates": [
+    {
+      "technology": "light-clustering",
+      "status": "runtime_verified",
+      "evidence": [
+        "lamp-cells.mjs, clustered-lamps.mjs et verify-clustered-lamps.mjs",
+        "51 intérieurs au-delà de sept lampes et 34 365 sondes de couverture de leurs cellules. Un atlas immuable de 716 800 octets au maximum dans le catalogue testé."
+      ],
+      "source": "USCM SPEE / WebGL 2 / Three.js DataTexture",
+      "next_action": "Évaluer la durée de création de nouvelles cartes fortement superposées.",
+      "fallback": "Groupe de proximité si le lieu déborde du budget.",
+      "rank": [
+        5,
+        5,
+        2,
+        2
+      ],
+      "score": 6.25
+    },
+    {
+      "technology": "clustered-shading",
+      "status": "benchmarked",
+      "evidence": [
+        "clustered-material.mjs et intégration du calcul direct dans material-layers.mjs, commandes dans game-main.mjs",
+        "Écart maximal de un niveau sur 255 face aux dix-neuf lampes natives du hangar. 33 différences sur 995 328 pixels. Trois essais à configuration constante par variante."
+      ],
+      "source": "Olsson, Billeter et Assarsson, Clustered Deferred and Forward Shading, 2012. Adaptation en repère du lieu.",
+      "next_action": "Mesurer les compilations à froid et le coût de la boucle dynamique sur GPU mobile et dédié.",
+      "fallback": "Option désactivée initialement, retour aux lampes de proximité en cas de pression.",
+      "rank": [
+        5,
+        4,
+        3,
+        3
+      ],
+      "score": 3.33
+    },
+    {
+      "technology": "forward-lighting",
+      "status": "benchmarked",
+      "evidence": [
+        "Groupe natif de trois, cinq ou sept lampes. Phase fixe par source à sept et contrôle des flux casque. Dix-neuf sources natives uniquement dans le banc de référence."
+      ],
+      "source": "USCM SPEE / Three.js r180",
+      "next_action": "Conserver le choix actuel par défaut et le repli sans ressource supplémentaire.",
+      "fallback": "Lampes natives ponctuelles et éclairages mobiles existants.",
+      "rank": [
+        4,
+        5,
+        1,
+        1
+      ],
+      "score": 10
+    },
+    {
+      "technology": "Restauration WebGL 2 des scènes actives et masquées",
+      "status": "runtime_verified",
+      "evidence": [
+        "context-bindings.mjs et surface-maps.mjs. Reprise simultanée du jeu et de la scène de pause, puis de la relecture. Tests dédiés des ressources communes à plusieurs scènes."
+      ],
+      "source": "Three.js r180, WebGL 2 et contrôles de coupure par WEBGL_lose_context",
+      "next_action": "Vérifier sur les GPU cibles et à la prochaine mise à jour de Three.js.",
+      "fallback": "Détachement uniquement pendant la perte confirmée du contexte.",
+      "rank": [
+        5,
+        4,
+        2,
+        2
+      ],
+      "score": 5
+    },
+    {
+      "technology": "Regroupement par tuiles écran et profondeur pour toutes les lampes mobiles",
+      "status": "deferred",
+      "evidence": [
+        "La densité mesurée concerne les plafonniers fixes. Les sources mobiles et leurs ombres gardent leur fonctionnement natif."
+      ],
+      "source": "USCM SPEE / mesures de cette scène",
+      "next_action": "Réexaminer pour des théâtres à nombreuses sources mobiles simultanées.",
+      "fallback": "Grille fixe par intérieur et budget volumétrique de huit sources locales.",
+      "rank": [
+        2,
+        2,
+        5,
+        4
+      ],
+      "score": 0.44
+    }
+  ],
+  "rank_order": [
+    "benefit",
+    "confidence",
+    "effort",
+    "risk"
+  ],
+  "score": "benefit × confidence / (effort + risk)",
+  "environment": "Chromium 154.0.8037.57 sur machine partagée. Les temps GL correspondent à un pilote logiciel. Cadence et mémoire vidéo matérielles inconnues.",
+  "catalogue": {
+    "seed": 2183,
+    "indoor": 56,
+    "over_seven": 51,
+    "checked_positions": 34365,
+    "peak_lamps_in_cell": 13,
+    "mean_bytes": 70797,
+    "mean_bytes_before_geometry_refresh": 70837,
+    "max_bytes": 716800
+  },
+  "hangar": {
+    "lamps": 19,
+    "grid_bytes": 38912,
+    "cells": 1365,
+    "occupied": 1214,
+    "peak": 13,
+    "probe_floor": {
+      "total": 28160,
+      "averagePacket": 7.661363636363636,
+      "averageInReach": 4.89921875
+    },
+    "handover_fields": [
+      "delta_over_3",
+      "peak",
+      "mae"
+    ],
+    "handover": {
+      "ud4l": {
+        "cells": [
+          0,
+          1,
+          0.0018486
+        ],
+        "reference": [
+          0,
+          1,
+          0.0018527
+        ],
+        "pool": [
+          14244,
+          255,
+          3.2623939
+        ],
+        "before_rank": [
+          14244,
+          255,
+          3.2623939
+        ]
+      },
+      "crates": {
+        "cells": [
+          0,
+          1,
+          0.0016598
+        ],
+        "reference": [
+          0,
+          1,
+          0.0016758
+        ],
+        "pool": [
+          25087,
+          255,
+          3.8895118
+        ],
+        "before_rank": [
+          25087,
+          255,
+          3.8895118
+        ]
+      },
+      "alarm": {
+        "cells": [
+          0,
+          1,
+          0.000864
+        ],
+        "reference": [
+          0,
+          1,
+          0.0008681
+        ],
+        "pool": [
+          15437,
+          255,
+          3.2991255
+        ],
+        "before_rank": [
+          50217,
+          255,
+          6.64169
+        ]
+      },
+      "gate": {
+        "cells": [
+          0,
+          1,
+          0.0022224
+        ],
+        "reference": [
+          0,
+          1,
+          0.0022505
+        ],
+        "pool": [
+          19907,
+          255,
+          4.2140279
+        ],
+        "before_rank": [
+          18083,
+          255,
+          1.6231192
+        ]
+      },
+      "dark": {
+        "cells": [
+          0,
+          1,
+          0.0001487
+        ],
+        "reference": [
+          0,
+          1,
+          0.0001487
+        ],
+        "pool": [
+          635,
+          234,
+          0.3083888
+        ]
+      },
+      "failure": {
+        "cells": [
+          0,
+          0,
+          0
+        ],
+        "reference": [
+          0,
+          0,
+          0
+        ],
+        "pool": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "native_reference": {
+      "pool": {
+        "pixels": 995328,
+        "changed": 555193,
+        "delta_over_3": 347420,
+        "peak": 255,
+        "mae": 7.52659961
+      },
+      "cells": {
+        "pixels": 995328,
+        "changed": 33,
+        "delta_over_3": 0,
+        "peak": 1,
+        "mae": 1.105e-05
+      }
+    }
+  },
+  "material_probe": {
+    "captures": [
+      {
+        "k": "pool",
+        "step": 0,
+        "peak": 251,
+        "large": 37133,
+        "mae": 9.143197016460906,
+        "energy": 8521862
+      },
+      {
+        "k": "cells",
+        "step": 0,
+        "peak": 1,
+        "large": 0,
+        "mae": 2.0093878600823045e-05,
+        "energy": 10796981
+      },
+      {
+        "k": "pool",
+        "step": 1,
+        "peak": 247,
+        "large": 36679,
+        "mae": 7.151447563014403,
+        "energy": 6578802
+      },
+      {
+        "k": "cells",
+        "step": 1,
+        "peak": 1,
+        "large": 0,
+        "mae": 2.4112654320987653e-05,
+        "energy": 8358311
+      },
+      {
+        "k": "pool",
+        "step": 4,
+        "peak": 152,
+        "large": 13914,
+        "mae": 1.151049704218107,
+        "energy": 1253280
+      },
+      {
+        "k": "cells",
+        "step": 4,
+        "peak": 1,
+        "large": 0,
+        "mae": 4.018775720164609e-06,
+        "energy": 1539699
+      },
+      {
+        "k": "pool",
+        "step": 7,
+        "peak": 255,
+        "large": 43318,
+        "mae": 9.652199074074074,
+        "energy": 6074312
+      },
+      {
+        "k": "cells",
+        "step": 7,
+        "peak": 1,
+        "large": 0,
+        "mae": 2.8131430041152264e-05,
+        "energy": 8476087
+      }
+    ],
+    "memory": {
+      "geometries": 9,
+      "textures": 1
+    },
+    "after": {
+      "geometries": 0,
+      "textures": 0
+    }
+  },
+  "timing_fields": [
+    "samples",
+    "median_ms",
+    "p95_ms",
+    "p99_ms",
+    "submit_median_ms",
+    "gl_median_ms",
+    "gl_samples",
+    "mean_draws",
+    "mean_triangles",
+    "textures_peak",
+    "geometries_peak",
+    "js_heap_peak_MiB"
+  ],
+  "benchmarks": [
+    {
+      "config": {
+        "scene": "VESTA-6 C, UD-4L",
+        "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resolution": [
+          384,
+          216
+        ],
+        "build_mode": "Vite production, Three 180",
+        "camera_path": "x=10+0.28sin(.47i) z=20+0.4cos(.37i) yaw=-.77+.035i pitch=.04",
+        "seed": 2183,
+        "settings": {
+          "quality": 2,
+          "calm": true,
+          "adaptive": false,
+          "reflection": false,
+          "materials": true,
+          "bloom": false,
+          "contactAO": false,
+          "volumes": false,
+          "temporal": false,
+          "antialias": "edge",
+          "trials": 3,
+          "frames": 6
+        }
+      },
+      "timings": {
+        "pool": [
+          18,
+          2088.15,
+          4637.1,
+          4637.1,
+          17.1,
+          2060.045,
+          18,
+          327,
+          308212.67,
+          58,
+          245,
+          192.44
+        ],
+        "cells": [
+          18,
+          1507.45,
+          2992.8,
+          2992.8,
+          24.0,
+          1480.298,
+          18,
+          327,
+          308212.67,
+          59,
+          245,
+          212.49
+        ],
+        "reference": [
+          18,
+          1707.8,
+          2591.8,
+          2591.8,
+          13.3,
+          1652.806,
+          18,
+          327,
+          308212.67,
+          58,
+          245,
+          195.4
+        ]
+      }
+    },
+    {
+      "config": {
+        "scene": "VESTA-6 C, sampled PBR floor, glass and instanced clearcoat",
+        "hardware": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resolution": [
+          384,
+          216
+        ],
+        "build_mode": "Three r180 modules, SwiftShader WebGL 2",
+        "camera_path": "x=5+4sin(.5i) y=7 z=11+.36i aim at 5 0 z+11",
+        "seed": 2183,
+        "settings": {
+          "trials": 3,
+          "frames": 10,
+          "calm": true,
+          "antialias": false,
+          "post": false,
+          "warmup": 4
+        }
+      },
+      "timings": {
+        "pool": [
+          30,
+          130.75,
+          385.6,
+          412.4,
+          0.4,
+          119.723,
+          30,
+          3,
+          18982,
+          null,
+          null,
+          13.82
+        ],
+        "cells": [
+          30,
+          208.1,
+          444.9,
+          491.5,
+          0.45,
+          183.09,
+          30,
+          3,
+          18982,
+          null,
+          null,
+          13.84
+        ],
+        "reference": [
+          30,
+          221.05,
+          386.4,
+          433.6,
+          0.6,
+          192.657,
+          30,
+          3,
+          18982,
+          null,
+          null,
+          13.79
+        ]
+      }
+    }
+  ],
+  "actor_fields": [
+    "scenario",
+    "phase",
+    "grid",
+    "fixtures",
+    "quality",
+    "pressure",
+    "mirror",
+    "torch_shadow",
+    "local_volume_sources",
+    "local_spots",
+    "weapon",
+    "zoom",
+    "firing_socket_error_m",
+    "flash_power"
+  ],
+  "actors": [
+    [
+      "colony",
+      "baseline",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      6,
+      0,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      0
+    ],
+    [
+      "colony",
+      "weld",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      7,
+      0,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      0
+    ],
+    [
+      "colony",
+      "rear",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      7,
+      1,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      0
+    ],
+    [
+      "colony",
+      "turn",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      8,
+      1,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      0
+    ],
+    [
+      "colony",
+      "shot",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      8,
+      1,
+      "m41a_pulse_rifle",
+      null,
+      0,
+      0.49518
+    ],
+    [
+      "colony",
+      "dark",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      8,
+      1,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      7.5e-05
+    ],
+    [
+      "colony",
+      "blackout",
+      1,
+      16,
+      2,
+      0,
+      1,
+      1024,
+      3,
+      1,
+      "m41a_pulse_rifle",
+      null,
+      null,
+      0.0
+    ],
+    [
+      "alcor",
+      "baseline",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      6,
+      0,
+      "m42a_scope_rifle",
+      4,
+      null,
+      0
+    ],
+    [
+      "alcor",
+      "aim",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      6,
+      0,
+      "m42a_scope_rifle",
+      4,
+      null,
+      0
+    ],
+    [
+      "alcor",
+      "shot",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m42a_scope_rifle",
+      4,
+      0,
+      0.54432
+    ],
+    [
+      "alcor",
+      "dark",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m42a_scope_rifle",
+      4,
+      null,
+      8.2e-05
+    ],
+    [
+      "alcor",
+      "pistol",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m4a3_service_pistol",
+      null,
+      0,
+      0.1568
+    ],
+    [
+      "alcor",
+      "contact",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m42a_scope_rifle",
+      4,
+      null,
+      0.0
+    ],
+    [
+      "scope8",
+      "baseline",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      6,
+      0,
+      "m42a_scope_rifle",
+      8,
+      null,
+      0
+    ],
+    [
+      "scope8",
+      "aim",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      6,
+      0,
+      "m42a_scope_rifle",
+      8,
+      null,
+      0
+    ],
+    [
+      "scope8",
+      "shot",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m42a_scope_rifle",
+      8,
+      0,
+      0.54432
+    ],
+    [
+      "scope8",
+      "pistol",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m4a3_service_pistol",
+      null,
+      0,
+      0.1568
+    ],
+    [
+      "scope8",
+      "contact",
+      1,
+      18,
+      2,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      "m42a_scope_rifle",
+      8,
+      null,
+      0.0
+    ],
+    [
+      "monitor",
+      "baseline",
+      1,
+      13,
+      2,
+      0,
+      1,
+      1024,
+      7,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "baseline",
+      1,
+      19,
+      2,
+      0,
+      1,
+      1024,
+      5,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "pressure",
+      0,
+      19,
+      2,
+      1,
+      0,
+      1024,
+      7,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "restore",
+      1,
+      19,
+      2,
+      0,
+      0,
+      1024,
+      5,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "medium",
+      0,
+      19,
+      1,
+      0,
+      0,
+      1024,
+      7,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "low",
+      0,
+      19,
+      0,
+      0,
+      0,
+      1024,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "plain",
+      1,
+      19,
+      2,
+      0,
+      0,
+      1024,
+      5,
+      0,
+      null,
+      null,
+      null,
+      0
+    ],
+    [
+      "tiers",
+      "lost",
+      1,
+      19,
+      2,
+      0,
+      0,
+      1024,
+      5,
+      0,
+      null,
+      null,
+      null,
+      0
+    ]
+  ],
+  "helmet_channels": [
+    {
+      "lit": 76800,
+      "energy": 2288096296,
+      "w": 320,
+      "h": 240,
+      "active": true,
+      "distinct": true
+    },
+    {
+      "lit": 76800,
+      "energy": 2277659337,
+      "w": 320,
+      "h": 240,
+      "active": true,
+      "distinct": true
+    }
+  ],
+  "environment_recovery": {
+    "old": {
+      "hangar_energy": [
+        4083018,
+        3051331
+      ],
+      "changed_pixels": 80360,
+      "over_3": 59473,
+      "peak": 144,
+      "sameTexture": true,
+      "readType": 5131,
+      "primary": [
+        13879573239,
+        0
+      ],
+      "secondary": [
+        105058,
+        0
+      ],
+      "texels": 786432,
+      "channels": 2131968,
+      "probeChannels": 7656
+    },
+    "new": {
+      "hangar_energy": [
+        4083018,
+        4083018
+      ],
+      "changed_pixels": 0,
+      "over_3": 0,
+      "peak": 0,
+      "sameTexture": true,
+      "readType": 5131,
+      "primary": [
+        13879573239,
+        13879573239
+      ],
+      "secondary": [
+        105058,
+        105058
+      ],
+      "texels": 786432,
+      "channels": 0,
+      "probeChannels": 0
+    },
+    "shared_glb_count": 174
+  },
+  "combat_review_recovery": [
+    {
+      "view": "baseline",
+      "lit": 82009,
+      "energy": 5172938
+    },
+    {
+      "view": "watch",
+      "lit": 82096,
+      "energy": 5070487,
+      "active": true,
+      "tick": 6,
+      "detached": [],
+      "unchanged": true,
+      "ownGrid": false,
+      "recordedGrid": true
+    },
+    {
+      "view": "recovered",
+      "lit": 82096,
+      "energy": 5070487,
+      "active": true,
+      "tick": 6,
+      "detached": [
+        1,
+        1
+      ],
+      "unchanged": true,
+      "ownGrid": false,
+      "recordedGrid": true,
+      "identical_to": "watch"
+    },
+    {
+      "view": "return",
+      "lit": 82009,
+      "energy": 5172938,
+      "active": false,
+      "tick": 6,
+      "detached": [],
+      "unchanged": true,
+      "ownGrid": true,
+      "recordedGrid": false,
+      "identical_to": "baseline"
+    }
+  ]
+}

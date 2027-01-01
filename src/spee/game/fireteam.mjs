@@ -3,6 +3,9 @@
 import {TACTICAL_ORDERS,issueTacticalOrder} from '../core/squad.mjs';
 import {scanMotionTracker} from '../core/field-gear.mjs';
 import {hasPressure} from './bulkheads.mjs';
+import {createSkills} from './fireteam-skills.mjs';
+import {dutyKit} from './field-doctrine.mjs';
+import {aimOf,gripOf,readWounds,strideOf} from './crew-injuries.mjs';
 import {createCrewNerve,logicMember,onFoot} from './fireteam-nerve.mjs';
 import {armTeam,readTeam,writeTeam,restock,RIFLE,MAG,LZ_SECONDS,BOARD_SECONDS} from './fireteam-state.mjs';
 
@@ -24,9 +27,11 @@ export function createFireteam(world,saved){
  const {mission,player,site,nav,floor,roster,mates,civilians,enemies,gun,emit,sees,walk,slide,shoot,
   makeNoise,jammed,weather,clock,command,joined,objective,objectiveIndex,pressured,seal,placement,
   sentryStock,deploy,active,carry,dragging}=world;
- armTeam(mates,roster);
+ if(world.perks.program&&(!dutyKit(mission)||site.planetary))world={...world,perks:{...world.perks,program:null}};
+ armTeam(mates,roster,!!world.perks.program);
  let task=readTeam(world,saved);
  const radio=createCrewNerve(world,saved?.radio);
+ const skills=createSkills(world,radio,saved?.skills);
  const drivers=new Map(),member=id=>mates.find(m=>m.id===id);
  const assigned=()=>task&&member(task.assigneeId);
  const doorOf=id=>site.doors.find(d=>d.id===id);
@@ -125,19 +130,22 @@ export function createFireteam(world,saved){
 
  function fire(m,range,allow,discipline=false){
   if(m.cool>0||m.reloading>0||!m.rounds||m.hitWait>.49)return false;
-  const hit=shoot(m,range,m.id==='zielinski'?15:13,m.aim*scale(m),m.id,allow);
+  const aim=m.unaided!==undefined&&!radio.leads(m)?m.unaided:m.aim;
+  const accuracy=Math.min(.94,aim*scale(m)*aimOf(m.wounds)+(skills?.linked(m)?.08:0));
+  const hit=shoot(m,range,m.id==='zielinski'?15:13,accuracy,m.id,allow);
   if(!hit){m.cool=.135;return false;}
-  m.rounds--;m.cool=.16;m.firing=.12;m.burst++;
+  const barrage=skills?.trained(m,'gunner');
+  m.rounds--;m.cool=barrage?.095:.16;m.firing=.12;m.burst++;
   const length=discipline?2:m.stressState==='panicked'?8:5;
-  if(m.burst>=length){m.burst=0;m.cool=discipline?.85:.75;}
+  if(m.burst>=length){m.burst=0;m.cool=barrage?.38:discipline?.85:.75;}
   if(!m.rounds)emit('mateReload',{id:m.id,empty:!m.reserve});
   makeNoise(m.x,m.z,30,true);return true;
  }
  function tickMarine(m,dt){
-  m.steadied=Math.max(0,m.steadied-dt);m.hitWait=Math.max(0,m.hitWait-dt);
+  m.steadied=m.steadied<=dt+1e-7?0:m.steadied-dt;m.hitWait=Math.max(0,m.hitWait-dt);
   m.welding=null;m.deploying=false;m.roleNow=null;
   if(!onFoot(m))return;
-  if(!m.rounds&&m.reserve>0&&!m.reloading)m.reloading=2.4/scale(m);
+  if(!m.rounds&&m.reserve>0&&!m.reloading)m.reloading=Math.min(4,2.4/(scale(m)*gripOf(m.wounds)));
   if(m.reloading>0){
    m.reloading=Math.max(0,m.reloading-dt);
    if(!m.reloading){const moved=Math.min(MAG-m.rounds,m.reserve);m.rounds+=moved;m.reserve-=moved;}
@@ -233,7 +241,7 @@ export function createFireteam(world,saved){
   if(d.open>.05||occupied){task.stall+=dt;if(task.stall>10)cancel('blocked');return;}
   task.stall=0;task.phase='weld';
   consumeWelder(m,dt,d);
-  task.progress+=dt*m.work*scale(m)/3.6;
+  task.progress+=dt*m.work*scale(m)*gripOf(m.wounds)*(skills?.trained(m,'tecker')?1.55:1)/3.6;
   if(task.progress>=1){progressEvent('done');clear();seal(d);snapshot();}
  }
  function destOf(q){return {x:q.position[0],z:q.position[2]};}
@@ -247,7 +255,7 @@ export function createFireteam(world,saved){
   }
   m.moving=0;m.yaw=azimuth(m,p);m.roleNow='deploy';task.phase='deploy';
   if(m.hitWait||m.reloading)return;
-  m.deploying=true;task.progress+=dt*Math.min(1.4,m.work)*scale(m)/2.45;
+  m.deploying=true;task.progress+=dt*Math.min(1.4,m.work)*scale(m)*gripOf(m.wounds)*(skills?.trained(m,'tecker')?1.55:1)/2.45;
   if(task.progress>=1){
    const reason=placement(m,p.x,p.z,task.yaw);
    if(reason){cancel(reason);return;}
@@ -353,14 +361,15 @@ export function createFireteam(world,saved){
   const n=Math.max(1,Math.hypot(d.forward,d.strafe)),a=d.yaw,s=Math.sin(a),c=Math.cos(a),x=m.x,z=m.z;
   m.yaw=a;
   if(!d.work){
-   slide(m,(s*d.forward+c*d.strafe)*4.2*dt/n,(c*d.forward-s*d.strafe)*4.2*dt/n);
+   const stride=4.2*strideOf(m.wounds)*dt/n;
+   slide(m,(s*d.forward+c*d.strafe)*stride,(c*d.forward-s*d.strafe)*stride);
    if(!site.zeroG)m.y=floor(m.x,m.z);
    m.pace=Math.hypot(m.x-x,m.z-z)/dt;m.moving=m.pace/4.2;
    if(d.fire)fire(m,32,e=>inside(m,e,a,.99));
   }
  }
  function before(dt){
-  radio.step(dt);
+  skills?.step(dt);radio.step(dt);
   for(const m of mates){
    tickMarine(m,dt);
    if(!onFoot(m))drivers.delete(m.id);
@@ -400,7 +409,7 @@ export function createFireteam(world,saved){
  }
  if(saved===undefined&&pressured())radio.say('extraction_countdown');
  return {
-  issue,plan,cancel,hear,before,act,intercept,follows,consumeWelder,take,drive,release,rearm,resupply,
+  skills,issue,plan,cancel,hear,before,act,intercept,follows,consumeWelder,take,drive,release,rearm,resupply,
   get needsSupply(){return mates.some(needsSupply);},
   get holding(){return pad()&&mates.some(onFoot);},
   get task(){return copy(task);},
@@ -421,8 +430,13 @@ export function createFireteam(world,saved){
    cancel('recall',false);
    if(next==='regroup')for(const m of mates)radio.rally(m);
   },
-  checkpoint:()=>writeTeam(world,task,radio),
-  outcome:()=>Object.fromEntries(mates.map(m=>[m.id,{stress:m.synthetic?0:m.nerve,health:m.hp,boarded:m.extracted}]))
+  checkpoint(){
+   const q=writeTeam(world,task,radio);
+   if(skills?.present)q.skills=skills.checkpoint();
+   return q;
+  },
+  outcome:()=>Object.fromEntries(mates.map(m=>[m.id,{stress:m.synthetic?0:m.nerve,health:m.hp,boarded:m.extracted,
+   ...(m.wounds?{wounds:readWounds(m.wounds)}:{})}]))
  };
 }
 

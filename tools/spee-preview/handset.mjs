@@ -49,7 +49,7 @@ export function handset({root,h,opt,L,touch,pressed,audio}){
   for(const code of walk){
    let on=field||pilot;
    if(code==='KeyQ')on=field&&!grip&&(op.body?.s.drag||p.prompt==='revive');
-   if(code==='KeyX')on=field&&op.mates.length;
+   if(code==='KeyX')on=field&&(op.mates.length||op.fireteam?.skills?.present);
    if(code==='Tab')on=field&&op.armed&&!p.vehicle&&!p.loader;
    if(code==='KeyDigi')on=field&&!op.smartMount&&!!op.optic?.switchable;
    if(code==='hands')on=field&&op.armed&&!p.vehicle&&!p.loader;

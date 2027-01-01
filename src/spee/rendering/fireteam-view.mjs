@@ -41,6 +41,7 @@ export function createFireteamView(T,{root,site,op,keep,buildWeapon,burst,arriva
  }
  const sameDeck=m=>!site.deckAt||site.deckAt(m.x)===site.deckAt(op.player.x);
  return {
+  lights:[lamp,work],
   reset(dt){
    descent(dt);
    lamp.intensity=0;work.intensity=0;tripod.visible=line.visible=false;
