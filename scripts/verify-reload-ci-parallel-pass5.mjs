@@ -9,8 +9,8 @@ import {spawnSync,execFileSync} from 'node:child_process';
 
 const root=resolve(new URL('..',import.meta.url).pathname);
 const workflow=readFileSync(join(root,'.github/workflows/non-forge-regression-v163.yml'),'utf8');
-const branch=workflow.match(/^            weapons-title\)[\s\S]*?^              ;;/m)?.[0];
-assert.ok(branch,'Missing actual weapons-title workflow branch');
+const branch=workflow.match(/^            weapons-reloads\)[\s\S]*?^              ;;/m)?.[0];
+assert.ok(branch,'Missing actual weapons-reloads workflow branch');
 const groups=[...branch.matchAll(/qa-reload-branches-v163\.py[^\n]*?--feeds ([a-z -]+?) --output/g)].map(x=>x[1].trim().split(/\s+/));
 const source='a'.repeat(40),identity={sourceCommit:source,buildId:'143.0.0+aaaaaaaaaaaa',buildInfoSha256:'b'.repeat(64)};
 const feeds=['box','drum','tank','tube','single','cell','cylinder','belt'];
@@ -103,7 +103,7 @@ if(script==='scripts/qa-reload-branches-v163.py'){
 `);
     mkdirSync(join(temp,'atf-gameplay-v163'));
     const script=`set -e -o pipefail\npython(){ "$QA_NODE" "$QA_STUB" "$@"; }\nannotate_failure(){ :; }\nstatus=0\ncase "$WORKSTREAM" in\n${branch}\nesac\nexit "$status"\n`;
-    const run=spawnSync('bash',['-c',script],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1',WORKSTREAM:'weapons-title',RUNNER_TEMP:temp,
+    const run=spawnSync('bash',['-c',script],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1',WORKSTREAM:'weapons-reloads',RUNNER_TEMP:temp,
       ATF_BASE_URL:'http://127.0.0.1:4173',source_head:source,QA_NODE:process.execPath,QA_STUB:stub,QA_INPUTS:inputs,QA_EVENTS:events,QA_FAIL_GROUP:fail},encoding:'utf8',timeout:12000});
     assert.equal(run.status,fail?1:0,run.stderr+'\n'+run.stdout);
     const summary=JSON.parse(readFileSync(join(temp,'atf-gameplay-v163/reload-coverage.json'),'utf8'));
@@ -111,7 +111,8 @@ if(script==='scripts/qa-reload-branches-v163.py'){
     if(!fail){assert.equal(summary.matrixCells,64);assert.equal(summary.nativeSingleEmptyProbes,2);assert.deepEqual(summary.nativeResumes,['box','tank']);}
     const calls=readFileSync(events,'utf8').trim().split('\n').map(JSON.parse);
     assert.equal(calls.filter(x=>x.script==='scripts/qa-reload-branches-v163.py').length,2);
-    assert.equal(calls.at(-1).script,'scripts/qa-title-compositions-v163.py');
+    assert.equal(calls.at(-1).script,'scripts/verify-reload-ci-coverage-pass5.py');
+    assert.equal(calls.some(x=>x.script==='scripts/qa-title-compositions-v163.py'),false,'Title runs on its separate runner');
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
 
@@ -255,4 +256,45 @@ test('CI fixture adapter recovers both exact published workflows and rejects old
     for(const bad of [old,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
   }
   const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);
+});
+
+// Declared command doubles execute the actual separated title branch and gate;
+// these results are not browser or native-gameplay receipts.
+const titleBranch=workflow.match(/^            title\)[\s\S]*?^              ;;/m)?.[0];
+assert.ok(titleBranch,'Missing isolated native title branch');
+const nativeGate=workflow.split('      - name: Require all native workstreams\n')[1]?.split('        run: |\n')[1]?.split('\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\n');
+assert.ok(nativeGate,'Missing preserved weapons-title aggregate gate');
+test('native matrix separates complete reload and title commands while preserving all other workstreams',async()=>{
+ const {createHash}=await import('node:crypto'),sha=s=>createHash('sha256').update(s).digest('hex');
+ const matches=[...workflow.matchAll(/^            ([a-z0-9|-]+)\)\n[\s\S]*?^              ;;/gm)],names=matches.flatMap(m=>m[1].split('|'));
+ assert.equal(matches.length,13);assert.equal(names.length,16);assert.equal(new Set(names).size,16);
+ const untouched=matches.filter(m=>!['weapons-reloads','title'].includes(m[1])).map(m=>m[0]).join('\n');
+ assert.equal(sha(untouched),"b0bf83d40734fbfc7953370e9b7df37aff772136aa77a6df628f55666ba55b80",'Every other actual branch retains its exact commands and handlers');
+ const line=titleBranch.split('\n').find(line=>line.trim().startsWith('python scripts/qa-title-compositions-v163.py'));
+ assert.equal(sha(line.trim()),"696cf743fd9257a0e02f3e45984f8b8b30a7882d094bb32f759630e99f814f8a",'Full title command, arguments and failure handler stay exact');
+ assert.equal((workflow.match(/python scripts\/qa-title-compositions-v163\.py --base/g)||[]).length,1);
+ assert.doesNotMatch(branch,/qa-title-compositions/);assert.doesNotMatch(titleBranch,/qa-reload-branches|verify-reload-ci-coverage/);
+ assert.match(workflow,/workstream: \[campaign, crew-lifts, crew-leases, weapons-reloads, title, trials, player-v165, ship-v165, costumes-v165, rigs-v165, workposts-v165, cal-v165, david-v165, inez-v165, maksim-v165, jun-v165\]/);
+ assert.match(workflow,/^  weapons-title:\n    name: Native V163 \(weapons-title\)\n    if: always\(\)\n    needs: \[native-v163\]\n/m);
+ assert.match(workflow,/NATIVE_MATRIX_RESULT: \$\{\{ needs\.native-v163\.result \}\}/);
+ assert.deepEqual([...workflow.matchAll(/^    timeout-minutes: (\d+)$/gm)].map(m=>Number(m[1])),[55,55]);
+ assert.doesNotMatch(workflow,/continue-on-error/);
+});
+for(const fail of [false,true])test('actual isolated title shell propagates '+(fail?'failure':'success')+' without a reload driver',()=>{
+ const temp=mkdtempSync(join(tmpdir(),'atf-isolated-title-'));
+ try{
+  mkdirSync(join(temp,'atf-gameplay-v163'));
+  const stub=join(temp,'title-double.mjs'),events=join(temp,'events.json');
+  writeFileSync(stub,"import{writeFileSync}from'node:fs';writeFileSync(process.env.QA_EVENTS,JSON.stringify(process.argv.slice(2)));process.exit(process.env.QA_TITLE_FAIL==='1'?7:0);");
+  const script='set -e -o pipefail\npython(){ "$QA_NODE" "$QA_STUB" "$@"; }\nannotate_failure(){ :; }\nstatus=0\ncase "$WORKSTREAM" in\n'+titleBranch+'\nesac\nexit "$status"\n';
+  const run=spawnSync('bash',['-c',script],{env:{...process.env,WORKSTREAM:'title',RUNNER_TEMP:temp,ATF_BASE_URL:'http://synthetic.invalid',QA_NODE:process.execPath,QA_STUB:stub,QA_EVENTS:events,QA_TITLE_FAIL:fail?'1':'0'},encoding:'utf8',timeout:12000});
+  assert.equal(run.status,fail?1:0,run.stderr+'\n'+run.stdout);
+  assert.deepEqual(JSON.parse(readFileSync(events)),['scripts/qa-title-compositions-v163.py','--base','http://synthetic.invalid','--stage','after','--output',join(temp,'atf-gameplay-v163/title')]);
+ }finally{rmSync(temp,{recursive:true,force:true});}
+});
+test('preserved weapons-title aggregate refuses any matrix result except complete success',()=>{
+ for(const value of ['success','failure','cancelled','skipped','','unknown']){
+  const run=spawnSync('bash',['-c',nativeGate],{env:{...process.env,NATIVE_MATRIX_RESULT:value},encoding:'utf8'});
+  assert.equal(run.status,value==='success'?0:1,run.stderr+'\n'+run.stdout);
+ }
 });

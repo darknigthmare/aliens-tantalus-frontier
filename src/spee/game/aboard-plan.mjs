@@ -46,7 +46,7 @@ export const FITTED=f({
   {kind:'wartable',x:-10,z:10,hx:1.46,hz:1.12,h:.95,yaw:0},{kind:'warworld',x:-10,z:14.15,hx:1.5,hz:.17,h:2.2,yaw:Math.PI},{kind:'warnews',x:-14.15,z:10,hx:.17,hz:1.5,h:2.2,yaw:Math.PI/2}],
  B:[{kind:'pod',x:11.5,z:-2.7,hx:1.15,hz:.55,h:.85,yaw:Math.PI/2},{kind:'console',x:-.95,z:10.05,hx:.2,hz:.18,h:1.1,yaw:Math.PI},{kind:'console',x:.95,z:10.05,hx:.2,hz:.18,h:1.1,yaw:Math.PI},
   {kind:'scanner',x:9.7,z:-2.75,hx:.24,hz:.24,h:1.2,yaw:0},{kind:'carecart',x:12.2,z:4.35,hx:.78,hz:.28,h:.95,yaw:Math.PI},{kind:'memorial',x:-5.35,z:12.65,hx:.14,hz:.68,h:2.2,yaw:-Math.PI/2}],
- C:[{kind:'gunrack',x:-10.6,z:2.75,hx:2.05,hz:.16,h:2.1,yaw:Math.PI},{kind:'gunrack',x:-10.6,z:-2.75,hx:2.05,hz:.16,h:2.1,yaw:0},{kind:'ammo',x:-7.7,z:-2.6,hx:.45,hz:.35,h:.75,yaw:0},{kind:'kitcase',x:-7.7,z:2.6,hx:.4,hz:.3,h:.7,yaw:Math.PI},
+ C:[{kind:'gunrack',x:-10.6,z:2.75,hx:2.05,hz:.58,h:2.1,yaw:Math.PI},{kind:'gunrack',x:-10.6,z:-2.75,hx:2.05,hz:.58,h:2.1,yaw:0},{kind:'ammo',x:-7.7,z:-2.6,hx:.45,hz:.35,h:.75,yaw:0},{kind:'kitcase',x:-7.7,z:2.6,hx:.4,hz:.3,h:.7,yaw:Math.PI},
   {kind:'board',x:2.3,z:7.1,hx:1.05,hz:.08,h:2.2,yaw:0},{kind:'brief',x:-2.3,z:7.1,hx:1,hz:.08,h:2.1,yaw:0},{kind:'hold',x:-14.3,z:40,hx:.2,hz:1.2,h:2.1,yaw:Math.PI/2},{kind:'console',x:1.6,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI},{kind:'console',x:3,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI},{kind:'console',x:.2,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI},{kind:'console',x:-1.2,z:12.75,hx:.24,hz:.2,h:1.1,yaw:Math.PI},
   // V217 — The motor pool: key board, fuel post, welding post.
   {kind:'ridepost',x:7.55,z:5.62,hx:.86,hz:.12,h:2.1,yaw:0},{kind:'ridepump',x:12.95,z:16.8,hx:.3,hz:.26,h:1.6,yaw:Math.PI},{kind:'ridetorch',x:7.55,z:14.35,hx:.34,hz:.26,h:1.3,yaw:Math.PI}],

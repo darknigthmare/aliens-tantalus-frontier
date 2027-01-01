@@ -2,6 +2,7 @@
 // Pure rules in metres and seconds. Every contact is one entity: what the radar shows is what is boarded or towed home.
 import {rng} from './site.mjs';
 import {SOL} from './sol.mjs';
+import {RING_PORT_SHELLS,ringPortContact} from './orbital-port-geometry.mjs';
 import {WORLDS} from './catalog.mjs';
 import {encounterById} from './service.mjs';
 const f=Object.freeze,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -11,7 +12,7 @@ export const RANGE=1700,SCAN_RANGE=650,CRUISE=70,BOOST=150,HOME_BAY=f([0,-8,0]);
 export const ACTIONS=f({home:f({near:45,slow:9,hold:1.2}),port:f({near:14,slow:4,hold:1.5}),barge:f({near:0,slow:0,hold:1}),corridor:f({near:45,slow:90,hold:1.2}),yard:f({near:22,slow:5,hold:5}),wreck:f({near:32,slow:5,hold:2.5}),relay:f({near:30,slow:5,hold:4}),pod:f({near:26,slow:7,hold:1}),moon:f({near:420,slow:60,hold:3}),distress:f({near:28,slow:5,hold:2.5}),derelict:f({near:34,slow:5,hold:2.5})});
 // Hull spheres in the frame of each contact: enough to bump into, never to snag on.
 const line=(n,step,r,axis=2)=>f(Array.from({length:n},(_,i)=>{const c=[0,0,0,r];c[axis]=(i-(n-1)/2)*step;return f(c);}));
-export const SHELLS=f({home:line(7,26,15),port:f([...line(5,20,17,1),...line(5,18,10,0)]),barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});
+export const SHELLS=f({home:line(7,26,15),port:RING_PORT_SHELLS,barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});
 export const POD_AIR=150;
 const COLLAR=53,DOWN=f([-.619,-.404,.673]);
 function lane(c,port,t){const a=c.lane*TAU/3+t*.045,R=port.skin?265:205,w=.045*R;c.pos=[port.pos[0]+Math.sin(a)*R,port.pos[1]+Math.sin(a*2)*26,port.pos[2]+Math.cos(a)*R];c.vel=[Math.cos(a)*w,Math.cos(a*2)*52*.045,-Math.sin(a)*w];c.yaw=Math.atan2(c.vel[0],c.vel[2]);}
@@ -57,7 +58,7 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
   if(!c)return null;if(p.pod)return c.kind==='home'?'land':c.kind==='port'?'dock':null;if(c.kind==='home')return p.tow?'deliver':'land';if(c.done)return null;if(!c.known)return 'identify';
   return {port:'dock',wreck:'board',derelict:'board',relay:'mend',yard:'weld',pod:p.tow?null:'hook',moon:'survey',distress:'rescue',corridor:'descend'}[c.kind]??null;};
  const need=c=>{const a=actionOf(c);return a==='identify'?{near:SCAN_RANGE,slow:999,hold:1.2}:ACTIONS[c.kind];};
- const gap=c=>{let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};
+ const gap=c=>{const surface=ringPortContact(c,p.pos,time);if(surface)return surface.distance;let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};
  function place(c,s){const k=Math.cos(c.yaw),n=Math.sin(c.yaw);return [c.pos[0]+s[0]*k+s[2]*n,c.pos[1]+s[1],c.pos[2]-s[0]*n+s[2]*k];}
  // Why the hand cannot act yet: too far, or closing too fast.
  // The port takes a craft by one of its two collars, at the ends of the axle, nose on.
@@ -104,7 +105,11 @@ export function createOrbit({worldId,done=[],meeting=null,fleet=[],day=0,perks={
    if(p.tow){const c=contacts.find(q=>q.id===p.tow),v=sub(c.pos,p.pos),d=len(v)||1;if(d>17)for(let n=0;n<3;n++)c.pos[n]=p.pos[n]+v[n]/d*(17+(d-17)*Math.exp(-dt*5));c.vel=[...p.vel];}
    // Contact with a hull or a rock: pushed out, and paid for by the speed of the blow.
    const bump=(o,r,vel)=>{const v=sub(p.pos,o),d=len(v)||1,q=r+3.2-d;if(q<=0)return;const nrm=v.map(x=>x/d),rel=dot(sub(p.vel,vel),nrm);for(let n=0;n<3;n++){p.pos[n]+=nrm[n]*q;if(rel<0)p.vel[n]-=nrm[n]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}};
-   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);
+   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done)){
+    const surface=ringPortContact(c,p.pos,time);
+    if(surface){const depth=3.2-surface.distance;if(depth>0){const normal=surface.normal,rel=dot(sub(p.vel,c.vel),normal);for(let n=0;n<3;n++){p.pos[n]+=normal[n]*depth;if(rel<0)p.vel[n]-=normal[n]*rel*1.35;}if(rel<-6){emit('bump');hurt(Math.min(60,(-rel-6)*.9),'bump');}}}
+    else for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);
+   }for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);
    if(status!=='flying')return;
    // The nose gun: heat is the only magazine.
    p.cool-=dt;p.heat=Math.max(0,p.heat-dt*(p.hot?.42:.3));if(p.hot&&p.heat<.25)p.hot=false;

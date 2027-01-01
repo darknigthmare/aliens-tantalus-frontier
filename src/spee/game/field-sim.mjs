@@ -51,6 +51,22 @@ export function sentryMuzzle(t){
  const yaw=t.aimYaw??t.yaw,pitch=t.aimPitch??0,[x,y,z]=SENTRY_HANDLING.muzzle,c=Math.cos(pitch),p=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw),forward=z*c-y*p;
  return [t.x+x*cy+forward*sy,(t.y??0)+SENTRY_HANDLING.pivot+y*c+z*p,t.z-x*sy+forward*cy];
 }
+// Conservative part envelopes of the decoded UA571-C (7d618ccc…); game adaptation,
+// not surveyed film dimensions. Include the separate battery and rotating head.
+const SENTRY_BODY_PARTS=Object.freeze([
+ Object.freeze([-.39251,0,-.40751,.53001,.84160,.48251]),
+ Object.freeze([-.23501,0,-.45001,.37252,.69201,.54301])
+]);
+export function sentryBodyBoxes(t){
+ return SENTRY_BODY_PARTS.map((a,i)=>{
+  const yaw=i?(t.aimYaw??t.yaw):t.yaw,pitch=i?(t.aimPitch??0):0,c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),points=[];
+  for(const x of [a[0],a[3]])for(const y of [a[1],a[4]])for(const z of [a[2],a[5]]){
+   const yy=y*cp+z*sp,zz=z*cp-y*sp;points.push([t.x+x*c+zz*s,(t.y??0)+(i?SENTRY_HANDLING.pivot:0)+yy,t.z-x*s+zz*c]);
+  }
+  return {min:[0,1,2].map(k=>Math.min(...points.map(p=>p[k]))),max:[0,1,2].map(k=>Math.max(...points.map(p=>p[k])))};
+ });
+}
+
 export const SQUAD_NAMES=Object.freeze({lindholm:'Lindholm',zielinski:'Zielinski',marceau:'Marceau',deshmukh:'Deshmukh',mensah:'Mensah',alden3:'ALDEN-3'});
 export const VEHICLE_SEATS=Object.freeze(['turret','drive','command']);
 export const SQUAD_ORDERS=Object.freeze(['follow','hold','advance','regroup','task','evacuate']);
@@ -146,7 +162,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  if(resume&&objective>0&&deviceBoxes(devices,player.x,player.z).length){const c=nav.center(nav.snap(at.x,at.z-1.1));player.x=c.x;player.z=c.z;}
  const near=(x,z,k=3.2)=>site.boxes.filter(b=>x>b.min[0]-k&&x<b.max[0]+k&&z>b.min[2]-k&&z<b.max[2]+k);
  const doorBoxes=(x,z,own=false)=>site.doors.filter(d=>(d.welded||own===true&&doorShut(d)||own==='foe'&&fed.door_locks&&d.open<.5)&&Math.abs(d.x-x)<4&&Math.abs(d.z-z)<4).map(d=>{const [a,c]=d.axis==='x'?[.15,d.width/2]:[d.width/2,.15];return{min:[d.x-a,0,d.z-c],max:[d.x+a,2.5,d.z+c]};});
- const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));
+ const sentryBoxes=()=>turrets.flatMap(sentryBodyBoxes);
  function slide(o,dx,dz,radius=.36,height=1.7){const y=o.y??0,s=moveBody([o.x,y+.05,o.z],[dx,0,dz],[...near(o.x,o.z).filter(b=>!o.cargoChassis||b.owner!=='cargo-apc'),...sentryBoxes(),...doorBoxes(o.x,o.z,o===player?true:o.ai?'foe':false),...(o===player?deviceBoxes(devices,o.x,o.z):[]),...(rig&&o===player?rig.boxes(o):[])],{radius,height:Math.max(height,radius*2)});o.x=s.position[0];o.z=s.position[2];return s.blocked;}
  const floor=(x,z)=>site.ground(x,z);
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);

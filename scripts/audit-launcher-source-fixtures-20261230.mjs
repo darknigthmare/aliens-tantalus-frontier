@@ -38,6 +38,310 @@ const shared = freeze({
 // Branch d704306 and main09d046c keep their own published endpoints.
 // Only reviewed routing/reader edits are removed, line by line; the incoming SHA selects the profile.
 export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
+  "src/spee/rendering/orbit-view.mjs": {
+    "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
+    "variants": [
+      {
+        "currentSha256": "685272725b0b40c36dbff4226df49c373af1ec34d815190288cc06af02a93be3",
+        "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            416
+          ],
+          [
+            477,
+            5643
+          ],
+          " const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('ring-port'),wheel=new T.Group();g.add(wheel);add(g,cyl(9,9,74,48),M.hull,0,0,0,0,0,Math.PI/2);add(g,cyl(11.5,11.5,16,48),M.pale,0,0,0,0,0,Math.PI/2);\n add(wheel,new T.TorusGeometry(46,4.4,20,120),M.pale,0,0,0,0,Math.PI/2);add(wheel,new T.TorusGeometry(46,4.8,8,120,Math.PI*.55),M.olive,0,0,0,0,Math.PI/2);for(let i=0;i<6;i++){const a=i*Math.PI/3;add(wheel,cyl(1.7,1.7,36,20),M.deep,0,Math.cos(a)*27,Math.sin(a)*27,a);}\n",
+          [
+            6337,
+            6527
+          ],
+          " for(const s of [-1,1]){add(g,cyl(5,8,10,40),M.deep,s*42,0,0,0,0,-s*Math.PI/2);add(g,new T.TorusGeometry(4.6,.5,12,56),M.foil,s*47,0,0,0,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(g,ball(.45,10),M.green,s*47.4,Math.cos(a)*4.6,Math.sin(a)*4.6);}for(const q of [-1,1]){add(g,slab(12,.6,46),M.solar,s*26,0,q*36);many(g,new T.BoxGeometry(12.2,.8,.4),M.deep,Array.from({length:8},(_,i)=>[s*26,0,q*(16+i*5.8)]));}}\n",
+          [
+            7058,
+            26380
+          ],
+          "   for(const c of orbit.contacts){const g=models.get(c.id);g.visible=!c.stowed&&!(c.kind==='raider'&&c.done);g.position.set(...c.pos);g.rotation.set(-(c.pitch??0),c.yaw,-(c.bank??0)*.9,'YXZ');if(c.kind==='pod')g.rotation.z=c.id===p.tow?0:time*.3;const b=g.userData.blink;if(b){b.visible=!c.done&&(time*1.1+c.yaw)%1<.22;}if(g.userData.wheel)g.userData.wheel.rotation.x=time*.05;if(c.kind==='relay'&&g.userData.panel){const k=c.done?0:.5;g.rotation.z=c.done?0:.35;g.userData.panel.rotation.y+=(k-g.userData.panel.rotation.y)*Math.min(1,dt);}if(g.userData.arm){const z=c.done?30:Math.sin(time*.11)*18;g.userData.arm.position.z=z;g.userData.spark.forEach((s,i)=>{const on=Math.sin(time*(1.3+i*.4)+i*2)>.1;s.material.emissiveIntensity=on?2+7*Math.abs(Math.sin(time*(37+i*9))):.05;});}if(g.userData.drum)g.userData.drum.rotation.z=time*.12;if(g.userData.eng)for(const e of g.userData.eng)e.material.emissiveIntensity=.5;}\n",
+          [
+            27318,
+            31438
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/rendering/game-view.mjs": {
+    "fixtureSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
+    "variants": [
+      {
+        "currentSha256": "b927b3f261933a360b487c069ff7de27384512ad7d388f79de1b77aad4a81339",
+        "fixtureSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            15558
+          ],
+          [
+            15860,
+            23790
+          ],
+          "   if(e.type==='shot'){if(e.weapon==='m240_incinerator')return p;if(['m37a2_shotgun','m56_smartgun'].includes(e.weapon))pumpShotAt=op.time;const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);\n",
+          [
+            23976,
+            25381
+          ],
+          "   else if(e.type==='rocket'){const o=new T.Mesh(ballG,fireCore),a=new T.Vector3(.12,-.08,-.8).applyMatrix4(camera.matrixWorld),b=new T.Vector3(...e.end);later(o,.16,k=>{o.position.copy(a).lerp(b,1-k);o.scale.set(.09,.09,.09);});for(let i=1;i<7;i++){const s=new T.Mesh(ballG,smokeMat);later(s,.5+i*.12,k=>{s.position.copy(a).lerp(b,i/7);s.position.y+=(1-k)*.4;s.scale.setScalar(.12+(1-k)*.5);});}flash.color.set(0xffb070);flash.position.copy(a);flash.intensity=calm?12:60;shake=1;}\n",
+          [
+            25840,
+            46510
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/rendering/aboard-view.mjs": {
+    "fixtureSha256": "ce747c94dadd3a9014c91889a820d6f6970829846f0639b2de8094cd1613537f",
+    "variants": [
+      {
+        "currentSha256": "aa01bb41d59aa2908dafaee2289c5e0296d339563ae9a39278e33b85b4031b3e",
+        "fixtureSha256": "ce747c94dadd3a9014c91889a820d6f6970829846f0639b2de8094cd1613537f",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            16681
+          ],
+          "   for(const fx of fixtures.filter(k=>k.kind==='gun')){const p=local(g,fx);if(Math.abs(p.z)>.6||Math.abs(p.x)>q.hx)continue;const slot=grp(g,p.x,p.y,.04);for(const x of [-.17,.17]){add(slot,cyl(.012,.012,.14,10),steel,x,-.055,.05,Math.PI/2);add(slot,cyl(.017,.017,.03,10),pad,x,-.055,.12,Math.PI/2);}\n    const gun=buildWeapon(fx.act[1],finish),b=new T.Box3().setFromObject(gun),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),hang=grp(slot,0,.05,.09),turned=new T.Group(),k=Math.min(1,.84/Math.max(z.z,.01));gun.position.sub(c);turned.add(gun);turned.rotation.y=-Math.PI/2;turned.scale.setScalar(k);hang.add(turned);gun.traverse(o=>{if(o.isMesh)o.castShadow=quality>.6;});guns.push({fx,hang});sign(slot,.78,.17,0,-.235,.0,()=>plate(fx));}}\n",
+          [
+            17647,
+            37660
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/game/orbit.mjs": {
+    "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
+    "variants": [
+      {
+        "currentSha256": "35dd737beaacc357b6d6c055ebcd812b4e9bb03c6dd2402210f0a9b7c4c64181",
+        "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            310
+          ],
+          [
+            388,
+            1438
+          ],
+          "export const SHELLS=f({home:line(7,26,15),port:f([...line(5,20,17,1),...line(5,18,10,0)]),barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});\n",
+          [
+            1858,
+            8142
+          ],
+          " const gap=c=>{let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};\n",
+          [
+            8343,
+            14318
+          ],
+          "   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);\n",
+          [
+            14846,
+            19348
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/game/field-sim.mjs": {
+    "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+    "variants": [
+      {
+        "currentSha256": "131a93dc9ef694b639cf6e7239e8b2236ea17e44b35e9aeea9b1e1cf1f98c736",
+        "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            5418
+          ],
+          [
+            6296,
+            21342
+          ],
+          " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+          [
+            21399,
+            21993
+          ],
+          " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+          [
+            22313,
+            52429
+          ],
+          "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+          [
+            52602,
+            54494
+          ],
+          " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+          [
+            54703,
+            57237
+          ],
+          "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+          [
+            57428,
+            100450
+          ],
+          "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+          [
+            100825,
+            100880
+          ],
+          "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+          [
+            101575,
+            108444
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/game/aboard.mjs": {
+    "fixtureSha256": "c7e1cb4b6e19a00e734884289f6bd9c0a8d13c3a977d8105c70709b0aaf8e0b0",
+    "variants": [
+      {
+        "currentSha256": "627c76a39357107e4099374b2a90a831b8530656588f787b67cfb96398348459",
+        "fixtureSha256": "c7e1cb4b6e19a00e734884289f6bd9c0a8d13c3a977d8105c70709b0aaf8e0b0",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            7798
+          ],
+          "  GUNS.forEach((g,i)=>{const r=on('gunrack','C',i<8?0:1),n=i%8;put('gun:'+g,'gun',front(r,(n%4-1.5)*.98,n<4?1.62:.98,.2),.34,.35,['gun',g]);});\n",
+          [
+            7932,
+            22161
+          ]
+        ]
+      }
+    ]
+  },
+  "src/spee/game/aboard-plan.mjs": {
+    "fixtureSha256": "c371a18b88a3bc1495c30fd6bddfe0523286aa9570d543d41f3ce2422346dc28",
+    "variants": [
+      {
+        "currentSha256": "36149f324025ff7bef4aa5a7946767c814ee555eb97c16de3d0b808efd7f5e38",
+        "fixtureSha256": "c371a18b88a3bc1495c30fd6bddfe0523286aa9570d543d41f3ce2422346dc28",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            5834
+          ],
+          " C:[{kind:'gunrack',x:-10.6,z:2.75,hx:2.05,hz:.16,h:2.1,yaw:Math.PI},{kind:'gunrack',x:-10.6,z:-2.75,hx:2.05,hz:.16,h:2.1,yaw:0},{kind:'ammo',x:-7.7,z:-2.6,hx:.45,hz:.35,h:.75,yaw:0},{kind:'kitcase',x:-7.7,z:2.6,hx:.4,hz:.3,h:.7,yaw:Math.PI},\n",
+          [
+            6077,
+            7906
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/verify-project-recovery-admission-20261116.mjs": {
+    "fixtureSha256": "940265ba3b40ef04a095eb15bff8c21e0a5e051ee874922a260efdafd3980799",
+    "variants": [
+      {
+        "currentSha256": "857c337d7167528057a7c547c3655917cb1d9b8ead326d051d39abba9701fde5",
+        "fixtureSha256": "940265ba3b40ef04a095eb15bff8c21e0a5e051ee874922a260efdafd3980799",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            13331
+          ],
+          "test('main shared skills and optional sources keep 127 exact files and seven uninitialized Gitlinks outside distribution',async()=>{\n",
+          [
+            13464,
+            13524
+          ],
+          "  assert.deepEqual(await verifySharedSkills20261130(root),{files:127,gitlinks:7,built:false});\n  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\\.(agents|claude)\\/skills\\//.test(row.path)).length,119);\n",
+          [
+            13735,
+            14873
+          ],
+          "  for(const path of ['.ai-tools/agent-sprite-forge/extra.md','.agents/skills/nextgen-contextual-tech/scripts/extra.py','.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md','.external-sources/unknown','.external-sources/.env','.external-sources/recastnavigation/README.md']){\n",
+          [
+            15278,
+            16450
+          ]
+        ]
+      }
+    ]
+  },
+  "scripts/public-shared-skills-admission-20261130.mjs": {
+    "fixtureSha256": "6620b0ac7637ffa9ed69eee8265545c5c96c1507ea81b1406e88d292162a126e",
+    "variants": [
+      {
+        "currentSha256": "6da884b138a6c923d465a3ff7af5ae2752553235c97c0b5c1c3983e093f0a0f5",
+        "fixtureSha256": "6620b0ac7637ffa9ed69eee8265545c5c96c1507ea81b1406e88d292162a126e",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            6580
+          ],
+          "    \"bytes\": 1065,\n    \"gitBlobSha\": \"c5940aa8e8ea51f5f9257e8b2a52d991fe632ebe\"\n",
+          [
+            6660,
+            20536
+          ],
+          [
+            20816,
+            21727
+          ],
+          [
+            21839,
+            22454
+          ],
+          "  '.ai-tools/agent-sprite-forge','.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];\n",
+          [
+            22584,
+            24261
+          ],
+          "    if(!info&&path==='.ai-tools/upstream')continue;\n",
+          [
+            24347,
+            25561
+          ]
+        ]
+      }
+    ]
+  },
+  ".gitmodules": {
+    "fixtureSha256": "791ba561cd3adefa9eddf57f041674eab3c4c58ef8064fd5a61587f5e09a00a1",
+    "variants": [
+      {
+        "currentSha256": "fa889ad3615c63b7ea7ecf8fc78e07f3431bafcbf6bfb3154424c7121bfa93ce",
+        "fixtureSha256": "791ba561cd3adefa9eddf57f041674eab3c4c58ef8064fd5a61587f5e09a00a1",
+        "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+        "segments": [
+          [
+            0,
+            1065
+          ]
+        ]
+      }
+    ]
+  },
   "src/spee/game/site.mjs": {
     "fixtureSha256": "5f3736ccac79ecb1e230db4fff0d2e160f1236368983ea11c6c38a6366b9a0dd",
     "variants": [
@@ -361,6 +665,115 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "scripts/verify-reload-ci-parallel-pass5.mjs": {
     "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
     "variants": [
+    {
+      "currentSha256": "b2d85c84cb2bce8ee417703976cfd1f3983252ed4e7cb0af37f045b2dca246ec",
+      "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          597
+        ],
+        "const branch=workflow.match(/^            weapons-title\\)[\\s\\S]*?^              ;;/m)?.[0];\nassert.ok(branch,'Missing actual weapons-title workflow branch');\n",
+        [
+          759,
+          8181
+        ],
+        "    const run=spawnSync('bash',['-c',script],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1',WORKSTREAM:'weapons-title',RUNNER_TEMP:temp,\n",
+        [
+          8331,
+          9074
+        ],
+        "    assert.equal(calls.at(-1).script,'scripts/qa-title-compositions-v163.py');\n",
+        [
+          9285,
+          9345
+        ],
+        "// Release orchestration doubles below execute the real shell with actual child\n// process groups. They replace only npm/browser drivers and HTTP requests;\n// no success here is a native gameplay observation.\n",
+        [
+          9579,
+          9673
+        ],
+        "const fullRun=fullWorkflow.split('      - name: Complete Node suite and native journeys in parallel\\n')[1]?.split('      - name: Retain results without distributing private documents\\n')[0]?.split('        run: |\\n')[1]?.split('\\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\\n');\nassert.ok(fullRun,'Missing actual release supervisor');\n",
+        [
+          10390,
+          10536
+        ],
+        "function releaseHarness(temp,fail='',hold=''){\n",
+        [
+          10598,
+          11112
+        ],
+        "const mark=(name)=>writeFileSync(join(dir,name),String(process.pid));\nconst barrier=async(other,budget=3000)=>{const end=Date.now()+budget;while(!existsSync(join(dir,other))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));if(!existsSync(join(dir,other)))throw Error('Sibling did not start concurrently');};\n",
+        [
+          11237,
+          11294
+        ],
+        [
+          11403,
+          11421
+        ],
+        " mark('node.started');await barrier('native.started');\n if(process.env.QA_HOLD==='cancel')await hold();\n if(process.env.QA_HOLD==='node-last'){\n  await barrier('native-last',15000);\n  const end=Date.now()+15000;while(!existsSync(join(dir,'server.exited'))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));\n  if(!existsSync(join(dir,'server.exited')))throw Error('Native server survived lane completion while Node waited');\n }\n",
+        [
+          11500,
+          11902
+        ],
+        " const script=args[0];appendFileSync(events,JSON.stringify({kind,script,args:args.slice(1)})+'\\n');\n if(script==='scripts/qa-service-worker-v143.py'){mark('native.started');await barrier('node.started');}\n",
+        [
+          11998,
+          12126
+        ],
+        " if(script==='scripts/qa-xeno-trials-capture-reception-v158.py')mark('native-last');\n",
+        [
+          12222,
+          12549
+        ],
+        "  writeFileSync(join(temp,'bin','git'),`#!/bin/bash\\nprintf '%s\\\\n' '${fixtureSource}'\\n`,{mode:0o755});\n",
+        [
+          12735,
+          12933
+        ],
+        "  const prefix=`export PATH=\"${join(temp,'bin')}:$PATH\"\\n`;\n  return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};\n",
+        [
+          13185,
+          13187
+        ],
+        "test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{\n",
+        [
+          14626,
+          14712
+        ],
+        "  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);\n  assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);\n  assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));\n  assert.match(fullWorkflow,/if: always\\(\\)[\\s\\S]*name: full-release-evidence/);\n",
+        [
+          16383,
+          16387
+        ],
+        "for(const fail of ['', 'node','native','both'])test('release parallel supervisor retains both lane results when '+(fail||'neither')+' fails',()=>{\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-lanes-'));\n",
+        [
+          16658,
+          16665
+        ],
+        "    const h=releaseHarness(temp,fail,'node-last');\n    const run=spawnSync('bash',['-c',h.script],{...h.options,timeout:20000});\n    assert.equal(run.status,fail?1:0,run.stderr+'\\n'+run.stdout);\n    const summary=JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json')));\n    assert.equal(summary.node,['node','both'].includes(fail)?7:0);\n    assert.equal(summary.native,['native','both'].includes(fail)?1:0);assert.equal(summary.identity,0);\n    assert.deepEqual(readFileSync(h.events,'utf8').trim().split('\\n').map(JSON.parse).map(x=>x.script),nativeScripts);\n    assert.ok(readFileSync(join(temp,'server.exited'),'utf8'));\n",
+        [
+          20264,
+          20322
+        ],
+        "test('release parallel cancellation stops both groups and their real server child',async()=>{\n  const {spawn}=await import('node:child_process');const {existsSync}=await import('node:fs');\n  const temp=mkdtempSync(join(tmpdir(),'atf-release-cancel-'));\n  try{\n    const h=releaseHarness(temp,'','cancel'),child=spawn('bash',['-c',h.script],{...h.options,stdio:'ignore'});\n    const end=Date.now()+5000;while(!existsSync(join(temp,'native.held'))&&Date.now()<end)await new Promise(r=>setTimeout(r,10));\n    assert.ok(existsSync(join(temp,'native.held')),'Both lanes and server must start before cancellation');\n    const done=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));child.kill('SIGTERM');\n    const result=await done;assert.equal(result.code,143);\n    for(const name of ['node.started','server.started','native.held']){\n      const pid=Number(readFileSync(join(temp,name)));let alive=true;\n      for(let i=0;i<100;i++){try{process.kill(pid,0);if(readFileSync('/proc/'+pid+'/stat','utf8').split(' ')[2]==='Z'){alive=false;break;}}catch{alive=false;break;}await new Promise(r=>setTimeout(r,10));}\n      assert.equal(alive,false,'Child survived cancellation: '+name);\n    }\n    assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');\n  }finally{rmSync(temp,{recursive:true,force:true});}\n",
+        [
+          20721,
+          20725
+        ],
+        [
+          20726,
+          20846
+        ],
+        "  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');\n",
+        [
+          20967,
+          21547
+        ]
+      ]
+    },
     {
       "currentSha256": "dc0168504448fb606147e031803d337aedc4daa019c9aa62739d31969e4c0486",
       "fixtureSha256": "dcfe4d4f74fbfde466e63d3515955f53ca11e6aff9678d49c998a797782ccda9",
@@ -2044,6 +2457,36 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   ".github/workflows/non-forge-regression-v163.yml": {
     "fixtureSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871",
     "variants": [
+    {
+      "currentSha256": "c5d6de6349ecee340c5c66b16907e7dc8aeec0d59cad75774cbfea2633fbb7d7",
+      "fixtureSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871",
+      "fixtureCommit": "d7043060c8c97689f79ca3e95e4ae4c060e5a9ef",
+      "segments": [
+        [
+          0,
+          418
+        ],
+        "        workstream: [campaign, crew-lifts, crew-leases, weapons-title, trials, player-v165, ship-v165, costumes-v165, rigs-v165, workposts-v165, cal-v165, david-v165, inez-v165, maksim-v165, jun-v165]\n",
+        [
+          628,
+          1002
+        ],
+        "        run: npm ci --ignore-scripts --no-audit --no-fund\n",
+        [
+          1155,
+          11943
+        ],
+        "            weapons-title)\n",
+        [
+          11972,
+          13311
+        ],
+        [
+          13347,
+          16911
+        ]
+      ]
+    },
       {
         "currentSha256": "cecd1fe1b22f2c15ae38c8acc6c50008bfd9e7ef656028ddd5628adbae49f438",
         "fixtureSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871",
