@@ -1,4 +1,5 @@
-import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
+import { verifyHistoricalSharedSkillsReaderNextGen103 as verifySharedSkills20261130, readHistoricalSharedSkillBytesNextGen103 } from './public-nextgen103-review-admission.mjs';
+import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130 } from './public-shared-skills-admission-20261130.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
@@ -219,7 +220,7 @@ test('main shared skills and optional sources keep 129 exact files and eight uni
   assert.deepEqual(await verifySharedSkills20261130(root),{files:129,gitlinks:8,built:false});
   assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,121);
   for(const row of SHARED_SKILLS_FILES_20261130){
-    const bytes=await readFile(join(root,row.path));
+    const bytes=await readHistoricalSharedSkillBytesNextGen103(root,row.path);
     assert.equal(isPublicDistributionPathV86(row.path),true,row.path);
     assert.equal(isPublicDistributionPathV86(row.path,{built:true}),false,row.path);
     assert.equal(sharedSkillsPathAdmission20261130(row.path,{directory:true}),false,row.path);

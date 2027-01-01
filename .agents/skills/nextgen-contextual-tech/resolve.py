@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import stat
 import tempfile
 from urllib.request import Request, urlopen
 
@@ -125,6 +126,9 @@ def resolve(cache, offline=False, rollback=False, pin=None):
     if cache.is_symlink():
         raise ValueError("Use a private cache directory")
     cache.mkdir(parents=True, mode=0o700, exist_ok=True)
+    info = cache.stat()
+    if os.name == "posix" and (info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) & 0o077):
+        raise ValueError("Use a cache owned by the current user with private permissions (0700)")
     index = cache / "versions.json"
     if index.is_symlink():
         raise ValueError("Invalid cache index")

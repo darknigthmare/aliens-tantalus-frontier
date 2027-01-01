@@ -3023,6 +3023,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (["src/spee/game/haven-core-beacons-data.mjs", "scripts/verify-spee-haven-core-beacons.mjs"].includes(path)) return !built && !directory;
   if ([".fidelity/subjects/spee-orbital-stations/revisions/007-haven-core-beacon-surfaces.json"].includes(path)) return !built && !directory;
   if (["scripts/verify-release-test-shards-v143.mjs"].includes(path)) return !built && !directory;
+  if (["scripts/public-nextgen103-review-admission.mjs", "scripts/verify-nextgen103-admission.mjs"].includes(path)) return !built && !directory;
   if (["src/spee/game/orbital-convex-mesh.mjs", "src/spee/game/haven-mast-geometry.mjs", "scripts/verify-spee-haven-mast.mjs"].includes(path)) return !built && !directory;
   if (path === "scripts/verify-spee-reference-pilot-low-targets.mjs") return !built && !directory;
   if (path === "docs/spee/SPEE_USCM_ECHELLES_ET_PHYSIQUE.md") return !built && !directory;
