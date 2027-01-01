@@ -193,7 +193,7 @@ export function createInstruments({mission,site,nav,player,enemies,mates,civilia
   // of deck cannot teleport the drone into the player's pocket.
   if(back&&!clear(a,target)){
    const cell=nav.cell(player.x,player.z);
-   if(!returnField||cell!==returnCell){returnField=nav.field(player.x,player.z);returnCell=cell;}
+   if(!returnField||cell!==returnCell){returnField=nav.paths(player.x,player.z);returnCell=cell;}
    const step=nav.toward(returnField,a.x,a.z);
    if(step&&!step.well&&step.left>0)d=step;
   }

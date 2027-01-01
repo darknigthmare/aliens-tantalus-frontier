@@ -51,7 +51,7 @@ export function createPursuit({site,mission,player,enemies,turrets,state,nav,emi
   const reach=fieldTo('duct'+e.id,e.x,e.z),list=[];
   for(const v of site.vents){
    if(dist(e,v)>15)continue;
-   const i=nav.snap(v.x,v.z),length=reach[i];
+   const i=nav.snap(v.x,v.z),length=nav.distance(reach,i,19/nav.step);
    if(i<0||length<0||length*nav.step>19)continue;
    list.push({pos:nav.center(i),length});
   }

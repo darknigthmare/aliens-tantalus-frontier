@@ -849,8 +849,15 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   }
   claws.step(dt,input);player.firing=claws.busy;
  }
- function releaseParkedLoader(){if(!site.parkedLoaderCollider)return;const i=site.boxes.findIndex(b=>b.id===site.parkedLoaderCollider);if(i<0)return;site.boxes.splice(i,1);nav.open.set(createNav(site).open);fields.clear();}
- function fieldTo(key,x,z){const f=fields.get(key);if(f&&time-f.t<.45&&Math.hypot(f.x-x,f.z-z)<3)return f.f;const n={t:time,x,z,f:nav.field(x,z)};fields.set(key,n);if(fields.size>24)fields.delete(fields.keys().next().value);return n.f;}
+ function releaseParkedLoader(){if(!site.parkedLoaderCollider)return;const i=site.boxes.findIndex(b=>b.id===site.parkedLoaderCollider);if(i<0)return;site.boxes.splice(i,1);nav.open.set(createNav(site).open);nav.invalidate();fields.clear();}
+ function fieldTo(key,x,z){
+  const old=fields.get(key);
+  if(old&&time-old.t<.45&&Math.hypot(old.x-x,old.z-z)<3)return old.field;
+  const field=old&&old.field.goal===nav.snap(x,z)?old.field:nav.paths(x,z);
+  fields.set(key,{t:time,x,z,field});
+  if(fields.size>24)fields.delete(fields.keys().next().value);
+  return field;
+ }
  // Through a hatch: a moment of hands on the wheel, then the other deck. Whoever is there hears it.
  function passWell(o,w,dt){o.moving=0;o.yaw=Math.PI;if(o.well!==w.id){o.well=w.id;o.wellT=0;emit('hatch',{id:w.id,x:w.x,z:w.z});emit('hatch',{id:w.twin,...at2(w)});}o.wellT+=dt;if(o.wellT>=WELL_SECONDS){const t=twinOf(site,w);o.x=t.foot.x;o.z=t.foot.z;o.y=site.zeroG?.6:floor(o.x,o.z);o.well=null;}}
  const at2=w=>{const t=twinOf(site,w);return {x:t.x,z:t.z};};

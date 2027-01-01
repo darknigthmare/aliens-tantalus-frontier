@@ -2136,6 +2136,10 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_NAVIGATION_IA.md",
+  "scripts/verify-spee-route-fields-v226.mjs",
+  "src/spee/game/distance-field.mjs",
+  "tools/spee-preview/measure-route-cost.mjs",
   "docs/spee/V226_BESTIAIRE.md",
   "scripts/verify-spee-bestiaire-v226.mjs",
   "src/spee/game/encounter-drill.mjs",

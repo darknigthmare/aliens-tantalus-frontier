@@ -430,7 +430,7 @@ export function createFireteam(world,saved){
 // No relocation until it physically reaches a grille. Other castes retain their normal swarm AI.
 export function sentryRoute(e,t,{site,nav,player,clock,covered}){
  const at=p=>{const cell=nav.snap(p.x,p.z);return cell>=0?nav.center(cell):null;};
- const field=nav.field(e.x,e.z),route=p=>field[nav.snap(p.x,p.z)];
+ const field=nav.paths(e.x,e.z),route=p=>field.distance(nav.snap(p.x,p.z),20/nav.step);
  const mouths=site.vents.map(at).filter(v=>v&&route(v)>=0&&route(v)*nav.step<15);
  mouths.sort((a,b)=>route(a)-route(b));
  const exits=site.vents.map(at).filter(v=>v&&dist(v,player)>7&&dist(v,player)<35&&!covered(v)&&dist(v,e)>5);
