@@ -409,3 +409,29 @@ Hadley, sa défense UA-571-C et le Derelict ont des choix **Films / RPG** dans l
 ## Reprise visuelle des opérations et accessoires LV-426
 
 La [continuation visuelle LV-426](SPEE_USCM_V196_FIDELITE_LV426.md) suit séparément les opérations Films, le terminal monoécran UA-571-C et le pilote du Derelict, avec références, contrôles et écarts restants. Les commandes, collisions, sauvegardes et choix Films / RPG sont conservés. Les références manquantes ne deviennent pas une certification globale 1:1.
+
+## V226 · Armurerie, escouade, navigation et rendu
+
+Les demandes [#99](https://github.com/darknigthmare/aliens-tantalus-frontier/issues/99) et [#100](https://github.com/darknigthmare/aliens-tantalus-frontier/issues/100) guident les interactions à bord et le maniement. Le suivi [#102](https://github.com/darknigthmare/aliens-tantalus-frontier/issues/102) concerne plusieurs jeux. Cette livraison porte sur SPEE USCM et le sélecteur commun. Les inventaires cumulés des classeurs V193, V197 et V198 ont été recoupés avec les catalogues du dépôt, en conservant la distinction entre variante, accessoire, apparence et comportement. Les classeurs et les autres campagnes gardent leurs propres identifiants.
+
+### Commencer à jouer
+
+1. Dans le sélecteur, ouvrir USCM. Une nouvelle relève permet d’écouter Koury, Deshmukh et ALDEN-3 en français avant de sortir du caisson. Le réveil utilise le pont B. Les sous-titres existent en français et en anglais.
+2. Pour essayer l’équipement sans engager une carrière, ouvrir l’armurerie d’exercice. À C-02, prendre le M56 et son viseur. **Alt gauche** ou **L3 + R3** rapproche ou tend le bras. La visée et le tir le déploient si l’espace le permet. **J** commande le suivi. **Retour arrière** dépose l’arme avec sa dotation. La viser à portée et appuyer sur **E** pour la reprendre.
+3. En pause ou au bilan de C-02, choisir **Revoir la sortie**. **Espace** lit ou suspend, **B** change de caméra, **V** change la vitesse, **←** et **→** avancent d’un pas dans le sens choisi. Ajouter **Maj** pour cinq secondes. **Échap** rend la main sans modifier la partie.
+4. En carrière, partir du pont C et rejoindre le pilote après l’embarquement. Pour essayer la navigation sans dépense, choisir **Vol libre · planètes et étoiles** au titre. **Tab → Surface** choisit une destination, **O** lance la trajectoire, **K** commande le blindé une fois posé et **E** quitte le siège. Le vol libre a sa propre sauvegarde.
+
+### Guides et limites
+
+| Domaine | Contenu et vérification |
+|---|---|
+| Armurerie | [Prises et munitions](V226_PRISE_EN_MAIN.md), [armes et outils](V226_ARMES_OUTILS.md), [effets](V226_EFFETS_ARMES.md), [sons](V226_SONS_ARMES.md). Les 342 fiches incluent 106 variantes et 34 propositions d’essai. |
+| Personnalisation | [Livrées et vestiaire](V226_LIVREES.md) et [armures](V226_ARMURES.md). Les 148 accessoires suivent des conditions de compatibilité. Les 602 tenues sont des assemblages de pièces, formes et teintes. |
+| Carrière | [Ordres de mission](V226_ORDRES_MISSION.md), [doctrine et soins](V226_DOCTRINE.md), [escouade](V226_ESCOUADE.md), [milieux hostiles](V226_MILIEUX_HOSTILES.md), [rencontres](V226_BESTIAIRE.md), [archives](V226_ARCHIVES_PHYSIQUES.md). Avant de remplacer une sortie suspendue hors intervention radio, la reprendre ou l’abandonner depuis le terrain. |
+| Engins et vaisseaux | Les 304 fiches d’engins et 53 coques comprennent des variantes, des véhicules d’étude et des stations. Les fonctions diffèrent selon la fiche. Consulter [l’embarquement](V226_EMBARQUEMENT.md), [le M577](V226_COMMAND_APC.md), [le pilotage](V226_PILOTAGE.md), [la cabine](V226_CABINE_ORBITALE.md), [la flotte](V226_FLOTTE_SERVICE.md) et [les modules](V226_MODULES_BORD.md). |
+| Échelles et chargement | [Navigation et conventions](V226_NAVIGATION.md), [transit](V226_TRANSIT_STELLAIRE.md), [relief](V226_RELIEF_VOL.md), [atmosphères](V226_ATMOSPHERES.md) et [débarquement](V226_DEBARQUEMENT.md). Sol comprend 62 corps, Soleil compris. Le voisinage documenté ajoute 149 étoiles et 209 exoplanètes. Les secteurs au-delà des catalogues sont procéduraux. Le transit interstellaire emploie les conventions de la campagne. |
+| Rendu | [Matériaux et volumes](V226_RENDU.md), [pages de texture terrestres](V226_PAGES_PLANETAIRES.md), [visibilité](V226_VISIBILITE_INTERIEURE.md), [anticrénelage](V226_ANTICRENELAGE.md) et [éclairage intérieur](V226_ECLAIRAGE_INTERIEUR.md). Les mesures WebGL en rendu logiciel documentent les compromis. Les gains sur carte graphique restent à mesurer. |
+
+La relecture conserve en mémoire locale la dernière séquence de l’onglet. Elle échantillonne les commandes à 60 Hz, vérifie des états témoins toutes les deux secondes et s’arrête au premier écart détecté. La limite est de 30 minutes ou 8 192 commandes ponctuelles. Le lecteur est silencieux. L’option **Enregistrer les prochaines sorties** étend C-02 aux missions compatibles. Le vol continu, le terrain planétaire chargé à la demande et le fret piloté par une autre simulation sont exclus. Les tests de simulation utilisent `scripts/verify-spee-combat-review-v226.mjs`, le parcours navigateur utilise `tools/spee-preview/verify-combat-review-browser.mjs`.
+
+Les maillages existants sont conservés lorsqu’ils sont disponibles. Les silhouettes provisoires et les adaptations de gameplay restent à distinguer d’un modèle final documenté. Les nombres de fiches ne mesurent ni le nombre de sculptures uniques ni une fidélité globale 1:1.
