@@ -55,6 +55,22 @@ export function createDropshipCargo(checkpoint=null){
    if(!finite(v.hp)||v.hp<0||v.hp>300||!finite(v.speed??0))return refusal('vehicle');s.deployedPose=p;s.vehicle={hp:v.hp,speed:v.speed??0};return{ok:true,phase:s.phase};
   },
   fieldVehicle(){const q=view();return{...q.world,hp:s.vehicle.hp,transportLocked:s.phase!=='deployed',cargoSecured:s.locked,phase:s.phase,siteId:s.siteId};},
+  // A sealed sortie owns the trolley until it is back at C. The receipt
+  // is consumed once. Surface poses must never be copied into hangar space.
+  takeBack(receipt){
+   if(s.phase!=='transit'||s.location!=='hangar'||!s.locked)return refusal('not_transit');
+   if(receipt?.lostAPC===true){
+    // A tug recovers an empty chassis. It cannot be driven before refit.
+    const empty=createDropshipCargo().checkpoint();
+    empty.vehicle.hp=0;s=empty;blocked=null;
+    return {ok:true,phase:s.phase};
+   }
+   if(!receipt?.cargo||!receipt?.apc)return refusal('vehicle');
+   const q=validate(copy(receipt.cargo));
+   if(q.phase!=='transit'||!q.locked||q.vehicle.hp!==receipt.apc?.hp||q.vehicle.hp<=0)return refusal('vehicle');
+   s.vehicle={hp:q.vehicle.hp,speed:0};
+   return api.command('land',{anchor:s.anchor,siteId:s.siteId,location:'hangar',stageZ:s.stageZ});
+  },
   command(action,options={}){
    if(action==='pause'){if(!active(s))return refusal('idle');s.paused=true;return{ok:true,phase:s.phase};}
    if(action==='resume'){s.paused=false;return{ok:true,phase:s.phase};}
@@ -71,7 +87,9 @@ export function createDropshipCargo(checkpoint=null){
     return {ok:true,phase:s.phase};
    }
    if(action==='load'||action==='recover'){
-    if(!['parked','deployed'].includes(s.phase))return refusal('busy');let start=s.stageZ,startPose=null;
+    if(!['parked','deployed'].includes(s.phase))return refusal('busy');
+    if(s.phase==='parked'&&s.vehicle.hp<=0)return refusal('vehicle');
+    let start=s.stageZ,startPose=null;
     if(s.phase==='deployed'){
      const v=options.vehicle??{...view().world,...s.vehicle},p=cargoLocalPose(readPose(v),s.anchor);
      if(!finite(v.hp)||v.hp<=0||v.hp>300)return refusal('vehicle');

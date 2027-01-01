@@ -63,6 +63,11 @@ function validatePatrol(s,q,chart,spec,kernel){
  checkRoster(s,spec);
  checkBills(s,chart,spec);
  for(const route of [s.path,s.apcPath])if(route&&(!Array.isArray(route)||route.length>512||route.some(p=>!['x','y','z'].every(k=>Number.isFinite(p?.[k])))))throw Error('Invalid route');
+ if(s.sortie){
+  const q=s.sortie;
+  if(!kernel||!['shots','hits','landings','rescues','seconds','distance','losses'].every(k=>Number.isFinite(q[k])&&q[k]>=0)||
+    q.seconds>315576000||q.losses>64||!Array.isArray(q.returned)||q.returned.length>350||!q.returned.every(k=>typeof k==='string'))throw Error('Invalid flight summary');
+ }
  if(kernel){
   const c=kernel.state;
   if(c.phase==='transit'&&!s.main.airborne&&!s.main.lost&&s.launch<=0||s.main.airborne&&c.controlled||c.vehicle.hp!==s.apc.hp)throw Error('Cargo desynchronised');
@@ -417,10 +422,16 @@ export function createPatrol(options={},resume=null){
   return null;
  }
  function report(emergency=false){
+  if(s.surveying)return refuse('busy');
+  const result=field?.result()??null;
+  if(result&&s.sortie){
+   result.shots+=s.sortie.shots;result.hits+=s.sortie.hits;
+   if(s.sortie.returned.length)result.returnedToRack=[...new Set([...(result.returnedToRack??[]),...s.sortie.returned])];
+  }
   if(!emergency&&endCondition())return refuse(endCondition());
   return ok({id:s.id,emergency,world:s.world,visited:[...s.visited],surveyed:[...s.surveyed],delivered:[...s.delivered],rescued:[...s.rescued],
    ...(loader?{loader:loader.report()}:{}),condition:unitCondition(q,s.main),apcCondition:s.apc?unitCondition(M577,s.apc):null,
-   flightTime:s.time,shots:s.shots,hits:s.hits,exercises:s.exercises,crew:s.crew.map(m=>({id:m.id,hp:m.hp})),field:field?.result()??null});
+   flightTime:s.time,...(s.sortie?{sortie:copy(s.sortie)}:{}),shots:s.shots,hits:s.hits,exercises:s.exercises,crew:s.crew.map(m=>({id:m.id,hp:m.hp})),field:result});
  }
  function checkpoint(){
   const carried=cargo?.checkpoint()??null;
@@ -432,8 +443,9 @@ export function createPatrol(options={},resume=null){
   get available(){return {here:zone(),role:role(),pilot:pilot(),fire:!!can('fire'),foot:deck.exposed(),end:endCondition(),boarding:!s.seat?deck.nearest():null};},
   attachSupports(fn){probe=typeof fn==='function'?fn:null;},
   drain(){const out=events;events=[];return out;},checkpoint,report,
-  command(action,arg){const why=wheel(action,arg);if(why){signal(why);return refuse(why);}return ok();},
+  command(action,arg){if(s.surveying)return refuse('busy');const why=wheel(action,arg);if(why){signal(why);return refuse(why);}return ok();},
   step(dt,i={}){
+   if(s.surveying)return;
    if(!Number.isFinite(dt)||dt<=0||dt>.25)throw Error('Invalid patrol duration');
    const elapsed=dt*s.rate,n=Math.ceil(elapsed*45),h=elapsed/n,one={...i,lookX:clamp(i.lookX||0,-2,2)/n,lookY:clamp(i.lookY||0,-2,2)/n};
    for(let j=0;j<n;j++){

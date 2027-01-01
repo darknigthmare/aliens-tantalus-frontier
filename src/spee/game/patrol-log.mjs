@@ -4,6 +4,8 @@ import {finishById,isUnlocked} from './wardrobe.mjs';
 import {createLoaderBench} from '../core/loader-kit.mjs';
 import {M577,UD4L,P5000} from '../core/motor-pool.mjs';
 import {createPatrol,patrolCard} from './patrol.mjs';
+import {createDutyNavigation} from './duty-navigation.mjs';
+import {createDropshipCargo} from './dropship-cargo.mjs';
 import {createReceipts} from './patrol-receipts.mjs';
 import {unitCondition} from './patrol-motion.mjs';
 import {createShipyard,HOME_HULL} from './shipyard.mjs';
@@ -15,7 +17,7 @@ export function createDutyBook(raw,ports){
  const {trial,pay,reactor,options,blocked,settle,kernel}=ports;
  if(raw&&raw.version!==1)throw Error('Unknown duty log');
  if(raw?.patrol&&blocked())throw Error('Concurrent deployments');
- const yard=createShipyard(raw?.yard??null,{trial,reactor,pay,blocked:()=>busy()||blocked()});
+ const yard=createShipyard(raw?.yard??null,{trial,reactor,pay,blocked:()=>busy()||blocked()||!!ports.sol?.()});
  const permits=new Set((raw?.permits??[]).filter(id=>patrolCard(id)&&!patrolCard(id).trial));
  const units=new Map(),paid=new Set((raw?.paid??[]).filter(k=>typeof k==='string'&&k.length<160));
  for(const [id,values] of raw?.units??[]){
@@ -24,7 +26,18 @@ export function createDutyBook(raw,ports){
  const receipts=createReceipts(raw?.freight,paid,patrolCard);
  let live=null,pending=raw?.patrol??null;
  const busy=()=>!!(live||pending);
- const bench=createLoaderBench(raw?.bench??null,{trial,pay,blocked:()=>busy()||blocked()});
+ const navigation=createDutyNavigation(raw?.navigation??null,{trial,day:ports.day??(()=>1),options,resume,
+  replace(p,cp,receipt,hasAPC){
+   if(live!==p)throw Error('Pilot changed during flight');
+   const cfg={...options(),trial,colours:paintFor(cp.id),avp:yard.avp};
+   // Validate against the same snapshot used for the real handover.
+   const tested=createPatrol({...cfg,kernel:createDropshipCargo(cp.cargo)},cp);
+   if(!trial&&hasAPC&&!p.cargo.takeBack(receipt))throw Error('Invalid cargo receipt');
+   live=trial?tested:createPatrol({...cfg,kernel},cp);
+   return live;
+  }});
+ if(navigation.active!==!!pending?.state?.surveying)throw Error('Missing suspended patrol');
+ const bench=createLoaderBench(raw?.bench??null,{trial,pay,blocked:()=>busy()||blocked()||!!ports.sol?.()});
  const outfit=id=>{
   const q=patrolCard(id);
   return q?.shape==='loader'?bench.read(q.base):null;
@@ -43,6 +56,7 @@ export function createDutyBook(raw,ports){
  function offer(id){
   const q=patrolCard(id);if(!q||q.trial&&!trial||q.avp&&!yard.avp)return no('loan');
   if(busy()||blocked())return no('busy');
+  if(ports.sol?.()&&q.base!==9)return no('busy');
   const c=kernel.state;
   if(!trial&&(q===M577||q.base===9)&&c.location==='surface'&&c.siteId!=='patrol-'+options().world)return no('away');
   if(!trial&&q===M577)return no('nested');
@@ -92,7 +106,7 @@ export function createDutyBook(raw,ports){
   ports.tow();return ok({});
  }
  function finish(emergency=false){
-  if(!live)return no('busy');
+  if(!live||navigation.active)return no('busy');
   const report=live.report(emergency);if(!report.ok)return report;
   let outcome={req:0,xp:0};
   if(!trial){
@@ -124,7 +138,7 @@ export function createDutyBook(raw,ports){
   live=null;pending=null;return ok({report,...outcome});
  }
  return {
-  yard,bench,offer,launch,resume,finish,service,tow,livery,
+  yard,bench,navigation,offer,launch,resume,finish,service,tow,livery,
   get issuedPaint(){return {ud4l:livery(UD4L.id),m577:livery(M577.id),p5000:livery(P5000.id),loader:bench.read(P5000.base).paint};},
   paint(id,value){
    const q=offer(id);if(!q.ok&&q.reason!=='nested')return q;
@@ -161,8 +175,8 @@ export function createDutyBook(raw,ports){
    // The career already writes the cargo kernel. Never store a second authoritative sled.
    const cp=live?.checkpoint()??(pending?structuredClone(pending):null);
    if(cp&&!trial)delete cp.cargo;
-   const freight=receipts.checkpoint();
-   return {version:1,...(freight.length?{freight}:{}),...(colours.size?{colours:[...colours]}:{}),permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
+   const freight=receipts.checkpoint(),nav=navigation.checkpoint();
+   return {version:1,...(nav?{navigation:nav}:{}),...(freight.length?{freight}:{}),...(colours.size?{colours:[...colours]}:{}),permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
   }
  };
 }

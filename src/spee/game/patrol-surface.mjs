@@ -19,6 +19,11 @@ export function createPatrolSurface(chart,options,resume=null){
  if(resume){
   if(!Array.isArray(resume.hp)||resume.hp.length!==lanes.length||resume.hp.some(h=>!Number.isFinite(h)||h<0||h>60))throw Error('Bad patrol targets');
   for(const e of field.enemies){e.hp=resume.hp[e.range.index];if(!e.hp)e.diedAt=0;}
+  for(const k of ['shots','hits']){
+   const n=resume[k]??0;
+   if(!Number.isSafeInteger(n)||n<0)throw Error('Bad patrol round count');
+   field.player[k]=n;
+  }
  }
  return field;
 }
@@ -26,7 +31,7 @@ export function stowSurface(op){
  if(!op)return null;
  const hp=op.site.lanes.map(()=>0);
  for(const e of op.enemies)if(e.range)hp[e.range.index]=e.hp;
- return {checkpoint:op.checkpoint(),hp};
+ return {checkpoint:op.checkpoint(),hp,shots:op.player.shots,hits:op.player.hits};
 }
 // Vehicle and personnel use the same physical aperture and local frame.
 export function aperture(q){

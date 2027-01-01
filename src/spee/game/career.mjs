@@ -255,8 +255,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
  let pods=null;
  const duty=createDutyBook(s?.patrolLog??null,{
   unlockContext:()=>career.unlockContext(),
-  trial:exercise,reactor:()=>ship.reactor,pay,kernel:apcCargo,pilot:()=>profile.specialty==='pilot',blocked:()=>!!op||!!sol||!!meeting?.accepted||!!(pods?pods.active:s?.pods?.visit),
-  options:()=>({world:location,seed:profile.seed,difficulty:profile.difficulty,crew:squad.filter(id=>!injured[id]).map(id=>career.mate(id)),
+  trial:exercise,day:()=>day,sol:()=>!!sol,reactor:()=>ship.reactor,pay,kernel:apcCargo,pilot:()=>profile.specialty==='pilot',
+  blocked:()=>!!op||!!meeting?.accepted||!!(pods?pods.active:s?.pods?.visit),
+  options:()=>({world:sol?'sol':location,seed:profile.seed,difficulty:profile.difficulty,crew:squad.filter(id=>!injured[id]).map(id=>career.mate(id)),
    perks:{...duty.support(kitPerks(wardrobe,perksOf(profile.specialty))),startHealth:care.health,sightIntegrity,equipment:equipmentIssue(wardrobe,plateLedger)},arsenal:career.arsenal.checkpoint(),medical:career.medical.checkpoint(),turret:turretKit}),
   tow(){advance(2);note('M577 rapatrié par une équipe de dépannage','M577 recovered by a salvage crew');},
   settle(report,outcome){
@@ -268,6 +269,16 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    if(report.id==='hull-vesta-6'){
     const {hull,port,starboard,sensors}=report.condition.systems;
     ship={...ship,hull:Math.min(ship.hull,hull),engines:Math.min(ship.engines,(port+starboard)/2),sensors:Math.min(ship.sensors,sensors)};
+   }
+   if(report.sortie){
+    const flight=report.sortie;
+    // The calendar catches up on return. A salvage tug costs the existing
+    // two days of duty and leaves a wreck for the M577 workshop.
+    let days=flight.seconds/86400+2*flight.losses;
+    while(days>60){advance(60);days-=60;}
+    if(days)advance(days);
+    note('Reconnaissance orbitale · '+flight.landings+' posers · '+flight.rescues+' secours',
+     'Orbital survey · '+flight.landings+' landings · '+flight.rescues+' rescues');
    }
    if(report.emergency){advance(2);note('Patrouille interrompue, secours envoyés','Patrol cut short, rescue team sent');return;}
    stats.surveys+=outcome.surveyed;stats.civiliansSaved+=outcome.people;xp+=outcome.xp;spent.req-=outcome.req;
@@ -305,7 +316,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   get sol(){return sol?{...sol}:null;},
   solWhy(){return duty.active?'busy':completed()<1||career.nextTask()?'locked':sol?'here':active||op||meeting?'busy':null;},
   goSol(){const why=career.solWhy();if(why)return {ok:false,reason:why};sol={site:null};advance(SOL_DAYS);note('Arrivée en orbite de la Terre','Arrival in Earth orbit');return {ok:true,days:SOL_DAYS};},
-  leaveSol(){if(!sol)return {ok:false,reason:'none'};sol=null;advance(SOL_DAYS);meeting=null;note(`Retour dans la Marche : ${WORLDS[location].fr}`,`Back in the March: ${WORLDS[location].en}`);return {ok:true,days:SOL_DAYS};},
+  leaveSol(){if(duty.active)return {ok:false,reason:'busy'};if(!sol)return {ok:false,reason:'none'};sol=null;advance(SOL_DAYS);meeting=null;note(`Retour dans la Marche : ${WORLDS[location].fr}`,`Back in the March: ${WORLDS[location].en}`);return {ok:true,days:SOL_DAYS};},
   setLanding(lat,lon){if(!sol)return {ok:false,reason:'none'};const p=placeAt(lat,lon);if(!p.land)return {ok:false,reason:'sea'};sol={site:p};return {ok:true,site:p};},
   settleSolSortie(r){if(!sol||r?.worldId!==SOL)return {ok:false,reason:'invalid'};if(r.how==='lost'||r.how==='pod')ship=wearShip(ship,{hit:r.how==='pod'?3:8},'sortie'+day);advance(r.how==='lost'?1:.25);return {ok:true,req:0,xp:0,goods:{},credits:0,mission:null,ended:null};},
   travel(worldId){

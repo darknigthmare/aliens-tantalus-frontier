@@ -2136,6 +2136,8 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-navigation-v226.mjs",
+  "src/spee/game/duty-navigation.mjs",
   "docs/spee/V226_ATMOSPHERES.md",
   "docs/spee/V226_CARTE_PLANETAIRE.md",
   "docs/spee/V226_CIEL_SYSTEME.md",

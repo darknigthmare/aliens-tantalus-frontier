@@ -753,9 +753,11 @@ export function buildDropship(){
  const g=new T.Group(),h=mat('ud4',0x55584a,{rough:.74,metal:.18}),d=mat('ud4d',0x232820,{rough:.72,metal:.3}),gl=mat('ud4g',0x0b1216,{rough:.06,metal:.85}),st=mat('steel',0x85898a,{rough:.38,metal:.82}),white=mat('mark',0xc9c7bb,{rough:.8});g.name='ud4l';
  // The fallback follows the same narrow tandem cockpit, upright deployed bays and three skids as the GLB.
  add(g,hullG('ud195hold',[[-8.02,.29,.36,3.86],[-5.6,.48,.55,3.81],[-3.2,.84,.97,2.93],[-2.3,.92,.97,2.68],[3.2,.93,.95,2.65]],7),h);
- add(g,hullG('ud195nose',[[2.9,.66,.92,2.59],[4.4,.56,.83,2.47],[5.6,.505,.55,2.32],[6.4,.465,.47,2.37],[6.8,.34,.33,2.35],[6.92,.1,.1,2.32]],3),h);
- add(g,hullG('ud195canopy',[[4.5,.55,.57,3.2],[4.95,.49,.5,3.26],[5.58,.44,.33,3.0],[6.2,.33,.15,2.75]],4),gl);
- for(const z of [4.55,5.55,6.17])add(g,boxG(.83,.035,.045),h,0,z<5?3.77:z<6?3.34:2.9,z,.61);add(g,boxG(.035,.035,1.9),h,0,3.33,5.42,.61);
+ // The canopy braces, chin turret and probes share the measured cockpit transform.
+ const nose=group(g,0,1.50,2.55);nose.name='nose_unit';
+ add(nose,hullG('ud195nose',[[2.9,.66,.92,2.59],[4.4,.56,.83,2.47],[5.6,.505,.55,2.32],[6.4,.465,.47,2.37],[6.8,.34,.33,2.35],[6.92,.1,.1,2.32]],3),h);
+ add(nose,hullG('ud195canopy',[[4.5,.55,.57,3.2],[4.95,.49,.5,3.26],[5.58,.44,.33,3.0],[6.2,.33,.15,2.75]],4),gl);
+ for(const z of [4.55,5.55,6.17])add(nose,boxG(.83,.035,.045),h,0,z<5?3.77:z<6?3.34:2.9,z,.61);add(nose,boxG(.035,.035,1.9),h,0,3.33,5.42,.61);
  add(g,hullG('ud195engine',[[-4.6,.3,.06,4.37],[-3.45,1.4,.41,4.01],[-1.8,1.56,.5,4.0],[-.48,1.5,.44,3.96]],4),h);
  for(const s of [-1,1]){
   add(g,hullG('ud195sponson',[[1.98,.55,.8,2.53],[2.7,.98,.82,2.5],[3.6,1.02,.77,2.45],[4.36,1,.65,2.39],[5.02,.36,.25,2.25]],4),h,s,0,0);
@@ -773,13 +775,12 @@ export function buildDropship(){
   add(g,boxG(.025,.7,.62),white,s*.94,2.45,.12);
  }
  const aft=group(g,0,2.2,-3.4);aft.name='gear_rear';add(aft,cylG(.09,.09,1.9,12),st,0,-1.05,-.3,-.4);const aftPad=group(aft,0,-1.9,-.35);aftPad.name='pad_rear';add(aftPad,plateG(.56,.13,2.95,.1),d,0,-.2,-.07);
- add(g,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(g,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(g,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);
+ add(nose,ballG(.13,16,10),d,0,2.27,6.95);for(let i=0;i<4;i++)add(nose,cylG(.02,.02,.34,10),st,Math.cos(i*Math.PI/2)*.032,2.27+Math.sin(i*Math.PI/2)*.032,7.12,Math.PI/2);add(nose,cylG(.014,.014,.7,8),st,0,2.49,7.2,Math.PI/2);
  const ramp=group(g,0,.72,-1.15);ramp.name='ramp';add(ramp,boxG(1.62,.1,4.3),h,0,-.31,2.125,.14486);for(const s of [-1,1])add(ramp,boxG(.36,.025,4.1),d,s*.45,-.25,2.125,.14486);
  const pistons=[];for(const s of [-1,1])for(const [front,z,bottom] of [[true,2.25,.22],[false,-1.05,.72]]){add(g,cylG(.045,.045,.6,12),d,s*.76,1.95,z);const p=group(g,s*.76,1.7,z);p.name='ramp_piston_'+(front?'f':'r')+(s>0?'l':'r');add(p,cylG(.026,.026,1.7-bottom,10),st,0,-(1.7-bottom)/2,0);pistons.push(p);}
  const frame={width:3.8,length:9.2,centerZ:.15,openRear:.72,openFront:.10,closedDeck:2.10};
  const stretch=(group,scale)=>{const M=new T.Matrix4().makeScale(...scale);for(const q of group.children){if(q.isMesh){q.updateMatrix();q.geometry=q.geometry.clone().applyMatrix4(M.clone().multiply(q.matrix));q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.set(1,1,1);}else{q.position.multiply(new T.Vector3(...scale));stretch(q,scale);}}};
- for(const o of g.children){if(o===ramp||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}
- for(const o of [g.children[1],g.children[2]]){o.scale.set(1,1,1);o.position.set(0,1.50,2.55);}
+ for(const o of g.children){if(o===ramp||o===nose||pistons.includes(o))continue;if(o.name.startsWith('gear')){o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;stretch(o,[1.5,o.name==='gear_rear'?1.55:1.7,1.5]);}else{o.position.x*=1.5;o.position.z*=1.5;o.position.y+=1.25;o.scale.set(1.5,1,1.5);}}
  const cockpitFrame=new T.Group();cockpitFrame.name='cockpit_frame';cockpitFrame.position.set(0,4.66,7.85);cockpitFrame.userData={cockpitScale:[1,1,1],cockpitSourceEye:[0,3.16,5.3]};g.add(cockpitFrame);
  ramp.clear();ramp.position.set(0,.41,.15);add(ramp,boxG(3.8,.10,9.2),h,0,-.05,0,Math.atan2(.62,9.2));
  for(const p of pistons){const front=p.name.includes('_f'),length=3.5-(front?.2:.65);p.position.x=Math.sign(p.position.x)*2.08;p.position.z=front?3.7:-3.4;p.position.y=3.5;p.clear();add(p,cylG(.038,.038,length,10),st,0,-length/2,0);p.userData.restLength=length;}

@@ -110,6 +110,13 @@ export function freightControl(s,chart,kernel,ports){
    if(c.controlled||c.locked||!sameBay()||s.seat?.unit==='apc'||s.crew.some(m=>m.mount?.unit==='apc'))return 'clearBay';
    s.detached=true;signal('detached');return null;
   },
+  takeBack(receipt){
+   if(!c.canDepart||c.location!=='hangar'||!chart.isHome(s.main))return false;
+   if(!kernel.command('depart').ok)return false;
+   const r=kernel.takeBack(receipt);
+   if(!r.ok)kernel.command('land',{anchor:c.anchor,siteId:c.siteId,location:c.location,stageZ:c.stageZ});
+   sync();return r.ok;
+  },
   checkpoint(){update();return kernel.checkpoint();}
  };
 }
