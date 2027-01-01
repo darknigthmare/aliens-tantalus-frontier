@@ -1,5 +1,6 @@
 import {makeYardSet,buildMotor} from './motor-forms.mjs';
 import {createPatrolWake} from './patrol-wake.mjs';
+import {createPatrolAir} from './patrol-air.mjs';
 import {freightModels} from './patrol-freight-view.mjs';
 import {patrolLandscape} from './patrol-landscape.mjs';
 import {flightLens} from './dropship-dash.mjs';
@@ -71,7 +72,8 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const lamps=[0,1].map(k=>{
   const light=keep(new T.SpotLight(0xffeed9,0,66,.42,.6,1.52));root.add(light,light.target);return light;
  });
- const wake=createPatrolWake(K,root,sim,moving,stage,lamps,quality);
+ const nearby=createPatrolAir(T,sim,stage,lamps,bridges,stores,main,quality);
+ const wake=createPatrolWake(K,root,sim,moving,stage,lamps,quality,nearby);
  const spray=createSpray(T,{capacity:quality>.6?520:224,scale:quality>.63?1:.53});root.add(spray.mesh);
  const passengers=s.evacuees.map((p,i)=>{
   const h=buildHuman({outfit:'tech',seed:22+i,skin:2+i,sex:i%2?'male':'female',helmet:false});
@@ -281,6 +283,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   shot=Math.max(0,shot-dt);streak.visible=shot>0;muzzle.intensity=shot*1280;
  }
  return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,wake,turretRig,freight,
+  get air(){return nearby.current;},volumeLevel:nearby.volumeLevel,
   pickFlight(x,y){return bridges.get('main')?.dash?.pick(camera,x,y)??null;},
   pickDrive(x,y){
    if(!sim.drive?.active||s.camera!=='cockpit')return null;
@@ -302,10 +305,11 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   },
   update(dt,options={}){
    const focus=s.seat?sim.body():s.player;
-   stage.update(dt,focus);updateModels(dt);visuals(dt);chooseCamera(dt,options);wake.update(dt,camera,options);occupants(dt);instruments(dt);
+   stage.update(dt,focus);updateModels(dt);visuals(dt);chooseCamera(dt,options);
+   nearby.begin(camera,focus);wake.update(dt,camera,options);occupants(dt);instruments(dt);nearby.finish(foot,muzzle,wake.spill);
   },
   dispose(){
-   sim.attachSupports(null);stores?.dispose();foot?.dispose();wake.dispose();stage.dispose();spray.dispose();
+   sim.attachSupports(null);nearby.reset();stores?.dispose();foot?.dispose();wake.dispose();stage.dispose();spray.dispose();
    for(const bridge of bridges.values())bridge.dispose?.();
    for(const h of [human,...mates.values(),...passengers]){
     h.hms?.dispose();h.weapon?.userData.dispose?.();h.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();});

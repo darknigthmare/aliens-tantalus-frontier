@@ -311,5 +311,5 @@ export function patrolLandscape(K,scene,root,sim,quality,renderer){
    led.material=s.surveyed.includes(p.id)?colors.blue:Math.sin(t*7)<.3?colors.red:colors.white;
   }
  }
- return {colors,ambient,sun,clouds,surfaceHeight,update,dispose(){scene.background=original.background;scene.fog=original.fog;}};
+ return {colors,ambient,sun,clouds,surfaceHeight,hangarLights:hang?.lights??[],probes,update,dispose(){scene.background=original.background;scene.fog=original.fog;}};
 }

@@ -210,7 +210,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const enemyAction=createEnemyAction(T,{op,camera,quality,actor,keep});
  if(enemyAction)root.add(enemyAction.root);
  let shake=0,gore=true,calm=false;
- return {root,apc,weaponFX,weatherFX,enemyAction,opticView,get sealed(){return !!myLook.sealed||!!myLook.bioSeal&&op.environment.sealed;},cameras,panels,liftView,lockView,podView,cryo,shower:s=>deckView?.shower(s),site:view,air,reflect(c){if(view.root.visible)view.reflect(c,[held,torch]);},
+ return {root,apc,weaponFX,weatherFX,enemyAction,opticView,get sealed(){return !!myLook.sealed||!!myLook.bioSeal&&op.environment.sealed;},cameras,panels,liftView,lockView,podView,cryo,shower:s=>deckView?.shower(s),site:view,air,reflect(c,policy){if(view.root.visible)view.reflect(c,[held,torch],policy);},
   event(e){
    const p=op?.player;
    if(e.type==='hatch'){wells?.hatch(e.id);return;}

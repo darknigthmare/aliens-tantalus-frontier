@@ -45,6 +45,8 @@ import {FLEET} from '../../src/spee/game/fleet.mjs';
 import {epilogueLine,epilogueCast} from '../../src/spee/game/epilogue.mjs';
 import {createDesk,fixtures,factsOf,workFixture,starAt} from '../../src/spee/game/aboard.mjs';
 import {nextControl,createRepeat} from '../../src/spee/game/menu-pad.mjs';
+import {createFrameBudget,createGpuClock,imageCapabilities,edgePolicy} from '../../src/spee/rendering/frame-budget.mjs';
+import {createMaterialLayers} from '../../src/spee/rendering/material-layers.mjs';
 import {createImageChain} from '../../src/spee/rendering/post.mjs';
 import {installSoftShadows,shared} from '../../src/spee/rendering/surface-maps.mjs';
 import * as FIG from '../../src/spee/rendering/figures.mjs';
@@ -68,6 +70,7 @@ import {createAccessMode} from './access-mode.mjs';
 import {createPatrolMode} from './patrol-mode.mjs';
 import {makeYardSet,buildMotor} from '../../src/spee/rendering/motor-forms.mjs';
 import {armoryScreen,storesState} from './armory-screen.mjs';
+import {captureEarthRelief} from '../../src/spee/game/planet-maps.mjs';
 import {radioScreen,distressStatus,distressEvent,distressReport} from './dispatch-screen.mjs';
 import {courseHud,rangeReport} from './range-panel.mjs';
 import {rangeOptions} from '../../src/spee/game/firing-range.mjs';
@@ -85,8 +88,9 @@ import {createCargoMode} from './cargo-mode.mjs';
 const $=id=>document.getElementById(id),canvas=$('view'),ui=$('ui'),hud=$('hud'),query=new URLSearchParams(location.search);
 const store=(()=>{try{localStorage.setItem('uscm.spee.probe','1');localStorage.removeItem('uscm.spee.probe');return localStorage;}catch{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};}})();
 const OPT_KEY='uscm.spee.options.v1',touchDevice=matchMedia('(pointer:coarse)').matches;
-const opt={lang:navigator.language?.startsWith('fr')?'fr':'en',layout:navigator.language?.startsWith('fr')?'azerty':'qwerty',sens:1,volume:.7,voice:1,quality:touchDevice?0:1,fov:74,invert:false,shake:!matchMedia('(prefers-reduced-motion:reduce)').matches,text:1,subs:true,screenM314:false,fx:1,amb:1,music:.6,third:false,body:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,gore:true,aim:0,binds:{}};
+const opt={lang:navigator.language?.startsWith('fr')?'fr':'en',layout:navigator.language?.startsWith('fr')?'azerty':'qwerty',sens:1,volume:.7,voice:1,quality:touchDevice?0:1,materials:true,volumes:true,contactAO:true,temporal:true,adaptive:30,antialias:'auto',reflection:true,bloom:true,fov:74,invert:false,shake:!matchMedia('(prefers-reduced-motion:reduce)').matches,text:1,subs:true,screenM314:false,fx:1,amb:1,music:.6,third:false,body:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,gore:true,aim:0,binds:{}};
 try{Object.assign(opt,JSON.parse(store.getItem(OPT_KEY)??'{}'));}catch{/* defaults */}
+if(![0,1,2].includes(opt.quality))opt.quality=touchDevice?0:1;
 if(['fr','en'].includes(query.get('lang')))opt.lang=query.get('lang');
 const L=k=>t(k,opt.lang),tr=o=>opt.lang==='en'?o.en:o.fr,pair=p=>p[opt.lang==='en'?1:0],brief=m=>opt.lang==='en'?m.briefEn:m.briefFr;
 const h=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(v===undefined||v===null||v===false)continue;if(k==='on')for(const [n,f] of Object.entries(v))e.addEventListener(n,f);else if(k==='cls')e.className=v;else if(k in e&&k!=='style'&&k!=='list')e[k]=v;else e.setAttribute(k,v===true?'':v);}for(const c of kids.flat(9))if(c!==null&&c!==undefined&&c!==false)e.append(c);return e;};
@@ -98,13 +102,45 @@ let renderer;installSoftShadows(T);
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touchDevice,powerPreference:'high-performance'});}catch{ui.className='on panel';ui.append(h('p',{},L('noWebgl')));throw Error('WebGL unavailable');}
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(opt.fov,1,.03,900);scene.add(camera);const world=scene,eyes=camera;
+const visuals=createMaterialLayers(T,renderer),budget=createFrameBudget(),chrono=createGpuClock(renderer);
+let canvasState=null,contextLost=false;
 let ratio=1,chain=null,chainFor=-1;const QUALITY=[.45,.75,1];
 // Low quality draws straight to the screen; the two others pass through the image chain.
-function draw(){const scene=G.studio?.scene??world,camera=G.studio?.camera??eyes;if(chainFor!==opt.quality){chain?.dispose();chainFor=opt.quality;chain=opt.quality?createImageChain(T,renderer,{samples:opt.quality>1?4:2,steps:opt.quality>1?18:10}):null;}
- if(!chain){renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
- const w=canvas.width,b=canvas.height;chain.setSize(w,b);if(!G.studio)G.view?.reflect?.(camera);chain.render(scene,camera,{exposure:renderer.toneMappingExposure,time:G.time,air:G.studio?null:G.view?.air??null});}
+function draw(){
+ if(contextLost)return;
+ const scene=G.studio?.scene??world,camera=G.studio?.camera??eyes,profile=budget.current;
+ const detail=opt.materials&&profile.materials?opt.quality:0;
+ visuals.prepare(scene,{level:detail,token:G.studio??G.view,time:G.time});
+ if(!canvasState||canvasState.level!==opt.quality)canvasState={...imageCapabilities(renderer,opt.quality),level:opt.quality};
+ const edge=edgePolicy(canvasState,opt.antialias,profile.pressure);
+ const style=[opt.quality,opt.contactAO,opt.volumes,opt.bloom,opt.temporal,edge.samples].join('/');
+ if(chainFor!==style){
+  chain?.dispose();chainFor=style;
+  chain=canvasState.hdr?createImageChain(T,renderer,{samples:edge.samples,steps:opt.quality>1?18:10,
+   ao:opt.contactAO,fog:opt.volumes,bloom:opt.bloom,temporal:opt.temporal}):null;
+ }
+ if(!G.studio)G.view?.volumeLevel?.(chain&&opt.volumes?opt.quality:0,profile.pressure,opt.calm);
+ if(!chain){shared.planarOn.value=0;renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
+ const w=canvas.width,b=canvas.height,air=G.studio?null:G.view?.air??null;chain.setSize(w,b);
+ const flash=air?.heated?.amount>0||air?.lights?.[0]?.intensity>115;
+ if(!G.studio)G.view?.reflect?.(camera,{pressure:profile.pressure,time:G.time,flash,mirror:profile.mirror&&opt.reflection});
+ chain.render(scene,camera,{exposure:renderer.toneMappingExposure,time:G.time,air,calm:opt.calm,
+  quality:profile.post,edgeAA:edge.edge,sharpness:profile.sharpness,token:G.studio??G.view,skipAO:G.mode==='space'});
+}
+function newContext(){
+ contextLost=false;chrono.reset();budget.clear();chainFor=-1;canvasState=null;
+ visuals.prepare(G.studio?.scene??world,{level:opt.materials?opt.quality:0,token:null,force:true});resize();
+}
+canvas.addEventListener('webglcontextlost',event=>{
+ event.preventDefault();contextLost=true;
+ // Detach targets while their owning context is still lost. Disposing an
+ // old target after restoration would delete handles in a different context.
+ chain?.dispose();chain=null;chainFor=-1;canvasState=null;
+});
+canvas.addEventListener('webglcontextrestored',newContext);
+function imageStats(){return {canvasState,frame:budget.stats(),materials:visuals.stats(),passes:chain?.stats?.()??null,reflections:G.view?.site?.reflectionCount??0};}
 
-function resize(){const w=innerWidth,b=innerHeight;ratio=Math.min(devicePixelRatio||1,[.8,1.25,2][opt.quality]);renderer.setPixelRatio(ratio);renderer.setSize(w,b,false);camera.aspect=w/b;camera.updateProjectionMatrix();}
+function resize(){const w=innerWidth,b=innerHeight;ratio=budget.configure(opt.quality,devicePixelRatio||1,opt.adaptive).dpr;renderer.setPixelRatio(ratio);renderer.setSize(w,b,false);camera.aspect=w/b;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);
 function applyOptions(){document.documentElement.lang=opt.lang;document.documentElement.style.setProperty('--sc',opt.text);audio.setVolume(opt.volume);audio.setMix({fx:opt.fx,amb:opt.amb,music:opt.music});document.documentElement.style.setProperty('--aim',['#f2f4ea','#7dff9a','#ffe35a','#ff6af0'][opt.aim]??'#f2f4ea');renderer.shadowMap.enabled=opt.quality>0;shared.detail=opt.quality;resize();store.setItem(OPT_KEY,JSON.stringify(opt));}
 
@@ -166,7 +202,8 @@ function optionsScreen(back){
  const range=(k,label,min,max,step)=>h('label',{cls:'field'},h('span',{},L(label)),h('input',{type:'range',min,max,step,value:opt[k],on:{input:e=>{opt[k]=+e.target.value;applyOptions();}}}));
  const sel=(k,label,vals,after)=>h('label',{cls:'field'},h('span',{},L(label)),h('select',{on:{change:e=>{opt[k]=vals[e.target.selectedIndex][0];applyOptions();after?.();}}},vals.map(([v,n])=>h('option',{selected:opt[k]===v},n))));
  const yes=[[true,L('on')],[false,L('off')]];
- sheet(L('options'),h('div',{cls:'cols'},h('div',{},sel('lang','optLang',[['fr','Français'],['en','English']],()=>optionsScreen(back)),sel('layout','optLayout',[['azerty','AZERTY'],['qwerty','QWERTY']],()=>optionsScreen(back)),range('sens','optSens',.3,2.5,.1),range('volume','optVolume',0,1,.05),range('voice','optVoice',0,1,.05),range('fx','optFx',0,1,.05),range('amb','optAmb',0,1,.05),range('music','optMusic',0,1,.05),sel('quality','optQuality',[[0,L('low')],[1,L('mid')],[2,L('high')]]),range('fov','optFov',60,95,1),range('text','optText',.85,1.4,.05),sel('invert','optInvert',yes),sel('shake','optShake',yes),sel('subs','optSubs',yes),sel('screenM314','optM314',yes),sel('third','optThird',yes),sel('calm','optCalm',yes),sel('gore','optGore',yes),sel('body','sv_optBody',[[0,L('sv_full')],[1,L('sv_soft')],[2,L('off')]]),sel('aim','optAim',[[0,L('aimA')],[1,L('aimB')],[2,L('aimC')],[3,L('aimD')]]),
+ sheet(L('options'),h('div',{cls:'cols'},h('div',{},sel('lang','optLang',[['fr','Français'],['en','English']],()=>optionsScreen(back)),sel('layout','optLayout',[['azerty','AZERTY'],['qwerty','QWERTY']],()=>optionsScreen(back)),range('sens','optSens',.3,2.5,.1),range('volume','optVolume',0,1,.05),range('voice','optVoice',0,1,.05),range('fx','optFx',0,1,.05),range('amb','optAmb',0,1,.05),range('music','optMusic',0,1,.05),sel('quality','optQuality',[[0,L('low')],[1,L('mid')],[2,L('high')]],()=>optionsScreen(back)),sel('adaptive','optAdaptive',[[0,L('off')],[30,'30 FPS'],[60,'60 FPS']]),
+  opt.quality?h('details',{cls:'graphic-options'},h('summary',{},L('optRendering')),sel('materials','optMaterials',yes),sel('contactAO','optContact',yes),sel('volumes','optVolumes',yes),sel('temporal','optTemporal',yes),sel('reflection','optReflection',yes),sel('bloom','optBloom',yes),sel('antialias','optAA',[['auto',L('optAAauto')],['edge',L('optAAedge')],['native','MSAA'],['off',L('off')]]),!imageCapabilities(renderer,opt.quality).hdr?h('p',{},L('optNoFloat')):null):null,range('fov','optFov',60,95,1),range('text','optText',.85,1.4,.05),sel('invert','optInvert',yes),sel('shake','optShake',yes),sel('subs','optSubs',yes),sel('screenM314','optM314',yes),sel('third','optThird',yes),sel('calm','optCalm',yes),sel('gore','optGore',yes),sel('body','sv_optBody',[[0,L('sv_full')],[1,L('sv_soft')],[2,L('off')]]),sel('aim','optAim',[[0,L('aimA')],[1,L('aimB')],[2,L('aimC')],[3,L('aimD')]]),
   G.career?h('label',{cls:'field'},h('span',{},L('optAvp')),h('select',{on:{change:e=>{if(e.target.selectedIndex===1)G.career.avp.enableAvpOptIn({explicitConsent:true});else G.career.avp.disableAvp?.();persist();}}},[L('off'),L('on')].map((n,i)=>h('option',{selected:Boolean(G.career.avp.state.enabled)===Boolean(i)},n)))):null),
   h('div',{},h('h3',{style:'margin-top:0'},L('controls')),h('dl',{},BINDINGS.map(([k,codes])=>[h('dt',{},L(k)),h('dd',{},codes.map(c=>/^Key|^Shift|^Space/.test(c)?btn(keyName(c),()=>{G.rebind={code:c,back:()=>optionsScreen(back)};sheet(L(k),h('p',{},L('pressKey')),[],420,null);},{cls:'key'}):keyName(c)))])),h('p',{},L('rebind')),h('h3',{},'P-5000'),
     h('p',{},pair(['Clics gauche et droit pour frapper, ensemble pour un coup double.','Left and right click strike. Press both for a double strike.'])),
@@ -211,7 +248,10 @@ const turnLook=(dx,dy,k=.0022)=>{
 canvas.addEventListener('mousedown',e=>{audio.unlock();if(G.panel||medic.live||tactile.live)return;if(!document.pointerLockElement&&!touchDevice){capture();if(canvas.requestPointerLock&&!query.has('qa'))return;}pressed.add('Mouse'+e.button);keys.add('Mouse'+e.button);});
 addEventListener('mouseup',e=>keys.delete('Mouse'+e.button));
 addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!medic.live&&!tactile.live)turnLook(e.movementX,e.movementY);});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!medic.live&&!tactile.live&&!G.panel&&!G.fadeBusy&&['hub','field','colony','orbit','eva'].includes(G.mode)&&!touchDevice)pauseScreen();});
+document.addEventListener('pointerlockchange',()=>{
+ // Pointer acquisition can resolve after a panel has requested release.
+ if(document.pointerLockElement===canvas&&G.panel){release();return;}
+ if(!document.pointerLockElement&&!medic.live&&!tactile.live&&!G.panel&&!G.fadeBusy&&['hub','field','colony','orbit','eva'].includes(G.mode)&&!touchDevice)pauseScreen();});
 { // Touch: left half walks, right half looks, thumbs keep their own buttons.
  const st=$('stick'),fingers=new Map();
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||G.panel)return;audio.unlock();const left=e.clientX<innerWidth*.42;fingers.set(e.pointerId,{left,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY});if(left){st.style.display='block';st.style.left=e.clientX-58+'px';st.style.top=e.clientY-58+'px';}});
@@ -781,7 +821,7 @@ async function enterEarthZone({lat,lon,name='',bloc=null,back=null,date=new Date
   const zone=await q.done;if(G.mode!==from){q.drop();G.say=null;return {ok:false,reason:'moved'};}if(!zone.ok){q.drop();audio.play('refuse');say(null,L(zone.reason==='water'?'eg_water':'eg_packed'),5);return zone;}
   const {w,stage,sun,sky,level,bloc:holder}=q.made;q.made=null;if(G.survey===q)G.survey=null;zone.name=name||zone.name;
   await cut(async()=>{clearView();G.mode='earth';G.post=null;G.walker=w;
-   G.earth={zone,sun,stage,bloc:holder,back,credit:ATTRIBUTION,limit:0,line:lineFor,weather:sky};stage.enter();
+   captureEarthRelief(zone.raw,{radius:1200,n:[129,193,257][level]});G.earth={zone,sun,stage,bloc:holder,back,credit:ATTRIBUTION,limit:0,line:lineFor,weather:sky};stage.enter();
    G.view=createGameView(T,scene,camera,w.site,{lang:()=>opt.lang,renderer,quality:QUALITY[level],walker:w,stage,devices:[w.lever],profile:G.career.profile,wardrobe:G.career.dress});
    G.earth.sound=createEarthAudio(audio.bench,zone,w.life,{line:()=>stage.line,hour:sun.hour,weather:sky});look.yaw=w.player.yaw;look.pitch=0;audio.ambience(null);hide();say(null,[zone.name,tr(holder)].filter(Boolean).join(' — '),5);});
   return {ok:true,zone};
@@ -1046,9 +1086,9 @@ function updateHud(){
 const giveOrder=n=>{const op=G.op,p=op.player;op.command(SQUAD_ORDERS[n],{x:p.x+Math.sin(p.yaw)*9,z:p.z+Math.cos(p.yaw)*9});};
 const squadPanel=createFireteamPanel({G,opt,h,btn,sheet,hide,keyName,meaning,L,pair,put,bar,say,audio,orders:SQUAD_ORDERS,giveOrder,touchDevice});
 // --- Main loop ------------------------------------------------------------------------------------------------------------------
-let last=performance.now(),slow=0;
+let last=performance.now();
 function frame(now){
- requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=Math.min(.05,Math.max(.001,raw));G.time+=dt;
+ requestAnimationFrame(frame);if(contextLost){last=now;return;}const frameStart=performance.now();const raw=(now-last)/1000;last=now;const dt=Math.min(.05,Math.max(.001,raw));G.time+=dt;
  const live=!G.panel&&!G.fadeBusy;
  if(watchMode.active){
   if(!G.fadeBusy)watchMode.step(Math.max(0,raw));
@@ -1115,9 +1155,14 @@ function frame(now){
   cargo.sync();updateHud();
  }else if(G.mode==='voyage'&&G.view){G.view.update(dt,G.time,G.voyage.sim.at);updateHud();
  }else if(G.mode==='title'&&G.view)G.view.update(dt,null,opt.calm||!opt.shake);
- tactile.sync();if(G.studio)G.studio.step(raw);if(G.view||G.approach||G.studio)draw();
- // Resolution follows the machine: it drops when frames run long, never below six tenths.
- if(live&&!document.hidden){slow=raw>.03?slow+1:Math.max(0,slow-.5);if(slow>50&&ratio>.6){ratio=Math.max(.6,ratio*.85);renderer.setPixelRatio(ratio);slow=0;}}
+ tactile.sync();if(G.studio)G.studio.step(raw);
+ const measure=live&&!document.hidden&&G.mode!=='watch'&&opt.adaptive;
+ if(measure)chrono.start();
+ try{if(G.view||G.approach||G.studio)draw();}finally{if(measure)chrono.end();}
+ if(measure){
+  const next=budget.observe(raw*1000,performance.now()-frameStart,chrono.poll());
+  if(next.dpr!==ratio){ratio=next.dpr;renderer.setPixelRatio(ratio);}
+ }
 }
 addEventListener('pagehide',()=>{if(G.mode==='patrol'||G.mode==='hub'||G.mode==='eva'||G.mode==='watch'&&!G.transit)persist();if(G.mode==='field'&&G.op?.status==='active'){G.career.recordCheckpoint(G.op.checkpoint());persist();}});
 applyOptions();G.relabelTouch();title();
@@ -1126,4 +1171,4 @@ applyOptions();G.relabelTouch();title();
 if((!query.has('qa')||query.has('opening'))&&!opt.hailSeen&&listCareers(store).every(q=>q.empty))transmission(true);
 requestAnimationFrame(frame);
 if(query.has('qa'))await furniture;
-if(query.has('qa'))window.__SPEE_QA={renderer,watchMode,earthMaps,opsScreen,createScreen,hudNow:updateHud,fieldEvents,G,cargo,flight,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,stepApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,openBench,practiceBench,leaveRange,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};
+if(query.has('qa'))window.__SPEE_QA={renderer,visuals,imageStats,budget,get chain(){return chain;},watchMode,earthMaps,opsScreen,createScreen,hudNow:updateHud,fieldEvents,G,cargo,flight,T,F:FIG,scene,camera,draw,look,opt,enterHub,startField,startApproach,stepApproach,startOrbit,startEva,startEntry,travelTo,mapScreen,openBench,practiceBench,leaveRange,wardrobeScreen,enterColony,enterEarthZone,createCareer,hide,title,recordScreen,optionsScreen,setCareer:(c,slot='3')=>{G.career=c;G.slot=slot;}};

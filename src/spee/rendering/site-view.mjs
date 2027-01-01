@@ -342,6 +342,8 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
  shared.caustic.value=site.underwater?2.4:0;shared.wet.value=site.underwater?0:S.rain?1:S.snow?.35:0;shared.planarOn.value=0;
  const mirror=renderer&&quality>.5&&site.indoor&&!grown?new T.WebGLRenderTarget(quality>.8?960:560,quality>.8?540:315,{type:T.HalfFloatType}):null,mcam=mirror?new T.PerspectiveCamera():null,mm=new T.Matrix4();if(mcam)mcam.layers.enable(2);if(mirror){own.push(mirror);shared.planar.value=mirror.texture;shared.planarMatrix.value=mm;shared.planarOn.value=pal.style==='colony'?.8:1;}else shared.planarMatrix.value=mm;
  const floorMesh=root.userData.floor??null,vt=new T.Vector3(),vd=new T.Vector3();
+ const previousEye=new T.Vector3(),previousAim=new T.Vector3(),glass=shared.planarOn.value;
+ let lastReflection=-1,previousFov=0,previousAspect=0,reflectionCount=0;
  let time=0,lighting={alarm:0,dark:false,off:false};const sm=new T.Matrix4(),sp=new T.Matrix4();
  function lightAt(eye){
   const {alarm,dark,off}=lighting,near=site.lamps.map(l=>({l,d:(l.x-eye.x)**2+(l.z-eye.z)**2})).sort((a,b)=>a.d-b.d);
@@ -358,10 +360,35 @@ export function createSiteView(T,scene,site,{sky:skyName=null,hazard=null,qualit
    const previous=pool.map(p=>({p,position:p.position.clone(),color:p.color.clone(),intensity:p.intensity}));
    try{lightAt(eye);return draw();}finally{for(const {p,position,color,intensity} of previous){p.position.copy(position);p.color.copy(color);p.intensity=intensity;p.updateMatrixWorld(true);}}
   },
-  reflect(camera,hidden=[]){
-   if(!mirror)return;camera.updateMatrixWorld();mcam.projectionMatrix.copy(camera.projectionMatrix);mcam.far=camera.far;vt.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(vd);mcam.position.set(vt.x,-vt.y,vt.z);mcam.up.set(0,1,0).applyQuaternion(camera.getWorldQuaternion(new T.Quaternion()));mcam.up.y*=-1;mcam.lookAt(vt.x+vd.x,-(vt.y+vd.y),vt.z+vd.z);mcam.updateMatrixWorld();mcam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+  get reflectionCount(){return reflectionCount;},
+  reflect(camera,hidden=[],policy={}){
+   if(!mirror)return;
+   if(policy.mirror===false){shared.planarOn.value=0;lastReflection=-1;return;}
+   // The original fixed 960 x 540 mirror sometimes exceeded the entire game canvas.
+   // Preserve the projection aspect and spend pixels only on the visible reflection.
+   const canvas=renderer.domElement,frame=policy.time??time;
+   let changed=false;
+   if(canvas?.width&&canvas.height){
+    const scale=Math.min(quality>.8?.75:.54,(quality>.8?1024:640)/Math.max(canvas.width,canvas.height));
+    const w=Math.max(16,Math.round(canvas.width*scale)),h=Math.max(16,Math.round(canvas.height*scale));
+    if(w!==mirror.width||h!==mirror.height){mirror.setSize(w,h);changed=true;}
+   }
+   camera.updateMatrixWorld();vt.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(vd);
+   shared.planarOn.value=glass;
+   const rate=(policy.pressure??0)>1?.084:.034;
+   if(!changed&&!policy.flash&&lastReflection>=0&&frame>lastReflection&&frame-lastReflection<rate&&
+      previousFov===camera.fov&&previousAspect===camera.aspect&&previousEye.distanceToSquared(vt)<.0064&&previousAim.dot(vd)>.9994)return;
+   previousEye.copy(vt);previousAim.copy(vd);previousFov=camera.fov;previousAspect=camera.aspect;
+   lastReflection=frame;reflectionCount++;mcam.projectionMatrix.copy(camera.projectionMatrix);mcam.far=camera.far;vt.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(vd);mcam.position.set(vt.x,-vt.y,vt.z);mcam.up.set(0,1,0).applyQuaternion(camera.getWorldQuaternion(new T.Quaternion()));mcam.up.y*=-1;mcam.lookAt(vt.x+vd.x,-(vt.y+vd.y),vt.z+vd.z);mcam.updateMatrixWorld();mcam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
    mm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
-   const off=[floorMesh,...hidden].filter(o=>o?.visible);off.forEach(o=>o.visible=false);const tone=renderer.toneMapping,au=renderer.shadowMap.autoUpdate;renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.autoUpdate=false;const on=shared.planarOn.value;shared.planarOn.value=0;renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,mcam);renderer.setRenderTarget(null);shared.planarOn.value=on;renderer.toneMapping=tone;renderer.shadowMap.autoUpdate=au;off.forEach(o=>o.visible=true);
+   const off=[floorMesh,...hidden].filter(o=>o?.visible);off.forEach(o=>o.visible=false);
+   const tone=renderer.toneMapping,au=renderer.shadowMap.autoUpdate,target=renderer.getRenderTarget?.()??null;
+   renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.autoUpdate=false;shared.planarOn.value=0;
+   try{renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,mcam);}
+   finally{
+    renderer.setRenderTarget(target);shared.planarOn.value=glass;renderer.toneMapping=tone;
+    renderer.shadowMap.autoUpdate=au;for(const o of off)o.visible=true;
+   }
   },
   update(dt,eye,{alarm=0,dark=false,off=false,sentryCommandContext=null,chartPoint=null}={}){
    const deck=deckClip.update(chartPoint??eye);if(ground&&site.deckBounds)ground.visible=deck===outdoorDeck;

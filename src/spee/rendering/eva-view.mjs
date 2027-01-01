@@ -3,6 +3,7 @@
 import {kit,sky,lens,clear,buildVesta} from './orbit-view.mjs';
 import {rng} from '../game/site.mjs';
 import {HATCH} from '../game/eva.mjs';
+import {createSuitGas,openVent} from './orbital-plumes.mjs';
 import {WORLDS} from '../game/catalog.mjs';
 export function createEvaView(T,scene,camera,eva,{fov=75,quality=1,worldId='OR-11'}={}){
  const restore=lens(scene,camera,fov);camera.near=.05;camera.updateProjectionMatrix();scene.background=new T.Color(0x010204);scene.environmentIntensity=.45;const root=new T.Group();scene.add(root);
@@ -36,16 +37,22 @@ export function createEvaView(T,scene,camera,eva,{fov=75,quality=1,worldId='OR-1
  function scorch(r){const c=document.createElement('canvas');c.width=512;c.height=320;const x=c.getContext('2d');for(let i=0;i<70;i++){const X=256+(r()-.5)*360,Y=160+(r()-.5)*190,R=14+r()*60,k=x.createRadialGradient(X,Y,0,X,Y,R);k.addColorStop(0,`rgba(12,9,7,${.1+r()*.2})`);k.addColorStop(1,'rgba(12,9,7,0)');x.fillStyle=k;x.fillRect(0,0,512,320);}for(let i=0;i<60;i++){x.strokeStyle=`rgba(8,6,5,${.15+r()*.3})`;x.lineWidth=1+r()*2;const a=r()*6.28,d=40+r()*60;x.beginPath();x.moveTo(256+Math.cos(a)*d,160+Math.sin(a)*d*.6);x.lineTo(256+Math.cos(a)*(d+30+r()*70),160+Math.sin(a)*(d+30+r()*60)*.6);x.stroke();}const t=keep(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;return t;}
  const v=new T.Vector3(),put=(o,i,p,s,dir)=>{q.position.set(...p);q.scale.setScalar(s);q.rotation.set(0,0,0);if(dir===true)q.quaternion.copy(camera.quaternion);else if(dir)q.lookAt(p[0]+dir[0],p[1]+dir[1],p[2]+dir[2]);q.updateMatrix();o.setMatrixAt(i,q.matrix);},spray=(p,n,k,list,life,out=[0,0,0])=>{for(let i=0;i<n&&list.length<130;i++){const a=Math.random()*6.283,y=Math.random()*2-1,c=Math.sqrt(1-y*y),s=k*(.3+Math.random()*.7);list.push({p:[...p],v:[Math.cos(a)*c*s+out[0],y*s+out[1],Math.sin(a)*c*s+out[2]],t:life*(.4+Math.random()*.6),n:life});}};
  const seeds=Array.from({length:160},()=>[(Math.random()-.5)*46,(Math.random()-.5)*46,Math.random()*90]);
- return {sites,event(e){if(e.type==='step'){const s=eva.sites.find(k=>k.id===e.site);spray(e.pos,e.kind==='seam'?26:8,2.4,bits,.8,s.n);}},
+ const vents=createSuitGas(T,root,quality);
+ return {sites,vents,volumeLevel:vents.volumeLevel,event(e){if(e.type==='step'){const s=eva.sites.find(k=>k.id===e.site);spray(e.pos,e.kind==='seam'?26:8,2.4,bits,.8,s.n);}},
   update(dt,time,{shake=true}={}){
    const p=eva.player,j=k=>shake?Math.sin(time*k)*p.shake*.012:0,work=p.use>0&&p.target&&p.target!=='hatch'?p.target:null,ease=k=>Math.min(1,dt*k);camera.position.set(...p.pos);{const k=Math.tan(camera.fov*Math.PI/360)/.767;shell.scale.set(1.04*camera.aspect*k,1.08*k,k);}camera.rotation.set(p.pitch+j(43)+Math.sin(time*.7)*.004,p.yaw+Math.PI+Math.sin(time*.53)*.004,Math.sin(time*.41)*.012+j(37),'YXZ');air.follow(...p.pos);air.time(time);
    const near=work?2:Math.min(...eva.sites.map(s=>Math.hypot(...s.at.map((c,i)=>c-p.pos[i]))),Math.hypot(...door.at.map((c,i)=>c-p.pos[i])));lamp.visible=p.lamp;lamp.intensity+=((near<6?10+near*near*1.4:60)-lamp.intensity)*ease(4);
-   for(const o of sites){const on=!o.s.done;o.lamp.material.emissive.setHex(on?0xffa62a:0x5dffa0);const blink=on?(time*1.2+o.s.at[2])%1<.5?1:.12:.6;o.lamp.material.emissiveIntensity=7*blink;o.halo.material.color.setHex(on?0xffa62a:0x5dffa0);o.halo.material.opacity=.55*blink;o.halo.scale.setScalar(2+Math.min(16,Math.hypot(...o.s.at.map((c,i)=>c-p.pos[i]))*.09));o.soot.material.opacity+=((on?.8:.35)-o.soot.material.opacity)*ease(1);
+   for(const o of sites){const on=!o.s.done;o.lamp.material.emissive.setHex(on?0xffa62a:0x5dffa0);const blink=vents.calm?.6:on?(time*1.2+o.s.at[2])%1<.5?1:.12:.6;o.lamp.material.emissiveIntensity=7*blink;o.halo.material.color.setHex(on?0xffa62a:0x5dffa0);o.halo.material.opacity=.55*blink;o.halo.scale.setScalar(2+Math.min(16,Math.hypot(...o.s.at.map((c,i)=>c-p.pos[i]))*.09));o.soot.material.opacity+=((on?.8:.35)-o.soot.material.opacity)*ease(1);
     for(const k of o.s.steps){const m=o.parts.get(k.id),u=work===k?p.use/p.useNeed:0;if(m.c){m.c.visible=!k.done;m.bead.visible=k.done;m.hot.emissiveIntensity=.05+u*5;}
      if(m.handle&&(u>0||k.done&&!m.set)){if(k.done)m.set=true;else m.handle.rotation.z+=dt*4.2*m.turn;}if(m.lever&&(u>0||k.done&&!m.set)){const t=m.on?-.7:.8,f=m.on?.8:-.7;m.lever.rotation.x=k.done?t:f+(t-f)*u*u;if(k.done)m.set=true;}
      if(m.cell){if(m.kind==='pull'){m.cell.old.position.z=.1+(k.done?(m.fly=(m.fly??.55)+dt*.7):u*.55);m.cell.old.visible=!k.done||m.fly<9;if(k.done){m.cell.old.rotation.x+=dt*.5;m.cell.old.position.x-=dt*.9;}}else{const ready=o.s.steps.find(z=>z.kind==='pull').done;m.cell.fresh.visible=ready&&(u>0||k.done);m.cell.fresh.position.z=.1+(k.done?0:(1-u)*.6);}}}
-    if(o.leak&&on&&!o.s.steps[0].done&&mist.length<120&&near<70&&Math.random()<dt*26)spray(o.s.at.map((c,i)=>c+o.s.n[i]*.12),1,.35,mist,2.6,o.s.n.map(c=>c*2.4));}
-   if(work?.kind==='seam'){spray(work.pos,Math.random()<dt*60?2:0,2.2,bits,.6,[0,0,0]);arc.position.set(...work.pos.map((c,i)=>c+(p.pos[i]-c)*.12));arc.intensity=1.4+Math.random()*2.2;}else arc.intensity=0;tip.visible=work?.kind==='seam';
+    if(o.leak&&on&&mist.length<120&&near<70&&Math.random()<dt*26){
+     const outlets=o.s.steps.filter(k=>openVent(o.s,k));
+     if(outlets.length)spray(outlets[Math.floor(time*23)%outlets.length].pos,1,.35,mist,2.6,o.s.n.map(c=>c*2.4));
+    }
+   }
+   vents.update(camera,time,eva,lamp,work);
+   if(work?.kind==='seam'){spray(work.pos,Math.random()<dt*60?2:0,2.2,bits,.6,[0,0,0]);arc.position.set(...work.pos.map((c,i)=>c+(p.pos[i]-c)*.12));arc.intensity=vents.calm?1.45:1.4+Math.random()*2.2;}else arc.intensity=0;tip.visible=work?.kind==='seam';
    const reach=work?1:0;arm.position.x+=((work?.13:.24)-arm.position.x)*ease(7);arm.position.y+=((work?-.13:-.2)+Math.sin(time*.9)*.004-arm.position.y)*ease(7);arm.position.z+=((work?-.52:-.42)-arm.position.z)*ease(7);arm.rotation.set(reach*.12+(work?.kind==='seam'?Math.sin(time*31)*.006:0),reach*.2,work?.kind==='valve'?Math.sin(time*3)*.35:0);tool.visible=!work||work.kind==='seam';
    for(const [list,o,size,grow] of [[bits,sparks,.012,0],[mist,gas,.05,.32]]){for(let i=list.length-1;i>=0;i--){const s=list[i];s.t-=dt;if(s.t<=0){list.splice(i,1);continue;}for(let n=0;n<3;n++)s.p[n]+=s.v[n]*dt;}list.forEach((s,i)=>put(o,i,s.p,(size+(1-s.t/s.n)*grow)*Math.min(1,s.t/s.n*2),o===gas));o.count=list.length;o.instanceMatrix.needsUpdate=true;}
    // Grit crosses the sky from its own side; behind the hull none of it passes near the glass.
@@ -53,5 +60,5 @@ export function createEvaView(T,scene,camera,eva,{fov=75,quality=1,worldId='OR-1
    const inhale=Math.max(0,Math.sin(time*2.05));fog.material.opacity=(.05+inhale*.16)*(p.oxygen<25?1.8:1);
    ropeT-=dt;if(ropeT<=0){ropeT=.12;const a=new T.Vector3(door.at[0]-1.3*door.out[2]+.4*door.out[0],door.at[1]+.4,door.at[2]+1.3*door.out[0]+.4*door.out[2]),e=new T.Vector3(p.pos[0]-Math.sin(p.yaw)*.45,p.pos[1]-.7,p.pos[2]-Math.cos(p.yaw)*.45),L=a.distanceTo(e),up=Math.min(16,3+L*.18),side=p.pos[0]<-12?-1:p.pos[0]>12?1:0,m1=a.clone().lerp(e,.3).add(new T.Vector3(side*up*.4,up,-Math.min(2,L*.1))),m2=a.clone().lerp(e,.72).add(new T.Vector3(side*up*.7,up*.55,0));rope.geometry.dispose();rope.geometry=new T.TubeGeometry(new T.CatmullRomCurve3([a,m1,m2,new T.Vector3(p.pos[0]-Math.sin(p.yaw)*2,p.pos[1]-.2,p.pos[2]-Math.cos(p.yaw)*2),e]),quality>.6?56:28,.018,6);}
   },
-  dispose(){camera.remove(head,arm,lamp,lamp.target);scene.remove(root);clear(root);clear(head);clear(arm);for(const m of own)m.dispose();lamp.dispose();restore();}};
+  dispose(){vents.dispose();camera.remove(head,arm,lamp,lamp.target);scene.remove(root);clear(root);clear(head);clear(arm);for(const m of own)m.dispose();lamp.dispose();restore();}};
 }

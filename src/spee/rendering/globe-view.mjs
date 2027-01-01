@@ -3,6 +3,10 @@ import {NOISE} from './approach-view.mjs';
 import {BLOCS,GLOBE,toVector} from '../game/sol.mjs';
 let maps=null;
 export const earthReady=()=>Boolean(maps);
+// Borrow the already decoded source images for the SI flight sampler.
+// Borrow only. Texture lifetime and sampler settings belong to the globe.
+export const earthTextures=()=>maps;
+export const earthImages=()=>maps?{day:maps.day.image,data:maps.data.image,night:maps.night.image}:null;
 export async function loadEarth(T,load,urls){if(maps)return true;const [day,night,data]=await Promise.all([urls.day,urls.night,urls.data].map(load));for(const t of [day,night,data]){t.wrapS=T.RepeatWrapping;t.anisotropy=4;}day.colorSpace=T.SRGBColorSpace;maps={day,night,data};return true;}
 // One reading of the ground under a unit vector, shared by the globe, the planet and the bay window.
 const GROUND=`uniform sampler2D day,night,data;uniform vec3 sun,tint[6];uniform float t,zones,rise;${NOISE}

@@ -13,7 +13,7 @@ const strength=(v,a)=>sat((zone(v,a)-6)/94);
 // Locations are in the same +Z forward / +X port frame as buildMotor.
 // The paired swivels, intake clusters and main slots use build_dropship.py's
 // XZ scale, side shifts and roof rise. Other moving nozzles use live pivots.
-export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
+export function createPatrolWake(K,root,sim,moving,stage,lamps,quality,nearby=null){
  const {T,keep}=K,{chart,s}=sim,random=rng('plumes'+s.seed);
  const ribbons=createRibbons(K,root,stage,quality),canopy=createCanopy(K,root);
  const high=quality>.85,mid=quality>.6,density=high?1:mid?.73:.51;
@@ -28,7 +28,8 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
  const signed=()=>random()*2-1;
  const local=(out,o,x,y,z)=>out.set(x,y,z).applyMatrix4(o.matrixWorld);
  const orient=(o,x,y,z)=>dir.set(x,y,z).transformDirection(o.matrixWorld);
- function light(point,colour,power,reach){
+ function light(point,colour,power,reach,tag=null){
+  if(tag)nearby?.jet(point,colour,power,reach,tag);
   if(!spill||power<=spill.intensity)return;
   spill.position.copy(point);spill.color.setHex(colour);spill.intensity=power;spill.distance=reach;
  }
@@ -65,6 +66,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
   const pulse=calm?1:1+.044*Math.sin(t*37+origin.x)+.026*Math.cos(t*22+origin.z);
   end.copy(origin).addScaledVector(axis,length*(.15+.85*output)*pulse);
   const k=(.22+.78*output)*(calm?.69:1);
+  if(nearby?.active)nearby.jet(origin,colour,Math.min(52,68*radius)*output*(calm?.69:1),clamp(length*1.6,3,18),'jet');
   ribbons.send(R.jet,origin,end,radius,radius*widen,colour,k,0,1,(calm?0:t*14)+origin.x*.1);
   draw(S.glow,origin,null,radius*2.85,colour,.79*k);
   draw(S.glow,origin,null,radius*1.1,0xfffbdb,.9*k);
@@ -98,7 +100,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
    }
   }
   local(p,o,0,4.95,-6.04);
-  light(p,entry>.29?0xff7c39:blue,thrust*34,16);
+  light(p,entry>.29?0xff7c39:blue,thrust*34*Math.max(strength(v,-1),strength(v,1)),16);
  }
  function propulsion(m,{root:o,parts}){
   const {v,spec,shape,sky,ship,entry,thrust}=m,[w,h,l]=spec.size;
@@ -151,7 +153,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
     for(let i=0;i<n;i++)emit(S.streak,p,signed()*7-v.vx*.14,signed()*3-v.vy*.14,signed()*5-v.vz*.43,
      .09,0xffb65d,.78,.26+random()*.23,-.52);
    }
-   local(p,o,0,h*.66,l*.34);light(p,0xff673a,entry*135,22);
+   local(p,o,0,h*.66,l*.34);light(p,0xff673a,entry*135,22,'plasma');
   }
  }
  function wash(m,o){
@@ -341,7 +343,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
    end.copy(p);end.y+=scale*(1+bad)*out;end.x+=.16*m.wind.x;end.z+=.13*m.wind.z;
    ribbons.send(R.fire,p,end,.82*scale,.55*scale,0xffc936,bad*out,0,1,calm?0:t*8);
    draw(S.glow,p,null,scale*1.46,0xff6617,bad*.56);
-   light(p,0xff5425,scale*21*bad*out,scale*9);
+   light(p,0xff5425,scale*21*bad*out,scale*9,'fire');
   }
  }
  function lighting(m,{root:o,parts}){
@@ -364,7 +366,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
    }
    if(!inside)draw(S.glow,p,null,sky?.86:.47,warm,calm?.43:.88);
    if(!inside||submerged)ribbons.send(R.light,p,q,sky?.34:.156,reach*.16,submerged?ice:warm,
-    submerged?.32:sky?.027+m.bank*.13:.059+m.wet*.046);
+    (submerged?.32:sky?.027+m.bank*.13:.059+m.wet*.046)*(on&&nearby?.active ? .74:1));
   }
   if(!o.visible)return;
   if(sky||ship)for(const a of sides){
@@ -433,7 +435,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
     // Place the reflected light in front of the bore. Lighting the roof
     // directly at the socket would wash out the plates under the tubes.
     motion.copy(o).addScaledVector(d,r*2.7);motion.y+=r*.74;
-    light(motion,0xffb064,(roof?42:27)*glow,roof?4.95:4.1);
+    light(motion,0xffb064,(roof?42:27)*glow,roof?4.95:4.1,'turret');
    }
    const head=Math.min(span,age*860+(roof?12:8)),tail=Math.max(.08,head-(roof?12:8));
    if(head>tail){
@@ -483,7 +485,7 @@ export function createPatrolWake(K,root,sim,moving,stage,lamps,quality){
   if(!sim.loader)for(const L of lamps)L.intensity=0;
   processEvents();salvos();
   for(const [unit,motor] of moving){
-   const m=sampleMotor(sim,unit),o=motor.root;
+   const m=nearby?.sample?.unit===unit?nearby.sample:sampleMotor(sim,unit),o=motor.root;
    if(unit===sim.active()){
     canopy.update(m,camera,dt,calm);
     buffet(m,camera,options);
