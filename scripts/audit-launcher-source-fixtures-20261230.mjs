@@ -62,6 +62,25 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/core/arsenal-1to1.mjs": {
     "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
     "variants": [
+    {
+      "currentSha256": "02562688b5c22191e2e1985eb7c57809e6a0a01f19b2f16545469bdbd275c224",
+      "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          9842
+        ],
+        [
+          10249,
+          10867
+        ],
+        [
+          11197,
+          11871
+        ]
+      ]
+    },
       {
         "currentSha256": "6836abb2d1167ff470eac456a236a1a0a8f722d49305cc3565dfb16a68e8f24d",
         "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
@@ -490,6 +509,113 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/game/field-sim.mjs": {
     "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
     "variants": [
+    {
+      "currentSha256": "88c80fa3514abcf70e980c8b2dd919b2838c0e8ab72d36106647f5b24b9d3918",
+      "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          66,
+          5484
+        ],
+        [
+          6362,
+          21408
+        ],
+        " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+        [
+          21465,
+          22059
+        ],
+        " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+        [
+          22379,
+          23684
+        ],
+        " if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}\n",
+        [
+          24209,
+          25281
+        ],
+        [
+          25653,
+          27419
+        ],
+        [
+          27719,
+          42592
+        ],
+        "   if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<.5)crackEgg(g,shot.damage);}\n",
+        [
+          42703,
+          48542
+        ],
+        "  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);\n",
+        [
+          48664,
+          50425
+        ],
+        "    if(e.grown){e.hp=0;e.gone=true;if(c){const n=spawnEnemy('drone',c.x,c.z);n.awake=true;emit('vent',{x:n.x,z:n.z});}return;}\n",
+        [
+          50599,
+          53554
+        ],
+        "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+        [
+          53727,
+          55619
+        ],
+        " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+        [
+          55828,
+          58362
+        ],
+        "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+        [
+          58553,
+          71073
+        ],
+        "   else if(g.state==='opening'){g.left-=dt;if(g.left<=0){g.state='open';const e=spawnEnemy('facehugger',g.x,g.z);e.awake=true;e.cool=.5;}}}\n",
+        [
+          71249,
+          71560
+        ],
+        " function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}\n",
+        [
+          71890,
+          87540
+        ],
+        "  const k=cocoons.find(q=>q.state==='held'&&dist(q,player)<1.9);if(k&&!player.vehicle){player.prompt='cocoon';player.useNeed=2.4;if(want){player.use+=dt*work;if(player.use>=2.4){player.use=0;k.state='free';const c=nav.center(nav.snap(k.x+Math.sin(k.yaw),k.z+Math.cos(k.yaw)));civilians.push({id:'r'+k.id,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:k.yaw,hp:55,follow:true,moving:0,look:k.look,safe:false,rescued:true,infected:k.infected,left:k.left+75});emit('freedHost',{infected:k.infected&&Boolean(perks.medkits)});}}else player.use=0;return;}\n",
+        [
+          88135,
+          90156
+        ],
+        "  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');emit('checkpoint',{reason:'supply'});}return;}}\n",
+        [
+          90687,
+          94897
+        ],
+        [
+          95184,
+          102111
+        ],
+        "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+        [
+          102486,
+          102541
+        ],
+        "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+        [
+          103236,
+          108509
+        ],
+        "  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,\n",
+        [
+          109823,
+          110225
+        ]
+      ]
+    },
     {
       "currentSha256": "0218b17c1ca770fcdc49d83ac16ba653635ec9009b3c6f4b0873c8aad32c616d",
       "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",

@@ -10,7 +10,7 @@ Les événements de tir acceptés émettent leurs effets au canon visible en FPS
 
 Les formes de secours des sept armes disposant d’un GLB reprennent son gabarit et ses coordonnées de prise/canon. Leur forme reste approximative. Le M41AE2 de secours conserve le gabarit de l’hybride normal, sans réduction à 0,9×. Les géométries propres aux instances sont libérées à leur sortie ; les matériaux et primitives partagés restent réutilisables.
 
-Le Pont C réapprovisionnait déjà les treize armes par la carrière. Le correctif concerne les caisses de terrain acceptées : les neuf armes omises, lorsqu’elles sont portées, reçoivent un chargeur plein et au moins un chargeur de réserve, sans réduire une réserve supérieure. Les prix, les règles de réquisition et les déclarations de l’arsenal restent ceux du jeu. Le déclenchement de la caisse garde sa condition de santé ou de réserve M41A ; le contenu accepté et cette condition sont deux comportements distincts.
+Le Pont C réapprovisionnait déjà les treize armes par la carrière. Le correctif concerne les caisses de terrain acceptées : les neuf armes omises, lorsqu’elles sont portées, reçoivent un chargeur plein et au moins un chargeur de réserve, sans réduire une réserve supérieure. Les prix, les règles de réquisition et les déclarations de l’arsenal restent ceux du jeu. La caisse reconnaît aussi un chargeur incomplet, une réserve inférieure à son réapprovisionnement natif ou le manque de grenades M41A, pour les armes portées. Elle conserve ses conditions de santé et de réserve M41A, sa portée et son stock. Une arme vide laissée au râtelier ne déclenche pas la caisse. La dotation supérieure en pansements de l’infirmier est conservée.
 
 La batterie et la tête orientée des UA-571-C sont contenues par deux enveloppes physiques conservatrices. Munitions, commandes, service et identification ami/ennemi conservent leurs systèmes existants. Ces enveloppes ne sont pas une collision continue avec tous les triangles de la tourelle.
 
@@ -38,4 +38,4 @@ Les modèles, matières et plans imprimés sont confrontés aux références dis
 
 Le lanceur conserve le jeu Canvas 2D et l’entrée **USCM : THE PERPETUAL CONQUEST**. Les identifiants des missions et les sauvegardes existantes restent les points d’intégration.
 
-Validation locale du lot fonctionnel : les 861 cas de la suite SPEE passent, sans échec ni cas ignoré. Cette exécution ne qualifie pas les reprises visuelles ultérieures ni leur futur build publié.
+Le lot fonctionnel `4b487588` passe 861 cas SPEE. Le suivi de disponibilité des caisses passe les 876 cas SPEE, sans échec ni cas ignoré. Ces exécutions ne qualifient pas les reprises visuelles ultérieures ni leur futur build publié.

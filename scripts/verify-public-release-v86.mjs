@@ -3005,6 +3005,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if ([".fidelity/subjects/uscm-weapons", ".fidelity/subjects/uscm-weapons/revisions", ".fidelity/subjects/spee-orbital-stations", ".fidelity/subjects/spee-orbital-stations/revisions"].includes(path)) return !built && directory;
   if ([".fidelity/subjects/uscm-hive/revisions/001-mesh-contacts-and-life.json", ".fidelity/subjects/uscm-hive/README.md"].includes(path)) return !built && !directory;
   if ([".fidelity/subjects/uscm-hive/revisions", ".fidelity/subjects/uscm-hive"].includes(path)) return !built && directory;
+  if (path === ".fidelity/subjects/uscm-weapons/revisions/002-field-crate-availability.json") return !built && !directory;
   if (path === "scripts/verify-spee-reference-pilot-low-targets.mjs") return !built && !directory;
   if (path === "docs/spee/SPEE_USCM_ECHELLES_ET_PHYSIQUE.md") return !built && !directory;
   if (path === "scripts/verify-spee-armory-supply-chain.mjs") return !built && !directory;
