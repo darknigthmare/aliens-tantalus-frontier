@@ -26,10 +26,10 @@ export function makeYardSet(T){
   const v=new T.Vector3(...a),d=new T.Vector3(...b).sub(v),o=cyl(g,m,r,d.length(),0,0,0);
   o.position.copy(v).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;
  }
- function stencil(g,text,w,h,x,y,z,ry=0,rx=0,color='#f2e7c4'){
+ function stencil(g,text,w,h,x,y,z,ry=0,rx=0,color='#f2e7c4',matchAspect=false){
   if(typeof document==='undefined')return null;
-  const c=document.createElement('canvas');c.width=512;c.height=128;
-  const p=c.getContext('2d');p.fillStyle=color;p.textAlign='center';p.textBaseline='middle';p.font='bold 97px monospace';p.fillText(text,256,66,498);
+  const c=document.createElement('canvas');c.width=matchAspect?Math.max(98,Math.min(896,Math.round(128*w/h))):512;c.height=128;
+  const p=c.getContext('2d');p.fillStyle=color;p.textAlign='center';p.textBaseline='middle';p.font='bold 97px monospace';p.fillText(text,c.width/2,66,c.width-8);
   const map=keep(new T.CanvasTexture(c));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
   const m=keep(new T.MeshBasicMaterial({map,transparent:true,opacity:.88,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
   const face=mesh(g,keep(new T.PlaneGeometry(w,h)),m,x,y,z,rx,ry);face.name='stencil-'+text;

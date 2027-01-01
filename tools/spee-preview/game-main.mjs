@@ -34,7 +34,7 @@ import {SEATS} from '../../src/spee/rendering/vehicle-interior.mjs';
 import {GARRISON_MAX,GARRISON_COST,outpostMission} from '../../src/spee/game/outposts.mjs';
 import {DEVICE_HEIGHT} from '../../src/spee/rendering/devices-view.mjs';
 import {createColonyMode} from './colony-mode.mjs';
-import {LIFT_TOP,LIFT_STEP} from '../../src/spee/game/devices.mjs';
+import {createShipboard} from '../../src/spee/game/shipboard.mjs';
 import {FLEET} from '../../src/spee/game/fleet.mjs';
 import {epilogueLine,epilogueCast} from '../../src/spee/game/epilogue.mjs';
 import {createDesk,fixtures,factsOf,workFixture,starAt} from '../../src/spee/game/aboard.mjs';
@@ -96,7 +96,7 @@ const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
-function clearView(){tactile.close();if(G.walker?.access)G.career?.decks.leave();flight.dispose();cargo.clear();endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
+function clearView(){tactile.close();G.walker?.systems?.leave();flight.dispose();cargo.clear();endApproach();G.survey?.drop();G.yard=null;rides.leave();SV.off();G.view?.dispose();G.view=null;G.orbit=null;G.eva=null;G.entry=null;G.voyage=null;G.earth=null;G.walker=null;G.op=null;G.approach=null;G.auto=null;camera.fov=opt.fov;camera.updateProjectionMatrix();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Every change of place passes behind a short black: the scene is built while nothing is visible.
 async function cut(fn,veil='#000'){if(G.fadeBusy)return;G.fadeBusy=true;$('fade').style.background=veil;$('fade').classList.add('on');await wait(380);try{await furniture;await fn();}finally{await wait(60);$('fade').classList.remove('on');G.fadeBusy=false;}}
@@ -133,7 +133,7 @@ function createScreen(slot){
   h('label',{cls:'field'},h('span',{},L('difficulty')),h('select',{on:{change:e=>p.difficulty=+e.target.value}},[.7,1,1.4].map((v,i)=>h('option',{value:v,selected:v===1},L('diff'+i))))),h('label',{cls:'field'},h('span',{},L('sv_perma')),h('select',{on:{change:e=>{p.permadeath=e.target.selectedIndex===1;once.textContent=p.permadeath?L('sv_permaD'):'';}}},['sv_permaOff','sv_permaOn'].map(k=>h('option',{},L(k))))),once],
   [btn(L('enlist'),()=>{G.career=createCareer({...p,seed:(Date.now()%90000)+1000});G.slot=slot;persist();prologue();},{cls:'main'})],560,title);
 }
-async function openCareer(slot){G.career=loadCareer(store,slot);G.slot=slot;if(G.career.duty.active){await cut(()=>flight.enter(G.career.duty.resume()));return;}if(G.career.care.ended){endedScreen();return;}if(G.career.sol)await earthMaps();await cut(()=>enterHub(sealed(G.career)?'D':G.career.state.completed?'A':'B'));}
+async function openCareer(slot){G.career=loadCareer(store,slot);G.slot=slot;if(G.career.duty.active){await cut(()=>flight.enter(G.career.duty.resume()));return;}if(G.career.care.ended){endedScreen();return;}if(G.career.sol)await earthMaps();const passage=G.career.decks.passage;await cut(()=>passage?enterHub(passage.deck,passage):enterHub(sealed(G.career)?'D':G.career.state.completed?'A':'B'));}
 async function cards(list,{seconds=4.6}={}){const c=$('card');release();hud.classList.remove('on');let skip=false;c.classList.add('on');for(const text of list){if(skip)break;await new Promise(res=>{const end=()=>{clearTimeout(id);res();},id=setTimeout(end,seconds*1000);c.replaceChildren(h('p',{on:{click:end}},text),btn(L('skip'),()=>{skip=true;end();}));});}c.classList.remove('on');c.replaceChildren();}
 async function prologue(){ui.className='';G.mode='cards';await cards(PROLOGUE.map(pair));await cut(()=>enterHub('B'));}
 function creditsScreen(){sheet(L('credits'),[h('p',{},'USCM : The Perpetual Conquest'),h('p',{},opt.lang==='en'?'A fan-made, non-commercial homage. Alien, Aliens and Predator belong to their rights holders. The March of Ophir, VESTA-6 and its crew are original creations.':'Hommage de fans, non commercial. Alien, Aliens et Predator appartiennent à leurs ayants droit. La Marche d\'Ophir, le VESTA-6 et son équipage sont des créations originales.'),h('p',{},opt.lang==='en'?'3D engine: Three.js (MIT licence). All sound is synthesised while you play.':'Moteur 3D : Three.js (licence MIT). Tous les sons sont synthétisés pendant la partie.'),h('p',{},L('eg_credit'))],[],560,title);}
@@ -179,7 +179,7 @@ document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockEleme
  const mk=labels.map(([k,c,css])=>[k,B(L(k),c,css)]);G.relabelTouch=()=>mk.forEach(([k,b])=>b.textContent=L(k));
 }
 const sticky={crouch:false,sprint:false,aim:false};let padPrev=[];
-const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L});
+const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say});
 const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut,title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch});
 const cargo=createCargoMode({T,G,FIG,scene,L,persist,audio,say});
 const equipment=createFieldEquipment({G,h,btn,sheet,hide,keyName,L,put:(...args)=>put(...args),project:point=>v3.set(point.x,point.y,point.z).project(camera),checkpoint:op=>{G.career.recordCheckpoint(op.checkpoint());persist();}});
@@ -233,14 +233,20 @@ function pauseScreen(){
 }
 
 // --- Aboard VESTA-6 -------------------------------------------------------------------------------------------------------
-const DECKS=['A','B','C','D'];
-function enterHub(deck){
+function enterHub(deck,passage=null){
  if(deck!=='P')G.docked=null;
  if(G.career.epilogue()&&G.career.cityView()){enterEpilogue();return;}
  clearView();G.mode='hub';G.deck=deck;const s=S(),site=deck==='P'?createPortSite(G.career.sol?SOL:s.location,{embargo:G.career.market().embargo}):createHubSite(deck),absent=G.transit?Object.keys(CREW):Object.keys(CREW).filter(id=>s.injured[id]&&id!=='marceau');if(s.completed<2)absent.push('morales');cargo.prepare(site);
  const extra=deck==='B'?bedsOf(G.career).map(b=>({id:b.id,x:b.x,z:b.z,yaw:b.yaw,bed:.72})):deck==='P'?site.people:[];
  if(deck==='P')(G.desk=createDesk()).show('contract');
- known.clear();const things=(G.transit?watchFixture(deck,G.transit.watch):fixtures(deck,G.career,deck==='P'?G.desk:G.desk=createDesk(),G.docked)).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));things.push(...cargo.fixtures(site));G.token=G.offer=null;G.walker=createWalker(site,{absent,people:extra,fixtures:things,access:G.transit?null:G.career.decks.mount(site,things)});G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});cargo.enterHub(site,G.walker,G.view);look.yaw=0;look.pitch=0;audio.setMuffle(false);audio.ambience('ship');hide();persist();say(null,L(deck==='P'&&G.career.sol?'c_haven':'deck'+deck),3); if(deck==='C')rides.enterHub(G.view,G.career,things,plateOf,site);
+ known.clear();const things=(G.transit?watchFixture(deck,G.transit.watch):fixtures(deck,G.career,deck==='P'?G.desk:G.desk=createDesk(),G.docked)).map((q,i)=>({...q,index:'f'+i,free:true,role:FLEET[q.act[1]]?.role}));things.push(...cargo.fixtures(site));G.token=G.offer=null;
+ const systems=deck==='P'?null:G.transit?(G.transit.decks??=createShipboard()):G.career.decks;
+ G.walker=createWalker(site,{absent,people:extra,fixtures:things,access:systems?.mount(site,things),lift:systems?.lift,systems});
+ systems?.board(G.walker.player,passage);
+ G.view=createGameView(T,scene,camera,site,{lang:()=>opt.lang,renderer,aboard:{fixtures:things,plate:plateOf,facts,devices:things.filter(q=>['breaker','wheel','keypad','lever'].includes(q.kind)).map(q=>({...q,state:()=>{const k=facts(q);return k.can?'next':k.state==='sound'||k.state==='full'?'done':'idle';}}))},quality:QUALITY[opt.quality],walker:G.walker,profile:G.career.profile,wardrobe:G.career.dress});cargo.enterHub(site,G.walker,G.view);
+ look.yaw=G.walker.player.yaw;look.pitch=G.walker.player.pitch;
+ if(!passage||G.panel||G.fadeBusy){audio.setMuffle(false);audio.ambience('ship');hide();}
+ persist();if(!passage)say(null,L(deck==='P'&&G.career.sol?'c_haven':'deck'+deck),3); if(deck==='C')rides.enterHub(G.view,G.career,things,plateOf,site);
 }
 // The words of each plate, from the facts of the thing.
 const WHY={vh_down:'vh_whydown',vh_sound:'vh_soundT',busy:'w_busy',parts:'w_parts',done:'w_done',cargo:'w_cargo',calm:'w_calm',quiet:'noIncident',s_busy:'s_busy',s_sound:'s_sound',c_none:'m_none',c_funds:'m_funds',c_far:'m_far',c_clash:'m_clash',c_rock:'cb_y_rock',c_slope:'cb_y_slope',c_rank:'m_rank',s_flare:'s_flare',theirs:'postTheirs',full:'full',none:'w_none',embargo:'embargoT',rank:'whyRank',funds:'whyFunds',fuel:'noFuel'};
@@ -766,10 +772,10 @@ function updateHud(){
   put('vit',[p.oxygen|0,p.suit|0,p.gas|0,opt.lang].join(),()=>[['v_oxygen',p.oxygen],['v_suit',p.suit]].flatMap(([k,v])=>[h('div',{cls:'row sp'},h('span',{},L(k)),h('span',{},String(Math.ceil(v)))),bar(v)]));{const sp=Math.hypot(...p.vel);put('gun',[sp*10|0,p.gas|0,p.lamp,opt.lang].join(),()=>[h('b',{},sp.toFixed(1)),h('div',{style:p.gas<15?'color:var(--red)':''},`m/s · ${L('v_gas')} ${Math.ceil(p.gas)} %`)]);}put('sqd','',()=>null);
   if(t){const late=t.stage>0;prompt=L(t==='hatch'?'k_hatch':'k_'+t.kind+(t.kind==='valve'||t.kind==='breaker'?late?1:0:''));const q=t==='hatch'?HATCH.at:t.pos;spot={x:q[0],y:q[1],z:q[2]};prog=p.useNeed?p.use/p.useNeed:0;}}
  else{const goal=G.mode==='hub'?hubGoal():null;G.goal=goal;const epi=G.epi&&G.mode==='colony'?G.walker.npcs.filter(q=>CREW[q.id]):null;put('obj',(epi?'e'+G.epi.size:'')+(goal?.[2]??'')+G.deck+G.mode+(G.post??'')+(G.mode==='earth'?earthStreet():'')+opt.lang,()=>G.mode==='earth'?earthSheet():[h('b',{},epi?G.epi.size<epi.length?`${L('e_walk')} (${G.epi.size}/${epi.length})`:L('e_leave'):goal?.[2]??(G.mode==='colony'?G.post?tr(G.career.outposts().find(q=>q.id===G.post)):tr(WORLDS['OR-41']):L(G.deck==='P'&&G.career.sol?'c_haven':'deck'+G.deck)))]);if(G.yard)G.yard.hud(put);else for(const k of ['vit','gun','sqd'])put(k,'',()=>null);
-  const fo=G.focus;if(fo?.type==='fixture')prog=G.walker.player.use;if(fo?.panel)spot=fo.type==='lift'?{...fo.panel,y:LIFT_TOP-LIFT_STEP*DECKS.indexOf(fo.deck)}:fo.panel;if(fo)prompt=fo.type==='grip'?L('p_grip'):fo.fx?.pad||fo.door?.pad&&!fo.door.held?L('p_keypad'):fo.type==='fixture'?verbOf(fo.fx):fo.type==='lift'?L('deck'+fo.deck):fo.type==='door'?L(fo.door.held>0?'p_shutDoor':'p_openDoor'):fo.type==='npc'?fo.npc.bed?`${L('talk')} ${mateOf(fo.id)}`:fo.npc.job?`${L('talk')} ${fo.npc.name}`:G.offer?.id===fo.npc.id?`${L('o_crew')} ${tr(G.offer.mission)}`:(fo.npc.look!==undefined?L('talk')+'…':`${L('talk')} ${CREW[fo.id].name.split(' ')[0]}`).replace('à…','un colon').replace('to…','a settler'):L(fo.id);
+  const fo=G.focus;if(fo?.type==='fixture')prog=G.walker.player.use;if(fo?.panel)spot=fo.type==='lift'?{...fo.panel,y:fo.panel.y+(G.view?.liftView?.cabin.position.y??0)*(fo.panel.inside?1:0)}:fo.panel;if(fo)prompt=fo.type==='grip'?L('p_grip'):fo.fx?.pad||fo.door?.pad&&!fo.door.held?L('p_keypad'):fo.type==='fixture'?verbOf(fo.fx):fo.type==='lift'?L(fo.deck?'deck'+fo.deck:'lift_'+fo.id):fo.type==='door'?L(fo.door.held>0?'p_shutDoor':'p_openDoor'):fo.type==='npc'?fo.npc.bed?`${L('talk')} ${mateOf(fo.id)}`:fo.npc.job?`${L('talk')} ${fo.npc.name}`:G.offer?.id===fo.npc.id?`${L('o_crew')} ${tr(G.offer.mission)}`:(fo.npc.look!==undefined?L('talk')+'…':`${L('talk')} ${CREW[fo.id].name.split(' ')[0]}`).replace('à…','un colon').replace('to…','a settler'):L(fo.id);
   if(goal&&goal[0]===G.deck){mark=goal[1]==='hail'?{x:3.1,z:13.4,h:2.75}:goal[1]==='orders'?{x:-2.42,z:13.7,h:2.45}:goal[3]?starAt(goal[3]):G.walker.site.stations.find(q=>q.id===goal[1]);}else if(goal)mark=G.walker.site.stations.find(q=>q.id==='lift');if(epi)mark=epi.find(q=>!G.epi.has(q.id))??G.walker.site.stations.find(q=>q.id==='leave-colony');
   // The way back shows only to whoever looks towards it.
-  if(G.mode==='earth'){const q=G.walker.player;if(Math.hypot(q.x,q.z)>90&&-Math.sin(look.yaw)*q.x-Math.cos(look.yaw)*q.z>.86*Math.hypot(q.x,q.z))mark={x:0,z:0,h:9};}if(fo)mark=null;}
+  if(G.mode==='earth'){const q=G.walker.player;if(Math.hypot(q.x,q.z)>90&&-Math.sin(look.yaw)*q.x-Math.cos(look.yaw)*q.z>.86*Math.hypot(q.x,q.z))mark={x:0,z:0,h:9};}if(fo||G.walker.lift?.inside(G.deck,G.walker.player))mark=null;}
  const rp=G.report,show3=G.mode==='hub'&&rp&&rp.until>G.time;put('rep',show3?rp.title+rp.until:'',()=>show3?[h('b',{cls:rp.ok?'':'bad'},L(rp.ok?'success':'failure')),h('strong',{},rp.title),rp.why?h('p',{},rp.why):null,h('dl',{},rp.rows.map(([a,b])=>[h('dt',{},a),h('dd',{},String(b))])),rp.notes.map(n=>h('p',{cls:'note'},n))]:null);
  // The words sit on the thing itself; the ring round the key fills as the hand works.
  const grip=tactile.grip(prompt),actKey=keyName(grip?'KeyZ':'KeyE');
@@ -810,10 +816,16 @@ function frame(now){
   }else if(G.mode==='approach')stepApproach(dt,i);else if(G.mode==='orbit')stepOrbit(raw,i);else if(G.mode==='eva')stepEva(raw,i);else if(G.mode==='voyage')stepVoyage(dt,i);else if(G.mode==='entry')stepEntry(dt,i);
   else{
    if(query.has('qa')&&G.qaYaw!==undefined){look.yaw=G.qaYaw;i.yaw=G.qaYaw;}
-   const w=G.walker,lie=w.player.still>0,vy=w.op?.rig.ride.yaw,seat0=w.player.seat;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);if(w.op&&w.player.vehicle&&G.mode==='earth')rides.look(w.op,look,vy,seat0);
+   let w=G.walker;const lie=w.player.still>0,vy=w.op?.rig.ride.yaw,seat0=w.player.seat;w.player.reach=Math.max(0,(w.player.reach??0)-dt);w.step(dt,lie?{yaw:w.player.yaw,pitch:look.pitch}:i);if(w.heard)audio.play(w.heard.sound,w.heard.at);G.yard?.step(dt,i);if(w.op&&w.player.vehicle&&G.mode==='earth')rides.look(w.op,look,vy,seat0);
+   const arrival=w.lift?.arrival(G.deck);
+   if(arrival){tactile.aboard();enterHub(arrival,w.player);w=G.walker;}
    if(lie){w.player.still=Math.max(0,w.player.still-dt);if(!w.player.still){const next=G.after;G.after=null;next?.();}}
    const done=w.work(dt,lie?{}:i);if(w.player.use>0&&i.use&&w.player.device)audio.play(w.player.device.act?.[0]==='salve'?'care_'+w.player.device.act[1]:'work_'+(['breaker','wheel','keypad','lever'].includes(w.player.device.kind)?w.player.device.kind:w.player.device.kind==='star'?'probe':'case'));if(done)handOn(done);G.focus=w.focus();audio.listener(w.player.x,w.player.z,w.player.yaw);G.stepAt+=w.player.moving*dt;if(G.stepAt>1.5){G.stepAt=0;audio.play('step',G.mode==='hub'||Boolean(w.houses?.inside(w.player.x,w.player.z)));}
-   if(i.usePressed&&G.focus&&!w.access?.active){if(G.focus.type==='fixture'||G.focus.type==='grip');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'){const d=G.focus.deck;audio.play('panel',G.focus.panel);w.player.reach=.3;if(d===G.deck)say(null,L('sameDeck'),1.6);else if(G.deck==='D'&&sealed(G.career)&&!G.career.nextTask()){audio.play('refuse');say(null,L('sv_sealed'),4);}else{audio.play('lift');cut(()=>enterHub(d));}}else STATIONS[G.focus.id]?.();}
+   if(i.usePressed&&G.focus&&!w.access?.active){if(G.focus.type==='fixture'||G.focus.type==='grip');else if(G.focus.type==='npc')talkTo(G.focus.npc);else if(G.focus.type==='door'){if(w.press())audio.play('panel',G.focus.panel);w.player.reach=.3;}else if(G.focus.type==='lift'&&w.lift){
+    w.player.reach=.3;
+    const r=w.lift.push(G.focus.id,G.deck,w.player,{blocked:G.deck==='D'&&sealed(G.career)&&!G.career.nextTask()});
+    if(!r.ok){audio.play('refuse');say(null,L(r.reason==='sealed'?'sv_sealed':r.reason==='off'?'lift_power':'lift_locked'),3);}
+   }else STATIONS[G.focus.id]?.();}
    if(G.mode==='hub'){rides.hub(dt,G.time,w,G.career);cargo.hub(dt,i,w);}
    if(G.mode==='earth'&&w.edge>.35&&G.earth.limit<G.time){G.earth.limit=G.time+9;say(null,L(w.zone.stream?.silent?'es_silent':'es_slow'),4);}
    tactile.aboard();

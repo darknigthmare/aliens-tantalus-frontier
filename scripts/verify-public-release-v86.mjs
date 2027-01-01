@@ -2136,6 +2136,12 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-lift-v226.mjs",
+  "src/spee/game/lift.mjs",
+  "src/spee/rendering/lift-view.mjs",
+  "src/spee/rendering/primitive-batch.mjs",
+  "tools/spee-preview/verify-lift-browser.mjs",
+  "tools/spee-preview/verify-lift-view.mjs",
   "scripts/verify-spee-access-v226.mjs",
   "src/spee/game/access-control.mjs",
   "src/spee/game/bulkheads.mjs",

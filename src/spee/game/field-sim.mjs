@@ -890,7 +890,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    access.step(player,dt);
    const heldGrip=access.grip.held;
    const grasped=access.grip.step(player,dt,access.active||body.s.care||body.s.drag?{}:input,
-    input.grasp?[player,...mates,...civilians,...enemies.filter(e=>e.hp>0)]:[]);
+    input.grasp?[player,...mates,...civilians,...enemies.filter(e=>e.hp>0)]:[],slide);
    if(heldGrip&&!grasped)emit('checkpoint',{reason:'leaf'});
    if(access.active||grasped){
     input={yaw:player.yaw,pitch:player.pitch,crouch:player.crouch};

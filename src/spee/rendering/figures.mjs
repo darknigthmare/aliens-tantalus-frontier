@@ -326,7 +326,7 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
   if(gripPoint){
    t=h.root.worldToLocal(new T.Vector3(gripPoint.x,gripPoint.y+i*.095,gripPoint.z));
-   if(h.model){hold(h,i,t,new T.Quaternion(),r,v(9,s*.6,-.9,-.3),i?'under':null);h.pose({grip:1});return;}
+   if(h.model){hold(h,i,t,new T.Quaternion(),r,v(9,s*.6,-.9,-.3),'vertical');h.pose({grip:1});return;}
   }else if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
   else if(sit)t=sit.length?v(7,s*.17,py+sit[0],sit[1]):v(7,s*.15,py+.13,.34);
   else if(float)t=v(7,s*.38,r.y-.28,.26);
@@ -371,7 +371,7 @@ export function buildHeldArms(u,{look=null,skin=1,sex='male'}={}){const o=new T.
 // V218 — Free hands for the care of a wound: each is sent to a point, and the arm follows. Then the legs of whoever sits down to it.
 export function buildCareArms({look=null,skin=1,sex='male'}={}){const root=new T.Group(),q=new T.Quaternion(),hs=[0,1].map(()=>{const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,skin:SKIN[skin%5],only:'arms'});root.add(h.root);return h;});root.traverse(m=>{m.castShadow=false;});
  return {root,elbow:(i,out)=>out.copy(hs[i].arms[i].b.position),hand(i,x,y,z,pose='grip',from=null,pole=null){const h=hs[i],s=i?1:-1,a=from?v(5,...from):v(5,s*.24,-.36,.0);h.chest.position.copy(a);for(const n of [h.pelvis,h.spine,h.chest,h.neck,h.head,...h.bells,h.arms[1-i].a,h.arms[1-i].b,...h.legs.flatMap(l=>[l.a,l.b])]){n.position.copy(a);n.scale.setScalar(1e-4);}
-  hold(h,i,v(3,x,y,z),q,a,pole?v(9,...pole):v(9,s*.8,-1,-.1),pose==='fist'?(i?'under':null):pose==='pinch'&&i?'cup':null);h.pose({grip:pose==='pinch'?.72:1,trigger:pose==='pinch'?.6:1});}};}
+  hold(h,i,v(3,x,y,z),q,a,pole?v(9,...pole):v(9,s*.8,-1,-.1),pose==='vertical'?'vertical':pose==='fist'?(i?'under':null):pose==='pinch'&&i?'cup':null);h.pose({grip:pose==='pinch'?.72:1,trigger:pose==='pinch'?.6:1});}};}
 export function buildCareLegs({look=null,sex='male'}={}){const h=buildModelHuman({boots:0x1b1a18,...(look??OUTFITS.marine)},{sex,only:'legs'}),root=new T.Group(),q=new T.Quaternion(),hip=[new T.Vector3(),new T.Vector3()];root.add(h.root);root.traverse(m=>{m.castShadow=false;});
  return {root,knee:(i,k,p)=>{k.copy(h.legs[i].b.position);p.copy(hip[i]);},pose(left){const at=v(6,0,-.62,.0);h.pelvis.position.copy(at);h.pelvis.rotation.set(-.5,0,0);h.spine.position.copy(at);for(const n of [h.chest,h.neck,h.head,...h.arms.flatMap(l=>[l.a,l.b])]){n.position.set(0,-.9,-.3);n.scale.setScalar(1e-4);}
   h.legs.forEach((L,i)=>{const s=i?1:-1,mine=Boolean(i)===left;hip[i].set(s*h.fit.hip.x,at.y+h.fit.hip.y+.03,at.z+.05);reach(L,hip[i],mine?v(7,s*.13,-.74,.62):v(7,s*.27,-.98,.6),v(8,s*.12,1,.5));const ft=L.b.userData.foot;ft.quaternion.copy(q.copy(L.b.quaternion).invert());});}};}

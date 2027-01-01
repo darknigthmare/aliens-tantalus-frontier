@@ -216,7 +216,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    note('Retour de patrouille · '+outcome.xp+' XP · '+outcome.req+' RQ','Patrol returned · '+outcome.xp+' XP · '+outcome.req+' RQ');
   }
  });
- const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day});
+ const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day,mains:()=>ship.reactor>=15});
  const career={
   decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor,turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},

@@ -29,7 +29,7 @@ try{
    charge:a.charge,lock:k?.pad.lock,opened:d?.open,objective:host.objectiveIndex,hand:host.player.grip,loc:G.focus?.type};
  });
  const age=seconds=>page.evaluate(seconds=>{const {G}=window.__SPEE_QA,host=G.op??G.walker;for(let i=0;i<Math.floor(seconds*30);i++)host.step(1/30,{});},seconds);
- const clear=async()=>{await age(.61);return page.waitForFunction(()=>!window.__SPEE_QA.G.walker.access.active&&window.__SPEE_QA.G.walker.site.doors.find(d=>d.pad).open>.86);};
+ const clear=async()=>{await age(.91);return page.waitForFunction(()=>!window.__SPEE_QA.G.walker.access.active&&window.__SPEE_QA.G.walker.site.doors.find(d=>d.pad).open>.86);};
  const ready=()=>page.waitForFunction(()=>{
   const q=window.__SPEE_QA.G;return (q.op??q.walker)?.access?.active?.age>.34&&q.view.panels?.selected;
  });
@@ -67,6 +67,7 @@ try{
  await age(.9);await page.waitForFunction(()=>window.__SPEE_QA.G.walker.access.active?.mode==='sequence');
  const k=await alpha();assert.equal(k.charge,0);await shot('05-liaison');
  for(const digit of k.sequence)await press(digit);
+ assert.equal((await alpha()).state,'verifying');
  await age(1.7);await clear();results.service=await alpha();
  await page.evaluate(()=>{window.__SPEE_QA.enterHub('B');});
  await aim(-9.85,4.43,-.04,-.43);

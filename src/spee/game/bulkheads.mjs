@@ -97,7 +97,7 @@ export function gripController(doors,noise=()=>{}){
   }
   p.grip=null;
  }
- function step(p,dt,i,actors){
+ function step(p,dt,i,actors,move=null){
   nextSound=Math.max(0,nextSound-dt);
   if(!i.grasp||p.vehicle||p.loader||p.latched||p.down>0||p.hurt>.8||p.carry||i.fire||i.reload||i.jump){
    release(p);return false;
@@ -108,7 +108,15 @@ export function gripController(doors,noise=()=>{}){
   const here=latchPoint(d,side,face);
   if(locked(d)||Math.hypot(here.x-p.x,here.z-p.z)>1.59){release(p);return false;}
   m.hand=true;m.jammed=true;
-  const push=Math.min(1,Math.max(-1,i.forward||0));
+  // Step towards the handle with the same swept collision as walking. The
+  // sleeve never has to stretch across a whole doorway as the leaf rotates.
+  if(move){
+   const dx=here.x-p.x,dz=here.z-p.z,span=Math.hypot(dx,dz)||1;
+   const shift=Math.min(dt*2.35,Math.max(0,span-.485));
+   if(shift)move(p,dx*shift/span,dz*shift/span);
+  }
+  const inReach=!move||Math.hypot(here.x-p.x,here.z-p.z)<.645;
+  const push=inReach?Math.min(1,Math.max(-1,i.forward||0)):0;
   const drag=(m.swing?.51:.66)*(1-.32*Math.sin(d.open*Math.PI));
   m.velocity+=(drag*push-m.velocity)*(1-Math.exp(-dt*5.8));
   const trial=clamp(d.open+m.velocity*dt);
@@ -125,7 +133,7 @@ export function gripController(doors,noise=()=>{}){
     noise(d,'latch');
    }
   }
-  p.grip={...latchPoint(d,side,face),side,face,id:d.id,blocked:m.blocked,force:Math.abs(push),open:d.open};
+  p.grip={...latchPoint(d,side,face),side,face,inReach,id:d.id,blocked:m.blocked,force:Math.abs(push),open:d.open};
   p.reach=.25;
   return true;
  }

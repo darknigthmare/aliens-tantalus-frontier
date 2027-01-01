@@ -187,7 +187,9 @@ export function createAccessView(T,access,camera,{lang=()=>'fr',look,skin,sex}={
   a.updateWorldMatrix(true,false);
   const point=(side,where,pose='pinch')=>{
    a.worldToLocal(where);
-   arms.hand(side,where.x,where.y,where.z,pose);
+   const s=side?1:-1;
+   arms.hand(side,where.x,where.y,where.z,pose,
+    pose==='vertical'?[s*.19,-.27,.063]:null);
   };
   if(c){
    if(c.pad.hold&&c.pad.button){
@@ -201,8 +203,8 @@ export function createAccessView(T,access,camera,{lang=()=>'fr',look,skin,sex}={
    }else arms.hand(1,.22,-.37,.2);
   }else{
    const h=p.grip;
-   point(0,target.set(h.x,h.y,h.z),'fist');
-   point(1,target.set(h.x,h.y+.095,h.z),'fist');
+   point(0,target.set(h.x,h.y-.052,h.z),'vertical');
+   point(1,target.set(h.x,h.y+.061,h.z),'vertical');
   }
  }
  function update(dt,p,{third=false,calm=false}={}){

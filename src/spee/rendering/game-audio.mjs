@@ -61,6 +61,9 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'step':hiss(420+(arg?180:0),.07,.09,{type:'lowpass',to:150});if(arg)tone(520,330,.05,.018,{type:'triangle'});break;
    case'door':hiss(900,.34,.13,{to:380,at:arg});tone(130,86,.3,.06,{type:'sawtooth',at:arg});break;
    case'lift':tone(70,96,1.2,.12,{type:'sawtooth'});break;
+   case'liftMotor':once('lm',.17,()=>{const v=Math.min(1,Math.abs(arg)/3.6);tone(45+v*37,46+v*37,.28,.05+.055*v,{type:'triangle'});hiss(338+v*130,.28,.025+.018*v,{q:1.6});});break;
+   case'liftStop':hiss(175,.43,.12,{type:'lowpass',to:62});tone(83,38,.22,.11,{type:'triangle'});break;
+   case'liftChime':tone(829,829,.21,.067,{type:'sine'});tone(554,554,.46,.066,{type:'sine',delay:.13});break;
    case'screech':once('scr',.5,()=>{tone(1500,2600,.28,.12,{type:'sawtooth',at:arg});tone(2100,780,.5,.12,{type:'sawtooth',at:arg,delay:.1});hiss(3100,.5,.14,{to:1400,at:arg});});break;
    case'hissing':once('his',2.2,()=>hiss(4200,.7,.1,{to:2400,at:arg}));break;
    case'vent':hiss(620,.5,.24,{q:4,to:260,at:arg});tone(170,96,.4,.1,{type:'triangle',at:arg});break;

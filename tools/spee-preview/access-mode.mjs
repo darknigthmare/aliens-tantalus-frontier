@@ -4,7 +4,7 @@ import './access.css';
 
 // Aiming, keyboard and gamepad all press the same in-world switch. The small
 // companion strip contains only instructions, an exit and the plug-in tool.
-export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L}){
+export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say}){
  const context=()=>G.mode==='field'?G.op:G.mode==='hub'?G.walker:null;
  const current=()=>context()?.access;
  const live=()=>!G.panel&&!!current()?.active;
@@ -21,7 +21,7 @@ export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist
   if(!c)return;
   const col=c.selected%3,row=Math.floor(c.selected/3);
   c.selected=Math.abs(delta)===3?((row+4+delta/3)%4)*3+col:row*3+(col+3+delta)%3;
-  audio.play('ui');
+  audio.play('tick');
  }
  function select(){const s=current()?.active?.selected;if(s!==undefined)press(KEY_ORDER[s]);}
  function key(e){
@@ -67,7 +67,18 @@ export function createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist
  function aboard(){
   if(!G.walker?.access)return;
   let save=false;
-  for(const e of G.career.decks.drain()){
+  const w=G.walker,car=w.lift;
+  if(car?.running&&Math.hypot(w.player.x,w.player.z+3)<7)audio.play('liftMotor',car.s.v);
+  for(const e of w.systems.drain()){
+   if(e.type==='lift'){
+    const effect=({button:'panel',locked:'door',run:'lift',closing:'door',opening:'door',level:'liftStop',arrival:'liftChime',
+     stop:'alarm',brake:'liftStop',online:'ok',reset:'panel',jam:'refuse'})[e.what];
+    if(effect&&(e.deck===G.deck||car.s.rider)&&Math.hypot(w.player.x,w.player.z+3)<12)audio.play(effect,e);
+    if(e.what==='jam')say(null,L('lift_obstacle'),1.8);
+    if(e.what==='arrival'&&e.deck===G.deck)say(null,L('deck'+G.deck),1.9);
+    if(e.what==='stop')say(null,L('lift_power'),3);
+    save=true;continue;
+   }
    sound(e);
    if(['linked','denied','locked','release','disconnect','latch'].includes(e.what))save=true;
   }
