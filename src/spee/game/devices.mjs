@@ -1,6 +1,7 @@
 // V202 — Things the hand works: wall switches, hand cranks, consoles, breakers, valves, levers and the lift panel. Pure rules, shared
 // by the simulation, the walk aboard and the drawing. A door that needs a switch stays shut, and solid, until somebody works it.
 import {rng} from './site.mjs';
+import {hasPressure} from './bulkheads.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const DOOR_MODES=Object.freeze(['auto','panel','crank']),PANEL_REACH=2.6,DOOR_HOLD=6,CRANK_SECONDS=1.8,CHOICE_SECONDS=1.1;
 export const DEVICE_KINDS=Object.freeze(['terminal','breaker','wheel','keypad','case','probe','seam','lever']);
@@ -13,20 +14,32 @@ export function setDoorModes(site,mission=null){
  return site;
 }
 // One box on each face of the wall, on the right hand of whoever stands before the door.
-export function panelsOf(d){const o=(d.width??2.4)/2+.42;return [-1,1].map(s=>d.axis==='x'?{x:d.x+s*.21,y:1.3,z:d.z-o*s,yaw:s*Math.PI/2,side:s}:{x:d.x+o*s,y:1.3,z:d.z+s*.21,yaw:s>0?0:Math.PI,side:s});}
+export function panelsOf(d){
+ const w=d.width??2.4,o=d.pad?w/2+.17:w/2+.42,depth=d.pad?.39:.21;
+ const stations=[];
+ for(const s of [-1,1])for(const hand of d.pad?[1,-1]:[1]){
+  const p=d.axis==='x'?{x:d.x+s*depth,z:d.z-o*s*hand,yaw:s*Math.PI/2}:{x:d.x+o*s*hand,z:d.z+s*depth,yaw:s>0?0:Math.PI};
+  stations.push({...p,y:1.3,side:s,hand});
+ }
+ return stations;
+}
 export const doorShut=d=>d.mode!==undefined&&d.mode!=='auto'&&d.open<.7;
 const facing=(p,q)=>Math.abs(wrap(Math.atan2(q.x-p.x,q.z-p.z)-p.yaw));
 export function aimedPanel(doors,p){
- let best=null,ba=.5;for(const d of doors){if(d.mode==='auto'||!d.mode||d.welded||d.jacked)continue;const side=Math.sign(d.axis==='x'?p.x-d.x:p.z-d.z)||1,q=panelsOf(d).find(k=>k.side===side);
-  if(Math.hypot(q.x-p.x,q.z-p.z)>PANEL_REACH)continue;const a=facing(p,q);if(a<ba){ba=a;best={door:d,panel:q};}}return best;
+ let best=null,ba=.5;for(const d of doors){if(d.mode==='auto'||!d.mode||d.welded||d.jacked)continue;const side=Math.sign(d.axis==='x'?p.x-d.x:p.z-d.z)||1;for(const q of panelsOf(d)){if(q.side!==side)continue;
+  if(Math.hypot(q.x-p.x,q.z-p.z)>PANEL_REACH)continue;const a=facing(p,q);if(a<ba){ba=a;best={door:d,panel:q};}}}return best;
 }
 export function workPanel(hit,{pressed=false,held=false,dt=0,pace=1}={}){
- const d=hit.door;if(d.mode==='panel'){if(!pressed)return null;d.held=d.held>0&&d.open>.5?0:DOOR_HOLD;return 'pressed';}
+ const d=hit.door;if(d.welded||d.sealed||hasPressure(d))return null;
+ if(d.mode==='panel'){if(!pressed)return null;
+  if(d.pad&&!(d.held>0&&d.open>.5))return 'keypad';
+  if(d.motion)d.motion.jammed=false;
+  d.held=d.held>0&&d.open>.5?0:DOOR_HOLD;return 'pressed';}
  if(!held){d.crank=Math.max(0,d.crank-dt*.6);return null;}d.crank=Math.min(1,d.crank+dt*pace/CRANK_SECONDS);if(d.crank<1)return 'turning';d.jacked=true;return 'jacked';
 }
 // Whoever walks into the leaves opens them for himself; the player has to use the hand.
 export function doorWanted(d,player,others,dt){
- d.held=Math.max(0,(d.held??0)-dt);if(d.welded||d.welding)return false;const at=(o,k)=>Math.hypot(d.x-o.x,d.z-o.z)<k;if(d.mode==='auto'||!d.mode)return null;
+ d.held=Math.max(0,(d.held??0)-dt);if(d.welded||d.welding||d.sealed||hasPressure(d))return false;if(d.pad)return d.held>0||d.open>.3&&Math.hypot(d.x-player.x,d.z-player.z)<.95;const at=(o,k)=>Math.hypot(d.x-o.x,d.z-o.z)<k;if(d.mode==='auto'||!d.mode)return null;
  return d.jacked||d.held>0||d.open>.3&&at(player,.95)||others.some(o=>at(o,1.4));
 }
 // What stands at an objective.

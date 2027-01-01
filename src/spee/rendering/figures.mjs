@@ -281,7 +281,7 @@ export function buildForearm(from,to,{look=null,skin=1,left=false}={}){
  o.position.copy(A);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());o.traverse(m=>{m.castShadow=false;});return o;}
 const S1=()=>new T.Vector3(),V=[];const v=(i,x,y,z)=>{while(V.length<=i)V.push(S1());return V[i].set(x,y,z);};
 // speed m/s, aim 0..1 weapon shouldered, pitch look angle, crouch, dead, sit
-export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false,sit=false,talk=false,float=false,hurt=false,back=false,shotAge=Infinity,grenadeAge=Infinity,weaponReload=0,weaponHandling={},weaponYaw=0,weaponPitch=null}={}){
+export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false,sit=false,talk=false,float=false,hurt=false,back=false,shotAge=Infinity,grenadeAge=Infinity,weaponReload=0,weaponHandling={},weaponYaw=0,weaponPitch=null,gripPoint=null}={}){
  const grenadeBusy=h.weapon?.name==='m41a_pulse_rifle'&&grenadeAge>=0&&grenadeAge<.66,flameBusy=h.weapon?.name==='m240_incinerator'&&weaponPitch!==null;if(grenadeBusy||flameBusy){aim=1;if(flameBusy||grenadeAge<.12)h.aim=1;}
  tmp();h.t+=dt;h.phase+=dt*(2.2+speed*1.55)*(speed>.15?1:0)*(back?-1:1);h.blend+=((speed>.15?1:0)-h.blend)*Math.min(1,dt*7);h.cr=(h.cr??0)+((crouch?1:0)-(h.cr??0))*Math.min(1,dt*7);h.aim=(h.aim??0)+(aim-(h.aim??0))*Math.min(1,dt*8);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*(dead?4:6));
  const m=h.blend,run=Math.min(1,Math.max(0,(speed-2.6)/3)),st=(.17+.062*Math.min(6,speed))*m,ph=h.phase,sn=Math.sin(ph),breath=Math.sin(h.t*1.7+h.seed)*.004;
@@ -324,7 +324,10 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
   if(u.single){const L=h.arms[1];reach(L,sl,v(7,sl.x+.035,sl.y-.5,sl.z+.03+Math.cos(ph)*.1*m),v(9,.45,-.2,-1));if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}}
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
-  if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
+  if(gripPoint){
+   t=h.root.worldToLocal(new T.Vector3(gripPoint.x,gripPoint.y+i*.095,gripPoint.z));
+   if(h.model){hold(h,i,t,new T.Quaternion(),r,v(9,s*.6,-.9,-.3),i?'under':null);h.pose({grip:1});return;}
+  }else if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
   else if(sit)t=sit.length?v(7,s*.17,py+sit[0],sit[1]):v(7,s*.15,py+.13,.34);
   else if(float)t=v(7,s*.38,r.y-.28,.26);
   else if(h.outfit==='joe'&&h.aim>.3)t=v(7,s*.12,r.y-.06,.47);

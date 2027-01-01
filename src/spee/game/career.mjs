@@ -1,3 +1,4 @@
+import {createShipboard} from './shipboard.mjs';
 import {createDutyBook} from './patrol-log.mjs';
 import {createDropshipCargo,cargoCompatible} from './dropship-cargo.mjs';
 // V192 — One career for every system: campaign, expeditions, frontier war, incidents, colony, medicine, arsenal, travel, rank.
@@ -215,8 +216,9 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
    note('Retour de patrouille · '+outcome.xp+' XP · '+outcome.req+' RQ','Patrol returned · '+outcome.xp+' XP · '+outcome.req+' RQ');
   }
  });
+ const decks=createShipboard(s?.decks??null,{technician:profile.specialty==='technician',day:()=>day});
  const career={
-  duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
+  decks,duty,nest:w=>nests.view(w),apcCargo,profile,campaign,board,war,incidents,population,medical,arsenal,hub,avp,
   get state(){const i=rankIndex();return {day,location,fuel,xp,rank:i,rankFr:RANKS[i][1],rankEn:RANKS[i][2],nextRank:RANKS[i+1]?.[0]??null,wallet:wallet(),squad:[...squad],injured:{...injured},stats:{...stats},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),active,op:op?structuredClone(op):null,armor,turretKit,completed:completed(),freeRoam:completed()>=1,specialty:profile.specialty,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),ship:{...ship},standing:{...standing},cargo:{...cargo},hold:Object.values(cargo).reduce((a,b)=>a+b,0),conduct,encounter:meeting&&!meeting.accepted?{...encounterById(meeting.id)}:null};},
   missions:missionList,mission:find,routeTo,advance,cityView,
   // Chapter 1 is lived aboard: each station closes its own stage.
@@ -393,7 +395,7 @@ export function createCareer({name='Petrel',callsign='Petrel-1',body='m',tone=1,
   fieldOptions(){
    if(duty.active)throw Error('Pilot already on patrol');
    const m=find(active);if(!m)throw Error('No active mission');
-   const perks=m.archiveIsolated?{}:kitPerks(wardrobe,perksOf(profile.specialty));
+   const perks=m.archiveIsolated?{}:{...kitPerks(wardrobe,perksOf(profile.specialty)),technician:profile.specialty==='technician'};
    if(op&&op.missionId===m.id)return {mission:m,resume:op,squad:Object.keys(op.squad),difficulty:profile.difficulty,turret:false,perks,roster:Object.fromEntries(Object.keys(op.squad).map(id=>[id,career.mate(id)])),...rideFor(m)};
    const team=m.squad&&!squad.includes(m.squad)?[m.squad,...squad].slice(0,3):squad,kit=career.arsenal.checkpoint();kit.grenades30mm=(kit.grenades30mm??4)+(perksOf(profile.specialty).grenades??0);
    return {mission:m,seed:(profile.seed+stats.missions*17)%100000,arsenal:kit,perks,roster:Object.fromEntries(team.map(id=>[id,career.mate(id)])),medical:career.medical.checkpoint(),squad:team,turret:turretKit,difficulty:profile.difficulty,...rideFor(m)};
@@ -473,7 +475,7 @@ if(turretKit&&!m.weapons&&!m.unarmed)turretKit=false;}
   demolish(id){if(!city)return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id);if(!b)return {ok:false};const pr=cityView().progress[id],refund=Math.round(getStructureProfile(b.profileId).costCredits*(pr<1?.8:.35));city.grid={...city.grid,structures:city.grid.structures.filter(q=>q!==b)};delete city.works[id];city.damaged=city.damaged.filter(q=>q!==id);spent.credits-=refund;const panels=pr<1?0:getStructureProfile(b.profileId).tier+1;yard.state.stock.panel+=panels;yard.state.off=yard.state.off.filter(q=>q!==id);return {ok:true,refund,panels};},
   repair(id){if(!city?.damaged.includes(id))return {ok:false};const b=city.grid.structures.find(q=>q.instanceId===id),cost=Math.round(getStructureProfile(b.profileId).costCredits*.25);if(!pay(cost,'credits'))return {ok:false,reason:'funds'};city.damaged=city.damaged.filter(q=>q!==id);return {ok:true,cost};},
   save(){return {version:1,profile:{...profile},day,location,fuel,xp,armor,turretKit,op,active,spent:{...spent},stats:{...stats},injured:{...injured},tasks:[...tasks],done:[...done],flags:{...flags},log:structuredClone(log),squad:[...squad],wardrobe:{...wardrobe},rack:[...unloaded],serial,nextRecruit,ship:{...ship},standing:{...standing},job:job?{...job}:null,meeting:meeting?{...meeting}:null,conduct,roster:structuredClone(roster),fallen:structuredClone(fallen),condition:structuredClone(condition),medals:structuredClone(medals),cargo:{...cargo},seen:{...seen},read:[...read],care:structuredClone(care),paid:[...s2.paid],city:structuredClone(city),
-   patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
+   decks:decks.checkpoint(),patrolLog:duty.checkpoint(),apcCargo:apcCargo.checkpoint(),sol:sol?structuredClone(sol):null,front:front.checkpoint(),park:structuredClone(park),nests:nests.checkpoint(),shelved,orbits:structuredClone(orbits),outposts:posts.checkpoint(),fleet:fleet.checkpoint(),campaign:campaign.checkpoint(),board:board.checkpoint(),war:war.checkpoint(),incidents:incidents.checkpoint(),population:population.checkpoint(),medical:career.medical.checkpoint(),arsenal:career.arsenal.checkpoint(),hub:hub.checkpoint(),avp:avp.checkpoint()};}
  };
  return career;
 }

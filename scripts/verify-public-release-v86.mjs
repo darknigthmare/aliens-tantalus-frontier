@@ -2136,6 +2136,14 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-access-v226.mjs",
+  "src/spee/game/access-control.mjs",
+  "src/spee/game/bulkheads.mjs",
+  "src/spee/game/shipboard.mjs",
+  "src/spee/rendering/access-view.mjs",
+  "tools/spee-preview/access-mode.mjs",
+  "tools/spee-preview/access.css",
+  "tools/spee-preview/verify-access-browser.mjs",
   "src/spee/rendering/motor-forms.mjs",
   "src/spee/rendering/patrol-instruments.mjs",
   "src/spee/rendering/patrol-landscape.mjs",

@@ -1,5 +1,6 @@
 // V192 — Deterministic play spaces. One format for mission interiors, open ground, the VESTA-6 decks and the player's colony:
 // axis-aligned solid boxes (metres, Y up), doors, vents, props, lamps and named points. Rendering and simulation share it.
+import {doorSolids} from './bulkheads.mjs';
 import {setDoorModes} from './devices.mjs';
 import {landmarkOf,landmarkSpot} from './landmarks.mjs';
 import {fittedBoxes,HANGAR_C,HANGAR_MODEL_PARTS,hangarVehicleBoxes,parkedVehicleBoxes} from './aboard-plan.mjs';
@@ -440,7 +441,7 @@ export function clearLine(site,a,b,{y0=1.4,y1=1.4}={}){
  const dx=b.x-a.x,dz=b.z-a.z,dy=y1-y0;
  const hit=(min,max)=>{let t0=0,t1=1;for(const [o,d,lo,hi] of [[a.x,dx,min[0],max[0]],[y0,dy,min[1],max[1]],[a.z,dz,min[2],max[2]]]){if(Math.abs(d)<1e-9){if(o<lo||o>hi)return false;}else{let p=(lo-o)/d,q=(hi-o)/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return false;}}return true;};
  for(const k of site.boxes)if(hit(k.min,k.max))return false;
- for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
+ for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))if(hit(b.min,b.max))return false;}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];if(hit([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]))return false;}
  return true;
 }
 // First solid along a ray, for shots and the view model.
@@ -448,6 +449,6 @@ export function rayDistance(site,o,dir,max){
  if(site.ray)return site.ray(o,dir,max);
  let best=max;const test=(min,max3)=>{let t0=0,t1=best;for(let i=0;i<3;i++){const d=dir[i];if(Math.abs(d)<1e-9){if(o[i]<min[i]||o[i]>max3[i])return;}else{let p=(min[i]-o[i])/d,q=(max3[i]-o[i])/d;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q);if(t0>t1)return;}}if(t0>.01)best=Math.min(best,t0);};
  for(const k of site.boxes)test(k.min,k.max);
- for(const d of site.doors)if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
+ for(const d of site.doors)if(d.motion&&(d.pad||d.motion.jammed||d.motion.swing||d.motion.hand)){for(const b of doorSolids(d))test(b.min,b.max);}else if(d.open<.5){const [ax,az]=d.axis==='x'?[.1,d.width/2]:[d.width/2,.1];test([d.x-ax,0,d.z-az],[d.x+ax,2.5,d.z+az]);}
  return best;
 }

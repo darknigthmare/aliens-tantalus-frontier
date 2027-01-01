@@ -12,6 +12,8 @@ import {shared} from './surface-maps.mjs';
 import {rayDistance} from '../game/site.mjs';
 import {createSpray} from './spray.mjs';
 import {GRID_NAMES} from '../game/text.mjs';
+import {createAccessView} from './access-view.mjs';
+import {doorSolids} from '../game/bulkheads.mjs';
 import {createDevicesView} from './devices-view.mjs';
 import {createAboardView} from './aboard-view.mjs';
 import {createSettlementView} from './settlement-view.mjs';
@@ -52,7 +54,8 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const flameLight=new T.PointLight(0xff8a36,0,14,1.8);flameLight.name='m240-flame-light';root.add(flameLight);let flamePacket=null,flameK=0,lastEmber=-1;
  const heated={a:new T.Vector3(),b:new T.Vector3(),amount:0};
  const flameRay=(from,direction,max)=>op?.flameDistance?.(from,direction,max)??rayDistance(site,from,direction,max);
- const flameClearance=(at,max,axis)=>{let d=max;const box=(min,b)=>{d=Math.min(d,Math.hypot(Math.max(min[0]-at.x,0,at.x-b[0]),Math.max(min[1]-at.y,0,at.y-b[1]),Math.max(min[2]-at.z,0,at.z-b[2])));};for(const b of site.boxes)box(b.min,b.max);for(const q of site.doors)if(q.open<.5||q.welded){const [x,z]=q.axis==='x'?[.1,q.width/2]:[q.width/2,.1];box([q.x-x,0,q.z-z],[q.x+x,2.5,q.z+z]);}
+ let flameStops=[];
+ const flameClearance=(at,max,axis)=>{let d=max;const box=(min,b)=>{d=Math.min(d,Math.hypot(Math.max(min[0]-at.x,0,at.x-b[0]),Math.max(min[1]-at.y,0,at.y-b[1]),Math.max(min[2]-at.z,0,at.z-b[2])));};for(const b of site.boxes)box(b.min,b.max);for(const b of flameStops)box(b.min,b.max);
   // Probe the lobe's footprint as well as its centre before choosing a whole-sphere clearance.
   const radius=Math.max(0,d-.018);d=radius;for(const [x,z] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[.707,-.707],[-.707,.707],[-.707,-.707],[axis.x,axis.z],[-axis.x,-axis.z]]){const X=at.x+x*radius,Z=at.z+z*radius;d=Math.min(d,at.y-site.ground(X,Z)-.018,flameRay([X,at.y,Z],[0,1,0],max)-.018);}return Math.max(0,d);
  };
@@ -84,9 +87,12 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const deckView=aboard?createAboardView(T,site.deck,{...aboard,finish:wear.finish,quality}):null;if(deckView)root.add(deckView.root);
  const landView=settlement?createSettlementView(T,camera,{...settlement,look:myLook,skin:(profile.tone??1)%5,sex:profile.body==='f'?'female':'male',quality}):null;if(landView)root.add(landView.root);
  const handles=createDevicesView(T,site,{devices:op?.devices??aboard?.devices??devices,lang,liftDeck:site.deck==='P'?null:site.deck??null});root.add(handles.root);let work=0,touch=0;
+ const mySex=profile.body==='f'?'female':'male';
+ const access=op?.access??walker?.access,panels=access?.present?createAccessView(T,access,camera,{lang,look:myLook,skin:(profile.tone??1)%5,sex:mySex}):null;
+ if(panels)root.add(panels.root);
  const wells=site.wells?createWellsView(T,site,{lang}):null;if(wells)root.add(wells.root);
  // The weapon in hand, with the marine's own forearms.
- const mySex=profile.body==='f'?'female':'male',held=new T.Group();held.name='player-held';camera.add(held);
+ const held=new T.Group();held.name='player-held';camera.add(held);
  const reachArm=new T.Group();reachArm.name='player-reach-arm';reachArm.rotation.y=Math.PI;reachArm.visible=false;camera.add(reachArm);let armReady=false,offHand=null;
  const nurse=op?createCareView(T,camera,{look:myLook,skin:(profile.tone??1)%5,sex:mySex}):null,bands=op?careParts(T):null;let nursing=0;
  let heldId=null,gun=null,ledTex=null,ledCtx=null,ledText='',ledPlane=null,trackerDisplay=null;let reload=0,bob=0,aimK=0,pumpShotAt=-Infinity,grenadeShotAt=-Infinity,grenadeAim=null,heldArms=null,loader=null,loaderPunchAt=-Infinity,loaderFallStart=null,loaderPilot=null;const initialHeadLayer=camera.layers.mask&4;const smartQ=new T.Quaternion(),smartEuler=new T.Euler(0,0,0,'YXZ');
@@ -147,7 +153,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const host=op??walker?.op??null,rideView=host?.rig?createRideView(T,{root,camera,rig:host.rig,site,quality,burst:(...a)=>burst(...a),wetGround:()=>view.rainy,person:()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:null,finish:wear.finish}),mate:m=>crewFigure(m.id,'marine',host.mates.indexOf(m),m.face,true)}):null;
  const cameras=op?.grid?createCameraMonitorView(T,{site,devices:op.devices,op,scene,renderer,quality,lang,withCameraLighting:cameraLighting,hide:id=>[camera,beacon,actors.get('m'+id)?.root]}):null;if(cameras)root.add(cameras.root);
  let shake=0,gore=true,calm=false;
- return {root,apc,cameras,shower:s=>deckView?.shower(s),site:view,air:{...view.air,heated,lights:[flash,flameLight,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
+ return {root,apc,cameras,panels,shower:s=>deckView?.shower(s),site:view,air:{...view.air,heated,lights:[flash,flameLight,...view.air.lights],torch},reflect(c){view.reflect(c,[held,torch]);},
   event(e){
    const p=op?.player;
    if(e.type==='hatch'){wells?.hatch(e.id);return;}
@@ -191,7 +197,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    const p=op?op.player:walker.player,activeWeapon=op?.arsenal.active??op?.arsenal.state.activeWeapon,action=op?.handling,
     profileArm=armProfile(activeWeapon),mods=op?.arsenal.mods,
     weaponHandling={action,absent:op?.arsenal.feeds?.absent(activeWeapon),pairedAbsent:op?.arsenal.feeds?.absent('m240_incinerator')},
-    contact=op?.flameContact,welding=p.welding??null,handId=op?(p.vehicle||op.rig&&(op.rig.climb||p.carry||p.fixing)||p.down>0||p.latched?null:p.loader?'loader':welding?'uscm_hand_welder':p.tracker?'m314_motion_tracker':op.armed&&(!p.holstered||action?.fromBelt)?activeWeapon:null):null;
+    contact=op?.flameContact,welding=p.welding??null,handId=op?(p.grip||access?.active||p.vehicle||op.rig&&(op.rig.climb||p.carry||p.fixing)||p.down>0||p.latched?null:p.loader?'loader':welding?'uscm_hand_welder':p.tracker?'m314_motion_tracker':op.armed&&(!p.holstered||action?.fromBelt)?activeWeapon:null):null;
    if(contact)flamePacket=contact;flameK=contact&&p.firing?1:Math.max(0,flameK-dt/.06);
    const flameAim=handId===activeWeapon&&flameK>0&&flamePacket?{yaw:Math.atan2(flamePacket.direction[0],flamePacket.direction[2]),pitch:Math.atan2(flamePacket.direction[1],Math.hypot(flamePacket.direction[0],flamePacket.direction[2]))}:null,autoAim=profileArm?.smart&&handId===activeWeapon?op.smartgunAim():null,grenadeAge=op?op.time-grenadeShotAt:Infinity,launchAim=handId==='m41a_pulse_rifle'&&grenadeAge>=0&&grenadeAge<.12?grenadeAim:null,acceptedAim=launchAim??flameAim;
    const loaderEye=updateLoader(dt,p,time);
@@ -209,7 +215,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    const scoped=mods?.scope>1,zoom=scoped?2*Math.atan(Math.tan(fov*Math.PI/360)/mods.scope)*180/Math.PI:fov*.72;
    const f=fov+(zoom-fov)*aimK;if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
    // Over the shoulder: the camera backs off until something solid stops it, and still looks exactly where the shot will land.
-   const out=third&&!p.vehicle&&!op?.rig?.climb&&!(p.down>0)&&!p.latched;held.visible=!out;camera.layers.mask=(camera.layers.mask&~4)|(p.loader?(out?4:0):initialHeadLayer);
+   const out=third&&!access?.active&&!p.vehicle&&!op?.rig?.climb&&!(p.down>0)&&!p.latched;held.visible=!out;camera.layers.mask=(camera.layers.mask&~4)|(p.loader?(out?4:0):initialHeadLayer);
    if(out){const cp=Math.cos(p.pitch),d=[Math.sin(p.yaw)*cp,Math.sin(p.pitch),Math.cos(p.yaw)*cp],e=[p.x,camera.position.y,p.z],side=p.loader?-.85:-.48*(1-aimK*.25),back=p.loader?4.6:1.95-aimK*.75,to=[-d[0]*back+Math.cos(p.yaw)*side,-d[1]*back+.16,-d[2]*back-Math.sin(p.yaw)*side],L=Math.hypot(...to),u=to.map(q=>q/L),free=Math.max(.35,Math.min(L,rayDistance(site,e,u,L+.35)-.3)),far=Math.max(3.5,rayDistance(site,e,d,40));
     camera.position.set(e[0]+u[0]*free,Math.max((p.y??0)+.25,e[1]+u[1]*free),e[2]+u[2]*free);camera.lookAt(e[0]+d[0]*far,e[1]+d[1]*far,e[2]+d[2]*far);camera.rotation.z+=0;}
    // Weapon
@@ -246,7 +252,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    torch.angle=rail?.31:.46;torch.intensity=on?(site.indoor?38:44)*glare*(rail?1.38:1):0;flash.intensity*=Math.exp(-dt*22);
    view.update(dt,camera.position,{alarm:op&&(op.holdLeft>0&&op.player.holding)?1:0,dark:op?.mission.hazard==='emp_storm'||op?.mission.id?.includes('emp_outage'),off:Boolean(site.dark),sentryCommandContext:op?.sentryCommandContext?.(),chartPoint:site.deckBounds?p:null});
    for(const a of actors.values()){if(a.deckHidden){a.root.visible=true;a.deckHidden=false;}a.seen=false;}
-   if(out&&!p.loader){const id=handId,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish,...loadout})),fw=Math.min(6,op?moving*3.5:moving);h.root.name='player-body';place(h,p,dt*14);animateHuman(h,dt,{speed:fw,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG,shotAge:op?op.time-pumpShotAt:Infinity,grenadeAge:op?op.time-grenadeShotAt:Infinity,weaponReload:p.reloading??0,weaponHandling,weaponYaw:acceptedAim?Math.atan2(Math.sin(acceptedAim.yaw-h.root.rotation.y),Math.cos(acceptedAim.yaw-h.root.rotation.y)):autoAim?Math.atan2(Math.sin(autoAim.yaw-h.root.rotation.y),Math.cos(autoAim.yaw-h.root.rotation.y)):0,weaponPitch:acceptedAim?.pitch??autoAim?.pitch??null});if(op)wearDressings(T,bands,h,op.body.s.dressed);if(h.weapon?.userData.tracker)trackerScreen(h.weapon);}
+   if(out&&!p.loader){const id=handId,h=actor('me'+id,()=>buildHuman({outfit:'marine',sex:mySex,look:myLook,skin:(profile.tone??1)%5,hair:profile.hair??1,seed:1,weapon:id,finish:wear.finish,...loadout})),fw=Math.min(6,op?moving*3.5:moving);h.root.name='player-body';place(h,p,dt*14);animateHuman(h,dt,{speed:fw,gripPoint:p.grip,aim:op?(p.firing||aim?1:.35):.1,pitch:p.pitch,crouch:p.crouch,float:site.zeroG,shotAge:op?op.time-pumpShotAt:Infinity,grenadeAge:op?op.time-grenadeShotAt:Infinity,weaponReload:p.reloading??0,weaponHandling,weaponYaw:acceptedAim?Math.atan2(Math.sin(acceptedAim.yaw-h.root.rotation.y),Math.cos(acceptedAim.yaw-h.root.rotation.y)):autoAim?Math.atan2(Math.sin(autoAim.yaw-h.root.rotation.y),Math.cos(autoAim.yaw-h.root.rotation.y)):0,weaponPitch:acceptedAim?.pitch??autoAim?.pitch??null});if(op)wearDressings(T,bands,h,op.body.s.dressed);if(h.weapon?.userData.tracker)trackerScreen(h.weapon);}
    else if(gun?.userData.tracker)trackerScreen(gun);
    if(trackerDisplay){trackerDisplay.plane.visible=handId==='m314_motion_tracker';if(trackerDisplay.plane.visible){drawMotionTracker(trackerDisplay.canvas,op.tracker(30),p.yaw,op.time??time,30);trackerDisplay.texture.needsUpdate=true;}}
    if(op){
@@ -287,9 +293,12 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
    if(decked){const active=site.deckAt(p.x);for(const a of actors.values())if(a.seen&&a.root.visible&&site.deckAt(a.root.position.x)!==active){a.root.visible=false;a.deckHidden=true;}}
    for(const [k,a] of actors)if(!a.seen){a.hms?.dispose();a.weapon?.userData.dispose?.();a.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton?.dispose();});root.remove(a.root);actors.delete(k);}
    for(let i=fx.length;i--;){const q=fx[i];q.life-=dt;if(q.life<=0){root.remove(q.o);fx.splice(i,1);}else q.step(q.life/q.max);}
+   if(flameK>0)flameStops=site.doors.flatMap(q=>doorSolids(q));
    updateFlame();
    cameras?.update(dt);
+   panels?.update(dt,p,{third:out,calm});
+   if(p.grip||access?.active)held.visible=reachArm.visible=false;
   },
-  dispose(){camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
+  dispose(){camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;panels?.dispose();cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}
  };
 }

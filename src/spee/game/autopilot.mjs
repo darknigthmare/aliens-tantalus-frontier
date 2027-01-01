@@ -7,6 +7,11 @@ export function createAutopilot(op,{immortal=false}={}){
   const {player:p,nav}=op,input={forward:0,side:0,yaw:p.yaw,pitch:0};
   if(immortal){p.health=100;p.latched&&(p.latched.left=5);p.oxygen=100;p.suit=100;}
   for(const e of op.drain())if(e.type==='choice')op.choose(e.options[0][0]);
+  const pad=op.access?.active;
+  if(pad){
+   if(pad.mode==='entry'&&!pad.pad.lock)op.access.press(pad.pad.number[pad.entry.length]??'accept');
+   return op.step(dt,input);
+  }
   if(p.latched){input.use=true;input.usePressed=true;return op.step(dt,input);}
   if(p.health<45&&p.medkits>0)input.heal=true;
   // Between two fights the hands go to what bleeds, when there is something left in the bag.
@@ -26,7 +31,7 @@ export function createAutopilot(op,{immortal=false}={}){
   }
   if(fight){input.yaw=Math.atan2(foe.x-p.x,foe.z-p.z);const dd=Math.hypot(foe.x-p.x,foe.z-p.z);input.pitch=Math.atan2((foe.climb>.05?foe.mid:foe.y+.9)-(p.y+1.6),dd);input.fire=Math.abs(wrap(input.yaw-p.yaw))<.3;}
   // Eyes on the thing the hand works.
-  if(work&&!fight){const dev=op.scanTarget??op.devices.find(q=>q.index===op.objectiveIndex);if(dev){input.yaw=Math.atan2(dev.x-p.x,dev.z-p.z);if(op.scanTarget)input.pitch=Math.atan2(dev.y-(p.y+(p.crouch?1:1.5)),Math.hypot(dev.x-p.x,dev.z-p.z));}input.use=true;}
+  if(work&&!fight){const dev=op.scanTarget??op.devices.find(q=>q.index===op.objectiveIndex);if(dev){if(dev.pad)input.usePressed=true;input.yaw=Math.atan2(dev.x-p.x,dev.z-p.z);if(op.scanTarget)input.pitch=Math.atan2(dev.y-(p.y+(p.crouch?1:1.5)),Math.hypot(dev.x-p.x,dev.z-p.z));}input.use=true;}
   const door=!fight&&!work&&op.site.doors.find(q=>doorShut(q)&&!q.welded&&!(q.held>0)&&!q.jacked&&Math.hypot(q.x-p.x,q.z-p.z)<1.7);
   if(door){const s=Math.sign(door.axis==='x'?p.x-door.x:p.z-door.z)||1,k=panelsOf(door).find(q=>q.side===s);input.yaw=Math.atan2(k.x-p.x,k.z-p.z);input.forward=input.side=0;if(aimedPanel([door],{...p,yaw:input.yaw})){input.use=true;input.usePressed=true;}else input.forward=1;}
   if(o?.type==='escort'&&!op.joined&&d<4.4)input.use=true;
