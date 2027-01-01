@@ -21,6 +21,70 @@ const recovery = [];
 // Historical reader fixtures only; no new audit receipt or production source.
 // PR94 integration variants retain its exact published V251–V253 endpoints.
 const currentHostFixtures20270102 = Object.freeze({
+  "tools/spee-preview/verify-xeno-film-pose.mjs": [
+    {
+      "currentSha256": "156798d5eb1c49a016caff51fab73792526189949d8304fe9712888b9689492f",
+      "previousSha256": "9104df1f0aeaf70b93e61bc70e837b739c068c566220797c8f1a112e1946c148",
+      "edits": [
+        [
+          0,
+          20725
+        ],
+        " const pump=fallbackM41a.getObjectByName('pump'),rest=pump.position.z,fixed=fallbackM41a.children.filter(o=>o!==pump),positions=fixed.map(o=>o.position.toArray());assert.ok(pump.children.length>0);assert.deepEqual(fallbackM41a.userData.glMuzzle,[0,0,.614]);\n",
+        [
+          21572,
+          21852
+        ],
+        " assert.equal(animateWeapon(fallbackM41a,Infinity,.7),0);assert.equal(pump.position.z,rest);\n",
+        [
+          21957,
+          36157
+        ]
+      ]
+    },
+  ],
+  "src/spee/rendering/figures.mjs": [
+    {
+      "currentSha256": "4d93847d961db8d91b14805bb67a920b466217e1828c5892b9bf327103d87bf9",
+      "previousSha256": "4252275149cb35326a311e696ca3a6237ec87672819ca05f5e3abb5629ca604f",
+      "edits": [
+        [
+          66,
+          29012
+        ],
+        " }const g=new T.Group();paintJob=finishById(finish).look;if(finish==='issue'&&WARM[id])paintJob={...paintJob,body:WARM[id]};(WEAPONS[id]??WEAPONS.m41a_pulse_rifle)(g);paintJob=finishById('issue').look;if(id==='m41a_pulse_rifle'||id==='m41ae2_heavy_rifle'&&!machineReady('m41a_pulse_rifle'))g.scale.setScalar(.9);g.name=id;return g;}\n",
+        [
+          29369,
+          59164
+        ],
+        "   if(carbine)for(let pass=0;pass<4;pass++){let moved=false;for(const i of [1,0]){const wrist=hold(h,i,i?fore:grip,W.quaternion,i?sl:sr,i?v(9,.6,-1,-.1):v(9,-.75,-.8,-.35),i?u.left:u.right),correction=v(13,0,0,0).copy(wrist).sub(h.arms[i].end);if(correction.lengthSq()>1e-12){W.position.sub(correction);W.updateMatrix();grip.set(...(u.grip??GRIP0)).applyMatrix4(W.matrix);fore.set(u.fore[0],u.fore[1],u.fore[2]+pump).applyMatrix4(W.matrix);moved=true;}}if(!moved)break;}\n",
+        [
+          59719,
+          62256
+        ],
+        "let _hm,_hb;function hold(h,i,at,wq,from,pole,palm){const A=h.arms[i],s=i?-1:1,g=h.fit.grip;_hm??=new T.Matrix4();_hb??=[S1(),S1(),S1()];const [X,Y,Z]=_hb;\n",
+        [
+          62426,
+          63026
+        ],
+        " const w=v(12,s*Math.abs(g[0]),g[1],g[2]).applyQuaternion(q).negate().add(at);reach(A,from,w,pole);const loc=qt(3).copy(A.b.quaternion).invert().multiply(q);A.hand.quaternion.copy(loc);\n",
+        [
+          63477,
+          66042
+        ],
+        "  const shoulder=from.clone(),pose=(shift=0)=>{hold(h,i,v(3,at[i][0],at[i][1],at[i][2]+shift),q,shoulder,u.tracker?(i?v(9,.7,-1,.2):v(9,.4,-1,.2)):i?v(9,.7,-1,-.2):v(9,-.8,-1,-.1),i?u.left??(u.pistol?'cup':null):u.right);h.pose({grip:1,trigger:1});};pose();if(i){let lastShift=0;o.userData.pump=shift=>{if(shift!==lastShift){lastShift=shift;pose(shift);}};o.userData.smartgunService=target=>{at[1]=target??u.fore;pose(lastShift);};}o.add(h.root);}\n",
+        [
+          66529,
+          97989
+        ],
+        " const g=new T.Group(),d=mat('gun',0x17191c,{metal:.6,rough:.45}),o=mat('m41',0x4b5140,{rough:.62,metal:.35});for(let i=0;i<3;i++){const a=i*2.09;add(g,cylG(.02,.025,.75,8),d,Math.sin(a)*.24,.32,Math.cos(a)*.24,Math.cos(a)*-.65,0,Math.sin(a)*.65);}const h=group(g,0,.72,0);add(h,plateG(.2,.2,.42,.2),o);add(h,cylG(.022,.022,.55,10),d,0,.02,.42,Math.PI/2);add(h,boxG(.16,.16,.16),d,.17,-.02,0);add(h,boxG(.03,.03,.02),mat('led2',0x200,{emissive:0xff3a1a,glow:2}),0,.07,.22);\n const barrelPivot=group(h,0,.02,.15),muzzle=group(h,0,.02,.695),sensor=group(h,0,.07,.22);g.userData={head:h,barrelPivot,muzzle,sensor};return g;\n",
+        [
+          99619,
+          107127
+        ]
+      ]
+    },
+  ],
   "src/spee/rendering/orbit-view.mjs": [
     {
       "currentSha256": "685272725b0b40c36dbff4226df49c373af1ec34d815190288cc06af02a93be3",
@@ -54,6 +118,35 @@ const currentHostFixtures20270102 = Object.freeze({
   ],
   "src/spee/rendering/game-view.mjs": [
     {
+      "currentSha256": "50f72a27485741984fc12178148af025688f865adfdbba747529ce0d65eb4a74",
+      "previousSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
+      "edits": [
+        [
+          0,
+          15558
+        ],
+        [
+          15860,
+          23790
+        ],
+        "   if(e.type==='shot'){if(e.weapon==='m240_incinerator')return p;if(['m37a2_shotgun','m56_smartgun'].includes(e.weapon))pumpShotAt=op.time;const m=new T.Vector3(.12,-.12,-.9).applyMatrix4(camera.matrixWorld);\n",
+        [
+          23976,
+          25381
+        ],
+        "   else if(e.type==='rocket'){const o=new T.Mesh(ballG,fireCore),a=new T.Vector3(.12,-.08,-.8).applyMatrix4(camera.matrixWorld),b=new T.Vector3(...e.end);later(o,.16,k=>{o.position.copy(a).lerp(b,1-k);o.scale.set(.09,.09,.09);});for(let i=1;i<7;i++){const s=new T.Mesh(ballG,smokeMat);later(s,.5+i*.12,k=>{s.position.copy(a).lerp(b,i/7);s.position.y+=(1-k)*.4;s.scale.setScalar(.12+(1-k)*.5);});}flash.color.set(0xffb070);flash.position.copy(a);flash.intensity=calm?12:60;shake=1;}\n",
+        [
+          25840,
+          45869
+        ],
+        "  dispose(){camera.layers.mask=(camera.layers.mask&~4)|initialHeadLayer;cameras?.dispose();rideView?.dispose();landView?.dispose();shared.dry.value=0;spray.dispose();cabin?.dispose();nurse?.dispose();bands?.dispose();gun?.userData.dispose?.();if(heldArms)release(heldArms);for(const a of actors.values()){a.hms?.dispose();a.weapon?.userData.dispose?.();}trackerDisplay?.plane.removeFromParent();camera.remove(held);camera.remove(reachArm);wells?.dispose();handles.dispose();deckView?.dispose();release(root);scene.remove(root);view.dispose();for(const o of own)o.dispose?.();ledTex?.dispose();torch.dispose?.();weldLight.dispose?.();}\n",
+        [
+          46604,
+          46610
+        ]
+      ]
+    },
+    {
       "currentSha256": "b927b3f261933a360b487c069ff7de27384512ad7d388f79de1b77aad4a81339",
       "previousSha256": "1de9af06ed2724de944212b4f390a41427fc8751d44c2728cc0bbe8d6994a174",
       "edits": [
@@ -79,6 +172,26 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "src/spee/rendering/aboard-view.mjs": [
+    {
+      "currentSha256": "f9d647c362ceeff23d5721b1390b3c9e80a62954bc1f8decb695f69dd174b7ba",
+      "previousSha256": "ce747c94dadd3a9014c91889a820d6f6970829846f0639b2de8094cd1613537f",
+      "edits": [
+        [
+          0,
+          16681
+        ],
+        "   for(const fx of fixtures.filter(k=>k.kind==='gun')){const p=local(g,fx);if(Math.abs(p.z)>.6||Math.abs(p.x)>q.hx)continue;const slot=grp(g,p.x,p.y,.04);for(const x of [-.17,.17]){add(slot,cyl(.012,.012,.14,10),steel,x,-.055,.05,Math.PI/2);add(slot,cyl(.017,.017,.03,10),pad,x,-.055,.12,Math.PI/2);}\n    const gun=buildWeapon(fx.act[1],finish),b=new T.Box3().setFromObject(gun),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),hang=grp(slot,0,.05,.09),turned=new T.Group(),k=Math.min(1,.84/Math.max(z.z,.01));gun.position.sub(c);turned.add(gun);turned.rotation.y=-Math.PI/2;turned.scale.setScalar(k);hang.add(turned);gun.traverse(o=>{if(o.isMesh)o.castShadow=quality>.6;});guns.push({fx,hang});sign(slot,.78,.17,0,-.235,.0,()=>plate(fx));}}\n",
+        [
+          17651,
+          37572
+        ],
+        "  dispose(){ward.dispose();root.parent?.remove(root);for(const o of own)o.dispose?.();}};\n",
+        [
+          37709,
+          37711
+        ]
+      ]
+    },
     {
       "currentSha256": "aa01bb41d59aa2908dafaee2289c5e0296d339563ae9a39278e33b85b4031b3e",
       "previousSha256": "ce747c94dadd3a9014c91889a820d6f6970829846f0639b2de8094cd1613537f",
@@ -460,6 +573,58 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "src/spee/rendering/site-view.mjs": [
+    {
+      "currentSha256": "010791f9eabd8efa199428ad958bdb8ac96654e72ea9e08e0f8f3855e239f7f9",
+      "previousSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
+      "edits": [
+        [
+          0,
+          951
+        ],
+        [
+          1077,
+          26865
+        ],
+        " for(const [id,list] of by){let slots=null;if(id==='ops_console'){const m=new T.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:screenTex(T,site.seed??0),emissiveIntensity:1.1,roughness:.2});ctx.own.push(m);slots={screen:m};}\n",
+        [
+          27167,
+          28179
+        ],
+        " for(const p of site.props){if(p.kind==='rack'&&by.has('weapon_rack'))for(let i=0;i<9;i++){if((i*5+Math.round(p.x))%4===0)continue;const w=buildWeapon('m41a_pulse_rifle'),g=new T.Group();g.position.set(p.x,p.y,p.z);g.rotation.y=p.yaw;w.rotation.x=-Math.PI/2;w.position.set(-.82+.205*i,1.16,-.03);g.add(w);out.add(g);}\n",
+        [
+          28544,
+          51440
+        ],
+        [
+          51678,
+          52904
+        ],
+        "  const roofRects=site.roofRects??site.rooms.filter(r=>!r.open&&!(site.passages&&r.kind==='corridor')).map(r=>({minX:r.x-half,maxX:r.x+half,minZ:r.z-half,maxZ:r.z+half,y:r.tall??height,deck:r.deck}));\n",
+        [
+          53140,
+          54195
+        ],
+        "  for(const r of site.rooms){if(site.authored||site.derelict||r.open||site.passages&&r.kind==='corridor')continue;const height=r.tall??site.height;for(const s of [-1,1]){for(const o of [-1,1]){if(free(r,s,0))ribs.push({min:[r.x+s*4.8-(s>0?.22:0),0,r.z+o*1.75-.16],max:[r.x+s*4.8+(s>0?0:.22),height,r.z+o*1.75+.16]});if(free(r,0,s))ribs.push({min:[r.x+o*1.75-.16,0,r.z+s*4.8-(s>0?.22:0)],max:[r.x+o*1.75+.16,height,r.z+s*4.8+(s>0?0:.22)]});}\n",
+        [
+          54671,
+          58181
+        ],
+        [
+          58269,
+          58890
+        ],
+        " if(site.decor)for(const id of new Set(site.decor.map(q=>q.id)))if(machineReady(id)){const list=site.decor.filter(q=>q.id===id),slots=id.startsWith('derelict_')?{fossil:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),carbon:keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x242622,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true}))}:null,g=buildMany(id,list,{cut:list[0].front?[-1.3,-.05,4,1.3,2.62,7]:null,slots});root.add(g);street.push(g);}\n",
+        [
+          59236,
+          59256
+        ],
+        "  const fossil=keep(new T.MeshStandardMaterial({...wallTex(T,pal),color:0x48463f,roughnessMap:null,metalnessMap:null,roughness:1,metalness:0,vertexColors:true})),slots={fossil};\n",
+        [
+          59316,
+          74809
+        ]
+      ]
+    },
     {
       "currentSha256": "e10542e107e7a9360ab45075fef33fa15a8c21021e650de8ef9e690126ae0651",
       "previousSha256": "73e1ed6a2cc96c7a7bcff12dd40e5f8d067ed652d84f53adb25e4143a426da25",
@@ -3172,6 +3337,50 @@ const currentHostFixtures20270102 = Object.freeze({
     },
   ],
   "scripts/verify-public-release-v86.mjs": [
+    {
+      "currentSha256": "7b9353f45565b5c1ef9590965c54f588707c55326346c473bec5ef5a858611d8",
+      "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
+      "edits": [
+        [
+          0,
+          414
+        ],
+        [
+          488,
+          9527
+        ],
+        "  'index.html', 'manifest.webmanifest', 'package.json', 'package-lock.json', 'sw.js', 'vercel.json',\n",
+        [
+          9649,
+          11285
+        ],
+        [
+          11334,
+          73794
+        ],
+        "  /(?<![a-z])[a-z]:[\\\\/]+[^\\s'\"<>]+/i,\n",
+        [
+          73834,
+          122528
+        ],
+        [
+          160579,
+          161161
+        ],
+        [
+          171313,
+          190199
+        ],
+        [
+          190362,
+          194479
+        ],
+        [
+          194532,
+          198875
+        ]
+      ]
+    },
     {
       "currentSha256": "9b61966114ef1e80b02e2c47926b4ec21606a431f75ae47ad7232ff930d7cee9",
       "previousSha256": "3f8461ec4a1152d835498b315813fb4d26cdc7b8a1171c04a166ec092eb73d24",
