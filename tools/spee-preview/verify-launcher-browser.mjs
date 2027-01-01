@@ -84,7 +84,13 @@ try{
  await page.locator('#launch-tantalus').tap();await page.waitForURL(/\/tantalus\/#lang=fr/);
  await page.waitForSelector('#intro-v188',{state:'attached'});
  await page.waitForFunction(()=>[...document.scripts].some(s=>s.src.endsWith('/src/app.js')));
- await page.waitForSelector('[data-game-launcher-return]');
+ // Since the title menu owns the link, finish the intro and enter the
+ // menu once, following the same route as the standalone Tantalus test.
+ await page.waitForSelector('#intro-v188',{state:'detached'});
+ await page.waitForFunction(()=>window.__ATF_V61__?.snapshot().state==='idle'||window.__ATF_V61__?.snapshot().state==='menu');
+ if(await page.evaluate(()=>window.__ATF_V61__.snapshot().state==='idle'))await page.keyboard.press('Enter');
+ await page.waitForSelector('#title-menu [data-game-launcher-return]');
+ assert.equal(await page.locator('[data-game-launcher-return]').count(),1);
  assert.equal(await page.locator('#game-launcher').count(),0);
  assert.ok(!requests.slice(after).some(r=>/game-main|game\.html|\.glb/.test(r)));
  await shot('06-tantalus');
