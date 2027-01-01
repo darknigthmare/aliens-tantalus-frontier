@@ -1,0 +1,118 @@
+// The duty book is owned by a career, including while its pilot is off the ship.
+// It posts each beacon, load and passenger once per world, independently of load/save count.
+import {M577,UD4L,P5000} from '../core/motor-pool.mjs';
+import {createPatrol,patrolCard} from './patrol.mjs';
+import {unitCondition} from './patrol-motion.mjs';
+import {createShipyard,HOME_HULL} from './shipyard.mjs';
+import {HANGAR_C} from './aboard-plan.mjs';
+const ok=more=>({ok:true,...more}),no=reason=>({ok:false,reason});
+const issued=new Set([UD4L.id,M577.id,P5000.id,HOME_HULL.id]);
+export function createDutyBook(raw,ports){
+ const {trial,pay,reactor,options,blocked,settle,kernel}=ports;
+ if(raw&&raw.version!==1)throw Error('Unknown duty log');
+ if(raw?.patrol&&blocked())throw Error('Concurrent deployments');
+ const yard=createShipyard(raw?.yard??null,{trial,reactor,pay});
+ const permits=new Set((raw?.permits??[]).filter(id=>patrolCard(id)&&!patrolCard(id).trial));
+ const units=new Map(),paid=new Set((raw?.paid??[]).filter(k=>typeof k==='string'&&k.length<160));
+ for(const [id,values] of raw?.units??[]){
+  const q=patrolCard(id);if(!q||q.trial)throw Error('Unknown duty craft');units.set(id,unitCondition(q,values));
+ }
+ let live=null,pending=raw?.patrol??null;
+ const busy=()=>!!(live||pending);
+ const owned=id=>trial||issued.has(id)||permits.has(id);
+ function offer(id){
+  const q=patrolCard(id);if(!q||q.trial&&!trial||q.avp&&!yard.avp)return no('loan');
+  if(busy()||blocked())return no('busy');
+  const c=kernel.state;
+  if(!trial&&(q===M577||q.base===9)&&c.location==='surface'&&c.siteId!=='patrol-'+options().world)return no('away');
+  if(!trial&&q===M577)return no('nested');
+  const u=unitCondition(q,units.get(id)),missing=Math.max(0,(q===M577?300:q.hull)-u.hp);
+  const cost=owned(id)?0:Math.ceil((q.hull*.22+q.armor*.58+q.cargo*2+30)*(ports.pilot?.()?.62:1));
+  const service=Math.ceil(missing*.18+(q.tank-u.fuel)*.31+Object.values(u.systems).reduce((a,v)=>a+(100-v)*.05,0)+u.wheels.reduce((a,v)=>a+(100-v)*.025,0)+(q.kits-u.kits)*4+(3-u.belts)*3+(q.charge-u.rounds)*.05);
+  return ok({cost,service,unit:u,card:q});
+ }
+ function launch(id){
+  const q=offer(id);if(!q.ok)return q;
+  if(q.cost)return no('license');
+  if(!trial&&(q.unit.hp<=0||q.unit.fuel<3))return no('service');
+  const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id)};
+  live=createPatrol({...options(),...extra,id,trial,avp:yard.avp,effects:yard.load.effects});
+  return ok({patrol:live});
+ }
+ function resume(){
+  if(!live&&pending){
+   if(pending.world!==options().world)throw Error('Invalid patrol world');
+   live=createPatrol({...options(),kernel,trial,avp:yard.avp},pending);pending=null;
+  }
+  return live;
+ }
+ function service(id){
+  if(id===M577.id&&!trial){
+   if(busy()||blocked())return no('busy');
+   const c=kernel.state;if(!['parked','secured'].includes(c.phase)||c.location!=='hangar')return no('away');
+   if(!pay(36))return no('funds');
+   kernel.command('workshop');units.delete(id);return ok({cost:36});
+  }
+  const q=offer(id);
+  if(!q.ok)return q;
+  if(!owned(id))return no('license');
+  if(!trial&&!pay(q.service))return no('funds');
+  units.delete(id);return ok({cost:q.service});
+ }
+ function tow(){
+  if(busy()||blocked())return no('busy');
+  const c=kernel.state;
+  if(c.phase!=='deployed'||!c.siteId.startsWith('patrol-'))return no('away');
+  const r=kernel.command('tender',{receipt:c.siteId});
+  if(!r.ok)return r;
+  ports.tow();return ok({});
+ }
+ function finish(emergency=false){
+  if(!live)return no('busy');
+  const report=live.report(emergency);if(!report.ok)return report;
+  let outcome={req:0,xp:0};
+  if(!trial){
+   const key=report.world+'/',fresh=(type,ids)=>ids.filter(id=>{
+    const ref=key+type+'/'+id;if(paid.has(ref))return false;
+    paid.add(ref);return true;
+   }).length;
+   if(!emergency){
+    const systems=yard.load.effects;
+    const surveyed=fresh('relay',report.surveyed),parcels=fresh('goods',report.delivered),people=fresh('people',report.rescued),visited=fresh('call',report.visited.slice(1));
+    outcome={req:parcels*32+people*25+surveyed*9,xp:Math.round((surveyed*10+parcels*12+people*18+visited*6)*(1+.035*systems.research)),surveyed,parcels,people,visited};
+   }else if(kernel.state.phase==='transit')kernel.command('land',{anchor:{...HANGAR_C.ship,y:0},siteId:'vesta6-C',location:'hangar'});
+   units.set(report.id,report.condition);
+   if(report.apcCondition)units.set(M577.id,report.apcCondition);
+   settle(report,outcome);
+  }
+  live=null;pending=null;return ok({report,...outcome});
+ }
+ return {
+  yard,offer,launch,resume,finish,service,tow,
+  get active(){return busy();},get trial(){return trial;},get effects(){return yard.load.effects;},
+  get parked(){return kernel.state;},
+  permit(id){
+   const q=offer(id);if(!q.ok)return q;
+   if(!q.cost)return ok({cost:0});
+   if(!pay(q.cost))return no('funds');permits.add(id);return ok({cost:q.cost});
+  },
+  fit(id){return busy()||blocked()?no('busy'):yard.fit(id);},
+  day(){
+   const {repair}=yard.load.effects;
+   for(const [id,u] of units){
+    const q=patrolCard(id);
+    u.fuel=Math.min(q.tank,u.fuel+q.tank*.08);
+    if(u.hp>0&&repair){
+     u.hp=Math.min(q===M577?300:q.hull,u.hp+repair);
+     for(const k of Object.keys(u.systems))u.systems[k]=Math.min(100,u.systems[k]+repair*.38);
+    }
+   }
+  },
+  checkpoint(){
+   // The career already writes the cargo kernel. Never store a second authoritative sled.
+   const cp=live?.checkpoint()??(pending?structuredClone(pending):null);
+   if(cp&&!trial)delete cp.cargo;
+   return {version:1,permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),patrol:cp};
+  }
+ };
+}

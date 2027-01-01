@@ -66,11 +66,11 @@ const FLAME_HALF_ANGLE=.12,FLAME_LINGER=.12;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
-export function createFieldOperation({mission,seed=2179,arsenal=null,medical=null,squad=[],resume=null,turret=false,difficulty=1,perks={},roster={},ride=null,landingPose=null,m577Cargo=null}){
+export function createFieldOperation({mission,seed=2179,arsenal=null,medical=null,squad=[],resume=null,turret=false,difficulty=1,perks={},roster={},ride=null,landingPose=null,m577Cargo=null,patrolSite=null}){
  if(!mission?.objectives?.length)throw Error('Invalid mission');
  if(resume&&(resume.version!==1||resume.missionId!==mission.id||!Number.isSafeInteger(resume.objective)||resume.objective<0||resume.objective>mission.objectives.length))throw Error('Invalid field resume');
  if(resume)seed=resume.seed;
- const site=createMissionSite(mission,seed),nav=createNav(site),devices=placeDevices(site,mission),r=rng('sim'+mission.id+seed+(resume?.objective??0));
+ const site=mission.id==='patrol-surface'&&patrolSite?patrolSite:createMissionSite(mission,seed),nav=createNav(site),devices=placeDevices(site,mission),r=rng('sim'+mission.id+seed+(resume?.objective??0));
  const keptLanding=resume?resume.landingPose:landingPose;
  if(keptLanding!==undefined&&keptLanding!==null){
   if(site.env!=='surface'||typeof keptLanding!=='object'||!['x','y','z'].every(k=>Number.isFinite(keptLanding[k])&&Math.abs(keptLanding[k])<100000))throw Error('Invalid landing pose');
@@ -233,7 +233,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
    if(mission.threat.drone||mission.threat.warrior)spawnGroup('drone',2,site.points.at(-1),'late');
    return;}
   stage='active';const p=site.points[objective];
-  if(o.type==='clear'){const boss=mission.boss&&!mission.objectives.slice(objective+1).some(q=>q.type==='clear'||q.type==='hold');
+  if(o.type==='clear'||o.type==='patrol'){const boss=mission.boss&&!mission.objectives.slice(objective+1).some(q=>q.type==='clear'||q.type==='hold');
    if(site.lanes)site.lanes.forEach(([x,z,travel],i)=>{
     const mannequin=spawnEnemy('merc',x,z,{tag:'obj'+objective});
     Object.assign(mannequin,{x,z,range:{x,z,travel,index:i},hp:60,max:60,mid:1.28,yaw:Math.PI});
@@ -811,7 +811,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
   player.use=0;
  }
  function stepObjective(dt){
-  const o=current();
+  const o=current();if(o?.type==='patrol')return;
   if(!o){if(!cargoReady()){if(dist(player,site.exit)<(player.vehicle?6:3.4))player.prompt='cargoReturn';return;}if(sulaco&&airlockAge<3.2)return;if(dist(player,site.exit)<(player.vehicle?6:3.4)){for(const c of civilians)if(c.rescued&&c.hp>0&&!c.safe&&dist(c,player)<16){c.safe=true;civiliansSaved++;if(c.infected)infectedSaved++;}status='complete';emit('complete');}return;}
   if(o.type==='clear'){if(sulaco&&o.id==='su_queen'){if(enemies.some(e=>e.archiveQueen&&e.pinned&&e.pinAge>=1.2))finishObjective();return;}if(!enemies.some(e=>e.tag==='obj'+objective&&e.hp>0&&!e.surrendered&&!e.stalker))finishObjective();return;}
   if(o.type==='hold'){const p=site.points[objective];if(dist(player,p)<9.5){player.holding=true;holdLeft-=dt;if(holdLeft<=waveAt&&holdLeft>4){waveAt-=o.seconds/2.4;spawnGroup(o.enemy,o.wave,p,'wave');if(mission.boss&&holdLeft<o.seconds*.4&&!enemies.some(e=>e.kind===mission.boss))spawnGroup(mission.boss,1,p,'wave');}if(holdLeft<=0)finishObjective();}else player.holding=false;return;}
@@ -843,6 +843,7 @@ export function createFieldOperation({mission,seed=2179,arsenal=null,medical=nul
  };
  stepSulaco(0);
  return {
+  strikePlate(index,amount){const e=enemies.find(q=>q.range?.index===index&&q.hp>0);if(!e||!Number.isFinite(amount)||amount<=0)return false;hitEnemy(e,amount,'vehicle','impact');return true;},
   mission,rig,site,nav,player,enemies,mates,civilians,pools,flares,projectiles,turrets,eggs,cocoons,loot,traces,syncM577Cargo,get solved(){return solved;},get pressure(){return pressure;},get sulaco(){return sulaco?{...sulaco.state,completed:sulaco.state.airlockFlushed&&airlockAge>=2.6,airlockAge}:null;},vehicle,get arsenal(){return gun;},medical:med,body,armed,allowed,
   get time(){return time;},get status(){return status;},get stage(){return stage;},get failReason(){return fail;},get order(){return order;},get orderPoint(){return orderPoint;},
   get waypoint(){const t=this.target;if(!site.deckAt||!t)return t;const w=site.authored?nav.firstWell(fieldTo('waypoint',t.x,t.z),player.x,player.z):wellToward(site,site.deckAt(player.x),site.deckAt(t.x));return w?{x:w.x,z:w.z,well:true}:t;},

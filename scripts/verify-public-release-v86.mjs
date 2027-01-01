@@ -2136,6 +2136,16 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "scripts/verify-spee-patrol-v226.mjs",
+  "src/spee/core/motor-pool.mjs",
+  "src/spee/game/patrol-cargo.mjs",
+  "src/spee/game/patrol-chart.mjs",
+  "src/spee/game/patrol-crew.mjs",
+  "src/spee/game/patrol-log.mjs",
+  "src/spee/game/patrol-motion.mjs",
+  "src/spee/game/patrol-surface.mjs",
+  "src/spee/game/patrol.mjs",
+  "src/spee/game/shipyard.mjs",
   "scripts/build-spee-stores.mjs",
   "scripts/verify-spee-stores-v226.mjs",
   "src/spee/core/armory.mjs",

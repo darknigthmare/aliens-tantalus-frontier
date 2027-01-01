@@ -59,6 +59,16 @@ export function createDropshipCargo(checkpoint=null){
    if(action==='pause'){if(!active(s))return refusal('idle');s.paused=true;return{ok:true,phase:s.phase};}
    if(action==='resume'){s.paused=false;return{ok:true,phase:s.phase};}
    if(action==='abandon'){if(s.phase!=='deployed'||s.vehicle.hp>0)return refusal('not_lost');return{ok:true,phase:s.phase};}
+   if(action==='workshop'){
+    if(s.location!=='hangar'||!['parked','secured'].includes(s.phase))return refusal('busy');
+    s.vehicle.hp=300;s.vehicle.speed=0;return {ok:true,phase:s.phase};
+   }
+   if(action==='tender'){
+    // Explicit recovery after a failed patrol. The career charges the tow and advances its clock.
+    if(s.location!=='surface'||s.phase!=='deployed'||!s.siteId.startsWith('patrol-')||options.receipt!==s.siteId)return refusal('destination');
+    const fresh=createDropshipCargo().checkpoint();fresh.vehicle.hp=s.vehicle.hp;s=fresh;blocked=null;
+    return {ok:true,phase:s.phase};
+   }
    if(action==='load'||action==='recover'){
     if(!['parked','deployed'].includes(s.phase))return refusal('busy');let start=s.stageZ,startPose=null;
     if(s.phase==='deployed'){
@@ -80,6 +90,14 @@ export function createDropshipCargo(checkpoint=null){
     const anchor=readPose({yaw:0,...options.anchor}),siteId=options.siteId,location=options.location??(siteId==='vesta6-C'?'hangar':'surface'),stageZ=options.stageZ??(location==='hangar'?CARGO_RULES.hangarStageZ:CARGO_RULES.surfaceStageZ);
     if(!['hangar','surface'].includes(location)||!finite(stageZ)||stageZ<8.5||stageZ>24||typeof siteId!=='string'||!siteId||siteId.length>80)return refusal('destination');
     s={...s,phase:'secured',anchor,location,stageZ,startZ:stageZ,siteId};return{ok:true,phase:s.phase};
+   }
+   // A Cheyenne returning empty to the same operating area may offer its lift
+   // at a different pad. Only the empty bay moves. The APC stays in world space.
+   if(action==='rendezvous'){
+    if(s.phase!=='deployed'||s.location!=='surface'||s.siteId!==options.siteId||!options.anchor)return refusal('destination');
+    const anchor=readPose(options.anchor);
+    if(Math.hypot(anchor.x-s.deployedPose.x,anchor.z-s.deployedPose.z)<8.4)return refusal('obstacle');
+    s.anchor=anchor;blocked=null;return{ok:true,phase:s.phase};
    }
    if(action==='unload'){
     if(s.phase!=='secured'||!s.locked)return refusal('not_secured');
