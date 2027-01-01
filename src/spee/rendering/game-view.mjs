@@ -57,6 +57,7 @@ export function createGameView(T,scene,camera,site,{sky=null,hazard=null,quality
  const wear=readWardrobe(wardrobe),airless=Boolean(op&&!op.mission.archiveIsolated&&(op.environment?.pressureRig||site.airless||site.underwater)),chosen=op?.protection?fieldLook(outfitById(wear.outfit).look,wear.parts,wardrobe??{},op.protection):composeLook(outfitById(wear.outfit).look,wear.parts,{name:wardrobe?.name,rank:wardrobe?.rank}),myLook=airless&&!chosen.sealed?VACUUM_LOOK:op?.environment?.hasHelmet?{...chosen,bioSeal:true}:chosen,squadBase=outfitById(wear.squad).look,squadLook=id=>crewLook(squadBase,wardrobe?.crew?.[id]);
  const actors=new Map(),fx=[],own=[],decked=Boolean(site.deckBounds&&typeof site.deckAt==='function');const keep=o=>{own.push(o);return o;};
  let glare=1; // Close to a surface the eye closes down: the beam must not burn what is being looked at.
+ view.visibility?.follow(actors);
  const torch=new T.SpotLight(0xf3f6ff,0,38,.46,.55,1.25),torchTarget=new T.Object3D();torch.castShadow=quality>.5&&site.indoor;if(torch.castShadow){torch.shadow.mapSize.set(quality>.8?1024:512,quality>.8?1024:512);torch.shadow.bias=-.002;torch.shadow.normalBias=.04;torch.shadow.camera.near=.5;}root.add(torch,torchTarget);torch.target=torchTarget;
  // Close, short-range bounce off the working side of the kit. The same
  // exposure follows the hands and receiver under bright and dim lamps.

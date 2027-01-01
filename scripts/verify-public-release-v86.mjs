@@ -2136,6 +2136,13 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_VISIBILITE_INTERIEURE.json",
+  "docs/spee/V226_VISIBILITE_INTERIEURE.md",
+  "src/spee/rendering/interior-bounds.mjs",
+  "src/spee/rendering/interior-occlusion.mjs",
+  "src/spee/rendering/interior-visibility.mjs",
+  "tools/spee-preview/verify-interior-visibility-browser.mjs",
+  "tools/spee-preview/verify-interior-visibility.mjs",
   "docs/spee/V226_TRAFIC_ORBITAL.md",
   "docs/spee/V226_SAS_NAVETTE.md",
   "scripts/fixtures/orbital-v226.mjs",
