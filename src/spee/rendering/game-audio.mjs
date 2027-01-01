@@ -109,6 +109,10 @@ export function createGameAudio(make=()=>{const C=globalThis.AudioContext||globa
    case'liftStop':hiss(175,.43,.12,{type:'lowpass',to:62});tone(83,38,.22,.11,{type:'triangle'});break;
    case'liftChime':tone(829,829,.21,.067,{type:'sine'});tone(554,554,.46,.066,{type:'sine',delay:.13});break;
    case'screech':once('scr',.5,()=>{tone(1500,2600,.28,.12,{type:'sawtooth',at:arg});tone(2100,780,.5,.12,{type:'sawtooth',at:arg,delay:.1});hiss(3100,.5,.14,{to:1400,at:arg});});break;
+   case'intercept':hiss(1580,.096,.082,{to:2310,q:2});hiss(1490,.05,.052,{delay:.17});break;
+   case'suitCall':hiss(1600,.13,.06,{to:660,at:arg});break;
+   case'flashCharge':hiss(2350,.13,.19,{to:900,at:arg});hiss(5300,.34,.036,{to:2750,at:arg});break;
+   case'smokeCharge':hiss(2460,.16,.12,{to:970,at:arg});hiss(1280,1.27,.064,{to:500,at:arg,delay:.06});break;
    case'hissing':once('his',2.2,()=>hiss(4200,.7,.1,{to:2400,at:arg}));break;
    case'vent':hiss(620,.5,.24,{q:4,to:260,at:arg});tone(170,96,.4,.1,{type:'triangle',at:arg});break;
    case'hurt':tone(150,60,.18,.3);hiss(700,.12,.18);break;

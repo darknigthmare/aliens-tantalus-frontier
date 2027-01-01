@@ -218,7 +218,7 @@ export function createCommandPost({s,chart,field,deck,spec,role,emit}){
   }
  }
  function engage(m,d){
-  if(m.down||m.aboard||m.hp<=0||m.firing>0||d.hp<=0||!['sweep','cover'].includes(m.order))return;
+  if(m.id===s.freight?.task?.agent?.id||m.down||m.aboard||m.hp<=0||m.firing>0||d.hp<=0||!['sweep','cover'].includes(m.order))return;
   const c=card(m),distant=planar(m,d),yaw=Math.atan2(d.x-m.x,d.z-m.z),cover=m.order==='cover';
   if(!c.rounds||c.reloading||distant>(cover?32:23)||cover&&Math.abs(wrap(yaw-m.yaw))>1.18||!sight(m,d,0,1.42))return;
   m.firing=.85;m.yaw=yaw;c.rounds--;
@@ -239,5 +239,5 @@ export function createCommandPost({s,chart,field,deck,spec,role,emit}){
    Object.assign(c,magazine());note('serviced',m.id);
   }
  }
- return {get active(){return active();},unit,state:p,read,issue,dispatch,update,engage,service};
+ return {get active(){return active();},unit,state:p,read,link,issue,dispatch,update,engage,service};
 }

@@ -1,6 +1,10 @@
 import {distance,planar,wrap} from '../../src/spee/game/patrol-chart.mjs';
 import {ORDERS,occupant} from '../../src/spee/game/patrol-crew.mjs';
+import {createFreightPanel,freightNames} from './patrol-freight-panel.mjs';
+import {createFlightConsole,flightNames} from './flight-console.mjs';
 const names={
+ ...flightNames,
+ ...freightNames,
  hangar:['Pont C','Deck C'],ground:['Au sol','Landed'],bay:['Sortie du porteur','Clearing carrier'],orbit:['Orbite','Orbit'],entry:['Haute atmosphère','Upper atmosphere'],clouds:['Couche nuageuse','Cloud layer'],approach:['Approche','Approach'],hover:['Vol stationnaire','Hover'],
  land:['Surface','Surface'],track:['Voie ferrée','Rail'],shaft:['Puits','Shaft'],ocean:['Eaux côtières','Coastal waters'],mooring:['Amarrage','Docking'],
  driver:['Pilote','Pilot'],gunner:['Tireur','Gunner'],commander:['Commandement','Command'],passenger:['Passager','Passenger'],remote:['Télécommande','Remote'],marine:['À pied','On foot'],cabin:['Cabine','Cabin'],
@@ -33,7 +37,7 @@ import {loaderCodes} from './loader-controls.mjs';
 import {createCommandPanel} from './apc-command-panel.mjs';
 import {createDriverPanel} from './apc-driver-panel.mjs';
 import {createGunnerPanel} from './apc-gunner.mjs';
-export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost,pickDrive,title,options,storage,touchDevice,touchKey}){
+export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost,pickDrive,pickFlight,title,options,storage,touchDevice,touchKey}){
  const {s,cargo,chart}=sim;
  const l=(fr,en)=>opt.lang==='en'?en:fr,t=k=>names[k]?names[k][+(opt.lang==='en')]:k,pad=b=>b?.[opt.lang]??b?.fr??'—';
  const root=h('div',{id:'patrol-ui'});ui.before(root);
@@ -43,11 +47,14 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
  status.append(id,detail);aim.textContent='＋';root.append(status,radio,marker,head,meters,hint,keys,alert,aim);
  const gunnerPanel=sim.turret?createGunnerPanel({root,sim,h,btn,opt,send,menu,touchDevice}):null;
  const driverPanel=sim.drive?createDriverPanel({root,sim,h,btn,keyName,opt,send,menu,pickDrive,primary,perform,t,touchDevice}):null;
+ const consolePanel=sim.flightDeck?createFlightConsole({sim,root,h,btn,keyName,opt,send,pickFlight,t,touchDevice}):null;
  const command=sim.post?createCommandPanel({root,sim,h,btn,keyName,opt,send,menu,pickPost}):null;
  const instrument=sim.loader?createLoaderDash({h,opt,keyName,root,touchDevice,touchKey}):null;
+ const manifest=createFreightPanel({h,btn,root,sim,opt,send,pad,t,act,keyName});
  let signature='',last=-1;
  const hot=(label,action,arg=null,code=null)=>({label,action,arg,code});
  function primary(){
+  const direct=manifest.quick();if(direct)return direct;
   const v=sim.body(),c=cargo?.state,stop=sim.zone(),role=sim.role();
   if(s.transfer||s.walkTo||s.checks||s.launch||c?.controlled&&!c.paused||s.path||s.apcPath||s.order==='rally')return hot('×'+s.rate,'speed',null,'KeyY');
   if(c?.controlled)return hot(l('Reprendre','Continue'),'cargo',null,'KeyK');
@@ -133,6 +140,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
    ...(!aboard?[]:['manual','assist','auto'].map(k=>act(t(k),'helm',k,{cls:v.helm===k?'sel':''})))
   ]);
   const stations=group(l('Postes et accès','Seats and access'),[
+   sim.flightDeck?.available?act(keyName('KeyI')+' · '+l('Tableau de bord','Instrument panel'),'flightDeck','toggle'):null,
    ...(!aboard?['main',...(cargo?.ready?['apc']:[])].map(u=>act(l('Rejoindre ','Walk to ')+sim.spec(u).name,'walkTo',u)):[]),
    ...(aboard?q.seats.map((seat,i)=>{
     const who=occupant(s,sim.active(),i);
@@ -158,8 +166,8 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
    act(l('Réparer','Patch')+' · '+v.kits,'patch'),act(l('Ravitailler','Resupply'),'service'),act(l('Exercice','Drill')+(s.drill?' ✓':''),'exercise'),
    b.fire?act(l('Recharger','Reload')+' · '+v.belts,'reload'):null
   ]);
-  const targets=[...s.shipments,...s.evacuees].filter(o=>o.location!=='done'&&(o.location===sim.active()||o.from===sim.zone()?.id));
-  const jobs=h('div',{cls:'flight-jobs'},targets.map(p=>h('p',{},(p.units?l('Caisse','Crate'):l('Civil','Civilian'))+' · '+pad(chart.byId(p.from))+' → '+pad(chart.byId(p.to)))));
+  const jobs=manifest.menu();
+
   const codes=loaderCodes(opt),kbd=a=>keyName(codes.get(a));
   const loaderGuide=sim.loader?h('section',{cls:'flight-guide'},
    h('h3',{},l('P-5000 · Manutention','P-5000 · Handling')),
@@ -179,6 +187,7 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
   ):null;
   const hints=h('div',{cls:'flight-guide'} ,h('b',{},l('Commandes','Controls')),
    sim.turret?.active?h('p',{},l('Tourelles · G change de poste, I ou clic droit règle le zoom, N active l’aide, J verrouille le tir et R recharge. À la manette, utilisez la croix, LT et RT.','Turrets · G switches mount, I or right click adjusts zoom, N toggles assist, J locks fire and R reloads. On gamepad use D-pad, LT and RT.')):null,
+   sim.flightDeck?.available?h('p',{},l('I · Instruments. Choisissez avec les flèches et Entrée ou la croix et A. V montre les touches, F agrandit les écrans. En vol automatique, la commande Relève permet de rejoindre le poste arrière.','I · Instruments. Use arrows and Enter or the D-pad and A. V shows the keys, F enlarges each screen. In automatic flight, Handover lets you move to the rear station.')):null,
    sim.drive?.aboard?h('p',{},l('Conduite M577 · I ouvre le pupitre. Cliquez sur les sélecteurs ou utilisez la croix puis A. À l’arrêt, Relève confie le volant à un Marine embarqué. En cabine, E devant la porte, le casier, les écrans ou la tourelle permet d’interagir.','M577 driver · I opens the panel. Tap a switch or use the D-pad and A. When stopped, Relief assigns a Marine on board. In the cabin, press E at the side door, locker, monitors or turret.')):null,
    h('p',{},[...'WASD'].map(k=>keyName('Key'+k)).join(' ')+' · '+l('mouvement','move')+'   /   '+l('Espace et Ctrl · montée et descente','Space and Ctrl · climb and descend')),
    h('p',{},'E · '+l('accès','access')+'   /   T · '+l('poste','seat')+'   /   B · '+l('vue','camera')+'   /   K · '+l('soute','bay')+'   /   Y · '+l('vitesse du temps','time rate')),
@@ -198,14 +207,16 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
  const activeMain=()=>sim.active()==='main';
  function renderKeys(){
   const main=primary(),table=[main,hot(t(s.camera),'camera',null,'KeyB'),hot(l('Commandes','Controls'),'menu',null,'Tab')];
+  if(sim.flightDeck?.available)table.splice(2,0,hot(l('Instruments','Displays'),'flightDeck','open','KeyI'));
   const sig=JSON.stringify(table);if(sig===signature)return;signature=sig;
   keys.replaceChildren(...table.map(({label,action,code,arg},i)=>btn([code?h('kbd',{},code==='Tab'?'Tab':keyName(code)):null,h('span',{},label)],()=>perform(hot(label,action,arg)),{cls:i===0?'main':'','data-patrol-action':action})));
  }
  function setText(el,t){if(el.textContent!==t)el.textContent=t;}
  function update(force=false){
   if(!force&&s.time-last<.084)return;last=s.time;
+  manifest.update();
   const commandShown=command?.update(),driving=driverPanel?.update(),gunner=gunnerPanel?.update();
-  if(commandShown||driving||gunner)return;
+  if(consolePanel?.update()||commandShown||driving||gunner)return;
   const q=sim.model(),v=sim.body(),c=cargo?.state,zone=sim.zone(),foot=sim.deck.exposed(),role=sim.role(),b=sim.destination(),anchor=s.seat?v:s.player;
   const seated=!!s.seat&&!s.transfer;
   if(instrument){if(seated)instrument.show(sim.loader,v);else instrument.hide();}
@@ -263,5 +274,5 @@ export function patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pic
   }
  }
  update(true);
- return {menu,primary,perform,update,commandInput:command?.input,driveInput:driverPanel?.input,turretInput:gunnerPanel?.input,dispose(){command?.dispose();driverPanel?.dispose();gunnerPanel?.dispose();root.remove();}};
+ return {menu,primary,perform,update,flightInput:consolePanel?.input,commandInput:command?.input,driveInput:driverPanel?.input,turretInput:gunnerPanel?.input,dispose(){consolePanel?.dispose();command?.dispose();driverPanel?.dispose();gunnerPanel?.dispose();root.remove();}};
 }

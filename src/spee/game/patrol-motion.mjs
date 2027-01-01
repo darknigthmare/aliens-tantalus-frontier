@@ -175,9 +175,13 @@ function airMotion(v,q,chart,i,dt,path,ctx){
  while(wp&&!wp.final&&distanceTo<wp.reach){path.shift();wp=path[0];distanceTo=wp?distance(v,wp):Infinity;}
  const auto=!!wp,p=power(v),damaged=clamp((50-v.systems.sensors)/50,0,1),home=chart.isHome(v);
  const f=input(i.forward),side=input(i.side),lift=input(i.vertical),strafe=input(i.lateral),boost=i.boost&&p&&!auto;
- const top=q.top*p*(boost?1.36:1),weather=air&&!home&&v.y<650?ctx.weather:0,w=windAt(v,ctx.time);
+ const desk=air&&q.shape==='drop'?ctx.dropship:null;
+ const school=!auto&&desk?.profile==='school',rough=!auto&&desk?.profile==='rough';
+ const wing=auto?1:desk?.wing==='hover'?.59:desk?.wing==='cruise'?1.09:1;
+ const top=q.top*p*(boost?1.36:1)*wing*(school?.72:1);
+ const weather=air&&!home&&v.y<650?ctx.weather*(school?.24:rough?1.52:1):0,w=windAt(v,ctx.time);
  const gust=weather*clamp((v.y-1)/42,0,1)*(manual?1:.19)*(auto?.27:1);
- const accel=(ocean?6.6:space?18:26)*p,turn=(q.family==='ship'?.48:ocean?.8:1.23)*p;
+ const accel=(ocean?6.6:space?18:26)*p,turn=(q.family==='ship'?.48:ocean?.8:1.23)*p*(school?.82:1);
  const unbalance=(v.systems.port-v.systems.starboard)*.0018;
  let desired=null;
  if(auto&&p){
@@ -198,15 +202,29 @@ function airMotion(v,q,chart,i,dt,path,ctx){
    desired.y=v.vy*(1-damp*dt)+dt*lift*accel;
   }
  }
+ // The attitude channel can hold a selected height while the pilot flies
+ // horizontally. Manual collective overrides it, even during a descent.
+ const hover=!!desk&&!auto&&desk.height!==null&&p&&!i.brake&&Math.abs(lift)<.04;
+ if(hover)desired.y=clamp((desk.height-v.y)*1.62,-9,9);
+ if(school&&p&&v.altitude<24&&desired.y<0)desired.y=Math.max(desired.y,-2.62-Math.max(0,v.altitude-4)*.43);
  const influence=auto||i.brake?1.25:1;
  v.vx=approach(v.vx,desired.x,dt*accel*influence);
  v.vz=approach(v.vz,desired.z,dt*accel*influence);
  v.vy=approach(v.vy,desired.y,dt*accel*1.12*influence);
  if(air){
   const gravity=9.81*clamp(1.25-v.y/575,0,1);
-  if(!p||manual&&!auto&&!i.brake)v.vy-=gravity*dt*(p?.28:1);
+  if(!p||manual&&!auto&&!i.brake&&!hover)v.vy-=gravity*dt*(p?school?.08:rough?.57:.28:1);
+  if(desk&&manual&&!auto&&p&&!i.brake&&!hover)v.vy+=gravity*dt*desk.trim*.07;
   if(!p)v.vy-=dt*1.2;
   v.vx+=w.x*gust*dt*9;v.vz+=w.z*gust*dt*8;v.vy+=w.y*gust*dt*6;
+  if(desk&&!auto&&manual&&p&&!i.brake){
+   // A bank in the airstream couples to horizontal drift. A nose-up
+   // control input converts part of the forward thrust into climb.
+   const bank=input(i.roll),pitch=input(i.pitch),airflow=clamp(Math.abs(going)/34,.07,1);
+   const shift=bank*dt*airflow*accel*.52;
+   v.vx+=shift*c;v.vz-=shift*s;
+   if(!hover)v.vy-=pitch*dt*accel*airflow*.6;
+  }
  }
  if(ocean&&!sub)v.vy=0;
  if(!p){v.vx*=1-dt*.17;v.vz*=1-dt*.17;if(space||ocean)v.vy*=1-dt*.14;}

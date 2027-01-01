@@ -1,4 +1,5 @@
 // Quest engine (4 narrative roles x 6 gameplay mechanics), physical homage protection & 4-phase dynamic distress mission loop (V168/V172).
+import {createExtendedFranchiseHomageAtlas,GENERATOR} from './galaxy.mjs';
 export const QUEST_ROLES=Object.freeze(['main','major_side','contract_bounty','dynamic_event','expedition','physical_homage']);
 export const QUEST_MECHANICS=Object.freeze(['fetch_delivery','clear_secure','escort_protect','investigate_track','stealth_infiltrate','diegetic_puzzle']);
 export const DISTRESS_PHASES=Object.freeze(['distress_signal','orbital_descent','complex_exploration','pressured_extraction','extracted']);
@@ -8,13 +9,27 @@ export function createQuestLedger({uscmRequisitions=0,civilCredits=0}={}){
  return {version:1,uscmRequisitions,civilCredits,quests:{},settledIds:[],incidents:[]};
 }
 
+// The same authored identifiers apply to every generated galaxy. Preserve
+// the generic API for original worlds outside the Ophir campaign.
+const reservedBodies=new Set(),reservedCells=new Set();
+for(const {cell,planets} of createExtendedFranchiseHomageAtlas().values()){
+ reservedCells.add(cell.join(','));
+ for(const body of planets){
+  reservedBodies.add(body.id);
+  for(const branch of [body.moons,body.stations])for(const satellite of branch??[])reservedBodies.add(satellite.id);
+ }
+}
+function reservedSite(worldId){
+ const name=worldId.toLowerCase();
+ return reservedBodies.has(name)||name.startsWith(GENERATOR+':')&&reservedCells.has(name.split(':').at(-1));
+}
 export function registerQuest(ledger,quest){
  if(!quest||typeof quest.id!=='string'||!quest.id||ledger.quests[quest.id])throw Error('Invalid or duplicate quest id');
  if(!QUEST_ROLES.includes(quest.role))throw Error('Invalid quest role');
  if(!Array.isArray(quest.mechanics)||!quest.mechanics.length||!quest.mechanics.every(m=>QUEST_MECHANICS.includes(m)))throw Error('Invalid quest mechanics');
  if(typeof quest.worldId!=='string'||!quest.worldId||!Array.isArray(quest.stages)||!quest.stages.length)throw Error('Invalid quest definition');
  // Hard owner invariant: physical franchise homage sites live in their real star systems, NEVER as main campaign planets.
- if(quest.role==='main'&&quest.homageSite===true)throw Error('Physical homage site cannot be assigned to main campaign quest');
+ if(quest.role==='main'&&(quest.homageSite===true||reservedSite(quest.worldId)))throw Error('Physical homage site cannot be assigned to main campaign quest');
  if(!['uscm_req','civil_credits','unlock'].includes(quest.rewardCurrency)||!Number.isSafeInteger(quest.rewardAmount)||quest.rewardAmount<0)throw Error('Invalid quest reward');
  const record={
   id:quest.id,
@@ -82,7 +97,8 @@ const DISTRESS_OBJECTIVES=Object.freeze([
  {id:'restore-reactor',mechanic:'diegetic_puzzle',label:'Rétablir les circuits d\'urgence'},
  {id:'escort-survivor',mechanic:'escort_protect',label:'Escorter le survivant jusqu\'au sas'},
  {id:'trace-breach',mechanic:'investigate_track',label:'Enquêter sur l\'origine de la brèche'},
- {id:'bypass-security',mechanic:'stealth_infiltrate',label:'Infiltrer le secteur sans alerter'}
+ {id:'bypass-security',mechanic:'stealth_infiltrate',label:'Infiltrer le secteur sans alerter'},
+ {id:'secure-sector',mechanic:'clear_secure',label:'Sécuriser le secteur et relayer la levée de quarantaine'}
 ]);
 
 function hashSeed(seed){
@@ -91,13 +107,17 @@ function hashSeed(seed){
  return ()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};
 }
 
-export function generateDistressMission(seed,{worldId=null}={}){
+export function generateDistressMission(seed,{worldId=null,mechanic=null,weather=null}={}){
  if(!Number.isSafeInteger(seed))throw Error('Invalid distress seed');
  const r=hashSeed(seed);
  const chosenWorld=worldId??DISTRESS_WORLDS[Math.floor(r()*DISTRESS_WORLDS.length)];
- const hazard=DISTRESS_HAZARDS[Math.floor(r()*DISTRESS_HAZARDS.length)];
+ const weatherRoll=DISTRESS_HAZARDS[Math.floor(r()*DISTRESS_HAZARDS.length)];
+ const hazard=weather??weatherRoll;
+ if(!DISTRESS_HAZARDS.includes(hazard))throw Error('Invalid distress weather');
  const threat=DISTRESS_THREATS[Math.floor(r()*DISTRESS_THREATS.length)];
- const obj=DISTRESS_OBJECTIVES[Math.floor(r()*DISTRESS_OBJECTIVES.length)];
+ const chosen=DISTRESS_OBJECTIVES[Math.floor(r()*DISTRESS_OBJECTIVES.length)];
+ const obj=mechanic===null?chosen:DISTRESS_OBJECTIVES.find(o=>o.mechanic===mechanic);
+ if(!obj)throw Error('Invalid distress mechanic');
  return {
   id:'distress-'+seed+'-'+chosenWorld.toLowerCase(),
   seed,

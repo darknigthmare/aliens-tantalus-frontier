@@ -1,6 +1,8 @@
 import {makeYardSet,buildMotor} from './motor-forms.mjs';
 import {createPatrolWake} from './patrol-wake.mjs';
+import {freightModels} from './patrol-freight-view.mjs';
 import {patrolLandscape} from './patrol-landscape.mjs';
+import {flightLens} from './dropship-dash.mjs';
 import {createBridge} from './patrol-instruments.mjs';
 import {buildInterior} from './vehicle-interior.mjs';
 import {postLens} from './apc-command-display.mjs';
@@ -63,7 +65,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    }
    root.add(v.group);bridges.set(unit,{...v,root:v.group,apc:true});
   }else if(!q.remote&&q.shape!=='loader'){
-   const v=createBridge(K,sim,unit);root.add(v.root);bridges.set(unit,v);
+   const v=createBridge(K,sim,unit,{look,skin:profile.tone??1,sex:profile.body==='f'?'female':'male'});root.add(v.root);bridges.set(unit,v);
   }
  }
  const lamps=[0,1].map(k=>{
@@ -71,15 +73,11 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  });
  const wake=createPatrolWake(K,root,sim,moving,stage,lamps,quality);
  const spray=createSpray(T,{capacity:quality>.6?520:224,scale:quality>.63?1:.53});root.add(spray.mesh);
- const crates=s.shipments.map(p=>{
-  const g=node(root,p.id);B(g,stage.colors.ochre,1.41,.84,.88,0,.42,0);
-  for(const a of [-1,1])B(g,stage.colors.dark,.12,.87,.92,a*.45,.42,0);
-  B(g,stage.colors.white,.38,.32,.053,0,.44,.44);return g;
- });
  const passengers=s.evacuees.map((p,i)=>{
   const h=buildHuman({outfit:'tech',seed:22+i,skin:2+i,sex:i%2?'male':'female',helmet:false});
   root.add(h.root);return h;
  });
+ const freight=freightModels(K,root,sim,{moving,bridges,passengers,human,look,profile,lang});
  const plates=field?.site.lanes.map((lane,i)=>{
   const g=node(root,'mobile-target-'+i,lane[0],0,lane[1]);
   B(g,stage.colors.dark,.13,1.16,.11,0,.55,0);
@@ -95,7 +93,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
  const q0=new T.Quaternion(),e=new T.Euler(),eye=new T.Vector3(),to=new T.Vector3(),prevEye=new T.Vector3();
  let shot=0,previousMode='',fromEye=null,transition=1;
  function rider(h,m,dt){
-  const u=m.mount?.unit,bridge=bridges.get(u),cab=sim.deck.cabs[u],seat=sim.drive?.riderSeat(m)??cab?.seats[m.mount?.index];
+  const u=m.mount?.unit,bridge=bridges.get(u),cab=sim.deck.cabs[u],seat=sim.drive?.riderSeat(m)??sim.flightDeck?.riderSeat(m)??cab?.seats[m.mount?.index];
   if(!seat){
    if(h.root.parent!==root)root.add(h.root);
    if(h.weapon)h.weapon.visible=true;
@@ -106,32 +104,25 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    s.player.local&&Math.hypot(s.player.local.x-seat.x,s.player.local.z-seat.z)>.53);
   if(!h.root.visible)return true;
   if(h.root.parent!==bridge.root)bridge.root.add(h.root);
-  h.root.position.set(seat.x,cab.deck,seat.z);h.root.rotation.y=seat.yaw;
+  const onSteps=u==='main'&&sim.flightDeck&&seat.y>cab.deck+1.17;
+  h.root.position.set(seat.x,onSteps?seat.y-1.16:cab.deck,seat.z);h.root.rotation.y=seat.yaw;
   const weapon=h.weapon;
   if(weapon){weapon.visible=false;h.weapon=null;}
-  animateHuman(h,dt,{sit:true,talk:m.order==='rally'});h.weapon=weapon;
+  animateHuman(h,dt,{sit:!(seat.standing>.47),speed:(seat.standing??0)*1.5,talk:m.order==='rally'});h.weapon=weapon;
   return true;
  }
  function occupants(dt){
   for(const m of s.crew){
-   const h=mates.get(m.id);if(rider(h,m,dt))continue;h.root.visible=!m.aboard;
+   const h=mates.get(m.id);if(freight.bearer(h,m,dt)||rider(h,m,dt))continue;h.root.visible=!m.aboard;
    if(!m.aboard){h.root.position.set(m.x,m.y,m.z);h.root.rotation.y=m.yaw;animateHuman(h,dt,{speed:m.moving,aim:m.firing>0?1:.25,dead:m.down,shotAge:.86-m.firing});}
   }
-  for(const [i,p] of s.evacuees.entries()){
-   const h=passengers[i],b=chart.byId(p.location);if(rider(h,p,dt))continue;h.root.visible=!!b;
-   if(b){h.root.position.set(b.x-(chart.space?sim.spec('main').size[0]*.5+4:chart.rail||chart.ocean?6:11),b.y+(chart.ocean?.32:0),b.z+5);
-    h.root.rotation.y=Math.PI*.64;animateHuman(h,dt,{talk:true});}
-  }
-  for(const [i,p] of s.shipments.entries()){
-   const c=crates[i],b=chart.byId(p.location);c.visible=!!b;
-   if(b)c.position.set(b.x-(chart.space?sim.spec('main').size[0]*.64+4:chart.ocean||chart.rail?5:12),b.y+(chart.ocean?.34:0),b.z-7);
-  }
+  freight.occupants(dt,rider);
   for(const [i,d] of s.drones.entries()){
    const g=drones[i];g.visible=s.drill&&d.hp>0;g.position.set(d.x,d.y+Math.cos(s.time*3)*.075,d.z);g.rotation.y=s.time*1.6;
   }
  }
  function updateModels(dt){
-  main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked)});
+  main.update(s.main,dt,s.time,{cargo:!!(cargo?.present||cargo?.state.locked),wing:sim.flightDeck?.state.wingPosition});
   if(sim.drive?.unit==='main')suspension(main.root,s.main,chart);
   if(work){
    work.update(s.time);readout?.(s.time,s.seat&&s.camera==='cockpit');
@@ -181,22 +172,26 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
    human.root.position.set(p.x,p.y,p.z);human.root.rotation.y=p.yaw;
    animateHuman(human,dt,{speed:a?2:p.moving,aim:0});
   }
-  const mode=exposed?'foot':(u??'deck')+position+(a?'transfer':role);
+  const mode=exposed?'foot':(u??'deck')+position+(a?'transfer':role)+(sim.flightDeck?.active?'console':'');
   if(mode!==previousMode){
    fromEye=previousMode&&a?prevEye.clone():null;transition=fromEye?0:1;previousMode=mode;
    camera.fov=fov;camera.updateProjectionMatrix();camera.up.set(0,1,0);
   }
   if(exposed){
-   foot.update(dt,{aim,third:position!=='cockpit',shakeOn,calmOn,goreOn,fov,time:s.time});
+   foot.update(dt,{aim,carrying:freight.grips(),third:position!=='cockpit',shakeOn,calmOn,goreOn,fov,time:s.time});
    prevEye.copy(camera.position);return;
   }
   if(!u){
    eye.set(p.x,p.y+1.62,p.z);
    if(position==='overhead')eye.add(new T.Vector3(0,chart.isHome(p)?8:17,-.55));
-   else if(position!=='cockpit')eye.add(new T.Vector3(-Math.sin(p.yaw)*3.56,1.19,-Math.cos(p.yaw)*3.56));
+   else if(position!=='cockpit'){
+    const follow=sim.freight.carried?at(p,-2.62,1.14,-2.16):at(p,0,1.19,-3.56);
+    eye.set(follow.x,follow.y+1.62,follow.z);
+   }
    if(chart.isHome(p)){eye.x=clamp(eye.x,-13,13);eye.z=clamp(eye.z,CARRIER.z-13,CARRIER.z+27);}
    camera.position.copy(eye);
    if(position==='overhead')camera.lookAt(p.x,p.y,p.z);
+   else if(sim.freight.carried&&position==='chase')camera.lookAt(p.x,p.y+1.04,p.z);
    else camera.rotation.set(p.pitch-(position==='cockpit'?0:.18),Math.PI+p.yaw,0,'YXZ');
   }else if(inLoader&&interior){
    camera.position.copy(main.root.userData.operatorEye);
@@ -213,14 +208,14 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   }else if(interior){
    q0.setFromEuler(e.set(v.pitch,v.yaw,v.roll,'YXZ'));
    const local=p.local??a?.path[0]??sim.deck.cabs[u].seats[0],x=local.x,y=local.y,z=local.z;
-   const lens=sim.post?.active?postLens(sim.post.state,local,camera.aspect):sim.drive?.active?driverLens(camera.aspect,fov):null;
+   const lens=sim.flightDeck?.active?flightLens(sim.flightDeck,camera.aspect):sim.post?.active?postLens(sim.post.state,local,camera.aspect):sim.drive?.active?driverLens(camera.aspect,fov):null;
    eye.set(x,y,z+(lens?.lean??0)).applyQuaternion(q0);eye.x+=v.x;eye.y+=v.y;eye.z+=v.z;
    if(lens&&lens.fov!==camera.fov){camera.fov=lens.fov;camera.updateProjectionMatrix();}
    const offset=role==='cabin'||a||lens?.zoom?0:clamp(viewYaw,-1.25,1.25);
    const roll=shakeOn&&!calmOn?v.hit*.018+Math.sin(s.time*47)*v.stress*.009:0;
-   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.292:role==='driver'&&!lens?.wheel ? .092:0);
+   const pitch=role==='gunner'?v.aim:role==='cabin'?p.pitch:clamp(viewPitch,-1.1,.94)-(role==='driver'&&q.shape==='drop'?.37:role==='driver'&&!lens?.wheel ? .092:0);
    camera.position.copy(eye);
-   const yaw=role==='gunner'?v.gun:(lens?.yaw??local.yaw)+offset;
+   const yaw=lens?.zoom?lens.yaw:role==='gunner'?v.gun:(lens?.yaw??local.yaw)+offset;
    camera.quaternion.copy(q0).multiply(new T.Quaternion().setFromEuler(e.set(lens?lens.pitch+(lens.zoom?0:pitch):pitch,Math.PI+yaw,roll,'YXZ')));
   }else{
    const [w,h,l]=q.size,back=Math.max(4.4,Math.max(w,l)*1.23,h*1.6);
@@ -255,6 +250,7 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
     const free=rayDistance(field.site,start.toArray(),ray.normalize().toArray(),d+.26)-.23;
     if(free<d)eye.copy(start).addScaledVector(ray,Math.max(.5,free));
    }
+   if(position==='chase')freight.watch(eye,to,viewYaw,lift);
    camera.position.copy(eye);camera.lookAt(to);
   }
   if(transition<1){
@@ -284,7 +280,8 @@ export function createPatrolView(T,scene,camera,sim,{renderer,quality=.6,lang=()
   spray.update(dt,stage.ambient.color);
   shot=Math.max(0,shot-dt);streak.visible=shot>0;muzzle.intensity=shot*1280;
  }
- return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,wake,turretRig,
+ return {root,main:main.root,apc:apc?.root??null,bridges,stores,foot,stage,wake,turretRig,freight,
+  pickFlight(x,y){return bridges.get('main')?.dash?.pick(camera,x,y)??null;},
   pickDrive(x,y){
    if(!sim.drive?.active||s.camera!=='cockpit')return null;
    return bridges.get(sim.drive.unit)?.dash?.pick(camera,x,y)??null;

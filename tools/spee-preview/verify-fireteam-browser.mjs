@@ -60,7 +60,10 @@ const waitPanel=()=>page.waitForSelector('.fireteam-panel');
 const waitLive=()=>page.waitForFunction(()=>!window.__SPEE_QA.G.panel);
 const press=key=>page.keyboard.press(key);
 const action=id=>page.locator('[data-ft="'+id+'"]');
-const step=seconds=>page.evaluate(n=>{const op=window.__SPEE_QA.G.op;for(let i=0;i<Math.round(n*20);i++)op.step(.05,{});},seconds);
+const step=(seconds,clearArea=false)=>page.evaluate(([n,clearArea])=>{
+ const op=window.__SPEE_QA.G.op;
+ for(let i=0;i<Math.round(n*20);i++){if(clearArea)op.enemies.length=0;op.step(.05,{});}
+},[seconds,clearArea]);
 const pose=async id=>page.waitForFunction(id=>window.__SPEE_QA.G.view.root.getObjectByName(id)?.visible,id);
 const button=async n=>{
  await page.evaluate(n=>{window.qaPad={n,frames:0};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>{
@@ -116,7 +119,10 @@ try{
  await step(7);await page.waitForFunction(()=>window.__SPEE_QA.scene.children.some(g=>g.userData.arrivalDropship?.position.y>1));
  const inbound=await shot('11-inbound');assert.ok(inbound.ship.height>1&&inbound.ship.ramp<.1);
  await page.evaluate(()=>{window.__SPEE_QA.look.pitch=.18;});
- await step(14);
+ // Keep this animation check independent of the next hostile wave. Live pressure
+ // and a contested extraction are exercised in verify-spee-fireteam-v226.
+ await step(14,true);
+ assert.equal(await page.evaluate(()=>window.__SPEE_QA.G.op.status),'active');
  await page.waitForFunction(()=>window.__SPEE_QA.scene.children.some(g=>g.userData.arrivalDropship?.userData.landed>.78));
  const onPad=await shot('12-landed');assert.equal(onPad.ship.height,0);assert.equal(onPad.boarded,3);
  await end();

@@ -330,7 +330,7 @@ export function buildMotor(K,q,arms=null,finish=null){
   }
  }
  paintHull(T,g,q,finish,{K,M,loader:arms?.fit?.paint});
- const update=(v,dt,time=0,{cargo=false,turntable=false}={})=>{
+ const update=(v,dt,time=0,{cargo=false,turntable=false,wing=v.flaps}={})=>{
   if(!turntable){
    g.position.set(v.x,v.y,v.z);g.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');
   }
@@ -345,7 +345,7 @@ export function buildMotor(K,q,arms=null,finish=null){
    parts.linkage?.update(time,{powered:!v.lost&&v.fuel>0&&v.systems.sensors>7,lights:v.lights,jet:!!v.jet});
   }
   for(const {o,ax,front} of parts.wheels){o.rotation.x=v.rotor;ax.rotation.y=front?v.steer:0;}
-  for(const {o,a} of parts.wings)o.rotation.z=a*(v.flaps*.3-.04);
+  for(const {o,a} of parts.wings)o.rotation.z=a*(wing*.3-.04);
   for(const {o,a} of parts.gear)o.rotation.z=a*(1-v.gear)*1.32;
   for(const lamp of parts.lights)lamp.visible=v.lights&&!v.lost;
   for(const jet of parts.jets){jet.visible=v.on;jet.scale.y=.12+v.burn*1.1;}

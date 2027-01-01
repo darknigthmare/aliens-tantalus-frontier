@@ -13,6 +13,11 @@ function control(opts={}){
  let p=createPatrol(opts),reloads=0;
  function cmd(action,arg){
   const r=p.command(action,arg);assert.ok(r.ok,[action,arg,r.reason,p.role(),p.activity,p.cargo?.state.phase].join(' '));
+  if(action==='freight'||action==='passenger'){
+   assert.ok(p.freight.busy); // acceptance reserves a seat or a rack, never a receipt
+   for(let i=0;p.freight.busy&&i<900;i++)p.step(.1);
+   assert.equal(p.freight.busy,false);
+  }
  }
  function run(t,input={},reload=false){
   for(let i=0;i<Math.round(t*10);i++){

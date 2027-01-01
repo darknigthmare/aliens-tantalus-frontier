@@ -1,6 +1,7 @@
 // Continuous playable Chapters 01-03 of the Marche d'Ophir main campaign (OR-11 -> OR-14) (V168/V172/V180).
 // Strictly deployed on original Frontier worlds (homageSite: false); inter-scene persistence wired to QuestRecord ledger.
 import {createQuestLedger,registerQuest,advanceQuestStage,settleQuest} from './quests.mjs';
+import {createDistressJournal} from './distress-journal.mjs';
 
 export const OPHIR_CHAPTERS_01_03=Object.freeze([
  {
@@ -415,6 +416,7 @@ export function createOphirCompleteCampaignSession(checkpoint=null){
  };
  return {
   chapters:OPHIR_CHAPTERS_01_12,
+  distress:createDistressJournal(()=>ledger,l=>{ledger=l;}),
   loyaltyArcs:CREW_LOYALTY_ARCS_ALL_7,
   factionArcs:FACTION_ARCS_5,
   get state(){

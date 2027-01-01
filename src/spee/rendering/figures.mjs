@@ -439,9 +439,10 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   // Boot stays flat when planted, toes down as it leaves the ground.
   const q=_quat();q.copy(L.b.quaternion).invert();ft.quaternion.copy(q).multiply(_quat2(lift*.55*m*(1+run)-(c>.8?.18*m:0),s*(.12+stand*.1)));});
  const cast=weaponHandling.cast?.id===h.weapon?.name?weaponHandling.cast:null;
- if(h.model)settle(h,a0(h),talk,dead,cast?.open);
+ const foe=weaponHandling.hostile;
+ if(h.model)settle(h,a0(h),talk,dead,foe?.disarmed?1:cast?.open);
  const shoulder=(s,i)=>{const p=h.model?v(i,s*F.sh.x,F.sh.y,F.sh.z):v(i,s*.174,.372,-.006);p.applyQuaternion(h.chest.quaternion);p.add(h.chest.position);return p;};
- if(h.weapon){
+ if(h.weapon&&!foe?.disarmed){
   const W=h.weapon,u=W.userData,carbine=u.platform==='m41a_pulse_rifle'||u.platform==='m240_incinerator',pump=animateWeapon(W,shotAge,grenadeAge,{remaining:weaponReload,duration:4.2,...weaponHandling}),a=h.aim,hy=h.head.position.y+(h.model?-.017*F.k:0),ix=h.model?.032*a:0,low=1-a,sway=sn*.012*m;let wx,wy,wz;
   // Low ready: muzzle down and across. Shouldered: butt in the right shoulder pocket, sights under the eyes.
   if(u.pistol){wx=-.02-.08*low;wy=hy-.03-.42*low;wz=.44-.16*low+h.chest.position.z;}
@@ -486,6 +487,11 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
    hold(h,0,grip,W.quaternion,sr,v(9,-.75,-.8,-.35),u.right);hold(h,1,fore,W.quaternion,sl,v(9,.6,-1,-.1),u.left??(u.pistol?'cup':null),u.serviceWeight);}
   else{reach(h.arms[0],sr,wr,v(9,-.55,-.9,-.35));reach(h.arms[1],sl,wl,v(9,.45,-1,-.1));}
   if(u.single){const L=h.arms[1];reach(L,sl,v(7,sl.x+.035,sl.y-.5,sl.z+.03+Math.cos(ph)*.1*m),v(9,.45,-.2,-1));if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}}
+  if(foe?.throwing!=null){
+   const t=foe.throwing,arc=Math.sin(Math.PI*t),L=h.arms[1];
+   reach(L,sl,v(7,.27-.13*t,sl.y+.13+.26*arc,-.18+.75*t*t),v(9,.9,.13,-.52));
+   if(h.model){L.hand.quaternion.copy(L.hand.userData.rest);L.twist.quaternion.copy(L.twist.userData.rest);}
+  }
   if(weaponHandling.receiver){
    const {reader,level:k}=weaponHandling.receiver,low=1-k;
    if(reader.parent!==h.root)h.root.add(reader);
@@ -501,9 +507,13 @@ export function animateHuman(h,dt,{speed=0,aim=0,pitch=0,crouch=false,dead=false
   }
  }else h.arms.forEach((L,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI),sw=Math.cos(p),r=shoulder(s,5);let t;
   if(gripPoint){
-   t=h.root.worldToLocal(new T.Vector3(gripPoint.x,gripPoint.y+i*.095,gripPoint.z));
+   const point=Array.isArray(gripPoint)?gripPoint[i]:gripPoint;
+   t=h.root.worldToLocal(new T.Vector3(point.x,point.y+(point===gripPoint?i*.095:0),point.z));
    if(h.model){hold(h,i,t,new T.Quaternion(),r,v(9,s*.6,-.9,-.3),'vertical');h.pose({grip:1});return;}
-  }else if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
+  }else if(foe?.disarmed)t=v(7,s*.335,r.y+.38,.16);
+  else if(foe?.reach)t=v(7,s*.164,r.y+(i?.12:.035),.64);
+  else if(foe?.dazed)t=v(7,s*.189,r.y-.49,.119);
+  else if(talk&&i===(Math.floor(h.t/3.4)%2))t=v(7,s*.21,r.y-.27+Math.sin(h.t*3.1)*.04,.27+Math.sin(h.t*2.3)*.03);
   else if(sit)t=sit.length?v(7,s*.17,py+sit[0],sit[1]):v(7,s*.15,py+.13,.34);
   else if(float)t=v(7,s*.38,r.y-.28,.26);
   else if(h.outfit==='joe'&&h.aim>.3)t=v(7,s*.12,r.y-.06,.47);
@@ -650,11 +660,11 @@ export function buildXeno(kind='drone',seed=0){
  root.scale.setScalar(c.h);
  return {root,body,hip,chest,head,belly,neck,jaw,tongue,arms,legs,inner,tail,kind:'xeno',caste:kind,quad:Boolean(c.quad),phase:seed,seed,t:0,blend:0,fall:0,run:0,scale:c.h,tailPos:tail.map(()=>null)};
 }
-export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0}={}){
+export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0,crouched=0,surface=0}={}){
  tmp();const filmBiped=h.caste==='bigchap'||h.caste==='warrior',royalBiped=h.caste==='praetorian';h.t+=dt;speed/=h.scale;h.phase+=dt*(1.2+speed*1.75)*(speed>.1?1:0);h.blend+=((speed>.1?1:0)-h.blend)*Math.min(1,dt*7);h.run+=((h.quad||!filmBiped&&!royalBiped&&speed>3.4?1:0)-h.run)*Math.min(1,dt*4);h.fall+=((dead?1:0)-h.fall)*Math.min(1,dt*4);
  const m=h.blend,r=h.run,ph=h.phase,sn=Math.sin(ph),br=Math.sin(h.t*1.3+h.seed)*.008,st=(filmBiped||royalBiped?.14+.035*Math.min(6,speed):.2+.075*Math.min(6,speed))*m;
  // Film bipeds keep low heels; Dark Descent’s Praetorian stays bipedal on its higher heels.
- const py=(filmBiped?.82:.88)-r*.2+Math.abs(Math.cos(ph))*(filmBiped?.018:.045)*m-(filmBiped?0:(1-m)*.06*(1-r))+br,lean=.5+r*.85-attack*.35,cl=.36;
+ const py=(filmBiped?.82:.88)-r*.2+Math.abs(Math.cos(ph))*(filmBiped?.018:.045)*m-(filmBiped?0:(1-m)*.06*(1-r))+br-crouched*.25,lean=.5+r*.85-attack*.35+crouched*.42,cl=.36;
  const hx=Math.cos(ph)*.02*m;h.hip.position.set(hx,py,-.06);h.hip.rotation.set(lean*.6,sn*.12*m,Math.cos(ph)*.05*m);
  const cz=-.06+Math.sin(lean)*cl,cy=py+Math.cos(lean)*cl;h.chest.position.set(hx*.6,cy,cz);h.chest.rotation.set(lean,-sn*.14*m,0);
  const nx=Math.sin(h.t*.6+h.seed)*.24*(1-m)*(1-attack),hz=cz+Math.sin(lean)*.27+.13,hy=cy+Math.cos(lean)*.27+.07;h.head.position.set(hx*.4,hy,hz);h.head.rotation.set(.06+r*.05-attack*.18+Math.sin(h.t*.9+h.seed)*.04,nx,Math.sin(h.t*.5)*.06*(1-m));
@@ -665,7 +675,7 @@ export function animateXeno(h,dt,{speed=0,attack=0,dead=false,hurt=false,alert=0
   const toe=v(0,s*.15,fy,fz),ank=v(1,s*.145,fy+(filmBiped?.065:.2)+lift*.05,fz-(filmBiped?.11:.14));reach(L,v(2,hx+s*.1,py-.02,-.05),ank,v(3,s*.35,.1,1));aim(L.m,L.end,toe,v(4,0,.2,1));L.f.position.copy(toe);L.f.position.y+=.012;L.f.rotation.set(lift*(royalBiped?.42:.6)*m,s*.18,0);});
  h.arms.forEach((A,i)=>{const s=i?1:-1,p=ph+(i?0:Math.PI)+.5,c=Math.cos(p),lift=Math.max(0,-Math.sin(p)),rt=v(5,s*.165,.225,0).applyQuaternion(h.chest.quaternion).add(h.chest.position);
   // The wrist sits above the planted palm and fingers; the skin must not sink below the floor.
-  const g=v(6,s*.24,(h.quad?.27:.07)+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,r*m);
+  const g=v(6,s*.24,(h.quad?.27:.07)+lift*.16,cz+.34+c*st*1.1),u=v(7,s*(.24+.04*Math.sin(h.t+i)),cy-.36+Math.sin(h.t*1.1+i*2)*.02,cz+.27+c*.1*m);u.lerp(g,Math.max(r*m,crouched*.89,surface*.67));
   if(attack>0){const k=Math.sin(Math.min(1,attack)*Math.PI),t=v(8,s*.16-s*k*.1,hy+.12-k*.32,hz+.34+k*.2);u.lerp(t,i===(h.seed%2)?1:.6);}
   reach(A,rt,u,v(9,s*.8,.35,-.5));});
  h.inner.forEach((A,i)=>{const s=i?1:-1,rt=v(5,s*.08,.02,.08).applyQuaternion(h.chest.quaternion).add(h.chest.position);reach(A,rt,v(6,s*.1,rt.y-.2+Math.sin(h.t*1.4+i)*.03,rt.z+.24),v(9,s,-.4,-.3));});

@@ -3,10 +3,13 @@ import {MOTOR_BY_ID,M577,UD4L,canTake} from '../core/motor-pool.mjs';
 import {HULL_BY_ID} from './shipyard.mjs';
 import {CREW} from './crew.mjs';
 import {createDropshipCargo} from './dropship-cargo.mjs';
+import {createDropshipConsole} from './dropship-console.mjs';
 import {approachPath,roadPath,createCraft,validateUnit,unitCondition,stepMotion,tickEquipment,reloadMount,nearStop,stopCraft,strikeCraft,fieldPatch,HELMS} from './patrol-motion.mjs';
 import {createChart,CARRIER,planar,distance,clamp,wrap,at,obstruction} from './patrol-chart.mjs';
 import {freightControl,manifestPosition} from './patrol-cargo.mjs';
-import {crewDeck,muster,checkRoster,occupant,admitRider} from './patrol-crew.mjs';
+import {crewDeck,muster,checkRoster,occupant} from './patrol-crew.mjs';
+import {waybills,checkBills} from './patrol-manifest.mjs';
+import {createFreightDesk} from './patrol-freight.mjs';
 import {createCommandPost} from './apc-command.mjs';
 import {createApcDriver} from './apc-driver.mjs';
 import {createApcTurret} from './apc-turret.mjs';
@@ -47,10 +50,10 @@ function newPatrol(chart,card,q,options,kernel){
   path:null,apcPath:null,walkTo:null,checks:0,checked:false,launch:0,departed:false,detached:!!(cargo&&cargo.location==='surface'),
   cargoAuto:false,apcMoved:false,returning:false,assist:true,brake:false,weather:clamp(options.weather??.63,0,1.4),rate:1,waypoint:chart.pads[1].id,
   visited:[p.id],surveyed:[],delivered:[],rescued:[],shots:0,hits:0,exercises:0,kits:2,
-  shipments:chart.pads.map((pad,n)=>({id:'pack-'+pad.id,from:pad.id,to:chart.pads[(n+1)%chart.pads.length].id,location:pad.id,units:1})),
-  evacuees:chart.landPads.filter((_,n)=>n%2===1).map(p=>({id:'resident-'+p.id,from:p.id,to:chart.pads[0].id,location:p.id})),
+  ...waybills(chart),
   service:[],radio:[],pending:null,camera:'chase',interest:0,drill:false,
   drones:chart.pads.slice(chart.nested?1:0).map((b,i)=>({...at(b,0,chart.space?3:2,chart.space?q.size[2]*.74+66:chart.shaft?12:38),id:'light-'+b.id,home:b.id,phase:i,hp:80,reload:4}))};
+ options.restoreBills?.(s,chart);
  muster(s,q,options.crew??defaultTeam,initial);
  return s;
 }
@@ -58,16 +61,7 @@ function validatePatrol(s,q,chart,spec,kernel){
  if(s?.version!==1||!s.player||!Number.isFinite(s.time)||s.time<0||![1,2,4,8].includes(s.rate)||!chart.byId(s.waypoint)||!!s.apc!==!!kernel)throw Error('Invalid patrol checkpoint');
  validateUnit(s.main,q);if(s.apc)validateUnit(s.apc,M577);
  checkRoster(s,spec);
- const owners=[...chart.pads.map(p=>p.id),'main','done',...(s.apc?['apc']:[])];
- const ids=new Set();
- for(const lot of [...s.shipments,...s.evacuees]){
-  if(typeof lot.id!=='string'||ids.has(lot.id)||!owners.includes(lot.location)||!chart.byId(lot.from)||!chart.byId(lot.to))throw Error('Invalid cargo assignment');
-  ids.add(lot.id);
- }
- for(const u of ['main','apc'])if(s[u]){
-  const unit=spec(u),count=s.crew.filter(c=>c.mount?.unit===u).length;
-  if(s.shipments.filter(c=>c.location===u).length>unit.cargo||count+s.evacuees.filter(c=>c.location===u).length>Math.max(0,unit.seats.length-1))throw Error('Invalid patrol capacity');
- }
+ checkBills(s,chart,spec);
  for(const route of [s.path,s.apcPath])if(route&&(!Array.isArray(route)||route.length>512||route.some(p=>!['x','y','z'].every(k=>Number.isFinite(p?.[k])))))throw Error('Invalid route');
  if(kernel){
   const c=kernel.state;
@@ -121,8 +115,9 @@ export function createPatrol(options={},resume=null){
  if(resume?.loader&&JSON.stringify(loaderFit(q.base,resume.loader.fit))!==JSON.stringify(clothes))throw Error('Mismatched loader fitting');
  const loader=q.shape==='loader'?createLoaderYard({q,v:s.main,chart,field,fit:clothes,training:!!options.worksite,
   hit,crew:s.crew,emit:(key,extra)=>{if(events.length<128)events.push({key,t:s.time,...extra});}},resume?.loader):null;
+ const freight=createFreightDesk({s,spec,chart,field,cargo,deck,post,signal,zone,loader});
  const obstacle=(v,p,r)=>{
-  if(loader?.occupied(p))return true;
+  if(loader?.occupied(p)||freight.lots.some(t=>t.location==='ground'&&Math.abs(t.ground.y-p.y)<1.9&&planar(t.ground,p)<r+.34))return true;
   if(v===s.apc&&Math.abs(p.y-s.main.y)<4&&inHull(p,s.main,{...q,shape:'drop',size:q.size},r*.62)){
    // The flared nose sits above the tyre line. The final eight metres belong to the lift.
    return planar(p,s.main)<7.8;
@@ -132,7 +127,8 @@ export function createPatrol(options={},resume=null){
  };
  const drive=createApcDriver({s,chart,field,spec,deck,obstacle,signal});
  const turret=createApcTurret({s,chart,field,drive,emit:event=>{if(events.length<128)events.push(event);}});
- const context={signal,hit,obstacle,apc:drive?.state,get time(){return s.time;},get weather(){return s.weather*(.5+s.difficulty*.5);}};
+ const flightDeck=createDropshipConsole({s,chart,q,deck,cargo,freight,signal,destination});
+ const context={signal,hit,obstacle,apc:drive?.state,dropship:flightDeck?.state,get time(){return s.time;},get weather(){return s.weather*(.5+s.difficulty*.5);}};
  const pathFor=(u,target)=>spec(u).envelope==='land'?roadPath(s[u],target,chart,spec(u),obstacle):approachPath(s[u],target,chart);
  const pathName=u=>u==='apc'?'apcPath':'path';
  const ready=v=>{
@@ -145,13 +141,15 @@ export function createPatrol(options={},resume=null){
  function checkFlight(){
   const v=s.main;
   if(!chart.air||v.airborne||s.launch||s.checks||active()!=='main'||!s.seat||s.transfer)return 'busy';
-  if(s.crew.some(m=>!m.aboard)||s.evacuees.some(r=>r.location==='apc'&&s.detached))return 'crew';
+  // A return flight may retrieve a stranded passenger. Do not depart the
+  // surface for orbit while they are still in the abandoned vehicle.
+  if(s.crew.some(m=>!m.aboard)||s.detached&&!chart.isHome(v)&&s.evacuees.some(r=>r.location==='apc'))return 'crew';
   if(cargo?.state.controlled||cargo&&!s.detached&&cargo.present&&!cargo.state.locked)return 'secureFirst';
   if(v.systems.gear<=6)return 'gear';
   return ready(v);
  }
  function prepareLaunch(auto){
-  const why=checkFlight();if(why)return why;
+  const why=checkFlight()||flightDeck?.ready(auto);if(why)return why;
   if(auto&&zone()?.id===s.waypoint)nextStop();
   if(!s.checked){s.checks=2.6;s.pending=auto?'fly':'launch';signal('checks');return null;}
   if(cargo){const blocked=cargo.depart();if(blocked)return blocked;}
@@ -197,22 +195,6 @@ export function createPatrol(options={},resume=null){
   }
   signal(fresh?'found':'clear',{count:fresh});return null;
  }
- function exchange(person=false){
-  const u=active(),v=body(),q=model(),p=zone(v);
-  if(!s.seat||!p||s.launch||s.checks)return 'dock';
-  const picks=person?s.evacuees:s.shipments,onBoard=picks.filter(l=>l.location===u);
-  const delivery=onBoard.find(l=>l.to===p.id);
-  if(delivery){
-   delivery.location='done';if(person)delete delivery.mount;(person?s.rescued:s.delivered).push(delivery.id);signal(person?'rescued':'delivered');
-  }else{
-   if(person?onBoard.length+s.crew.filter(c=>c.mount?.unit===u).length>=q.seats.length-1:onBoard.length>=q.cargo)return 'capacity';
-   const pack=picks.find(l=>l.location===p.id);
-   if(!pack)return 'noFreight';
-   if(person&&!admitRider(s,q,u,pack))return 'capacity';
-   pack.location=u;signal(person?'passengerAboard':'freight',{pad:pack.to});
-  }
-  v.load=Math.min(3,s.shipments.filter(l=>l.location===u).length*2/Math.max(1,q.cargo));return null;
- }
  function dockService(){
   const v=body(),p=zone();
   if(!p||s.launch||s.checks)return 'dock';
@@ -222,10 +204,14 @@ export function createPatrol(options={},resume=null){
   signal('serviced');return null;
  }
  function wheel(action,arg){
-  if((s.transfer||drive?.busy)&&action!=='camera'&&action!=='speed')return 'busy';
+  const refusal=freight.guard(action);if(refusal)return refusal;
+  if((s.transfer||drive?.busy||flightDeck?.busy)&&action!=='camera'&&action!=='speed')return 'busy';
+  if(action==='flightDeck')return flightDeck?flightDeck.dispatch(arg,wheel):'seat';
+  if(s.seat?.unit==='main'&&['camera','cabin','seat','leave'].includes(action))flightDeck?.close();
   const u=active(),v=body(),q=model(),seat=s.seat,mode=role();
   switch(action){
    case 'use':
+    if(!seat&&freight.prompt())return freight.action(freight.prompt());
     if(!seat)return wheel('board',deck.nearest()?.unit);
     if(mode==='cabin')return drive?.aboard?drive.useCabin(wheel):wheel('seat',0);
     if(u==='main'&&chart.air&&!v.airborne&&!s.launch&&!s.checks&&(!cargo||cargo.state.locked||s.detached))return prepareLaunch(true);
@@ -246,6 +232,7 @@ export function createPatrol(options={},resume=null){
    case 'seat':{
     if(!seat||q.remote)return 'seat';
     if(arg===0&&drive?.pilot&&drive.aboard)return drive.relieve();
+    if(arg===0&&u==='main'&&flightDeck?.pilot)return flightDeck.handover();
     let index=arg??seat.index;
     if(arg===undefined)for(let k=0;k<q.seats.length;k++){
      index=(index+1)%q.seats.length;
@@ -263,7 +250,7 @@ export function createPatrol(options={},resume=null){
     return deck.enter('leave',u,-1);
    }
    case 'switch':return deck.exposed()&&field.switchWeapon(arg)?null:'busy';
-   case 'cancel':s.walkTo=null;s.checks=0;s.pending=null;return null;
+   case 'cancel':if(freight.busy)return freight.action({action:'undo'});s.walkTo=null;s.checks=0;s.pending=null;return null;
    case 'lights':if(!seat)return 'seat';v.lights=!v.lights;return null;
    case 'door':{
     const why=deck.checkHatch(u);if(why)return why;
@@ -294,7 +281,7 @@ export function createPatrol(options={},resume=null){
     if(!cargo?.present||!cargo.ready||s.main.airborne)return 'away';
     return navigate('apc',cargo.line,true);
    case 'check':{
-    const why=checkFlight();if(why)return why;
+    const why=checkFlight()||flightDeck?.ready(false);if(why)return why;
     s.checks=2.6;s.pending=null;signal('checks');return null;
    }
    case 'launch':if(!pilot())return 'driver';return prepareLaunch(false);
@@ -318,13 +305,14 @@ export function createPatrol(options={},resume=null){
    case 'camera':s.camera=s.camera==='chase'?'cockpit':s.camera==='cockpit'?'overhead':'chase';return null;
    case 'speed':{
     const rate=arg??(s.rate>=8?1:s.rate*2);if(![1,2,4,8].includes(rate))return 'unknown';
-    if(rate>1&&!s.launch&&!s.checks&&!s.transfer&&!s.path&&!s.apcPath&&!cargo?.state.controlled&&s.order!=='rally'&&!s.walkTo)return 'manual';
+    if(rate>1&&!s.launch&&!s.checks&&!s.transfer&&!s.path&&!s.apcPath&&!cargo?.state.controlled&&s.order!=='rally'&&!s.walkTo&&!flightDeck?.busy&&!freight.busy)return 'manual';
     s.rate=rate;return null;
    }
    case 'patch':return fieldPatch(v,q)?null:'repair';
    case 'service':return dockService();
-   case 'freight':return exchange(false);
-   case 'passenger':return exchange(true);
+   case 'freight':return freight.exchange(false);
+   case 'passenger':return freight.exchange(true);
+   case 'handling':return freight.action(arg);
    case 'scan':return survey();
    case 'exercise':s.drill=!s.drill;signal(s.drill?'targets':'standDown');return null;
    case 'reload':
@@ -367,7 +355,7 @@ export function createPatrol(options={},resume=null){
  }
 
  function iterate(dt,i){
-  s.time+=dt;
+  s.time+=dt;i=freight.handsInput(i);
   const previous=loader?{x:s.main.x,y:s.main.y,z:s.main.z,yaw:s.main.yaw}:null;
   for(const name of ['main','apc']){
    const v=s[name];if(!v)continue;
@@ -377,7 +365,8 @@ export function createPatrol(options={},resume=null){
    s.player.yaw=wrap(s.player.yaw+(i.lookX??0));s.player.pitch=clamp(s.player.pitch+(i.lookY??0),-1.36,1.36);
    if(s.walkTo&&Math.abs(i.forward||i.side||0)>.05)s.walkTo=null;
   }
-  deck.updatePlayer(dt,i);deck.updateCrew(dt);drive?.update(dt);cargo?.step(dt);
+  deck.updatePlayer(dt,i);deck.updateCrew(dt);drive?.update(dt);cargo?.step(dt);freight.step(dt);
+  flightDeck?.update(dt,i,s.seat?.unit==='main'&&!s.transfer&&!s.brake&&pilot());
   if(s.checks){
    s.checks=Math.max(0,s.checks-dt);
    if(!s.checks){
@@ -393,7 +382,7 @@ export function createPatrol(options={},resume=null){
    }
   }
   for(const unit of ['main','apc']){
-   const v=s[unit];if(!v||unit==='apc'&&!cargo.ready||unit==='main'&&chart.air&&!v.airborne)continue;
+   const v=s[unit];if(!v||unit==='apc'&&!cargo.ready||unit==='main'&&chart.air&&!v.airborne||freight.immobilised(unit)&&!v.airborne)continue;
    const control=s.seat?.unit===unit&&!s.transfer&&pilot()&&!(drive?.unit===unit&&(drive.state.isolated||drive.busy)),m=spec(unit),route=pathName(unit);
    const live=control&&!s.brake?loader?loader.motion(i,true):i:{brake:true};
    if(!v.airborne&&!s[route]&&(!control||(!i.forward&&!i.side&&!i.vertical&&!i.lateral))&&nearStop(v)&&!v.on)continue;
@@ -415,12 +404,13 @@ export function createPatrol(options={},resume=null){
   }
   if(cargo?.ready){if(Math.abs(s.apc.speed)>.36)s.apcMoved=true;cargo.update();}
   loader?.step(dt,i,!!s.seat&&!s.transfer,previous,!!s.path);
-  turret?.tick(dt,i);
-  if(!loader&&active()!==turret?.unit)updateWeapon(dt,i);
+  turret?.tick(dt,freight.busy?{}:i);
+  if(!freight.busy&&!loader&&!flightDeck?.active&&!flightDeck?.busy&&active()!==turret?.unit)updateWeapon(dt,i);
   updateDrill(dt);post?.update(dt);
-  if(s.rate>1&&!s.launch&&!s.checks&&!s.transfer&&!s.path&&!s.apcPath&&!cargo?.state.controlled&&s.order!=='rally'&&!s.walkTo)s.rate=1;
+  if(s.rate>1&&!s.launch&&!s.checks&&!s.transfer&&!s.path&&!s.apcPath&&!cargo?.state.controlled&&s.order!=='rally'&&!s.walkTo&&!flightDeck?.busy&&!freight.busy)s.rate=1;
  }
  function endCondition(){
+  if(freight.unready)return freight.unready;
   if(s.transfer||s.seat&&!q.remote||s.main.airborne||s.launch||s.checks||cargo?.state.controlled||s.walkTo)return 'disembark';
   if(zone(s.main)?.id!==home().id||!q.remote&&Math.min(planar(s.player,home()),planar(s.player,hatchOf(q,s.main)))>31)return 'home';
   if(s.crew.some(c=>!c.aboard))return 'crew';
@@ -436,7 +426,7 @@ export function createPatrol(options={},resume=null){
   const carried=cargo?.checkpoint()??null;
   return {version:1,id:s.id,world:s.world,seed:s.seed,state:copy(s),cargo:carried,...(loader?{loader:loader.checkpoint()}:{}),field:stowSurface(field)};
  }
- return {s,chart,field,card,spec,paint,model,body,deck,cargo,loader,post,drive,turret,active,role,pilot,destination,zone,atHome:()=>zone(s.main)?.id===home().id,
+ return {s,chart,field,card,spec,paint,model,body,deck,cargo,loader,post,drive,turret,flightDeck,freight,active,role,pilot,destination,zone,atHome:()=>zone(s.main)?.id===home().id,
   get activity(){return activityName(s,chart);},
   get contacts(){return watchContacts(s,chart,field);},
   get available(){return {here:zone(),role:role(),pilot:pilot(),fire:!!can('fire'),foot:deck.exposed(),end:endCondition(),boarding:!s.seat?deck.nearest():null};},

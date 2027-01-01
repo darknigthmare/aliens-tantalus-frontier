@@ -4,6 +4,7 @@ import {finishById,isUnlocked} from './wardrobe.mjs';
 import {createLoaderBench} from '../core/loader-kit.mjs';
 import {M577,UD4L,P5000} from '../core/motor-pool.mjs';
 import {createPatrol,patrolCard} from './patrol.mjs';
+import {createReceipts} from './patrol-receipts.mjs';
 import {unitCondition} from './patrol-motion.mjs';
 import {createShipyard,HOME_HULL} from './shipyard.mjs';
 import {missionSupport} from './board-services.mjs';
@@ -20,6 +21,7 @@ export function createDutyBook(raw,ports){
  for(const [id,values] of raw?.units??[]){
   const q=patrolCard(id);if(!q||q.trial)throw Error('Unknown duty craft');units.set(id,unitCondition(q,values));
  }
+ const receipts=createReceipts(raw?.freight,paid,patrolCard);
  let live=null,pending=raw?.patrol??null;
  const busy=()=>!!(live||pending);
  const bench=createLoaderBench(raw?.bench??null,{trial,pay,blocked:()=>busy()||blocked()});
@@ -53,11 +55,12 @@ export function createDutyBook(raw,ports){
   const q=offer(id);if(!q.ok)return q;
   if(q.cost)return no('license');
   if(!trial&&(q.unit.hp<=0||q.unit.fuel<3))return no('service');
-  const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id)};
+  const extra=trial?{}:{kernel,condition:q.unit,apcCondition:units.get(M577.id),restoreBills:receipts.restore};
   // The simulator can staff all four helmet channels. Campaign duty retains
   // the exact selected crew, including empty places and unavailable Marines.
   if(trial&&(q.card.shape==='apc'||q.card.base===9||q.card.key==='ud4l'))extra.crew=undefined;
   live=createPatrol({...options(),...extra,id,trial,colours:paintFor(id),loaderFit:outfit(id),worksite,avp:yard.avp,effects:yard.load.effects});
+  if(!trial)receipts.begin(live.s);
   return ok({patrol:live});
  }
  function resume(){
@@ -113,6 +116,7 @@ export function createDutyBook(raw,ports){
     else if(c.location==='surface'&&c.phase!=='deployed')kernel.command('tender',{receipt:c.siteId,evacuated:true});
     else if(c.controlled)kernel.command('pause');
    }
+   receipts.archive(live);
    units.set(report.id,report.condition);
    if(report.apcCondition)units.set(M577.id,report.apcCondition);
    settle(report,outcome);
@@ -157,7 +161,8 @@ export function createDutyBook(raw,ports){
    // The career already writes the cargo kernel. Never store a second authoritative sled.
    const cp=live?.checkpoint()??(pending?structuredClone(pending):null);
    if(cp&&!trial)delete cp.cargo;
-   return {version:1,...(colours.size?{colours:[...colours]}:{}),permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
+   const freight=receipts.checkpoint();
+   return {version:1,...(freight.length?{freight}:{}),...(colours.size?{colours:[...colours]}:{}),permits:[...permits],units:structuredClone([...units]),paid:[...paid],yard:yard.checkpoint(),bench:bench.checkpoint(),patrol:cp};
   }
  };
 }

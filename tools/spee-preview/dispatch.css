@@ -1,0 +1,24 @@
+.ds-detail,.ds-kit{display:grid;gap:.64rem;line-height:1.35;min-width:0}
+.ds-detail p,.ds-kit p,.ds-log p{margin:0}
+.ds-steps{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;font-size:.81em;text-transform:uppercase;letter-spacing:.025em}
+.ds-steps span,.ds-steps strong{flex:auto;white-space:nowrap;display:flex;gap:.4em;align-items:center;padding:6px;border-top:2px solid #49534d;background:#131c19;color:#92a099}
+.ds-steps .passed{color:#90c7a6;border-color:currentColor}
+.ds-steps .now,.ds-steps strong{color:var(--amber);border-color:currentColor}
+.ds-steps strong{flex:0 1 auto;padding-inline:.72em}
+.ds-steps i{font-style:normal;font-size:.86em;opacity:.8}
+.ds-call{display:flex;justify-content:space-between;align-items:baseline;gap:.7em;flex-wrap:wrap}
+.ds-call span{color:#a7bab1;font-variant-numeric:tabular-nums}
+.ds-log,.ds-stages,.ds-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
+.ds-stages{padding-left:1.85rem;font-size:.92em;column-gap:2.1rem;list-style-type:decimal-leading-zero}
+.ds-stages li::marker{font-size:.84em;color:#9abdac}
+.ds-advice{border-left:3px solid var(--amber);padding:.5rem .65rem;background:#cca14710;color:#e0c397}
+.ds-log .list{margin-top:1em}
+.ds-log .list b{display:block;font-weight:600}
+.ds-record{display:grid;gap:.24em;border-top:1px solid var(--line);padding:.68rem 0;min-width:0}
+.ds-record small,.ds-info small,.ds-record span{color:#aab8ae;font-size:.9em}
+.ds-info{display:grid;gap:.2em;border-top:1px solid var(--line);padding-top:.35em}
+.ds-resources{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ds-weapons .ds-record{grid-template-columns:minmax(0,1fr) max-content;gap:0 .6em}
+.ds-weapons .ds-record strong{grid-row:1/3;grid-column:2;align-self:center;color:#bdd2bc;font-variant-numeric:tabular-nums}
+.ds-weapons .ds-record small{grid-column:1;overflow-wrap:anywhere}
+@media(max-width:700px){.ds-log,.ds-stages{grid-template-columns:1fr}.ds-resources{grid-template-columns:1fr 1fr}.ds-steps{font-size:.72em}.ds-steps span{white-space:normal}}

@@ -16,7 +16,7 @@ const num=n=>String(n).padStart(3,'0');
 export function storesState(id,practice=false){
  return {id,practice,loan:practice,tab:'rack',category:'',text:'',page:0,avp:false,drafts:new Map(),feedback:''};
 }
-export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,trial,persist,audio}){
+export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,trial,persist,audio,manifest}){
  const en=lang==='en',l=(fr,uk)=>en?uk:fr,role=r=>en?r:types[r]??r;
  const allowed=p=>(s.avp||!p.avp)&&(s.loan||!p.trial&&!p.avp);
  const draft=id=>{
@@ -227,6 +227,7 @@ export function armoryScreen({c,state:s,h,btn,show,studio,tr,lang,close,locker,t
   tabs.replaceChildren(...[['rack',l('Armes','Weapons')],['parts',l('Accessoires','Attachments')],['finish',l('Livrées','Finishes')],['presets',l('Montages','Builds')]].map(([k,label])=>btn(label,()=>setTab(k),{cls:k===s.tab?'sel':'','data-bench-tab':k})));
   body.replaceChildren(tabs,s.tab==='courses'?coursePicker({h,btn,lang,run:id=>trial(draft(s.id),id)}):s.tab==='rack'?rack():s.tab==='parts'?fitting():s.tab==='presets'?presets():paint());
   footer.replaceChildren(feedback);
+  if(!s.loan&&manifest)footer.append(btn(l('Ordre · Départ','Order · Departure'),manifest,{cls:'main','data-dispatch-open':''}));
   if(s.loan)footer.append(btn('C-02 · '+l('Épreuves','Exercises'),()=>setTab('courses'),{'data-bench-tab':'courses'}));
   if(!s.practice)footer.append(btn(s.loan?key('Revenir à la dotation','Back to issued gear'):key('Essais libres','Free trials'),mode));
   updateModel();

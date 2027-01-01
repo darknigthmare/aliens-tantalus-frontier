@@ -176,7 +176,7 @@ test('missing and damaged driver records are handled without copying a pilot',()
 
 test('a civilian filling the last bench keeps their place during both aisle exchanges',()=>{
  const d=duty();d.board();d.switch('go');d.run(40);
- assert.equal(d.p.zone().id,'quarry');d.cmd('passenger');
+ assert.equal(d.p.zone().id,'quarry');d.cmd('passenger');assert.ok(d.p.freight.busy);d.run(15);
  const resident=()=>d.p.s.evacuees.find(m=>m.from==='quarry');
  assert.equal(resident().mount.index,3);
  const seats=()=>[d.p.s.seat,d.p.s.transfer?.to,resident().mount,...d.p.s.crew.map(m=>m.mount)].filter(Boolean).map(m=>m.index);
@@ -191,7 +191,7 @@ test('a civilian filling the last bench keeps their place during both aisle exch
  }
  d.switch('nav');assert.equal(d.p.s.waypoint,'observatory');
  d.switch('nav');assert.equal(d.p.s.waypoint,'haven');
- d.cmd('go');d.run(50);d.cmd('passenger');assert.equal(resident().location,'done');
+ d.cmd('go');d.run(50);d.cmd('passenger');assert.ok(d.p.freight.busy);d.run(15);assert.equal(resident().location,'done');
 });
 test('a forged handoff cannot take a Marine, another seat or an active route',()=>{
  const d=duty();d.board();d.switch('relief');

@@ -97,6 +97,31 @@ export function createFrontierWarSession(checkpoint=null){
    convoys.push(convoy);
    return {ok:true,convoy:{...convoy}};
   },
+  // A landed response helps the colony served by this relay. This
+  // changes existing reserves, never the theatre's own daily pay.
+  applyRelief(worldId,mechanic,outcome,rescued=0){
+   const col=findColony(worldId);
+   if(!col||!['complete','detected','withdrawn','failed'].includes(outcome)||
+    !Number.isInteger(rescued)||rescued<0)throw Error('Invalid relief report');
+   const delta={};
+   const add=(k,n)=>{
+    const dest=k==='parts'?col.industry:col,from=dest[k];
+    dest[k]=k==='parts'?from+n:Math.max(0,Math.min(100,from+n));
+    if(dest[k]!==from)delta[k]=dest[k]-from;
+   };
+   if(outcome==='failed'){add('security',-5);add('morale',-3);}
+   else if(outcome==='withdrawn'){add('security',-2);if(rescued)add('morale',Math.min(2,rescued));}
+   else switch(mechanic){
+    case'fetch_delivery':add('parts',3);break;
+    case'clear_secure':add('security',8);break;
+    case'escort_protect':add('morale',4*Math.min(2,rescued));break;
+    case'investigate_track':add('grievanceIndex',-4);add('security',3);break;
+    case'stealth_infiltrate':add('security',outcome==='detected'?1:6);break;
+    case'diegetic_puzzle':add('oxygenReserve',12);add('parts',1);break;
+    default:throw Error('Invalid relief task');
+   }
+   return {worldId,delta};
+  },
   runIndustryCycle(worldId){
    const col=findColony(worldId);
    if(!col)throw Error('Unknown colony: '+worldId);

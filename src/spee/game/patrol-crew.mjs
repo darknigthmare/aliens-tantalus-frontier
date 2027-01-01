@@ -13,11 +13,9 @@ const seatsTaken=(s,unit,except)=>new Set([s.seat,s.transfer?.to,...riders(s).fi
 export function occupant(s,unit,index){
  return riders(s).find(c=>seated(c.mount,unit)&&c.mount.index===index)??null;
 }
-export function admitRider(s,q,u,rider){
- if(s.transfer||s.order==='rally'&&s.crewHost===u||rider.mount)return false;
- const index=seatAt(q,s,u);
- if(index<1)return false;
- rider.mount={unit:u,index};rider.location=u;return true;
+export function freeRiderSeat(q,s,u){
+ if(s.transfer||s.order==='rally'&&s.crewHost===u)return -1;
+ return seatAt(q,s,u);
 }
 const seatAt=(q,s,unit,except)=>{
  const used=seatsTaken(s,unit,except);
@@ -194,6 +192,7 @@ export function crewDeck(s,chart,spec,field,{signal,apcReady}){
  function updateCrew(dt){
   for(const [i,m] of s.crew.entries()){
    m.firing=Math.max(0,m.firing-dt);m.moving=0;
+   if(s.freight?.task?.agent?.id===m.id)continue;
    if(m.mount){
     const u=m.mount.unit,v=s[u];Object.assign(m,copyPose(v));
     if(m.dest?.deploy!==u||m.down||v.door<.89||v.airborne||!nearStop(v)||!valid(u))continue;

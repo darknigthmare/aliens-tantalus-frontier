@@ -19,7 +19,7 @@ export const GUNS=f(['m41a_pulse_rifle','m240_incinerator','m4a3_service_pistol'
 export const REPLACED=f(['armory-m41a','medpod-marceau','quarantine-hold','fusion-reactor','cryo-bay','ud4l-hangar','rts-console']);
 export const starAt=id=>{if(id===SOL){const t=FITTED.A[0];return {x:t.x-.74,y:1.52,z:t.z-.36};}const w=WORLDS[id],t=FITTED.A[0];return {x:t.x+(w.x/15.4-.5)*1.62,y:1.24+Math.sin(w.x*1.7+w.y)*.09,z:t.z+(1.1-w.y)/3.3*.62};};
 // V207 — The order cabinet of the bridge: one drawer per kind of mission, six folders to a drawer, two buttons to turn them.
-export const ORDER_KINDS=f(['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp']),FOLDERS=6;
+export const ORDER_KINDS=f(['main','encounter','front','contract','outpost','survey','loyalty','faction','expedition','crisis','incident','homage','archive','training','avp','dispatch']),FOLDERS=6;
 // V209 — The operations wall: five handles for the colony on the screen, three for an incident, one for an outpost. The hold: a bin per good.
 export const COLONY_ORDERS=f(['industry','terraform','convoy','freight','fleet']),INCIDENT_ANSWERS=f(['intervene','report','bypass']),PALLET=5;
 // V213 — The town of Solstice on its table: one cell of the model is five metres of ground.
@@ -106,7 +106,12 @@ export function factsOf(career,fx){
   case'landing':{const p=fx.at?placeAt(fx.at.lat,fx.at.lon,{snap:fx.snap??90}):null,was=career.sol?.site;return {state:p?.land?'land':'sea',was,place:p,here:Boolean(p&&was&&Math.abs(was.lat-p.lat)+Math.abs(was.lon-p.lon)<.01),can:Boolean(p?.land)};}
   case'leave':return {state:'ready',can:true};
   case'course':{if(id===SOL){const why=career.solWhy();return {state:'route',days:SOL_DAYS,fuel:0,light:null,can:!why,why:null};}const r=career.routeTo(id),here=id===s.location;return {state:here?'here':'route',days:r.days,fuel:r.fuel,light:r.lightYears,can:!here&&!career.nextTask()&&r.fuel<=s.fuel,why:here||career.nextTask()?null:r.fuel>s.fuel?'fuel':null};}
-  case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
+  case'launch':{if(!s.active)return {state:'none',can:false};const m=career.mission(s.active),there=m.worldId===s.location||Boolean(m.homageSite||m.archiveIsolated);
+   if(there&&m.dispatch&&s.op?.missionId!==m.id){
+    const q=career.dispatch.review();
+    if(!q?.prepared||!q.can)return {state:'manifest',mission:m,can:false,why:'manifest'};
+   }
+   return {state:there?(s.op?.missionId===m.id?'resume':'ready'):'far',mission:m,can:there};}
   case'ship':{const v=career.fleet(),q=v.ships.find(k=>k.id===id);if(q)return {state:q.status,ship:q,can:q.status==='idle'};const [credits,req]=FLEET[id].yard;if(v.yard)return {state:v.yard.id===id?'building':'planned',days:v.yard.left,credits,req,can:false};const ok=s.wallet.credits>=credits&&s.wallet.req>=req;return {state:'planned',credits,req,can:ok,why:ok?null:'funds'};}
   case'order':{const e=fx.desk.view(career).folders[id];return !e?{state:'empty',can:false}:s.active===e.mission.id?{state:'active',mission:e.mission,can:false}:{state:e.done?'done':'ready',mission:e.mission,can:true};}
   case'desk':{const v=fx.desk.view(career),n=id==='kind'?v.kinds:v.pages;return {state:'turn',...v,can:n>1};}

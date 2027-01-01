@@ -51,7 +51,8 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   const r=flight().command(action,arg);
   if(r.ok&&(action==='seat'||action==='use')&&flight().post&&flight().s.transfer?.to?.unit===flight().post.unit&&[1,2].includes(flight().s.transfer.to.index))flight().s.camera='cockpit';
   if(!r.ok)audio.play('refuse');
-  else if(['cargo','cargoStep','order','post','drive','turret','use','seat','board','leave','launch','gear','helm','go','freight','passenger','detach','service'].includes(action))persist();
+  else if(['flightDeck','cargo','cargoStep','order','post','drive','turret','use','seat','board','leave','launch','gear','helm','go','freight','passenger','handling','detach','service'].includes(action))persist();
+  if(r.ok&&action==='flightDeck'&&arg?.cursor==null)audio.play('panel');
   panel?.update(true);return r;
  }
  function enter(sim){
@@ -60,7 +61,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   document.body.classList.add('in-patrol');
   G.view=createPatrolView(T,scene,camera,sim,{renderer,quality:qualities[opt.quality],lang:()=>opt.lang,profile:G.career.profile,wardrobe:G.career.dress});
   audio.ambience(null);sound=createPatrolSound(audio,sim);
-  panel=patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost:(x,y)=>G.view?.pickPost?.(x,y),pickDrive:(x,y)=>G.view?.pickDrive?.(x,y),title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
+  panel=patrolPanel({sim,h,btn,sheet,hide,keyName,ui,opt,send,finish,pickPost:(x,y)=>G.view?.pickPost?.(x,y),pickDrive:(x,y)=>G.view?.pickDrive?.(x,y),pickFlight:(x,y)=>G.view?.pickFlight?.(x,y),title:()=>{persist();cut(title);},options:()=>optionsScreen(()=>panel.menu()),
    storage:!!G.slot,touchDevice,touchKey:(code,on)=>{if(on){pressed.add(code);touch.held.add(code);}else touch.held.delete(code);}});
   hide();G.view.update(.01,viewOpts());sound.update(camera);
  }
@@ -96,7 +97,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   const s=sim.s,aboard=s.seat,foot=sim.deck.exposed(),role=sim.role();
   const dx=look.yaw,dy=look.pitch;look.yaw=look.pitch=0;
   i.lookX=dx;i.lookY=dy;
-  if(aboard&&role!=='cabin'){
+  if(aboard&&role!=='cabin'&&!sim.flightDeck?.active){
    cameraYaw=clamp(cameraYaw+dx,-3.14,3.14);cameraPitch=clamp(cameraPitch+dy,-.95,.96);
   }
   i.vertical=(i.jump?1:0)-(down('ControlLeft')||P(1)?1:0);
@@ -104,7 +105,7 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   i.boost=i.sprint;i.brake=i.aim&&role!=='gunner';
   i.takeOver=Math.abs(i.forward)+Math.abs(i.side)+Math.abs(i.vertical)>.15;
   if(hit('Tab')||H(8)){panel.menu();return;}
-  if(panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
+  if(panel.flightInput?.(i,{hit,H})||panel.commandInput?.(i,{hit,H})||panel.driveInput?.(i,{hit,H,P,down})||panel.turretInput?.(i,{hit,H}))return;
   if(hit('Enter')||hit('NumpadEnter')||H(12)&&!aboard){panel.perform(panel.primary(),i);return;}
   if(hit('KeyB')||H(11)&&!i.smartgunBrace)send('camera');
   if(sim.loader&&aboard){
@@ -120,6 +121,10 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
   }
   if(hit('KeyY')||H(5)&&aboard)send('speed');
   if(i.usePressed){
+   const interaction=sim.freight.prompt();
+   if(interaction&&(sim.freight.held()||!['recoverWeapon','recoverBolt','recoverMagazine'].includes(sim.field?.player.prompt))){
+    send('handling',interaction);i.use=i.usePressed=false;return;
+   }
    if(aboard){send(role==='cabin'?'use':'leave');i.use=i.usePressed=false;}
    else if(!foot||!['recoverWeapon','recoverBolt','recoverMagazine'].includes(sim.field?.player.prompt)&&sim.available.boarding&&Math.hypot(s.player.x-sim.available.boarding.at.x,s.player.z-sim.available.boarding.at.z)<3.05){send('board');i.use=i.usePressed=false;}
   }
@@ -171,6 +176,10 @@ export function createPatrolMode({T,scene,camera,renderer,qualities,opt,G,h,btn,
     case 'crewShot':events.push({...event,type:'allyShot'});break;
     case 'aboard':case 'outside':case 'lowering':case 'lifting':audio.play('ride_door',v);break;
     case 'secured':case 'checked':case 'found':case 'returned':audio.play('ok');break;
+    case 'delivered':case 'rescued':case 'passengerAboard':case 'freight':audio.play('ok');autosave=4;break;
+    case 'latched':case 'unlatched':case 'carrying':case 'haulReturned':audio.play('ride_door',v);autosave=4;break;
+    case 'setDown':audio.play('thud');autosave=4;break;
+    case 'haulSignal':audio.play('refuse');break;
     case 'order':case 'mustered':case 'ignition':audio.play('panel');break;
    }
   }

@@ -30,6 +30,12 @@ export function freightControl(s,chart,kernel,ports){
    const actor={min:[p.x-.32,p.y,p.z-.32],max:[p.x+.32,p.y+1.79,p.z+.32]};
    if(q.sweep.some(b=>overlaps(b,actor)))return {clear:false,reason:'actor'};
   }
+  for(const lot of [...s.shipments,...s.evacuees]){
+   if(lot.location!=='ground')continue;
+   const p=hangar?toC(lot.ground):lot.ground,r=lot.units?.37:.32;
+   const load={min:[p.x-r,p.y,p.z-r],max:[p.x+r,p.y+(lot.units?.45:1.76),p.z+r]};
+   if(q.sweep.some(b=>overlaps(b,load)))return {clear:false,reason:lot.units?'obstacle':'actor'};
+  }
   const ground=hangar?()=>0:chart.ground;
   if(ports.probe)return {clear:true,supports:ports.probe({...q,anchor:q.to.anchor},ground)};
   // Without a renderer use the measured ramp curve from the kernel. Check the
