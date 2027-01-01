@@ -5,6 +5,8 @@ import {SOL,worldOf} from '../game/sol.mjs';
 import {facing} from '../game/orbit.mjs';
 import {RING_PORT} from '../game/orbital-port-geometry.mjs';
 import {VESTA_BAY,VESTA_BAY_PARTS} from '../game/vesta-bay-geometry.mjs';
+import {HAVEN_RADIATOR_LAYOUT} from '../game/haven-radiator-geometry.mjs';
+import {HAVEN_MAST_LAYOUT,HAVEN_MAST_TEMPLATES} from '../game/haven-mast-geometry.mjs';
 import {enhance} from './surface-maps.mjs';
 import {initFigures,mat} from './figures.mjs';
 import {buildPlanet,buildStars,buildCockpit} from './approach-view.mjs';
@@ -81,8 +83,8 @@ function buildHaven(T){
  const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('high-roads'),R=150,N=26,A=1.95;add(g,cyl(9,9,74,48),M.hull,0,0,0,0,0,Math.PI/2);add(g,cyl(17,17,24,64),M.pale,0,0,0,0,0,Math.PI/2);for(const s of [-1,1])add(g,cyl(13,17,5,64),M.deep,s*14.5,0,0,0,0,-s*Math.PI/2);
  for(const s of [-1,1]){add(g,cyl(5,8,10,40),M.deep,s*42,0,0,0,0,-s*Math.PI/2);add(g,new T.TorusGeometry(4.6,.5,12,56),M.foil,s*47,0,0,0,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(g,ball(.45,10),M.green,s*47.4,Math.cos(a)*4.6,Math.sin(a)*4.6);}for(let i=0;i<5;i++)for(const q of [-1,1])add(g,ball(.38,10),M.amber,s*(56+i*8),-3.2-i*.5,q*(3.4+i*1.1));}
  // Mast: stacked drums, tanks in clusters, a comb of radiators below, a crown of dishes above.
- for(let i=0;i<13;i++){const y=-120+i*20;if(Math.abs(y)<14)continue;add(g,cyl(i%3?6.5:9.5,i%3?6.5:9.5,18,40),i%3?M.hull:M.pale,0,y,0);add(g,cyl(7.6,7.6,1.4,40),M.deep,0,y+9.6,0);if(i%2)for(let k=0;k<4;k++){const a=k*Math.PI/2+.4;add(g,new T.CapsuleGeometry(2.6,9,8,22),k%2?M.foil:M.olive,Math.cos(a)*11,y,Math.sin(a)*11);}}
- for(let i=0;i<9;i++)for(const s of [-1,1]){add(g,slab(34,.5,5),M.pale,s*25,-62-i*7.4,0);add(g,slab(34,.2,.5),M.deep,s*25,-62-i*7.4,2.9);}add(g,cyl(.8,2.4,60,20),M.deep,0,158,0);for(let i=0;i<3;i++){const a=i*2.1,d=add(g,new T.SphereGeometry(8,40,16,0,6.3,0,.95),M.pale,Math.cos(a)*13,140+i*9,Math.sin(a)*13,.9,a,0);d.material=M.pale;add(g,cyl(.5,.5,13,10),M.deep,Math.cos(a)*7,138+i*9,Math.sin(a)*7,0,-a,Math.PI/2);}add(g,ball(1.3,14),M.red,0,189,0);
+ for(const q of HAVEN_MAST_LAYOUT){const t=HAVEN_MAST_TEMPLATES[q.mesh];add(g,t.type==='capsule'?new T.CapsuleGeometry(...t.args):cyl(...t.args),M[q.material],...q.at);}
+ for(const q of HAVEN_RADIATOR_LAYOUT){add(g,slab(...q.panel.size),M.pale,...q.panel.at);add(g,slab(...q.strip.size),M.deep,...q.strip.at);}add(g,cyl(.8,2.4,60,20),M.deep,0,158,0);for(let i=0;i<3;i++){const a=i*2.1,d=add(g,new T.SphereGeometry(8,40,16,0,6.3,0,.95),M.pale,Math.cos(a)*13,140+i*9,Math.sin(a)*13,.9,a,0);d.material=M.pale;add(g,cyl(.5,.5,13,10),M.deep,Math.cos(a)*7,138+i*9,Math.sin(a)*7,0,-a,Math.PI/2);}add(g,ball(1.3,14),M.red,0,189,0);
  // Arc: a double keel, a tower at every step, streets of windows on the inner face, hangars on the back.
  const p=a=>[0,Math.sin(a)*R,-Math.cos(a)*R];for(const [x,q,w] of [[-7,R+9,1.5],[7,R+9,1.5],[0,R-3,2.4]]){const c=new T.EllipseCurve(0,0,q,q,-A-.06,A+.06),pts=c.getPoints(90).map(v=>new T.Vector3(x,v.y,-v.x));add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,w,12),x?M.deep:M.hull);}
  const lit=[],cold=[];for(let i=0;i<=N;i++){const a=-A+i*A*2/N,[,y,z]=p(a),h=13+r()*13,w=9+r()*5,t=new T.Group();t.position.set(0,y,z);t.rotation.x=-a+Math.PI/2;g.add(t);

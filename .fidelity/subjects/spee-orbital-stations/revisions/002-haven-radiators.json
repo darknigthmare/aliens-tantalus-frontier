@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 2,
+  "previousRevision": "001-shared-surfaces-and-bay.json",
+  "previousRevisionSha256": "77d336b18d1c4a51ee7fb900cf34cfa6535f754c05ea0c4a928dfcf4828832f6",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EXACT_ORIGINAL_RADIATOR_CONTACTS_WITH_OTHER_STATION_LIMITS_OPEN",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "6c95284c7a760e7115d38d79873e8e47b2ae75c91c9f9cc8e7e75824bef76d45",
+      "bytes": 21330
+    },
+    {
+      "path": "src/spee/rendering/orbit-view.mjs",
+      "sha256": "48fd175c5eef7e20cce1f69f79e84ca260ee61c25dc6c038922759c5f3718c94",
+      "bytes": 31525
+    },
+    {
+      "path": "src/spee/game/haven-radiator-geometry.mjs",
+      "sha256": "e2e8f0b139ec79d69fdfa3a3ef1ab23f7a160ba240ecc34f1c9d9aa79f67fe69",
+      "bytes": 11507
+    },
+    {
+      "path": "scripts/verify-spee-haven-radiators.mjs",
+      "sha256": "47864b0db0c972fba51567db7fc88bfcabe3ae49ccd398b5f74a26678d06acf1",
+      "bytes": 6428
+    }
+  ],
+  "design": "Original High Roads station, not a Gateway film replica.",
+  "geometry": {
+    "radiators": 18,
+    "solids": 36,
+    "templates": "Actual Float32 bevelled kit.slab triangles; source hashes and world yaw are checked.",
+    "nativeBodySphereRadiusMetres": 3.2
+  },
+  "beforeAfter": {
+    "localPoint": [
+      25,
+      -61,
+      0
+    ],
+    "renderedTriangleDistanceMetres": 0.72,
+    "beforeContactAbsent": true,
+    "speedMetresPerSecond": 150,
+    "stepSeconds": 0.1,
+    "beforeHull": 100,
+    "afterNormalReboundMetresPerSecond": 52.5,
+    "afterHull": 40,
+    "timeFuelAndImpactRulePreserved": true
+  },
+  "validation": {
+    "rootNewCasesPassed": 7,
+    "rootExistingCasesPassed": 34,
+    "sameBeforeStrongAssertionsFailed": 2,
+    "realNativeSolDockAndReturnPassed": true,
+    "entireRenderGeometryInstanceMaterialFingerprint": "493e0bb2a2e3d9a3152e4dfb77443557799475406ffb01f230628ba7a960478c",
+    "renderMeshes": 404,
+    "renderTriangles": 85744,
+    "renderInstances": 1404,
+    "glbDeltaBytes": 0,
+    "browserOrFpsClaim": false,
+    "finalIntegratedBuildQualified": false
+  },
+  "limits": [
+    "mast, arc, towers and other original contacts are separate follow-ups",
+    "native flight body remains a3.2m sphere, not an oriented whole-airframe mesh",
+    "route bounds are conservative and do not become physical spheres",
+    "the four initial depenetration passes are a new implementation choice, not a historical immutable limit"
+  ]
+}

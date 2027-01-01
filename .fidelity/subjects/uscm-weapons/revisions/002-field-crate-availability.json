@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "subject": "uscm-weapons",
+  "revision": 2,
+  "previousRevision": "001-native-envelopes-and-supply.json",
+  "previousRevisionSha256": "c2222cd0f08bf6135abf9dddad7338192c3ffd6e05f0b33653126b804d89e7c6",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "CORRECTED_NATIVE_FIELD_CRATE_AVAILABILITY",
+  "baselineCommit": "4b4875885334791344147b58d132132761569302",
+  "files": [
+    {
+      "path": "src/spee/core/arsenal-1to1.mjs",
+      "sha256": "02562688b5c22191e2e1985eb7c57809e6a0a01f19b2f16545469bdbd275c224",
+      "bytes": 11871
+    },
+    {
+      "path": "src/spee/game/field-sim.mjs",
+      "sha256": "88c80fa3514abcf70e980c8b2dd919b2838c0e8ab72d36106647f5b24b9d3918",
+      "bytes": 110225
+    },
+    {
+      "path": "scripts/verify-spee-armory-supply-chain.mjs",
+      "sha256": "40148a9852a3a913142944d6b7f7e5a3ba56f477c91d29b5b02e95a5865951b1",
+      "bytes": 14546
+    }
+  ],
+  "problem": "A healthy Marine with full M41 reserve could not use a field crate after firing another carried arm, the primary magazine or the underbarrel launcher. An accepted crate also reduced five Corpsman dressings to three.",
+  "changes": [
+    "Ammo need is checked for each carried arm against the ammunition the native armory can actually supply.",
+    "The legacy health and M41 reserve triggers remain accepted.",
+    "Full ammunition and empty arms left on the rack do not consume a crate.",
+    "An accepted crate preserves a higher dressing count and restores at least the existing specialty allocation."
+  ],
+  "preserved": [
+    "crate reach, stock and extraction restrictions",
+    "armory prices, cost floor, ammunition refill quantities and higher reserves",
+    "all five canonical arsenal declarations",
+    "mission identifiers and save schema52"
+  ],
+  "validation": {
+    "sameTargetedCases": 55,
+    "beforeBaselinePass": 41,
+    "beforeBaselineRealAssertionFailures": 14,
+    "beforeCorpsmanSpecificRealAssertionFailures": 1,
+    "afterTargetedPass": 55,
+    "fullSpeePass": 876,
+    "fullSpeeFail": 0,
+    "fullSpeeSkipped": 0,
+    "noInjectedAmmoSceneActorsOrPlayerPose": true,
+    "declaredFixture": "Rank and requisitions for armory access; specialty selected through the ordinary career API. Actual accepted shots, reloads, crate use, checkpoint and career storage."
+  }
+}

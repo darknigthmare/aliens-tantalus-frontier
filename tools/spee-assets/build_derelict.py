@@ -359,40 +359,50 @@ def pilot():
     # The visible chair is a thick concave carapace with a rolled perimeter,
     # broad lower roots and layered ribs, not a vertical board and hoop.
     shell=[]
-    for y,z,w,d in [(.48,-.10,.82,.50),(.85,-.36,1.05,.59),(1.4,-.66,1.12,.55),(2.1,-.91,1.02,.46),(2.75,-1.03,.82,.34),(3.10,-1.12,.66,.28),(3.25,-1.16,.40,.22),(3.30,-1.18,.06,.10)]:
+    chair_stations=[(.48,-.10,.82,.50),(.85,-.36,1.05,.59),(1.4,-.66,1.12,.55),(2.1,-.91,1.02,.46),(2.75,-1.03,.82,.34),(3.10,-1.12,.66,.28),(3.25,-1.16,.40,.22),(3.30,-1.18,.06,.10)]
+    chair_samples=[]
+    for i in range(len(chair_stations)-1):
+        a,b,c,d=[chair_stations[max(0,min(len(chair_stations)-1,j))]for j in [i-1,i,i+1,i+2]]
+        for j in range(8):
+            t=j/8;chair_samples.append(tuple(.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t)for k in range(4)))
+    chair_samples.append(chair_stations[-1])
+    for y,z,w,d in chair_samples:
         ring=[]
         for inner in [False,True]:
-            angles=[-math.pi/2+i/24*math.pi for i in range(25)]
+            angles=[-math.pi/2+i/96*math.pi for i in range(97)]
             if inner:angles.reverse()
             for a in angles:
-                ring.append((math.sin(a)*max(.025,w-(.15 if inner else 0)),y,z-math.cos(a)*d+(.16 if inner else 0)))
+                x=math.sin(a)*max(.025,w-(.15 if inner else 0));zz=z-math.cos(a)*d+(.16 if inner else 0)
+                if 1.25<y<3.23 and abs(math.sin(a))>.58:
+                    phase=math.atan2(y-1.18,zz+.39)
+                    ridge=(.5+.5*math.cos(phase*120+.18*math.sin(phase*5)))**1.12
+                    fade=math.sin(math.pi*(y-1.25)/(3.23-1.25))**.45*min(1,(abs(math.sin(a))-.58)/.30)
+                    x+=math.copysign((.080*ridge-.016)*fade,x)
+                ring.append((x,y,zz))
         shell.append(ring)
     carapace=loft('concave-chair-carapace',shell,SLOT)
     def fan_width(y):return 1.10-.27*max(0,min(1,(y-1.3)/1.7))
-    # The visible fan is a narrow strip behind the torso, not a broad side door.
-    # Its two side-plane boundaries are read from film A; depths are authored.
-    outer=[(217,425),(219,451),(225,478),(238,509),(256,539),(278,557)]
-    inner=[(254,417),(268,449),(284,478),(301,510),(311,536),(297,560)]
+    # A guides the radial fan behind the left torso/crown. Its YZ depth is
+    # authored from a single view; keep the fan behind, never across the face.
+    outer=[(3.16,-1.24),(3.00,-1.30),(2.72,-1.28),(2.40,-1.20),(2.06,-1.02),(1.70,-.82),(1.28,-.56)]
+    inner=[(3.08,-1.04),(2.95,-1.00),(2.68,-.90),(2.30,-.76),(1.98,-.63),(1.66,-.49),(1.28,-.416)]
     def source_curve(points,t):
         q=t*(len(points)-1);i=min(len(points)-2,int(q));u=q-i
         a,b,c,d=[points[max(0,min(len(points)-1,j))]for j in [i-1,i,i+1,i+2]]
         return tuple(.5*(2*b[k]+(-a[k]+c[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(-a[k]+3*b[k]-3*c[k]+d[k])*u*u*u)for k in range(2))
-    fan_panels=[];nt=160;nu=24
+    fan_panels=[];nt=144;nu=40
     for side in [-1,1]:
         verts=[]
         for back in [False,True]:
             for i in range(nt+1):
                 t=i/nt;a=source_curve(outer,t);b=source_curve(inner,t)
                 for j in range(nu+1):
-                    u=j/nu;px=a[0]+(b[0]-a[0])*u+u*(1-u)*5*math.sin(t*math.pi);py=a[1]+(b[1]-a[1])*u-u*(1-u)*7*math.cos(t*math.pi)
-                    dx=px-410;dy=py-300;along=(dx*.878-dy*.479)/130;across=(-dx*.479-dy*.878)/130
-                    y=3.10+.35*along+.93675*across;z=.72+.93675*along-.35*across
-                    # The visible ribs converge towards the lower inner root
-                    # of the panel. Angle, rather than panel height, defines
-                    # the ridges: they diverge up towards the outer crown.
-                    spoke=math.atan2(py-559,px-326)
-                    ridge=.140*(.5+.5*math.cos(spoke*68+.35))**1.25*math.sin(math.pi*u)**.30
-                    x=fan_width(y)+(-.12 if back else .09)+(0 if back else ridge)
+                    u=j/nu;y=a[0]+(b[0]-a[0])*u;z=a[1]+(b[1]-a[1])*u
+                    # Angle around the lower rooted end yields thick rays,
+                    # rather than parallel height bands or a protruding flap.
+                    spoke=math.atan2(y-1.18,z+.39)
+                    ridge=(.105+.020*math.sin(t*math.pi))*((.5+.5*math.cos(spoke*120+.18*math.sin(spoke*5)))**1.12)*math.sin(math.pi*u)**.34
+                    x=fan_width(y)+(-.12 if back else .065)+(0 if back else ridge)
                     verts.append((side*x,y,z))
         layer=(nt+1)*(nu+1);faces=[]
         for k in [0,layer]:
@@ -427,13 +437,20 @@ def pilot():
         for y,z,x in [(.37,.72,1.20),(.54,.55,1.00),(.66,.32,.82)]:cut(foundation,egg('local-dais-undercut',(side*x,y,z),(.22,.075,.20)))
     base=[foundation]
     for side in [-1,1]:
-        parts.append(chain('rolled-chair-shoulder',[(side*.17,3.28,-1.15,.10,.12),(side*.49,3.17,-1.22,.11,.14),(side*.76,2.86,-1.02,.11,.16),(side*1.03,1.9,-.79,.10,.17),(side*1.08,1.18,-.21,.16,.17),(side*.88,.72,.56,.18,.18)],n=20))
-        parts.append(chain('chair-side-sweep',[(side*.92,2.58,-.83,.09,.13),(side*1.08,1.9,-.57,.10,.14),(side*1.03,1.25,.25,.13,.19),(side*.74,1.17,1.17,.13,.17),(side*.52,.66,1.42,.12,.19)],n=20))
+        parts.append(chain('rolled-chair-shoulder',[(side*.17,3.28,-1.15,.065,.085),(side*.49,3.17,-1.22,.070,.090),(side*.76,2.86,-1.02,.073,.105),(side*1.03,1.9,-.79,.10,.17),(side*1.08,1.18,-.21,.16,.17),(side*.88,.72,.56,.18,.18)],n=20))
+        parts.append(chain('chair-side-sweep',[(side*.92,2.58,-.83,.045,.080),(side*1.08,1.9,-.57,.055,.090),(side*1.03,1.25,.25,.060,.100),(side*.74,1.17,1.17,.085,.120),(side*.52,.66,1.42,.090,.130)],n=20))
         # Narrow rooted bridges leave the folded channels readable below.
         for i in range(3):
             q=i/2
             parts.append(chain('curved-seat-root',[(side*(.55+.10*q),1.18,.08+.52*q,.10,.13),(side*(.77+.20*q),.90,.12+.73*q,.12,.15),(side*(.96+.16*q),.60,.14+.91*q,.095,.13),(side*(1.08+.11*q),.38,.13+1.00*q,.055,.075)],n=14,steps=6))
-    chair=blend(parts,'integrated-carved-chair',.022);parts=base+[chair]
+    chair=blend(parts,'integrated-carved-chair',.022,ratio=.29)
+    # Redistribute only this mutable family, retaining the previous chair's
+    # approximately50k face allowance; no other family is decimated here.
+    chair_tri=sum(len(p.vertices)-2 for p in chair.data.polygons)
+    if chair_tri>50000:
+        mod=chair.modifiers.new('radial-chair-realtime-budget','DECIMATE');mod.ratio=49950/chair_tri;mod.use_collapse_triangulate=True;apply(chair)
+    print('PILOT_CHAIR_TRI_BUDGET',chair_tri,sum(len(p.vertices)-2 for p in chair.data.polygons))
+    parts=base+[chair]
     # Each skirt fold is a curved recessed channel with two rolled returns.
     # The entire bottom profile through Y=.30 remains the old measured lip.
     for i in range(11):
@@ -499,8 +516,8 @@ def pilot():
             if i in [3,4,6] and side<0:end=.19+.02*math.cos(i)
             coords=[(.05,-.13,t-.045),(breadth*.69,-.08,t-.035),(breadth,.12,t+.025),(breadth*.84,crest*.82,t+.09),(breadth*.43,crest,t+.145),(end,crest*.88,t+.18+.035*math.sin(i*1.9))]
             nodes=[thorax(side*x,n,z)for x,n,z in coords]
-            wide=[.062,.083,.057,.071,.050,.076,.059,.087,.069,.081][i]
-            radii=[(.082,.032),(.062,.025),(.040,.027),(wide*.66,.024),(wide,.028),(.070 if i in [0,1,7,8,9] else .038,.027)]
+            wide=[.074,.102,.069,.118,.089,.092,.075,.123,.095,.108][i]
+            radii=[(.092,.036),(.073,.030),(.049,.031),(wide*.70,.030),(wide,.035),(.088 if i in [0,1,7,8,9] else .050,.033)]
             torso_parts.append(ribbon('variable-flat-thoracic-bone',nodes,radii))
             if i in ([0,1,3,6,8]if side<0 else[0,2,5,7]):
                 fork=[nodes[3],thorax(side*breadth*.52,crest*.99,t+.20),thorax(side*(end+.025),crest*.90,t+.29)]
@@ -524,7 +541,12 @@ def pilot():
     for side in [-1,1]:
         torso_parts.append(ribbon('fused-laminar-iliac-root',[(side*.34,1.36,.96),(side*.43,1.47,.72),thorax(side*.30,.27,1.47)],[(.13,.038),(.16,.046),(.12,.035)]))
         torso_parts.append(ribbon('branched-iliac-to-rib-crest',[thorax(side*.44,.21,1.20),thorax(side*.34,.31,1.38),thorax(side*.17,.32,1.52)],[(.050,.024),(.085,.028),(.10,.030)]))
-    torso=blend(torso_parts,'interlocked-fossilised-thorax',.012,ratio=.31)
+    # Layered root fragments are actual variable-outline laminae, joined to
+    # adjacent ribs. Their depths are authored from one uncalibrated view.
+    torso_parts.append(fossil_plate('interlocked-left-sternal-fragment',[(.29,-.25,-.03,.37,.025),(.43,-.29,-.08,.40,.035),(.57,-.22,.04,.39,.025),(.68,-.17,.02,.36,.025)]))
+    torso_parts.append(fossil_plate('interlocked-right-sternal-fragment',[(.58,.08,.28,.40,.030),(.74,.035,.23,.39,.040),(.91,.10,.26,.34,.030)]))
+    torso_parts.append(fossil_plate('fragmented-pelvic-crest',[(1.20,-.27,-.11,.34,.028),(1.35,-.32,-.06,.36,.039),(1.49,-.26,.04,.32,.034),(1.60,-.20,.10,.26,.022)]))
+    torso=blend(torso_parts,'interlocked-fossilised-thorax',.012,ratio=.29)
     parts.append(torso)
     for side in [-1,1]:
         parts.append(chain('shoulder-blade',[(side*.25,2.84,-.83,.04,.06),(side*.59,2.64,-.67,.12,.12),(side*.80,2.33,-.40,.11,.09),(side*.82,2.08,-.13,.06,.08)],n=16))
@@ -547,7 +569,8 @@ def pilot():
         # Unequal contiguous bony plates leave broken edge notches. They share
         # mass with the cheek instead of drawing one constant-section U.
         head.append(chain('ossified-mandibular-root',[(side*.17,3.06,-1.06,.075,.085),(side*.235,2.99,-.90,.082,.062),(side*.245,2.92,-.77,.048,.045),(side*.215,2.90,-.66,.067,.058)],n=18,steps=6,power=.72))
-        head.append(chain('fragmented-mandibular-body',[(side*.215,2.90,-.69,.060,.055),(side*.19,2.89,-.58,.075,.060),(side*.135,2.94,-.44,.040,.035),(side*.09,2.98,-.29,.069,.056)],n=18,steps=6,power=.74))
+        jaw_outline=[(-1.07,3.06),(-.98,2.99),(-.88,2.96),(-.80,2.85),(-.71,2.88),(-.64,2.83),(-.54,2.89),(-.44,2.93),(-.33,2.99),(-.21,3.01),(-.26,3.08),(-.38,3.04),(-.50,3.02),(-.62,2.96),(-.75,2.99),(-.84,3.07),(-.99,3.14)]
+        head.append(prism('fragmented-mandibular-lamina',jaw_outline,.085,SLOT,axis='x',pos=(side*.205,0,0),bev=.012))
         head.append(chain('malar-process',[(side*.22,3.20,-.63,.045,.055),(side*.29,3.09,-.50,.06,.065),(side*.23,2.97,-.38,.045,.05),(side*.12,3.00,-.20,.025,.03)],n=12))
         head.append(chain('nasal-root-ridge',[(side*.15,3.28,-.45,.025,.03),(side*.13,3.13,-.25,.04,.045),(side*.09,3.03,-.12,.03,.035)],n=12))
     for side in [-1,1]:
@@ -558,11 +581,11 @@ def pilot():
             head.append(chain('overlapping-vault-fold',[(side*.04,3.39,zz,.016,.026),(side*.15,3.40,zz+.035,.027,.035),(side*.245,3.31,zz+.05,.028,.034),(side*.27,3.20,zz+.10,.018,.024)],n=10,steps=4))
         for y,z in [(3.14,-.94),(3.10,-.83),(2.93,-.62)]:
             head.append(chain('interlocked-facial-fold',[(side*.17,y+.065,z-.075,.020,.030),(side*.25,y+.02,z,.032,.036),(side*.22,y-.06,z+.095,.019,.027)],n=10,steps=4))
-    cranial=blend(head,'sculpted-cranial-bones',.009,ratio=.33)
+    cranial=blend(head,'sculpted-cranial-bones',.009,ratio=.31)
     for side in [-1,1]:
         for y,z,radius in [(3.27,-.82,.065),(3.13,-.54,.06),(2.96,-.70,.05),(3.34,-1.01,.035),(3.35,-.67,.042),(3.06,-.88,.045)]:cut(cranial,egg('cranial-fossil-cleft',(side*.25,y,z),(radius*.8,radius,radius*1.5)))
-        for y,z,rx,ry,rz in [(2.87,-.86,.042,.032,.055),(2.87,-.64,.045,.029,.045),(2.95,-.41,.039,.033,.038)]:
-            cut(cranial,egg('mandibular-edge-cleft',(side*.21,y,z),(rx,ry,rz)))
+        for outline in [[(-.88,2.86),(-.83,2.94),(-.78,2.92),(-.75,2.85)],[(-.65,2.82),(-.60,2.90),(-.55,2.91),(-.52,2.85)]]:
+            cut(cranial,prism('unequal-mandibular-edge-cleft',outline,.18,SLOT,axis='x',pos=(side*.21,0,0),bev=.007))
     for vert in cranial.data.vertices:
         p=vert.co;p.z=-.12+(p.z+.12)*.72
     parts.append(cranial)
@@ -633,8 +656,8 @@ def pilot():
     fields=[
         # Broad nested shell steps follow the upper/left source fragments.
         # These are flattened ledges of the same volume, never round cords.
-        field([(335,273),(342,253),(355,233),(373,217),(392,208),(408,208),(420,219),(427,238),(431,260),(432,279)],(9,7),.060),
-        field([(345,275),(355,253),(369,237),(387,226),(403,221),(414,226),(420,240),(424,259),(425,281)],(6,4),.065),
+        field([(335,273),(342,253),(355,233),(373,217),(392,208),(408,208),(420,219),(427,238),(431,260),(432,279)],(18,12),.085),
+        field([(345,275),(355,253),(369,237),(387,226),(403,221),(414,226),(420,240),(424,259),(425,281)],(12,9),.080),
         # The dark oblique band is a blind, narrow, varying-section niche.
         # No closed through-hole contour or guessed lower mouth is supplied.
         field([(350,300),(360,286),(374,273),(389,261),(399,255)],(7,3),-.245,'niche'),
@@ -646,9 +669,9 @@ def pilot():
         field([(421,260),(428,270),(430,287),(426,305)],(3,4),-.095,'niche'),
         # The left/under-hub area remains a continuous thick shell. Multiple
         # offset steps replace the old broad toroidal lower opening.
-        field([(335,300),(341,318),(351,338),(365,356),(382,371),(403,383)],(14,18),.175),
-        field([(346,314),(352,333),(365,350),(381,363),(401,375)],(11,15),.145),
-        field([(360,327),(366,343),(380,357),(398,369),(418,378)],(7,9),-.080,'niche'),
+        field([(335,300),(341,318),(351,338),(365,356),(382,371),(403,383)],(9,11),.105),
+        field([(346,314),(352,333),(365,350),(381,363),(401,375)],(7,9),.085),
+        field([(360,327),(366,343),(380,357),(398,369),(418,378)],(8,9),-.115,'niche'),
         field([(381,355),(391,370),(408,384),(425,392)],(9,12),.050),
     ]
     def relief(pixel):
@@ -664,13 +687,13 @@ def pilot():
             ends=eased(q/.09)*eased((1-q)/.10)
             # C1 bevels enclose a flattened shelf/floor; the cross section is
             # not a circular tube. Ends taper into the same continuous skin.
-            section=1-eased((distance/w-.44)/.56)
+            section=(.5+.5*math.cos(min(1,distance/w)*math.pi))**.8 if distance<w else 0
             value+=height*section*ends
         return value
     # Left/top vertices are observed fragments. The low-contrast right/bottom
     # closure below is a retained technical volume, not a traced film contour.
-    outer=[(329,272),(336,251),(350,231),(367,213),(387,198),(409,185),(431,178),(446,179),(462,184),(475,196),(483,211),(487,226),(482,263),(474,305),(460,351),(442,384),(425,400),(406,397),(380,380),(363,358),(349,340),(339,319),(333,300)]
-    perimeter=smooth_loop(outer,8);count=len(perimeter);center=(407,290);levels=88
+    outer=[(329,272),(336,251),(350,231),(367,213),(387,198),(409,185),(431,178),(446,179),(462,184),(475,196),(483,211),(487,226),(482,263),(474,305),(460,351),(444,367),(427,380),(409,381),(390,366),(373,349),(359,331),(349,314),(339,298)]
+    perimeter=smooth_loop(outer,8);count=len(perimeter);center=(407,290);levels=60
     for side in [-1,1]:
         vertices=[];faces=[]
         # A continuous sculpted front has blind floors. Its radius and depth
@@ -680,7 +703,9 @@ def pilot():
             for boundary in perimeter:
                 p=(center[0]+(boundary[0]-center[0])*r,center[1]+(boundary[1]-center[1])*r)
                 t,v=film_uv(p)
-                vault=.59+.43*math.sqrt(max(0,1-r*r))
+                vault=.59+.40*math.sqrt(max(0,1-r*r))
+                vault-=.17*eased((p[1]-310)/72)*eased((1-r)/.09)
+                vault+=.075*math.exp(-((p[0]-351)/31)**2-((p[1]-257)/55)**2)
                 # Unequal low-frequency mass follows the visible left shell;
                 # it is a depth interpretation, with no added surface noise.
                 vault+=.030*math.sin((p[1]-210)/155*math.pi)*max(0,(410-p[0])/100)
@@ -737,7 +762,7 @@ def pilot():
             parts.append(branch)
     out=finish(parts,'fossilised-pilot')
     out['spee_pilot_profile_version']=2
-    out['spee_visual_revision']=10
+    out['spee_visual_revision']=11
     out['spee_metric_status']='EXISTING_GAME_SCALE_UNMEASURED'
     out['spee_reference_sha256']='14d8b69365badc0d6d602e92f728878cfcf9ac8f92196decf5dee2fc9c0d302b'
     out['spee_reference_scope']='VISIBLE_WHOLE_PILOT_STRUCTURE_FILM_A'

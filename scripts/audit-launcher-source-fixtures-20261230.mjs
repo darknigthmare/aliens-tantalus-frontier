@@ -62,6 +62,25 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/core/arsenal-1to1.mjs": {
     "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
     "variants": [
+    {
+      "currentSha256": "02562688b5c22191e2e1985eb7c57809e6a0a01f19b2f16545469bdbd275c224",
+      "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          9842
+        ],
+        [
+          10249,
+          10867
+        ],
+        [
+          11197,
+          11871
+        ]
+      ]
+    },
       {
         "currentSha256": "6836abb2d1167ff470eac456a236a1a0a8f722d49305cc3565dfb16a68e8f24d",
         "fixtureSha256": "d857046b174308c3f2cd4b921468d1aca5b2e992f2aa6848ffaf39a73bfa1567",
@@ -219,6 +238,46 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/rendering/orbit-view.mjs": {
     "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
     "variants": [
+    {
+      "currentSha256": "29fb029a75e92826e37ed70e57ccea5cb71aa0d98f58a6b788aeba15a0240baf",
+      "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          416
+        ],
+        [
+          714,
+          4950
+        ],
+        " add(g,slab(20,9,34),M.deep,0,-9,48);add(g,slab(15,6.4,1),M.black,0,-9.3,65.4);for(const s of [-1,1]){add(g,slab(.5,6.4,.5),M.amber,s*7.9,-9.3,65.8);add(g,slab(1.6,.6,30),M.orange,s*8.6,-13.9,48);}add(g,slab(15,.5,.5),M.amber,0,-5.9,65.8);const bay=new T.PointLight(0xffd8a0,260,70,1.7);bay.position.set(0,-10,70);g.add(bay);\n",
+        [
+          5212,
+          5816
+        ],
+        " const {M,add,slab,cyl,many,ball}=kit(T),g=new T.Group(),r=rng('ring-port'),wheel=new T.Group();g.add(wheel);add(g,cyl(9,9,74,48),M.hull,0,0,0,0,0,Math.PI/2);add(g,cyl(11.5,11.5,16,48),M.pale,0,0,0,0,0,Math.PI/2);\n add(wheel,new T.TorusGeometry(46,4.4,20,120),M.pale,0,0,0,0,Math.PI/2);add(wheel,new T.TorusGeometry(46,4.8,8,120,Math.PI*.55),M.olive,0,0,0,0,Math.PI/2);for(let i=0;i<6;i++){const a=i*Math.PI/3;add(wheel,cyl(1.7,1.7,36,20),M.deep,0,Math.cos(a)*27,Math.sin(a)*27,a);}\n",
+        [
+          6510,
+          6700
+        ],
+        " for(const s of [-1,1]){add(g,cyl(5,8,10,40),M.deep,s*42,0,0,0,0,-s*Math.PI/2);add(g,new T.TorusGeometry(4.6,.5,12,56),M.foil,s*47,0,0,0,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(g,ball(.45,10),M.green,s*47.4,Math.cos(a)*4.6,Math.sin(a)*4.6);}for(const q of [-1,1]){add(g,slab(12,.6,46),M.solar,s*26,0,q*36);many(g,new T.BoxGeometry(12.2,.8,.4),M.deep,Array.from({length:8},(_,i)=>[s*26,0,q*(16+i*5.8)]));}}\n",
+        [
+          7231,
+          15845
+        ],
+        " for(let i=0;i<13;i++){const y=-120+i*20;if(Math.abs(y)<14)continue;add(g,cyl(i%3?6.5:9.5,i%3?6.5:9.5,18,40),i%3?M.hull:M.pale,0,y,0);add(g,cyl(7.6,7.6,1.4,40),M.deep,0,y+9.6,0);if(i%2)for(let k=0;k<4;k++){const a=k*Math.PI/2+.4;add(g,new T.CapsuleGeometry(2.6,9,8,22),k%2?M.foil:M.olive,Math.cos(a)*11,y,Math.sin(a)*11);}}\n for(let i=0;i<9;i++)for(const s of [-1,1]){add(g,slab(34,.5,5),M.pale,s*25,-62-i*7.4,0);add(g,slab(34,.2,.5),M.deep,s*25,-62-i*7.4,2.9);}add(g,cyl(.8,2.4,60,20),M.deep,0,158,0);for(let i=0;i<3;i++){const a=i*2.1,d=add(g,new T.SphereGeometry(8,40,16,0,6.3,0,.95),M.pale,Math.cos(a)*13,140+i*9,Math.sin(a)*13,.9,a,0);d.material=M.pale;add(g,cyl(.5,.5,13,10),M.deep,Math.cos(a)*7,138+i*9,Math.sin(a)*7,0,-a,Math.PI/2);}add(g,ball(1.3,14),M.red,0,189,0);\n",
+        [
+          16469,
+          26401
+        ],
+        "   for(const c of orbit.contacts){const g=models.get(c.id);g.visible=!c.stowed&&!(c.kind==='raider'&&c.done);g.position.set(...c.pos);g.rotation.set(-(c.pitch??0),c.yaw,-(c.bank??0)*.9,'YXZ');if(c.kind==='pod')g.rotation.z=c.id===p.tow?0:time*.3;const b=g.userData.blink;if(b){b.visible=!c.done&&(time*1.1+c.yaw)%1<.22;}if(g.userData.wheel)g.userData.wheel.rotation.x=time*.05;if(c.kind==='relay'&&g.userData.panel){const k=c.done?0:.5;g.rotation.z=c.done?0:.35;g.userData.panel.rotation.y+=(k-g.userData.panel.rotation.y)*Math.min(1,dt);}if(g.userData.arm){const z=c.done?30:Math.sin(time*.11)*18;g.userData.arm.position.z=z;g.userData.spark.forEach((s,i)=>{const on=Math.sin(time*(1.3+i*.4)+i*2)>.1;s.material.emissiveIntensity=on?2+7*Math.abs(Math.sin(time*(37+i*9))):.05;});}if(g.userData.drum)g.userData.drum.rotation.z=time*.12;if(g.userData.eng)for(const e of g.userData.eng)e.material.emissiveIntensity=.5;}\n",
+        [
+          27339,
+          31459
+        ]
+      ]
+    },
     {
       "currentSha256": "dceaf487d1e5184962fc3a6c148fb6e334e870dea540826585ab186fac27054d",
       "fixtureSha256": "dd3635c115d05d9b47edfdddfb9f7754df6a7e4736ae6d9ff6a5016e930adcfd",
@@ -392,6 +451,75 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
     "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
     "variants": [
     {
+      "currentSha256": "b4daae93b7768d0338ac72762409d5ebdd098299428e240566bf1233cd08f7af",
+      "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          310
+        ],
+        [
+          1122,
+          1408
+        ],
+        "export const RANGE=1700,SCAN_RANGE=650,CRUISE=70,BOOST=150,HOME_BAY=f([0,-8,0]);\n",
+        [
+          1492,
+          2175
+        ],
+        "export const SHELLS=f({home:line(7,26,15),port:f([...line(5,20,17,1),...line(5,18,10,0)]),barge:line(2,9,5),yard:f([...line(4,13,6.5),...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-44,-22,0,22,44].map(z=>f([x*22,y*17,z,2.4]))))]),corridor:f([f([-26,0,0,1.6]),f([26,0,0,1.6])]),wreck:line(4,17,9),derelict:line(5,18,10),relay:line(1,0,5),pod:line(1,0,2.4),moon:line(1,0,90),distress:line(2,7,4),raider:line(1,0,4),fleet:line(3,18,9),rock:line(1,0,1)});\n",
+        [
+          2595,
+          3260
+        ],
+        "export const shellsOf=c=>c.skin==='haven'?HAVEN:SHELLS[c.kind];\n",
+        [
+          3653,
+          7528
+        ],
+        " const p={pos:[0,-46,60],vel:[0,0,14],yaw:0,pitch:0,roll:0,fuel:100,hull:100,heat:0,hot:false,assist:true,tow:null,use:0,useNeed:0,target:null,cool:0,shake:0,lamp:true};\n",
+        [
+          7712,
+          9222
+        ],
+        " const gap=c=>{let d=1e9;for(const s of shellsOf(c)){const o=place(c,s);d=Math.min(d,len(sub(o,p.pos))-s[3]);}return d;};\n",
+        [
+          9654,
+          9939
+        ],
+        " const collar=c=>[-1,1].map(s=>place(c,[s*COLLAR,0,0])).sort((a,b)=>len(sub(a,p.pos))-len(sub(b,p.pos)))[0],aimAt=c=>c.kind==='port'?collar(c):c.pos;\n function check(c){const a=actionOf(c);if(!a)return null;const n=need(c),moor=a==='dock'?sub(collar(c),p.pos):null,d=moor?Math.max(0,len(moor)-3):gap(c),v=len(sub(p.vel,c.vel)),skew=moor&&dot(facing(p.yaw,p.pitch),sub(c.pos,p.pos))/(len(sub(c.pos,p.pos))||1)<.9;return {act:a,range:d,speed:v,why:a==='descend'&&!ground?'noground':(a==='board'||a==='descend')&&hostile().length?'hostile':d>n.near?'far':v>n.slow?'fast':skew?'align':null,need:n};}\n",
+        [
+          10624,
+          14628
+        ],
+        "   for(let n=0;n<3;n++)p.pos[n]+=p.vel[n]*dt;\n",
+        [
+          14702,
+          15380
+        ],
+        [
+          16169,
+          16535
+        ],
+        "   for(const c of contacts)if(!c.stowed&&c.id!==p.tow&&!(c.kind==='raider'&&c.done))for(const s of shellsOf(c))bump(place(c,s),s[3],c.vel);for(const q of rocks)bump(q.pos,q.r*.92,[0,0,0]);\n",
+        [
+          17788,
+          19958
+        ],
+        " return dt=>{n++;const p=o.player,c=o.contacts.find(q=>q.id===goal);if(!c)return;const foe=c.kind==='raider',lead=foe?len(sub(c.pos,p.pos))/760:0,at=o.aimAt(c),out=c.kind==='port'?sub(at,c.pos).map(v=>v/COLLAR):null,wide=out&&len(sub(at,p.pos))>9&&dot(sub(p.pos,at),out)<len(sub(p.pos,at))*.93,to=[0,1,2].map(n=>at[n]+(out?out[n]*(wide?70:7):0)+(foe?(c.vel[n]-p.vel[n])*lead:0)-p.pos[n]);\n",
+        [
+          20399,
+          20447
+        ],
+        "  let block=null,D=len(to)||1;const u=to.map(v=>v/D);for(const k of [...o.contacts.filter(k=>k!==c&&!k.stowed&&k.id!==p.tow&&k.kind!=='raider').flatMap(k=>shellsOf(k).map(s=>({pos:o.place(k,s),r:s[3]}))),...o.rocks]){const v=sub(k.pos,p.pos),t=dot(v,u);if(t<0||t>Math.min(D-20,260))continue;const w=[0,1,2].map(n=>u[n]*t-v[n]),m=len(w);if(m<k.r+14&&(!block||t<block.t))block={t,k,w,m};}\n",
+        [
+          20859,
+          22367
+        ]
+      ]
+    },
+    {
       "currentSha256": "fd418a9340e6416b72ade00b4505a5432c674c915f4d11162ac90bb70486a9f2",
       "fixtureSha256": "79b541f303136b619fd3a0297eab5c8f386d711ece899a410feff865d9f39f5b",
       "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
@@ -490,6 +618,234 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "src/spee/game/field-sim.mjs": {
     "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
     "variants": [
+    {
+      "currentSha256": "39354834f042d726e66dde2fa62054c96b691542de939054fcbdca8bcd61265f",
+      "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          66,
+          1330
+        ],
+        "import {createMissionSite,createNav,clearLine,rayDistance,rng} from './site.mjs';\n",
+        [
+          1421,
+          5493
+        ],
+        [
+          6371,
+          21417
+        ],
+        " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+        [
+          21474,
+          22068
+        ],
+        " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+        [
+          22388,
+          23693
+        ],
+        " if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}\n",
+        [
+          24218,
+          25290
+        ],
+        [
+          25662,
+          26851
+        ],
+        [
+          27277,
+          27854
+        ],
+        [
+          28154,
+          43027
+        ],
+        "   if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<.5)crackEgg(g,shot.damage);}\n",
+        [
+          43138,
+          43300
+        ],
+        " function crackEgg(g,damage){if(g.state==='dead')return;g.hp-=damage;if(g.hp<=0){g.state='dead';g.diedAt=time;emit('eggDead',{x:g.x,z:g.z});if(dist(g,player)<1.6)hurtPlayer(5,'acid_burn',g);}else if(g.state==='closed'){g.state='opening';g.left=.9;emit('egg',{x:g.x,z:g.z});}}\n",
+        [
+          43827,
+          49228
+        ],
+        "  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);\n",
+        [
+          49350,
+          51111
+        ],
+        "    if(e.grown){e.hp=0;e.gone=true;if(c){const n=spawnEnemy('drone',c.x,c.z);n.awake=true;emit('vent',{x:n.x,z:n.z});}return;}\n",
+        [
+          51285,
+          54240
+        ],
+        "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+        [
+          54413,
+          56305
+        ],
+        " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+        [
+          56514,
+          59048
+        ],
+        "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+        [
+          59239,
+          71759
+        ],
+        "   else if(g.state==='opening'){g.left-=dt;if(g.left<=0){g.state='open';const e=spawnEnemy('facehugger',g.x,g.z);e.awake=true;e.cool=.5;}}}\n",
+        [
+          71935,
+          72246
+        ],
+        " function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}\n",
+        [
+          72576,
+          88226
+        ],
+        "  const k=cocoons.find(q=>q.state==='held'&&dist(q,player)<1.9);if(k&&!player.vehicle){player.prompt='cocoon';player.useNeed=2.4;if(want){player.use+=dt*work;if(player.use>=2.4){player.use=0;k.state='free';const c=nav.center(nav.snap(k.x+Math.sin(k.yaw),k.z+Math.cos(k.yaw)));civilians.push({id:'r'+k.id,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:k.yaw,hp:55,follow:true,moving:0,look:k.look,safe:false,rescued:true,infected:k.infected,left:k.left+75});emit('freedHost',{infected:k.infected&&Boolean(perks.medkits)});}}else player.use=0;return;}\n",
+        [
+          88821,
+          90842
+        ],
+        "  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');emit('checkpoint',{reason:'supply'});}return;}}\n",
+        [
+          91373,
+          95583
+        ],
+        [
+          95870,
+          102797
+        ],
+        "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+        [
+          103172,
+          103227
+        ],
+        "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+        [
+          103922,
+          109195
+        ],
+        "  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,\n",
+        [
+          110509,
+          110911
+        ]
+      ]
+    },
+    {
+      "currentSha256": "88c80fa3514abcf70e980c8b2dd919b2838c0e8ab72d36106647f5b24b9d3918",
+      "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          66,
+          5484
+        ],
+        [
+          6362,
+          21408
+        ],
+        " const sentryBoxes=()=>turrets.map(t=>({min:[t.x-.35,t.y,t.z-.38],max:[t.x+.35,t.y+SENTRY_HANDLING.height,t.z+.38]}));\n",
+        [
+          21465,
+          22059
+        ],
+        " const sees=(a,b)=>clearLine(site,a,b,{y0:eye(a),y1:eye(b)});\n",
+        [
+          22379,
+          23684
+        ],
+        " if(!mission.archiveIsolated&&!mission.unarmed)for(const q of site.props)if(q.kind==='egg'&&eggs.length<14){q.live=true;eggs.push({id:'g'+eggs.length,x:q.x,z:q.z,y:q.y??0,state:'closed',left:0,hp:20,seed:eggs.length});}\n",
+        [
+          24209,
+          25281
+        ],
+        [
+          25653,
+          27419
+        ],
+        [
+          27719,
+          42592
+        ],
+        "   if(t>0&&t<Math.min(end+.9,range)&&Math.hypot(rx-dir[0]*t,ry-dir[1]*t,rz-dir[2]*t)<.5)crackEgg(g,shot.damage);}\n",
+        [
+          42703,
+          48542
+        ],
+        "  const k=Math.min(speed*dt,d);const bx=o.x,bz=o.z;slide(o,v.x*k,v.z*k,radius,1.1);\n",
+        [
+          48664,
+          50425
+        ],
+        "    if(e.grown){e.hp=0;e.gone=true;if(c){const n=spawnEnemy('drone',c.x,c.z);n.awake=true;emit('vent',{x:n.x,z:n.z});}return;}\n",
+        [
+          50599,
+          53554
+        ],
+        "  if(t&&td<=p.reach+(t.look!==undefined?.2:0)&&e.cool<=0&&(e.visible||td<2.4)&&(p.ranged?e.visible:true)){e.yaw=Math.atan2(t.x-e.x,t.z-e.z);strike(e,t,p);}\n",
+        [
+          53727,
+          55619
+        ],
+        " function shootFrom(o,range,damage,chance,by){let best=null,bd=range;for(const e of enemies){if(e.hp<=0||e.hidden||e.surrendered||e.cloak>.6)continue;const d=dist(o,e);if(d<bd&&sees(o,e)){bd=d;best=e;}}\n",
+        [
+          55828,
+          58362
+        ],
+        "  else if(!clearLine({...site,boxes:site.boxes.filter(b=>!q.colliderId||b.id!==q.colliderId)},{x:from[0],z:from[2]},q,{y0:from[1],y1:q.y}))reason='blocked';\n",
+        [
+          58553,
+          71073
+        ],
+        "   else if(g.state==='opening'){g.left-=dt;if(g.left<=0){g.state='open';const e=spawnEnemy('facehugger',g.x,g.z);e.awake=true;e.cool=.5;}}}\n",
+        [
+          71249,
+          71560
+        ],
+        " function birth(c,end){end();seen.chestburster=(seen.chestburster??0)+1;const e=spawnEnemy('chestburster',c.x,c.z);e.awake=true;pools.push({x:c.x,z:c.z,r:.45,until:time+4,blood:true});if(dist(player,c)<8)contact=true;emit('birth',{x:c.x,z:c.z});}\n",
+        [
+          71890,
+          87540
+        ],
+        "  const k=cocoons.find(q=>q.state==='held'&&dist(q,player)<1.9);if(k&&!player.vehicle){player.prompt='cocoon';player.useNeed=2.4;if(want){player.use+=dt*work;if(player.use>=2.4){player.use=0;k.state='free';const c=nav.center(nav.snap(k.x+Math.sin(k.yaw),k.z+Math.cos(k.yaw)));civilians.push({id:'r'+k.id,x:c.x,z:c.z,y:floor(c.x,c.z),yaw:k.yaw,hp:55,follow:true,moving:0,look:k.look,safe:false,rescued:true,infected:k.infected,left:k.left+75});emit('freedHost',{infected:k.infected&&Boolean(perks.medkits)});}}else player.use=0;return;}\n",
+        [
+          88135,
+          90156
+        ],
+        "  if(supply&&armed&&dist(player,site.exit)<2.6&&stage!=='extract'){const s=gun.state;if(player.health<99||s.reserve.m41a_pulse_rifle<285){player.prompt='supply';if(input.usePressed){supply--;gun.resupplyFromArmory({source:'field_crate'});const filled=gun.state;if(filled.loaded[filled.activeWeapon]>=weaponSpec(filled.activeWeapon).magCapacity)player.reloading=0;player.medkits=3;player.armor=100;emit('supply');emit('checkpoint',{reason:'supply'});}return;}}\n",
+        [
+          90687,
+          94897
+        ],
+        [
+          95184,
+          102111
+        ],
+        "    else if(player.vehicle&&player.seat!=='turret'){vehicle.cool-=dt;if(vehicle.cool<=0&&mates.some(m=>m.aboard&&!m.down)){const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:vehicle.yaw},hit=shootFrom(h,40,26,.6,'player');vehicle.cool=hit?.16:.3;if(hit){vehicle.gun=h.yaw;makeNoise(h.x,h.z,50,true);}}}\n",
+        [
+          102486,
+          102541
+        ],
+        "     if(player.vehicle){vehicle.cool-=dt;if(vehicle.cool<=0){vehicle.cool=.14;player.firing=true;const h={x:vehicle.x,z:vehicle.z,y:cargoApc?vehicle.y+1.45:floor(vehicle.x,vehicle.z)+1,yaw:player.yaw};makeNoise(h.x,h.z,50,true);shootFrom(h,45,34,.8,'player');}}\n     else if(player.loader){if(player.cooldown<=0){player.cooldown=.9;player.firing=true;emit('punch');for(const e of enemies)if(e.hp>0&&!e.hidden&&Math.hypot(e.x-player.x,e.mid-(player.y+LOADER_HANDLING.strikeHeight),e.z-player.z)<LOADER_HANDLING.strikeReach&&Math.abs(wrap(Math.atan2(e.x-player.x,e.z-player.z)-player.yaw))<1&&sees(player,e))hitEnemy(e,130,'player',sulaco?'loader':'blast');}}\n",
+        [
+          103236,
+          108509
+        ],
+        "  checkpoint(){return {version:1,...(cargoApc?{m577Cargo:cargoCheckpoint()}:{}),smartgunMode:smart.mode,...(player.reloading>0?{weaponHandling:{weapon:gun.state.activeWeapon,remaining:player.reloading}}:{}),sentryInventory:[...sentryInventory],...(site.landingPose?{landingPose:{...site.landingPose}}:{}),supply,sentryKits:player.turrets,sentries:turrets.map(({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})=>({id,x,y,z,yaw,aimYaw,aimPitch,rounds,cool,enabled})),...(specimens.length?{specimens:specimens.filter(q=>q.recorded).map(q=>q.id)}:{}),...(projectileSerial?{projectileSerial,projectiles:projectiles.map(p=>({...p}))}:{}),...(site.airless&&!site.zeroG?{gravity:true}:{}),...(grid?{grid:grid.checkpoint()}:{}),...(rig?{ride:rig.checkpoint()}:{}),missionId:mission.id,seed,objective,time,lowest,intel,...(traces.length?{traces:traces.map(q=>q.read)}:{}),seen:{...seen},health:player.health,armor:player.armor,medkits:player.medkits,survival:body.checkpoint(),...(contact?{contact:true}:{}),kills:player.kills,choices:{...choices},civiliansSaved,civiliansLost,cleared:Object.values(mission.threat).reduce((a,b)=>a+b,0)-enemies.filter(e=>e.hp>0&&(e.tag==='ambient'||e.stalker)).length,\n",
+        [
+          109823,
+          110225
+        ]
+      ]
+    },
     {
       "currentSha256": "0218b17c1ca770fcdc49d83ac16ba653635ec9009b3c6f4b0873c8aad32c616d",
       "fixtureSha256": "cb178751be785c9cad1ec5589d2febfe5d78b4602350e606c5ea26a542f982bf",
@@ -885,6 +1241,47 @@ export const LAUNCHER_SOURCE_FIXTURES_20261230 = freeze({
   "tools/spee-assets/build_derelict.py": {
     "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
     "variants": [
+    {
+      "currentSha256": "c5501b5d021b958433b285459e16eb3f4f2db472e90675f52a4886e7a118b8e1",
+      "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",
+      "fixtureCommit": "d9e482691be241f772c1c93e9c89f2ee64cfe2bc",
+      "segments": [
+        [
+          0,
+          5025
+        ],
+        "    parts=[]\n    for x in [-1.05,-.7,-.35,0,.35,.7,1.05]:\n        parts.append(tube('vertebral-column',[(x+.10*math.sin(y*1.4),y,.14+.08*math.sin(y*2+x)) for y in [i/12*5.3 for i in range(13)]],.085,SLOT,n=8,smooth=1))\n        for i in range(24):\n            y=.12+i*.218\n            parts.append(tube('stacked-rib',[(x-.16,y,.08),(x,y+.09,.24),(x+.16,y,.08)],.045,SLOT,n=6,smooth=0))\n    return [finish(parts,'ribbed-wall')]\n",
+        [
+          23595,
+          23609
+        ],
+        "    # Giger concept reference, not a claimed film prop measurement:\n    # https://www.avpcentral.com/space-jockey-lore — large reclined chest fused to seat and rising telescope.\n",
+        [
+          23839,
+          23852
+        ],
+        "    parts.append(lathe('dais',[(0,0),(1.65,0),(1.7,.34),(1.1,.55),(.8,.9),(.7,1.15),(0,1.2)],SLOT,n=40))\n    parts.append(loft('seat-spine', [[(math.cos(a)*w,y,z+math.sin(a)*d) for a in [i/24*math.tau for i in range(24)]] for y,z,w,d in [(.7,-.4,1.1,.65),(1.4,-.65,1.15,.65),(2.5,-1,.85,.38),(3.5,-.9,.6,.32),(3.85,-.55,.28,.22)]], SLOT))\n",
+        [
+          28207,
+          28231
+        ],
+        "        parts.append(tube('seat-crown',[(side*.9,1.1,-.7),(side*.95,2,-1.05),(side*.75,3.3,-1.3),(side*.45,3.95,-.7),(side*.2,3.85,-.25)],.13,'carbon',n=10,smooth=1))\n        for i in range(3):\n            parts.append(tube('seat-conduit',[(side*(1+i*.12),.4,-.5),(side*(1+i*.12),1.0,.3),(side*.85,1.4,1),(side*.65,1.5,1.55)],.055+i*.014,'carbon',n=8,smooth=1))\n    torso=loft('fossil-torso',[[(math.cos(a)*w,y+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,y,w,h in [(-1.05,2.55,.38,.5),(-.8,2.55,.68,.62),(-.25,2.23,.82,.68),(.25,1.93,.75,.62),(.7,1.6,.46,.42)]],SLOT)\n    cut(torso,cyl('chest-breach',.22,.9,SLOT,(0,2.65,-.1),n=24));parts.append(torso)\n    parts.append(loft('fossilised-cranium',[[(math.cos(a)*w,3.15+math.sin(a)*h,z) for a in [i/28*math.tau for i in range(28)]] for z,w,h in [(-1.2,.24,.28),(-1.02,.4,.43),(-.6,.42,.45),(-.28,.24,.33)]],SLOT))\n    for i in range(16):\n        z=-.9+i*.1;y=2.55-(z+.8)*.65\n        bands=[[-1+j/7*.64 for j in range(8)],[.36+j/7*.64 for j in range(8)]] if -.3<z<.2 else [[-1+j/16*2 for j in range(17)]]\n        for band in bands:parts.append(tube('fossil-rib',[(q*.79,y+math.sqrt(max(0,1-(q*.95)**2))*.64,z) for q in band],.055,SLOT,n=8,smooth=0))\n    for side in [-1,1]:\n        path=[(side*.7,2.65,-.5),(side*1.02,2,.15),(side*.8,1.68,.85),(side*.45,1.82,1.5)]\n        parts.append(tube('fused-arm',path,.17,SLOT,n=12,smooth=1))\n        parts.append(tube('arm-conduit',[(x+side*.1,y+.07,z) for x,y,z in path],.06,'carbon',n=8,smooth=1))\n        for i in range(5):parts.append(tube('hand-bridge',[(side*.45+i*.035,1.83,1.5),(side*.28+i*.03,1.92,1.7),(side*.2+i*.035,1.87,1.88)],.032,SLOT,n=7,smooth=1))\n    parts.append(tube('proboscis',[(0,3.18,-.22),(0,3.05,.12),(0,2.7,.38),(0,2.28,.25),(0,2.02,.5)],.14,SLOT,n=14,smooth=1))\n",
+        [
+          29933,
+          29946
+        ],
+        "    centres=[(1.1,.8,.3),(1.6,1.15,.38),(2.25,1.7,.5),(3.1,2.3,.63),(3.9,2.9,.76),(4.5,3.35,.88)]\n    for y,z,r in centres:\n        rings.append([(math.cos(a)*r,y+math.sin(a)*r*.78,z-math.sin(a)*r*.62) for a in [i/32*math.tau for i in range(32)]])\n    parts.append(loft('rising-telescope',rings,'carbon'))\n    for i in range(19):\n        k=i/18;y=1.1+k*3.4;z=.8+k*2.55;r=.3+k*.58\n        band=[(math.cos(a)*(r+.025),y+math.sin(a)*(r+.025)*.78,z-math.sin(a)*(r+.025)*.62) for a in [j/24*math.tau for j in range(24)]]\n        parts.append(tube('telescope-collar',band+[band[0]],.045,SLOT,n=7,smooth=0))\n    for side in [-1,1]:parts.append(tube('telescope-feed',[(side*.5,.45,-.6),(side*1.1,.45,.7),(side*1.2,1.2,1.6),(side*.7,2.2,2)],.13,'carbon',n=12,smooth=1))\n    return [finish(parts,'fossilised-pilot')]\n",
+        [
+          56775,
+          57012
+        ],
+        "    reset(); objects=build();export(objects,name,export_extras=name=='derelict_hull')\n",
+        [
+          57119,
+          57729
+        ]
+      ]
+    },
     {
       "currentSha256": "4dda0576f3ac45ba84028064df755628ffce6b41c81f325b4ce7a6533d514c8e",
       "fixtureSha256": "b14f117c8237f1237b94c93d9f5c54b5d1bd6aa5762a69a48f9bb14a74a322d3",

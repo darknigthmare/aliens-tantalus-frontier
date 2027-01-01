@@ -9,3 +9,5 @@ Les révisions numérotées sont conservées. Les comparaisons de candidats, tes
 [Révision 003](revisions/003-thorax-carter-and-backrest.json) : candidat v9, thorax ramifié et canaux du carter repris, géométrie des supports conservée. Les différences visibles du carter, du dossier et de l’anatomie restent ouvertes dans la contre-revue.
 
 Révision 004 : carter à niches et retraits, autres familles géométriques conservées. Les différences du carter, du dossier et de l’anatomie restent ouvertes.
+
+Révision 005 : mâchoire, thorax, bord du siège et carter repris ; contacts et accès conservés. Le rythme thoracique et le champ dorsal restent simplifiés, avec une contre-revue `fail`.

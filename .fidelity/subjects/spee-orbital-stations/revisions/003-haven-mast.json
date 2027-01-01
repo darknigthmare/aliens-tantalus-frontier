@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 3,
+  "previousRevision": "002-haven-radiators.json",
+  "previousRevisionSha256": "dd734c234f4f447fe9b735a232a919ed495ab9c361f6e973829cebaa9d633596",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EXACT_ORIGINAL_MAST_CONTACTS_WITH_OTHER_STATION_LIMITS_OPEN",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "f3b7141751d64e96768bd96e26c063a96c02488147fdae633c6c62c1001c7d7c",
+      "bytes": 21754
+    },
+    {
+      "path": "src/spee/rendering/orbit-view.mjs",
+      "sha256": "29fb029a75e92826e37ed70e57ccea5cb71aa0d98f58a6b788aeba15a0240baf",
+      "bytes": 31459
+    },
+    {
+      "path": "src/spee/game/haven-radiator-geometry.mjs",
+      "sha256": "283f07f46cbf7ec283d51ec3db899ee86451e5bff64caa9ec938c101abde2ef9",
+      "bytes": 9216
+    },
+    {
+      "path": "src/spee/game/orbital-convex-mesh.mjs",
+      "sha256": "f42375364f4241a6c5fecfd626c33b25f12d2b328c788d501dc796e05516a2a9",
+      "bytes": 2541
+    },
+    {
+      "path": "src/spee/game/haven-mast-geometry.mjs",
+      "sha256": "0cc3d71b1e49c163ef721f30140a4c6a2b7606682bbb4b834de72e80403e24da",
+      "bytes": 47888
+    },
+    {
+      "path": "scripts/verify-spee-haven-radiators.mjs",
+      "sha256": "b036447918f8cbe42c84df9a33c7e5ed08bfcaa7b9c0f22d59a8c41d6e072c60",
+      "bytes": 6431
+    },
+    {
+      "path": "scripts/verify-spee-haven-mast.mjs",
+      "sha256": "a6cccf892d61e39b78d4edafd84910b01c73449455aba2b7d88ead0e81d8cf66",
+      "bytes": 6912
+    }
+  ],
+  "design": "Original High Roads station, not a Gateway film replica.",
+  "geometry": {
+    "drums": 12,
+    "solidCylinderCollars": 12,
+    "capsuleTanks": 24,
+    "replacedLegacyPhysicalSpheres": 7,
+    "bodyRadiusMetres": 3.2,
+    "source": "Actual renderer Float32 faceted triangles and rigid frames; numerical zero-area capsule pole faces excluded only from physical extraction."
+  },
+  "beforeAfter": {
+    "clearGapLocalPoint": [
+      13.5,
+      42,
+      0
+    ],
+    "renderDistanceMetres": 7,
+    "beforeDisplacementMetres": 2.7,
+    "afterDisplacementMetres": 0,
+    "tankContactLocalPoint": [
+      13,
+      100,
+      4
+    ],
+    "renderDistanceAtTankMetres": 0.306,
+    "tankPreviouslyMissed": true,
+    "fastCrossingMetres": 15,
+    "fastCrossingSeconds": 0.1,
+    "afterHull": 40,
+    "afterNormalReboundMetresPerSecond": 52.5
+  },
+  "validation": {
+    "rootNewCasesPassed": 15,
+    "rootExistingCasesPassed": 34,
+    "sameBeforeStrongAssertionsFailed": 3,
+    "fullRendererFingerprint": "493e0bb2a2e3d9a3152e4dfb77443557799475406ffb01f230628ba7a960478c",
+    "rendererUnchanged": true,
+    "glbDeltaBytes": 0,
+    "finalIntegratedBuildQualified": false,
+    "browserOrFpsClaim": false
+  },
+  "contracts": "Eight bounded endpoint projections for the new compound Haven mesh only, increased from the newly introduced phase1 four. Original CCD helper remains byte-exact4contacts/64iterations/epsilon1e-6/R3.2; dt<=.1, energy/damage/fuel/time/action budgets unchanged. No QA deadline/tolerance widened.",
+  "limits": [
+    "Arc/tower contacts remain legacy spheres pending separate real negative case and portable phase.",
+    "Core cylinder/collars remain legacy spheres.",
+    "Upper mast crown, three dishes/supports and lift spokes remain not registered exactly by this phase.",
+    "No complete registered navigable interior/exterior or franchise dimensional certification."
+  ]
+}

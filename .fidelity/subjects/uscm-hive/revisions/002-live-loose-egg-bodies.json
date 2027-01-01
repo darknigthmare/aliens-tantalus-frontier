@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "subject": "uscm-hive",
+  "revision": 2,
+  "previousRevision": "001-mesh-contacts-and-life.json",
+  "previousRevisionSha256": "8612be559d4d98b3cd9f03ed5aceb63c02745958deea95ec3f55c87689a5379f",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "LIVE_LOOSE_EGG_BODIES_AND_NAVIGATION_WITH_PLACED_HUSK_LIMIT_OPEN",
+  "files": [
+    {
+      "path": "src/spee/game/field-sim.mjs",
+      "sha256": "39354834f042d726e66dde2fa62054c96b691542de939054fcbdca8bcd61265f",
+      "bytes": 110911
+    },
+    {
+      "path": "scripts/verify-spee-loose-eggs.mjs",
+      "sha256": "a226f7305d666340b3ed70901f3170ddaf0d6f05d8613dac2bb0c170c0e9d4bd",
+      "bytes": 8576
+    }
+  ],
+  "bodyDimensionsMetres": [
+    0.8,
+    0.9,
+    0.8
+  ],
+  "dimensionSource": "Existing placed egg propSize; no new film dimension inferred.",
+  "beforeAfter": {
+    "mission": "ch08-solstice-hive",
+    "seed": 2179,
+    "egg": "g12",
+    "nativeWalkFromSpawn": true,
+    "declaredImmunePerk": true,
+    "actorEggAndBoxFixtureMutations": false,
+    "walkSeconds": 7.4,
+    "beforeMinimumCentreDistanceMetres": 0.02022383884246451,
+    "afterMinimumCentreDistanceMetres": 0.76019,
+    "beforeBodyAbsent": true,
+    "afterLiveBodyBlocksNativeNavigation": true
+  },
+  "validation": {
+    "rootNewCasesPassed": 9,
+    "rootExistingCasesPassed": 19,
+    "sameBeforeStrongAssertionsFailed": 6,
+    "beforeCasesPassed": 3,
+    "freshConstructionComparisons": 183,
+    "checkpointResumeComparisons": 183,
+    "seeds": [
+      2179,
+      37,
+      426
+    ],
+    "missions": 61,
+    "otherPlacementAndCheckpointDifferences": 0,
+    "initialActorEggOverlaps": 0,
+    "rifleShotgunAndFlameTargetsPassed": true,
+    "naturalOpeningHatchingPassed": true,
+    "careerSlotsStorageExportImportPassed": true,
+    "finalIntegratedBuildQualified": false,
+    "browserOrFpsClaim": false
+  },
+  "contracts": [
+    "Live body installed after procedural placements to preserve loot and enemy random stream.",
+    "Saved egg poses are restored before bodies are built. No duplicate proxies on resume.",
+    "The new body-only proxy does not hide its own egg target from rays.",
+    "Accepted death removes the new loose live proxy, reopens navigation and clears cached paths; the previously non-solid loose husk stays non-solid.",
+    "Rejected early insertion changed one of183construction cases; it was retained privately and not integrated."
+  ],
+  "limits": [
+    "Placed dead eggs still retain their former full-height physical proxy.",
+    "Placed husk flattening can reset on renderer reconstruction.",
+    "Ovipositor and the complete hive incursion setting remain incomplete.",
+    "Existing hive architecture remains visually partial; rejected roof V7 is not integrated.",
+    "These finite construction/resume comparisons are not completed playthroughs of61missions."
+  ]
+}

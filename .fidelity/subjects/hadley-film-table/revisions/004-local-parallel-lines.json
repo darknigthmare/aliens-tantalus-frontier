@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "subject": "hadley-film-table",
+  "revision": 4,
+  "previousRevision": "003-fitted-architectural-linework.json",
+  "previousRevisionSha256": "a797eed7bb1f890fdb5d69e932d75b3ea56eb4019cd955450cece6eabc20d9f0",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "LOCAL_LINEWORK_IMPROVEMENT_WITH_GLOBAL_VISIBLE_DIFFERENCES",
+  "files": [
+    {
+      "path": "src/spee/rendering/hadley-table-plan-data.mjs",
+      "sha256": "60dde3fb29270ab1e20fcf4bdabe085f3da2f797e7fa5c4c0be913aadac099f7",
+      "bytes": 272028
+    },
+    {
+      "path": "src/spee/rendering/hadley-table-screen.mjs",
+      "sha256": "8fafbfe8f49741b172c913faeaf61ad8c52efb53c810672fbed44e70d850b27d",
+      "bytes": 2076
+    }
+  ],
+  "changes": {
+    "editedOrRemovedPaths": 13,
+    "addedExplicitVectors": 3,
+    "unchangedPaths": 2115,
+    "drawMaterialAndMasksUnchanged": true
+  },
+  "review": {
+    "binding": "ac938748b3f62a5897dbec8c31e245a26ab7981cba95142e39175a9499d53e5b",
+    "scope": "Graphisme de TOUTE la table dégagée dans la photographie Films, centre et bord avant compris. Toute omission visible est un écart. Seules les vraies occultations cup/main/bras ne sont pas complétées. Registration projective estimée non calibrée ; caméra, cotes, couleurs et matières restent inconnues.",
+    "artifact": "field/after/table-close.png",
+    "references": [
+      "references/reference-a.webp"
+    ],
+    "reviewer": "root-independent-field-20270101",
+    "checks": {
+      "couleurs": {
+        "status": "unknown",
+        "note": "Éclairage et exposition de plateau différents des captures ; aucun étalon colorimétrique."
+      },
+      "equipements": {
+        "status": "pass",
+        "note": "Cadre lumineux, réseau de compartiments et longues bandes restent présents sur toute la surface dégagée, centre et avant inclus. Les deux vues FIELD montrent le même support et placement, avec un changement local du graphisme."
+      },
+      "matieres": {
+        "status": "unknown",
+        "note": "Émissivité et surface du jeu ne sont pas calibrées sur le plateau ; aucune validation PBR."
+      },
+      "orientation": {
+        "status": "unknown",
+        "note": "Registration projective héritée estimée, sans caméra film calibrée. Les mêmes poses avant/après permettent de juger les changements, pas de certifier la pose absolue de A."
+      },
+      "proportions": {
+        "status": "unknown",
+        "note": "Pas de cote physique ou focale calibrée. Le point avant proche du bras est à une frontière de masque estimée ; sa suppression visible ne prouve pas cette limite photographique."
+      },
+      "silhouette": {
+        "status": "fail",
+        "note": "Les longues limites en haut à gauche sont localement plus continues et rectilignes. Le réseau conserve des doubles contours incomplets, cols étroits, retours en crochets et cellules irrégulières, particulièrement au centre et vers l’avant face aux longues séparations architecturales de A."
+      },
+      "textures": {
+        "status": "fail",
+        "note": "Le trait fin reste lisible dans FIELD. De petites ruptures, microbranches et bords crénelés persistent dans le Canvas et le dessin projeté ; les corrections locales ne restituent pas tout le détail de la photographie."
+      },
+      "vues": {
+        "status": "pass",
+        "note": "Source originale, deux Canvas complets et quatre images FIELD ouverts. Relecture source vers rendu puis inverse sur toutes zones dégagées ; masques réellement occultés conservés. Le gain est local et le plan complet garde ses écarts."
+      }
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "binding": "ac938748b3f62a5897dbec8c31e245a26ab7981cba95142e39175a9499d53e5b"
+  },
+  "qualification": {
+    "existingNativeCasesPassed": 3,
+    "fieldPairs": 2,
+    "actualModelsVerifiedPerSide": 180,
+    "decodedTableSurfaces": 9,
+    "uvBounds": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "geometryInstancesMaterialsSame": true,
+    "browserErrors": 0,
+    "finalIntegratedBuildQualified": false
+  },
+  "sourceReserve": "The rendered point375,468 projects near source488.6,798.4 at an estimated arm boundary. The pixel change is proven; the film boundary is not. Three rendered-gap checks are not three independent photographic proofs.",
+  "openVisibleDifferences": [
+    "fragmented double contours",
+    "pinched or hook-shaped connections and irregular small cells",
+    "microbranches and aliasing at centre and front"
+  ],
+  "unknown": [
+    "hidden plan",
+    "calibrated film camera, metric scale, colours and materials"
+  ]
+}

@@ -192,6 +192,14 @@ export function createUscmArsenalLoadout(checkpoint=null){
    }
    throw Error('Unknown battery/consumable kind: '+kind);
   },
+  needsArmoryAmmunition(){
+   if(carriedWeapons.includes('m41a_pulse_rifle')&&grenades30mm<4)return true;
+   return carriedWeapons.some(id=>{
+    const capacity=ARSENAL[id].magCapacity;
+    const minimumReserve=id==='m41a_pulse_rifle'?285:id==='m56_smartgun'?500:id==='m240_incinerator'?100:id==='m4a3_service_pistol'?0:capacity;
+    return loaded[id]<capacity||(reserve[id]??0)<minimumReserve;
+   });
+  },
   resupplyFromArmory({source='vesta6_deck_c',requisitionsAvailable=200}={}){
    const cost=Math.min(requisitionsAvailable,45);
    if(requisitionsAvailable<15)return {ok:false,reason:'insufficient_requisitions',requisitionsRemaining:requisitionsAvailable};

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 4,
+  "previousRevision": "003-haven-mast.json",
+  "previousRevisionSha256": "c9f8f1bd8c079467538bb2807c629e0601641c8d0580e4707e78049ae87e9aac",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EXACT_ORIGINAL_TOWER_CONTACTS_WITH_OTHER_STATION_LIMITS_OPEN",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "5aab42e34ad5be1b4fad4e3caa92b8dc3e6d6e8c51f522fa5f20431a4f8a6343",
+      "bytes": 21965
+    },
+    {
+      "path": "src/spee/game/haven-tower-geometry.mjs",
+      "sha256": "d93a9ec40d7c780ac28497be7a34a25d13be8dbc198e07383a87985b88e2cecf",
+      "bytes": 343332
+    },
+    {
+      "path": "scripts/verify-spee-haven-radiators.mjs",
+      "sha256": "15309bd0ece97c85ff55a333cd78626084cefe140244d5435f5ecd9a68e45aac",
+      "bytes": 6532
+    },
+    {
+      "path": "scripts/verify-spee-haven-towers.mjs",
+      "sha256": "a162b96f1a1b56463a7bbff5f9c782421e153a060624bc3325ef5a1d0baa88e1",
+      "bytes": 7259
+    }
+  ],
+  "geometry": {
+    "towerGroups": 27,
+    "templates": 88,
+    "parts": 205,
+    "triangles": 17620,
+    "collapsedSourceFaces": 0,
+    "scope": "Exact actual current procedural renderer port identity frame; no seed reroll, new art, scale change or station mesh double."
+  },
+  "design": "Original High Roads station, not a Gateway film replica.",
+  "validation": {
+    "rootNewCasesPassed": 20,
+    "rootExistingCasesPassed": 34,
+    "sameBeforeStrongAssertionsFailed": 2,
+    "rendererUnchanged": true,
+    "fullRendererFingerprint": "493e0bb2a2e3d9a3152e4dfb77443557799475406ffb01f230628ba7a960478c",
+    "glbDeltaBytes": 0,
+    "browserOrFpsClaim": false,
+    "finalIntegratedBuildQualified": false
+  },
+  "beforeAfter": {
+    "localPoint": [
+      -9.172654,
+      -119.097971,
+      63.594941
+    ],
+    "realTriangleDistanceMetres": 0.99,
+    "beforeMissedContact": true,
+    "afterClearanceMetres": 3.2,
+    "fastAntennaCrossingMetres": 15,
+    "fastCrossingSeconds": 0.1,
+    "bothOriginalEndpointsFree": true,
+    "beforeHull": 100,
+    "afterHull": 40,
+    "afterNormalReboundMetresPerSecond": 52.5
+  },
+  "contracts": "Original actions/IDs/save constructors/fuel/time/damage/CCD4contacts64iterationsR3.2 unchanged. New phase2 Haven cleanup budget8 remains unchanged. Conservative route bounds stay separate from exact physical surfaces. New radiator test navigation count includes205additional solids; strong original assertions retained.",
+  "fixtures": "Native createOrbitSOL, complete actual renderer and GLBs loaded. Negative/measurement probes other contacts stowed/no rocks/fuel0assistfalse; declared spawn poses, not traversal. Native real initial SOL sortie docks and returns home on orbitPilot inputs only. Sun sprite canvas declared Node double, no station mesh or simulation double. No Chromium/GPU/FPS claim.",
+  "limits": [
+    "15legacy physical arc spheres may still block visible voids or omit tubes/spokes. Next separate native reproduction.",
+    "Core cylinder/collars remain legacy spheres.",
+    "Upper mast crown/dishes/supports and lift spokes remain not exactly registered by these phases.",
+    "No complete registered interior/exterior, oriented full-craft collider or franchise1:1 metric certification."
+  ]
+}

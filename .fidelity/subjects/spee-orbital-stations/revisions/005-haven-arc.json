@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "subject": "spee-orbital-stations",
+  "revision": 5,
+  "previousRevision": "004-haven-towers.json",
+  "previousRevisionSha256": "7ad79f2a426be3e8affc9cabb830c3eb5f94ab1beec7a8c7b692072a50f37db3",
+  "promotesReference": false,
+  "globalOneToOneCertified": false,
+  "status": "EXACT_ORIGINAL_CURVED_ARC_CONTACTS_WITH_OTHER_STATION_LIMITS_OPEN",
+  "files": [
+    {
+      "path": "src/spee/game/orbit.mjs",
+      "sha256": "32b5eb8ed2cec45b9296a4cbcc6c0e3247fde53eed4a0a3296df492519957e28",
+      "bytes": 22157
+    },
+    {
+      "path": "src/spee/game/orbital-convex-mesh.mjs",
+      "sha256": "64a40385b9ec41ac0fe4c3871b76f51bada50572945418f0454b246773dfd37c",
+      "bytes": 3024
+    },
+    {
+      "path": "src/spee/game/haven-arc-geometry.mjs",
+      "sha256": "4be25962759861713e44e89c139948962a9b385270aeb7347069dd89685d84f5",
+      "bytes": 354701
+    },
+    {
+      "path": "scripts/verify-spee-haven-radiators.mjs",
+      "sha256": "eb9832bd4dee55d11cbc234a9d514f8ae7ff95b902634fa065a236f8c24224fc",
+      "bytes": 6621
+    },
+    {
+      "path": "scripts/verify-spee-haven-arc.mjs",
+      "sha256": "ef085f363cfd53d4345c5b276c29adccc548f17c174ee993616144a37dc5b34a",
+      "bytes": 9775
+    },
+    {
+      "path": "scripts/fixtures/haven-pre-arc-career.json",
+      "sha256": "6b7c36b25abb275d4acd38c9d172b115f9855b0bd56d5699b5e4bc71ca80f3da",
+      "bytes": 46497
+    }
+  ],
+  "geometry": {
+    "meshes": [
+      {
+        "id": "arc:0",
+        "vertices": 1573,
+        "triangles": 2880,
+        "positionSha256": "d9123c708d9eb22c6a302e9d0d1c283960dfda65585eb38d2217cbf9f5ac6689",
+        "indexSha256": "c4a951a9466a70097e81251f4e53372fb68abe3afa503363e205e9f8e8c296cf"
+      },
+      {
+        "id": "arc:1",
+        "vertices": 1573,
+        "triangles": 2880,
+        "positionSha256": "41a9821b574045c12c583066272217187dd5e97e85690cea3cc7d9bd50895882",
+        "indexSha256": "c4a951a9466a70097e81251f4e53372fb68abe3afa503363e205e9f8e8c296cf"
+      },
+      {
+        "id": "arc:2",
+        "vertices": 1573,
+        "triangles": 2880,
+        "positionSha256": "b62c40adb963775249d4013c87749d9c00e449354ba06b9135377cf02ea27001",
+        "indexSha256": "c4a951a9466a70097e81251f4e53372fb68abe3afa503363e205e9f8e8c296cf"
+      }
+    ],
+    "scope": "Actual unchanged TubeGeometry Float32 faces, open ends retained; no generated cap faces or new art."
+  },
+  "design": "Original High Roads station, not a Gateway film replica.",
+  "validation": {
+    "rootNewCasesPassed": 28,
+    "rootExistingCasesPassed": 34,
+    "sameBeforeStrongAssertionsFailed": 2,
+    "rendererUnchanged": true,
+    "fullRendererFingerprint": "493e0bb2a2e3d9a3152e4dfb77443557799475406ffb01f230628ba7a960478c",
+    "glbDeltaBytes": 0,
+    "browserOrFpsClaim": false,
+    "finalIntegratedBuildQualified": false
+  },
+  "beforeAfter": {
+    "genuinelyFreeGapRenderDistanceMetres": 4.2386,
+    "beforePhantomDisplacementMetres": 7.049,
+    "afterGapDisplacementMetres": 0,
+    "nativeOldArrivalFromClearExteriorMetres": 7.5,
+    "nativeStepSeconds": 0.05,
+    "beforeArrivalHull": 100,
+    "beforeArrivalInsideTubeDistanceMetres": 1.4487,
+    "afterImpactHull": 40,
+    "afterImpactClearanceMetres": 3.3598,
+    "declaredInternalTube2FixtureIsNotAnOldAdmittedPose": true,
+    "realPrechangeCareerApiCheckpointFixture": true,
+    "careerDoesNotPersistOrbitalPose": true
+  },
+  "fieldSemantics": "Nearest real triangle distance with BVH. +X parity only chooses inside sign from actual YZ tube side faces; no cap triangles exist or are added. Open-end exact-distance controls protect against invented cap walls. All tube radii<=2.4<R3.2, so physically valid centres cannot lie inside; nearest exterior zero/clearance uses actual visible faces. Ray dedup1e-7/bary1e-10 are classification numerics, not collision radius. Exact near-contact AABB rejection skips only boxes farther than3.2; public distance stays exact.",
+  "contracts": "Parent-approved new Haven endpoint cleanup max16 (early exit), distinct from unchanged original CCD4contacts/64iterations/epsilon1e-6/R3.2. Phase4cleanup8FAIL and exact sources retained; same clearance2e-6 passes16. Original dt<=.1/fuel/time/damage/IDs/actions and all historical arrays/helpers/receipts unchanged. No timeout or precision relaxed.",
+  "profile": {
+    "scope": "Same shared machine, Node processCPU medians of3x100 fresh native createOrbit+step frames per pose, no renderer/FPS claim. Counter-only loader pass separate from uninstrumented timing. No precision/CCD/time/fuel threshold changed. Compound repair costs more; raw samples and process load retained.",
+    "samplesPerPose": 300,
+    "rows": [
+      {
+        "pose": "distant",
+        "beforeMedianProcessCpuMsPerFrame": 0.93743,
+        "afterMedianProcessCpuMsPerFrame": 0.9031100000000001,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 0,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "free-arc-gap",
+        "beforeMedianProcessCpuMsPerFrame": 2.2334899999999998,
+        "afterMedianProcessCpuMsPerFrame": 0.70343,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 2,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "C-void",
+        "beforeMedianProcessCpuMsPerFrame": 0.39346,
+        "afterMedianProcessCpuMsPerFrame": 0.6857,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 3,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "near-tube",
+        "beforeMedianProcessCpuMsPerFrame": 0.41831,
+        "afterMedianProcessCpuMsPerFrame": 0.42125999999999997,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 2,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "collar-approach",
+        "beforeMedianProcessCpuMsPerFrame": 0.48359,
+        "afterMedianProcessCpuMsPerFrame": 0.77006,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 0,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "tank-fast",
+        "beforeMedianProcessCpuMsPerFrame": 5.82388,
+        "afterMedianProcessCpuMsPerFrame": 7.27663,
+        "beforeHavenSweepDistanceCalls": 652,
+        "afterHavenSweepDistanceCalls": 658,
+        "afterArcBVHNearestQueries": 6,
+        "afterArcRayTriangleTests": 0
+      },
+      {
+        "pose": "old-missing-tube-centre",
+        "beforeMedianProcessCpuMsPerFrame": 2.23089,
+        "afterMedianProcessCpuMsPerFrame": 5.31606,
+        "beforeHavenSweepDistanceCalls": 0,
+        "afterHavenSweepDistanceCalls": 0,
+        "afterArcBVHNearestQueries": 48,
+        "afterArcRayTriangleTests": 23
+      }
+    ],
+    "note": "The new compound correction can cost more CPU. These shared-machine Node process timings are not rendered FPS or a device performance certification."
+  },
+  "fixtures": "Node native createOrbitSOL, complete actual renderer and GLBs. Negative/measurement probes other contacts stowed/no rocks/fuel0assistfalse; declared spawn poses, no fake simulation/mesh. Native sortie from real initial contacts uses only orbitPilot inputs. Sun sprite canvas declared Node double. No Chromium/GPU/FPS claim.",
+  "limits": [
+    "Core8structural meshes still use5legacy spheres; next separate actual negative if reproduced.",
+    "Crown/dishes/supports and lift spokes remain not exactly registered by these phases.",
+    "1404emissive window instances and marker lamps are not physical solids in these phases; no full visible-hull conformity claimed.",
+    "No complete registered interior/exterior, oriented full-craft collider or franchise1:1 certification."
+  ]
+}
