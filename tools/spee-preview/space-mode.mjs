@@ -7,6 +7,7 @@ import {createFlightSound} from '../../src/spee/rendering/flight-sound.mjs';
 import {prepareEarthMaps} from '../../src/spee/rendering/solar-maps.mjs';
 import {shotAudio} from './field-readings.mjs';
 import {createSpaceHUD} from './space-hud.mjs';
+import {createFlightRecords} from './flight-records.mjs';
 import {createSpacePanel} from './space-panel.mjs';
 import {createOrbitalPanel} from './orbital-console.mjs';
 import {createSpaceControls} from './space-controls.mjs';
@@ -21,6 +22,7 @@ export function createSpaceMode(deps){
  const canvas=renderer.domElement,dir=new T.Vector3(),l=(a,b)=>opt.lang==='en'?b:a;
  let sim=null,hud=null,panel=null,cockpit=null,view=null,controls=null,relief=null,sound=null,duty=null;
  let autosave=0,saved=true,pending=false,guard=false;
+ const records=createFlightRecords({G,opt,h,btn,sheet,cut,title,store,l,launch:deps.startField,start,save,sim:()=>sim,panel:()=>panel});
  const fr=()=>opt.lang!=='en';
  const alert=(text,bad=true)=>hud?.notify(text,G.time,bad);
  const held=(code,on)=>{if(on){pressed.add(code);touch.held.add(code);}else touch.held.delete(code);};
@@ -36,7 +38,8 @@ export function createSpaceMode(deps){
     if(G.slot&&persist()===false)throw Error('Storage unavailable');
    }else{
     const data={version:1,flight:sim.checkpoint(),relief:relief.checkpoint(),body:asName(sim.body,fr())};
-    store.setItem(FLIGHT_KEY,JSON.stringify(data));
+    if(sim.record)records.storeFlight(data);
+    else store.setItem(FLIGHT_KEY,JSON.stringify(data));
    }
    saved=true;autosave=0;return true;
   }catch{
@@ -60,7 +63,7 @@ export function createSpaceMode(deps){
   }
   return r;
  }
- function menu(id='flight',focus){
+ function menu(id=sim?.record?'records':'flight',focus){
   if(!panel||G.fadeBusy)return;
   sim.flightDeck.close();clearKeys();sound?.dispose();audio.weapons.reset();
   panel.open(id,focus);
@@ -145,7 +148,9 @@ export function createSpaceMode(deps){
    else{
     const r=owned.depart(dep);if(!r.ok)throw Error(r.reason);sim=r.flight;
    }
-  }else sim=createSpaceFlight({systemId:'sol',bodyId:'earth',crew},route?.flight??null);
+  }else sim=createSpaceFlight({systemId:'sol',bodyId:'earth',crew,recordId:route.record?.id},route?.flight??null);
+  if(!owned){G.career=null;G.slot=null;}
+  records.mount(route.record);
   G.space=sim;
   const paint=owned?G.career.duty.resume().paint('main'):null;
   view=G.view=createSpaceView(T,scene,camera,sim,{renderer,lang:()=>opt.lang,paint,gore:opt.gore});
@@ -154,7 +159,7 @@ export function createSpaceMode(deps){
   canvas.addEventListener('wheel',controls.wheel,{passive:false});
   cockpit=createOrbitalPanel({view,sim,h,btn,ui,opt,send:submit,keyName,touchDevice});
   hud=createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle:controls.handle,touchDevice,touchKey:held});
-  panel=createSpacePanel({h,btn,sim,ui,opt,keyName,view,duty,storage:!duty||!!G.slot,show,hide,save,relief,
+  panel=createSpacePanel({h,btn,sim,ui,opt,records,keyName,view,duty,storage:!duty||!!G.slot,show,hide,save,relief,
    send:submit,leave:quit,recover,options:optionsScreen,recenter:reset,resume,refresh:()=>display(.001,true)});
   audio.ambience(null);sound=createFlightSound(audio);
   hide();guard=false;
@@ -170,7 +175,7 @@ export function createSpaceMode(deps){
     }
     detail=createFlightRelief({quality:opt.quality});
     if(!detail.restore(owned?owned.relief:data?.relief))throw Error('Relief');
-    mount(owned,{flight:data?.flight,resume,relief:detail});
+    mount(owned,{flight:data?.flight,resume,relief:detail,record:!owned&&data?.id?data:null});
    }catch(error){
     detail?.dispose();
     guard=true;
@@ -193,16 +198,19 @@ export function createSpaceMode(deps){
   if(G.fadeBusy)return;
   let data,raw;
   try{raw=store.getItem(FLIGHT_KEY);if(raw)data=JSON.parse(raw);}catch{/* offer a fresh flight */}
-  if(!raw)return start();
+  const recording=records.peek();
+  if(!raw&&!recording)return start();
   const valid=data?.version===1&&data.flight?.version===1&&Number.isFinite(data.flight?.state?.stamp);
   const fresh=()=>sheet(l('Nouveau vol','New flight'),h('p',{},l('Remplacer le vol libre enregistré ? Les carrières restent intactes.',
    'Replace the saved free flight? Careers are unaffected.')),[btn(l('Remplacer','Replace'),()=>start(),{'data-new-flight':'',cls:'bad'}),btn(l('Annuler','Cancel'),practice)],500,practice);
   sheet(l('Vol libre','Free flight'),[
    h('p',{},l('Le journal du vol libre est indépendant des carrières.','Free flight has its own log, separate from careers.')),
    valid?h('h3',{},String(data.body)+' · '+clockUTC(data.flight.state.stamp)):
-    h('p',{},l('Sauvegarde illisible','Unreadable save'))],
+    raw?h('p',{},l('Sauvegarde illisible','Unreadable save')):null,
+   recording?btn(l('Archives · reprendre','Resume archive')+'   /   '+String(recording.body)+' · '+clockUTC(recording.flight.state.stamp),
+    ()=>records.startFrom(recording),{'data-continue-record':''}):null],
    [valid?btn(l('Reprendre','Continue'),()=>start(null,data),{'data-continue-flight':'',cls:'main'}):null,
-    btn(l('Nouveau vol','New flight'),fresh,{'data-fresh-flight':''})].filter(Boolean),550,title);
+    btn(l('Nouveau vol','New flight'),raw?fresh:()=>start(),{'data-fresh-flight':''})].filter(Boolean),550,title);
  }
  function mapInput(i,c){
   if((c.hit('Tab')||c.H(8))&&sim?.flightDeck.active){menu();return;}
@@ -212,6 +220,6 @@ export function createSpaceMode(deps){
   if(c.hit('KeyN')&&duty&&sim?.canReturn){recover();return;}
   controls?.mapInput(i,c);
  }
- return {practice,start,begin,restore:()=>start(G.career.duty.navigation,null,true),save,menu,mapInput,submit,step,display,
+ return {practice,start,begin,records,restore:()=>start(G.career.duty.navigation,null,true),save,menu,mapInput,submit,step,display,
   dispose,aimed,get panel(){return panel;},get relief(){return relief;},get hud(){return hud;},get cockpit(){return cockpit;},get controls(){return controls;}};
 }

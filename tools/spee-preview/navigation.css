@@ -149,3 +149,13 @@
  .nav-screen nav button{padding-block:.37em;min-height:28px}
  .nav-screen footer button,.nav-screen header button{min-height:28px}
 }
+
+.nav-screen .nav-records{grid-template-columns:minmax(230px,1fr) minmax(0,1.1fr)}
+.nav-records .nav-results{max-height:clamp(195px,48vh,640px)}
+.nav-screen nav.nav-with-records button{padding-inline:clamp(.3em,1.2vw,1.25em)}
+@media(max-width:640px){
+ .nav-screen nav.nav-with-records{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+ .nav-screen nav.nav-with-records button{min-height:31px;padding:.3em .12em}
+ .nav-screen nav.nav-with-records button:last-child{grid-column:span 2}
+ .nav-records .nav-results{max-height:177px}
+}

@@ -21,6 +21,7 @@ export function stellarPanel(model){
   const route=here||s.localOnly||s.mode!=='berth'?null:sim.price(point.id);
   chart.update({home,target:point,atlas,quality:opt.quality,route});
   const cite=point.source==='astronomy'?l('Catalogue','Catalogue')+' · '+(point.sourceRef??'JPL'):
+   point.source==='homage'?l('Coordonnées de jeu inspirées de la carte V148.','Game coordinates based on chart V148.'):
    point.source==='ophir'?l('Coordonnées de campagne.','Campaign positions.'):l('Étoile et cortège générés à cette adresse.','Star and planets generated for this address.');
   const blocked=s.localOnly&&!here?'local':s.mode!=='berth'?'berth':null;
   details.replaceChildren(...[badge(here?l('Votre système','Your system'):word(point.source,fr)),
@@ -116,7 +117,7 @@ export function systemPanel(model){
   const source=sys.id==='sol'?l('Éphémérides approchées','Approximate ephemerides'):
    b.source==='exoplanet'?l('Exoplanète observée · climat et relief simulés','Observed exoplanet · climate and terrain simulated'):
     word(b.source??sys.point.source,fr);
-  const est=k=>b.estimates?.includes(k)||b.source==='ophir'?'≈ ':'';
+  const est=k=>b.estimates?.includes(k)||b.source==='ophir'||b.source==='homage'?'≈ ':'';
   const display=word(b.kind,fr);
   const star=b.parentId===sys.star.id;
   const distanceNow=star?Math.hypot(...Object.values(sys.pos(b,s.stamp))):b.orbitM;

@@ -114,7 +114,8 @@ export function createPlanetSite(options={}){
  };
  const staticBoxes=()=>[...scatter.boxes,...plan.boxes,...blueprint.solids];
  const chart={R,domain,site:localSite,boxes:staticBoxes(),ground:land.ground,wet:land.wet,isHome:()=>false};
- const field=createFieldOperation({mission:GROUND_SORTIE,patrolSite:localSite,seed:options.seed??2179,instrumentCase:options.instrumentCase,
+ const mission=body.id==='fiorina-161'?{...GROUND_SORTIE,unarmed:true}:GROUND_SORTIE;
+ const field=createFieldOperation({mission,patrolSite:localSite,seed:options.seed??2179,instrumentCase:options.instrumentCase,
   arsenal:options.arsenal,medical:options.medical,perks:options.perks??{},difficulty:options.difficulty??1,
   resume:restore?.field??null});
  const p=field.player;
@@ -159,7 +160,7 @@ export function createPlanetSite(options={}){
   suits&&s.survey.oxygen<=0&&(s.role==='marine'||s.role==='apc'&&s.survey.reserve<=0);
  if(s.rescue&&!stranded()&&!recovery.isolated())throw Error('Invalid landed rescue');
  const staging=()=>s.role==='apc'?s.apc:s.role==='marine'?p:s.main;
- travel=createSurfaceTraverse({s,domain,field,motors,team,actor:staging,plan,scatter,blueprint,refresh,renew});
+ travel=createSurfaceTraverse({s,domain,field,motors,team,actor:staging,guide:(target,q)=>facilities.guide(target,q),plan,scatter,blueprint,refresh,renew});
  const access=()=>s.role==='marine'?motors.access():null;
  function nearAction(){
   if(stranded())return 'rescue';
@@ -179,11 +180,11 @@ export function createPlanetSite(options={}){
   return probe.point&&planar(p,probe.point)<2?'probe':'scan';
  }
  function nearby(){
-  const q=staging(),home=motors.door('ship'),unit=motors.present()?motors.door('apc'):null;
+  const q=staging(),facility=facilities.read(q),home=motors.door('ship'),unit=motors.present()?motors.door('apc'):null;
   const probe=survey.pups();
   const probeContact=probe.point?{...travel.relative(q,probe.point),offline:probe.offline}:null;
   const beacons=s.survey.beacons.filter(b=>b.charge>0).map(b=>travel.relative(q,b));
-  return {action:nearAction(),route:{...travel.route.read(),sectors:travel.regions.count},geology:geology.read(q),post:operations?.read(q)??null,...(s.crew.length?{team:team.read()}:{}),facility:facilities.read(q),access:access()?.kind??null,home:travel.relative(q,home),
+  return {action:nearAction(),route:{...travel.route.read(),sectors:travel.regions.count},geology:geology.read(q),post:operations?.read(q)??null,...(s.crew.length?{team:team.read()}:{}),facility:facility?{...facility,...domain.route(q,domain.where(facility))}:null,access:access()?.kind??null,home:travel.relative(q,home),
    vehicle:unit?travel.relative(q,domain.parked(s.apc)?s.apc:unit):null,beacons,
    deposits:s.role==='marine'?survey.reports():[],probe:probe.phase,probeContact};
  }
@@ -252,6 +253,7 @@ export function createPlanetSite(options={}){
   }
   if(id==='pickup'){if(s.role!=='marine')return deny('foot');queued.use=true;queued.usePressed=true;return ok;}
   if(id==='fire'||id==='reload'||id==='grenade'||id==='dropWeapon'){
+   if(s.role==='marine'&&(!field.armed||p.unarmed))return deny('restricted');
    if(s.role!=='marine'&&!(sec(s)&&(id==='fire'||id==='reload')))return deny('seat');
    queued[id]=true;return ok;
   }
@@ -348,7 +350,7 @@ export function createPlanetSite(options={}){
   const c=land.observe(q);
   return {...c,speedMps:walking?Math.hypot(p.vx,p.vy,p.vz):s.role==='apc'?Math.abs(s.apc.speed):0,
    verticalMps:walking?p.vy:0,role:s.role,cutouts:geology.cutouts(q),sheltered:walking&&(facilities.sheltered||geology.sheltered),station:cabin?.station??(turret?.active?'turret':null),roll:q.roll??0,
-   fov:cabin?.active?cabin.station==='driver'?79:74:turret?.active?turret.optics().fov:walking&&s.aim&&!p.unarmed?magnifiedFov(64,field.optic?.zoom??1):64};
+   fov:cabin?.active?cabin.station==='driver'?79:74:turret?.active?turret.optics().fov:walking&&s.aim&&field.armed&&!p.unarmed?magnifiedFov(64,field.optic?.zoom??1):64};
  }
  function checkpoint({journal=false}={}){
   const base={version:1,bodyId:body.id,seed:body.seed??body.id,radiusM:body.radiusM,siteId:id,origin:{...origin}};

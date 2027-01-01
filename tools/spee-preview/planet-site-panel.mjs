@@ -111,7 +111,7 @@ export function siteActions(site,fr=true){
   if(site.field.smartMount){add('smartgunBrace');add('smartgunMode');}
   if(site.field.optic?.switchable)add('toggleOptic');
   if(site.field.availableWeapons.length>1)add('cycle');
-  if(!s.player.unarmed){add('fire');add('reload');add('grenade');add('dropWeapon');}
+  if(site.field.armed&&!s.player.unarmed){add('fire');add('reload');add('grenade');add('dropWeapon');}
  }else{
   add('leave',seated&&Math.abs(s.apc.speed)>.3?'halt':null);
   if(seated){
@@ -168,7 +168,7 @@ export function siteReadout(site,fr=true){
  }else if(walking){
   const d=n.deposits[0],am=site.field.ammoReading;
   if(d&&!(n.geology?.target==='drill'&&n.geology.active))lines.push((d.mineral?l(d.mineral):fr?'Gisement':'Deposit')+' · '+direction(d));
-  if(!s.player.unarmed&&am)status.push((fr?'Tir ':'Ammo ')+(am.exact?am.count+'/'+am.capacity:Math.round(am.fraction*100)+' %'));
+  if(site.field.armed&&!s.player.unarmed&&am)status.push((fr?'Tir ':'Ammo ')+(am.exact?am.count+'/'+am.capacity:Math.round(am.fraction*100)+' %'));
   lines.push('PUPS '+(probe.offline?siteReason('link',fr):Math.ceil(probe.charge)+' %')+' · '+(fr?'Balises ':'Beacons ')+r.stock.length+'/'+rules.beacons);
   if(n.probeContact)lines.push('PUPS · '+direction(n.probeContact));
   if(n.vehicle)lines.push('M577 · '+direction(n.vehicle));
@@ -193,7 +193,8 @@ export function siteReadout(site,fr=true){
  const objective=s.rescue?l('rescue')+' '+Math.ceil(s.rescue.left)+' s':(r.work?l(r.work.kind)+' '+r.work.time.toFixed(1)+' s':
   place?.work?l(place.work)+' '+place.left.toFixed(1)+' s':n.team?.work||n.team?.carry?crewTask:
   n.route?.open?routeTask:n.geology?.open&&!n.team?.open&&!n.post?.preview&&!n.post?.abort?geoTask:postTask?postTask:crewTask?crewTask:geoTask?geoTask:
-  place?.note?(fr?place.note.fr:place.note.en):routeTask&&!n.route.target.arrived?
+  place?.note?(fr?place.note.fr:place.note.en):n.route.target?.objective&&!place?.recorded?
+   l(n.route.target.objective)+' · '+direction(n.route.target):routeTask&&!n.route.target.arrived?
    (fr?'Trajet au sol · ':'Ground distance · ')+Math.round(n.route.metres)+' m':
   place&&walking&&!place.recorded&&!site.survey.pack().length?l(place.objective)+' · '+direction(place):
   walking?(site.survey.pack().length?fr?'Déposez les tubes au sas':'Stow samples at a hatch':fr?'Analysez le terrain':'Survey the ground'):

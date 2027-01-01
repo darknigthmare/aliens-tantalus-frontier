@@ -12,7 +12,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   zoom=bound(zoom*Math.exp(-event.deltaY*.001),.82,4.4);
  }
  function handle(id){
-  if(id==='panel')return menu('flight');
+  if(id==='panel')return menu(sim.record?'records':'flight');
   if(id==='trafficPanel')return menu('traffic');
   if(id==='airlock')return send('traffic',{action:'leave'});
   if(id==='surface')return menu('surface');
@@ -45,7 +45,7 @@ export function createSpaceControls({G,sim,look,opt,menu,send,recenter,aimed,tog
   const dx=look.yaw,dy=look.pitch;
   look.yaw=look.pitch=0;
   delete i.yaw;delete i.pitch;
-  if(hit('Tab')||H(8)){menu('flight');return;}
+  if(hit('Tab')||H(8)){menu(sim.record?'records':'flight');return;}
   if(hit('F2'))toggleHud();
   if(!site&&!s.plan&&s.mode!=='distress'&&hit('KeyU'))return menu('traffic');
   if(role==='visitor'){

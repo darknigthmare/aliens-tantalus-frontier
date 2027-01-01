@@ -9,6 +9,7 @@ import {box} from '../core/collision.mjs';
 import {getStructureProfile,GRID_UNIT_M} from '../core/citybuilder-catalog.mjs';
 import {deckedShip} from './wells.mjs';
 import {DERELICT_HULL_ENVELOPE,derelictHullBoxes} from './derelict-hull-envelope.mjs';
+import {createPalaSite} from './pala-station.mjs';
 import {createHadleyRpgSite} from './hadley-rpg-site.mjs';
 import {createDerelictRpgSite} from './derelict-rpg-site.mjs';
 
@@ -317,7 +318,8 @@ function firingLane(m,seed){
 }
 export function createMissionSite(mission,seed=2179){
  if(!Number.isSafeInteger(seed)||seed<0)throw Error('Invalid site seed');
- const site=mission.dispatch?dispatchComplex(mission,seed,indoorSite,rng):mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
+ const site=mission.id==='record-katanga'?createPalaSite(mission,seed,indoorSite,roomDepths):
+  mission.dispatch?dispatchComplex(mission,seed,indoorSite,rng):mission.id==='training-arsenal'?firingLane(mission,seed):['homage-hadley-rpg','homage-hadley-sentries-rpg'].includes(mission.id)?createHadleyRpgSite(mission,seed):mission.id==='homage-derelict-rpg'?createDerelictRpgSite(mission,seed,{indoorSite,roomDepths,hullBoxes:derelictHullBoxes}):['homage-hadley','homage-hadley-sentries'].includes(mission.id)?missionHadley(mission,seed):mission.id==='homage-derelict'?missionDerelict(mission,seed):mission.id==='archive-nostromo'?missionNostromo(mission,seed):mission.id==='archive-sulaco'?missionSulaco(mission,seed):mission.base?missionBase(mission,seed):mission.decks?deckedShip(mission,seed,{indoorSite,roomDepths}):mission.env==='surface'?missionSurface(mission,seed):missionInterior(mission,seed);
  setDoorModes(site,mission);
  if(mission.id==='training-arsenal'&&mission.course)prepareLane(site,mission.course);
  site.seed=seed;site.zeroG=site.airless=Boolean(mission.zeroG);site.underwater=Boolean(mission.underwater);

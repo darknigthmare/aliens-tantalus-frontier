@@ -29,7 +29,8 @@ function createProvider(body,n,allowWorker){
    worker.onmessageerror=fallback;
   }catch{fallback();}
  }
- const descriptor={id:body.id,seed:body.seed,kind:body.kind,radiusM:body.radiusM,pressurePa:body.pressurePa??body.atmosphere?.pressurePa};
+ const descriptor={id:body.id,seed:body.seed,kind:body.kind,radiusM:body.radiusM,epoch:body.epoch,climate:body.climate,
+  impactCentre:body.impactCentre,pressurePa:body.pressurePa??body.atmosphere?.pressurePa};
  function load(t,signal){
   if(closed||signal.aborted)return Promise.reject(Error('Cancelled'));
   return new Promise((resolve,reject)=>{

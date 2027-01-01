@@ -153,7 +153,7 @@ const G={mode:'title',career:null,slot:null,view:null,walker:null,op:null,approa
 const cancelHint=prefetchMenu(ui,modelStream,()=>G.fadeBusy);
 const S=()=>G.career.state;
 const known=new Map(),facts=fx=>{if(fx.act?.[0]==='apcCargo')return cargo.facts();if(!known.has(fx.id))known.set(fx.id,factsOf(G.career,fx));return known.get(fx.id);};
-const persist=()=>{known.clear();if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{return false;}return true;};
+const persist=()=>{known.clear();if(G.recording&&G.mode==='field')return horizon.records.saveField();if(G.career&&G.slot)try{saveCareer(store,G.slot,G.career);}catch{return false;}return true;};
 const say=(who,text,sec=4)=>{G.say={who,text,until:G.time+sec};};
 const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
 const capture=()=>{if(!touchDevice&&canvas.requestPointerLock)try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{/* drag to look instead */}canvas.focus();};
@@ -190,7 +190,7 @@ function hide(){closeStudio();ui.className='';ui.replaceChildren();G.panel=null;
 const sheet=(title,body,foot=[],w=820,onClose=hide)=>show('panel',h('section',{cls:'sheet',style:`--w:${w}px`,role:'dialog'},h('header',{},h('i',{cls:'leds','aria-hidden':'true'}),h('h2',{},title),onClose?btn(L('close'),onClose):null),h('div',{cls:'body'},body),foot.length?h('footer',{},foot):null));
 let backTo=null;
 
-function title(){G.transit=null;G.exercise=null;G.slot=null;
+function title(){G.transit=null;G.exercise=null;G.recording=null;G.slot=null;
  clearView();G.mode='title';G.career=null;audio.ambience(null);
  backdrop();
  const slots=listCareers(store),used=slots.filter(s=>!s.empty);
@@ -231,7 +231,7 @@ function optionsScreen(back){
  sheet(L('options'),h('div',{cls:'cols'},h('div',{},sel('lang','optLang',[['fr','Français'],['en','English']],()=>optionsScreen(back)),sel('layout','optLayout',[['azerty','AZERTY'],['qwerty','QWERTY']],()=>optionsScreen(back)),range('sens','optSens',.3,2.5,.1),range('volume','optVolume',0,1,.05),range('voice','optVoice',0,1,.05),range('fx','optFx',0,1,.05),range('amb','optAmb',0,1,.05),range('music','optMusic',0,1,.05),sel('quality','optQuality',[[0,L('low')],[1,L('mid')],[2,L('high')]],()=>optionsScreen(back)),sel('adaptive','optAdaptive',[[0,L('off')],[30,'30 FPS'],[60,'60 FPS']]),
   sel('atmosphere','optAtmosphere',yes),
   opt.quality?h('details',{cls:'graphic-options'},h('summary',{},L('optRendering')),sel('materials','optMaterials',yes),sel('contactAO','optContact',yes),sel('volumes','optVolumes',yes),sel('temporal','optTemporal',yes),sel('reflection','optReflection',yes),sel('bloom','optBloom',yes),sel('antialias','optAA',[['auto',L('optAAauto')],['edge',L('optAAedge')],['native','MSAA'],['off',L('off')]]),!imageCapabilities(renderer,opt.quality).hdr?h('p',{},L('optNoFloat')):null):null,range('fov','optFov',60,95,1),range('text','optText',.85,1.4,.05),sel('invert','optInvert',yes),sel('shake','optShake',yes),sel('subs','optSubs',yes),sel('screenM314','optM314',yes),sel('third','optThird',yes),sel('calm','optCalm',yes),sel('gore','optGore',yes),sel('body','sv_optBody',[[0,L('sv_full')],[1,L('sv_soft')],[2,L('off')]]),sel('aim','optAim',[[0,L('aimA')],[1,L('aimB')],[2,L('aimC')],[3,L('aimD')]]),
-  G.career?h('label',{cls:'field'},h('span',{},L('optAvp')),h('select',{on:{change:e=>{if(e.target.selectedIndex===1)G.career.avp.enableAvpOptIn({explicitConsent:true});else G.career.avp.disableAvp?.();persist();}}},[L('off'),L('on')].map((n,i)=>h('option',{selected:Boolean(G.career.avp.state.enabled)===Boolean(i)},n)))):null),
+  G.career&&!G.recording?h('label',{cls:'field'},h('span',{},L('optAvp')),h('select',{on:{change:e=>{if(e.target.selectedIndex===1)G.career.avp.enableAvpOptIn({explicitConsent:true});else G.career.avp.disableAvp?.();persist();}}},[L('off'),L('on')].map((n,i)=>h('option',{selected:Boolean(G.career.avp.state.enabled)===Boolean(i)},n)))):null),
   h('div',{},h('h3',{style:'margin-top:0'},L('controls')),h('dl',{},BINDINGS.map(([k,codes])=>[h('dt',{},L(k)),h('dd',{},codes.map(c=>/^Key|^Shift|^Space/.test(c)?btn(keyName(c),()=>{G.rebind={code:c,back:()=>optionsScreen(back)};sheet(L(k),h('p',{},L('pressKey')),[],420,null);},{cls:'key'}):keyName(c)))])),h('p',{},L('rebind')),h('h3',{},'P-5000'),
     h('p',{},pair(['Clics gauche et droit pour frapper, ensemble pour un coup double.','Left and right click strike. Press both for a double strike.'])),
     h('dl',{},LOADER_KEYS.map(([action,key,fr,en])=>[h('dt',{},pair([fr,en])),
@@ -291,7 +291,7 @@ const sticky={crouch:false,sprint:false,aim:false};let padPrev=[];
 const medic=createMedPodMode({G,canvas,hud,look,opt,release,clearKeys,audio,persist,hide,say,L});
 const tactile=createAccessMode({G,canvas,opt,h,release,clearKeys,audio,persist,keyName,touchDevice,L,say});
 const flight=createPatrolMode({T,G,scene,camera,renderer,qualities:QUALITY,opt,h,btn,show,sheet,ui,hide,cut:(fn,veil)=>cut(fn,veil,fn===title?'title':G.slot?'decks':'patrol'),title,enterHub,openStudio,optionsScreen,audio,persist,clearView,keyName,touchDevice,look,keys,pressed,touch,enterOrbit:()=>horizon.begin()});
-const horizon=createSpaceMode({T,G,scene,camera,renderer,opt,h,btn,show,sheet,ui,hide,cut,title,audio,store,flight,earthMaps:()=>earthMaps(),persist,clearView,keyName,touchDevice,look,pressed,touch,clearKeys,optionsScreen});
+const horizon=createSpaceMode({T,G,startField,scene,camera,renderer,opt,h,btn,show,sheet,ui,hide,cut,title,audio,store,flight,earthMaps:()=>earthMaps(),persist,clearView,keyName,touchDevice,look,pressed,touch,clearKeys,optionsScreen});
 const watchMode=createFirstWatchMode({opt,h,audio,ui,hud,touch:$('touch'),release,clearKeys,persist,finish(phase){
  const pad=navigator.getGamepads?.().find?.(g=>g?.connected&&g.mapping==='standard');
  padPrev=pad?.buttons.map(b=>b.pressed)??[];
@@ -386,7 +386,8 @@ function pauseScreen(){
   G.mode==='field'&&G.op.dispatch?.phase==='complex_exploration'?btn(L('ds_withdraw'),radioPanel.withdraw,{'data-dispatch-emergency':''}):null,
   hasInstruments()?btn(L('gearTitle'),reconScreen,{'data-gear':''}):null,
   G.exercise?btn(L('storesBack'),leaveRange,{cls:'main'}):null,
-  G.mode==='eva'?btn(L('v_reel'),()=>{hide();G.eva.reel();},{cls:'bad'}):null,G.mode==='orbit'?btn(L('recall'),()=>{hide();G.orbit.recall();},{cls:'bad'}):null,f&&!G.exercise?btn(L('quitMission'),()=>{G.career.abandon(G.mode==='field'?G.op?.checkpoint():undefined);persist();cut(()=>enterHub('C'));},{cls:'bad'}):null,btn(L('backTitle'),()=>{if(G.mode==='field'&&G.op.status==='active')G.career.recordCheckpoint(G.op.checkpoint());persist();cut(title);}),btn(L('launcherReturn'),returnToLauncher,{'data-game-launcher-return':''}))));
+  G.recording?btn(opt.lang==='en'?'Return to terminal':'Retour au terminal',horizon.records.returnToShip,{cls:'main','data-record-leave':''}):null,
+  G.mode==='eva'?btn(L('v_reel'),()=>{hide();G.eva.reel();},{cls:'bad'}):null,G.mode==='orbit'?btn(L('recall'),()=>{hide();G.orbit.recall();},{cls:'bad'}):null,f&&!G.exercise&&!G.recording?btn(L('quitMission'),()=>{G.career.abandon(G.mode==='field'?G.op?.checkpoint():undefined);persist();cut(()=>enterHub('C'));},{cls:'bad'}):null,btn(L('backTitle'),()=>{if(G.mode==='field'&&G.op.status==='active')G.career.recordCheckpoint(G.op.checkpoint());persist();cut(title);}),btn(L('launcherReturn'),returnToLauncher,{'data-game-launcher-return':''}))));
 }
 
 // --- Aboard VESTA-6 -------------------------------------------------------------------------------------------------------
@@ -940,7 +941,7 @@ function weaponHud(op,w,a,action,profile,heat,detail){
 function startField(options=null,landing=null){
  const o=options??G.career.fieldOptions(),m=o.mission;clearView();G.mode='field';G.op=createFieldOperation(o);if(landing)G.career.roughLanding(landing.quality);if(landing?.damage){G.op.player.health=Math.max(20,G.op.player.health-landing.damage);}
  if(m.dispatch&&!o.resume){G.career.recordCheckpoint(G.op.checkpoint());persist();}
- G.view=createGameView(T,scene,camera,G.op.site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality],profile:G.career.profile,wardrobe:G.career.dress,op:G.op});if(query.has('auto'))G.auto=createAutopilot(G.op,{immortal:true});
+ G.view=createGameView(T,scene,camera,G.op.site,{lang:()=>opt.lang,renderer,sky:missionSky(m),hazard:m.hazard,quality:QUALITY[opt.quality],profile:G.career.profile,wardrobe:o.wardrobe??G.career.dress,op:G.op});if(query.has('auto'))G.auto=createAutopilot(G.op,{immortal:true});
  cargo.enterField(G.op,G.view,o);look.yaw=G.op.player.yaw;look.pitch=0;audio.setMuffle(G.op.site.airless||G.op.site.underwater);audio.ambience(G.op.environment.kind!=='clear'?null:m.env==='surface'?(['rain','storm'].includes(missionSky(m))?'rain':'wind'):'dark');hide();say(tr(m),o.ride===false&&!o.m577Cargo&&!o.resume?.m577Cargo?`${brief(m)} ${L('vh_none')}`:brief(m),7);
 }
 const objText=()=>{if(G.op.dispatch)return distressStatus(G.op,opt.lang);const o=G.op.objective;return o?tr(o)+(o.stage==='hh_medlab'&&G.op.specimens.length?` · ${G.op.specimens.filter(q=>q.recorded).length} / ${G.op.specimens.length}`:''):L('extract');};
@@ -996,6 +997,7 @@ function fieldEvents(){
 }
 function debrief(r){
  if(G.mode!=='field')return;G.mode='debrief';
+ if(G.recording)return horizon.records.debrief(r);
  if(G.exercise){
   if(r.course)return rangeReport({h,btn,sheet,lang:opt.lang,result:r,entry:G.exercise,back:leaveRange});
   sheet(L('storesScore'),[h('h2',{},r.kills+' / 6'),h('p',{},L('accuracy')+' '+(r.shots?Math.round(r.hits/r.shots*100):0)+' % · '+r.seconds+' s')],

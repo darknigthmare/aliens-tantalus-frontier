@@ -116,6 +116,7 @@ export function outposts(body){
  else if(body.id==='earth')list=CITIES.map(([fr,en,a,b],i)=>marker(body,{id:'earth:city:'+i,fr,en,lat:a*DEG,lon:b*DEG,
   kind:'city',major:i<24,source:'natural-earth'}));
  else if(['moon','mars'].includes(body.id))list=heritage(body);
+ else if(body.archiveSites?.length)list=body.archiveSites.map(site=>marker(body,site));
  else list=remote(body);
  cache.set(body,lock(list));return list;
 }

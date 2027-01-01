@@ -1,6 +1,7 @@
 // Persistent stars and bodies. Separate astronomical data, the authored map,
 // and procedural sights. Opening a chart never generates all their planets.
 import {WORLDS} from './catalog.mjs';
+import {RECORD_SYSTEMS,recordedBodies} from './recorded-sites.mjs';
 import {NEARBY_STARS} from './nearby-stars.mjs';
 import {generateSystem,stellarSeed} from '../core/galaxy.mjs';
 import {LOCAL,LANDMARKS,sectorOf,skyHash,randomSky,addressOf,parseAddress,sectorSeed,
@@ -41,7 +42,7 @@ function starData(source,name){
 function signedPoint(id,name,coords,star,type,fields={}){
  return {id,name,fr:name,en:name,sector:LOCAL,localLy:coords,positionLy:coords,star,source:type,...fields};
 }
-function catalogue(nearby){
+function catalogue(nearby,year){
  const list=[signedPoint('sol','Sol',[0,0,0],starData(SOLAR_SYSTEM.star,'Sol'),'astronomy',{home:'earth',code:HEX_ORIGIN})];
  for(const [id,p] of Object.entries(WORLDS)){
   const name=p.fr.split(',')[0],star=starData({id:id+'-star',massKg:MS*(1+.07*Math.sin(p.x)),temperatureK:5510+Math.round(315*Math.cos(p.y))},id);
@@ -53,6 +54,10 @@ function catalogue(nearby){
   // Do not retain planetary arrays in a point-cloud vertex.
   const {planets:omitted,...star}=source;
   list.push(signedPoint(id,name,[x,y,z],starData({...star,id:id+'-star'},name),'astronomy',{fr,en,sourceRef:source.sourceRef,home:planets[0]?.id??null}));
+ }
+ if(year!==null)for(const {id,fr,en,coords,home,legacyId,sourceRef} of RECORD_SYSTEMS){
+  if(list.some(q=>q.id===id))throw Error('Duplicate historical sector');
+  list.push(signedPoint(id,fr,coords,starData({id:id+'-star'},fr),'homage',{fr,en,home,sourceRef,legacyId}));
  }
  return list;
 }
@@ -155,9 +160,10 @@ function equipSystem(point,raw){
  return {...raw,star,point,home:lookup.get(point.home)??raw.bodies.find(o=>o.landable)??raw.bodies[0],
   has:id=>lookup.has(id),body,pos,vel};
 }
-export function createStellarAtlas({seed=STAR_SEED,nearby=NEARBY_STARS}={}){
+export function createStellarAtlas({seed=STAR_SEED,nearby=NEARBY_STARS,year=null}={}){
  if(!Number.isSafeInteger(seed))throw Error('Invalid catalogue seed');
- const named=catalogue(nearby),fixed=new Map(named.map(q=>[q.id.toUpperCase(),q]));
+ if(year!==null&&(!Number.isSafeInteger(year)||year<2000||year>2500))throw Error('Invalid epoch');
+ const named=catalogue(nearby,year),fixed=new Map(named.map(q=>[q.id.toUpperCase(),q]));
  const known=new Map(nearby.map(q=>[q.id,q.planets]));
  const systems=new Map();
  function glimpse(address){
@@ -176,8 +182,9 @@ export function createStellarAtlas({seed=STAR_SEED,nearby=NEARBY_STARS}={}){
   let sys=systems.get(p.id);
   if(sys)systems.delete(p.id);
   else{
-   const data=p.id==='sol'?SOLAR_SYSTEM:p.source==='ophir'?ophirSystem(p):remoteSystem(p,known.get(p.id));
-   sys=equipSystem(p,data);
+   const data=p.id==='sol'?SOLAR_SYSTEM:p.source==='ophir'?ophirSystem(p):
+    p.source==='homage'?{id:p.id,star:p.star,name:p.name,bodies:[],source:p.source}:remoteSystem(p,known.get(p.id));
+   sys=equipSystem(p,year===null?data:recordedBodies(data,year,planet));
   }
   systems.set(p.id,sys);
   if(systems.size>8)systems.delete(systems.keys().next().value);
@@ -218,6 +225,6 @@ export function createStellarAtlas({seed=STAR_SEED,nearby=NEARBY_STARS}={}){
   }
   return stars.sort((a,b)=>a.distanceLy-b.distanceLy||a.id.localeCompare(b.id)).slice(0,n);
  }
- return {get,glimpse,visible,nearby:close,named,landmarks:LANDMARKS,seed,
+ return {get,glimpse,visible,nearby:close,year,named,landmarks:LANDMARKS,seed,
   sector:address=>sectorOf(glimpse(address).sector),stats:()=>({resident:systems.size,ids:[...systems.keys()]})};
 }

@@ -39,8 +39,15 @@ const gas={...earth,T:165,mass:.0023,bounds:[40,300,450,1800],deck:[1.4,32],ice:
 const frost={...methane,T:44,mass:.028,bounds:[5,28,90,550],deck:[.45,3.8],ice:[23,40],
  cloud:.11,ray:[.000047,.000138,.00035],mie:.000013,sky:[.26,.46,1],haze:[.42,.59,1],
  fog:.00000018,glow:.055,aurora:0,wind:4,colour:[.65,.78,1],dust:0};
+// Fictional weather for the physical homage sites. Composition, density
+// and terrain stay available to the flight instruments and to the EVA team.
+const ash={...earth,sky:[.21,.32,.49],haze:[.48,.46,.48],cloud:.94,mie:.011,wind:39,fog:.00014};
+const soot={...earth,sky:[.32,.19,.11],haze:[.46,.34,.24],cloud:.96,mie:.019,wind:20,fog:.00024,dust:.66};
 const worlds={
  earth,mars:dusty,venus:acid,titan:methane,jupiter:gas,
+ 'lv-426':ash,lethe:ash,'fiorina-161':soot,'lv-410':soot,
+ 'lv-223':{...earth,dust:1,wind:58,sky:[.41,.4,.4],haze:[.5,.4,.34],cloud:.44,mie:.017,fog:.00028},
+ 'planet-4':{...earth,sky:[.37,.54,.73],haze:[.72,.8,.71],cloud:.82,fog:.0002},
  saturn:{...gas,T:134,wind:320,colour:[1,.9,.7],cloud:.84},
  uranus:{...gas,T:76,wind:160,colour:[.46,.92,.99],haze:[.38,.85,.96],sky:[.22,.71,.95]},
  neptune:{...gas,T:72,wind:340,colour:[.35,.61,1],haze:[.24,.42,.9],sky:[.16,.33,.79]},

@@ -40,7 +40,7 @@ export function makeOrbitalSites(system,body){
  const orbit=fixed({...base,radiusM,rate:Math.sqrt(body.mu/radiusM**3)});
  const turn=r()*TAU;
  const items=ORBITAL_KINDS.map((kind,k)=>{
-  const [fr,en=fr]=names[k],label=kind==='port'?'PT':kind==='wreck'?'WR':kind==='relay'?'RL':kind==='rescue'?'SAR':'AX';
+  const [fr,en=fr]=body.stationNames?.[kind]??names[k],label=kind==='port'?'PT':kind==='wreck'?'WR':kind==='relay'?'RL':kind==='rescue'?'SAR':'AX';
   const a=turn+(k-1)*Math.PI/2+.24*(r()-.5),dist=1030+450*r();
   const pos=fixed(k===0?V():V(-48+90*r(),dist*Math.sin(a),dist*Math.cos(a)));
   const skin=kind==='port'?(haven?'haven':'port'):kind==='rescue'?'distress':kind;

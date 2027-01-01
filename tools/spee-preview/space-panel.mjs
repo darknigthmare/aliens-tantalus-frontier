@@ -1,3 +1,4 @@
+import {recordPanel,recordPrompt} from './record-panel.mjs';
 import {trafficPanel} from './traffic-panel.mjs';
 import {trafficWord,trafficAction} from '../../src/spee/game/orbital-labels.mjs';
 import {chartControls} from './chart-controls.mjs';
@@ -21,6 +22,7 @@ function flightPanel(m){
  const noReserve=v.fuel<spec.tank*.243;
  const transitTitle=f.traveling?sim.atlas.get(s.plan.to??s.systemId).body(s.plan.targetId):null;
  const controls=section(a?a.role:l('Manœuvres','Manoeuvres'),h('h3',{},a?a.objective:word(s.mode,fr)),
+  sim.record?row(key(recordPrompt(sim,fr),()=>open('records',{record:sim.record.id}),'record-current',{cls:'main'})):null,
   sim.flightDeck?.available?row(action('flightDeck',l('I · Instruments du pilote','I · Pilot instruments'),'open')):null,
   !site&&!s.plan&&s.mode!=='distress'?row(
    key(l('U · Trafic orbital','U · Orbital traffic'),()=>open('traffic',{orbital:null}),'traffic',{cls:s.mode==='traffic'?'main':''}),
@@ -169,7 +171,7 @@ function helpPanel(m){
    [l('Manette · panneau','Gamepad · menu'),'Select'],[l('Monter / descendre','Up / down'),'A / B'],
    [l('Action','Use'),'X'],[l('Appareil photo','Camera'),'R3'],[l('Poussée','Boost'),'L3']))};
 }
-const pages={flight:flightPanel,traffic:trafficPanel,system:systemPanel,stars:stellarPanel,surface:surfacePanel,log:logPanel,help:helpPanel};
+const pages={records:recordPanel,flight:flightPanel,traffic:trafficPanel,system:systemPanel,stars:stellarPanel,surface:surfacePanel,log:logPanel,help:helpPanel};
 export function createSpacePanel(deps){
  const {sim,opt,h,btn,show,hide,save,send,leave,options}=deps;
  const state={star:null,body:null,marker:null,starGroup:null};
@@ -191,17 +193,19 @@ export function createSpacePanel(deps){
   const fr=opt.lang!=='en',l=(a,b)=>fr?a:b;
   if(focus)Object.assign(state,focus);
   const controls=chartControls({h,l,btn});
-  const m={...deps,fr,l,open,go,state,...controls};
+  const m={...deps,fr,l,open,go,close,state,...controls};
   const {badge,key}=controls;
   const tabs=[['flight',l('Pilotage','Flight')],['surface',l('Surface','Surface')],['system',l('Système','System')],
     ['stars',l('Étoiles','Stars')],['log',l('Journal','Log')],['help',l('Aide','Help')]];
+  if(!deps.duty&&deps.records)tabs.splice(4,0,['records',l('Archives','Records')]);
+  else if(id==='records')id='flight';
   const title=asName(sim.body,fr),system=sim.system.id;
   const msg=h('span',{'data-nav-status':'',role:'status'});
   const section=h('section',{cls:'nav-screen',role:'dialog','aria-label':l('Navigation du Vesta','Vesta navigation')},
-   h('header',{},h('div',{},badge(sim.s.localOnly?l('VESTA-6  /  PATROUILLE','VESTA-6  /  ON DUTY'):l('VESTA-6  /  VOL LIBRE','VESTA-6  /  FREE FLIGHT')),
+   h('header',{},h('div',{},badge(sim.record?sim.record.year+'  /  '+l('ARCHIVES','RECORDS'):sim.s.localOnly?l('VESTA-6  /  PATROUILLE','VESTA-6  /  ON DUTY'):l('VESTA-6  /  VOL LIBRE','VESTA-6  /  FREE FLIGHT')),
     h('h2',{},title,h('small',{},'  /  '+system))),h('time',{},clockUTC(sim.s.stamp)),
     key(l('Reprendre','Resume')+'  ×',close,'close')),
-   h('nav',{},...tabs.map(([k,label])=>btn(label,()=>open(k),{'data-space-tab':k,'aria-pressed':String(id===k),cls:k===id?'picked':''}))),
+   h('nav',{cls:tabs.length>6?'nav-with-records':''},...tabs.map(([k,label])=>btn(label,()=>open(k),{'data-space-tab':k,'aria-pressed':String(id===k),cls:k===id?'picked':''}))),
    h('div',{cls:'body nav-body'}),
    h('footer',{},key(l('Options','Options'),()=>{dispose();options(()=>open(id));},'settings'),
     msg,key(deps.storage?l('Sauver et quitter','Save and quit'):l('Quitter l’exercice','Leave exercise'),leave,'quit')));

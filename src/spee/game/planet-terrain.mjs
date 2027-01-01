@@ -69,18 +69,19 @@ function tint(a,b,t){
 const profiles=new WeakMap();
 export function terrainProfile(body){
  const previous=profiles.get(body),revision=mapRevision(body);
- if(previous&&previous.revision===revision&&previous.seed===body.seed&&previous.id===body.id&&previous.kind===body.kind&&previous.radiusM===body.radiusM&&previous.pressurePa===body.pressurePa)return previous;
+ if(previous&&previous.revision===revision&&previous.epoch===body.epoch&&previous.seed===body.seed&&previous.id===body.id&&previous.kind===body.kind&&previous.radiusM===body.radiusM&&previous.pressurePa===body.pressurePa)return previous;
  validate(body,0,0);
  const {kind,id,radiusM:r}=body;
  const gas=kind==='gas'||kind==='gas_giant',star=kind==='star',ice=kind==='ice'||['europa','ganymede','callisto','enceladus','triton','mimas','tethys','dione','rhea','ariel','umbriel','oberon','titania'].includes(id),earth=id==='earth';
  const water=earth||kind==='ocean',air=(body.pressurePa??body.atmosphere?.pressurePa??0)>1200;
- const dry=!water&&!ice&&(!air||id==='mars'||id==='venus'||id==='titan');
+ const dry=!water&&!ice&&(!air||id==='mars'||id==='venus'||id==='titan'||['ash','silica','soot'].includes(body.climate));
  const impact=dry||ice||kind==='moon';
  const scale=Math.min(1,r/1.2e6),max=star||gas?0:Math.min(.047*r,revision?12500:21500*scale);
- const p={id,kind,seed:body.seed,pressurePa:body.pressurePa,radiusM:r,revision,hash:seedOf(body),scale,gas,star,ice,water,dry,impact,air,
+ const sediment={ash:[0x1d2123,0x959183],silica:[0x252229,0x9e9387],soot:[0x302620,0xa37254]}[body.climate];
+ const p={id,kind,seed:body.seed,epoch:body.epoch,impactCentre:body.impactCentre?terrainFrame(...body.impactCentre).up:null,pressurePa:body.pressurePa,radiusM:r,revision,hash:seedOf(body),scale,gas,star,ice,water,dry,impact,air,
   minM:water?0:-max,maxM:max,
-  palette:id==='mars'?[0x6c362a,0xd38756]:id==='venus'?[0x764c32,0xc49458]:id==='io'?[0x986127,0xe9d694]:id==='titan'?[0x624521,0xcd8c42]:ice?[0x7d8f9e,0xdbe1e6]:
-   id==='moon'||id==='mercury'?[0x393638,0xb6b1a6]:dry?[0x403632,0xb9a382]:[0x283729,0x899455]};
+  palette:sediment??(id==='mars'?[0x6c362a,0xd38756]:id==='venus'?[0x764c32,0xc49458]:id==='io'?[0x986127,0xe9d694]:id==='titan'?[0x624521,0xcd8c42]:ice?[0x7d8f9e,0xdbe1e6]:
+   id==='moon'||id==='mercury'?[0x393638,0xb6b1a6]:dry?[0x403632,0xb9a382]:[0x283729,0x899455])};
  profiles.set(body,p);return p;
 }
 // Sample a direction directly. Providing out requests the visual channels in
@@ -119,15 +120,27 @@ export function terrainSample(body,p,x,y,z,out=null){
  const mid=noise(s+16,x,y,z,6440*f)*37+noise(s+17,x,y,z,21013*f)*11+noise(s+18,x,y,z,75430*f)*3.25;
  const local=noise(s+19,x,y,z,r/21)*.78+noise(s+20,x,y,z,r/5.9)*.21+noise(s+21,x,y,z,r/1.72)*.045;
  const relief=(continent*6700+basin*1260+ridge*4020+cr+rough*(high+mid)-(p.kind==='ocean'?2300:water?1480:0));
- const raw=Math.max(-p.maxM,Math.min(p.maxM,scale*relief+(scale<.05?scale*20:1)*rough*local));
+ // Acheron after 2179. Evaluate the same limited footprint on the collision
+ // mesh, the chart and every LOD. Chord length stays stable at metre scale.
+ let depression=0;
+ if(p.impactCentre){
+  const [u,v,w]=p.impactCentre;
+  const d2=(x-u)**2+(y-v)**2+(z-w)**2;
+  if(d2<(2180/r)**2){
+   const d=Math.sqrt(d2)*r;
+   depression=-284*(1-ramp(690,1620,d))+82*ramp(1350,1670,d)*(1-ramp(1670,2180,d));
+  }
+ }
+ const raw=Math.max(-p.maxM,Math.min(p.maxM,scale*relief+(scale<.05?scale*20:1)*rough*local+depression));
  const h=water?Math.max(0,raw):raw;
  if(out){
   // Ophir has authored hydrology (Solstice pastures and the rain basin at
   // Silent Colony). The same bias is read by the near-field biome sampler.
   const bias=p.id==='OR-41'?.33:p.id==='OR-12'?.14:0;
   const moisture=noise(s+68,x,y,z,19)*.36+.5-.21*continent+bias,temperature=1-Math.abs(y)-Math.max(0,raw)/(15500*scale);
-  out.moisture=moisture;out.impactM=cr*scale;
+  out.moisture=moisture;out.impactM=cr*scale+depression;
   let color=tint(...p.palette,clamp(.48+.19*basin+.34*continent+.11*spine+.14*ridge));
+  if(depression)color=tint(color,depression<0?0x0d1117:0x72594c,ramp(0,160,Math.abs(depression))*.78);
   if(!p.dry&&!p.ice){
    color=tint(0xd0aa6f,color,ramp(.25,.58,moisture));
    color=tint(color,0x746e64,ramp(850,2950,raw/scale)*.87);

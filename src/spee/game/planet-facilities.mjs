@@ -95,6 +95,17 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   }
   return best;
  }
+ // While on foot the last metres lead to the switch, hatch or terminal.
+ // Keep the map marker fixed and the saved address independent of the current task.
+ function guide(target,actor){
+  const q=known.get(target.id);
+  if(s.role!=='marine'||!q||q.inactive||!q.control||!sites.includes(q))return null;
+  // A landing pad may carry the same place id. An explicit point stays a point.
+  const d=target.lon-q.marker.lon;
+  if(Math.abs(target.lat-q.marker.lat)>1e-10||Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>1e-10)return null;
+  const {part,action}=task(q),a=point(q,part,actor);
+  return a?{point:a,action}:null;
+ }
  function read(actor){
   const hit=contact(),q=hit?.q??known.get(r.target);
   if(!q)return null;
@@ -172,6 +183,6 @@ export function createPlanetFacilities({s,land,field,plan,chart,emit}){
   if(!point(q,w.part,p)||w.part!==task(q).part||w.action!==task(q).action&&
     !(w.action==='siteBack'&&task(q).action==='siteChannel'))throw Error('Invalid facility task');
  }
- return {sites,registry,read,contact,command,step,cancel,contain,get busy(){return !!r.work;},
+ return {sites,registry,read,guide,contact,command,step,cancel,contain,get busy(){return !!r.work;},
   get sheltered(){return s.role==='marine'&&sites.some(q=>within(p,q)&&p.y<q.y+3.52);}};
 }

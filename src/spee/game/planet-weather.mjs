@@ -52,7 +52,7 @@ function surface(frame,p,x,y,z,c,lon){
  const marine=.46*hit.water+.54*moisture;
  const humid=clamp(.65+.25*marine-.35*arid+.15*rise-.26*polar-.14*high);
  const id=body.id;
- const sulfur=id==='venus'||(p.temperature>485&&body.atmosphere?.composition?.SO2>0);
+ const sulfur=id==='venus'||body.climate==='soot'||(p.temperature>485&&body.atmosphere?.composition?.SO2>0);
  const biome=p.bands?'gas':id==='titan'?'methane':sulfur?'acid':
   id==='mars'||p.dust===1?'dust':q.ice||polar>.7||p.temperature<196?'ice':
   hit.water?'ocean':high>.48?'alpine':humid<.445?'arid':humid>.66?'humid':'temperate';

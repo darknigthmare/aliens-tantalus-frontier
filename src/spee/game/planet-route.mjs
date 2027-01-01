@@ -7,7 +7,7 @@ const ok={ok:true},deny=reason=>({ok:false,reason});
 const clean=(s,backup)=>typeof s==='string'&&s.trim()?s.replace(/[\x00-\x1f]/g,' ').slice(0,116):backup;
 const mark=(id,kind,point,fr,en)=>({id,kind,...direction(point),fr,en});
 
-export function createSurfaceRoute({s,domain,field,motors,actor}){
+export function createSurfaceRoute({s,domain,field,motors,actor,guide}){
  const {t}=domain;
  let open=false,index=0;
  function waypoints(extras=false){
@@ -32,6 +32,8 @@ export function createSurfaceRoute({s,domain,field,motors,actor}){
  }
  function destination(){
   if(!t.target)return null;
+  const task=!t.target.track&&guide?.(t.target,actor());
+  if(task)return describe({...t.target,...direction(domain.where(task.point)),kind:'route',objective:task.action});
   const live=t.target.track&&waypoints(true).find(a=>a.id===t.target.track);
   const p=live?{...t.target,...direction(live)}:t.target;
   return describe({...p,kind:'route'});

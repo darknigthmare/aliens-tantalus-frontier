@@ -2136,6 +2136,15 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 
 // SPEE V150: exact reviewed source paths, never admitted to the legacy build.
 const SPEE_SOURCE_FILES_V150 = new Set([
+  "docs/spee/V226_ARCHIVES_PHYSIQUES.md",
+  "scripts/verify-spee-recorded-sites-v226.mjs",
+  "src/spee/game/pala-station.mjs",
+  "src/spee/game/record-flight.mjs",
+  "src/spee/game/record-issue.mjs",
+  "src/spee/game/recorded-sites.mjs",
+  "tools/spee-preview/flight-records.mjs",
+  "tools/spee-preview/record-panel.mjs",
+  "tools/spee-preview/verify-records-browser.mjs",
   "docs/spee/V226_VISIBILITE_INTERIEURE.json",
   "docs/spee/V226_VISIBILITE_INTERIEURE.md",
   "src/spee/rendering/interior-bounds.mjs",

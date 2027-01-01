@@ -1,3 +1,5 @@
+import {archiveStage} from '../../src/spee/game/record-flight.mjs';
+import {recordPrompt} from './record-panel.mjs';
 import {trafficWord,trafficCue} from '../../src/spee/game/orbital-labels.mjs';
 import {hangarLegend} from '../../src/spee/game/carrier-bay.mjs';
 import {groundCue} from './ground-bearing.mjs';
@@ -36,13 +38,14 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const [id,label]=defaultAction(sim,fr),role=f.role,cabin=sim.site?.cabin,inside=cabin?.active&&!sim.site.stranded();
   const orbital=f.traffic?.status;
   const scanning=role==='marine'&&id==='use'&&caption?.actionKey==='scan';
-  const config=[role,f.station,s.mode,orbital?.phase,sim.site?.cargo?.state.phase,id,label,scanning,opt.lang,opt.layout,s.camera].join('|');
+  const bearingArms=role==='marine'&&sim.site.field.armed&&!sim.site.field.player.unarmed;
+  const config=[role,bearingArms,f.station,s.mode,orbital?.phase,sim.site?.cargo?.state.phase,id,label,scanning,opt.lang,opt.layout,s.camera].join('|');
   if(config===oldKeys)return;
   oldKeys=config;
   const tap=(cmd,code,text,cls='')=>btn([code?h('kbd',{},code==='Enter'?'↵':keyName(code)):null,h('span',{},text)],()=>handle(cmd),
    {cls,'data-helm':cmd,tabIndex:-1});
   const go=tap('primary','Enter',label,'priority');
-  const menu=tap('panel','Tab',l('Poste','Console'));
+  const menu=tap('panel','Tab',sim.record?l('Archives','Records'):l('Poste','Console'));
   const camera=tap('camera','KeyB',l('Vue','View'));
   const bay=tap(sim.site?.cargo?.state.phase==='deployed'?'load':'deploy','KeyK',l('Soute','Bay'));
   const surface=tap('surface','KeyM',l('Carte','Chart'));
@@ -50,7 +53,7 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
   const utility=scanning?tap('surface',null,l('Carte','Chart')):tap('scan','KeyO',l('Analyse','Scan'));
   const traffic=tap('trafficPanel','KeyU',l('Trafic','Traffic'));
   if(orbital)input.replaceChildren(orbital.visitor?tap('airlock','KeyX',l('Sas','Airlock')):camera,go,
-   orbital.durationS?tap('return','KeyR',l('Retour','Return')):traffic);
+   sim.record?menu:orbital.durationS?tap('return','KeyR',l('Retour','Return')):traffic);
   else input.replaceChildren(...(inside?f.station==='transfer'?[menu]:[walk,go,menu]:sim.site?
    [role==='marine'?utility:role==='apc'?tap('turret','KeyT',l('Tourelle','Turret')):bay,go,menu]:
     [camera,go,...(touchDevice||s.plan?[]:[surface]),menu]));
@@ -77,9 +80,9 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    else if(f.station==='command')hands.append(tap('cabMember',null,l('Canal','Link')),tap('cabView',null,l('Casque','Helmet')),tap('cabPage',null,l('Écran','Page')),tap('cabOrder',null,l('Ordre','Order')));
    else if(f.station!=='transfer')hands.append(tap(cabin.unit()==='apc'?'cabDriver':'cabPilot',null,l('Piloter','Pilot')));
   }else if(role==='marine'||f.station==='turret'){
-   hands.append(hold('Mouse0',l('Tir','Fire')),hold('Mouse2',l('Viser','Aim')),tap('reload',null,'R'));
-   if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'),
-    btn('Kit',()=>{touchKey('KeyY',true);touchKey('KeyY',false);},{'data-helm':'kit',tabIndex:-1}));
+   if(role!=='marine'||bearingArms)hands.append(hold('Mouse0',l('Tir','Fire')),hold('Mouse2',l('Viser','Aim')),tap('reload',null,'R'));
+   if(role==='marine')hands.append(hold('Space','↑'),hold('ShiftLeft','⇈'));
+   if(role==='marine'&&sim.site.field.armed)hands.append(btn('Kit',()=>{touchKey('KeyY',true);touchKey('KeyY',false);},{'data-helm':'kit',tabIndex:-1}));
   }else if(role==='apc')hands.append(hold('Mouse2',l('Frein','Brake')),...(cabin?[tap('cabCamera',null,l('Intérieur','Cab'))]:[]));
   else hands.append(tap('return',null,l('Retour','Return')),tap('flightDeck',null,'CRT'));
  }
@@ -165,7 +168,10 @@ export function createSpaceHUD({h,btn,T,sim,ui,opt,duty,keyName,handle,touchDevi
    g?(f.hangar?.moving?hangarLegend(f.hangar.phase,fr):word(g.type,fr))+'  ·  '+duration(g.durationS-g.elapsed,fr):
    s.mode==='distress'?word(s.distress,fr):f.moored?(duty&&sim.canReturn?l('N  /  Pont C','N  /  Deck C'):l('T  /  Viser un astre     C  /  Étoiles proches','T  /  Aim at a body     C  /  Nearby stars')):
    caption?.objective??(s.mode==='station'?l('Poussée pour prendre la main','Apply thrust to take control'):l('P  /  Mode   G  /  Train   R  /  Retour','P  /  Mode   G  /  Gear   R  /  Return'));
-  set(objective,cue??'');
+  const record=sim.record&&!g&&archiveStage(sim);
+  const step=record&&!['wait','guideSurface','sitePower','siteHatch','siteChannel','siteLog','traffic','cabin'].includes(record.id);
+  if(step)set(objective,(touchDevice?l('Menu','Menu'):'Tab')+'  /  '+recordPrompt(sim,fr));
+  else set(objective,cue??'');
   const pick=orbital?null:aimed?.();
   const sight=pick?.star?nameOf(pick.star)+'  ·  '+lightYears(pick.distanceLy,fr):pick?.body&&!pick.here?nameOf(pick.body)+'  ·  '+distance(pick.distanceM,fr):null;
   const bearing=surface&&!r.cabin?.active?groundCue(r.destination,f.viewYaw??f.yaw,fr):'';

@@ -10,6 +10,9 @@ export const WORK=Object.freeze({
 const check=q=>{if(!q)throw Error('Invalid orbital records');};
 const id=q=>typeof q==='string'&&q.length>0&&q.length<=160;
 const here=(a,b)=>a[0]===b.systemId&&a[1]===b.bodyId;
+// Historical itineraries must see a signed registry without recalculating
+// trajectories or booking additional supplies.
+export const signedPort=(book,area)=>!!(book.orbital?.find(q=>here(q,area))?.[2]&WORK.registry);
 const mask=Object.values(WORK).reduce((a,b)=>a|b,0);
 const supplied=id=>id==='fuel'||id==='patch';
 const needs={fuel:'port',patch:'port',registry:'port',breaker:'wreck',seal:'breaker',recorder:'seal',

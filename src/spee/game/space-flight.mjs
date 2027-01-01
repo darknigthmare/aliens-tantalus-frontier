@@ -3,6 +3,8 @@
 import {at} from './patrol-chart.mjs';
 import {plotCourse,departDrive,advanceDrive,restoreDrive,maintainDrive} from './stellar-drive.mjs';
 import {UD4L,M577,MOTOR_BY_ID} from '../core/motor-pool.mjs';
+import {recordIssue} from './record-issue.mjs';
+import {recordById,recordTime} from './recorded-sites.mjs';
 import {createStellarAtlas,SPATIAL_VERSION} from './stellar-atlas.mjs';
 import {createOrbitalTraffic} from './orbital-traffic.mjs';
 import {createOrbitalConsole} from './orbital-console.mjs';
@@ -128,14 +130,29 @@ function startState(atlas,system,body,options,spec){
   rescues:0,thermal:0,brake:false,lostAPC:false,distress:null,localOnly:!!options.localOnly};
 }
 export function createSpaceFlight(options={},saved=null){
- const atlas=options.atlas??createStellarAtlas();
  const source=saved?copy(saved):null;
  if(source)check(source.version===1&&source.state);
+ const record=recordById(options.recordId);
+ if(options.recordId!=null)check(record&&!options.localOnly&&!options.atlas&&!options.avp);
+ if(source)check((source.state.recordId??null)===(record?.id??null));
+ if(record){
+  const {arsenal,wardrobe,perks}=recordIssue(record);
+  options={recordId:record.id,stamp:recordTime(record),seed:record.year,hasAPC:false,arsenal,wardrobe,perks};
+ }
+ const atlas=options.atlas??createStellarAtlas({year:record?.year??(options.localOnly||source?.state.localOnly?null:2183)});
  let system=atlas.get(source?.state.systemId??options.systemId??'sol');
  let body=system.body(source?.state.bodyId??options.bodyId??system.home);
  const spec=MOTOR_BY_ID[source?.state.main?.id??options.id??UD4L.id];
  if(!spec||spec.shape!=='drop'||spec.avp&&!options.avp||body.kind==='star')throw Error('Invalid ascent vehicle or body');
  const s=source?.state??startState(atlas,system,body,copy({...options,atlas:undefined}),spec);
+ const correctAddress=(a,b)=>!record||a===record.systemId&&b===record.bodyId;
+ if(record){
+  s.recordId=record.id;
+  check(!s.localOnly&&s.origin.systemId==='sol'&&s.origin.bodyId==='earth'&&spec===UD4L&&s.hasAPC===false&&
+   (correctAddress(s.systemId,s.bodyId)||s.systemId==='sol'&&s.bodyId==='earth')&&s.stamp>=recordTime(record)-.001);
+  if(s.plan&&voyage(s.mode))check(s.mode==='fold'&&correctAddress(s.plan.to,s.plan.targetId)&&
+   s.plan.from==='sol'&&s.plan.sourceId==='earth'&&s.plan.stamp>=recordTime(record)-.001);
+ }
  const log=createSurveyLog(source?.journal??options.journal);
  if(source){
   validate(s,source,system,body,spec,atlas);
@@ -288,6 +305,7 @@ export function createSpaceFlight(options={},saved=null){
   try{
    const next=atlas.get(address),target=bodyId?next.body(bodyId):next.home;
    if(!target||target.kind==='star')return fail('noSurface');
+   if(!correctAddress(next.id,target.id))return fail('eraLock');
    const jump=next.id!==system.id;
    if(s.localOnly&&jump)return fail('local');
    if(!jump&&target.id===body.id)return fail('here');
@@ -654,7 +672,7 @@ export function createSpaceFlight(options={},saved=null){
    operations:operationTotals(s.operations,site?.state.operations),geology:geologyTotals(s.geology,site?.geology?.result()),
    specimens:log.book.sites.reduce((n,q)=>n+q.data.survey.samples.filter(a=>a.place==='ship').length,0)};
  }
- return {s,spec,atlas,log,flightDeck,traffic,get system(){return system;},get body(){return body;},get site(){return site;},
+ return {s,spec,atlas,log,record,flightDeck,traffic,get system(){return system;},get body(){return body;},get site(){return site;},
   get canReturn(){return s.mode==='berth'&&s.origin.systemId===system.id&&s.origin.bodyId===body.id;},
   price,quote,step:update,command,observer,checkpoint,summary,history:()=>log.history(s),
   drain:()=>events.splice(0),dispose(){site?.dispose();site=null;disposed=true;events=[];}};

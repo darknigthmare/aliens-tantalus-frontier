@@ -4,6 +4,7 @@ import {LIGHT_YEAR} from '../../src/spee/core/spatial.mjs';
 import {AU_M} from '../../src/spee/game/solar-system.mjs';
 
 const words={
+ records:['Archives','Archives'],homage:['Site historique · paramètres fictifs','Historical site · simulated parameters'],
  traffic:['Trafic orbital','Orbital traffic'],orbital:['Escale','Port call'],
  driveFull:['Réserve FTL reconstituée','FTL tanks replenished'],
  geology:['Géologie','Geology'],survey:['Relevé','Survey'],extract:['Extraction','Extraction'],
@@ -42,6 +43,7 @@ const errors={
  uplink:['Vérifiez les écrans, la radio et les capteurs.','Check displays, radio and sensors.'],
  assistOnly:['Passez au pilotage assisté.','Select assisted flight.'],
  holdLimit:['Stabilisez entre 1 et 5 000 m, sous 16 m/s de vitesse verticale et 120 m/s de dérive.','Stabilise between 1 and 5,000 m, below 16 m/s vertical and 120 m/s horizontal.'],
+ eraLock:['Dans ce parcours, choisir le monde indiqué dans Archives.','Use the world specified under Archives for this run.'],
  address:['Adresse stellaire inconnue','Unknown star address'],here:['Déjà en orbite','Already in orbit'],
  local:['En carrière, les sauts se préparent à la passerelle du Vesta.','Plan career jumps at the Vesta bridge.'],
  berth:['Rejoignez le Vesta et amarrez-vous avant le transit.','Return to the Vesta and dock before transit.'],
